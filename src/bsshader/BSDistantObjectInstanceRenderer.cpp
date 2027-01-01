@@ -153,11 +153,11 @@ extern uint8_t * BSGraphics_gState_pDefaultTextureBlack_m_pObject;
 extern uint8_t * BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 extern uint8_t * BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
 
-inline uint32_t decref_17(int64_t v1, uint8_t * v2, uint8_t * v3)
+inline uint32_t decref_17(int64_t material, uint8_t * v2, uint8_t * v3)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
-        (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v3 + 8))(v3,v1);
+        (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v3 + 8))(v3,material);
     }
     return count;
 }
@@ -169,92 +169,64 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
     uint8_t * a1 = (uint8_t *)apDiffuse;
     uint8_t * a2 = (uint8_t *)apNormal;
     uint8_t * a3 = (uint8_t *)apSpecular;
-    int64_t v1;
-    uint8_t *v2;
-    uint8_t *v3;
 
-    v2 = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
-    if (a1 != (uint8_t *)0x0) {
+    uint8_t *v2 = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+    if (a1 != nullptr) {
         v2 = a1;
     }
-    v1 = *(int64_t *)(self + 0x28);
-    v3 = *(uint8_t **)(v1 + 0x48);
+    int64_t material = *(int64_t *)(self + 0x28);
+    uint8_t *v3 = *(uint8_t **)(material + 0x48);
     if (v3 != v2) {
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v2 + 8));
         }
-        *(uint8_t **)(v1 + 0x48) = v2;
-        if (v3 != (uint8_t *)0x0) {
+        *(uint8_t **)(material + 0x48) = v2;
+        if (v3 != nullptr) {
             v2 = v3 + 8;
-            decref_17(v1, v2, v3);
+            decref_17(material, v2, v3);
         }
     }
-    v1 = *(int64_t *)(self + 0x28);
-    v2 = *(uint8_t **)(v1 + 0x50);
+    material = *(int64_t *)(self + 0x28);
+    v2 = *(uint8_t **)(material + 0x50);
     v3 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (a2 != (uint8_t *)0x0) {
+    if (a2 != nullptr) {
         v3 = a2;
     }
     if (v2 != v3) {
-        if (v3 != (uint8_t *)0x0) {
+        if (v3 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v3 + 8));
         }
-        *(uint8_t **)(v1 + 0x50) = v3;
-        if (v2 != (uint8_t *)0x0) {
+        *(uint8_t **)(material + 0x50) = v3;
+        if (v2 != nullptr) {
             v3 = v2 + 8;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
+                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,material);
             }
         }
     }
-    v1 = *(int64_t *)(self + 0x28);
-    v2 = *(uint8_t **)(v1 + 0x60);
+    material = *(int64_t *)(self + 0x28);
+    v2 = *(uint8_t **)(material + 0x60);
     v3 = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
-    if (a3 != (uint8_t *)0x0) {
+    if (a3 != nullptr) {
         v3 = a3;
     }
     if (v2 != v3) {
-        if (v3 != (uint8_t *)0x0) {
+        if (v3 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v3 + 8));
         }
-        *(uint8_t **)(v1 + 0x60) = v3;
-        if (v2 != (uint8_t *)0x0) {
+        *(uint8_t **)(material + 0x60) = v3;
+        if (v2 != nullptr) {
             v3 = v2 + 8;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
+                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,material);
             }
         }
     }
-    return;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_SetTextures
 
 // @f4 0x142830180  bsshader/BSDistantObjectInstanceRenderer.cpp:102
 namespace ns_BSDistantObjectInstanceRenderer_RemoveBlock {
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSGraphics
 {
     class StructuredBuffer;
@@ -354,7 +326,7 @@ void BSDistantObjectInstanceRenderer::RemoveBlock(uint32_t auiHandle)
             BSGraphics_gRenderer.DecRef(geom.blocks[index].instanceBuffer);
             BSGraphics_gRenderer.DecRef(geom.blocks[index].visibilityBuffer);
             void* visibilityData = geom.blocks[index].visibilityData;
-            MemoryManager::GetSingleton().Deallocate(visibilityData, false);
+            MemoryManager::Instance().Deallocate(visibilityData, false);
             geom.blocks.Remove(index, 1);
             --uiGeomCount;
             return;
@@ -384,8 +356,6 @@ namespace BSGraphics {
 class StructuredBuffer;
 class Renderer;
 } // namespace BSGraphics
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *self);
 extern void *ScrapHeap_Allocate(ScrapHeap *self, unsigned __int64 aSize,
                            unsigned __int64 aAlignment);
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem);
@@ -393,15 +363,7 @@ extern void BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics::Renderer *se
                           BSGraphics::StructuredBuffer *apBuffer,
                           void *apSource, unsigned int auiElementSize,
                           unsigned int auiElementCount);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSGraphics::Renderer BSGraphics_gRenderer;
-
-static inline MemoryManager *GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 
 class BSDistantObjectInstanceRenderer {
 public:
@@ -447,7 +409,7 @@ void BSDistantObjectInstanceRenderer::UpdateBlockVisibility(
     pBlock->State = 0;
     pBlock->uiActiveInstanceCount = 0;
     unsigned *pvis = static_cast<unsigned *>(ScrapHeap_Allocate(
-        MemoryManager_GetThreadScrapHeap(GetMemoryManager()), uicount * sizeof(unsigned), 8));
+        MemoryManager::Instance().GetThreadScrapHeap(), uicount * sizeof(unsigned), 8));
     for (unsigned i = 0; i < uicount; ++i) {
       unsigned uiID = pBlock->pIDs[i];
       if (aCheckFunc(uiID)) {
@@ -458,7 +420,7 @@ void BSDistantObjectInstanceRenderer::UpdateBlockVisibility(
     if (pBlock->uiActiveInstanceCount)
       BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pBlock->pVisibility, pvis,
                     sizeof(unsigned), pBlock->uiActiveInstanceCount);
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemoryManager()), pvis);
+    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pvis);
   }
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_UpdateBlockVisibility
@@ -844,17 +806,8 @@ void BSDistantObjectInstanceRenderer_CreateTransformBuffer(BSDistantObjectInstan
 
 // @f4 0x142830980  bsshader/BSDistantObjectInstanceRenderer.cpp:239
 namespace ns_BSDistantObjectInstanceRenderer_CreateVisibilityBuffer {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-
 class MemoryManager {
 public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     ScrapHeap* GetThreadScrapHeap();
 
@@ -887,7 +840,7 @@ class BSDistantObjectInstanceRenderer {
 BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityBuffer(
     BSDistantObjectInstanceDataBlock* apInstanceData) {
     const unsigned count = apInstanceData->uiInstanceCount;
-    MemoryManager* memory = MemoryManager::GetSingleton();
+    ::MemoryManager* memory = &::MemoryManager::Instance();
     const size_t bytes = static_cast<size_t>(count) * sizeof(unsigned);
     unsigned* pbuf = static_cast<unsigned*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
     for (unsigned i = 0; i < apInstanceData->uiInstanceCount; ++i)
@@ -895,7 +848,7 @@ BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityB
 
     BSGraphics::StructuredBuffer* presult = BSGraphics_gRenderer.CreateStructuredBuffer(
         sizeof(unsigned), apInstanceData->uiInstanceCount, true, true, pbuf, false, false);
-    MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(pbuf);
+    ::MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuf);
     return presult;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateVisibilityBuffer
@@ -1268,31 +1221,30 @@ void BSTArray_dtor_InstancedGeom(BSTArray_BSDistantObjectInstanceRenderer_Instan
     uint64_t v1;
     uint64_t v2;
     uint64_t v3;
-    uint64_t t0;
     uint64_t t1;
     int32_t interlockedDecrement;
-    t0 = reinterpret_cast<uint64_t>(self->pBuffer);
-    if ((t0 != (uint64_t)0)) {
-        if ((self->iSize != 0)) {
+    uint64_t t0 = reinterpret_cast<uint64_t>(self->pBuffer);
+    if (t0 != (uint64_t)0) {
+        if (self->iSize != 0) {
             v0 = (t0 + (uint64_t)0x10);
             v1 = (uint64_t)self->iSize;
             do {
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)v0) != (uint64_t)0)) {
+                if (*(uint64_t*)((uint8_t*)v0) != (uint64_t)0) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)v0);
-                    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = 0;
+                    *(uint32_t*)((uint8_t*)v0 + 0x10) = 0;
                 }
                 BSTArrayBase_dtor((uint8_t*)(v0 + (uint64_t)0x10));
                 BSTArrayHeapAllocator_dtor((uint8_t*)v0);
-                t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 - 0x8);
-                if ((t1 != (uint64_t)0)) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                    if ((interlockedDecrement == 0)) {
-                        ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+                t1 = *(uint64_t*)((uint8_t*)v0 - 0x8);
+                if (t1 != (uint64_t)0) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t1 + 0x8));
+                    if (interlockedDecrement == 0) {
+                        ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))();
                     }
                 }
                 v0 = (v0 + (uint64_t)0x28);
                 v1 = (v1 - (uint64_t)1);
-            } while ((v1 != (uint64_t)0));
+            } while (v1 != (uint64_t)0);
             v2 = v0;
         } else {
             v2 = t0;
@@ -1330,10 +1282,6 @@ struct BSTriShape
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, InstancedGeom*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1349,20 +1297,16 @@ InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dto
     BSTArrayHeapAllocator_dtor(&apArg1->Blocks_pBuffer);
     if (apArg1->spGeom != 0)
     {
-        BSTriShape* value4 = apArg1->spGeom;
+        BSTriShape* oldGeom = apArg1->spGeom;
         long count0 = _InterlockedDecrement((long*)&apArg1->spGeom->m_uiRefCount);
         if (count0 == 0)
         {
-            value4->DeleteThis();
+            oldGeom->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

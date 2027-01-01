@@ -390,7 +390,7 @@ uint32_t Flags::Umbra_ImpTome_getObjectListCountWidth() const
 // @f4 0x1428a4580
 // src: PDB 1.10.155 name Umbra::ImpTome::getObjectListElemWidth; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t Umbra_ImpTome_getObjectListElemWidth(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[21]) & 0x1f;
+    return fields[21] & 0x1f;
 }
 
 // @f4 0x1428a4590
@@ -522,7 +522,7 @@ void* Umbra_ImpTome_getTreeMin(Self* self) {
 // @f4 0x1428a4dc0
 // src: PDB 1.10.155 name Umbra::ImpTome::getTreeNodeCount; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t Umbra_ImpTome_getTreeNodeCount(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[11]) >> 0x5;
+    return fields[11] >> 0x5;
 }
 
 // @f4 0x1428a4dd0
@@ -619,7 +619,7 @@ int Umbra_ImpTome_getVersionMagic(int* self)
 // @f4 0x1428a4e90
 // src: PDB 1.10.155 name Umbra::ImpTome::hasObjectDepthmaps; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t Umbra_ImpTome_hasObjectDepthmaps(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[4]) & 0x1;
+    return fields[4] & 0x1;
 }
 
 // @f4 0x1428e3bd0

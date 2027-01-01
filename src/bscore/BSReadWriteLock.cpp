@@ -58,7 +58,7 @@ void BSReadWriteLock::LockForRead()
         _InterlockedIncrement(&uiLock);
         return;
     }
-    long expected = static_cast<long>(uiLock & 0xfffffff);
+    long expected = uiLock & 0xfffffff;
     SpinCount spins = { 0 };
     for (;;)
     {
@@ -324,7 +324,7 @@ BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apTh
 	apThis->rLock = arLock;
 	unsigned int r0 = (unsigned int)GetCurrentThreadId();
 	BSReadWriteLock* v0 = apThis->rLock;
-	if ((unsigned int)r0 == arLock->uiWriterThread)
+	if (r0 == arLock->uiWriterThread)
 	{
 	BSReadWriteLock_LockForWrite(v0);
 	return apThis;

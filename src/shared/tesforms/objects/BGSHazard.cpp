@@ -20,6 +20,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402ee370  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -639,10 +640,10 @@ uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
 uint64_t BGSHazard_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1, aehkMatType);
-        if (!(callResult1 == 0)) {
+    const uint64_t impactDataSet = *reinterpret_cast<const uint64_t*>(self + 0xe8);
+    if (impactDataSet != 0) {
+        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(impactDataSet, aehkMatType);
+        if (callResult1 != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
             return value3;
         }
@@ -963,10 +964,6 @@ ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory()
 // @f4 0x1402ef550
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSHazard_52_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -988,10 +985,7 @@ ConcreteFormFactory<BGSHazard, 52>* ConcreteFormFactory_BGSHazard_52_scalar_dele
 {
     object->ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1001,10 +995,6 @@ ConcreteFormFactory<BGSHazard, 52>* ConcreteFormFactory_BGSHazard_52_scalar_dele
 // @f4 0x1402ef5c0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1026,10 +1016,7 @@ ConcreteFormFactory<BGSHazard, 52>* ConcreteObjectFormFactory_BGSHazard_52_92_6_
 {
     object->ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1041,12 +1028,6 @@ namespace ns_BGSHazard_scalar_deleting_dtor {
 // BGSHazard_scalar_deleting_dtor: BGSHazard, virtual function slot 0 (the deleting
 // destructor). Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class BGSHazard
 {
@@ -1060,10 +1041,7 @@ BGSHazard* BGSHazard::BGSHazard_scalar_deleting_dtor(unsigned int a_flags)
 {
     BGSHazard_dtor();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1071,14 +1049,9 @@ BGSHazard* BGSHazard::BGSHazard_scalar_deleting_dtor(unsigned int a_flags)
 
 // @f4 0x1402ef690  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSHazard_52_Create {
-class MemoryManager;
 class BGSHazard;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSHazard* BGSHazard_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1094,12 +1067,9 @@ public:
 BGSHazard* ConcreteFormFactory<BGSHazard, static_cast<ENUM_FORM_ID>(52)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x108;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSHazard_ctor(storage);
     }

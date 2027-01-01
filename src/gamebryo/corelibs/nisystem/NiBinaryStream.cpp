@@ -104,51 +104,27 @@ namespace ns_NiBinaryStream_PutS {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 
 int64_t NiBinaryStream_PutS(layout::NiBinaryStream* self,const char* pBuffer)
-
 {
-
-  char value1;
-
   int64_t value2;
-
-  int64_t index;
-
-  index = 0;
-
-  value1 = *pBuffer;
+  int64_t index = 0;
+  char value1 = *pBuffer;
 
   while( true ) {
-
     if (value1 == '\0') {
-
       return index;
-
     }
-
     value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(self) + 0x30)))((uint64_t)(self), (uint64_t)(pBuffer), (uint64_t)(1));
-
-    pBuffer = pBuffer + 1;
-
-    self->m_uiAbsoluteCurrentPos = self->m_uiAbsoluteCurrentPos + value2;
-
+    ++pBuffer;
+    self->m_uiAbsoluteCurrentPos += value2;
     if (value2 != 1) break;
-
-    index = index + 1;
-
+    ++index;
     value1 = *pBuffer;
-
   }
-
   return index;
-
 }
 }   // namespace ns_NiBinaryStream_PutS
 
 // @f4 0x141b3f2f0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (.?AVNiBinaryStream@@)
 class NiBinaryStream {
@@ -162,10 +138,7 @@ void* ScalarDeletingDestructor(NiBinaryStream* object, unsigned int flags)
 {
     object->NiBinaryStream::~NiBinaryStream();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

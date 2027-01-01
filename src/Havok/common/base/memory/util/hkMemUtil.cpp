@@ -166,7 +166,7 @@ void memCopyBackwards(unsigned char* dst, unsigned char* src, unsigned int nbyte
         do
         {
             dst[last] = src[last];
-            last = last - 1;
+            --last;
             --count;
         } while (count != 0);
     }

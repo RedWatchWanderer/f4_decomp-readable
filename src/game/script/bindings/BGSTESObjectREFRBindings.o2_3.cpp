@@ -312,7 +312,6 @@ void GameScript_MoveToBaseFunctor_SaveBaseData();
 void GameScript_MoveToNearestNavmeshLocFunctor_SaveImpl(void)
 {
     GameScript_MoveToBaseFunctor_SaveBaseData();
-    return;
 }
 
 // @f4 0x141444de0  shared/tesforms/world/TESObjectREFR.h:430

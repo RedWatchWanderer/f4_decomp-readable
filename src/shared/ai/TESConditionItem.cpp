@@ -60,12 +60,6 @@ bool TESConditionItem_lambda_4b841932_operator_call(void* context, ManagedObject
 
 // @f4 0x14072bb60  shared/ai/TESConditionItem.cpp:143
 namespace ns_FUNCTION_DATA_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-void MemoryManager_Deallocate(void* pool, void* ptr, int flags) throw();
-
 struct BSFixedString
 {
     ~BSFixedString() throw();
@@ -100,9 +94,7 @@ FUNCTION_DATA::~FUNCTION_DATA() throw()
                 BSFixedString* pstring = (BSFixedString*)*param;
                 if (pstring) {
                     pstring->~BSFixedString();
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pstring, 0);
+                    MemoryManager::Instance().Deallocate(pstring, false);
                 }
                 *param = nullptr;
             }
@@ -157,9 +149,9 @@ void CONDITION_ITEM_DATA::Copy(Arg1* arCopyFrom)
 	hRunOnRef = arCopyFrom->hRunOnRef;
 	uiDataID = arCopyFrom->uiDataID;
 	TESParameters_Copy(&arCopyFrom->FunctionData, &FunctionData);
-	iFlags = (unsigned char)arCopyFrom->iFlags;
+	iFlags = arCopyFrom->iFlags;
 	unsigned char u292 = arCopyFrom->eObject;
-	eObject = (unsigned char)u292;
+	eObject = u292;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_Copy
 
@@ -628,20 +620,20 @@ unsigned char TESConditionItem::Compare(Arg1* apCompare)
 {
 	if (apCompare)
 	{
-	if (Data_iFlags == (unsigned char)apCompare->Data_iFlags)
+	if (Data_iFlags == apCompare->Data_iFlags)
 	{
 	if (u8 == apCompare->Data_pGlobal)
 	{
-	if (Data_eObject == (unsigned char)apCompare->Data_eObject)
+	if (Data_eObject == apCompare->Data_eObject)
 	{
 	if (Data_hRunOnRef == apCompare->Data_hRunOnRef)
 	{
 	if (Data_uiDataID == apCompare->Data_uiDataID)
 	{
 	unsigned char compare = TESParameters_Compare(&apCompare->Data_FunctionData, &Data_FunctionData, apCompare);
-	if (!(unsigned char)compare)
+	if (!compare)
 	{
-	return (unsigned char)compare;
+	return compare;
 	}
 	}
 	}
@@ -882,8 +874,8 @@ float TESConditionItem::GetComparisonValue() const {
 // @f4 0x14072c470  shared/ai/TESConditionItem.cpp:395
 uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
 {
-    const int8_t value1 = *reinterpret_cast<const int8_t*>(self + 0x30);
-    if (!((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(value1)) >> 2)) & 1) == 0)) {
+    const int8_t flags = *reinterpret_cast<const int8_t*>(self + 0x30);
+    if ((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(flags)) >> 2)) & 1) != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         return value2;
     }

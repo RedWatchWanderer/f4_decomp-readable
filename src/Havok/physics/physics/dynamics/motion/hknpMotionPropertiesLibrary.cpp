@@ -415,8 +415,7 @@ void hknpMotionPropertiesLibrary::updateEntry(hknpMotionPropertiesId id, hknpMot
         if (((const int*)dst)[i] - ((const unsigned int*)&motionProperties)[i])
         {
             hkVector4f* d4 = (hkVector4f*)dst;
-            const hkVector4f* s4;
-            s4 = (const hkVector4f*)&motionProperties;
+            const hkVector4f* s4 = (const hkVector4f*)&motionProperties;
             d4[0] = s4[0];
             d4[1] = s4[1];
             d4[2] = s4[2];

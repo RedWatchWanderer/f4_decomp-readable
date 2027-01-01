@@ -228,11 +228,10 @@ void hkDisplaySphere::buildIcosahedron(hkGeometry & geomOut, hkSimdFloat32 const
         const hkSimdFloat32 cz = hkSimdFloat32::fromFloat(0.850650808352039932f);
         const hkSimdFloat32 z = r * cz;
         const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
-        int i;
 
         hkArray<hkVector4f>& v = geomOut.m_vertices;
         v.setSize(12);
-        i = 0;
+        int i = 0;
         v[i++].set(-x, zero, z, zero);
         v[i++].set(x, zero, z, zero);
         v[i++].set(-x, zero, -z, zero);

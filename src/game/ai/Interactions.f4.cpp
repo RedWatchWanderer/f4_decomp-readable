@@ -82,7 +82,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -1411,17 +1411,17 @@ SyncQueueObj::SYNC_STATUS MountInteraction::SyncWithMount(const NiPointer<Actor>
 {
     SyncQueueObj::SYNC_STATUS eStatus = SyncQueueObj::SYNC_FAIL;
     if (arspActor && arspMount) {
-        NiAVObject* pMount3D = arspMount->Get3D();
-        NiAVObject* pActor3D = arspActor->Get3D();
-        if (!pMount3D || !pActor3D) {
+        NiAVObject* pmount3d = arspMount->Get3D();
+        NiAVObject* pactor3d = arspActor->Get3D();
+        if (!pmount3d || !pactor3d) {
             eStatus = SyncQueueObj::SYNC_WAIT;
         } else {
-            unsigned int uiGroup = arspMount->GetCollisionFilter().usGroup;
+            unsigned int uigroup = arspMount->GetCollisionFilter().usGroup;
             arspMount->pExtraList->SetInteraction(BSTSmartPointer<RefrInteraction>(this));
-            if (uiGroup)
-                bhkUtilFunctions::SetLayerAndGroup(pActor3D, L_BIPED_NO_CC, uiGroup);
-            NiAVObject* pSaddle = BSUtilities::GetObjectByName(pMount3D, FixedStrings_strHorseSaddleNode, true, true);
-            if (pSaddle && TESObjectREFRSync::Add(arspActor, arspMount, pSaddle, NiTransform_IDENTITY, false))
+            if (uigroup)
+                bhkUtilFunctions::SetLayerAndGroup(pactor3d, L_BIPED_NO_CC, uigroup);
+            NiAVObject* pmountSaddle = BSUtilities::GetObjectByName(pmount3d, FixedStrings_strHorseSaddleNode, true, true);
+            if (pmountSaddle && TESObjectREFRSync::Add(arspActor, arspMount, pmountSaddle, NiTransform_IDENTITY, false))
                 eStatus = CopyGraphs(arspActor, arspMount);
         }
     }
@@ -1591,7 +1591,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

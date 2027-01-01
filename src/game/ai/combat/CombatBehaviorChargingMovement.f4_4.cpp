@@ -718,19 +718,13 @@ protected:
 // src: PC_PDB_2019 MemoryManager
 
 // src: PC_PDB_2019 CombatAimController  (game/ai/combat/combataimcontroller.h)
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void* MemoryManager_Allocate(void* apSelf, uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apuiFence);
 
 class CombatAimControllerBase : public NiRefObject
 {
 public:
     static void* operator new(size_t uiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiSize, 0, false);
+        return MemoryManager::Instance().Allocate(uiSize, 0, false);
     }
 };
 

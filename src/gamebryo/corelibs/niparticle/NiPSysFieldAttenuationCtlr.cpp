@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysFieldModifier.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c71c40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:61
 namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
@@ -10,13 +11,9 @@ namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysFieldAttenuationCtlr_vftable;  // NiPSysFieldAttenuationCtlr vtable
 
 struct NiObject;
@@ -38,9 +35,7 @@ struct NiPSysFieldAttenuationCtlr
 NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysFieldAttenuationCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysFieldAttenuationCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysFieldAttenuationCtlr), 0, false);
 	NiPSysFieldAttenuationCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -60,7 +55,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysFieldAttenuationCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c71d30  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:81
@@ -69,7 +63,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysFieldAttenuationCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c71d40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:86
@@ -103,7 +96,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysFieldAttenuationCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c71d60  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:96
@@ -112,7 +104,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysFieldAttenuationCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c71e20  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:25
@@ -270,7 +261,6 @@ void NiPSysFieldAttenuationCtlr_CreateObject();
 void CreateNS_NiPSysFieldAttenuationCtlr_Create(void)
 {
     NiPSysFieldAttenuationCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c71f50
@@ -279,27 +269,18 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysFieldAttenuationCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c71f60
 class NiPSysFieldAttenuationCtlr;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiPSysModifierCtlr_dtor(NiPSysFieldAttenuationCtlr* controller);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_scalar_deleting_dtor(NiPSysFieldAttenuationCtlr* controller, uint32_t flags)
 {
     NiPSysModifierCtlr_dtor(controller);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, controller, false);
+        MemoryManager::Instance().Deallocate(controller, false);
     }
     return controller;
 }

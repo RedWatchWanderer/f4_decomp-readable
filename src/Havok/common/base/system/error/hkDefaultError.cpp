@@ -20,7 +20,7 @@ class function;
 class Err
 {
 public:
-    Err() : unk08((uint32_t)0xffff0001) // init
+    Err() : unk08(0xffff0001) // init
     {}
     virtual ~Err();
 
@@ -30,7 +30,7 @@ public:
 
 struct hkPointerMap_int_int
 {
-    hkPointerMap_int_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff)
+    hkPointerMap_int_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod(0xffffffff)
     // init
     {}
 
@@ -41,7 +41,7 @@ struct hkPointerMap_int_int
 
 struct hkArray_int
 {
-    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000)
+    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000)
     // init
     {}
 

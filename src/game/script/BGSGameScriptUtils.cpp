@@ -1093,11 +1093,11 @@ int GameScript_SortBySaveIDFunctor_operator_call(GameScript_SortBySaveIDFunctor*
     void* hoist0 = apObj2->pPtr;
     void* uisaveID2 = apArg1->SaveLoadInterface->GetSaveHandleForObject(hoist0);
     int iretVal = 0;
-    if ((unsigned __int64)(void*)uisaveID1 < (unsigned __int64)(void*)uisaveID2)
+    if ((unsigned __int64)uisaveID1 < (unsigned __int64)uisaveID2)
     {
         iretVal = -1;
     }
-    else if ((unsigned __int64)(void*)uisaveID1 > (unsigned __int64)(void*)uisaveID2)
+    else if ((unsigned __int64)uisaveID1 > (unsigned __int64)uisaveID2)
     {
         iretVal = 1;
     }
@@ -2980,24 +2980,15 @@ char* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Keyw
     };
     Local20 out1;
     uint64_t out2;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(aFunc);
-    out1.f0 = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((aFunc + 0x4));
-    out1.f4 = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((aFunc + 0x8));
-    out1.f8 = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((aFunc + 0xC));
-    out1.fC = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((aFunc + 0x10));
-    out1.f10 = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((aFunc + 0x14));
-    out1.f14 = value6;
-    char* value7 = *reinterpret_cast<char**>((aFunc + 0x18));
-    out1.f18 = value7;
-    char* value8 = *reinterpret_cast<char**>((aFunc + 0x20));
-    out1.f20 = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((aFunc + 0x28));
-    out1.f28 = value9;
+    out1.f0 = *reinterpret_cast<uint32_t*>(aFunc);
+    out1.f4 = *reinterpret_cast<uint32_t*>((aFunc + 0x4));
+    out1.f8 = *reinterpret_cast<uint32_t*>((aFunc + 0x8));
+    out1.fC = *reinterpret_cast<uint32_t*>((aFunc + 0xC));
+    out1.f10 = *reinterpret_cast<uint32_t*>((aFunc + 0x10));
+    out1.f14 = *reinterpret_cast<uint32_t*>((aFunc + 0x14));
+    out1.f18 = *reinterpret_cast<char**>((aFunc + 0x18));
+    out1.f20 = *reinterpret_cast<char**>((aFunc + 0x20));
+    out1.f28 = *reinterpret_cast<uint32_t*>((aFunc + 0x28));
     std_Func_class_Do_alloc_KeywordStoryEventArgConverter(self, &out1, &out2);
     return self;
 }
@@ -4210,24 +4201,15 @@ char* BSCore_CreateThreadScrapFunction_KeywordStoryEventArgConverter(char* arg0,
     };
     Local20 out1;
     uint64_t out2;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arFunctor);
-    out1.f0 = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arFunctor + 0x4));
-    out1.f4 = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arFunctor + 0x8));
-    out1.f8 = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((arFunctor + 0xC));
-    out1.fC = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arFunctor + 0x10));
-    out1.f10 = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arFunctor + 0x14));
-    out1.f14 = value6;
-    char* value7 = *reinterpret_cast<char**>((arFunctor + 0x18));
-    out1.f18 = value7;
-    char* value8 = *reinterpret_cast<char**>((arFunctor + 0x20));
-    out1.f20 = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((arFunctor + 0x28));
-    out1.f28 = value9;
+    out1.f0 = *reinterpret_cast<uint32_t*>(arFunctor);
+    out1.f4 = *reinterpret_cast<uint32_t*>((arFunctor + 0x4));
+    out1.f8 = *reinterpret_cast<uint32_t*>((arFunctor + 0x8));
+    out1.fC = *reinterpret_cast<uint32_t*>((arFunctor + 0xC));
+    out1.f10 = *reinterpret_cast<uint32_t*>((arFunctor + 0x10));
+    out1.f14 = *reinterpret_cast<uint32_t*>((arFunctor + 0x14));
+    out1.f18 = *reinterpret_cast<char**>((arFunctor + 0x18));
+    out1.f20 = *reinterpret_cast<char**>((arFunctor + 0x20));
+    out1.f28 = *reinterpret_cast<uint32_t*>((arFunctor + 0x28));
     std_Func_class_Do_alloc_KeywordStoryEventArgConverter(arg0, &out1, &out2);
     return arg0;
 }
@@ -6288,8 +6270,7 @@ void* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BGSGame
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -6642,7 +6623,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6699,7 +6680,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6796,7 +6777,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6979,7 +6960,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7036,7 +7017,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7128,8 +7109,7 @@ void* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScrip
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -7225,7 +7205,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7445,8 +7425,7 @@ void* GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter(Object3* __
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -10710,9 +10689,9 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = aValue->uiStackID;

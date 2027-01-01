@@ -165,15 +165,11 @@ struct BGSCameraPathManager {
 
 extern "C" {
 extern CameraPathObj* BGSCameraPathManager_pDefaultPath;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char TESForm_RTTI_Type_Descriptor;
 extern char BGSCameraPath_RTTI_Type_Descriptor;
 
 void* TESForm_GetFormByNumericID(int);
 void* RTDynamicCast(void*, int, const void*, const void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void* BGSCameraPath_ctor(void*);
 void NiFormArray_InsertFormAt(void*, int, void*);
 }
@@ -183,16 +179,12 @@ typedef void (*SetPathFn)(void*, int, bool);
 void BGSCameraPathManager::CreateDefaultPath()
 {
     if (BGSCameraPathManager_pDefaultPath == nullptr) {
-        CameraPathObj* path;
         void* form = TESForm_GetFormByNumericID(0x16);
-        path = nullptr;
+        CameraPathObj* path = nullptr;
         CameraPathObj* cast = (CameraPathObj*)RTDynamicCast(form, 0, &TESForm_RTTI_Type_Descriptor, &BGSCameraPath_RTTI_Type_Descriptor, 0);
         BGSCameraPathManager_pDefaultPath = cast;
         if (cast == nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* found = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+            void* found = MemoryManager::Instance().Allocate(0x58, 0, false);
             if (found != nullptr) {
                 path = (CameraPathObj*)BGSCameraPath_ctor(found);
                 BGSCameraPathManager_pDefaultPath = path;
@@ -682,19 +674,12 @@ NiTPrimitiveArray_BGSCameraPath_ptr* ConstructNiTPrimitiveArray_BGSCameraPath(Ni
 // @f4 0x1404a2600
 namespace ns_NiTArray_scalar_deleting_dtor_BGSCameraPath {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_scalar_deleting_dtor_BGSCameraPath(void** self, uint32_t flags) {
@@ -711,12 +696,8 @@ void* NiTArray_scalar_deleting_dtor_BGSCameraPath(void** self, uint32_t flags) {
 // NiTPrimitiveArray<BGSCameraPath *> scalar deleting destructor // src: PDB 1.10.155
 
 extern const void *NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 void *NiFree_NiMemoryDefines(void *ptr);
-void MemoryManager_UpdateInitState(unsigned char *cbuffer, unsigned int *uiinitFence);
-void MemoryManager_Deallocate(unsigned char *cbuffer, void *ptr, int a3);
 
 void *NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor(void *pThis, int a2)
 {
@@ -724,11 +705,7 @@ void *NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor(void *pThis, int a2)
     NiFree_NiMemoryDefines(*(void **)((char *)pThis + 8));
     if ((a2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pThis, 0);
+        MemoryManager::Instance().Deallocate(pThis, false);
     }
     return pThis;
 }

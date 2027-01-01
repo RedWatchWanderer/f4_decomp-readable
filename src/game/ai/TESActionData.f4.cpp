@@ -11,9 +11,6 @@
 
 // @f4 0x140f1e760  game/ai/TESActionData.cpp:58
 namespace ns_TESActionData_CreateCopy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
 class ActionInput {
 public:
     virtual ~ActionInput();
@@ -56,8 +53,7 @@ public:
 };
 // src: PC_PDB_2019 0x140f1e760
 BGSActionData* TESActionData::CreateCopy() const {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(TESActionData), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(TESActionData), 0, false);
     TESActionData* copy = memory ? new (memory) TESActionData : 0;
     ActionInput::CopyTo(*copy);
     ActionOutput::CopyTo(copy);

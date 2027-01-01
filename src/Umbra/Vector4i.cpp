@@ -16,9 +16,9 @@ struct Object
 
 Object* Umbra_Vector4i_ctor(Object* apThis, unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
-	apThis->u0 = (unsigned int)auiArg1;
-	apThis->u4 = (unsigned int)auiArg2;
-	apThis->uc = (unsigned int)auiArg4;
-	apThis->u8 = (unsigned int)auiArg3;
+	apThis->u0 = auiArg1;
+	apThis->u4 = auiArg2;
+	apThis->uc = auiArg4;
+	apThis->u8 = auiArg3;
 	return apThis;
 }

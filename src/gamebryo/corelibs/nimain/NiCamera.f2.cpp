@@ -220,7 +220,7 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
     const CameraPoint center = kSBound.m_kCenter;
     const CameraPoint kCSmLoc = center - camera.translation;
     const float nearDepth = camera.nearDepth;
-    const float reciprocal = 1.0f / (camera.farDepth - nearDepth);
+    const float fInvFmN = 1.0f / (camera.farDepth - nearDepth);
     CameraPoint forward;
     camera.forward.direction(forward);
     const float depth = kCSmLoc.dot(forward) - nearDepth;
@@ -228,8 +228,8 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
         kMinBound.z = 0.0f;
         kMaxBound.z = 0.0f;
     } else {
-        kMinBound.z = (depth - fRadius) * reciprocal;
-        kMaxBound.z = (depth + fRadius) * reciprocal;
+        kMinBound.z = (depth - fRadius) * fInvFmN;
+        kMaxBound.z = (depth + fRadius) * fInvFmN;
     }
 
     auto clip = [](float& low, float& high, float minimum) {

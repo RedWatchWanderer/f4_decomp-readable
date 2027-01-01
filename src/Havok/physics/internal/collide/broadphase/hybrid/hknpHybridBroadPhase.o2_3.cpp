@@ -487,12 +487,12 @@ uint64_t RayCastVisitor_ctor(uint8_t* self, uint64_t query, uint64_t rayInTreeSp
     *(uint64_t*)(self + 0x130) = (uint64_t)0;
     *(uint64_t*)(self + 0x138) = (uint64_t)0;
     *(uint64_t*)(self + 0x140) = (uint64_t)0;
-    _mm_storeu_ps((float*)(self + 0x160), *(__m128*)((uint8_t*)(uint8_t*)query));
-    _mm_storeu_ps((float*)(self + 0x170), *(__m128*)((uint8_t*)(uint8_t*)query + 0x10));
-    _mm_storeu_ps((float*)(self + 0x180), *(__m128*)((uint8_t*)(uint8_t*)query + 0x20));
-    _mm_storeu_ps((float*)(self + 0x190), *(__m128*)((uint8_t*)(uint8_t*)query + 0x30));
-    _mm_storeu_ps((float*)(self + 0x1a0), *(__m128*)((uint8_t*)(uint8_t*)query + 0x40));
-    t0 = *(__m128*)((uint8_t*)(uint8_t*)query + 0x50);
+    _mm_storeu_ps((float*)(self + 0x160), *(__m128*)((uint8_t*)query));
+    _mm_storeu_ps((float*)(self + 0x170), *(__m128*)((uint8_t*)query + 0x10));
+    _mm_storeu_ps((float*)(self + 0x180), *(__m128*)((uint8_t*)query + 0x20));
+    _mm_storeu_ps((float*)(self + 0x190), *(__m128*)((uint8_t*)query + 0x30));
+    _mm_storeu_ps((float*)(self + 0x1a0), *(__m128*)((uint8_t*)query + 0x40));
+    t0 = *(__m128*)((uint8_t*)query + 0x50);
     *(uint64_t*)(self + 0x1c0) = rayInTreeSpace;
     _mm_storeu_ps((float*)(self + 0x1b0), t0);
     *(uint64_t*)(self + 0x1c8) = bodies;

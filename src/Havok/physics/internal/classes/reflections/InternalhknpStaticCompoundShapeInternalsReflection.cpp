@@ -1280,11 +1280,10 @@ extern void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void);
 
 void finishLoadedObjecthknpStaticCompoundShapeInternals(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag();
     *p = reinterpret_cast<uint64_t>(hknpStaticCompoundShapeInternals_vftable);
   }
-  return;
 }
 
 // @f4 0x141e102e0  Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp:73

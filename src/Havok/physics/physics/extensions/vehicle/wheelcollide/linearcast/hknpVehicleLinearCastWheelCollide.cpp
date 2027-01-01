@@ -144,13 +144,10 @@ extern void hknpVehicleLinearCastWheelCollide_updateWheelState(uint64_t, uint64_
 
 void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t self,uint64_t vehicle)
 {
-  int wheelStates_m_size;
-
-  wheelStates_m_size = ((fields::hknpVehicleLinearCastWheelCollide *)self)->m_wheelStates_m_size;
+  int wheelStates_m_size = ((fields::hknpVehicleLinearCastWheelCollide *)self)->m_wheelStates_m_size;
   for (uint8_t index = 0; (int)(uint32_t)index < wheelStates_m_size; ++index) {
-    hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(self), (uint64_t)(vehicle), (uint64_t)(index));
+    hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(self), vehicle, (uint64_t)(index));
   }
-  return;
 }
 
 // @f4 0x141f9c0c0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:341
@@ -174,7 +171,6 @@ void hknpVehicleLinearCastWheelCollide_centerWheelContactPoint();
 void hknpVehicleLinearCastWheelCollide_wheelCollideCallback(void)
 {
     hknpVehicleLinearCastWheelCollide_centerWheelContactPoint();
-    return;
 }
 
 // @f4 0x141f9c100  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:365
@@ -923,23 +919,20 @@ hkBool hknpVehicleLinearCastWheelCollide::castSingleWheel(const hknpVehicleInsta
   	char* worldBytes = (char*)world;
   	hknpThreadSafetyCheck& threadSafetyCheck = *(hknpThreadSafetyCheck*)(worldBytes + 0x690);
 
-  	hknpCollisionFilter* collisionFilter;
   	threadSafetyCheck.acquireReadAccess();
-  	collisionFilter = *(hknpCollisionFilter**)(*(char**)(worldBytes + 0x150) + 0x5e8);
+  	hknpCollisionFilter* collisionFilter = *(hknpCollisionFilter**)(*(char**)(worldBytes + 0x150) + 0x5e8);
   	threadSafetyCheck.releaseReadAccess();
   	query.m_filter = collisionFilter;
   	query.m_filterData.m_collisionFilterInfo = m_wheelCollisionFilterInfo;
-  	const hknpBody* body;
 
   	hknpBodyId chassisBody = m_chassisBody;
   	threadSafetyCheck.acquireReadAccess();
-  	body = (const hknpBody*)(*(char**)(worldBytes + 0x20) + (long long)chassisBody.m_value * 0x90);
+  	const hknpBody* body = (const hknpBody*)(*(char**)(worldBytes + 0x20) + (long long)chassisBody.m_value * 0x90);
   	threadSafetyCheck.releaseReadAccess();
   	query.m_body = body;
 
-  	hknpShapeTagCodec* shapeTagCodec;
   	threadSafetyCheck.acquireReadAccess();
-  	shapeTagCodec = *(hknpShapeTagCodec**)(worldBytes + 0x638);
+  	hknpShapeTagCodec* shapeTagCodec = *(hknpShapeTagCodec**)(worldBytes + 0x638);
   	threadSafetyCheck.releaseReadAccess();
 
   	shapeTagCodec->overrideInitialFilterData(SHAPE_CAST, query.m_body, wheel.m_shape, &query.m_filterData);

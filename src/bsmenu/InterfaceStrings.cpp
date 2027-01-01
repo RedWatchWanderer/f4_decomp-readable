@@ -17,7 +17,7 @@ void* InterfaceStrings_QBarterMenu()
 {
     if ((S1_InterfaceStrings & 1) == 0)
     {
-        S1_InterfaceStrings = S1_InterfaceStrings | 1;
+        S1_InterfaceStrings |= 1;
         BSFixedString_ctor_char(BarterMenuStr, "BarterMenu");
         atexit_atonexit(atexit_InterfaceStrings_QBarterMenu_BarterMenuStr);
     }
@@ -37,7 +37,7 @@ void* InterfaceStrings_QBookMenu()
 {
     if ((S2_InterfaceStrings & 1) == 0)
     {
-        S2_InterfaceStrings = S2_InterfaceStrings | 1;
+        S2_InterfaceStrings |= 1;
         BSFixedString_ctor_char(BookMenuStr, "BookMenu");
         atexit_atonexit(atexit_InterfaceStrings_QBookMenu_BookMenuStr);
     }
@@ -57,7 +57,7 @@ void* InterfaceStrings_QBSOverlayMenu()
 {
     if ((S3_InterfaceStrings & 1) == 0)
     {
-        S3_InterfaceStrings = S3_InterfaceStrings | 1;
+        S3_InterfaceStrings |= 1;
         BSFixedString_ctor_char(BSOverlayMenuStr, "BSOverlayMenu");
         atexit_atonexit(atexit_InterfaceStrings_QBSOverlayMenu_BSOverlayMenuStr);
     }
@@ -77,7 +77,7 @@ void* InterfaceStrings_QButtonBarMenu()
 {
     if ((S4_InterfaceStrings & 1) == 0)
     {
-        S4_InterfaceStrings = S4_InterfaceStrings | 1;
+        S4_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ButtonBarMenuStr, "ButtonBarMenu");
         atexit_atonexit(atexit_InterfaceStrings_QButtonBarMenu_ButtonBarMenuStr);
     }
@@ -97,7 +97,7 @@ void* InterfaceStrings_QButtonBarWidget()
 {
     if ((S5_InterfaceStrings & 1) == 0)
     {
-        S5_InterfaceStrings = S5_InterfaceStrings | 1;
+        S5_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ButtonBarWidgetStr, "ButtonBarWidget");
         atexit_atonexit(atexit_InterfaceStrings_QButtonBarWidget_ButtonBarWidgetStr);
     }
@@ -117,7 +117,7 @@ void* InterfaceStrings_QCloseMenu()
 {
     if ((S6_InterfaceStrings & 1) == 0)
     {
-        S6_InterfaceStrings = S6_InterfaceStrings | 1;
+        S6_InterfaceStrings |= 1;
         BSFixedString_ctor_char(CloseMenuStr, "CloseMenu");
         atexit_atonexit(atexit_InterfaceStrings_QCloseMenu_CloseMenuStr);
     }
@@ -137,7 +137,7 @@ void* InterfaceStrings_QClosingAllMenus()
 {
     if ((S7_InterfaceStrings & 1) == 0)
     {
-        S7_InterfaceStrings = S7_InterfaceStrings | 1;
+        S7_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ClosingAllMenusStr, "ClosingAllMenus");
         atexit_atonexit(atexit_InterfaceStrings_QClosingAllMenus_ClosingAllMenusStr);
     }
@@ -157,7 +157,7 @@ void* InterfaceStrings_QConsole()
 {
     if ((S8_InterfaceStrings & 1) == 0)
     {
-        S8_InterfaceStrings = S8_InterfaceStrings | 1;
+        S8_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ConsoleStr, "Console");
         atexit_atonexit(atexit_InterfaceStrings_QConsole_ConsoleStr);
     }
@@ -177,7 +177,7 @@ void* InterfaceStrings_QConsoleNativeUIMenu()
 {
     if ((S9_InterfaceStrings & 1) == 0)
     {
-        S9_InterfaceStrings = S9_InterfaceStrings | 1;
+        S9_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ConsoleNativeUIMenuStr, "ConsoleNativeUIMenu");
         atexit_atonexit(atexit_InterfaceStrings_QConsoleNativeUIMenu_ConsoleNativeUIMenuStr);
     }
@@ -197,7 +197,7 @@ void* InterfaceStrings_QContainerMenu()
 {
     if ((S10_InterfaceStrings & 1) == 0)
     {
-        S10_InterfaceStrings = S10_InterfaceStrings | 1;
+        S10_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ContainerMenuStr, "ContainerMenu");
         atexit_atonexit(atexit_InterfaceStrings_QContainerMenu_ContainerMenuStr);
     }
@@ -217,7 +217,7 @@ void* InterfaceStrings_QCookingMenu()
 {
     if ((S11_InterfaceStrings & 1) == 0)
     {
-        S11_InterfaceStrings = S11_InterfaceStrings | 1;
+        S11_InterfaceStrings |= 1;
         BSFixedString_ctor_char(CookingMenuStr, "CookingMenu");
         atexit_atonexit(atexit_InterfaceStrings_QCookingMenu_CookingMenuStr);
     }
@@ -237,7 +237,7 @@ void* InterfaceStrings_QCraftingMenu()
 {
     if ((S12_InterfaceStrings & 1) == 0)
     {
-        S12_InterfaceStrings = S12_InterfaceStrings | 1;
+        S12_InterfaceStrings |= 1;
         BSFixedString_ctor_char(CraftingMenuStr, "CraftingMenu");
         atexit_atonexit(atexit_InterfaceStrings_QCraftingMenu_CraftingMenuStr);
     }
@@ -257,7 +257,7 @@ void* InterfaceStrings_QCreationClubMenu()
 {
     if ((S13_InterfaceStrings & 1) == 0)
     {
-        S13_InterfaceStrings = S13_InterfaceStrings | 1;
+        S13_InterfaceStrings |= 1;
         BSFixedString_ctor_char(CreationClubMenuStr, "CreationClubMenu");
         atexit_atonexit(atexit_InterfaceStrings_QCreationClubMenu_CreationClubMenuStr);
     }
@@ -277,7 +277,7 @@ void* InterfaceStrings_QCreditsMenu()
 {
     if ((S14_InterfaceStrings & 1) == 0)
     {
-        S14_InterfaceStrings = S14_InterfaceStrings | 1;
+        S14_InterfaceStrings |= 1;
         BSFixedString_ctor_char(CreditsMenuStr, "CreditsMenu");
         atexit_atonexit(atexit_InterfaceStrings_QCreditsMenu_CreditsMenuStr);
     }
@@ -297,7 +297,7 @@ void* InterfaceStrings_QCursorMenu()
 {
     if ((S15_InterfaceStrings & 1) == 0)
     {
-        S15_InterfaceStrings = S15_InterfaceStrings | 1;
+        S15_InterfaceStrings |= 1;
         BSFixedString_ctor_char(CursorMenuStr, "CursorMenu");
         atexit_atonexit(atexit_InterfaceStrings_QCursorMenu_CursorMenuStr);
     }
@@ -317,7 +317,7 @@ void* InterfaceStrings_QDebugTextMenu()
 {
     if ((S16_InterfaceStrings & 1) == 0)
     {
-        S16_InterfaceStrings = S16_InterfaceStrings | 1;
+        S16_InterfaceStrings |= 1;
         BSFixedString_ctor_char(DebugTextMenuStr, "DebugTextMenu");
         atexit_atonexit(atexit_InterfaceStrings_QDebugTextMenu_DebugTextMenuStr);
     }
@@ -337,7 +337,7 @@ void* InterfaceStrings_QDialogueHideButtons()
 {
     if ((S17_InterfaceStrings & 1) == 0)
     {
-        S17_InterfaceStrings = S17_InterfaceStrings | 1;
+        S17_InterfaceStrings |= 1;
         BSFixedString_ctor_char(DialogueHideButtonsStr, "DialogueHideButtons");
         atexit_atonexit(atexit_InterfaceStrings_QDialogueHideButtons_DialogueHideButtonsStr);
     }
@@ -377,7 +377,7 @@ void* InterfaceStrings_QDialogueLookingAtSpeaker()
 {
     if ((S19_InterfaceStrings & 1) == 0)
     {
-        S19_InterfaceStrings = S19_InterfaceStrings | 1;
+        S19_InterfaceStrings |= 1;
         BSFixedString_ctor_char(DialogueLookingAtSpeakerStr, "DialogueLookingAtSpeaker");
         atexit_atonexit(atexit_InterfaceStrings_QDialogueLookingAtSpeaker_DialogueLookingAtSpeakerStr);
     }
@@ -397,7 +397,7 @@ void* InterfaceStrings_QDialogueMenu()
 {
     if ((S20_InterfaceStrings & 1) == 0)
     {
-        S20_InterfaceStrings = S20_InterfaceStrings | 1;
+        S20_InterfaceStrings |= 1;
         BSFixedString_ctor_char(DialogueMenuStr, "DialogueMenu");
         atexit_atonexit(atexit_InterfaceStrings_QDialogueMenu_DialogueMenuStr);
     }
@@ -417,7 +417,7 @@ void* InterfaceStrings_QDialogueSetButtonText()
 {
     if ((S21_InterfaceStrings & 1) == 0)
     {
-        S21_InterfaceStrings = S21_InterfaceStrings | 1;
+        S21_InterfaceStrings |= 1;
         BSFixedString_ctor_char(DialogueSetButtonTextStr, "DialogueSetButtonText");
         atexit_atonexit(atexit_InterfaceStrings_QDialogueSetButtonText_DialogueSetButtonTextStr);
     }
@@ -437,7 +437,7 @@ void* InterfaceStrings_QDialogueShowButtons()
 {
     if ((S22_InterfaceStrings & 1) == 0)
     {
-        S22_InterfaceStrings = S22_InterfaceStrings | 1;
+        S22_InterfaceStrings |= 1;
         BSFixedString_ctor_char(DialogueShowButtonsStr, "DialogueShowButtons");
         atexit_atonexit(atexit_InterfaceStrings_QDialogueShowButtons_DialogueShowButtonsStr);
     }
@@ -457,7 +457,7 @@ void* InterfaceStrings_QDialogueShowSpeechChallenge()
 {
     if ((S23_InterfaceStrings & 1) == 0)
     {
-        S23_InterfaceStrings = S23_InterfaceStrings | 1;
+        S23_InterfaceStrings |= 1;
         BSFixedString_ctor_char(DialogueShowSpeechChallengeStr, "DialogueShowSpeechChallenge");
         atexit_atonexit(atexit_InterfaceStrings_QDialogueShowSpeechChallenge_DialogueShowSpeechChallengeStr);
     }
@@ -499,7 +499,7 @@ void* InterfaceStrings_QExamineMenu()
 {
     if ((S25_InterfaceStrings & 1) == 0)
     {
-        S25_InterfaceStrings = S25_InterfaceStrings | 1;
+        S25_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ExamineMenuStr, "ExamineMenu");
         atexit_atonexit(atexit_InterfaceStrings_QExamineMenu_ExamineMenuStr);
     }
@@ -519,7 +519,7 @@ void* InterfaceStrings_QExamineMenuItem3D()
 {
     if ((S26_InterfaceStrings & 1) == 0)
     {
-        S26_InterfaceStrings = S26_InterfaceStrings | 1;
+        S26_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ExamineMenuItem3DStr, "ExamineMenuItem3D");
         atexit_atonexit(atexit_InterfaceStrings_QExamineMenuItem3D_ExamineMenuItem3DStr);
     }
@@ -539,7 +539,7 @@ void* InterfaceStrings_QFaderMenu()
 {
     if ((S27_InterfaceStrings & 1) == 0)
     {
-        S27_InterfaceStrings = S27_InterfaceStrings | 1;
+        S27_InterfaceStrings |= 1;
         BSFixedString_ctor_char(FaderMenuStr, "FaderMenu");
         atexit_atonexit(atexit_InterfaceStrings_QFaderMenu_FaderMenuStr);
     }
@@ -581,7 +581,7 @@ void* InterfaceStrings_QFlatScreenModel()
 {
     if ((S29_InterfaceStrings & 1) == 0)
     {
-        S29_InterfaceStrings = S29_InterfaceStrings | 1;
+        S29_InterfaceStrings |= 1;
         BSFixedString_ctor_char(FlatScreenModelStr, "FlatScreenModel");
         atexit_atonexit(atexit_InterfaceStrings_QFlatScreenModel_FlatScreenModelStr);
     }
@@ -601,7 +601,7 @@ void* InterfaceStrings_QFloatingQuestMarkers()
 {
     if ((S30_InterfaceStrings & 1) == 0)
     {
-        S30_InterfaceStrings = S30_InterfaceStrings | 1;
+        S30_InterfaceStrings |= 1;
         BSFixedString_ctor_char(FloatingQuestMarkersStr, "FloatingQuestMarkers");
         atexit_atonexit(atexit_InterfaceStrings_QFloatingQuestMarkers_FloatingQuestMarkersStr);
     }
@@ -621,7 +621,7 @@ void* InterfaceStrings_QGenericMenu()
 {
     if ((S31_InterfaceStrings & 1) == 0)
     {
-        S31_InterfaceStrings = S31_InterfaceStrings | 1;
+        S31_InterfaceStrings |= 1;
         BSFixedString_ctor_char(GenericMenuStr, "GenericMenu");
         atexit_atonexit(atexit_InterfaceStrings_QGenericMenu_GenericMenuStr);
     }
@@ -641,7 +641,7 @@ void* InterfaceStrings_QGraphWidget()
 {
     if ((S32_InterfaceStrings & 1) == 0)
     {
-        S32_InterfaceStrings = S32_InterfaceStrings | 1;
+        S32_InterfaceStrings |= 1;
         BSFixedString_ctor_char(GraphWidgetStr, "GraphWidget");
         atexit_atonexit(atexit_InterfaceStrings_QGraphWidget_GraphWidgetStr);
     }
@@ -686,7 +686,7 @@ void* InterfaceStrings_QHUDScreenModel()
 {
     if ((S35_InterfaceStrings & 1) == 0)
     {
-        S35_InterfaceStrings = S35_InterfaceStrings | 1;
+        S35_InterfaceStrings |= 1;
         BSFixedString_ctor_char(HUDScreenModelStr, "HUDScreenModel");
         atexit_atonexit(atexit_InterfaceStrings_QHUDScreenModel_HUDScreenModelStr);
     }
@@ -706,7 +706,7 @@ void* InterfaceStrings_QHUDMenu()
 {
     if ((S34_InterfaceStrings & 1) == 0)
     {
-        S34_InterfaceStrings = S34_InterfaceStrings | 1;
+        S34_InterfaceStrings |= 1;
         BSFixedString_ctor_char(HUDMenuStr, "HUDMenu");
         atexit_atonexit(atexit_InterfaceStrings_QHUDMenu_HUDMenuStr);
     }
@@ -726,7 +726,7 @@ void* InterfaceStrings_QInventoryMenu()
 {
     if ((S36_InterfaceStrings & 1) == 0)
     {
-        S36_InterfaceStrings = S36_InterfaceStrings | 1;
+        S36_InterfaceStrings |= 1;
         BSFixedString_ctor_char(InventoryMenuStr, "InventoryMenu");
         atexit_atonexit(atexit_InterfaceStrings_QInventoryMenu_InventoryMenuStr);
     }
@@ -767,7 +767,7 @@ void* InterfaceStrings_QKinectMenu()
 {
     if ((S38_InterfaceStrings & 1) == 0)
     {
-        S38_InterfaceStrings = S38_InterfaceStrings | 1;
+        S38_InterfaceStrings |= 1;
         BSFixedString_ctor_char(KinectMenuStr, "KinectMenu");
         atexit_atonexit(atexit_InterfaceStrings_QKinectMenu_KinectMenuStr);
     }
@@ -787,7 +787,7 @@ void* InterfaceStrings_QLevelUpMenu()
 {
     if ((S39_InterfaceStrings & 1) == 0)
     {
-        S39_InterfaceStrings = S39_InterfaceStrings | 1;
+        S39_InterfaceStrings |= 1;
         BSFixedString_ctor_char(LevelUpMenuStr, "LevelUpMenu");
         atexit_atonexit(atexit_InterfaceStrings_QLevelUpMenu_LevelUpMenuStr);
     }
@@ -807,7 +807,7 @@ void* InterfaceStrings_QLoadingMenu()
 {
     if ((S40_InterfaceStrings & 1) == 0)
     {
-        S40_InterfaceStrings = S40_InterfaceStrings | 1;
+        S40_InterfaceStrings |= 1;
         BSFixedString_ctor_char(LoadingMenuStr, "LoadingMenu");
         atexit_atonexit(atexit_InterfaceStrings_QLoadingMenu_LoadingMenuStr);
     }
@@ -827,7 +827,7 @@ void* InterfaceStrings_QLoadingMenuFadeIn()
 {
     if ((S41_InterfaceStrings & 1) == 0)
     {
-        S41_InterfaceStrings = S41_InterfaceStrings | 1;
+        S41_InterfaceStrings |= 1;
         BSFixedString_ctor_char(LoadingMenuFadeInStr, "LoadingMenuFadeIn");
         atexit_atonexit(atexit_InterfaceStrings_QLoadingMenuFadeIn_LoadingMenuFadeInStr);
     }
@@ -847,7 +847,7 @@ void* InterfaceStrings_QLoadingMenuNewLocation()
 {
     if ((S42_InterfaceStrings & 1) == 0)
     {
-        S42_InterfaceStrings = S42_InterfaceStrings | 1;
+        S42_InterfaceStrings |= 1;
         BSFixedString_ctor_char(LoadingMenuNewLocationStr, "LoadingMenuNewLocation");
         atexit_atonexit(atexit_InterfaceStrings_QLoadingMenuNewLocation_LoadingMenuNewLocationStr);
     }
@@ -888,7 +888,7 @@ void* InterfaceStrings_QLockpickingMenu3D()
 {
     if ((S44_InterfaceStrings & 1) == 0)
     {
-        S44_InterfaceStrings = S44_InterfaceStrings | 1;
+        S44_InterfaceStrings |= 1;
         BSFixedString_ctor_char(LockpickingMenu3DStr, "LockpickingMenu3D");
         atexit_atonexit(atexit_InterfaceStrings_QLockpickingMenu3D_LockpickingMenu3DStr);
     }
@@ -908,7 +908,7 @@ void* InterfaceStrings_QLooksMenu()
 {
     if ((S45_InterfaceStrings & 1) == 0)
     {
-        S45_InterfaceStrings = S45_InterfaceStrings | 1;
+        S45_InterfaceStrings |= 1;
         BSFixedString_ctor_char(LooksMenuStr, "LooksMenu");
         atexit_atonexit(atexit_InterfaceStrings_QLooksMenu_LooksMenuStr);
     }
@@ -928,7 +928,7 @@ void* InterfaceStrings_QMagicMenu()
 {
     if ((S46_InterfaceStrings & 1) == 0)
     {
-        S46_InterfaceStrings = S46_InterfaceStrings | 1;
+        S46_InterfaceStrings |= 1;
         BSFixedString_ctor_char(MagicMenuStr, "MagicMenu");
         atexit_atonexit(atexit_InterfaceStrings_QMagicMenu_MagicMenuStr);
     }
@@ -948,7 +948,7 @@ void* InterfaceStrings_QMainMenu()
 {
     if ((S47_InterfaceStrings & 1) == 0)
     {
-        S47_InterfaceStrings = S47_InterfaceStrings | 1;
+        S47_InterfaceStrings |= 1;
         BSFixedString_ctor_char(MainMenuStr, "MainMenu");
         atexit_atonexit(atexit_InterfaceStrings_QMainMenu_MainMenuStr);
     }
@@ -968,7 +968,7 @@ void* InterfaceStrings_QMapMenu()
 {
     if ((S48_InterfaceStrings & 1) == 0)
     {
-        S48_InterfaceStrings = S48_InterfaceStrings | 1;
+        S48_InterfaceStrings |= 1;
         BSFixedString_ctor_char(MapMenuStr, "MapMenu");
         atexit_atonexit(atexit_InterfaceStrings_QMapMenu_MapMenuStr);
     }
@@ -988,7 +988,7 @@ void* InterfaceStrings_QMenuTextureDegradeEvent()
 {
     if ((S49_InterfaceStrings & 1) == 0)
     {
-        S49_InterfaceStrings = S49_InterfaceStrings | 1;
+        S49_InterfaceStrings |= 1;
         BSFixedString_ctor_char(MenuTextureDegradeEventStr, "MenuTextureDegradeEvent");
         atexit_atonexit(atexit_InterfaceStrings_QMenuTextureDegradeEvent_MenuTextureDegradeEventStr);
     }
@@ -1008,7 +1008,7 @@ void* InterfaceStrings_QMessageBoxMenu()
 {
     if ((S50_InterfaceStrings & 1) == 0)
     {
-        S50_InterfaceStrings = S50_InterfaceStrings | 1;
+        S50_InterfaceStrings |= 1;
         BSFixedString_ctor_char(MessageBoxMenuStr, "MessageBoxMenu");
         atexit_atonexit(atexit_InterfaceStrings_QMessageBoxMenu_MessageBoxMenuStr);
     }
@@ -1028,7 +1028,7 @@ void* InterfaceStrings_QMultiActivateMenu()
 {
     if ((S51_InterfaceStrings & 1) == 0)
     {
-        S51_InterfaceStrings = S51_InterfaceStrings | 1;
+        S51_InterfaceStrings |= 1;
         BSFixedString_ctor_char(MultiActivateMenuStr, "MultiActivateMenu");
         atexit_atonexit(atexit_InterfaceStrings_QMultiActivateMenu_MultiActivateMenuStr);
     }
@@ -1048,7 +1048,7 @@ void* InterfaceStrings_QNoMenu()
 {
     if ((S52_InterfaceStrings & 1) == 0)
     {
-        S52_InterfaceStrings = S52_InterfaceStrings | 1;
+        S52_InterfaceStrings |= 1;
         BSFixedString_ctor_char(NoMenuStr, "NoMenu");
         atexit_atonexit(atexit_InterfaceStrings_QNoMenu_NoMenuStr);
     }
@@ -1068,7 +1068,7 @@ void* InterfaceStrings_QOnPipboyOpening()
 {
     if ((S53_InterfaceStrings & 1) == 0)
     {
-        S53_InterfaceStrings = S53_InterfaceStrings | 1;
+        S53_InterfaceStrings |= 1;
         BSFixedString_ctor_char(OnPipboyOpeningStr, "OnPipboyOpening");
         atexit_atonexit(atexit_InterfaceStrings_QOnPipboyOpening_OnPipboyOpeningStr);
     }
@@ -1088,7 +1088,7 @@ void* InterfaceStrings_QPauseMenu()
 {
     if ((S54_InterfaceStrings & 1) == 0)
     {
-        S54_InterfaceStrings = S54_InterfaceStrings | 1;
+        S54_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PauseMenuStr, "PauseMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPauseMenu_PauseMenuStr);
     }
@@ -1108,7 +1108,7 @@ void* InterfaceStrings_QPauseMenuBackOutFromLoadGame()
 {
     if ((S55_InterfaceStrings & 1) == 0)
     {
-        S55_InterfaceStrings = S55_InterfaceStrings | 1;
+        S55_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PauseMenuBackOutFromLoadGameStr, "PauseMenuBackOutFromLoadGame");
         atexit_atonexit(atexit_InterfaceStrings_QPauseMenuBackOutFromLoadGame_PauseMenuBackOutFromLoadGameStr);
     }
@@ -1128,7 +1128,7 @@ void* InterfaceStrings_QPipboyHolotapeMenu()
 {
     if ((S56_InterfaceStrings & 1) == 0)
     {
-        S56_InterfaceStrings = S56_InterfaceStrings | 1;
+        S56_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PipboyHolotapeMenuStr, "PipboyHolotapeMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPipboyHolotapeMenu_PipboyHolotapeMenuStr);
     }
@@ -1148,7 +1148,7 @@ void* InterfaceStrings_QPipboyMenu()
 {
     if ((S57_InterfaceStrings & 1) == 0)
     {
-        S57_InterfaceStrings = S57_InterfaceStrings | 1;
+        S57_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PipboyMenuStr, "PipboyMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPipboyMenu_PipboyMenuStr);
     }
@@ -1168,7 +1168,7 @@ void* InterfaceStrings_QPipboyOpeningSequenceMenu()
 {
     if ((S58_InterfaceStrings & 1) == 0)
     {
-        S58_InterfaceStrings = S58_InterfaceStrings | 1;
+        S58_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PipboyOpeningSequenceMenuStr, "PipboyOpeningSequenceMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPipboyOpeningSequenceMenu_PipboyOpeningSequenceMenuStr);
     }
@@ -1188,7 +1188,7 @@ void* InterfaceStrings_QPlayBinkMenu()
 {
     if ((S59_InterfaceStrings & 1) == 0)
     {
-        S59_InterfaceStrings = S59_InterfaceStrings | 1;
+        S59_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PlayBinkMenuStr, "PlayBinkMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPlayBinkMenu_PlayBinkMenuStr);
     }
@@ -1208,7 +1208,7 @@ void* InterfaceStrings_QPowerArmorHUDMenu()
 {
     if ((S60_InterfaceStrings & 1) == 0)
     {
-        S60_InterfaceStrings = S60_InterfaceStrings | 1;
+        S60_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PowerArmorHUDMenuStr, "PowerArmorHUDMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPowerArmorHUDMenu_PowerArmorHUDMenuStr);
     }
@@ -1228,7 +1228,7 @@ void* InterfaceStrings_QPowerArmorModMenu()
 {
     if ((S61_InterfaceStrings & 1) == 0)
     {
-        S61_InterfaceStrings = S61_InterfaceStrings | 1;
+        S61_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PowerArmorModMenuStr, "PowerArmorModMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPowerArmorModMenu_PowerArmorModMenuStr);
     }
@@ -1268,7 +1268,7 @@ void* InterfaceStrings_QPreviousSelect()
 {
     if ((S63_InterfaceStrings & 1) == 0)
     {
-        S63_InterfaceStrings = S63_InterfaceStrings | 1;
+        S63_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PreviousSelectStr, "PreviousSelect");
         atexit_atonexit(atexit_InterfaceStrings_QPreviousSelect_PreviousSelectStr);
     }
@@ -1288,7 +1288,7 @@ void* InterfaceStrings_QPromptMenu()
 {
     if ((S64_InterfaceStrings & 1) == 0)
     {
-        S64_InterfaceStrings = S64_InterfaceStrings | 1;
+        S64_InterfaceStrings |= 1;
         BSFixedString_ctor_char(PromptMenuStr, "PromptMenu");
         atexit_atonexit(atexit_InterfaceStrings_QPromptMenu_PromptMenuStr);
     }
@@ -1308,7 +1308,7 @@ void* InterfaceStrings_QQuantityData()
 {
     if ((S65_InterfaceStrings & 1) == 0)
     {
-        S65_InterfaceStrings = S65_InterfaceStrings | 1;
+        S65_InterfaceStrings |= 1;
         BSFixedString_ctor_char(QuantityDataStr, "QuantityData");
         atexit_atonexit(atexit_InterfaceStrings_QQuantityData_QuantityDataStr);
     }
@@ -1328,7 +1328,7 @@ void* InterfaceStrings_QQuantityMenu()
 {
     if ((S66_InterfaceStrings & 1) == 0)
     {
-        S66_InterfaceStrings = S66_InterfaceStrings | 1;
+        S66_InterfaceStrings |= 1;
         BSFixedString_ctor_char(QuantityMenuStr, "QuantityMenu");
         atexit_atonexit(atexit_InterfaceStrings_QQuantityMenu_QuantityMenuStr);
     }
@@ -1348,7 +1348,7 @@ void* InterfaceStrings_QRaceSexMenu()
 {
     if ((S67_InterfaceStrings & 1) == 0)
     {
-        S67_InterfaceStrings = S67_InterfaceStrings | 1;
+        S67_InterfaceStrings |= 1;
         BSFixedString_ctor_char(RaceSexMenuStr, "RaceSexMenu");
         atexit_atonexit(atexit_InterfaceStrings_QRaceSexMenu_RaceSexMenuStr);
     }
@@ -1368,7 +1368,7 @@ void* InterfaceStrings_QRefreshMenu()
 {
     if ((S68_InterfaceStrings & 1) == 0)
     {
-        S68_InterfaceStrings = S68_InterfaceStrings | 1;
+        S68_InterfaceStrings |= 1;
         BSFixedString_ctor_char(RefreshMenuStr, "RefreshMenu");
         atexit_atonexit(atexit_InterfaceStrings_QRefreshMenu_RefreshMenuStr);
     }
@@ -1388,7 +1388,7 @@ void* InterfaceStrings_QScopeMenu()
 {
     if ((S69_InterfaceStrings & 1) == 0)
     {
-        S69_InterfaceStrings = S69_InterfaceStrings | 1;
+        S69_InterfaceStrings |= 1;
         BSFixedString_ctor_char(ScopeMenuStr, "ScopeMenu");
         atexit_atonexit(atexit_InterfaceStrings_QScopeMenu_ScopeMenuStr);
     }
@@ -1429,7 +1429,7 @@ void* InterfaceStrings_QSitWaitMenu()
 {
     if ((S71_InterfaceStrings & 1) == 0)
     {
-        S71_InterfaceStrings = S71_InterfaceStrings | 1;
+        S71_InterfaceStrings |= 1;
         BSFixedString_ctor_char(SitWaitMenuStr, "SitWaitMenu");
         atexit_atonexit(atexit_InterfaceStrings_QSitWaitMenu_SitWaitMenuStr);
     }
@@ -1449,7 +1449,7 @@ void* InterfaceStrings_QSleepWaitMenu()
 {
     if ((S72_InterfaceStrings & 1) == 0)
     {
-        S72_InterfaceStrings = S72_InterfaceStrings | 1;
+        S72_InterfaceStrings |= 1;
         BSFixedString_ctor_char(SleepWaitMenuStr, "SleepWaitMenu");
         atexit_atonexit(atexit_InterfaceStrings_QSleepWaitMenu_SleepWaitMenuStr);
     }
@@ -1468,7 +1468,7 @@ void* InterfaceStrings_QSoundMenuCancel()
 {
     if ((S73_InterfaceStrings & 1) == 0)
     {
-        S73_InterfaceStrings = S73_InterfaceStrings | 1;
+        S73_InterfaceStrings |= 1;
         BSFixedString_ctor_char(SoundMenuCancelStr, "SoundMenuCancel");
         atexit_atonexit(atexit_InterfaceStrings_QSoundMenuCancel_SoundMenuCancelStr);
     }
@@ -1487,7 +1487,7 @@ void* InterfaceStrings_QSoundMenuOK()
 {
     if ((S74_InterfaceStrings & 1) == 0)
     {
-        S74_InterfaceStrings = S74_InterfaceStrings | 1;
+        S74_InterfaceStrings |= 1;
         BSFixedString_ctor_char(SoundMenuOKStr, "SoundMenuOK");
         atexit_atonexit(atexit_InterfaceStrings_QSoundMenuOK_SoundMenuOKStr);
     }
@@ -1507,7 +1507,7 @@ void* InterfaceStrings_QSPECIALMenu()
 {
     if ((S75_InterfaceStrings & 1) == 0)
     {
-        S75_InterfaceStrings = S75_InterfaceStrings | 1;
+        S75_InterfaceStrings |= 1;
         BSFixedString_ctor_char(SPECIALMenuStr, "SPECIALMenu");
         atexit_atonexit(atexit_InterfaceStrings_QSPECIALMenu_SPECIALMenuStr);
     }
@@ -1527,7 +1527,7 @@ void* InterfaceStrings_QStatsMenu()
 {
     if ((S76_InterfaceStrings & 1) == 0)
     {
-        S76_InterfaceStrings = S76_InterfaceStrings | 1;
+        S76_InterfaceStrings |= 1;
         BSFixedString_ctor_char(StatsMenuStr, "StatsMenu");
         atexit_atonexit(atexit_InterfaceStrings_QStatsMenu_StatsMenuStr);
     }
@@ -1547,7 +1547,7 @@ void* InterfaceStrings_QStreamingInstallMenu()
 {
     if ((S77_InterfaceStrings & 1) == 0)
     {
-        S77_InterfaceStrings = S77_InterfaceStrings | 1;
+        S77_InterfaceStrings |= 1;
         BSFixedString_ctor_char(StreamingInstallMenuStr, "StreamingInstallMenu");
         atexit_atonexit(atexit_InterfaceStrings_QStreamingInstallMenu_StreamingInstallMenuStr);
     }
@@ -1567,7 +1567,7 @@ void* InterfaceStrings_QTerminalHolotapeMenu()
 {
     if ((S78_InterfaceStrings & 1) == 0)
     {
-        S78_InterfaceStrings = S78_InterfaceStrings | 1;
+        S78_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TerminalHolotapeMenuStr, "TerminalHolotapeMenu");
         atexit_atonexit(atexit_InterfaceStrings_QTerminalHolotapeMenu_TerminalHolotapeMenuStr);
     }
@@ -1587,7 +1587,7 @@ void* InterfaceStrings_QTerminalMenu()
 {
     if ((S79_InterfaceStrings & 1) == 0)
     {
-        S79_InterfaceStrings = S79_InterfaceStrings | 1;
+        S79_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TerminalMenuStr, "TerminalMenu");
         atexit_atonexit(atexit_InterfaceStrings_QTerminalMenu_TerminalMenuStr);
     }
@@ -1607,7 +1607,7 @@ void* InterfaceStrings_QTerminalRenderOverride()
 {
     if ((S80_InterfaceStrings & 1) == 0)
     {
-        S80_InterfaceStrings = S80_InterfaceStrings | 1;
+        S80_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TerminalRenderOverrideStr, "TerminalRenderOverride");
         atexit_atonexit(atexit_InterfaceStrings_QTerminalRenderOverride_TerminalRenderOverrideStr);
     }
@@ -1627,7 +1627,7 @@ void* InterfaceStrings_QTextureWidget()
 {
     if ((S81_InterfaceStrings & 1) == 0)
     {
-        S81_InterfaceStrings = S81_InterfaceStrings | 1;
+        S81_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TextureWidgetStr, "TextureWidget");
         atexit_atonexit(atexit_InterfaceStrings_QTextureWidget_TextureWidgetStr);
     }
@@ -1647,7 +1647,7 @@ void* InterfaceStrings_QTextWidget()
 {
     if ((S82_InterfaceStrings & 1) == 0)
     {
-        S82_InterfaceStrings = S82_InterfaceStrings | 1;
+        S82_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TextWidgetStr, "TextWidget");
         atexit_atonexit(atexit_InterfaceStrings_QTextWidget_TextWidgetStr);
     }
@@ -1667,7 +1667,7 @@ void* InterfaceStrings_QTitleSequenceMenu()
 {
     if ((S83_InterfaceStrings & 1) == 0)
     {
-        S83_InterfaceStrings = S83_InterfaceStrings | 1;
+        S83_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TitleSequenceMenuStr, "TitleSequenceMenu");
         atexit_atonexit(atexit_InterfaceStrings_QTitleSequenceMenu_TitleSequenceMenuStr);
     }
@@ -1687,7 +1687,7 @@ void* InterfaceStrings_QTopMenu()
 {
     if ((S84_InterfaceStrings & 1) == 0)
     {
-        S84_InterfaceStrings = S84_InterfaceStrings | 1;
+        S84_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TopMenuStr, "TopMenu");
         atexit_atonexit(atexit_InterfaceStrings_QTopMenu_TopMenuStr);
     }
@@ -1728,7 +1728,7 @@ void* InterfaceStrings_QTweenMenu()
 {
     if ((S86_InterfaceStrings & 1) == 0)
     {
-        S86_InterfaceStrings = S86_InterfaceStrings | 1;
+        S86_InterfaceStrings |= 1;
         BSFixedString_ctor_char(TweenMenuStr, "TweenMenu");
         atexit_atonexit(atexit_InterfaceStrings_QTweenMenu_TweenMenuStr);
     }
@@ -1748,7 +1748,7 @@ void* InterfaceStrings_QVATSMenu()
 {
     if ((S87_InterfaceStrings & 1) == 0)
     {
-        S87_InterfaceStrings = S87_InterfaceStrings | 1;
+        S87_InterfaceStrings |= 1;
         BSFixedString_ctor_char(VATSMenuStr, "VATSMenu");
         atexit_atonexit(atexit_InterfaceStrings_QVATSMenu_VATSMenuStr);
     }
@@ -1768,7 +1768,7 @@ void* InterfaceStrings_QVertibirdMenu()
 {
     if ((S88_InterfaceStrings & 1) == 0)
     {
-        S88_InterfaceStrings = S88_InterfaceStrings | 1;
+        S88_InterfaceStrings |= 1;
         BSFixedString_ctor_char(VertibirdMenuStr, "VertibirdMenu");
         atexit_atonexit(atexit_InterfaceStrings_QVertibirdMenu_VertibirdMenuStr);
     }
@@ -1788,7 +1788,7 @@ void* InterfaceStrings_QVignetteMenu()
 {
     if ((S89_InterfaceStrings & 1) == 0)
     {
-        S89_InterfaceStrings = S89_InterfaceStrings | 1;
+        S89_InterfaceStrings |= 1;
         BSFixedString_ctor_char(VignetteMenuStr, "VignetteMenu");
         atexit_atonexit(atexit_InterfaceStrings_QVignetteMenu_VignetteMenuStr);
     }
@@ -1829,7 +1829,7 @@ void* InterfaceStrings_QWorkshop_CaravanMenu()
 {
     if ((S91_InterfaceStrings & 1) == 0)
     {
-        S91_InterfaceStrings = S91_InterfaceStrings | 1;
+        S91_InterfaceStrings |= 1;
         BSFixedString_ctor_char(Workshop_CaravanMenuStr, "Workshop_CaravanMenu");
         atexit_atonexit(atexit_InterfaceStrings_QWorkshop_CaravanMenu_Workshop_CaravanMenuStr);
     }
@@ -1849,7 +1849,7 @@ void* InterfaceStrings_QWorkshopMenu()
 {
     if ((S92_InterfaceStrings & 1) == 0)
     {
-        S92_InterfaceStrings = S92_InterfaceStrings | 1;
+        S92_InterfaceStrings |= 1;
         BSFixedString_ctor_char(WorkshopMenuStr, "WorkshopMenu");
         atexit_atonexit(atexit_InterfaceStrings_QWorkshopMenu_WorkshopMenuStr);
     }
@@ -1869,7 +1869,7 @@ void* InterfaceStrings_QBackgroundScreenModel()
 {
     if ((S93_InterfaceStrings & 1) == 0)
     {
-        S93_InterfaceStrings = S93_InterfaceStrings | 1;
+        S93_InterfaceStrings |= 1;
         BSFixedString_ctor_char(BackgroundScreenModelStr, "BackgroundScreenModel");
         atexit_atonexit(atexit_InterfaceStrings_QBackgroundScreenModel_BackgroundScreenModelStr);
     }

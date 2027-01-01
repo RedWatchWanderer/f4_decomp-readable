@@ -315,7 +315,7 @@ struct hclCollidable {
                 oldValue = static_cast<long>(refWord.raw);
                 RefWord word;
                 word.raw = static_cast<uint32_t>(oldValue);
-                word.bits.referenceCount = word.bits.referenceCount - 1;
+                --word.bits.referenceCount;
                 newValue = static_cast<long>(word.raw);
             } while (_InterlockedCompareExchange(&refWord.raw, newValue, oldValue) != oldValue);
             if (static_cast<uint16_t>(newValue) == 0) {
@@ -477,8 +477,8 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
         {
             hclWorldListener* sub = (hclWorldListener*)(*(void**)((uint8_t*)m_worldListeners_m_data + (uint64_t)(intptr_t)offset));
             sub->preSimulationCallback(this, timestep);
-            offset = offset + 8;
-            i = i + 1;
+            offset += 8;
+            ++i;
         } while (i < m_worldListeners_m_size);
     }
     Object* result5 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
@@ -785,7 +785,6 @@ void hclWorld_addClothJobs();
 void hclWorld_startStepMultiThreaded(void)
 {
     hclWorld_addClothJobs();
-    return;
 }
 
 // @f4 0x141dcfd80  Havok/cloth/cloth/world/hclWorld.cpp:511
@@ -794,7 +793,6 @@ void hclWorld_firePostSimulateCallback();
 void hclWorld_finishStepMultiThreaded(void)
 {
     hclWorld_firePostSimulateCallback();
-    return;
 }
 
 // @f4 0x141dcfd90  Havok/cloth/cloth/world/hclWorld.cpp:221
@@ -1172,7 +1170,7 @@ void hclWorld_returnBuffer(SubscriberList* list, void* target)
             }
             ++i;
             ++index;
-            entry = entry + 1;
+            ++entry;
         } while (i < count);
     }
     LeaveCriticalSection(&list->m_buffersCriticalSection);
@@ -1888,7 +1886,7 @@ template int hkArrayBase<hclCollidable const*>::getCapacity() const;
 // @f4 0x141dd19f0  Havok/cloth/cloth/cloth/hclClothData.inl:11
 // src: PDB 1.10.155 name hclClothData::getName; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t hclClothData_getName(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
+    return fields[2] & 0xfffffffffffffffe;
 }
 
 // @f4 0x141dd1a00  Havok/common/base/container/array/hkarray.inl:41

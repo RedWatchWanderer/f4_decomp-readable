@@ -15,19 +15,10 @@
 
 // @f4 0x14288aba0  bsshader/BSCubeMapCamera.cpp:31
 namespace ns_BSCubeMapCamera_ctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned int, bool);
 extern void BSTArrayHeapAllocator_ctor(void *self);
 extern void BSTArrayBase_ctor(void *self);
 extern unsigned char *NiFrustum_ctor(unsigned char *self, unsigned char value);
 
-inline MemoryManager *getMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  return &MemoryManager_Instance_cbuffer;
-}
 class NiRefObject {
 public:
   virtual ~NiRefObject();
@@ -40,7 +31,7 @@ public:
   }
   void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
   static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct NiColorA {
@@ -67,7 +58,7 @@ public:
   NiFrustum m_kViewFrustum;
   char pad2[0x1a0 - 0x160 - sizeof(NiFrustum)];
   static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
 };
 class BSCubeMapCamera : public NiCamera {

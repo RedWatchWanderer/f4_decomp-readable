@@ -9,8 +9,6 @@
 namespace ns_NiStaticDataManager_Shutdown {
 extern "C" void NiSystemSDM_Shutdown();
 extern "C" void NiInitOptions_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 extern "C" uint32_t NiStaticDataManager_ms_uiNumLibraries;
 extern "C" void* NiStaticDataManager_ms_pfnRootShutdownFunction;
@@ -18,8 +16,6 @@ extern "C" uint8_t NiStaticDataManager_ms_bAutoCreatedInitOptions;
 class NiInitOptions;
 extern "C" NiInitOptions* NiStaticDataManager_ms_pkInitOptions;
 extern "C" uint8_t NiStaticDataManager_ms_bInitialized;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* NiStaticDataManager_ms_apfnShutdownFunctions[];
 
 extern "C" void NiStaticDataManager_Shutdown()
@@ -36,10 +32,7 @@ extern "C" void NiStaticDataManager_Shutdown()
         void* ptr = NiStaticDataManager_ms_pkInitOptions;
         if (ptr != nullptr) {
             NiInitOptions_dtor(ptr);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
     NiStaticDataManager_ms_bInitialized = 0;
@@ -117,10 +110,6 @@ void NiStaticDataManager::RemoveLibrary(InitFunction pfnInit, ShutdownFunction p
 
 // @f4 0x141b3fd10
 namespace ns_NiInitOptions_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiInitOptions_dtor(void*, int);
 
 void* NiInitOptions_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -128,11 +117,7 @@ void* NiInitOptions_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiInitOptions_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

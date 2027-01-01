@@ -16,10 +16,6 @@ private:
     const char* data;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* buffer, unsigned* fence);
-
 template <class T>
 class BSTThreadScrapSTLAllocator {
 public:
@@ -42,21 +38,14 @@ public:
     BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator<U>&) {}
 
 private:
-    static ScrapHeap* GetScrapHeap() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager* manager = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-        return manager->GetThreadScrapHeap();
-    }
 
 public:
     pointer allocate(size_type count) {
-        return static_cast<pointer>(GetScrapHeap()->Allocate(count * sizeof(T), __alignof(T)));
+        return static_cast<pointer>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(count * sizeof(T), __alignof(T)));
     }
 
     void deallocate(pointer memory, size_type) {
-        GetScrapHeap()->Deallocate(memory);
+        MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(memory);
     }
 
     void destroy(pointer value) {

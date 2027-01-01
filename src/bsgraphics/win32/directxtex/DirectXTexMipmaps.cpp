@@ -1470,12 +1470,6 @@ HRESULT _GenerateMipMapsUsingWIC( const Image& baseImage, DWORD filter, size_t l
 
 // @f4 0x141d52d40  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:538
 namespace ns_DirectX_Generate3DMipsPointFilter {
-class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 namespace DirectX {
 struct Image {
   size_t width, height;
@@ -1494,9 +1488,7 @@ extern bool _StoreScanline(void *, size_t, int, const __m128 *, size_t);
 struct ScanlineDeleter {
   void operator()(__m128 *ptr) const {
     if (ptr) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), ptr,
+      MemoryManager::Instance().Deallocate(ptr,
                     true);
     }
   }
@@ -1507,15 +1499,12 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
   if (!depth || !mipChain._image)
     return 0x80070057L;
   size_t width = mipChain.width, height = mipChain.height;
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   std::unique_ptr<__m128, ScanlineDeleter> scanline(static_cast<__m128 *>(
-      MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                    width * 2 * sizeof(__m128), 16, true)));
+      MemoryManager::Instance().Allocate(width * 2 * sizeof(__m128), 16, true)));
   if (!scanline)
     return 0x8007000eL;
   __m128 *target = scanline.get();
-  __m128 *source = target + width;
+  __m128 *row = target + width;
   for (size_t level = 1; level < levels; ++level) {
     if (depth > 1) {
       for (size_t slice = 0; slice < depth; slice += 2) {
@@ -1528,12 +1517,12 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
         size_t pitch = src->rowPitch;
         size_t nheight = height >> 1;
         for (size_t y = 0; y < nheight; ++y) {
-          if (!_LoadScanline(source, width, in, pitch, src->format))
+          if (!_LoadScanline(row, width, in, pitch, src->format))
             return 0x80004005L;
           in += pitch * 2;
           size_t nwidth = width >> 1;
           for (size_t x = 0; x < nwidth; ++x)
-            target[x] = source[x * 2];
+            target[x] = row[x * 2];
           if (!_StoreScanline(out, dst->rowPitch, dst->format, target, nwidth))
             return 0x80004005L;
           out += dst->rowPitch;
@@ -1549,12 +1538,12 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
       size_t pitch = src->rowPitch;
       size_t nheight = height >> 1;
       for (size_t y = 0; y < nheight; ++y) {
-        if (!_LoadScanline(source, width, in, pitch, src->format))
+        if (!_LoadScanline(row, width, in, pitch, src->format))
           return 0x80004005L;
         in += pitch * 2;
         size_t nwidth = width >> 1;
         for (size_t x = 0; x < nwidth; ++x)
-          target[x] = source[x * 2];
+          target[x] = row[x * 2];
         if (!_StoreScanline(out, dst->rowPitch, dst->format, target, nwidth))
           return 0x80004005L;
         out += dst->rowPitch;
@@ -1581,21 +1570,6 @@ enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
 extern const __m128 s_boxScale;
 extern const __m128 s_boxScale3D;
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager& GetSingleton()
-  {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-  }
-  void* Allocate(unsigned long long size, unsigned int align, bool aligned);
-  void Deallocate(void* p, bool aligned);
-protected:
-  static void UpdateInitState(char* mm, unsigned int* state);
-};
 
 namespace DirectX
 {
@@ -1648,7 +1622,7 @@ public:
     ~ScopedAlignedArrayXMVECTOR()
     {
         if (_Myptr)
-            MemoryManager::GetSingleton().Deallocate(_Myptr, true);
+            MemoryManager::Instance().Deallocate(_Myptr, true);
     }
 
     bool operator!() const { return (_Myptr == 0); }
@@ -1666,7 +1640,7 @@ long _Generate3DMipsBoxFilter(size_t depth, size_t levels, const ScratchImage& m
     size_t width = mipChain.GetMetadata().width;
     size_t height = mipChain.GetMetadata().height;
 
-    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(MemoryManager::GetSingleton().Allocate((sizeof(XMVECTOR) * width * 5), 16, true)));
+    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(MemoryManager::Instance().Allocate((sizeof(XMVECTOR) * width * 5), 16, true)));
     if (!scanline)
         return 0x8007000e;
 
@@ -1837,10 +1811,6 @@ namespace ns_std_Allocate_DirectX_Image {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Image {
     uint64_t width;  // 00
     uint64_t height;  // 08
@@ -1853,10 +1823,7 @@ struct Image {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 Image* std_Allocate_DirectX_Image(size_t _Count)
@@ -1911,12 +1878,7 @@ void ScopedObject_IWICPixelFormatInfo2_dtor(IUnknown** apObject)
 
 // @f4 0x141d53d20  VC/vector:899
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct std_vector_DirectX_Image {
     void* _Myfirst;
@@ -1931,10 +1893,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor(std_ve
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -1951,13 +1910,13 @@ struct std_vector_DirectX_Image {
     size_t std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t count) const;
 };
 size_t std_vector_DirectX_Image::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t _Count) const {
-    size_t cap = (size_t)(_Myend - _Myfirst);
+    size_t _Capacity = (size_t)(_Myend - _Myfirst);
     size_t maxSz = 0x555555555555555ULL;
-    cap = (maxSz - (cap >> 1) < cap) ? 0 : (cap + (cap >> 1));
-    if (cap < _Count) {
-        cap = _Count;
+    _Capacity = (maxSz - (_Capacity >> 1) < _Capacity) ? 0 : (_Capacity + (_Capacity >> 1));
+    if (_Capacity < _Count) {
+        _Capacity = _Count;
     }
-    return cap;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to
 
@@ -1983,19 +1942,12 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Orphan_range()
 
 // @f4 0x141d53eb0  VC/vector:1500
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
     struct _Container_base0 {
         __declspec(dllimport) void _Orphan_all();
     };
 }
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t flags, bool aligned);
-void MemoryManager_Deallocate(uint64_t* heap, void* memory, int flags);
 
 struct Image {
     uint64_t width;
@@ -2018,9 +1970,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_
     if (_Count != 0) {
         void* raw = 0;
         if (_Count <= 0x555555555555555ULL) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Image), 0, false);
+            raw = MemoryManager::Instance().Allocate(_Count * sizeof(Image), 0, false);
             buffer = static_cast<Image*>(raw);
         }
         if (!raw)
@@ -2038,18 +1988,16 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_
     }
 
     Image* oldBegin = vector->_Myfirst;
-    ptrdiff_t oldCount = vector->_Mylast - oldBegin;
+    ptrdiff_t _Size = vector->_Mylast - oldBegin;
 
     if (oldBegin) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldBegin, 0);
+        MemoryManager::Instance().Deallocate(oldBegin, false);
     }
 
     vector->_Orphan_all();
     vector->_Myfirst = buffer;
     vector->_Myend = buffer + _Count;
-    vector->_Mylast = buffer + oldCount;
+    vector->_Mylast = buffer + _Size;
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate
 
@@ -2092,12 +2040,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(std_vector_Dir
 
 // @f4 0x141d540c0  VC/vector:1535
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct std_vector_DirectX_Image {
     void* _Myfirst;
@@ -2112,10 +2055,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy(std_ve
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -2137,10 +2077,6 @@ namespace ns_std_Wrap_alloc_std_allocator_DirectX_Image_allocate {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Image {
     uint64_t width;  // 00
     uint64_t height;  // 08
@@ -2153,10 +2089,7 @@ struct Image {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -2182,10 +2115,6 @@ namespace ns_std_allocator_DirectX_Image_allocate {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Image {
     uint64_t width;  // 00
     uint64_t height;  // 08
@@ -2198,10 +2127,7 @@ struct Image {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -2222,37 +2148,17 @@ Image* Allocator::std_allocator_DirectX_Image_allocate(size_t _Count)
 }   // namespace ns_std_allocator_DirectX_Image_allocate
 
 // @f4 0x141d54290  VC/xmemory0:886
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_Wrap_alloc_std_allocator_DirectX_Image_deallocate(void*, void* block, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x141d542d0  VC/xmemory0:585
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_DirectX_Image_deallocate(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x141d54350  VC/vector:1184
@@ -2279,12 +2185,12 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(s
     Image* end = self->_Mylast;
     if (_Val < end && self->_Myfirst <= _Val) {
         int64_t diff = reinterpret_cast<int64_t>(_Val) - reinterpret_cast<int64_t>(self->_Myfirst);
-        int64_t idx = diff / 0x30;
+        int64_t _Idx = diff / 0x30;
         if (end == self->_Myend) {
             std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(self, 1);
         }
         Image* dst = self->_Mylast;
-        Image* src = self->_Myfirst + idx;
+        Image* src = self->_Myfirst + _Idx;
         if (dst != nullptr) {
             dst->width = src->width;
             dst->height = src->height;

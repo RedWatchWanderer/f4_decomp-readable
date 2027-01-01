@@ -47,6 +47,7 @@
 #include "enums/BSISoundCategoryUtils.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 class BSMultisound;
 class BSSoundInfo;
@@ -242,7 +243,7 @@ void DeferMessage(BSSoundMessage* arMsgToDefer) {
                         if (type == 0x12 && node->word4 == 0x18)
                             node->flags = (node->flags & 0x80000018) | 0x18;
                         else
-                            node->flags = node->flags & 0x80000000;
+                            node->flags &= 0x80000000;
                     }
                 }
                 node = node->pNext;
@@ -1506,9 +1507,9 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_SndCallbackEntry(HashTable* table, 
     HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             HashEntry* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -1544,9 +1545,9 @@ UintBSTSmartPointerAnonymous_namespace_CategoryChangeCrossfadeBSTSmartPointerInt
 {
     UintBSTSmartPointerAnonymous_namespace_CategoryChangeCrossfadeBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1582,9 +1583,9 @@ UintBSTSmartPointerAnonymous_namespace_SyncedSeekInfoBSTSmartPointerIntrusiveRef
 {
     UintBSTSmartPointerAnonymous_namespace_SyncedSeekInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1620,9 +1621,9 @@ UintBSTSmartPointerAnonymous_namespace_VolumeFadeDescBSTSmartPointerIntrusiveRef
 {
     UintBSTSmartPointerAnonymous_namespace_VolumeFadeDescBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1661,9 +1662,9 @@ BSISoundCategoryBSTSmartPointerAnonymous_namespace_CategoryFadeEntryBSTSmartPoin
 {
     BSISoundCategoryBSTSmartPointerAnonymous_namespace_CategoryFadeEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1703,9 +1704,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -1899,8 +1900,8 @@ struct vc0 {
 
 bool BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->DoGetUseSoSDelay();
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73
@@ -2109,10 +2110,10 @@ struct BSGameSound
 
 unsigned char BSGameSound::IsFinishedOneShot()
 {
-	if (((unsigned char)(uiSoundTypeFlags >> 4) & 1))
+	if ((unsigned char)(uiSoundTypeFlags >> 4) & 1)
 	{
 	unsigned int u982 = uiStateFlags;
-	if (((unsigned char)(u982 >> 8) & 1))
+	if ((unsigned char)(u982 >> 8) & 1)
 	{
 	if (!((unsigned char)(u982 >> 7) & 1))
 	{
@@ -2168,7 +2169,7 @@ uint32_t BSGameSound::BSGameSound_IsOneShot() const
 // @f4 0x141ae5510  bsaudio/BSGameSound.h:156
 // src: PDB 1.10.155 name BSGameSound::IsOpening; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t BSGameSound_IsOpening(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[38]) & 0x1;
+    return fields[38] & 0x1;
 }
 
 // @f4 0x141ae5520  bsaudio/BSGameSound.h:186
@@ -2664,7 +2665,7 @@ void* BSGameSound_QDebugIdentifier()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -4034,36 +4035,8 @@ void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray* sel
 
 // @f4 0x141ae8600  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
+class BSGameSound;
+template void BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x141ae8680  bscore/BSTScatterTable.h:1159
 class BSGameSound;
@@ -4151,35 +4124,8 @@ extern "C" void BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast(BSTList_BSGa
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast
 
 // @f4 0x141ae8870  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve
+class BSGameSound;
+template void* BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141ae8940  bsaudio/BSAudioManager.cpp:370
 struct Target
@@ -5134,34 +5080,34 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
 {
     uint64_t outputValue1;
     NiAVObject* value151 = self->spData.m_pObject;
-    if (!(value151 == 0)) {
+    if (value151 != 0) {
         outputValue1 = reinterpret_cast<uint64_t>(value151);
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
         NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value491 = outputValue1;
-        if (!(value491 == 0)) {
+        if (value491 != 0) {
             const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
-            if (!(atomicValue591 != 0)) {
+            if (atomicValue591 == 0) {
                 const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value491);
                 reinterpret_cast<DispatchInterface_44*>(value491)->DeleteThis();
             }
         }
     }
     NiAVObject* value711 = self->spData.m_pObject;
-    NiAVObject* value751 = arspIn->m_pObject;
-    if (value711 == value751) {
-        return reinterpret_cast<uint64_t>(value751);
+    NiAVObject* in = arspIn->m_pObject;
+    if (value711 == in) {
+        return reinterpret_cast<uint64_t>(in);
     } else {
-        if (!(value751 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value751)->value);
+        if (in != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(in)->value);
         }
-        self->spData.m_pObject = value751;
+        self->spData.m_pObject = in;
         if (value711 == 0) {
-            return reinterpret_cast<uint64_t>(value751);
+            return reinterpret_cast<uint64_t>(in);
         } else {
             const uint32_t atomicValue1011 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
             if (atomicValue1011 != 0) {
-                return reinterpret_cast<uint64_t>(value751);
+                return reinterpret_cast<uint64_t>(in);
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
                 const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
@@ -5515,60 +5461,11 @@ namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
 template void BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>::UnregisterSink(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*);
 
 // @f4 0x141aeb6f0  bscore/BSTObjectArena.h:555
-// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x141aeb760  bscore/BSTObjectArena.h:555
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+class BSGameSound;
+template BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142aeb2e0  bsaudio/BSAudioManager.cpp:724
 extern uint32_t CacheSpinLock_uiLockCount;

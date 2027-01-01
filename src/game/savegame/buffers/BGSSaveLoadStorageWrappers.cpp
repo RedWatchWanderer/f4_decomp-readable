@@ -111,15 +111,15 @@ struct Sub {
 
 extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* self)
 {
-    uint64_t rdi = 0;
+    uint64_t currentPositionAdjust = 0;
     if (self->UseStreamBuffer != 0) {
         Sub* p = static_cast<Sub*>(self->upStreamBuffer);
         if (p != nullptr) {
-            rdi = p->unk10 - p->unk08;
+            currentPositionAdjust = p->unk10 - p->unk08;
         }
     }
     uint32_t v = BGSSaveLoadFile_GetFilePosition(self->rFile);
-    return static_cast<uint64_t>(v - self->uiStartingFilePosition) + rdi;
+    return static_cast<uint64_t>(v - self->uiStartingFilePosition) + currentPositionAdjust;
 }
 }   // namespace ns_SaveStorageWrapper_GetPosition
 
@@ -261,7 +261,7 @@ unsigned int BGSSaveLoadFile_GetFilePosition(unsigned __int64);
 unsigned int LoadStorageWrapper_GetPosition(const LoadStorageWrapper* apThis)
 {
 	unsigned int u202 = BGSSaveLoadFile_GetFilePosition(apThis->rFile);
-	return (unsigned int)u202 - apThis->uiStartingFilePosition;
+	return u202 - apThis->uiStartingFilePosition;
 }
 }   // namespace ns_LoadStorageWrapper_GetPosition
 
@@ -281,10 +281,8 @@ char* BGSSaveLoadFile_Read(char*, char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t LoadStorageWrapper_Read(char* self, char* auiNumBytes, char* aucBytes)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x20));
-    char* result2 = BGSSaveLoadFile_Read(value1, aucBytes, auiNumBytes);
-    bool value3 = result2 != auiNumBytes;
-    return value3;
+    char* result2 = BGSSaveLoadFile_Read(*reinterpret_cast<char**>((self + 0x20)), aucBytes, auiNumBytes);
+    return result2 != auiNumBytes;
 }
 
 // @f4 0x140d0a6f0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:187
@@ -323,10 +321,8 @@ void MemoryManager_AutoScrapBuffer_ctor_uint64(uint64_t, char*, uint32_t);
 StreamBuffer* BSStorageDefs_StreamBuffer_ctor(StreamBuffer* self, char* aCapacity)
 {
     *reinterpret_cast<char**>(&self->Capacity) = aCapacity;
-    uint64_t value1 = reinterpret_cast<uint64_t>(&self->Buffer);
-    MemoryManager_AutoScrapBuffer_ctor_uint64(value1, aCapacity, 8);
-    char* value3 = reinterpret_cast<char*>(self->Buffer.pPtr);
-    self->pHead = reinterpret_cast<unsigned char*>(value3);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(reinterpret_cast<uint64_t>(&self->Buffer), aCapacity, 8);
+    self->pHead = reinterpret_cast<unsigned char*>(self->Buffer.pPtr);
     return self;
 }
 }   // namespace ns_BSStorageDefs_StreamBuffer_ctor
@@ -347,10 +343,6 @@ char* std_unique_ptr_operator_assign_BSStorageDefs(char* self, char* _Right)
 
 // @f4 0x140d0a7a0
 namespace ns_LoadStorageWrapper_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSStorage_dtor(void*, int);
 
 void* LoadStorageWrapper_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -358,11 +350,7 @@ void* LoadStorageWrapper_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSStorage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -402,17 +390,16 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_
 {
     uint64_t v0;
     uint8_t* v1;
-    StreamBuffer* t0;
     uint64_t t1;
     StreamBuffer* t2;
     uint64_t t3;
-    t0 = a0->upStreamBuffer._Myptr;
+    StreamBuffer* t0 = a0->upStreamBuffer._Myptr;
     *(uint64_t*)(a0) = (uint64_t)SaveStorageWrapper_vftable;
-    if ((t0 != (uint64_t)0)) {
-        t1 = ((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
-        if ((t1 != reinterpret_cast<uint64_t>(t0->Buffer.pPtr))) {
+    if (t0 != (uint64_t)0) {
+        t1 = ((Vol_10_uint64_t*)((uint8_t*)t0))->f;
+        if (t1 != reinterpret_cast<uint64_t>(t0->Buffer.pPtr)) {
             a0->UseStreamBuffer = false;
-            ((void (*)(uint8_t*, uint64_t, uint64_t))SaveStorageWrapper_dtor_data)(reinterpret_cast<uint8_t*>(a0), (((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f - reinterpret_cast<uint64_t>(t0->Buffer.pPtr)), reinterpret_cast<uint64_t>(t0->Buffer.pPtr));
+            ((void (*)(uint8_t*, uint64_t, uint64_t))SaveStorageWrapper_dtor_data)(reinterpret_cast<uint8_t*>(a0), (((Vol_10_uint64_t*)((uint8_t*)t0))->f - reinterpret_cast<uint64_t>(t0->Buffer.pPtr)), reinterpret_cast<uint64_t>(t0->Buffer.pPtr));
             t2 = a0->upStreamBuffer._Myptr;
             a0->UseStreamBuffer = true;
             t3 = reinterpret_cast<uint64_t>(t2->Buffer.pPtr);
@@ -426,8 +413,8 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_
         v1 = SaveStorageWrapper_vftable;
     }
     BSStorage_dtor(reinterpret_cast<uint8_t*>(a0));
-    if (((uint8_t)((uint8_t)a1 & (uint8_t)0x1) != (uint8_t)0x0)) {
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if ((uint8_t)((uint8_t)a1 & (uint8_t)0x1) != (uint8_t)0x0) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, a0, false);
@@ -451,8 +438,7 @@ void std_unique_ptr_reset_BSStorageDefs(char* self, char* _Ptr)
     if (_Ptr != value1) {
         if (value1 != 0) {
             MemoryManager_AutoScrapBuffer_dtor((value1 + 0x8));
-            int value3 = MemoryManager_Instance_uiinitFence;
-            if (value3 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);

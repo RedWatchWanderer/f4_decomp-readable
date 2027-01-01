@@ -14,22 +14,6 @@ namespace ns_BSPrecomputedVisibility_TomeCollection_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
 extern "C" __declspec(thread) unsigned etMemContextS;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned* fence);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-};
 
 class MemoryContext {
     unsigned previous;
@@ -81,7 +65,7 @@ TomeCollection::TomeCollection() : uiRefCount(0)
 {
     eBuildResult = 10;
     MemoryContext memoryContext(0x27);
-    void* storage = MemoryManager::GetSingleton().Allocate(sizeof(Umbra::TomeCollection),
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Umbra::TomeCollection),
                                                           __alignof(Umbra::TomeCollection), true);
     pUmbraTomeCollection = storage ? new (storage) Umbra::TomeCollection(nullptr) : nullptr;
     pUmbraTomeCollection->init(nullptr);
@@ -94,10 +78,6 @@ namespace ns_BSPrecomputedVisibility_TomeCollection_Build {
 // src: PC_PDB_2019 0x1427ad500
 
 extern __declspec(thread) uint32_t etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 
@@ -106,9 +86,7 @@ extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[
 
 static inline void HeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class AutoMemContext {
@@ -299,15 +277,9 @@ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void* attributes,
 // wake-up events, starts the visibility query and shadow query threads, and
 // creates its work buffers and the two arrays of numbered job slots.
 
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-
 inline void* HeapAllocate(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class BSPrecomputedVisibility_BackgroundQuery

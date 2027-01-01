@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "types/BSGeometrySegmentData.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bc5080  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:101
 struct BSSegmentedTriShape;
@@ -57,7 +58,6 @@ void NiTriShape_LinkObject();
 void BSSegmentedTriShape_LinkObject(void)
 {
     NiTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x141bc5110  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:82
@@ -66,7 +66,6 @@ void NiTriShape_RegisterStreamables();
 void BSSegmentedTriShape_RegisterStreamables(void)
 {
     NiTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc5120  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:87
@@ -91,7 +90,6 @@ void NiTriShape_IsEqual();
 void BSSegmentedTriShape_IsEqual(void)
 {
     NiTriShape_IsEqual();
-    return;
 }
 
 // @f4 0x141bc5170  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:68
@@ -211,11 +209,7 @@ struct BSSegmentedTriShape
     unsigned char m150; // +0x150
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSSegmentedTriShape_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometrySegmentData_dtor(void*, int);
 void* NiTriShape_dtor(void*);
 
@@ -226,11 +220,7 @@ void* BSSegmentedTriShape_scalar_deleting_dtor(BSSegmentedTriShape* apArg1, int 
     NiTriShape_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -284,7 +274,7 @@ const NiRTTI* BSSegmentedTriShape::GetRTTI() const
 
 // @f4 0x141bc54d0  gamebryo/corelibs/nimain/BSSegmentedTriShape.h:66
 struct Obj { char m_pad[1]; };
-Obj* BSSegmentedTriShape_GetSegmentData(Obj* self) { return (Obj*)(self + 0x150); }
+Obj* BSSegmentedTriShape_GetSegmentData(Obj* self) { return self + 0x150; }
 
 // @f4 0x141bc54e0  gamebryo/corelibs/nimain/NiGeometry.h:155
 class BSSegmentedTriShape;

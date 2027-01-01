@@ -23,6 +23,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/TESObjectCELL.h"
 #include "types/CELL_LOAD_DATA.h"
+#include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 // @f4 0x140391390  shared/tesforms/world/ExteriorCellLoader.cpp:81
 namespace ns_CellLoaderTask_ctor_int {
@@ -577,22 +579,6 @@ public:
     T *m_pObject;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager
-{
-public:
-    void *Allocate(size_t, unsigned int, bool);
-    void Deallocate(void *, bool);
-    static MemoryManager &GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // src: PC_PDB_2019 AutoMemContext
 class AutoMemContext
@@ -618,8 +604,8 @@ public:
     CellLoaderTask(ExteriorCellLoader *, int, int, TESWorldSpace *, bool, IO_TASK_PRIORITY, bool);
     CellLoaderTask(ExteriorCellLoader *, TESObjectCELL *, bool, IO_TASK_PRIORITY);
     virtual ~CellLoaderTask();
-    static void *operator new(size_t bytes) { return MemoryManager::GetSingleton().Allocate(bytes, 0, false); }
-    static void operator delete(void *memory) { MemoryManager::GetSingleton().Deallocate(memory, false); }
+    static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
+    static void operator delete(void *memory) { MemoryManager::Instance().Deallocate(memory, false); }
     CELL_LOAD_DATA CellData;
     ExteriorCellLoader *pLoader;
     NiPointer<QueuedFile> spAuxLoadTask;
@@ -1385,108 +1371,10 @@ struct Cursor : ScatterIteratorBase {
   }
 };
 
-template <class T, class Allocator, int PageSize>
-class BSTObjectArena : private Allocator {
-public:
-  struct Page {
-    char cBuffer[sizeof(T) * PageSize];
-    Page *pNext;
-  };
-
-  struct const_iterator {
-    const T *pPos;
-    const Page *pPage;
-
-    const_iterator(const T *apPos, const Page *apPage)
-        : pPos(apPos), pPage(apPage) {}
-    const_iterator(const const_iterator &aRhs)
-        : pPos(aRhs.pPos), pPage(aRhs.pPage) {}
-
-    const T &operator*() const { return *pPos; }
-    bool operator!=(const const_iterator &aRhs) const {
-      return pPos != aRhs.pPos;
-    }
-    const_iterator &operator++() {
-      ++pPos;
-      if (reinterpret_cast<const char *>(pPos) >=
-          pPage->cBuffer + sizeof(pPage->cBuffer)) {
-        pPage = pPage->pNext;
-        if (pPage)
-          pPos = reinterpret_cast<const T *>(pPage);
-      }
-      return *this;
-    }
-  };
-
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
-        Size(0) {}
-  ~BSTObjectArena();
-
-  const_iterator end() const {
-    const T *pPos = pCurrAddPos;
-    if (pCurr &&
-        reinterpret_cast<const char *>(pCurrAddPos) >=
-            pCurr->cBuffer + sizeof(pCurr->cBuffer) &&
-        pCurr->pNext)
-      pPos = reinterpret_cast<const T *>(pCurr->pNext);
-    return const_iterator(pPos, 0);
-  }
-  const_iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-
-private:
-  __forceinline Page *AllocatePage() {
-    Page *pPage = pAvail;
-    if (pPage)
-      pAvail = pPage->pNext;
-    else
-      pPage = static_cast<Page *>(this->Allocate(sizeof(Page)));
-    if (pPage) {
-      pPage->pNext = 0;
-      *ppTail = pPage;
-      ppTail = &pPage->pNext;
-      return pPage;
-    } else {
-      return 0;
-    }
-  }
-
-public:
-  __forceinline void push_back(const T &arItem) {
-    if (!pCurr || reinterpret_cast<char *>(pCurrAddPos) ==
-                      pCurr->cBuffer + sizeof(pCurr->cBuffer)) {
-      Page *pPage = AllocatePage();
-      if (pPage)
-        pCurr = pPage;
-      else
-        pCurr = 0;
-      if (!pCurrHeadPos)
-        pCurrHeadPos = reinterpret_cast<T *>(pCurr);
-      pCurrAddPos = reinterpret_cast<T *>(pCurr);
-    }
-    ++Size;
-    T *pItem = pCurrAddPos++;
-    if (pItem)
-      new (pItem) T(arItem);
-  }
-
-private:
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  T *pCurrAddPos;
-  T *pCurrHeadPos;
-  unsigned Size;
-};
 typedef NiPointer<CellLoaderTask> TaskPtr;
 typedef BSTObjectArena<TaskPtr, BSTObjectArenaScrapAlloc, 64> TaskArena;
 // Both arena destructors call the same cleanup with the arena as the sole
 // argument.
-extern void BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_dtor(TaskArena *);
-template <> inline TaskArena::~BSTObjectArena() { BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_dtor(this); }
 struct QueuedCellTable {
   void *policyData;
   unsigned policy, capacity, freeCount, lastFree;
@@ -1555,20 +1443,20 @@ void ExteriorCellLoader::WaitForTasks() {
     TaskPtr task;
     for (; iter.p != last; ++iter) {
       iter.GetValue(task);
-      taskA.push_back(task);
+      taskA.Add(task);
     }
   }
-  for (TaskArena::const_iterator it = taskA.begin(), last = taskA.end();
+  for (TaskArena::Iterator it = taskA.begin(), last = taskA.end();
        it != last; ++it) {
     TaskPtr task(*it);
     pIOManager->WaitForTask(task.ptr);
     long state = _InterlockedCompareExchange(&task.ptr->state, 3, 2);
     if (state == 2 || state == 3)
-      delayedremoveA.push_back(task);
+      delayedremoveA.Add(task);
   }
   BSWriteLockGuard guard(&MapLock);
   bExteriorCellIteration = true;
-  for (TaskArena::const_iterator it = delayedremoveA.begin(),
+  for (TaskArena::Iterator it = delayedremoveA.begin(),
                                  last = delayedremoveA.end();
        it != last; ++it) {
     TaskPtr sptask(*it);

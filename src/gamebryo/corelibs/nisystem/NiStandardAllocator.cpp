@@ -253,7 +253,7 @@ void* memset_2(void*, int, void*);
 
 void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, Object2* stAlignment, int eEventType)
 {
-    void* value11;
+    void* result;
     if (eEventType != NI_EXTERNAL_ALIGNEDMALLOC)
     {
         void* value3 = stSizeInBytes->m0;
@@ -264,7 +264,7 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, 
             value3 = value;
         }
         void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, value3, 0, 0);
-        value11 = result2;
+        result = result2;
     }
     else
     {
@@ -279,29 +279,15 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, 
             value9 = value6;
         }
         void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, value8, value9, 1);
-        value11 = result4;
+        result = result4;
     }
-    memset_2(value11, 0, stSizeInBytes->m0);
-    return value11;
+    memset_2(result, 0, stSizeInBytes->m0);
+    return result;
 }
 }   // namespace ns_NiStandardAllocator_AllocateExternal
 
 // @f4 0x141b40da0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:283
 namespace ns_NiStandardAllocator_DeallocateExternal {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-// src: modding community (MemoryManager::GetSingleton: constructs the heap manager on first use)
-inline MemoryManager& GetNiAllocatorHeap() throw()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 class NiStandardAllocator;
 
 // src: RTTI (slot 5 of NiStandardAllocator's vtable) (NiAllocator::Deallocate in
@@ -310,9 +296,9 @@ void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void
 {
     if (pvMemory) {
         if (eEventType != NI_EXTERNAL_ALIGNEDFREE) {
-            GetNiAllocatorHeap().Deallocate(pvMemory, false);
+            MemoryManager::Instance().Deallocate(pvMemory, false);
         } else {
-            GetNiAllocatorHeap().Deallocate(pvMemory, true);
+            MemoryManager::Instance().Deallocate(pvMemory, true);
         }
     }
 }
@@ -342,43 +328,36 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 
 unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 pvMemory, Arg2* stSizeInBytes, Arg3* stAlignment, unsigned int eEventType)
 {
-	unsigned __int64 v1;
-	if ((unsigned int)eEventType != NI_EXTERNAL_ALGINEDREALLOC)
+	unsigned __int64 result;
+	if (eEventType != NI_EXTERNAL_ALGINEDREALLOC)
 	{
-	unsigned __int64 v0 = stSizeInBytes->u0;
+	unsigned __int64 sizeInBytes = stSizeInBytes->u0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned __int64 uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, pvMemory, v0, 0, 0);
-	v1 = uint;
+	unsigned __int64 uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, pvMemory, sizeInBytes, 0, 0);
+	result = uint;
 	}
 	else
 	{
 	unsigned __int64 r2 = ourMemalignRealloc(pvMemory, stAlignment->u0, stSizeInBytes->u0);
-	v1 = r2;
+	result = r2;
 	}
-	memset((void*)v1, 0, stSizeInBytes->u0);
-	return v1;
+	memset((void*)result, 0, stSizeInBytes->u0);
+	return result;
 }
 }   // namespace ns_NiStandardAllocator_ReallocateExternal
 
 // @f4 0x141b40ea0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:330
 namespace ns_NiStandardAllocator_Initialize {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* NiStandardAllocator_ms_pkSmallAlloc;
 
-void* MemoryManager_Allocate(void*, uint32_t, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void* NiSmallObjectAllocator_ctor(void*, uint32_t);
 
 void NiStandardAllocator_Initialize()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x6800, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(0x6800, 0, false);
     if (result != 0) {
         NiStandardAllocator_ms_pkSmallAlloc = NiSmallObjectAllocator_ctor(result, 0x6400);
         return;
@@ -389,20 +368,6 @@ void NiStandardAllocator_Initialize()
 
 // @f4 0x141b40f10  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:337
 namespace ns_NiStandardAllocator_Shutdown {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-// src: modding community (MemoryManager::GetSingleton: constructs the heap manager on first use)
-inline MemoryManager& GetNiAllocatorHeap() throw()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 class NiStandardAllocator;
 
 // src: reasoned layout from this function: the allocator's 0x68-byte pools (256 of them)
@@ -424,7 +389,7 @@ void NiStandardAllocator_Shutdown(NiStandardAllocator* allocator)
             --pool;
             NiFixedAllocator_dtor(pool);
         }
-        GetNiAllocatorHeap().Deallocate(pools, false);
+        MemoryManager::Instance().Deallocate(pools, false);
     }
     NiStandardAllocator_ms_pkSmallAlloc = 0;
 }
@@ -501,10 +466,6 @@ void Destroy256SlotsInReverse(SlotStorage68* slots) {
 // @f4 0x141b41090
 namespace ns_NiSmallObjectAllocator_scalar_deleting_dtor {
 extern "C" void NiFixedAllocator_dtor(void* a_item);
-extern "C" void MemoryManager_UpdateInitState(void* a_manager, void* a_state);
-extern "C" void MemoryManager_Deallocate(void* a_manager, void* a_object, int a_flags);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 // Clears the 256 inline sub-objects and, when requested, drops the object's
 // handle bookkeeping.  src: NiSmallObjectAllocator_scalar_deleting_dtor (name unresolved)
@@ -516,9 +477,7 @@ void* NiSmallObjectAllocator_scalar_deleting_dtor(void* a_object, int a_flags)
         NiFixedAllocator_dtor(item);
     }
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, a_object, 0);
+        MemoryManager::Instance().Deallocate(a_object, false);
     }
     return a_object;
 }
@@ -539,8 +498,8 @@ unsigned int ourMemalignRealloc(unsigned __int64 apPtr, unsigned int aAlignment,
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned int uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, apPtr, aSize, (unsigned int)aAlignment, 1);
-	return (unsigned int)uint;
+	unsigned int uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, apPtr, aSize, aAlignment, 1);
+	return uint;
 	}
 	return 0;
 }

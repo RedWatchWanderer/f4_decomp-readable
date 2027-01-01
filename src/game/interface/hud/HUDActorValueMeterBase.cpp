@@ -124,20 +124,18 @@ struct HUDActorValueMeterBase {
 
 void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
 {
-  char value1;
   int value2;
   uint64_t value3;
 
-  value1 = (char)(((Callback0R)(*(uint64_t *)(*self + 0x78)))());
+  char value1 = (char)(((Callback0R)(*(uint64_t *)(*self + 0x78)))());
   if ((value1 != '\0') && (value2 = (int)BSFixedString_QLength((uint64_t)(self + 0x7c)), value2 != 0)) {
     value3 = BSFixedString_QString((uint64_t)(self + 0x7c));
-    UIUtils_PlayMenuSound_char((uint64_t)(value3));
+    UIUtils_PlayMenuSound_char(value3);
   }
   if ((char)self[0x80] == '\0') {
     BSGFxDisplayObject_GotoAndPlay((uint64_t)(self + 0x66), (uint64_t)("Start"));
   }
                      reinterpret_cast<HUDActorValueMeterBase*>(self)->OnBeginFlashingMeter();
-  return;
 }
 }   // namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar
 
@@ -265,9 +263,8 @@ struct HUDActorValueMeterBase {
 
 void HUDActorValueMeterBase_onBarFlashingDone(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((HUDActorValueMeterBase*)((__int64)(self)))->OnFinishedFlashingMeter();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((HUDActorValueMeterBase*)(self))->OnFinishedFlashingMeter();
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashingDone
 
@@ -357,8 +354,8 @@ struct HUDComponentBase {
 
 bool HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((HUDComponentBase*)((__int64)(self)))->CanBeVisible();
+    (*(__int64*)((char*)(self)));
+    return ((HUDComponentBase*)(self))->CanBeVisible();
 }
 }   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects
 
@@ -510,21 +507,6 @@ uint32_t BSTArray_Add_HUDActorValueMeterBase(PointerArray* array, void* aP0)
 
 // @f4 0x140a0e200  bsmenu/components/BSGFxFunctionHandler.h:122
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // First base of the meter: 0x28 bytes with its own vtable.
 struct MeterPrimaryBase {
     virtual void Unk00();
@@ -586,7 +568,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the meter into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* arOwner, MeterFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(MeterFunction), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MeterFunction), 0, false);
     MeterFunction* function = memory ? ConstructMeterFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -601,13 +583,11 @@ BSTFunction_HUDActorValueMeterBase_ctor(uint64_t *self,int64_t arParentObject,ui
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_HUDActorValueMeterBase_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];
@@ -619,20 +599,13 @@ BSTFunction_HUDActorValueMeterBase_ctor(uint64_t *self,int64_t arParentObject,ui
 namespace ns_BSTFunction_HUDActorValueMeterBase_scalar_deleting_dtor {
 extern const void* const BSTFunction_HUDActorValueMeterBase_vftable[];
 void BSGFxFunctionBase_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTFunctionOfHUDActorValueMeterBase; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTFunctionOfHUDActorValueMeterBase(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_HUDActorValueMeterBase_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -640,11 +613,6 @@ void* DeleteBSTFunctionOfHUDActorValueMeterBase(void* object, uint32_t flags) {
 
 // @f4 0x140a0e420
 namespace ns_HUDActorValueMeterBase_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (HUDActorValueMeterBase), seen only as the parts its destructor destroys.
 struct HUDActorValueMeterBase {
     char unk000[0x330];
@@ -669,10 +637,7 @@ void* HUDActorValueMeterBase_scalar_deleting_dtor(HUDActorValueMeterBase* object
     BSGFxShaderFXTarget_dtor(object->part330);
     HUDMeterBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -1392,15 +1392,15 @@ void* AccessibilityProperties_ScalarDeletingDestructor(AccessibilityProperties* 
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value);
     }
-    void* value3 = self->name;
+    void* oldName = self->name;
     if (--self->name->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value3);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldName);
     }
-    void* value5 = self->description;
+    void* oldDescription = self->description;
     if (--self->description->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value5);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldDescription);
     }
     Scaleform_GFx_AS3_Instance_dtor(self);
     if ((flags & 1) != 0)

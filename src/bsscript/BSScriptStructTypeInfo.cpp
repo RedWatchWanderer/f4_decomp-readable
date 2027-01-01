@@ -1628,8 +1628,7 @@ struct TypeConversionCursor
 
 int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* aVar)
 {
-	unsigned int raw;
-	raw = aVar->GetRawType();
+	unsigned int raw = aVar->GetRawType();
 
 	uint32_t type = aVar->VarType.m_parts.m_type;
 	if (raw == BSScript::TypeInfo::NONE ||
@@ -1642,8 +1641,7 @@ int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* _
 		  (raw <= BSScript::TypeInfo::STRUCT && raw >= BSScript::TypeInfo::VAR)) &&
 		 aVar->uiValue == 0))
 	{
-		BSScript::Variable* dst;
-		dst = *a_cursor->apVars;
+		BSScript::Variable* dst = *a_cursor->apVars;
 		if (dst)
 		{
 			dst->VarType.uData = aVar->m_unk10;
@@ -1854,26 +1852,7 @@ void BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatt
 
 // @f4 0x14271ab80  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2157,29 +2136,22 @@ namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor {
 struct ObjectTypeInfo {virtual ~ObjectTypeInfo();long uiRefCount;};inline void Release(ObjectTypeInfo* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
 struct Member20 {void* VariablesA_pBuffer;void* field8;void* field10;void* field18;void BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();};
 struct Member40 {void* field0;void BSTScatterTableBase_dtor_BSFixedString_uint();};
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSScript_StructTypeInfo_vftable[];
+extern const unsigned char BSScript_StructTypeInfo_vftable[];
 namespace BSScript {
 // src: original RTTI StructTypeInfo under BSScript. ABI storage prefix; member40 extent not asserted.
 struct StructTypeInfo {const void* vtable;void* field8;BSFixedString sName;ObjectTypeInfo* pContainingObjTypeInfo;Member20 member20;Member40 member40;void BSScript_IComplexType_dtor();StructTypeInfo* BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned);};
-StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned flags){vtable=BSScript_StructTypeInfo_vftable;member40.BSTScatterTableBase_dtor_BSFixedString_uint();member20.BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();Release(pContainingObjTypeInfo);sName.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned flags){vtable=BSScript_StructTypeInfo_vftable;member40.BSTScatterTableBase_dtor_BSFixedString_uint();member20.BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();Release(pContainingObjTypeInfo);sName.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }
 }   // namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor
 
 // @f4 0x14271b1b0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
 void BSScript_Variable_Cleanup(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_StructTypeInfo_StructVar_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -2227,7 +2199,7 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     auto t1 = a->capacity;
     uint32_t iindex = BSTArrayBase_AddUninitialized(&a->size, &functor, t1, 0x28);
-    Functor* dead = (Functor*)&functor;
+    Functor* dead = &functor;
     dead->vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     StructVar* __restrict ploc = (StructVar*)((uint8_t*)a->data + (uint64_t)iindex * 40);
     if (ploc)

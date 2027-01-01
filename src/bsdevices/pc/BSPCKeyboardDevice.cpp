@@ -16,9 +16,8 @@ struct vc0 {
 
 void BSPCKeyboardDevice_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearInputState();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearInputState();
 }
 
 // @f4 0x141b2f010  bsdevices/pc/BSPCKeyboardDevice.cpp:28

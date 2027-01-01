@@ -424,7 +424,7 @@ uint8_t bnet_ConversionUtil_ConvertStringT_Convert_256_0(uint64_t arg1, uint64_t
     localState1.value1 = static_cast<uint64_t>(0);
     localState1.value2 = static_cast<uint64_t>(0);
     const uint64_t callResult1 = bnet_ElementNode_GetString(value1, arg2, reinterpret_cast<uintptr_t>(&localState1));
-    if (!(static_cast<uint32_t>(callResult1) != 0)) {
+    if (static_cast<uint32_t>(callResult1) == 0) {
         bnet_JsonSubString_CopyTo_256_0(reinterpret_cast<uintptr_t>(&localState1), arg3);
         return 1;
     }

@@ -282,44 +282,43 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
     int64_t v3;
     int64_t v4;
     uint8_t *self;
-    uint8_t *v5;
-    uint8_t *v6;
+    uint8_t *controller;
+    uint8_t *memory;
     uint8_t *handle;
     int64_t *v8;
     uint64_t v9;
     bool v10;
     uint64_t home_8;
 
-    if ((a1 != (uint8_t *)0x0) && (v4 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a1 + 0x460)))(), v4 != 0)) {
+    if ((a1 != nullptr) && (v4 = (**(vfunc_t **)(*(int64_t *)a1 + 0x460))(), v4 != 0)) {
         self = (uint8_t *)((TESObjectREFR *)a1)->Get3D();
-        v5 = ((uint8_t *)(((NiObjectNET *)(self))->GetController((NiRTTI const *)((uint8_t *)&BSAutoCloseController_ms_RTTI))));
-        if (v5 == (uint8_t *)0x0) {
+        controller = ((uint8_t *)(((NiObjectNET *)(self))->GetController((NiRTTI const *)(&BSAutoCloseController_ms_RTTI))));
+        if (controller == nullptr) {
             v10 = MemoryManager_Instance_uiinitFence != 2;
             v4 = (int64_t)&tls_start;
             MemoryContextScope ctx0(0x74);
             if (v10) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            v6 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
-            if (v6 != (uint8_t *)0x0) {
+            memory = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
+            if (memory != nullptr) {
                 handle = TESObjectREFR_GetHandle(a1,(uint8_t *)(&home_8));
-                v8 = (int64_t *)BSAutoCloseController_ctor(v6,handle);
+                v8 = (int64_t *)BSAutoCloseController_ctor(memory,handle);
             }
             else {
-                v8 = (int64_t *)0x0;
+                v8 = nullptr;
             }
             v3 = *v8;
             v9 = (uint64_t)((TESObjectREFR *)a1)->Get3D();
             (*(void (**)(int64_t *, uint64_t))(v3 + 0x158))(v8,v9);
             if (*(int64_t *)(a1 + 0xf0) != 0) {
                 v1 = (uint16_t *)(*(int64_t *)(a1 + 0xf0) + 0x20);
-                *v1 = *v1 & 0xffbf;
+                *v1 &= 0xffbf;
             }
             return;
         }
-        *(float *)(v5 + 0x4c) = fAutoCloseDelay_uValue_str;
+        *(float *)(controller + 0x4c) = fAutoCloseDelay_uValue_str;
     }
-    return;
 }
 
 // @f4 0x140143c30  shared/formcomponents/BGSOpenCloseForm.cpp:781

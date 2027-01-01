@@ -488,49 +488,49 @@ unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 self, unsi
     __int64 v1086;
     unsigned char v1087;
     unsigned char t20;
-    v1003 = (__int64)((__int64)(auiHandle));
+    v1003 = (__int64)(auiHandle);
     v1004 = (__int64)((unsigned __int64)(v1003) >> (unsigned char)48);
     if ((unsigned short)(v1004) == (unsigned short)0) {
-        v1005 = (__int64)((__int64)(auiHandle));
-        v1006 = (unsigned int)((int)65535);
+        v1005 = (__int64)(auiHandle);
+        v1006 = (unsigned int)(65535);
         v1007 = (__int64)((unsigned __int64)(v1005) >> (unsigned char)32);
-        v1008 = (unsigned int)((unsigned int)(auiHandle));
+        v1008 = (unsigned int)(auiHandle);
         if ((unsigned short)(v1007) != (unsigned short)(v1006)) {
-            v1009 = (unsigned int)((unsigned int)0);
-            v1014 = (__int64)TESForm_GetFormByNumericID((int)((int)(v1008)));
+            v1009 = (unsigned int)0;
+            v1014 = TESForm_GetFormByNumericID((int)(v1008));
             if (v1014 != (__int64)0) {
-                if ((unsigned char)*(unsigned char*)((char*)(v1014) + 26) == (unsigned char)80) {
+                if (*(unsigned char*)((char*)(v1014) + 26) == (unsigned char)80) {
                     v1023 = (unsigned int)((unsigned short)(v1007));
-                    v1024 = (__int64)(v1014);
-                    v1014 = (__int64)TESQuest_GetAlias_uint((__int64)(v1024), (int)((int)(v1023)));
-                    v1009 = (__int64)(v1014);
+                    v1024 = v1014;
+                    v1014 = TESQuest_GetAlias_uint(v1024, (int)(v1023));
+                    v1009 = v1014;
                 }
             }
             v1039 = (unsigned char)(v1009 != (__int64)0);
-            return (unsigned char)(v1039);
+            return v1039;
         }
-        formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v1008)));
+        formByNumericID = TESForm_GetFormByNumericID((int)(v1008));
         v1054 = (unsigned char)(formByNumericID != (__int64)0);
-        return (unsigned char)(v1054);
+        return v1054;
     }
     if ((unsigned short)(v1004) == (unsigned short)1) {
-        inventoryObjectBase = (__int64)GameScript_GetInventoryObjectBase((__int64)((unsigned __int64)(auiHandle) >> (unsigned char)32), (__int64)(auiHandle));
+        inventoryObjectBase = GameScript_GetInventoryObjectBase((__int64)(auiHandle >> (unsigned char)32), (__int64)(auiHandle));
         v1070 = (unsigned char)(inventoryObjectBase != (__int64)0);
-        return (unsigned char)(v1070);
+        return v1070;
     }
     if ((unsigned short)(v1004) == (unsigned short)2) {
-        v1071 = (unsigned int)((unsigned int)(auiHandle));
-        formByNumericID2 = (__int64)TESForm_GetFormByNumericID((int)((int)(v1071)));
+        v1071 = (unsigned int)(auiHandle);
+        formByNumericID2 = TESForm_GetFormByNumericID((int)(v1071));
         v1085 = (unsigned char)(formByNumericID2 != (__int64)0);
-        return (unsigned char)(v1085);
+        return v1085;
     }
     if ((unsigned short)(v1004) == (unsigned short)3) {
-        v1086 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager));
-        t20 = (unsigned char)BSInputEnableManager_IsLayerInUse((__int64)(v1086), (__int64)((__int64)(auiHandle)));
-        return (unsigned char)(t20);
+        v1086 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+        t20 = BSInputEnableManager_IsLayerInUse(v1086, (__int64)(auiHandle));
+        return t20;
     }
-    v1087 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1087);
+    v1087 = (unsigned char)0;
+    return v1087;
 }
 }   // namespace ns_GameScript_HandlePolicy_IsHandleObjectAvailable
 
@@ -584,9 +584,9 @@ TESObjectREFR* GameScript_GetInventoryObjectRefr(uint64_t, uint32_t);
 uint64_t GameScript_HandlePolicy_GetHandleScriptsMovedFrom(uint64_t self, uint64_t ahNewHandle)
 {
     const uint64_t callResult1 = reinterpret_cast<HandlePolicy*>(self)->EmptyHandle();
-    if (!(static_cast<uint32_t>((ahNewHandle >> 0x30)) != 1)) {
+    if (static_cast<uint32_t>((ahNewHandle >> 0x30)) == 1) {
         TESObjectREFR* poriginalRef = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
-        if (!(poriginalRef == 0)) {
+        if (poriginalRef != 0) {
             const uint32_t value4 = poriginalRef->iFormID;
             return (static_cast<uint64_t>(value4) | 0xffff00000000ULL);
         }
@@ -1772,16 +1772,15 @@ unsigned int TESQuest_GetAlias_uint(Result0*, unsigned int);
 unsigned int GameScript_GetAlias(unsigned short ausAliasID, unsigned int auiFormID)
 #endif
 {
-	Result0* pform = TESForm_GetFormByNumericID((unsigned int)auiFormID);
+	Result0* pform = TESForm_GetFormByNumericID(auiFormID);
 	Result0* v0 = pform;
 	if (v0)
 	{
 	if (v0->cFormType == 0x50)
 	{
-	if ((unsigned short)((unsigned short)ausAliasID) != 0xffff)
+	if (ausAliasID != 0xffff)
 	{
-	return TESQuest_GetAlias_uint(v0, (unsigned short)((unsigned short)ausAliasID));
-
+	return TESQuest_GetAlias_uint(v0, ausAliasID);
 	}
 	}
 	}
@@ -1827,11 +1826,11 @@ struct Cls {
 
 extern "C" uint32_t GameScript_FindBaseObjVisitor_operator_call_ExtraDataList(Cls* self, void* arExtra)
 {
-    uint16_t local30 = 0;
+    uint16_t usinventoryID = 0;
     uint32_t uicontainerID = 0;
     uint32_t edi = 0;
-    ExtraDataList_GetUniqueID(arExtra, &local30, &uicontainerID);
-    if (local30 == self->usTargetInventoryID) {
+    ExtraDataList_GetUniqueID(arExtra, &usinventoryID, &uicontainerID);
+    if (usinventoryID == self->usTargetInventoryID) {
         self->pFoundObj = self->pCurrentObj;
     }
     uint8_t dil = (self->pFoundObj == nullptr) ? 1 : 0;
@@ -1865,7 +1864,7 @@ void* GameScript_GetInventoryObjectBase(uint16_t ausInventoryID, uint32_t auiCon
     void* ret = 0;
     void* pform = TESForm_GetFormByNumericID(auiContainerID);
     if (pform != 0) {
-        TESObjectREFR* prefr = reinterpret_cast<TESObjectREFR*>(((TESForm *)pform)->IsReference());
+        TESObjectREFR* prefr = ((TESForm *)pform)->IsReference();
         if (prefr != 0) {
             ResultPair kvisitor;
             kvisitor.pFoundObj = ret;
@@ -3183,10 +3182,9 @@ void* ExtraDataList_GetUniqueID(void*, void*, void*);
 int GameScript_FindUniqueIDVisitor_operator_call(Object* apArg1, void* arExtra)
 {
     int tmp;
-    Object3* poriginalRef;
     int tmp3;
     void* result = ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp);
-    poriginalRef = 0;
+    Object3* poriginalRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &poriginalRef);
     Object4* value6 = (Object4*)poriginalRef;
     if (poriginalRef != 0 && poriginalRef->m14 == apArg1->pRefr->iFormID)
@@ -3202,8 +3200,8 @@ int GameScript_FindUniqueIDVisitor_operator_call(Object* apArg1, void* arExtra)
     {
         NiRefObject* sub = (NiRefObject*)&value6->m20;
         int value8 = apArg1->eResult;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -3257,7 +3255,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -3948,8 +3946,8 @@ void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, layout::B
 {
     uint16_t v1 = *reinterpret_cast<uint16_t*>((self + 0x1C));
     uint32_t v2 = *reinterpret_cast<uint32_t*>((self + 0x18));
-    ExtraDataList* v3 = arStack->spExtra.pPtr;
-    ExtraDataList_SetUniqueID(v3, v1, v2);
+    ExtraDataList* extra = arStack->spExtra.pPtr;
+    ExtraDataList_SetUniqueID(extra, v1, v2);
     *((self + 0x1E)) = 0x1;
 }
 
@@ -4234,7 +4232,7 @@ void atexit_GameScript_kPersistedInputLayers()
                     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

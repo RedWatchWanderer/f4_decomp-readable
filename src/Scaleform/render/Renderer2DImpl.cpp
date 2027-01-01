@@ -290,21 +290,21 @@ __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 renderHea
     void* derivedVtable = Scaleform_Render_MeshKeyManager_vftable;
     (&self->vtable)[0] = derivedVtable;
     (&self->refCount)[0] = 1;
-    __int64 lockAddr = (__int64)(selfAddr + (__int64)16);
-    unsigned int noFlags = (unsigned int)((unsigned int)0);
-    Scaleform_Lock_ctor((__int64)(lockAddr), (int)((int)(noFlags)));
-    __int64 node = (__int64)(selfAddr + (__int64)56);
-    __int64 nullNode = (unsigned int)((unsigned int)0);
+    __int64 lockAddr = selfAddr + (__int64)16;
+    unsigned int noFlags = (unsigned int)0;
+    Scaleform_Lock_ctor(lockAddr, (int)(noFlags));
+    __int64 node = selfAddr + (__int64)56;
+    __int64 nullNode = (unsigned int)0;
     __int64 adjustedNode = nullcast_down8(node);
-    *(__int64*)((char*)(node) + 8) = (__int64)(adjustedNode);
-    *(__int64*)((char*)(node)) = (__int64)(adjustedNode);
-    __int64 nextNode = (__int64)(node + (__int64)16);
-    __int64 prevNode = (__int64)(node + (__int64)8);
-    __int64 resultNode = (__int64)((nextNode != (__int64)0) ? prevNode : nullNode);
-    *(__int64*)((char*)(nextNode)) = (__int64)(resultNode);
-    *(__int64*)((char*)(node) + 24) = (__int64)(resultNode);
-    ((Scaleform::Render::MeshKeyManager*)selfAddr)->pRenderHeap = (__int64)(renderHeap);
-    return (__int64)(selfAddr);
+    *(__int64*)((char*)(node) + 8) = adjustedNode;
+    *(__int64*)((char*)(node)) = adjustedNode;
+    __int64 nextNode = node + (__int64)16;
+    __int64 prevNode = node + (__int64)8;
+    __int64 resultNode = (nextNode != (__int64)0) ? prevNode : nullNode;
+    *(__int64*)((char*)(nextNode)) = resultNode;
+    *(__int64*)((char*)(node) + 24) = resultNode;
+    ((Scaleform::Render::MeshKeyManager*)selfAddr)->pRenderHeap = renderHeap;
+    return selfAddr;
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_ctor
 
@@ -1323,7 +1323,7 @@ void** Scaleform_Render_VertexPath_scalar_deleting_dtor(void** apThis, unsigned 
 void Scaleform_Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t self, uint64_t meshNode)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(meshNode);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>((self + 0xe18));
         *reinterpret_cast<uint64_t*>(meshNode + 0x8) = (self + 0xe18);
         *reinterpret_cast<uint64_t*>(meshNode) = value2;
@@ -1336,8 +1336,7 @@ void Scaleform_Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t self, u
 // @f4 0x142324670  Scaleform/render/Render_HAL.h:642
 void Scaleform_Render_HAL_AddNotify(uint64_t self, uint64_t notify)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(notify + 0x8) = value1;
+    *reinterpret_cast<uint64_t*>(notify + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(notify + 0x10) = self + 0x10;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(value4 + 0x10) = notify;
@@ -1495,13 +1494,12 @@ public:
 
 void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p + 0x18);
-    if (value1 == 0) {
+    const uint64_t oldRenderer = *reinterpret_cast<const uint64_t*>(p + 0x18);
+    if (oldRenderer == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(value1);
+    delete reinterpret_cast<DispatchInterface_1a*>(oldRenderer);
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
-    return;
 }
 
 // @f4 0x142324ec0  Scaleform/render/Renderer2DImpl.cpp:231
@@ -2038,8 +2036,7 @@ unsigned char Scaleform_Render_Rect_int_Intersects(Object* apThis, Scaleform_Ren
 	{
 	if ((int)r->u8 >= (int)apThis->u0)
 	{
-	unsigned int v0 = r->u0;
-	if ((int)apThis->u8 >= (int)v0)
+	if ((int)apThis->u8 >= (int)r->u0)
 	{
 	return 1;
 	}
@@ -2149,42 +2146,26 @@ uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint64_t param)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(param);
-    *reinterpret_cast<uint32_t*>(self + 0xde0) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(param + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0xde4) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(param + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0xde8) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(param + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0xdec) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(param + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0xdf0) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(param + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0xdf4) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(param + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0xdf8) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(param + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0xdfc) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(param + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0xe00) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(param + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0xe04) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(param + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0xe08) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(param + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0xe0c) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(param + 0x30);
-    *reinterpret_cast<uint32_t*>(self + 0xe10) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(param + 0x34);
-    *reinterpret_cast<uint32_t*>(self + 0xe14) = value27;
-    const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    const uint64_t callResult1 = reinterpret_cast<HAL*>(value29)->IsInitialized();
+    *reinterpret_cast<uint32_t*>(self + 0xde0) = *reinterpret_cast<const uint32_t*>(param);
+    *reinterpret_cast<uint32_t*>(self + 0xde4) = *reinterpret_cast<const uint32_t*>(param + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0xde8) = *reinterpret_cast<const uint32_t*>(param + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0xdec) = *reinterpret_cast<const uint32_t*>(param + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0xdf0) = *reinterpret_cast<const uint32_t*>(param + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0xdf4) = *reinterpret_cast<const uint32_t*>(param + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0xdf8) = *reinterpret_cast<const uint32_t*>(param + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0xdfc) = *reinterpret_cast<const uint32_t*>(param + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0xe00) = *reinterpret_cast<const uint32_t*>(param + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0xe04) = *reinterpret_cast<const uint32_t*>(param + 0x24);
+    *reinterpret_cast<uint32_t*>(self + 0xe08) = *reinterpret_cast<const uint32_t*>(param + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0xe0c) = *reinterpret_cast<const uint32_t*>(param + 0x2c);
+    *reinterpret_cast<uint32_t*>(self + 0xe10) = *reinterpret_cast<const uint32_t*>(param + 0x30);
+    *reinterpret_cast<uint32_t*>(self + 0xe14) = *reinterpret_cast<const uint32_t*>(param + 0x34);
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(*reinterpret_cast<const uint64_t*>(self + 0x50))->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value32 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    const uint64_t value33 = *reinterpret_cast<const uint64_t*>(self + 0xdd8);
-    Scaleform_Render_GlyphCache_Initialize(value33, value32, self + 0xd20);
+    const uint64_t glyphCache = *reinterpret_cast<const uint64_t*>(self + 0xdd8);
+    Scaleform_Render_GlyphCache_Initialize(glyphCache, *reinterpret_cast<const uint64_t*>(self + 0x50), self + 0xd20);
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam
 

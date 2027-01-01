@@ -127,6 +127,7 @@
 #include "layout/BSTTuple_BGSLocationRefType.h"
 #include "layout/TESQuest.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace QuestStatus { struct Event; }
@@ -786,10 +787,10 @@ void TESQuest_ClearData(TESQuest* apArg1)
         Object2* value11 = apArg1->pTextGlobalA;
         if (apArg1->pTextGlobalA->m0 != 0)
         {
-            Object2* value9 = apArg1->pTextGlobalA;
+            Object2* textGlobal = apArg1->pTextGlobalA;
             BSTArrayHeapAllocator_Deallocate(apArg1->pTextGlobalA);
-            value9->iSize = 0;
-            value11 = value9;
+            textGlobal->iSize = 0;
+            value11 = textGlobal;
         }
         BSTArrayBase_dtor(&value11->iSize);
         BSTArrayHeapAllocator_dtor(value11);
@@ -803,7 +804,7 @@ void TESQuest_ClearData(TESQuest* apArg1)
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -811,9 +812,9 @@ void TESQuest_ClearData(TESQuest* apArg1)
     void* value22 = apArg1->pStartEventData;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value20 = apArg1->pStartEventData;
+        void* startEventData = apArg1->pStartEventData;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value22 = value20;
+        value22 = startEventData;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value22, 0);
     apArg1->pStartEventData = 0;
@@ -1051,7 +1052,6 @@ void TESQuest_GetQuestDataFile();
 void TESQuest_GetRevertFile(void)
 {
     TESQuest_GetQuestDataFile();
-    return;
 }
 }   // namespace ns_TESQuest_GetRevertFile
 
@@ -1892,65 +1892,6 @@ public:
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 
-// Objects stored in pages of PAGE_SIZE, each page ending with the link to the next.
-// src: PC_PDB_2019 (BSTObjectArena<T, Allocator, PAGE_SIZE>)
-template <class T, class Allocator, int PAGE_SIZE>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        Page() : pNext(0) {}
-
-        char* Begin() { return cBuffer; }
-        char* End() { return cBuffer + sizeof(T) * PAGE_SIZE; }
-
-        char cBuffer[sizeof(T) * PAGE_SIZE];
-        Page* pNext;
-    };
-
-    // Takes a free page, or allocates one, and links it at the tail.
-    __forceinline Page* NewPage()
-    {
-        void* pMemory = pAvail;
-        if (pMemory)
-            pAvail = pAvail->pNext;
-        else
-            pMemory = this->Allocate(sizeof(Page));
-        Page* pPage = new (pMemory) Page;
-        if (pPage)
-        {
-            *ppTail = pPage;
-            ppTail = &pPage->pNext;
-        }
-        return pPage;
-    }
-
-    __forceinline void push_back(const T& arItem)
-    {
-        if (!pCurr || pCurrAddPos == pCurr->End())
-        {
-            Page* pPage = NewPage();
-            pCurr = pPage;
-            pCurrAddPos = reinterpret_cast<char*>(pPage);
-            if (!pCurrHeadPos)
-                pCurrHeadPos = reinterpret_cast<char*>(pPage);
-        }
-        char* pPos = pCurrAddPos;
-        ++Size;
-        pCurrAddPos = pPos + sizeof(T);
-        if (pPos)
-            new (pPos) T(arItem);
-    }
-
-    Page* pHead;          // 0x08
-    Page** ppTail;        // 0x10
-    Page* pCurr;          // 0x18
-    Page* pAvail;         // 0x20
-    char* pCurrAddPos;    // 0x28
-    char* pCurrHeadPos;   // 0x30
-    unsigned int Size;    // 0x38
-};
 
 // src: PC_PDB_2019 (BSTSmallIndexScatterTable<...TESQuest::ListObjectivesAccess...>, 32 bytes: a slot per index hash,
 // each holding the objective's position in its high half and the next slot of the chain in its low half, 0xffff
@@ -2022,7 +1963,7 @@ void TESQuest::GetObjectiveORBlock(BSTObjectArena<BGSQuestObjective*, BSTObjectA
         do
         {
             BGSQuestObjective** ppObjectives = m_listObjectives.pBuffer;
-            arArray.push_back(ppObjectives[uiStart]);
+            arArray.Add(ppObjectives[uiStart]);
             ++uiStart;
         } while (uiStart < uiend);
     }
@@ -2117,7 +2058,7 @@ void TESQuest::AddScene(BGSScene* apScene)
 	etMemContextS = 0x6c;
 	apScene->pParentQuest = this;
 	AddUnique_BGSScene_BSTArrayHeapAllocator(&ScenesA, &apScene);
-	data_usFlags = data_usFlags | 0x8000;
+	data_usFlags |= 0x8000;
 	etMemContextS = v0;
 }
 }   // namespace ns_TESQuest_AddScene
@@ -2211,15 +2152,15 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 void TESQuest_SetWantDormant(layout::TESQuest* self, uint64_t abVal)
 {
-    const uint16_t value91 = self->data.usFlags;
-    if (!(static_cast<uint8_t>(abVal) == (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value91)))) >> 14)) & 1))) {
-        if (!(static_cast<uint8_t>(abVal) == 0)) {
-            self->data.usFlags = (static_cast<uint16_t>(static_cast<uint32_t>(value91)) | static_cast<uint16_t>(0x4000));
+    const uint16_t flags = self->data.usFlags;
+    if (static_cast<uint8_t>(abVal) != (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(flags)))) >> 14)) & 1)) {
+        if (static_cast<uint8_t>(abVal) != 0) {
+            self->data.usFlags = (static_cast<uint16_t>(static_cast<uint32_t>(flags)) | static_cast<uint16_t>(0x4000));
             const uint64_t value511 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
             BGSStoryTeller_HandleGoDormant(value511, self);
         } else {
             const uint8_t value651 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xf4);
-            if (!((value651 & 1) == 0)) {
+            if ((value651 & 1) != 0) {
                 TESQuest_LoadAllChildData(self);
                 const uint64_t value821 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
                 BGSStoryTeller_AddQuestToTopicArrays(value821, self);
@@ -2392,10 +2333,10 @@ void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint16_t value61 = self->data.usFlags;
-    if (!(abCompleted == 0)) {
-        if (!((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) != 0)) {
-            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) | 2)));
+    const uint16_t oldFlags = self->data.usFlags;
+    if (abCompleted != 0) {
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) == 0) {
+            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) | 2)));
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<TESForm*>(self)->AddChange(2);
             localState1.value1 = 0;
@@ -2405,7 +2346,7 @@ void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
             const uint64_t value851 = pPlayer;
             PlayerCharacter_OnQuestCompleted(value851, self);
             const uint8_t value1001 = self->data.ucQuestType;
-            if (!(value1001 == 6)) {
+            if (value1001 != 6) {
                 localState1.value1 = 0;
                 localState1.value2 = reinterpret_cast<uint64_t>(self);
                 self->data.usFlags = (self->data.usFlags & static_cast<uint16_t>(0xf7ff));
@@ -2414,8 +2355,8 @@ void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
             }
         }
     } else {
-        if (!((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) == 0)) {
-            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) & static_cast<uint16_t>(0xfffd))));
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) != 0) {
+            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) & static_cast<uint16_t>(0xfffd))));
             const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<DispatchInterface_b8*>(self)->AddChange(2);
         }
@@ -3705,7 +3646,7 @@ void UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(unsigned __in
 
 void TESQuest::UpdateCurrentTargets(unsigned __int64 arTargetArray, unsigned __int64 arPlayerObjectives, unsigned char abRepath)
 {
-	UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, (unsigned char)abRepath);
+	UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, abRepath);
 }
 }   // namespace ns_TESQuest_UpdateCurrentTargets_QuestTargetArray
 
@@ -3729,7 +3670,7 @@ void UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(unsigned __in
 
 void TESQuest::UpdateCurrentTargets(unsigned __int64 arTargetArray, unsigned __int64 arPlayerObjectives, unsigned char abRepath)
 {
-	UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, (unsigned char)abRepath);
+	UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, abRepath);
 }
 }   // namespace ns_TESQuest_UpdateCurrentTargets_BSScrapArray
 
@@ -3994,7 +3935,6 @@ void TESQuest_ClearUnneededChildData();
 void TESQuest_PostLoadGame(void)
 {
     TESQuest_ClearUnneededChildData();
-    return;
 }
 
 // @f4 0x1405d9430  shared/tesforms/character/TESQuest.cpp:6227
@@ -4032,8 +3972,8 @@ void TESQuest_ClearUnneededChildData()
         Actor* actor = *it;
         if (actor) {
             uint16_t f = actor->flags;
-            if (((uint8_t)(f >> 15) & 1)) {
-                if (!(((uint8_t)(f >> 14) & 1))) {
+            if ((uint8_t)(f >> 15) & 1) {
+                if (!((uint8_t)(f >> 14) & 1)) {
                     if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, actor)) {
                         continue;
                     }
@@ -4658,10 +4598,8 @@ int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
 {
   uint32_t uint;
   int64_t *value2;
-  int64_t *value3;
-  int64_t *value4;
 
-  value3 = (int64_t *)0x0;
+  int64_t *value3 = nullptr;
   if (aiAliasID == -2) {
     value3 = (int64_t *)TESQuest_pPlayerDefaultAlias;
   }
@@ -4671,14 +4609,14 @@ int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
       value3 = *(int64_t **)(*(int64_t *)&((fields::TESQuest *)self)->pAliasesA_pBuffer + (uint64_t)uint * 8);
     }
   }
-  value4 = (int64_t *)0x0;
-  if (value3 != (int64_t *)0x0) {
+  int64_t *result = nullptr;
+  if (value3 != nullptr) {
     value2 = (int64_t *)(uint64_t)(&((BGSBaseAlias *)value3)->QType());
     if (*value2 == BGSLocAlias_Type) {
-      value4 = value3;
+      result = value3;
     }
   }
-  return value4;
+  return result;
 }
 }   // namespace ns_TESQuest_GetLocAlias
 
@@ -5046,7 +4984,6 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     int href;
     int tmp3;
     Object5* value9;
-    unsigned int uiindex;
     BGSBaseAlias* value18;
     BGSBaseAlias* sub;
     Object3* result2;
@@ -5061,11 +4998,11 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     void* result11;
     void* result12;
     void* result13;
-    uiindex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
+    unsigned int uiindex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
     if (uiindex != -1)
     {
-        value18 = (BGSBaseAlias*)(((void**)pAliasesA_pBuffer)[(unsigned int)uiindex]);
-        if ((((void**)pAliasesA_pBuffer)[(unsigned int)uiindex]) != 0 && apRef != 0)
+        value18 = (BGSBaseAlias*)(((void**)pAliasesA_pBuffer)[uiindex]);
+        if ((((void**)pAliasesA_pBuffer)[uiindex]) != 0 && apRef != 0)
         {
             sub = value18;
             result2 = sub->QType();
@@ -5594,22 +5531,21 @@ extern uint32_t TESQuest_IsFormReserved(uint64_t);
 bool TESQuest_CanRefBeAlias_SpecialRefData(SpecialRefData* aSpecialRefData,bool abAllowDead,bool abAllowDisabled,bool abAllowReserved,bool abAllowDestroyed)
 {
   char value1;
-  bool value2;
 
-  value2 = true;
-  if ((abAllowReserved == '\0') && (value1 = TESQuest_IsFormReserved((uint64_t)(aSpecialRefData->RefData.iRefID)), value1 != '\0')) {
+  bool value2 = true;
+  if (!abAllowReserved && (value1 = TESQuest_IsFormReserved((uint64_t)(aSpecialRefData->RefData.iRefID)), value1 != '\0')) {
     return false;
   }
-  if (abAllowDead == '\0') {
+  if (!abAllowDead) {
     value1 = BGSLocation_IsRefDead((uint64_t)(aSpecialRefData->RefData.iRefID));
     value2 = value1 == '\0';
   }
   if (value2) {
-    if (abAllowDisabled == '\0') {
+    if (!abAllowDisabled) {
       value1 = BGSLocation_IsRefDisabled((uint64_t)(aSpecialRefData->RefData.iRefID));
       value2 = value1 == '\0';
     }
-    if (value2 && (abAllowDestroyed == '\0')) {
+    if (value2 && !abAllowDestroyed) {
       value1 = BGSLocation_IsRefDestroyed((uint64_t)(aSpecialRefData->RefData.iRefID));
       return value1 == '\0';
     }
@@ -6413,29 +6349,26 @@ extern uint64_t BGSQuestInstanceText_GetJournalText(uint64_t, uint64_t, uint64_t
 void TESQuest_GetJournalTextForInstance(int64_t self,uint64_t arOutString,unsigned int auiInstance)
 {
   int *instanceDataA_pBuffer;
-  int *value2;
-  uint32_t index;
   int64_t index2;
 
-  value2 = (int *)0x0;
-  index = 0;
+  int *value2 = nullptr;
+  uint32_t index = 0;
   if (((fields::TESQuest *)self)->InstanceDataA_iSize != 0) {
     index2 = 0;
     do {
-      if (value2 != (int *)0x0) goto finish;
+      if (value2 != nullptr) goto finish;
       instanceDataA_pBuffer = *(int **)(index2 + *(int64_t *)&((fields::TESQuest *)self)->InstanceDataA_pBuffer);
-      if ((instanceDataA_pBuffer != (int *)0x0) && (*instanceDataA_pBuffer == auiInstance)) {
+      if ((instanceDataA_pBuffer != nullptr) && (*instanceDataA_pBuffer == auiInstance)) {
         value2 = instanceDataA_pBuffer;
       }
-      index = index + 1;
-      index2 = index2 + 8;
+      ++index;
+      index2 += 8;
     } while (index < ((fields::TESQuest *)self)->InstanceDataA_iSize);
-    if (value2 != (int *)0x0) {
+    if (value2 != nullptr) {
 finish:
-      BGSQuestInstanceText_GetJournalText((uint64_t)(value2), (uint64_t)(self), (uint64_t)(arOutString));
+      BGSQuestInstanceText_GetJournalText((uint64_t)(value2), (uint64_t)(self), arOutString);
     }
   }
-  return;
 }
 }   // namespace ns_TESQuest_GetJournalTextForInstance
 
@@ -7938,7 +7871,6 @@ void TESQuest::RemoveBranch(int32_t aeType, BGSDialogueBranch* key)
         previous = entry;
         entry = entry->next;
     } while (entry != map->sentinel);
-    return;
 }
 }   // namespace ns_TESQuest_RemoveBranch
 
@@ -9800,7 +9732,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -9821,7 +9752,7 @@ unsigned int TESQuest_lambda_cb75554c_operator_call(void*, BGSBaseAlias* apAlias
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 plink = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = plink;
@@ -9842,7 +9773,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -9863,7 +9793,7 @@ unsigned int TESQuest_lambda_cb75554c_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
@@ -10424,8 +10354,8 @@ uint32_t TESQuest_lambda_8ecbb0c9_helper_func_cdecl(uint64_t apAlias)
     if (apAlias == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
-    if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
+    if ((static_cast<uint8_t>((flags >> 0x14)) & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<BGSBaseAlias*>(apAlias)->GetLinkedAlias();
@@ -10590,22 +10520,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_7d47fbdd_operator_call(void*, TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7d47fbdd_operator_call
 
 // @f4 0x1405e4440  shared/tesforms/character/TESQuest.cpp:6516
 namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, TESTopicInfo*);
 
 unsigned int TESQuest_lambda_7d47fbdd_helper_func_cdecl(TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apInfo);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl
@@ -10626,22 +10554,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_47d8dd0d_operator_call(void*, BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_47d8dd0d_operator_call
 
 // @f4 0x1405e44b0  shared/tesforms/character/TESQuest.cpp:6523
 namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, BGSScene*);
 
 unsigned int TESQuest_lambda_47d8dd0d_helper_func_cdecl(BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apScene);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl
@@ -10662,22 +10588,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_58211eaf_operator_call(void*, TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_58211eaf_operator_call
 
 // @f4 0x1405e4520  shared/tesforms/character/TESQuest.cpp:6580
 namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, TESTopicInfo*);
 
 unsigned int TESQuest_lambda_58211eaf_helper_func_cdecl(TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apInfo);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl
@@ -10698,22 +10622,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_64fa20a5_operator_call(void*, BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_64fa20a5_operator_call
 
 // @f4 0x1405e4590  shared/tesforms/character/TESQuest.cpp:6587
 namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, BGSScene*);
 
 unsigned int TESQuest_lambda_64fa20a5_helper_func_cdecl(BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apScene);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl
@@ -10805,7 +10727,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -10826,7 +10747,7 @@ unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, BGSBaseAlias* apAlias
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
@@ -10847,7 +10768,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -10868,7 +10788,7 @@ unsigned int TESQuest_lambda_b4b4c465_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
@@ -10896,8 +10816,8 @@ uint32_t TESQuest_lambda_f52152e5_operator_call(uint64_t self, BGSScene* apScene
     if (apScene == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
-    if ((value1 & 1) == 0) {
+    const uint8_t flags = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
+    if ((flags & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -10928,8 +10848,8 @@ uint32_t TESQuest_lambda_f52152e5_helper_func_cdecl(BGSScene* apScene)
     if (apScene == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
-    if ((value1 & 1) == 0) {
+    const uint8_t flags = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
+    if ((flags & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -11168,18 +11088,18 @@ uint32_t TESQuest_lambda_2b5bf754_operator_call(lambda_2b5bf754* self, layout::B
     const uint32_t value271 = arNewData->Second;
     SpecialRefData* value301 = self->tempdata;
     value301->RefData.iRefID = value271;
-    FindUnloadedSpecialRefsForRefTypeVisitor* value371 = self->aVisitor;
+    FindUnloadedSpecialRefsForRefTypeVisitor* visitor = self->aVisitor;
     SpecialRefData* value411 = self->tempdata;
-    const BGSLocationRefType* value441 = value371->pRefType;
+    const BGSLocationRefType* value441 = visitor->pRefType;
     BGSLocationRefType* value481 = value411->pType;
-    if (!(value481 != value441)) {
-        const uint8_t value531 = value371->bAllowDestroyed;
-        const uint8_t value571 = value371->bAllowReserved;
-        const uint8_t value621 = value371->bAllowDisabled;
-        const uint8_t value671 = value371->bAllowDead;
-        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(value671), static_cast<uint32_t>(value621), static_cast<uint32_t>(value571), static_cast<uint8_t>(static_cast<uint32_t>(value531)));
-        if (!(static_cast<uint8_t>(callResult781) == 0)) {
-            BSTArray_SpecialRefData* value871 = value371->pGoodDataArray;
+    if (value481 == value441) {
+        const uint8_t allowDestroyed = visitor->bAllowDestroyed;
+        const uint8_t allowReserved = visitor->bAllowReserved;
+        const uint8_t allowDisabled = visitor->bAllowDisabled;
+        const uint8_t allowDead = visitor->bAllowDead;
+        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(allowDead), static_cast<uint32_t>(allowDisabled), static_cast<uint32_t>(allowReserved), static_cast<uint8_t>(static_cast<uint32_t>(allowDestroyed)));
+        if (static_cast<uint8_t>(callResult781) != 0) {
+            BSTArray_SpecialRefData* value871 = visitor->pGoodDataArray;
             BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value871, value411);
         }
     }
@@ -11562,7 +11482,6 @@ void TESQuest_lambda_662347f5_operator_call(uint64_t self, uint64_t arData)
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     reinterpret_cast<HelperCallback_48>(value9)(value8, value7, callResult1);
-    return;
 }
 }   // namespace ns_TESQuest_lambda_662347f5_operator_call
 
@@ -14525,8 +14444,8 @@ int BSTArray_ForEach_lambda_efb4f767(BSTArray* apArg1, Object4* functor)
                 Object5* value9 = (Object5*)tmp;
                 TESQuest_lambda_eee2d8e3_operator_call(functor->reserver, tmp->m14);
                 NiRefObject* sub = (NiRefObject*)&value9->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result3 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -18437,8 +18356,7 @@ int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* aVi
     SpecialRefData tempdata;
     StackObj48 tmp3;
     eres = BSContainer::Continue;
-    int value;
-    value = SpecialRefsA_iSize;
+    int value = SpecialRefsA_iSize;
     if (value != 0)
     {
         unsigned __int64 cur = (unsigned int)value;
@@ -18458,7 +18376,7 @@ int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* aVi
             }
             eres = BSContainer::Continue;
             cur2 = 0x18 + cur2;
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     tempdata.pType = 0;
@@ -19802,8 +19720,8 @@ uint64_t RandomElement(layout::BSTArray_BSPointerHandle_TESObjectREFR* arArray)
 {
     const uint32_t value1 = arArray->iSize;
     const uint64_t callResult1 = BSRandom_UnsignedInt_uint(value1);
-    const uint64_t value3 = reinterpret_cast<uint64_t>(arArray->pBuffer);
-    return value3 + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arArray->pBuffer);
+    return buffer + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
 }
 
 // @f4 0x1405ec330  bscore/bstarrayalg.h:409
@@ -21407,32 +21325,4 @@ BlockPool* BlockPool::BSTHashMapBase_ctor_BSPointerHandle_TESQuest(unsigned int 
 }   // namespace ns_BSTHashMapBase_ctor_BSPointerHandle_TESQuest
 
 // @f4 0x1405edaf0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor
+template BSTObjectArena<BGSRefAlias*, BSTObjectArenaScrapAlloc, 128>::BSTObjectArena();

@@ -357,7 +357,6 @@ void Projectile_InitLoadGame();
 void FlameProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fb8280  game/ai/combat/FlameProjectile.cpp:399
@@ -366,7 +365,6 @@ void Projectile_FinishLoadGame();
 void FlameProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fb8290  game/ai/combat/FlameProjectile.cpp:406
@@ -676,11 +674,6 @@ template void InstantiateVtable<FlameProjectile>();
 
 // @f4 0x140fb85a0
 namespace ns_FlameProjectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class FlameProjectile;
 
 void Projectile_dtor(FlameProjectile* object);  // FlameProjectile's destructor
@@ -691,10 +684,7 @@ void* ScalarDeletingDestructor(FlameProjectile* object, unsigned int flags)
 {
     Projectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

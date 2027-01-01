@@ -2,23 +2,12 @@
 #include "MemoryManager.h"
 #include "types/ContainerItemExtra.h"
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
 
-static inline MemoryManager *GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 enum HeapAllocation { kGameHeap };
 inline void *operator new[](size_t size, HeapAllocation)
 {
-    return MemoryManager_Allocate(GetMemoryManager(), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 struct MemoryContext
 {
@@ -39,7 +28,7 @@ public:
     TESBoundObject *pObj;
     ContainerItemExtra *pItemExtra;
     ContainerObject() : i_count(1), pObj(0), pItemExtra(0) {}
-    static void *operator new(size_t size) { return MemoryManager_Allocate(GetMemoryManager(), size, 0, false); }
+    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 class TESContainer
 {
@@ -75,7 +64,7 @@ ContainerObject *TESContainer::AddObject(CONTAINER_OBJECT_FILE *apCOFile)
         for (unsigned i = 0; i < uiNumContainerObjects; ++i)
             objects[i + 1] = pContainerObjectsA[i];
         ContainerObject **old = pContainerObjectsA;
-        MemoryManager_Deallocate(GetMemoryManager(), old, false);
+        MemoryManager::Instance().Deallocate(old, false);
         ++uiNumContainerObjects;
         pContainerObjectsA = objects;
     }

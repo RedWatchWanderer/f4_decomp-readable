@@ -1068,18 +1068,8 @@ RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* 
 
 // @f4 0x140f5ed30
 namespace ns_NiPointer_ActorKnowledge_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_ActorKnowledge_scalar_deleting_dtor(layout::NiPointer_ActorKnowledge* self, uint32_t flags) {
@@ -1098,18 +1088,8 @@ void* NiPointer_ActorKnowledge_scalar_deleting_dtor(layout::NiPointer_ActorKnowl
 namespace ns_NiPointer_DetectionListener_scalar_deleting_dtor {
 struct NiPointer_DetectionListener { DetectionListener* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_DetectionListener_scalar_deleting_dtor(NiPointer_DetectionListener* self, uint32_t flags) {
@@ -1145,34 +1125,26 @@ struct DetectionState
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
 {
     BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(&apArg1->m30, apArg2);
     if (apArg1->spDetectionState != 0)
     {
-        DetectionState* value2 = apArg1->spDetectionState;
+        DetectionState* oldDetectionState = apArg1->spDetectionState;
         if (_InterlockedDecrement((long*)&apArg1->spDetectionState->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldDetectionState->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1641,9 +1613,8 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
         if (ActorKnowledge_QueuedDetectionListenerArray_iSize != 0)
         {
             void* value = ActorKnowledge_QueuedDetectionListenerArray;
-            int value2 = ActorKnowledge_QueuedDetectionListenerArray_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)ActorKnowledge_QueuedDetectionListenerArray_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -1656,7 +1627,7 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

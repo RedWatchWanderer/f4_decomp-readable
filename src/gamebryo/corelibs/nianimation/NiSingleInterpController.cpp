@@ -53,19 +53,19 @@ void NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64
 {
     NiInterpController_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
         const uint64_t callResult411 = NiObject_CreateSharedClone(value291, kCloning);
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(pkDest + 0x48);
-        if (!(value461 == callResult411)) {
-            if (!(callResult411 == 0)) {
+        const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(pkDest + 0x48);
+        if (oldInterpolator != callResult411) {
+            if (callResult411 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult411)->value);
             }
             *reinterpret_cast<uint64_t*>(pkDest + 0x48) = callResult411;
-            if (!(value461 == 0)) {
-                const uint32_t atomicValue731 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value461)->value));
-                if (!(atomicValue731 != 0)) {
-                    const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value461);
-                    reinterpret_cast<DispatchInterface141c1f7e0_52*>(value461)->DeleteThis();
+            if (oldInterpolator != 0) {
+                const uint32_t atomicValue731 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpolator)->value));
+                if (atomicValue731 == 0) {
+                    const uint64_t value791 = *reinterpret_cast<const uint64_t*>(oldInterpolator);
+                    reinterpret_cast<DispatchInterface141c1f7e0_52*>(oldInterpolator)->DeleteThis();
                     return;
                 } else {
                     return;
@@ -134,7 +134,6 @@ void NiInterpController_LinkObject();
 void NiSingleInterpController_LinkObject(void)
 {
     NiInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c1f8c0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:138
@@ -672,11 +671,6 @@ void NiSingleInterpController_dtor(NiSingleInterpController* object)
 
 // @f4 0x141c1fb80
 namespace ns_NiSingleInterpController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
 class NiInterpolator {
 public:
@@ -750,10 +744,7 @@ void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int fl
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

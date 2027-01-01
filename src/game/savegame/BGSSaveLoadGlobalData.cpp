@@ -1664,11 +1664,11 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                 BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiflags, 4, 4);
                 tmp4 = 0;
                 BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &tmp4);
-                void* result6 = TESForm_GetFormByNumericID(tmp4);
-                void* pmod = RTDynamicCast(result6, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
+                void* form = TESForm_GetFormByNumericID(tmp4);
+                void* pmod = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
                 if (pmod != 0)
                 {
-                    ImageSpaceModifierInstanceForm* pinstance = (ImageSpaceModifierInstanceForm*)(ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0));
+                    ImageSpaceModifierInstanceForm* pinstance = ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0);
                     if (pinstance != 0)
                     {
                         pinstance->fAge = (*(float*)&fage);
@@ -1683,7 +1683,7 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                         }
                     }
                 }
-                cur = cur - 1;
+                --cur;
             } while ((cur) != 0);
         }
     }
@@ -1945,26 +1945,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 
 // @f4 0x140ce7300  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2306,8 +2287,7 @@ void BGSConstructFormsInAllFilesMap_AddForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t RevertGlobalsFunctor_operator_call(char* arg0, void* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    BGSConstructFormsInAllFilesMap_AddForm(value1, apForm, 0);
+    BGSConstructFormsInAllFilesMap_AddForm(*reinterpret_cast<char**>(arg0), apForm, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_RevertGlobalsFunctor_operator_call
@@ -2373,14 +2353,10 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool(void** self, uint32_t flags) {

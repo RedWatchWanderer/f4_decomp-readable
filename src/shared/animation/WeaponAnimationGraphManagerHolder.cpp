@@ -12,6 +12,7 @@
 #include "shared/RefCounted.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "MemoryManager.h"
 
 // @f4 0x1408223f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:26
 namespace ns_WeaponAnimationGraphManagerHolder_ctor {
@@ -116,7 +117,6 @@ void IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateD
 void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
 {
     IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData();
-    return;
 }
 
 // @f4 0x140822670  shared/animation/WeaponAnimationGraphManagerHolder.cpp:100
@@ -222,20 +222,13 @@ struct AnimationGraphPtr
     }
 };
 
-struct MemoryManager;
 struct WeaponAnimationGraphManagerHolder;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 AnimationGraph* BShkbAnimationGraph_ctor(void* storage, void* behavior, void* project);
 
 bool WeaponAnimationGraphManagerHolder_ConstructAnimationGraph(WeaponAnimationGraphManagerHolder*, AnimationGraphPtr& aspAnimGraph)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 16, true);
+    void* storage = MemoryManager::Instance().Allocate(0x3d0, 16, true);
     aspAnimGraph.Assign(storage ? BShkbAnimationGraph_ctor(storage, 0, 0) : 0);
     return aspAnimGraph.graph != 0;
 }
@@ -468,10 +461,10 @@ bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl(void* c
 namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained-member/base/delete workflow; target's secondary event-sink vptr transitions independently resolved.
 struct BSAnimationGraphManager {virtual ~BSAnimationGraphManager();long uiRefCount;};inline void Release(BSAnimationGraphManager* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder[],WeaponAnimationGraphManagerHolder_vftable_BSTEventSink[],BSTEventSink_BSAnimationGraphEvent_vftable[];
+extern const unsigned char WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder[],WeaponAnimationGraphManagerHolder_vftable_BSTEventSink[],BSTEventSink_BSAnimationGraphEvent_vftable[];
 // src: original RTTI WeaponAnimationGraphManagerHolder and BSTEventSink<BSAnimationGraphEvent>.
 struct WeaponAnimationGraphManagerHolder {const void* vtable0;const void* vtable8;void* field10;BSAnimationGraphManager* spAnimationGraphManager;void IAnimationGraphManagerHolder_dtor();WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned);};
-WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(spAnimationGraphManager);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(spAnimationGraphManager);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor
 
 // @f4 0x142a6cac0  bsmain/bspointerhandlemanager.h:615

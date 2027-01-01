@@ -27,6 +27,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "Scaleform_GFx_Value.h"
+#include "MemoryManager.h"
 
 // @f4 0x140a1be10  game/interface/hud/HUDCompass.cpp:123
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -120,7 +121,6 @@ return iterator(!size ? 0 : GetData() + size);
 class ScrapHeap;
 
 // The arena destructor for the scrap instance has no map name; its kept copy is 0x140a1eb00.
-extern void BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor(void *apArena);
 
 template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
 public:
@@ -153,7 +153,7 @@ public:
     pCurrHeadPos = 0;
     Size = 0;
   }
-  ~BSTObjectArena() { BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor(this); }
+  ~BSTObjectArena();
 
   template <class DestAlloc, int DestN>
   void CopyTo(BSTObjectArena<T, DestAlloc, DestN> &arDestObjectArena) const;
@@ -559,31 +559,6 @@ HUDCompass::HUDCompass(const Scaleform::GFx::Value& arFlashObject, const char* a
 
 // @f4 0x140a1d1e0  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_HUDCompassMarker {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -678,8 +653,8 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 class BSGFxObject : public GFxValue {
 public:
     // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>

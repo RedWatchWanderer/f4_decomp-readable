@@ -38,11 +38,10 @@ struct IndexedLess
 void hkAlgorithm_quickSortRecursive_int_hkVector2Util_IndexedLess(int* pArr, int d, int h, IndexedLess cmpLess)
 {
     int i, j;
-    int str;
 begin:
     i = h;
     j = d;
-    str = pArr[(d + h) >> 1];
+    int str = pArr[(d + h) >> 1];
     do {
         while (cmpLess(pArr[j], str)) { j++; }
         while (cmpLess(str, pArr[i])) { i--; }
@@ -50,10 +49,9 @@ begin:
         {
             if (i != j)
             {
-                int zal;
                 int& pi = pArr[i];
                 int& pj = pArr[j];
-                zal = pi; pi = pj; pj = zal;
+                int zal = pi; pi = pj; pj = zal;
             }
             i--;
             j++;

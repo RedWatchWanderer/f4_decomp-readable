@@ -8,6 +8,7 @@
 #include "types/ScrapHeap.h"
 #include "types/FffTriMorphS.h"
 #include "types/WrinkleWeightData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140682290  shared/facegen/BSFaceGenMorph.cpp:215
 namespace ns_BSFaceGenMorph_ApplyMorphs {
@@ -49,9 +50,6 @@ public:
 };
 
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 class MemoryManager
 {
 public:
@@ -66,13 +64,6 @@ public:
     private:
         void* pPtr;
     };
-
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     ScrapHeap* GetThreadScrapHeap();
 
@@ -137,7 +128,7 @@ void ApplyMorphs(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, WrinkleWeig
         return;
 
     BSDynamicTriShape* dynamicShape = static_cast<BSDynamicTriShape*>(apGeom);
-    ScrapHeap* pscrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    ScrapHeap* pscrapHeap = ::MemoryManager::Instance().GetThreadScrapHeap();
     const unsigned short* dynamicData = BSDynamicTriShape_LockDynamicDataForRead(dynamicShape);
     const unsigned int stride = static_cast<unsigned int>(apGeom->GetDynamicVertexDesc() >> 2) & 0x3C;
     float* pwdst = nullptr;

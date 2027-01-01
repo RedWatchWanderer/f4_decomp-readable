@@ -25,6 +25,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/TESAudio.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
+#include "MemoryManager.h"
 
 // @f4 0x14126b180  game/interface/menus/DialogueMenu.cpp:81
 namespace ns_DialogueMenu_ctor {
@@ -242,20 +243,13 @@ public:
   ~BSTValueEventSource() throw() { BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor(this); }
 };
 
-class MemoryManager;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 class BSInputEnableLayer;
 extern unsigned BSInputEnableLayer_DecRef(BSInputEnableLayer *self) throw();
 class BSInputEnableLayer {
 public:
   unsigned DecRef() throw() { return BSInputEnableLayer_DecRef(this); }
   static __forceinline void operator delete(void *ptr) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
   }
 };
 template <class T> class BSTSmartPointer {

@@ -59,19 +59,15 @@ extern char BSTSmartPointerPrivate_IfHelperDummy[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ThirdPersonState_lambda_3763db3e_operator_call(char* self, layout::HandleListHead_HandleList* arEntry)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
+    char* value2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     char* value3 = value2 == 0 ? 0 : BSTSmartPointerPrivate_IfHelperDummy;
-    layout::BSResource_Entry_NiNode* value4 = arEntry->hHandle.pEntry;
-    char* value5 = value4 == 0 ? 0 : BSTSmartPointerPrivate_IfHelperDummy;
+    char* value5 = arEntry->hHandle.pEntry == 0 ? 0 : BSTSmartPointerPrivate_IfHelperDummy;
     if (value5 == value3) {
         char* value6 = *reinterpret_cast<char**>((self + 0x8));
         *reinterpret_cast<char**>(value6) = reinterpret_cast<char*>(arEntry);
     }
-    char* value8 = *reinterpret_cast<char**>((self + 0x8));
-    char* value9 = *reinterpret_cast<char**>(value8);
-    bool value10 = value9 == 0;
-    return value10;
+    char* value9 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8)));
+    return value9 == 0;
 }
 
 // @f4 0x141250a00  bsmain/BSQueuedResourceCollection.h:216
@@ -352,19 +348,13 @@ extern float fMinCurrentZoom_G_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ThirdPersonState_InitTransition(ThirdPersonState* self, bool abDolly)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.x);
-    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.x) = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.y);
-    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.y) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.z);
-    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.z) = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(&self->fSavedZoomOffset);
-    *reinterpret_cast<uint32_t*>(&self->fTargetZoomOffset) = value4;
-    float value5 = fMinCurrentZoom_G_uValue_str;
-    self->fCurrentZoomOffset = value5;
+    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.x) = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.x);
+    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.y) = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.y);
+    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.z) = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.z);
+    *reinterpret_cast<uint32_t*>(&self->fTargetZoomOffset) = *reinterpret_cast<uint32_t*>(&self->fSavedZoomOffset);
+    self->fCurrentZoomOffset = fMinCurrentZoom_G_uValue_str;
     if (abDolly == 0) {
-        uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->fCurrentZoomOffset);
-        *reinterpret_cast<uint32_t*>(&self->fTargetZoomOffset) = value6;
+        *reinterpret_cast<uint32_t*>(&self->fTargetZoomOffset) = *reinterpret_cast<uint32_t*>(&self->fCurrentZoomOffset);
     }
 }
 }   // namespace ns_ThirdPersonState_InitTransition
@@ -1028,7 +1018,7 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
     int tmp;
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
     {
-        UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+        UserEvents_QTogglePOV_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
@@ -1037,16 +1027,16 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
     {
         if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
         {
-            UserEvents_QZoomIn_local_static_guard = UserEvents_QZoomIn_local_static_guard | 1;
+            UserEvents_QZoomIn_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
             atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
         }
         Object2* result6 = apArg2->QUserEvent();
         if (result6->m0 != UserEvents_QZoomIn_ZoomInStr)
         {
-            Object3* result7 = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
+            Object3* zoomOutString = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
             Object2* result8 = apArg2->QUserEvent();
-            if (result8->m0 != result7->pData)
+            if (result8->m0 != zoomOutString->pData)
             {
                 goto tail_p2;
             }
@@ -1284,15 +1274,11 @@ uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 void ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x60);
-    *reinterpret_cast<uint32_t*>(self + 0x6c) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x64);
-    *reinterpret_cast<uint32_t*>(self + 0x70) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x68);
-    *reinterpret_cast<uint32_t*>(self + 0x74) = value6;
+    *reinterpret_cast<uint32_t*>(self + 0x6c) = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(self + 0x64);
+    *reinterpret_cast<uint32_t*>(self + 0x74) = *reinterpret_cast<const uint32_t*>(self + 0x68);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xe8, 4, 4);
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0xe8);
-    *reinterpret_cast<uint32_t*>(self + 0xec) = value9;
+    *reinterpret_cast<uint32_t*>(self + 0xec) = *reinterpret_cast<const uint32_t*>(self + 0xe8);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc0, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x4), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x128, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xfc, 4, 4);
@@ -1361,7 +1347,7 @@ void ThirdPersonState_Revert(__int64 a0)
     *(uint64_t*)(a0 + 0xc0) = freeRot;
     *(uint8_t *)&((fields::ThirdPersonState *)a0)->bAnimatorMode = (uint8_t)zero;
 
-    void* bone = *(void* *)&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
+    void* bone = *&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
     if (bone)
     {
         *(uint64_t*)(self + 0xe0) = zero;

@@ -28,8 +28,6 @@ extern void IMenu_dtor(uint64_t);
 
 void GameMenuBase_dtor(uint64_t *self)
 {
-  uint64_t *value1;
-
   *self = reinterpret_cast<uint64_t>(GameMenuBase_vftable_SWFToCodeFunctionHandler);
   self[2] = reinterpret_cast<uint64_t>(GameMenuBase_vftable_BSInputEventUser);
   if (*(char *)(self + 0x1b) != '\0') {
@@ -48,12 +46,12 @@ void GameMenuBase_dtor(uint64_t *self)
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x15));
   BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self + 0x13));
-  value1 = (uint64_t *)self[0x12];
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self[0x12];
+  if (value1 != nullptr) {
     delete (ButtonHintBar *)value1;
   }
   value1 = (uint64_t *)self[0x11];
-  if (value1 != (uint64_t *)0x0) {
+  if (value1 != nullptr) {
     delete (BSGFxShaderFXTarget *)value1;
   }
   if (self[0xe] != 0) {
@@ -63,7 +61,6 @@ void GameMenuBase_dtor(uint64_t *self)
   BSTArrayBase_dtor((uint64_t)(self + 0x10));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xe));
   IMenu_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_GameMenuBase_dtor
 
@@ -165,14 +162,14 @@ uint64_t SendHUDMessage_PopHudMode(uint64_t);
 void GameMenuBase_ClearMenuHUDMode(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0xd8);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         const uint8_t value181 = *reinterpret_cast<const uint8_t*>(self + 0x58);
         if (!((value181 & 0x40) <= 0)) {
             SendHUDMessage_PopHudMode((self + 0xd0));
         }
     }
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(self + 0xd8);
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         BSFixedString_dtor(self + 0xd0);
         *reinterpret_cast<uint8_t*>(self + 0xd8) = 0;
     }

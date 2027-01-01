@@ -74,7 +74,6 @@ void hkStringPtr_dtor();
 void cleanupLoadedObjecthkbExpressionData(void)
 {
     hkStringPtr_dtor();
-    return;
 }
 }   // namespace ns_cleanupLoadedObjecthkbExpressionData
 

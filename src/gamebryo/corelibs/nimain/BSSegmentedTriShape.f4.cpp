@@ -3,6 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/NiCullingProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bc4f90  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:98
 namespace ns_BSSegmentedTriShape_CreateClone {

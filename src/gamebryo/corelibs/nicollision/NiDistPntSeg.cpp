@@ -31,7 +31,7 @@ float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& kPnt, const Segme
         if (dot >= fLenSqr)
         {
             *fSegParam = 1.0f;
-            d = d - kSeg->m_kDirection;
+            d -= kSeg->m_kDirection;
         }
         else
         {

@@ -1084,10 +1084,6 @@ void GameVM::UpdateTime()
 
 // @f4 0x1413726e0  game/script/BGSGameVM.cpp:1225
 namespace ns_GameVM_OpenUserLog {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
@@ -1119,9 +1115,7 @@ public:
   Logger(const char *name)
       : ErrorLogger(name), sLogFolder("Logs/Script/User"), pLog(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
+    return MemoryManager::Instance().Allocate(size,
                          0, false);
   }
 };
@@ -2282,7 +2276,6 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
 {
     int64_t *v2;
     int64_t v3;
-    bool v4;
     bool bsaveSucceded;
     uint32_t EVar6;
     uint16_t home_18;
@@ -2290,15 +2283,15 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
     uint8_t s28[16];
 
     MemoryContextScope ctx0(0x12);
-    v4 = ((GameVM *)(self))->IsCompletelyFrozen();
+    bool v4 = ((GameVM *)(self))->IsCompletelyFrozen();
     if (v4) {
         if (*(int64_t *)&((fields::GameVM *)self)->pSaveLoadInterface != 0) {
             v4 = *(bool *)(pSaveLoadManager + 0x3c);
             bsaveSucceded = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(arStorage), v4);
             if (!bsaveSucceded) {
-                BSScript_ErrorLogger_PostError_char_56_BGSGameVM ((uint8_t *)(self + 0x130), "Errors occurred while saving the Papyrus save game data",BSScript::ErrorLogger::ERR_ERROR);
+                BSScript_ErrorLogger_PostError_char_56_BGSGameVM (self + 0x130, "Errors occurred while saving the Papyrus save game data",BSScript::ErrorLogger::ERR_ERROR);
             }
-            if (v4 == false) {
+            if (!v4) {
                 (*(void (**)(int64_t *))(**(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface + 0x28))(*(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface);
                 return;
             }
@@ -2309,11 +2302,11 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
         m_s38.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s38.f1 = "Someone tried to save without freezing the Papyrus VM first. Script save will be flagged as invalid!" ;
         BSFixedString_ctor(s28);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t *)(self + 0x130),(uint8_t *)&m_s38.f0,BSScript::ErrorLogger::ERR_ERROR);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(self + 0x130,(uint8_t *)&m_s38.f0,BSScript::ErrorLogger::ERR_ERROR);
         BSFixedString_dtor(s28);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s38.f0);
         v2 = *(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface;
-        if (v2 != (int64_t *)0x0) {
+        if (v2 != nullptr) {
             ((BSScript::IVMSaveLoadInterface *)v2)->MarkSaveInvalid(*(::BSStorage *)arStorage);
             home_18 = 0xffff;
             if (!((arStorage[0x18] == (uint8_t)0x0) || (*(int64_t *)(arStorage + 0x10) == 0))) {
@@ -2322,7 +2315,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
                     v3 = *(int64_t *)(arStorage + 0x10);
                     **(uint16_t **)(v3 + 0x10) = home_18;
                     v2 = (int64_t *)(v3 + 0x10);
-                    *v2 = *v2 + 2;
+                    *v2 += 2;
                     return;
                 }
             }
@@ -2331,7 +2324,6 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
             }
         }
     }
-    return;
 }
 }   // namespace ns_GameVM_SaveGame
 
@@ -2352,25 +2344,6 @@ public:
     const char* data;
 };
 
-
-// The engine's main heap.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
 
 namespace BSScript {
 
@@ -2471,7 +2444,7 @@ class IMessageBoxCallback {
 public:
     IMessageBoxCallback() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     const void* pVTable;
     uint32_t uiRefCount;
@@ -2924,25 +2897,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 void BSFixedString_ctor(BSFixedString* apString);
 void BSFixedString_dtor(BSFixedString* apString);
 const char* BSFixedString_QString(const BSFixedString* apString);
@@ -3040,7 +2994,7 @@ struct BSCounterStorage {
 template <class Allocator>
 class BSMemStorageAllocated : public BSStorage {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     explicit BSMemStorageAllocated(uint64_t auiSize);
     char pad20[0x38 - 0x18];
 };

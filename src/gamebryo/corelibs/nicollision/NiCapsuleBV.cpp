@@ -28,22 +28,15 @@ public:
     virtual void Init(void* owner);
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned);
 NiBoundingVolume* NiCapsuleBV_ctor_float(void* memory, float scaleA, float scaleB, const NiPoint3& offset, const NiPoint3& direction);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern NiPoint3 NiPoint3_UNIT_X;
 extern NiPoint3 NiPoint3_ZERO;
 
 // src: reasoned name (allocates and constructs the object with unit scales, then initialises it with the owner)
 NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
     NiBoundingVolume* pBV;
     if (memory) {
         NiPoint3 direction = NiPoint3_UNIT_X;
@@ -269,19 +262,12 @@ void NiCapsuleBV_Copy(NiCapsuleBV* apThis, Arg1* kABV)
 }   // namespace ns_NiCapsuleBV_Copy
 
 // @f4 0x141becec0  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:538
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiCapsuleBV_ctor(void*, void*);
 
 void NiCapsuleBV_Clone(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 64, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(64, 0, false);
     if (result != 0) {
         NiCapsuleBV_ctor(result, object);
     }
@@ -396,12 +382,6 @@ NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& kABV)
 
 // @f4 0x141bee290
 namespace ns_NiCapsuleBV_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
 class NiBoundingVolume
 {
@@ -415,9 +395,7 @@ void* NiBoundingVolume::NiCapsuleBV_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -463,13 +441,6 @@ void NiCapsuleBV::CalculateCapsule()
 
 // @f4 0x141bee390  gamebryo/corelibs/nicollision/NiCapsuleBV.inl:28
 namespace ns_NiCapsuleBV_Create {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 class NiCapsuleBV;
 extern NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern NiPoint3 NiPoint3_UNIT_X;   // the default axis
@@ -479,10 +450,7 @@ NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, Ni
 // and extent 1, centered at the origin on the default axis).
 NiCapsuleBV* Create(NiCapsuleBV* volume)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
     if (memory) {
         return NiCapsuleBV_ctor_float(memory, 1.0f, 1.0f, NiPoint3_ZERO, NiPoint3_UNIT_X);
     }

@@ -17,7 +17,6 @@ void bnet_detail_Composite_dtor();
 void bnet_detail_implComposite_bnet_ta_ThreadSafe_dtor(void)
 {
     bnet_detail_Composite_dtor();
-    return;
 }
 
 // @f4 0x1425f96e0

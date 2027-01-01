@@ -100,7 +100,6 @@ void NiExtraData_LinkObject();
 void NiIntegersExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bc45e0  gamebryo/corelibs/nimain/NiIntegersExtraData.cpp:141
@@ -109,7 +108,6 @@ void NiExtraData_RegisterStreamables();
 void NiIntegersExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc45f0  gamebryo/corelibs/nimain/NiIntegersExtraData.cpp:146
@@ -319,7 +317,7 @@ NiIntegersExtraData* NiIntegersExtraData_ctor_uint(NiIntegersExtraData* apThis, 
 	NiExtraData_ctor();
 	apThis->m_piValue = 0;
 	apThis->pVtable = NiIntegersExtraData_vftable;
-	NiIntegersExtraData_SetArray(apThis, (unsigned int)uiSize, piValue);
+	NiIntegersExtraData_SetArray(apThis, uiSize, piValue);
 	return apThis;
 }
 }   // namespace ns_NiIntegersExtraData_ctor_uint
@@ -490,7 +488,6 @@ extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
@@ -501,10 +498,7 @@ extern "C" NiIntegersExtraData* NiIntegersExtraData_scalar_deleting_dtor(NiInteg
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

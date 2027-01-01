@@ -286,7 +286,6 @@ void PassengerInteraction::InitHavok()
 
 // @f4 0x1409c5b30  game/ai/PassengerInteraction.cpp:281
 namespace ns_PassengerInteraction_BeginInteractionImpl {
-
 template <class T> class NiPointer {
 public:
     NiPointer() : pObject(0) {}
@@ -348,7 +347,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
+            || (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.uiHandle = 0;
             spSmartPointerOut = 0;
         }
@@ -467,7 +466,6 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::BeginInteractionImpl(TESActionDa
 
 // @f4 0x1409c5d10  game/ai/PassengerInteraction.cpp:331
 namespace ns_PassengerInteraction_EndInteractionImpl {
-
 template <class T> class NiPointer {
 public:
     NiPointer() : pObject(0) {}
@@ -539,7 +537,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
+            || (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.uiHandle = 0;
             spSmartPointerOut = 0;
         }

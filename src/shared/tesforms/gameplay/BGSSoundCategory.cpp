@@ -27,6 +27,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x1404bd050  shared/tesforms/gameplay/BGSSoundCategory.cpp:98
 namespace ns_BGSSoundCategory_dtor {
@@ -540,7 +541,6 @@ void BGSSoundCategory_SetCategoryVolume(uint64_t self, float afNewVolume)
     localState1.value2 = afNewVolume;
     localState1.value1 = self - 0x30;
     BSTEventSource_Notify_BGSSoundCategoryUtils(reinterpret_cast<uintptr_t>(BGSSoundCategoryUtils_MenuVolChangedSrc), reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 }   // namespace ns_BGSSoundCategory_SetCategoryVolume
 
@@ -1169,11 +1169,6 @@ ConcreteFormFactory<BGSSoundCategory, 134>::~ConcreteFormFactory()
 
 // @f4 0x1404bde00
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSSoundCategory (form type 0x86).
 struct BGSSoundCategoryFormFactory {
     const void* vtable;
@@ -1190,9 +1185,7 @@ BGSSoundCategoryFormFactory* BGSSoundCategoryFormFactory_DeletingDestructor(BGSS
     IFormFactory_UnregisterFormFactory(0x86);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1200,20 +1193,15 @@ BGSSoundCategoryFormFactory* BGSSoundCategoryFormFactory_DeletingDestructor(BGSS
 
 // @f4 0x1404bde70
 namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_scalar_deleting_dtor {
-struct MemoryManager;
 struct SoundCategoryFactory
 {
     const void** vtable;
 };
 
 extern const void* ConcreteFormFactory_BGSSoundCategory_134_vftable[]; // sound category factory vtable
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(SoundCategoryFactory* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 SoundCategoryFactory* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_scalar_deleting_dtor(SoundCategoryFactory* factory, uint32_t deleteFlags)
 {
@@ -1223,11 +1211,7 @@ SoundCategoryFactory* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_scalar
 
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1235,11 +1219,6 @@ SoundCategoryFactory* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_scalar
 
 // @f4 0x1404bdee0
 namespace ns_BGSSoundCategory_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BGSSoundCategory (src: RTTI)
 struct BGSSoundCategory {
     const void* const* vtable;
@@ -1270,9 +1249,7 @@ BGSSoundCategory* BGSSoundCategory_ScalarDeletingDestructor(BGSSoundCategory* ob
     object->vtableTESFullName = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1280,13 +1257,7 @@ BGSSoundCategory* BGSSoundCategory_ScalarDeletingDestructor(BGSSoundCategory* ob
 
 // @f4 0x1404bdf70
 namespace ns_BSISoundCategory_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSISoundCategory_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSISoundCategory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1295,12 +1266,7 @@ void* BSISoundCategory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1324,14 +1290,9 @@ template void BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeCha
 
 // @f4 0x1404be0b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_Create {
-class MemoryManager;
 class BGSSoundCategory;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSSoundCategory* BGSSoundCategory_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1348,12 +1309,9 @@ public:
 BGSSoundCategory* ConcreteFormFactory<BGSSoundCategory, static_cast<ENUM_FORM_ID>(134)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x78;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BGSSoundCategory_ctor(storage);
     }

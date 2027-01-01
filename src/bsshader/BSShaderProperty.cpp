@@ -114,7 +114,6 @@ void NiShadeProperty_LinkObject();
 void BSShaderProperty_LinkObject(void)
 {
     NiShadeProperty_LinkObject();
-    return;
 }
 
 // @f4 0x1427bb7d0  bsshader/BSShaderProperty.cpp:123
@@ -123,7 +122,6 @@ void NiShadeProperty_RegisterStreamables();
 void BSShaderProperty_RegisterStreamables(void)
 {
     NiShadeProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1427bb7e0  bsshader/BSShaderProperty.cpp:128
@@ -305,7 +303,6 @@ void NiObjectNET_PostLinkObject();
 void BSShaderProperty_PostLinkObject(void)
 {
     NiObjectNET_PostLinkObject();
-    return;
 }
 
 // @f4 0x1427bb9d0  bsshader/BSShaderProperty.cpp:169
@@ -722,7 +719,7 @@ void* BSShaderProperty_GetRootName()
 {
     if ((S4_BSShaderProperty & 1) == 0)
     {
-        S4_BSShaderProperty = S4_BSShaderProperty | 1;
+        S4_BSShaderProperty |= 1;
         BSFixedString_ctor(sNullRootName);
         atexit_atonexit(atexit_BSShaderProperty_GetRootName_sNullRootName);
     }
@@ -971,7 +968,6 @@ void BSShaderProperty_ToggleMotionBlurRecurse(__int64);
 void BSShaderProperty_ToggleMotionBlurRecurse(__int64 apObject)
 {
     __int64 ptr;
-    __int64 ptr2;
     unsigned int value;
     __int64 cursor;
     __int64 count;
@@ -979,14 +975,13 @@ void BSShaderProperty_ToggleMotionBlurRecurse(__int64 apObject)
     if (apObject != 0) {
         if ((__int64)((NiAVObject *)apObject)->IsGeometry() == 0) {
             ptr = (__int64)((NiAVObject *)apObject)->IsNode();
-            ptr2 = ptr;
             if (ptr != 0) {
                 value = *(unsigned short*)(ptr + 0x132);
                 if (value != 0) {
                     cursor = 0;
                     count = value;
                     do {
-                        value2 = *(__int64*)(cursor + *(__int64*)(ptr2 + 0x128));
+                        value2 = *(__int64*)(cursor + *(__int64*)(ptr + 0x128));
                         if (value2 != 0) {
                             BSShaderProperty_ToggleMotionBlurRecurse(value2);
                         }
@@ -1323,20 +1318,10 @@ void* BSRenderPass_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427bcb60
 namespace ns_BSShaderProperty_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Shader property of a geometry (RTTI); its destructor body is BSShaderProperty_dtor.
@@ -1514,7 +1499,7 @@ uint32_t BSLight_QAffectLand(const BSLight* self)
 
 // @f4 0x1427bccc0  bsshader/BSFadeNode.h:315
 struct Obj { char m_pad[1]; };
-Obj* BSFadeNode_QLightData(Obj* self) { return (Obj*)(self + 0x140); }
+Obj* BSFadeNode_QLightData(Obj* self) { return self + 0x140; }
 
 // @f4 0x1427bccd0  bsshader/BSShaderProperty.h:458
 // src: reasoned name

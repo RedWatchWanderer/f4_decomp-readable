@@ -168,14 +168,13 @@ void BGSMovableStatic_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t uitempint;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x118);
         uitempint = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             const uint64_t callResult361 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&uitempint), callResult361);
-            const uint32_t value541 = uitempint;
-            const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_uint(value541);
+            const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_uint(uitempint);
             *reinterpret_cast<uint64_t*>(self + 0x118) = callResult581;
         }
         TESForm_SetInitialized(self, 1);
@@ -319,10 +318,6 @@ void ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_dtor(ConcreteFormFactory
 // @f4 0x1402f1320
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -344,10 +339,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>* ConcreteFormFactory_BGSMovableStatic_
 {
     object->ConcreteFormFactory<BGSMovableStatic, 38>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -357,10 +349,6 @@ ConcreteFormFactory<BGSMovableStatic, 38>* ConcreteFormFactory_BGSMovableStatic_
 // @f4 0x1402f1390
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -382,10 +370,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>* ConcreteObjectFormFactory_BGSMovableS
 {
     object->ConcreteFormFactory<BGSMovableStatic, 38>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -394,13 +379,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>* ConcreteObjectFormFactory_BGSMovableS
 
 // @f4 0x1402f1400
 namespace ns_BGSMovableStatic_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSMovableStatic_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSMovableStatic_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -408,9 +387,7 @@ void* BGSMovableStatic_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMovableStatic_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -418,14 +395,9 @@ void* BGSMovableStatic_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1402f1460  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_Create {
-class MemoryManager;
 class BGSMovableStatic;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSMovableStatic* BGSMovableStatic_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -441,12 +413,9 @@ public:
 BGSMovableStatic* ConcreteFormFactory<BGSMovableStatic, static_cast<ENUM_FORM_ID>(38)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x128;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSMovableStatic_ctor(storage);
     }

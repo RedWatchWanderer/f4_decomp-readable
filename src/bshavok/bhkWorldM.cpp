@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141db5050  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // Returns the vector with the sign bit of every 32-bit lane cleared.
@@ -69,11 +70,7 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char bhkWorldM_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* bhkWorld_dtor(Object*, int);
 
 void* bhkWorldM_scalar_deleting_dtor(Object* apArg1, int apArg2)
@@ -82,11 +79,7 @@ void* bhkWorldM_scalar_deleting_dtor(Object* apArg1, int apArg2)
     bhkWorld_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

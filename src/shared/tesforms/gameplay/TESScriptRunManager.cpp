@@ -535,8 +535,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     if (aeNextExp == FLOW_REFERENCE_FUNCTION) {
         unsigned int uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
-        SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
-        pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
+        SCRIPT_REFERENCED_OBJECT* pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
         if (pScriptRefObj != 0)
             if (pScriptRefObj->pForm != 0)
                 *appRefObject = dynamic_cast<TESObjectREFR*>(pScriptRefObj->pForm);
@@ -608,14 +607,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void ScriptRunManager_dtor(ScriptRunManager* apThis)
 {
-	unsigned __int64 v0 = apThis->m_pScriptRunner;
-	if (v0)
+	unsigned __int64 oldScriptRunner = apThis->m_pScriptRunner;
+	if (oldScriptRunner)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldScriptRunner, false);
 	apThis->m_pScriptRunner = 0;
 	apThis->pCurrentRunner = 0;
 	return;
@@ -636,7 +635,7 @@ void* ScriptRunManager_Instance()
 {
     if ((S20_TESScriptRunManager & 1) == 0)
     {
-        S20_TESScriptRunManager = S20_TESScriptRunManager | 1;
+        S20_TESScriptRunManager |= 1;
         instance_TESScriptRunManager = 0;
         instance_pCurrentRunner = 0;
         atexit_atonexit(atexit_ScriptRunManager_Instance_instance);
@@ -647,13 +646,7 @@ void* ScriptRunManager_Instance()
 
 // @f4 0x1405575d0  shared/tesforms/gameplay/TESScriptRunManager.cpp:1036
 namespace ns_ScriptRunManager_Run {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern long irunningscripts;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 struct Script;
 struct ScriptLocals;
 struct TESObject;
@@ -681,14 +674,10 @@ struct ScriptRunner {
     failed = false;
   }
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
   bool Run(Script *, TESObjectREFR *, ScriptLocals *, TESObjectREFR *,
                      bool, bool, bool, float);
@@ -713,13 +702,13 @@ bool ScriptRunManager::Run(Script *apScript, TESObjectREFR *apOwnerObject,
                                     abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
     pCurrentRunner = 0;
   } else {
-    ScriptRunner *next = new ScriptRunner;
+    ScriptRunner *pTempScriptRunner = new ScriptRunner;
     ScriptRunner *poldcurrent = pCurrentRunner;
-    pCurrentRunner = next;
-    bStopObjectScriptExecution = next->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
+    pCurrentRunner = pTempScriptRunner;
+    bStopObjectScriptExecution = pTempScriptRunner->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
                                  abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
     pCurrentRunner = poldcurrent;
-    delete next;
+    delete pTempScriptRunner;
   }
   _InterlockedDecrement(&irunningscripts);
   return bStopObjectScriptExecution;
@@ -728,12 +717,6 @@ bool ScriptRunManager::Run(Script *apScript, TESObjectREFR *apOwnerObject,
 
 // @f4 0x140557820  shared/tesforms/gameplay/TESScriptRunManager.cpp:1078
 namespace ns_ScriptRunManager_InitActionList {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 class Script;
 class ScriptLocals;
 struct TESObject;
@@ -761,14 +744,10 @@ struct ScriptRunner {
     failed = false;
   }
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
   bool InitActionList(Script *apScript, TESObjectREFR *apOwnerObject,
                       ScriptLocals *apOwnerVars);
@@ -787,9 +766,9 @@ bool ScriptRunManager::InitActionList(Script *apScript,
   if (!m_pScriptRunner)
     m_pScriptRunner = new ScriptRunner;
   if (m_pScriptRunner->runningScript) {
-    ScriptRunner *runner = new ScriptRunner;
-    runner->InitActionList(apScript, apOwnerObject, apOwnerVars);
-    delete runner;
+    ScriptRunner *pTempScriptRunner = new ScriptRunner;
+    pTempScriptRunner->InitActionList(apScript, apOwnerObject, apOwnerVars);
+    delete pTempScriptRunner;
   } else {
     m_pScriptRunner->InitActionList(apScript, apOwnerObject, apOwnerVars);
   }
@@ -799,23 +778,6 @@ bool ScriptRunManager::InitActionList(Script *apScript,
 
 // @f4 0x1405579c0  shared/tesforms/gameplay/TESScriptRunManager.cpp:1111
 namespace ns_ScriptRunManager_Endian {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* mem, uint32_t* state);
-public:
-    void* Allocate(uint64_t size, uint32_t align, bool aligned);
-    void Deallocate(void* ptr, bool aligned);
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
 class Script;
 
 class ScriptRunner {
@@ -848,10 +810,10 @@ public:
     void Endian(Script* script);
 
     static void* operator new(size_t sz) {
-        return MemoryManager::GetSingleton()->Allocate(sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::GetSingleton()->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -861,9 +823,9 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
     }
     ScriptRunner* runner = *runnerPtr;
     if (runner->m_scriptRunning) {
-        ScriptRunner* tmp = new ScriptRunner();
-        tmp->Endian(apScript);
-        delete tmp;
+        ScriptRunner* pTempScriptRunner = new ScriptRunner();
+        pTempScriptRunner->Endian(apScript);
+        delete pTempScriptRunner;
     } else {
         runner->Endian(apScript);
     }
@@ -1012,13 +974,7 @@ bool TESScriptRunManager_lambda_c4b33950_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140557e40
 namespace ns_ScriptLocals_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ScriptLocals_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ScriptLocals_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1026,9 +982,7 @@ void* ScriptLocals_scalar_deleting_dtor(void* object, uint32_t flags)
     ScriptLocals_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1134,22 +1088,14 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunMa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager
 
 // @f4 0x142b6cbb0
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* instance_TESScriptRunManager;
 extern void* instance_pCurrentRunner;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_ScriptRunManager_Instance_instance()
 {
     void* value = instance_TESScriptRunManager;
     if (value != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         instance_TESScriptRunManager = 0;
     }
     instance_pCurrentRunner = 0;

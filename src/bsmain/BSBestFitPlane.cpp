@@ -45,7 +45,7 @@ bool getBestFitPlane(unsigned int vcount, const float* points, unsigned int vstr
     float originX = 0;
     float originY = 0;
     float originZ = 0;
-    float weightTotal = 0;
+    float wtotal = 0;
 
     const char* source = (const char*)points;
     const char* weightSource = (const char*)weights;
@@ -61,11 +61,11 @@ bool getBestFitPlane(unsigned int vcount, const float* points, unsigned int vstr
         originX += point[0] * weight;
         originY += point[1] * weight;
         originZ += point[2] * weight;
-        weightTotal += weight;
+        wtotal += weight;
         source += vstride;
     }
 
-    float recip = 1.0f / weightTotal;
+    float recip = 1.0f / wtotal;
     originX *= recip;
     originY *= recip;
     originZ *= recip;

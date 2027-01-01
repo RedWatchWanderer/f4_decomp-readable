@@ -349,7 +349,6 @@ void TESAIForm_SetAggression(uint64_t self, uint64_t acAggression, uint64_t abAd
         return;
     }
     reinterpret_cast<DispatchInterface_23*>((self + 0xffffffffffffff08ULL))->Invoke(8);
-    return;
 }
 
 // @f4 0x14014cab0  shared/formcomponents/TESAIForm.cpp:121
@@ -819,8 +818,8 @@ struct TESAIForm
 
 void TESAIForm::SetNoSlowApproachAggroRadius(bool abSlow)
 {
-	u14 = u14 & 0xfffffffe;
-	u14 = u14 | ((unsigned char)abSlow & 1);
+	u14 &= 0xfffffffe;
+	u14 |= ((unsigned char)abSlow & 1);
 }
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 

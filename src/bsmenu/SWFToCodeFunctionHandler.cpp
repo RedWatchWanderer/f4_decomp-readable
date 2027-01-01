@@ -86,7 +86,7 @@ void SWFToCodeFunctionHandler::RegisterCodeObject(void* arMovie, Value* arMenuOb
                 }
                 nsSWFFunctionHandler_spMovie = 0;
                 unsigned int flags = nsSWFFunctionHandler_CodeObj_Type;
-                if ((((uint8_t)(flags >> 6) & 1)) != 0)
+                if (((uint8_t)(flags >> 6) & 1) != 0)
                 {
                     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsSWFFunctionHandler_CodeObj, &nsSWFFunctionHandler_CodeObj, nsSWFFunctionHandler_CodeObj_mValue_IValue);
                     nsSWFFunctionHandler_CodeObj = 0;
@@ -140,7 +140,7 @@ void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apA
                     void* result5 = BSFixedString_QString(strCleanupFuncName);
                     Scaleform_GFx_Value_ObjectInterface_Invoke(arMenuObj->pObjectInterface, arMenuObj->mValue, 0, result5, 0, 0, (((*(int*)&arMenuObj->m8) & 0x8f) == 0xa));
                 }
-                if ((((uint8_t)(nsSWFFunctionHandler_CodeObj_Type >> 6) & 1)) != 0)
+                if (((uint8_t)(nsSWFFunctionHandler_CodeObj_Type >> 6) & 1) != 0)
                 {
                     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsSWFFunctionHandler_CodeObj, &nsSWFFunctionHandler_CodeObj, nsSWFFunctionHandler_CodeObj_mValue_IValue);
                     nsSWFFunctionHandler_CodeObj = 0;

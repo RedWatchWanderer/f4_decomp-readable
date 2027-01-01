@@ -17,6 +17,7 @@
 #include "types/BSPathingSolution.h"
 #include "enums/BSCRC32.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14078ef20  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:41
 namespace ns_PathingRequestClosestGoal_ctor {
@@ -154,18 +155,18 @@ void* BSPathingLocation_Write(void*, void*);
 void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathingStreamWrite* arStream)
 {
     PathingRequest_Write(apArg1, arStream);
-    int value2 = apArg1->Goals_iSize;
+    int goalsSize = apArg1->Goals_iSize;
     arStream->DoWrite(apArg1->Goals_iSize);
-    unsigned __int64 value7 = value2;
-    if (value2 != 0)
+    unsigned __int64 value7 = goalsSize;
+    if (goalsSize != 0)
     {
         __int64 cur = 0;
-        unsigned __int64 cur2 = (unsigned int)value2;
+        unsigned __int64 cur2 = (unsigned int)goalsSize;
         do
         {
             BSPathingLocation_Write((uint8_t*)apArg1->Goals_pBuffer + cur, arStream);
-            cur = cur + 0x30;
-            cur2 = cur2 - 1;
+            cur += 0x30;
+            --cur2;
         } while ((cur2) != 0);
         value7 = cur2;
     }
@@ -556,9 +557,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(F
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestClosestGoal;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -887,13 +887,7 @@ void PathingRequestClosestGoal::PathingRequestClosestGoal_dtor() {
 
 // @f4 0x140790260
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosestGoal {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosestGoal(PolymorphicObject* object, uint32_t flags)
@@ -902,12 +896,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosestGoal(Polymor
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -916,13 +905,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosestGoal(Polymor
 
 // @f4 0x1407902b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosestGoal {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosestGoal(PolymorphicObject* object, uint32_t flags)
@@ -931,12 +914,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosestGoal(Polymor
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -945,13 +923,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosestGoal(Polymor
 
 // @f4 0x140790300
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosestGoal {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 struct PathBuilderFactory {
     void* vtable;
@@ -964,12 +936,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosestG
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -978,13 +945,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosestG
 
 // @f4 0x140790350
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosestGoal {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosestGoal(PolymorphicObject* object, uint32_t flags)
@@ -993,12 +954,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1015,12 +971,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1028,32 +978,21 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosestGoal_BSPat
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1407903f0
 namespace ns_PathingRequestClosestGoal_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingRequestClosestGoal_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PathingRequestClosestGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PathingRequestClosestGoal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1090,32 +1029,30 @@ void BSPathingSolution_dtor(uint8_t *);
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
     int *v1;
-    int64_t *v2;
     uint64_t *v3;
-    uint8_t *this_00;
     int v4;
     bool bret;
     int v6;
     uint64_t *spreq;
 
-    v2 = (int64_t *)*aspRequest;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *request = (int64_t *)*aspRequest;
+    if (request != nullptr) {
         if (icrc_PathingRequestClosestGoal == 0) {
-            BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&icrc_PathingRequestClosestGoal), (char const *__restrict)("PathingRequestClosestGoal"), (BSCRC32::ForceCaseMode)(0), 0);
+            BSCRC32::GenerateCRC(*&icrc_PathingRequestClosestGoal, (char const *__restrict)("PathingRequestClosestGoal"), (BSCRC32::ForceCaseMode)(0), 0);
         }
         v4 = icrc_PathingRequestClosestGoal;
-        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
+        v6 = (int)((**(vfunc_t **)(*request + 8))(request));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
             spreq = v3;
-            if (v3 != (uint64_t *)0x0) {
+            if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            bret = PathingRequestClosestGoal_PathBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
-            if (v3 != (uint64_t *)0x0) {
+            bret = PathingRequestClosestGoal_PathBuilder_BuildPath(self + 8, (uint8_t *)&spreq,aspRetSolution);
+            if (v3 != nullptr) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
-                    (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+                    (**(vfunc_t **)*v3)(v3,1);
                 }
             }
             goto LAB;
@@ -1123,14 +1060,14 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     }
     bret = false;
 LAB:
-    this_00 = *(uint8_t **)aspRetSolution;
-    if (this_00 != (uint8_t *)0x0) {
+    uint8_t *this_00 = *(uint8_t **)aspRetSolution;
+    if (this_00 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BSPathingSolution_dtor(this_00);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
     }
     return bret;

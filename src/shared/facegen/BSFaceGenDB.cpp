@@ -160,12 +160,12 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Destroy(RefCounted** arspTriData)
 // @f4 0x14066b6c0  shared/facegen/BSFaceGenDB.cpp:115
 bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspTriData);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
-        if (!(value2 == 0)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x8);
-            return value3 == 1;
+    const uint64_t triData = *reinterpret_cast<const uint64_t*>(arspTriData);
+    if (triData != 0) {
+        const uint64_t morphData = *reinterpret_cast<const uint64_t*>(triData + 0x58);
+        if (morphData != 0) {
+            const uint32_t refCount = *reinterpret_cast<const uint32_t*>(morphData + 0x8);
+            return refCount == 1;
         }
         return static_cast<bool>(1);
     }
@@ -4672,8 +4672,8 @@ uint64_t BSFixedString_ctor_2(uint64_t);
 
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_bool(uint64_t self, uint64_t aNameText, uint64_t arUserArgs)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arUserArgs);
-    *reinterpret_cast<uint8_t*>((self + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    const uint8_t userArgs = *reinterpret_cast<const uint8_t*>(arUserArgs);
+    *reinterpret_cast<uint8_t*>((self + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(userArgs));
     BSFixedString_ctor_2((self + 8));
     return self;
 }
@@ -4945,9 +4945,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value3 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -4960,9 +4959,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -4970,7 +4969,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor
 
@@ -5372,13 +5370,12 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_TRI(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x20;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_f09b7d07(&sub2->m11600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_TRI = (void*)cur;
@@ -5390,7 +5387,7 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
         Object4* sub3 = (Object4*)cur2;
         BSFixedString_dtor(&sub3->m10);
         BSFixedString_dtor(sub3);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_TRI(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);
@@ -5769,7 +5766,6 @@ void BSFixedString_dtor();
 void FffTriMorphS_dtor(void)
 {
     BSFixedString_dtor();
-    return;
 }
 }   // namespace ns_FffTriMorphS_dtor
 
@@ -6598,15 +6594,12 @@ void BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSResource_Streamer_AcquireEntry_CoordData(int64_t self,int64_t apReq,uint8_t *arArgs)
 
 {
-  uint64_t value1;
-  int64_t value2;
-
-  value1 = *(uint64_t *)(apReq + 0x38);
-  value2 = (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
+  uint64_t oldEntry = *(uint64_t *)(apReq + 0x38);
+  int64_t value2 = (((((apReq - self) - 0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
   *arArgs = *(uint8_t *)(value2 + self);
   BSFixedString_operator_assign((uint64_t)(arArgs + 8),(uint64_t)(value2 + self + 8));
   *(uint64_t *)(apReq + 0x38) = 0;
-  return value1;
+  return oldEntry;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_CoordData
 
@@ -7646,9 +7639,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
   if (value3 != 0) {
     if (argument1->iSize != 0) {
       value2 = (uint64_t)argument1->iSize;
@@ -7661,9 +7653,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -7671,7 +7663,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
     }
     argument1->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear
 
@@ -10770,7 +10761,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -10794,18 +10785,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x1406762d0
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_CoordData()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_CoordData
 
@@ -10818,7 +10809,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -10842,18 +10833,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x140676320
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_TRI()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_TRI
 
@@ -12307,20 +12298,20 @@ struct Owner {
     int unk00;
 };
 
-bool BSResource_EntryDBBaseUtil_WaitForEntry(Rec* rec, bool flag, int arg4, Owner* self);
-void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, Owner* self);
+bool BSResource_EntryDBBaseUtil_WaitForEntry(Rec* pentry, bool flag, int arg4, Owner* self);
+void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* pentry, Owner* self);
 
 // Settles the record behind the pointer, lets the database take it over when
 // the settling call did not, and returns 0 when the record is left in one of
 // the two transient states; a null record returns 1.
 int BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor(Owner* self, Rec** arHandle, bool abFlush, int auiMaxPriority)
 {
-    Rec* rec = *arHandle;
+    Rec* pentry = *arHandle;
     BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
-    if (rec != 0) {
-        if (!BSResource_EntryDBBaseUtil_WaitForEntry(rec, abFlush, auiMaxPriority, self))
-            BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, rec, self);
-        unsigned int state = rec->state0c & 0x70000000u;
+    if (pentry != 0) {
+        if (!BSResource_EntryDBBaseUtil_WaitForEntry(pentry, abFlush, auiMaxPriority, self))
+            BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, pentry, self);
+        unsigned int state = pentry->state0c & 0x70000000u;
         if (state == 0x30000000u || state == 0x40000000u)
             eresult = BSResource::EC_NONE;
     }

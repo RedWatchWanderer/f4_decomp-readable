@@ -160,7 +160,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >>
+        (spSmartPointerOut->m_uiRefCount >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }

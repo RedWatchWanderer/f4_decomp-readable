@@ -83,10 +83,6 @@ public:
 };
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState (protected)
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 extern const NiQuaternion NiQuaternion_IDENTITY;
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -148,12 +144,10 @@ public:
     Parent() throw() : refCount(0), Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO), fScale(1.0f) {}
     void LoadBinary(NiStream& arStream) throw();
     static void* operator new(size_t n) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void* p) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -258,19 +252,13 @@ ParentPtr Parents::FindMatch(const BSFixedString& arName, const char* apSuffix) 
 // @f4 0x141d67b50  bshavok/BSConnectPoint.cpp:1102
 namespace ns_BSConnectPoint_Parents_FindMatch_ConnectPointName {
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
-extern void MemoryManager_Deallocate(void*, void*, bool) throw();
-
 namespace BSConnectPoint {
 class Parent {
 public:
     long refCount;
     BSFixedString ParentName, Name;
     static void operator delete(void* p) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 }

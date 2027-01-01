@@ -73,8 +73,7 @@ void BSReadWriteLock_UnlockWrite(void*);
 
 void NavMeshArray_RemoveNavMesh(void* apArg1, Object* apArg2, void* unusedArg3)
 {
-    void* tmp;
-    tmp = apArg2->m0;
+    void* tmp = apArg2->m0;
     if (apArg2->m0 != 0)
     {
         _InterlockedIncrement((long*)&apArg2->m0->m30);
@@ -513,21 +512,20 @@ void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 void NavMeshArray::RemoveNavMeshByIndexInternal(unsigned int auiIndex)
 {
 	unsigned char tryLockExpiredNavMeshesForWrite = BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
-	if ((unsigned char)tryLockExpiredNavMeshesForWrite)
+	if (tryLockExpiredNavMeshesForWrite)
 	{
-	BSTArray_Remove_NavMesh(this, (unsigned int)auiIndex, 1);
+	BSTArray_Remove_NavMesh(this, auiIndex, 1);
 	BSPathing_UnlockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
 	return;
 	}
-	unsigned __int64 v0 = NavMeshes_pBuffer->a0[(unsigned __int64)((unsigned int)auiIndex)];
-	unsigned __int64 v1;
-	v1 = v0;
+	unsigned __int64 v0 = NavMeshes_pBuffer->a0[(unsigned __int64)(auiIndex)];
+	unsigned __int64 v1 = v0;
 	if (v0)
 	{
 	v1 = v0 + 0x28;
 	}
 	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
-	BSTArray_Remove_NavMesh(this, (unsigned int)auiIndex, 1);
+	BSTArray_Remove_NavMesh(this, auiIndex, 1);
 }
 }   // namespace ns_NavMeshArray_RemoveNavMeshByIndexInternal
 
@@ -546,8 +544,7 @@ void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 unsigned int NavMeshArray_lambda_6350d609_operator_call(void*, Arg1* arspNavmesh)
 {
 	unsigned __int64 v0 = arspNavmesh->pPtr;
-	unsigned __int64 v1;
-	v1 = v0;
+	unsigned __int64 v1 = v0;
 	if (v0)
 	{
 	v1 = v0 + 0x28;
@@ -572,8 +569,7 @@ void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 unsigned int NavMeshArray_lambda_6350d609_helper_func_cdecl(Object* arspNavmesh)
 {
 	unsigned __int64 v0 = arspNavmesh->pPtr;
-	unsigned __int64 v1;
-	v1 = v0;
+	unsigned __int64 v1 = v0;
 	if (v0)
 	{
 	v1 = v0 + 0x28;

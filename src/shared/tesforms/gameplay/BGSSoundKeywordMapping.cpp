@@ -217,8 +217,8 @@ void BGSSoundKeywordMapping_InitializeData(BGSSoundKeywordMapping* self)
     self->pDescriptor = nullptr;
     self->pExteriorTail = nullptr;
     self->pVATSDescriptor = nullptr;
-    const float value4 = fDefaultVATSDescriptorThreshold_uValue_str;
-    self->fVATSDescThreshold = value4;
+    const float defaultVATSDescriptorThreshold = fDefaultVATSDescriptorThreshold_uValue_str;
+    self->fVATSDescThreshold = defaultVATSDescriptorThreshold;
 }
 
 // @f4 0x1402db180  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:51
@@ -861,14 +861,14 @@ unsigned int BGSAudio_GetSoundKeywordPriority(unsigned __int64);
 unsigned int BGSSoundKeywordMapping_lambda_e2569c66_operator_call(Object* apThis, unsigned __int64 apKeyword)
 {
 	unsigned int soundKeywordPriority = BGSAudio_GetSoundKeywordPriority(apKeyword);
-	Type1_0* v0 = apThis->rankedKeywordA;
-	unsigned int capacity2 = v0->k0.capacity;
-	unsigned int v2 = (unsigned int)soundKeywordPriority;
+	Type1_0* rankedKeyword = apThis->rankedKeywordA;
+	unsigned int capacity2 = rankedKeyword->k0.capacity;
+	unsigned int v2 = soundKeywordPriority;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->rankedKeywordA->k0);
-	unsigned int r1 = v0->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r1 != 0xffffffff)
+	unsigned int r1 = rankedKeyword->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
+	if (r1 != 0xffffffff)
 	{
-	Elem2_8* v3 = (Elem2_8*)&((Elem2_8*)v0->k0.data)[(unsigned __int64)((unsigned int)r1)];
+	Elem2_8* v3 = &((Elem2_8*)rankedKeyword->k0.data)[(unsigned __int64)(r1)];
 	if (v3)
 	{
 	v3->u0 = v2;

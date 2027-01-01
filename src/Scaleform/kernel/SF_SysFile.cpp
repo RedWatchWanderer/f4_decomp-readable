@@ -960,5 +960,4 @@ void malloc_2();
 void j_malloc(void)
 {
     malloc_2();
-    return;
 }

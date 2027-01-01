@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stddef.h>
+#include "MemoryManager.h"
 
 // @f4 0x141c31290  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:155
 // src: checked FO4 clone template; target RTTI identifies NiBlendBoolInterpolator. Field defaults, base constructor/copy bindings and TLS category recovered independently.

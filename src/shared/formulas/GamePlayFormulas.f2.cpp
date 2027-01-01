@@ -134,7 +134,7 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int aeActivity, int aeDiff
             xmm6 = p->unk08;
         }
     }
-    xmm6 = xmm6 * xmm8;
+    xmm6 *= xmm8;
     if (xmm6 < xmm7) {
         return xmm7;
     }

@@ -55,16 +55,16 @@ void BSMeshCombiner_AddTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, u
 void BSMeshCombiner_AddLODTriShape(BSMeshCombiner* a, BSMeshLODTriShape* apShape, bool abPreserveMarkers, BSLeafAnimNode* apRootLeafAnim)
 {
     int addindex = -1;
-    uint16_t total = 0;
+    uint16_t uioffset = 0;
     uint32_t l = 0;
     while (l < 3) {
         uint32_t uicount = apShape->uiNumPrimitivesA[l];
         if (uicount != 0) {
-            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, total, (int)uicount, l, apRootLeafAnim, &addindex);
+            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, uioffset, (int)uicount, l, apRootLeafAnim, &addindex);
         }
         uint16_t c = (uint16_t)uicount;
         c = (uint16_t)(c + c * 2);
-        total = (uint16_t)(total + c);
+        uioffset = (uint16_t)(uioffset + c);
         ++l;
     }
 }
@@ -546,12 +546,12 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, v
     if (pnode != nullptr) {
         uint32_t uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            Node** p = pnode->children;
+            Node** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
-                ++p;
+                BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
             } while (--uientry != 0);
-            BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
+            BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
@@ -1070,23 +1070,23 @@ int BSMeshCombiner_lambda_54fc6ccb_operator_call(TraversalVisitor* visitor, Trav
 int BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSMeshCombiner_lambda_54fc6ccb_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSMeshCombiner_lambda_54fc6ccb_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb
 
@@ -1846,10 +1846,10 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->spShape;
@@ -1859,7 +1859,7 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	_InterlockedIncrement(&v3->m_uiRefCount);
 	}
 	v2->p0 = v3;
-	v2->u8 = (unsigned short)aValue->uiOffset;
+	v2->u8 = aValue->uiOffset;
 	v2->uc = aValue->uiPrimCount;
 	}
 	}
@@ -2422,7 +2422,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet();
 void BSTHashMapBase_SetAtIfNotPresent_BSTriShape(void)
 {
     BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet();
-    return;
 }
 }   // namespace ns_BSTHashMapBase_SetAtIfNotPresent_BSTriShape
 

@@ -67,17 +67,17 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
         {
             uint32_t v_lh3;
             char v_lh2;
-            settingEventHandlers = (__int64)SettingHandlerMap_QSettingEventHandlers();
-            v1043 = (__int64)(settingEventHandlers + (__int64)8);
+            settingEventHandlers = SettingHandlerMap_QSettingEventHandlers();
+            v1043 = settingEventHandlers + (__int64)8;
             BSCRC32_GenerateCRC_uint64(&v_lh3, (uint64_t)v1006, 0);
             v1037 = v_lh3;
-            v1038 = (__int64)(*(__int64*)((char*)(v1043) + 32));
+            v1038 = *(__int64*)((char*)(v1043) + 32);
             noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1038, v1037, &pSetting, &apFn, (__int64)&v_lh2);
             if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
                 do {
-                    v1057 = (__int64)(v1043);
-                    BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator((__int64)(v1057));
-                    v1071 = (__int64)(*(__int64*)((char*)(v1043) + 32));
+                    v1057 = v1043;
+                    BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(v1057);
+                    v1071 = *(__int64*)((char*)(v1043) + 32);
                     noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1071, v1037, &pSetting, &apFn, (__int64)&v_lh2);
                 } while (noOpPreviousValueFunctor2 == (unsigned char)0);
             }
@@ -85,43 +85,43 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
         v1005(*v1006);
         return;
     }
-    settingEventHandlers2 = (__int64)SettingHandlerMap_QSettingEventHandlers();
-    v1112 = (__int64)(settingEventHandlers2);
+    settingEventHandlers2 = SettingHandlerMap_QSettingEventHandlers();
+    v1112 = settingEventHandlers2;
     BSCRC32_GenerateCRC_uint64((uint32_t*)&pSetting, (uint64_t)v1006, 0);
-    v1126 = (__int64)(*(__int64*)((char*)(v1112) + 40));
+    v1126 = *(__int64*)((char*)(v1112) + 40);
     if (v1126 != (__int64)0) {
-        v1127 = (unsigned int)(*(unsigned int*)((char*)(v1112) + 12));
-        v1128 = (unsigned int)(*(uint32_t*)&pSetting);
-        v1129 = (unsigned int)(v1127 - (unsigned int)1);
+        v1127 = *(unsigned int*)((char*)(v1112) + 12);
+        v1128 = *(uint32_t*)&pSetting;
+        v1129 = v1127 - (unsigned int)1;
         v1130 = (__int64)(v1129 & v1128);
-        t26 = (__int64)(v1130 << (int)1);
-        v1131 = (__int64)(v1130 + t26);
-        t27 = (__int64)(v1131 << (int)3);
-        v1132 = (__int64)(v1126 + t27);
-        if ((__int64)*(__int64*)((char*)(v1126) + (v1131)*8 + 16) != (__int64)0) {
+        t26 = v1130 << 1;
+        v1131 = v1130 + t26;
+        t27 = v1131 << 3;
+        v1132 = v1126 + t27;
+        if (*(__int64*)((char*)(v1126) + (v1131)*8 + 16) != (__int64)0) {
             v1133 = 0;
             v1134 = 0;
-            while ((__int64)*(__int64*)((char*)(v1132)) != (__int64)v1006) {
-                v1134 = (__int64)(v1132);
-                v1132 = (__int64)(*(__int64*)((char*)(v1132) + 16));
-                if (v1132 != (__int64)*(__int64*)((char*)(v1112) + 24)) continue;
+            while (*(__int64*)((char*)(v1132)) != (__int64)v1006) {
+                v1134 = v1132;
+                v1132 = *(__int64*)((char*)(v1132) + 16);
+                if (v1132 != *(__int64*)((char*)(v1112) + 24)) continue;
                 return;
             }
-            v1138 = (__int64)(*(__int64*)((char*)(v1132) + 16));
-            v1139 = (__int64)(*(__int64*)((char*)(v1112) + 24));
+            v1138 = *(__int64*)((char*)(v1132) + 16);
+            v1139 = *(__int64*)((char*)(v1112) + 24);
             if (v1138 == v1139) {
                 if (v1134 != (__int64)0) {
-                    *(__int64*)((char*)(v1134) + 16) = (__int64)(v1139);
+                    *(__int64*)((char*)(v1134) + 16) = v1139;
                 }
-                *(__int64*)((char*)(v1132) + 16) = (__int64)(v1133);
-                *(int*)((char*)(v1112) + 16) += (int)1;
+                *(__int64*)((char*)(v1132) + 16) = v1133;
+                *(int*)((char*)(v1112) + 16) += 1;
                 return;
             }
-            v1144 = (__int64)(v1138);
-            *(__int64*)((char*)(v1132) + 16) = (__int64)(v1133);
+            v1144 = v1138;
+            *(__int64*)((char*)(v1132) + 16) = v1133;
             memcpy_s((void*)v1132, 24, (const void*)v1144, 24);
-            *(__int64*)((char*)(v1138) + 16) = (__int64)(v1133);
-            *(int*)((char*)(v1112) + 16) += (int)1;
+            *(__int64*)((char*)(v1138) + 16) = v1133;
+            *(int*)((char*)(v1112) + 16) += 1;
         }
     }
 }
@@ -163,10 +163,9 @@ __forceinline void Help_2()
 
 void SettingHandlerMap_UninstallSettingHandler(Setting* __restrict pSetting, void (__cdecl* apFn)(const Setting&))
 {
-    int64_t key;
     MatchFunctor functor;
 
-    key = (uint64_t)pSetting;
+    int64_t key = (uint64_t)pSetting;
 
     if ((int32_t)((S4_Setting & 1)) == 0)
     {
@@ -314,12 +313,12 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
         char* existing = const_cast<char*>(setting->uValue.str);
         if (!existing || strcmp(apString, existing) != 0)
         {
-            const size_t valueSize = strlen(apString) + 1;
-            if (key[0] != 'S' || !existing || valueSize > strlen(existing) + 1)
+            const size_t ilen = strlen(apString) + 1;
+            if (key[0] != 'S' || !existing || ilen > strlen(existing) + 1)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                char* pstr = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, valueSize + ikeyLen, 0, false));
+                char* pstr = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, ilen + ikeyLen, 0, false));
                 if (pstr)
                 {
                     char* cp = pstr + ikeyLen;

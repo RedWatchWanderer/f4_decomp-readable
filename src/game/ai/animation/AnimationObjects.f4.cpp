@@ -271,28 +271,6 @@ AnimationObject::~AnimationObject()
 namespace ns_AnimationObjects_QueueAnimationObject {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -454,7 +432,7 @@ enum IO_TASK_PRIORITY
 class QueuedFile
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     virtual ~QueuedFile();
@@ -505,7 +483,7 @@ public:
 class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     AnimationObject(BSPointerHandle<TESObjectREFR> ahRef, TESObjectANIO* apANIO, const BSTSmartPointer<QueuedAnimationObject>& arspQueued)
@@ -567,7 +545,6 @@ void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef
 // @f4 0x140f8cfb0  game/ai/animation/AnimationObjects.cpp:260
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_AnimationObjects_DrawAnimationObject {
-
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -741,7 +718,7 @@ bool BSPointerHandleManagerInterface<T, U>::GetSmartPointer(
         if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
         {
             T* p = spSmartPointerOut;
-            if (p && (static_cast<uint32_t>(p->m_uiRefCount) >> 11) == uiIndex)
+            if (p && (p->m_uiRefCount >> 11) == uiIndex)
             {
                 return spSmartPointerOut != 0;
             }

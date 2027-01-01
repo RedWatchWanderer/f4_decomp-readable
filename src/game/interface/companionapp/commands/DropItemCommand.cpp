@@ -173,10 +173,6 @@ void DropItemCommand::Init(Json::Value& arParams)
 // @f4 0x1409f8070  game/interface/companionapp/commands/DropItemCommand.cpp:53
 namespace ns_DropItemCommand_DoValidate {
 struct LocalMemoryManager;
-extern LocalMemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(LocalMemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(LocalMemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct CountTable;
 struct Registry;
@@ -215,9 +211,7 @@ static __forceinline bool IsSatisfied(DropItemCommand* request)
 void* DropItemCommand_DoValidate(DropItemCommand* request)
 {
     bool satisfied = IsSatisfied(request);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
     if (memory)
         return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
     return 0;
@@ -240,20 +234,13 @@ struct DropItemCommand
 	Member38_Object k38;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void PipboyInventoryMenu_DropItem(unsigned int, void*, unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
 void DropItemCommand_DoExecute(DropItemCommand* apThis)
 {
 	PipboyInventoryMenu_DropItem(apThis->uiItemHandleId, &apThis->k38, apThis->uiCount);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -425,11 +412,7 @@ struct DropItemCommand
     int StackIds_iSize; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PipboyCommand_dtor(DropItemCommand*);
-void* MemoryManager_Deallocate(void*, DropItemCommand*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -446,11 +429,7 @@ DropItemCommand* DropItemCommand_scalar_deleting_dtor(DropItemCommand* apArg1, i
     PipboyCommand_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

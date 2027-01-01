@@ -47,9 +47,9 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 // there is none).
 uint32_t CombatObjectBase_GenerateClassType(const char* apClassName)
 {
-    uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apClassName, 0, 0);
-    return id;
+    uint32_t uicrc = 0;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc, apClassName, 0, 0);
+    return uicrc;
 }
 
 // @f4 0x14108a580  bscore/BSTScatterTable.h:342
@@ -344,22 +344,12 @@ OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, Ow
 
 // @f4 0x14108aa70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase
 
@@ -632,9 +622,9 @@ UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel
 {
     UInt64NiPointerCombatObjectBaseEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -674,7 +664,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const throw()
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -846,7 +836,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -2588,10 +2578,9 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
 void CombatObjectSaveLoadManager::SetObject(void* auiCombatObjectID, CombatObjectBase* apArg3)
 {
-    void* tmp;
     int tmp2;
     int8_t tmp3;
-    tmp = apArg3;
+    void* tmp = apArg3;
     if (0 != apArg3)
     {
         _InterlockedIncrement((long*)&apArg3->m_uiRefCount);

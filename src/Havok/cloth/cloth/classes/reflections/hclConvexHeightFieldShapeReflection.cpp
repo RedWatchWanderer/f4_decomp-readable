@@ -158,7 +158,6 @@ void hclConvexHeightFieldShape_createTransformedShape();
 void hclConvexHeightFieldShape_createTransformedShapeVirtual(void)
 {
     hclConvexHeightFieldShape_createTransformedShape();
-    return;
 }
 
 // @f4 0x141dfb200  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:85
@@ -167,7 +166,6 @@ void hclConvexHeightFieldShape_getClosestPoint4();
 void hclConvexHeightFieldShape_getClosestPoint4Virtual(void)
 {
     hclConvexHeightFieldShape_getClosestPoint4();
-    return;
 }
 
 // @f4 0x141dfb210  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:85
@@ -176,7 +174,6 @@ void hclConvexHeightFieldShape_getClosestPoint();
 void hclConvexHeightFieldShape_getClosestPointVirtual(void)
 {
     hclConvexHeightFieldShape_getClosestPoint();
-    return;
 }
 
 // @f4 0x142b0c3c0  Havok/cloth/cloth/classes/reflections/hclConvexHeightFieldShapeReflection.cpp:66

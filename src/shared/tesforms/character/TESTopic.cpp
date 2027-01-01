@@ -14,7 +14,6 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "shared/ArenaPage.h"
 #include "shared/BlockPool.h"
 #include "shared/Container.h"
 #include "shared/Cursor.h"
@@ -29,7 +28,6 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
@@ -66,6 +64,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140618860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -536,14 +535,14 @@ class TESTopic;
 
 extern "C" void TESTopic_SetTopicPriority(TESTopic* self, float afPriority)
 {
-    uint32_t eax = 0;
+    uint32_t uipriority = 0;
     if (afPriority > 100.0f) {
-        eax = 0xFF;
+        uipriority = 0xFF;
     } else if (afPriority >= 1.0f) {
-        eax = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
+        uipriority = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
     }
     uint32_t* field = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x34);
-    *field = (*field & 0xFFFFFF) | (eax << 24);
+    *field = (*field & 0xFFFFFF) | (uipriority << 24);
 }
 }   // namespace ns_TESTopic_SetTopicPriority
 
@@ -1122,11 +1121,9 @@ uint64_t TESTopic_GetMatchingInfo_TESTopicInfo(uint64_t, uint64_t, uint64_t, uin
 
 uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t apTarget)
 {
-    bool bInfoRefusal;
-    bInfoRefusal = false;
+    bool bInfoRefusal = false;
     const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
-    const uint8_t value3 = bInfoRefusal;
-    return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
+    return (bInfoRefusal != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
 }
 }   // namespace ns_TESTopic_GetMatchingInfo
 
@@ -1552,18 +1549,16 @@ uint64_t TESTopic_InfoTree_ctor(uint64_t, uint64_t, uint64_t);
 void TESTopic_InitInfoTree(int64_t self)
 
 {
-  uint32_t uiNumTopicInfos2;
-  int64_t value2;
   uint64_t uiNumTopicInfos3;
 
-  value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
+  int64_t value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
   if (value2 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
   }
-  uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
+  uint32_t uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
@@ -1574,7 +1569,6 @@ void TESTopic_InitInfoTree(int64_t self)
     return;
   }
   *(uint64_t *)&((fields::TESTopic *)self)->pInfoTree = 0;
-  return;
 }
 }   // namespace ns_TESTopic_InitInfoTree
 
@@ -1950,35 +1944,7 @@ template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::SetA
 template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::SetAtImpl(TESTopic* const&, const unsigned int&, BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14061d030  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x14061d1a0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESTopic_78_ctor {
@@ -2084,52 +2050,7 @@ void BSSimpleList_TESTopic_dtor(ListNode* list)
 }   // namespace ns_BSSimpleList_TESTopic_dtor
 
 // @f4 0x14061d440  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x14061d580  bscore/BSTScatterTable.h:1024
 template BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::~BSTScatterTableBase();
@@ -2353,18 +2274,7 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::Add(TESTopicInfo* const&);
 
 // @f4 0x14061db30  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add {
-void** BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Add(TESTopicInfo* const&);
 
 // @f4 0x14061db60  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESTopic_AddHead {
@@ -2463,105 +2373,10 @@ template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::AddUniniti
 template BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14061dd60  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x14061ddd0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page {
-    void* cBuffer[32];
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x14061df20  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2756,11 +2571,11 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, 0, 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, allocSize, 0, 8);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
@@ -2769,7 +2584,6 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
         return;
     }
     *reinterpret_cast<uint64_t*>(value6) = apResponse;
-    return;
 }
 }   // namespace ns_DialogueItem_InsertResponse
 
@@ -2783,27 +2597,10 @@ template void BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::NoOp
 template void BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableKernel::NoOpFunctor(const TESTopic* const&, BGSScene* const&);
 
 // @f4 0x14061e4f0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd {
-// An object with an embedded member at offset 0x100.
-struct Object {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd();
-};
-
-// Returns the address of the embedded member at 0x100.
-void* Object::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd()
-{
-    return unk100;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd
+template const char* BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x14061e500  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template TESTopicInfo* const* BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x14061e510  shared/tesforms/character/TESTopic.h:230
 namespace ns_TESTopic_QDoAllBeforeRepeating {
@@ -2887,19 +2684,7 @@ bool TESTopicInfo::TESTopicInfo_QDoAllBeforeRepeating() const
 }   // namespace ns_TESTopicInfo_QDoAllBeforeRepeating
 
 // @f4 0x14061e530  bscore/BSTObjectArena.h:157
-class NiAVObject {
-public:
-    bool BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
+template bool BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x14061e540  shared/tesforms/character/TESTopic.cpp:204
 namespace ns_TESTopic_InfoTree_QFirstChild {
@@ -3062,19 +2847,7 @@ unsigned short GetEntryFirstValue(const TESTopic_InfoTree* entries, unsigned sho
 }   // namespace ns_TESTopic_InfoTree_QSibling
 
 // @f4 0x14061e610  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize {
-struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unk00[0x38];
-    uint32_t Size; // 0x38
-};
-
-// Returns the 32-bit field at offset 0x38.
-uint32_t BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize(const BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* object)
-{
-    return object->Size;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize
+template unsigned int BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x14061e620  bscore/BSTScatterTable.h:163
 template BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry* BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::QTerminatorAddr();
@@ -3094,7 +2867,6 @@ void BSRandom_UnsignedInt_uint_2(unsigned int, unsigned int);
 void RandomUnsignedInt(unsigned int aiMin, unsigned int aiMax)
 {
     BSRandom_UnsignedInt_uint_2(aiMin, aiMax);
-    return;
 }
 
 // @f4 0x14061e670  bscore/BSTScatterTable.h:916
@@ -3241,73 +3013,13 @@ extern "C" void BSSimpleList_TESTopic_RemoveHead(BSSimpleList_TESTopic_ptr* self
 }   // namespace ns_BSSimpleList_TESTopic_RemoveHead
 
 // @f4 0x14061ea30  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14061eab0  bscore/BSTScatterTable.h:1159
 template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::RemoveImpl(TESTopic* const&);
 
 // @f4 0x14061eb00  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x14061ebb0  bscore/BSTScatterTable.h:370
 template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*);
@@ -3316,35 +3028,7 @@ template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::SetA
 template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::SetAtImpl(TESTopic* const&, const unsigned int&);
 
 // @f4 0x14061ee60  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1429d83f0  shared/tesforms/character/TESTopic.cpp:238
 namespace ns_init_TESTopic_AllTopicInSceneMap {

@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "enums/BSResource.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b93840  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:96
 namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer {
@@ -147,20 +148,6 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResou
 
 // @f4 0x141b93a00  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:162
 namespace ns_BSResourceNiBinaryStream_dtor {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
-
 namespace BSResource {
 enum ErrorCode { kSuccess };
 struct Info;
@@ -254,7 +241,7 @@ BSResourceNiBinaryStream::~BSResourceNiBinaryStream()
             BSResource::ReadBuffer::Deallocate(pBuffer);
         else {
             Buffer* allocation = pBuffer;
-            MemoryManager::GetSingleton().Deallocate(allocation, false);
+            MemoryManager::Instance().Deallocate(allocation, false);
         }
     }
     if (spStream.get())

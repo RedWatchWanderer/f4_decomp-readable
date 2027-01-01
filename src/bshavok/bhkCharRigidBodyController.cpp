@@ -28,6 +28,7 @@
 #include "types/NiRTTI.h"
 #include "types/bhkCharacterRigidBody.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -579,12 +580,12 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
         if (pbhkWorld->spWorldNP != 0)
         {
             void* pnpWorld = pbhkWorld->spWorldNP;
-            void* value5 = CharRigidBody_spCharRigidObject;
+            void* charRigidObject = CharRigidBody_spCharRigidObject;
             newContactPointsA.m_data = 0;
             newContactPointsA.m_size = 0;
             newContactPointsA.m_capacityAndFlags = 0x80000000;
-            bhkCharRigidBodyController_PostCollide(this, value5, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
-            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(value5, pnpWorld, arCollideOut, &newContactPointsA);
+            bhkCharRigidBodyController_PostCollide(this, charRigidObject, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
+            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(charRigidObject, pnpWorld, arCollideOut, &newContactPointsA);
             newContactPointsA.m_size = 0;
             if ((int)newContactPointsA.m_capacityAndFlags >= 0)
             {
@@ -1477,8 +1478,7 @@ void bhkCharRigidBodyController::SyncCharRB()
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
 	hknpBSCharacterRigidBody_setWorld(p4702, accessWorld);
 	GetBodyIdImpl(&kLocal8);
-	unsigned int v1 = kLocal8.u0;
-	CharRigidBody_spCharRigidObject->u10 = v1;
+	CharRigidBody_spCharRigidObject->u10 = kLocal8.u0;
 }
 }   // namespace ns_bhkCharRigidBodyController_SyncCharRB
 
@@ -1497,7 +1497,6 @@ void bhkNPCollisionObject_GetBody();
 void bhkCharRigidBodyController_GetBodyImpl(void)
 {
     bhkNPCollisionObject_GetBody();
-    return;
 }
 
 // @f4 0x141dcae00  bshavok/bhkCharRigidBodyController.cpp:342
@@ -1614,15 +1613,15 @@ bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1,
         if (result2->m_shape != apShape)
         {
             apArg1->GetBodyIdImpl(&tmp);
-            Object3* value4 = apArg1->CharRigidBody_spCharRigidObject;
+            Object3* charRigidObject = apArg1->CharRigidBody_spCharRigidObject;
             cmd.m_sizePaddedTo16 = 0x20;
             *(uint32_t*)cmd.m2Parts = 0x140100;
             cmd.m_shape = apShape;
             cmd.m_bodyId = tmp;
-            Object3* value5 = value4;
-            if (value4 != 0)
+            Object3* value5 = charRigidObject;
+            if (charRigidObject != 0)
             {
-                value5 = (Object3*)value4->m20;
+                value5 = (Object3*)charRigidObject->m20;
             }
             hkPrimaryCommandDispatcher_exec(value5->m598, &cmd);
             return true;
@@ -1789,16 +1788,16 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value231 = outputValue1;
-    if (!(value231 == 0x7fffffff)) {
+    if (value231 != 0x7fffffff) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
-        if (!((value451 + 1) != 0)) {
+        if ((value451 + 1) == 0) {
             const uint64_t callResult551 = bhkNPCollisionObject_IsPendingAddToWorld(self, (value451 + 1));
-            if (!(static_cast<uint8_t>(callResult551) == 0)) {
+            if (static_cast<uint8_t>(callResult551) != 0) {
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
-                if (!(value711 == 0)) {
+                if (value711 != 0) {
                     const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                     return value801;
                 } else {
@@ -1810,7 +1809,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
         } else {
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
-            if (!(value711 == 0)) {
+            if (value711 != 0) {
                 const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                 return value801;
             } else {
@@ -3855,20 +3854,9 @@ void hkSignal2_MemberSlot_operator_delete_bhkCharRigidBodyController(void* p)
 
 // @f4 0x141dcd310  bshavok/bhkCharRigidBodyController.h:69
 namespace ns_bhkCharRigidBodyController_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkCharRigidBodyController_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkCharRigidBodyController_operator_delete
 
@@ -3918,10 +3906,6 @@ void* DeleteMemberSlotOfbhkCharRigidBodyController(void* object, uint32_t flags)
 }   // namespace ns_hkSignal2_MemberSlot_scalar_deleting_dtor_bhkCharRigidBodyController
 
 // @f4 0x141dcd410
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharRigidBodyController_dtor(void*, int);
 
 void* bhkCharRigidBodyController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3929,11 +3913,7 @@ void* bhkCharRigidBodyController_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharRigidBodyController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -3950,10 +3930,6 @@ struct bhkCharRigidBodyControllerCinfo {
 extern "C" void* bhkCharRigidBodyControllerCinfo_vftable;  // ??_7bhkCharRigidBodyControllerCinfo@@6B@
 extern "C" void* hkBaseObject_vftable;  // ??_7hkBaseObject@@6B@
 extern "C" void bhkCharacterControllerCinfo_dtor(bhkCharRigidBodyControllerCinfo* self);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool zero);
 
 // Scalar deleting destructor of the controller setup.  src: RTTI
 void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(bhkCharRigidBodyControllerCinfo* self, unsigned int flags)
@@ -3962,9 +3938,7 @@ void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(bhkCharRigidBodyContr
     self->vtblA0 = &hkBaseObject_vftable;
     bhkCharacterControllerCinfo_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, true);
+        MemoryManager::Instance().Deallocate(self, true);
     }
     return self;
 }
@@ -3972,10 +3946,6 @@ void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(bhkCharRigidBodyContr
 
 // @f4 0x141dcd4e0
 namespace ns_bhkCharacterRigidBody_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharacterRigidBody_dtor(void*, int);
 
 void* bhkCharacterRigidBody_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3983,11 +3953,7 @@ void* bhkCharacterRigidBody_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharacterRigidBody_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4146,10 +4112,10 @@ uint32_t BSTArray_AddUninitialized_bhkCharRigidBodyManager(char* self)
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x30);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, allocSize, 0x30);
     return result2;
 }
 
@@ -4297,12 +4263,11 @@ void*bhkCharacterRigidBody::GethkLinearVelocity() const
         hknpThreadSafetyCheck_acquireReadAccess(&spCharRigidObject->m20->m690);
         Object4* value4 = (Object4*)((uint8_t*)value3->m20 + (((__int64)(t3)) * 144));
         hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
-        Object5* value7;
         Object3* value6 = (&value->m20)[0];
         auto t2 = (&value4->m68)[0];
         hknpThreadSafetyCheck_acquireReadAccess(&value->m20->m690);
         auto t1 = (char*)value6->me0;
-        value7 = (Object5*)((t1) + (((__int64)t2) << 7));
+        Object5* value7 = (Object5*)((t1) + (((__int64)t2) << 7));
         hknpThreadSafetyCheck_releaseReadAccess(&value6->m690);
         return &value7->m40;
     }
@@ -4542,8 +4507,8 @@ hkBool32 LocalMemberSlot<bhkCharRigidBodyController, LocalEventMethod>::matchMet
     const Rep* a = (const Rep*)methodData;
     const Rep* b = (const Rep*)&m_method;
     bool sizeMatch = methodLength == sizeof(LocalEventMethod);
-    bool mm = a->p == b->p && (a->p == 0 || a->d == b->d);
-    return sizeMatch && mm;
+    bool addrMatch = a->p == b->p && (a->p == 0 || a->d == b->d);
+    return sizeMatch && addrMatch;
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkCharRigidBodyController
 

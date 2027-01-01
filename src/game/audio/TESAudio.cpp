@@ -3025,8 +3025,8 @@ uint32_t TESAudio_lambda_4d886659_helper_func_cdecl(uint64_t apForm)
     if (apForm == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
-    if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 5)) & 1) != 0) {
         return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apForm + 0x40);
@@ -3646,9 +3646,8 @@ void BSTScatterTableBase_ForEachImpl_lambda_5856d309(void* object, Argument** co
 
 int TESAudio_lambda_f0a1b286_helper_func_cdecl(Argument argument, Holder* holder)
 {
-    Argument* context;
     memset(&argument.unknown000, 0, 1);
-    context = &argument;
+    Argument* context = &argument;
     BSTScatterTableBase_ForEachImpl_lambda_5856d309(&holder->pPtr->unknown010, &context);
     return BSContainer::Continue;
 }
@@ -4197,11 +4196,11 @@ unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI(const Setting& arSetting)
 {
 	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(arSetting.uValue_i);
-	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = (unsigned short)r0;
-	unsigned int v0 = (unsigned short)r0;
+	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = r0;
+	unsigned int v0 = r0;
 	float v1 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v1);
-	unsigned int v2 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v2 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_DialogueCamCtrlr_CooldownMS = v2;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI
@@ -4223,7 +4222,7 @@ void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI(const Setting& arSetti
 {
 	float v0 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_InterestingCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI
@@ -4245,7 +4244,7 @@ void TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI(const Setting& arSetting
 {
 	float v0 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_HighlightCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI
@@ -5301,7 +5300,7 @@ void TESAudio_lambda_71af7551_operator_call(void*, unsigned short aAtten, unsign
 	if (&holotapeSoundCategory->k30)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal20, &holotapeSoundCategory->k30);
-	BSSoundCategoryHandle_FadeTo(&kLocal20, 0, (unsigned short)((unsigned short)aAtten), (unsigned short)((unsigned short)aFadeMS));
+	BSSoundCategoryHandle_FadeTo(&kLocal20, 0, aAtten, aFadeMS);
 	}
 	}
 }
@@ -6923,7 +6922,6 @@ void BSTArray_ForEach_TESAudio();
 void BSTBinaryHeap_ForEachImpl(void)
 {
     BSTArray_ForEach_TESAudio();
-    return;
 }
 }   // namespace ns_BSTBinaryHeap_ForEachImpl
 
@@ -9238,7 +9236,6 @@ void TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551(uint16_t *s
     }
     *self = aNewAtten;
   }
-  return;
 }
 }   // namespace ns_TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551
 
@@ -10585,8 +10582,8 @@ void TESAudio_DuckingMgmt_AttenInstancedIni_dtor(char* self)
 {
     *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection(self);
-    char* value2 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<INISettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self + 0x8));
+    char* collection = SettingT_INISettingCollection_pCollection;
+    reinterpret_cast<INISettingCollection*>(collection)->Remove(reinterpret_cast<Setting*>(self + 0x8));
     Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_dtor
@@ -10681,8 +10678,8 @@ void TESAudio_DuckingMgmt_InstancedIni_dtor(char* self)
 {
     *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection(self);
-    char* value2 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<INISettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self + 0x8));
+    char* collection = SettingT_INISettingCollection_pCollection;
+    reinterpret_cast<INISettingCollection*>(collection)->Remove(reinterpret_cast<Setting*>(self + 0x8));
     Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_dtor
@@ -11002,8 +10999,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 	Local8 kLocal8;
 	unsigned __int64 v0 = akKey->u0;
 	Type2_0* v1 = apThis->p0;
-	unsigned __int64 v2;
-	v2 = v0;
+	unsigned __int64 v2 = v0;
 	if (v0)
 	{
 	v2 = v0 + 0x30;
@@ -11012,7 +11008,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 	if (v2)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal8, v2);
-	if ((unsigned char)v3)
+	if (v3)
 	{
 	BSSoundCategoryHandle_Pause(&kLocal8, 1, 0);
 	return BSContainer::Continue;
@@ -12341,7 +12337,7 @@ unsigned char SpeechEntry::CheckExpired()
 	unsigned __int64 r0 = GetTickCount64();
 	unsigned __int64 u102 = r0 - GraceEndTime;
 	unsigned char r1 = BSSoundHandle_IsValid(&VoiceSound);
-	if (!(unsigned char)r1)
+	if (!r1)
 	{
 	if ((__int64)u102 >= 0)
 	{
@@ -12473,7 +12469,7 @@ void BSTArray_Clear_TESAudio(BSTArray* apArg1, unsigned char abFreeMemory)
                     value6 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -13287,9 +13283,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -13313,11 +13309,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_DuckingMgmt(HashTable* table, HashE
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = &apTable[index];
@@ -13355,9 +13351,9 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_na
 {
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_ChildMarkerSetBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13393,9 +13389,9 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAudio_Ano
 {
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAudio_Anonymous_namespace_RepeaterDataBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13427,9 +13423,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CategoryDuckingType(BSTS
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

@@ -367,21 +367,21 @@ public:
 uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t callResult1 = Actor_DoesFly(value2);
+    const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t callResult1 = Actor_DoesFly(processingActor);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2 + 0x130);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(processingActor + 0x130);
+    const uint64_t execState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     if ((value4 & 0x1c000) != 0xc000) {
-        const uint64_t callResult2 = Actor_StartFlight(value2, FLY_STATE_CRUISING);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
+        const uint64_t callResult2 = Actor_StartFlight(processingActor, FLY_STATE_CRUISING);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(execState + 0x10);
         if (value7 == 0) {
             return callResult2;
         }
-        *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
-        const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+        *reinterpret_cast<uint64_t*>(execState + 0x10) = 0;
+        const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue9 != 0) {
             return callResult2;
         }
@@ -389,13 +389,13 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
         return callResult3;
     }
-    const uint64_t callResult2 = Actor_StartFlight(value2, FLY_STATE_HOVERING);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
+    const uint64_t callResult2 = Actor_StartFlight(processingActor, FLY_STATE_HOVERING);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(execState + 0x10);
     if (value7 == 0) {
         return callResult2;
     }
-    *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
-    const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    *reinterpret_cast<uint64_t*>(execState + 0x10) = 0;
+    const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue9 != 0) {
         return callResult2;
     }
@@ -1425,13 +1425,7 @@ BGSProcedureHover::BGSProcedureHover()
 
 // @f4 0x1406e6a20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObject* object, uint32_t flags)
@@ -1440,12 +1434,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1454,13 +1443,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
 // @f4 0x1406e6a70
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObject* object, uint32_t flags)
@@ -1469,12 +1452,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1483,22 +1461,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
 // @f4 0x1406e6ac0
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1506,13 +1476,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes(void* apA
 
 // @f4 0x1406e6b20
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IProcedureTreeExecState_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicObject* object, uint32_t flags)
@@ -1521,12 +1485,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1536,18 +1495,10 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicOb
 // @f4 0x1406e6b70
 namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 
@@ -1578,13 +1529,6 @@ ProcedureHoverCreator* ProcedureHoverCreator::BSTDerivedCreator_BGSProcedureHove
 
 // @f4 0x1406e6bc0
 namespace ns_BGSProcedureHover_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -1601,9 +1545,7 @@ void* BGSProcedureHover::BGSProcedureHover_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureHover::~BGSProcedureHover();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1628,13 +1570,9 @@ struct PathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureHoverExecState_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BGSProcedureHoverExecState_RecycleChildren(BGSProcedureHoverExecState*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState* apArg1, int apArg2)
 {
@@ -1642,20 +1580,16 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
     BGSProcedureHoverExecState_RecycleChildren(apArg1, apArg2);
     if (apArg1->spPathRequest != 0)
     {
-        PathingRequest* value2 = apArg1->spPathRequest;
+        PathingRequest* pathRequest = apArg1->spPathRequest;
         if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            pathRequest->vf0(1);
         }
     }
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2246,7 +2180,7 @@ void init_kProcedureHoverParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
@@ -2255,7 +2189,7 @@ void init_kProcedureHoverParamTypes()
     kProcedureHoverParamTypes_1_pParamName = "Height";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }

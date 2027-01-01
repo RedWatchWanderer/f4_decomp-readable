@@ -41,31 +41,30 @@ void TESContainer::FreeObjectList()
     uint32_t i;
 
     MemoryContextScope ctx0(0x62);
-    for (i = 0; i < *(uint32_t *)(self + 0x10); i = i + 1) {
+    for (i = 0; i < *(uint32_t *)(self + 0x10); ++i) {
         v2 = *(uint8_t **)(*(int64_t *)(self + 8) + (uint64_t)i * 8);
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             this_00 = *(uint8_t **)((int64_t)v2 + 0x10);
-            if (this_00 != (uint8_t *)0x0) {
+            if (this_00 != nullptr) {
                 ContainerItemExtra_dtor(this_00);
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+                ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
             }
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
         }
     }
     v2 = *(uint8_t **)(self + 8);
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
     *(uint64_t *)(self + 8) = 0;
     *(uint32_t *)(self + 0x10) = 0;
-    return;
 }
 }   // namespace ns_TESContainer_FreeObjectList
 
@@ -74,15 +73,9 @@ namespace ns_TESContainer_AddObject_TESObject {
 class TESObject;
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 inline void* AllocateFromHeap(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct MemoryContextScope {
@@ -164,6 +157,6 @@ ContainerObject* TESContainer::TESContainer_AddObject_TESObject(TESObject* apObj
 }   // namespace ns_TESContainer_AddObject_TESObject
 
 // @f4 0x14014ed70  shared/formcomponents/TESContainer.cpp:970
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 // src: PC_PDB_2019 0x14014ed70
-class TESBoundObject;class ContainerObject{public:int i_count;TESBoundObject*pObj;ContainerItemExtra*pItemExtra;ContainerObject():i_count(1),pObj(0),pItemExtra(0){}void Copy(ContainerObject*);};void TESContainer::AddDuplicateObject(ContainerObject*pCObj){if(pCObj){Tag tag(0x62);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(ContainerObject),0,false);ContainerObject*copy=memory?new(memory)ContainerObject:0;copy->Copy(pCObj);AddToHead(copy);}}
+class TESBoundObject;class ContainerObject{public:int i_count;TESBoundObject*pObj;ContainerItemExtra*pItemExtra;ContainerObject():i_count(1),pObj(0),pItemExtra(0){}void Copy(ContainerObject*);};void TESContainer::AddDuplicateObject(ContainerObject*pCObj){if(pCObj){Tag tag(0x62);void*memory=MemoryManager::Instance().Allocate(sizeof(ContainerObject),0,false);ContainerObject*copy=memory?new(memory)ContainerObject:0;copy->Copy(pCObj);AddToHead(copy);}}

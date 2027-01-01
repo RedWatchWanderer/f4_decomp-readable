@@ -18,7 +18,7 @@ extern unsigned char hkMemoryMeshTexture_vftable[];
 
 void finishLoadedObjecthkMemoryMeshTexture(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hkMemoryMeshTexture_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }

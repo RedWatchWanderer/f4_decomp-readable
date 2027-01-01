@@ -621,31 +621,6 @@ void HUDMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 // @f4 0x141279330  game/interface/menus/HUDMenu.cpp:466
 #pragma push_macro("SF_INLINE")
 namespace ns_HUDMenu_Call {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -824,7 +799,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::GetSingleton().Deallocate(string, false);
+            MemoryManager::Instance().Deallocate(string, false);
             pString = 0;
         }
     }
@@ -1481,7 +1456,7 @@ public:
     }
 
     // the scale is kept as its magnitude, as the game's own copy of SetScale shows
-    void SetScale(float fScale) { m_kLocal.m_fScale = static_cast<float>(fabs(fScale)); }
+    void SetScale(float fScale) { m_kLocal.m_fScale = fabs(fScale); }
 
     uint8_t unknown028[8];
     NiTransform m_kLocal;  // 30
@@ -2774,7 +2749,7 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
     if (*(void**)(event + 0x18) == HUDCRC32_HDT_SHOW_LOCATION) {
         uint8_t* text = event + 0x28;
         BSFixedString locationText(BSFixedStringCS_QString(text));
-        bool matched = *(void* *)&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == locationText.data;
+        bool matched = *&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == locationText.data;
         if (!matched) {
             BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* set = (BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8*)(self + 0x110);
             BSTObjectArena_Page* chunk = set->pHead;
@@ -2938,14 +2913,12 @@ void DirectionalHitIndicators::UpdateDisplayObject()
 
 // @f4 0x14127e120  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_DirectionalHitIndicators {
-class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); public: static MemoryManager& Get(); void* Allocate(size_t,unsigned,bool); };
-extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
-inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
+
 namespace Scaleform { namespace GFx { class Value {}; } }
 class BSTValueEventSink_DirectionalHitIndicatorResultEvent { public: BSTValueEventSink_DirectionalHitIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    static void* operator new(size_t n) throw() { return MemoryManager::Get().Allocate(n,0,false); }
+    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n,0,false); }
     static void operator delete(void*);
     char componentState[184];
 };
@@ -2988,14 +2961,12 @@ template<> void HUDMenu::AddHUDObject<DirectionalHitIndicators>(const char* memb
 
 // @f4 0x14127e2a0  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_ExplosiveIndicators {
-class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); public: static MemoryManager& Get(); void* Allocate(size_t,unsigned,bool); };
-extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
-inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
+
 namespace Scaleform { namespace GFx { class Value {}; } }
 class BSTValueEventSink_ExplosiveIndicatorResultEvent { public: BSTValueEventSink_ExplosiveIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    static void* operator new(size_t n) throw() { return MemoryManager::Get().Allocate(n,0,false); }
+    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n,0,false); }
     static void operator delete(void*);
     char componentState[184];
 };
@@ -3038,16 +3009,14 @@ template<> void HUDMenu::AddHUDObject<ExplosiveIndicators>(const char* member) {
 
 // @f4 0x14127f780  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_HUDLocationText {
-class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); public: static MemoryManager& Get(); void* Allocate(size_t,unsigned,bool); };
-extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
-inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
+
 namespace Scaleform { namespace GFx { class Value {}; } }
 struct LocationQueue { void* first; void** tail; void* entries[4]; unsigned count;
     LocationQueue(): first(0),tail(&first) { for(unsigned i=0;i<4;++i) entries[i]=0; count=0; }
 };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    static void* operator new(size_t n) throw() { return MemoryManager::Get().Allocate(n,0,false); }
+    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n,0,false); }
     static void operator delete(void*);
     char componentState[184];
 };
@@ -3090,24 +3059,6 @@ template<> void HUDMenu::AddHUDObject<HUDLocationText>(const char* member) {
 
 // @f4 0x1412806d0  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_HUDStealthMeter {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* memory, unsigned* state);
-};
-
 namespace Scaleform {
 namespace GFx {
 class Value {
@@ -3143,8 +3094,8 @@ private:
 
 class HUDComponentBase : public BSGFxShaderFXTarget {
 public:
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::GetSingleton().Deallocate(memory, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
 protected:
     virtual bool ProcessHUDMessage(const HUDDataBase&);

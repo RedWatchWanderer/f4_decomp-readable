@@ -1739,8 +1739,7 @@ struct Hairliner
 void Hairliner::SetToleranceParam(ToleranceParams* param)
 {
 	Epsilon = param->Epsilon;
-	unsigned int v0 = param->IntersectionEpsilon;
-	IntersectionEpsilon = v0;
+	IntersectionEpsilon = param->IntersectionEpsilon;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_SetToleranceParam
 
@@ -2599,7 +2598,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 8;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x40);
@@ -2607,7 +2606,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner
 
@@ -2673,7 +2672,7 @@ void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(Scaleform_Render_A
             void** grown = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(list->pHeap, list->MaxPages * 16));
             memcpy(grown, list->Pages, list->NumPages * 8);
             list->Pages = grown;
-            list->MaxPages = list->MaxPages * 2;
+            list->MaxPages *= 2;
         } else {
             list->MaxPages = 4;
             list->Pages = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(list->pHeap, 0x20));
@@ -2706,7 +2705,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -2714,7 +2713,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x180);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType
 
@@ -2740,7 +2739,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x8;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x40);
@@ -2748,7 +2747,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x200);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2
 
@@ -2774,7 +2773,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x10;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
@@ -2782,7 +2781,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0xc0);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_OutVertexType
 
@@ -2808,7 +2807,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -2816,7 +2815,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType
 
@@ -2842,7 +2841,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x10;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
@@ -2850,7 +2849,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x180);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType
 
@@ -2915,7 +2914,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x10;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
@@ -2923,7 +2922,7 @@ void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0xc0);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType
 
@@ -4251,12 +4250,12 @@ void Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType(unsigned __int64 aui
 	unsigned int u102 = he->rv;
 	if (u102 != 0xffffffff)
 	{
-	if (u102 != (unsigned int)vertex)
+	if (u102 != vertex)
 	{
 	Scaleform_Render_Hairliner_emitEdge(auiArg0, u102);
 	}
 	}
-	he->rv = (unsigned int)vertex;
+	he->rv = vertex;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType
 
@@ -4277,12 +4276,12 @@ void Scaleform_Render_Hairliner_emitEdge_MonoChainType(unsigned __int64 auiArg0,
 	unsigned int u182 = mc->prevVertex;
 	if (u182 != 0xffffffff)
 	{
-	if (u182 != (unsigned int)vertex)
+	if (u182 != vertex)
 	{
 	Scaleform_Render_Hairliner_emitEdge(auiArg0, u182);
 	}
 	}
-	mc->prevVertex = (unsigned int)vertex;
+	mc->prevVertex = vertex;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_MonoChainType
 

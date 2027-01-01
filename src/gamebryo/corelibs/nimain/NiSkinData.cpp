@@ -28,7 +28,6 @@ void NiObject_LinkObject();
 void NiSkinData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bccb20  gamebryo/corelibs/nimain/NiSkinData.cpp:324
@@ -926,7 +925,7 @@ extern uint64_t NiMessageBox_ms_pfnMessageBox;
 uint64_t NiMessageBox()
 {
     const uint64_t value1 = NiMessageBox_ms_pfnMessageBox;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         return value1;
     } else {
         return reinterpret_cast<HelperCallback141bcda90_e>(value1)();

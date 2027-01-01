@@ -191,14 +191,12 @@ extern uint8_t MovementMessageApproachingDoor_vftable[];
 uint64_t * MovementMessageApproachingDoor_ctor_BSTSmartPointer(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageApproachingDoor_vftable;
   return self;
@@ -270,14 +268,12 @@ extern uint8_t MovementMessageActivateDoor_vftable_IPathFollowerAction[];
 uint64_t * MovementMessageActivateDoor_ctor(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageActivateDoor_vftable_MovementMessageDoor;
   self[3] = (uint64_t)MovementMessageActivateDoor_vftable_IPathFollowerAction;
@@ -352,7 +348,7 @@ int MovementMessageActivateDoor_GetClassType()
 struct Obj {
     char m_pad[1];
 };
-Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)(self + 0x18) : 0; }
+Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (self + 0x18) : 0; }
 
 // @f4 0x142534ef0  bspathfinding/MovementMessageActivateDoor.cpp:191
 namespace ns_MovementMessageActivateDoor_Init {
@@ -758,9 +754,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActivateDoor(Factory* factory, 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageActivateDoor;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -776,13 +771,6 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActivateDoor(Factory* factory, 
 
 // @f4 0x142535380
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageActivateDoor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -798,9 +786,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -808,13 +794,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x1425353d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageActivateDoor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -830,9 +809,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -840,13 +817,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x142535420
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageActivateDoor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -862,9 +832,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -872,13 +840,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 
 // @f4 0x142535470
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageActivateDoor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const IBSTCreator_MovementMessage_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
 struct ActivateDoorMessageCreator
 {
@@ -892,9 +854,7 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
     dispatch = IBSTCreator_MovementMessage_vftable;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -902,12 +862,12 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
 
 // @f4 0x1425354c0
 namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;
+struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern void* MovementMessageActivateDoor_vftable_IPathFollowerAction[];extern void* MovementMessageDoor_vftable[];
 struct BSPathingDoor{virtual ~BSPathingDoor();long uiRefCount;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};
 struct MovementMessageActivateDoor{void* vtable;void* field08;BSPathingDoor* spDoor;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
-MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=spDoor;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=spDoor;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;MovementMessage_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor
 
 // @f4 0x142535560
@@ -929,11 +889,7 @@ struct BSPathingDoor
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementMessageDoor_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* MovementMessage_dtor(void*);
 
 void* MovementMessageApproachingDoor_scalar_deleting_dtor(MovementMessageApproachingDoor* apArg1, int apArg2)
@@ -950,11 +906,7 @@ void* MovementMessageApproachingDoor_scalar_deleting_dtor(MovementMessageApproac
     MovementMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -963,14 +915,10 @@ void* MovementMessageApproachingDoor_scalar_deleting_dtor(MovementMessageApproac
 // @f4 0x1425355e0
 namespace ns_MovementMessageDoor_scalar_deleting_dtor {
 extern "C" void MovementMessage_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // The movement message vtable.
 // src: RTTI (?7MovementMessageDoor)
 extern "C" void* MovementMessageDoor_vftable[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // A reference counted object whose DeleteThis is the first virtual.
 // src: PDB 1.10.155 (name)
@@ -999,9 +947,7 @@ void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
     }
     MovementMessage_dtor(self);
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1009,11 +955,6 @@ void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
 
 // @f4 0x142535670  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct Header
 {
     Header() throw() : unk08(0) {}
@@ -1053,9 +994,7 @@ public:
 
 MovementMessage* Creator::BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
     MovementMessageActivateDoor* object = memory ? new (memory) MovementMessageActivateDoor() : 0;
     return object;
 }

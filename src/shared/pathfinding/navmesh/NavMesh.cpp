@@ -51,6 +51,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -178,15 +179,15 @@ uint64_t NavMesh_GetParentSpace(uint64_t self)
 {
     const uint64_t value131 = BSTSingletonSDMBase_pinstanceS_Pathing;
     const uint64_t callResult231 = Pathing_GetCell(value131, self + 0x208);
-    if (!(callResult231 == 0)) {
+    if (callResult231 != 0) {
         const uint64_t value331 = BSTSingletonSDMBase_pinstanceS_Pathing;
         const uint64_t callResult431 = Pathing_GetCell(value331, self + 0x208);
         const uint8_t value481 = *reinterpret_cast<const uint8_t*>(callResult431 + 0x40);
-        if ((!((value481 & 1) != 0)) && (!((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) == 0))) {
+        if (((value481 & 1) == 0) && ((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) != 0)) {
             const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_Pathing;
             const uint64_t callResult741 = Pathing_GetCell(value641, self + 0x208);
             const uint8_t value791 = *reinterpret_cast<const uint8_t*>(callResult741 + 0x40);
-            if (!((value791 & 1) != 0)) {
+            if ((value791 & 1) == 0) {
                 const uint64_t value851 = *reinterpret_cast<const uint64_t*>(callResult741 + 0xc8);
                 return value851;
             } else {
@@ -5100,35 +5101,8 @@ extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32
 template BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407469d0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin
+class TESObjectCELL;
+template BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140746b00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear {
@@ -5386,49 +5360,26 @@ void BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo(BSTArray_BSNavmeshCl
 // @f4 0x140746eb0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo {
 void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(layout::BSTArray_BSNavmeshEdgeExtraInfo* self,uint64_t aiStartIndex,uint32_t aiCount)
-
 {
-
   uint8_t *destination1;
-
-  uint32_t *destination2;
-
   uint64_t value3;
-
-  destination2 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0xc);
+  uint32_t *destination2 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0xc);
 
   if (aiCount != 0) {
-
     value3 = (uint64_t)aiCount;
-
     destination1 = (uint8_t *)((int64_t)destination2 + 10);
-
     do {
-
-      if (destination2 != (uint32_t *)0x0) {
-
-        *(uint32_t *)(destination1 + -6) = 0;
-
-        *(uint16_t *)(destination1 + -2) = 0xffff;
-
+      if (destination2 != nullptr) {
+        *(uint32_t *)(destination1 - 6) = 0;
+        *(uint16_t *)(destination1 - 2) = 0xffff;
         *destination1 = 3;
-
         *destination2 = 0xffffffff;
-
       }
-
-      destination2 = destination2 + 3;
-
-      destination1 = destination1 + 0xc;
-
-      value3 = value3 - 1;
-
+      destination2 += 3;
+      destination1 += 0xc;
+      --value3;
     } while (value3 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo
 
@@ -5550,13 +5501,11 @@ void BSNavmesh_ctor(uint64_t);
 uint64_t * ConcreteFormFactory_NavMesh_76_Create(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x230),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x230),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     TESForm_ctor((uint64_t)(destination1));
     destination1[4] = (uint64_t)TESChildCell_vftable;
     BSNavmesh_ctor((uint64_t)(destination1 + 5));
@@ -6743,35 +6692,8 @@ struct BSNavmeshCoverEdge {
 template bool BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140749500  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin
+class TESObjectCELL;
+template BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142a64680  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh {

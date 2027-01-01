@@ -10,16 +10,12 @@ int hkFloatParseUtil_getFloatType(float value)
 
     if ((bits & 0x7f800000) != 0x7f800000)
         return hkFloatParseUtil::TYPE_FINITE;
-
     if (bits == 0x7f800000)
         return hkFloatParseUtil::TYPE_INF;
-
     if (bits == 0xff800000)
         return hkFloatParseUtil::TYPE_NEG_INF;
-
     if (bits == 0xffc00000)
         return hkFloatParseUtil::TYPE_IND;
-
     return ((~(bits >> 31)) & 1) | 2;
 }
 
@@ -215,7 +211,7 @@ hkResult hkFloatParseUtil::parseFloat(const hkSubString& str, float& valueOut)
             const char* const* text = s_textLut;
             do
             {
-                if ((str == *text))
+                if (str == *text)
                 {
                     *(unsigned int*)&valueOut = hkFloatParseUtil_s_valuesLut[i];
                     return HK_SUCCESS;

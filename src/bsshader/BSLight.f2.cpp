@@ -445,7 +445,6 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
 
 // @f4 0x14285c300  bsshader/BSLight.cpp:1005
 namespace ns_BSLight_GetLuminanceToBound {
-
 struct NiLight {
     char pad0[0xa0];
     NiPoint3 m_kWorld_m_Translate;
@@ -471,8 +470,8 @@ float BSLight::GetLuminanceToBound(NiBound* apBound)
     float dy = spLight->m_kWorld_m_Translate.y - apBound->m_kCenter.y;
     float dz = spLight->m_kWorld_m_Translate.z - apBound->m_kCenter.z;
     float distSq = dx * dx;
-    distSq = distSq + dy * dy;
-    distSq = distSq + dz * dz;
+    distSq += dy * dy;
+    distSq += dz * dz;
     float dist = sqrtf(distSq);
     fLuminance = (dist - apBound->m_fRadius) / spLight->m_kSpec_r;
     return fLuminance;
@@ -665,10 +664,6 @@ public:
   NiTransform world;
 };
 class NiLight : public NiSceneObject {};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 class NiCamera : public NiSceneObject {
 public:
   char cameraData[0xb0];
@@ -677,8 +672,7 @@ public:
   NiCamera() throw();
   void SetViewFrustum(const NiFrustum &);
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),size,16,true);
+    return MemoryManager::Instance().Allocate(size,16,true);
   }
 };
 template<class T> struct NiPointer {

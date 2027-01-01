@@ -659,9 +659,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 // Scales the value the source points at and returns the result.
 uint32_t BSCRC32_CRC_BGSSoundTagComponent_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, (const void*)(*aData), aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, (const void*)(*aData), aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x140055a30  bscore/BSTScatterTable.h:606

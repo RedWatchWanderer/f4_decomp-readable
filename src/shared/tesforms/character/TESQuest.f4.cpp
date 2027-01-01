@@ -118,9 +118,6 @@ extern void TESQuestStage_AddStageItem(TESQuestStage *self, class TESQuestStageI
 extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize);
 extern unsigned int BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSLocAlias(void *self, class BGSLocAlias *aP0);
 extern unsigned int BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefCollectionAlias(void *self, class BGSRefCollectionAlias *aP0);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
 extern unsigned int BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefAlias(void *self, class BGSRefAlias *aP0);
 extern void TESQuestStage_Load(TESQuestStage *self, class TESFile *apFile);
 extern unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase *self, void *arFunctor,
@@ -321,8 +318,6 @@ struct QuestMapEntry {
 extern QuestMapEntry *PartialQuestDataFileMap_pTable;
 extern QuestMapEntry *PartialQuestDataFileMap_pTerminator;
 extern unsigned PartialQuestDataFileMap_uiSize, PartialQuestDataFileMap_uiFree;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 // src: PC_PDB_2019 0x1405d4b60
 bool TESQuest::Load(TESFile *apFile) {
   if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != QUST_ID)
@@ -553,11 +548,8 @@ bool TESQuest::Load(TESFile *apFile) {
     case 'TSLA': {
       unsigned uiID = 0;
       TESFile_GetChunkData_uint(apFile, &uiID, 4);
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       void *storage =
-          MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                        sizeof(BGSRefAlias), 0, false);
+          ::MemoryManager::Instance().Allocate(sizeof(BGSRefAlias), 0, false);
       BGSRefAlias *alias = storage ? new (storage) BGSRefAlias(this, uiID) : 0;
       BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefAlias(&pAliasesA, alias);
       alias->Load(apFile);
@@ -932,13 +924,8 @@ void TESQuest::ResetQuest()
 
 // @f4 0x1405d9090  shared/tesforms/character/TESQuest.cpp:6249
 namespace ns_TESQuest_Revert {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 static __forceinline void FreeBlock(void *p) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 
 class BGSLoadFormBuffer {
@@ -4252,8 +4239,8 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
                 NiPointer<TESObjectREFR> spnearref;
                 if (BGSLocAlias_IsLocAlias_TESQuest(pnearalias))
                 {
-                    BGSLocation* pnearloc = GetAliasedLoc(pnearalias->uiAliasID);
-                    ObjectRefHandle hMarker = pnearloc->hWorldLocMarker;
+                    BGSLocation* pcloseloc = GetAliasedLoc(pnearalias->uiAliasID);
+                    ObjectRefHandle hMarker = pcloseloc->hWorldLocMarker;
                     spnearref = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(hMarker);
                 }
                 else
@@ -4265,17 +4252,17 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
                     QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator(plocs, ClosestLocSort(spnearref));
             }
 
-            unsigned int uiCount = plocs->size;
-            while (uiCount && !ploc)
+            unsigned int uigoodcount = plocs->size;
+            while (uigoodcount && !ploc)
             {
                 unsigned int uiIndex = 0;
                 if (!pnearalias)
-                    uiIndex = BSRandom::UnsignedInt(uiCount);
+                    uiIndex = BSRandom::UnsignedInt(uigoodcount);
                 ploc = (*plocs)[uiIndex];
                 if (!ploc || (!apAlias->QAllowReuse() && CheckIsLocAlreadyAliased(ploc)))
                 {
                     plocs->RemoveFast(uiIndex);
-                    --uiCount;
+                    --uigoodcount;
                     ploc = 0;
                 }
             }
@@ -4693,11 +4680,11 @@ BSPointerHandle<TESObjectREFR> TESQuest::GetAliasedRef(uint32_t aiAliasID) const
 
 // @f4 0x1405dd290  shared/tesforms/character/TESQuest.cpp:2209
 namespace ns_TESQuest_GetGoodLocationsTestCharacter {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 // src: PC_PDB_2019 0x1405dd290
 class TESForm{public:virtual void slot0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void slot5();virtual void slot6();virtual void InitializeData();virtual void ClearData();virtual void Load();virtual void LoadPartial();virtual void LoadEdit();virtual void CreateDuplicateForm();virtual void AddChange();virtual void RemoveChange();virtual void FindInFileFast();virtual void CheckSaveGame();virtual void SaveGame();virtual void LoadGame();virtual void InitLoadGame();virtual void FinishLoadGame();virtual void Revert();virtual void InitItemImpl();virtual void GetRevertFile();virtual void GetDescriptionOwnerFile();virtual void GetSavedFormType();virtual void GetFormDetailedString();virtual void GetKnown();virtual void GetRandomAnim();virtual void GetPlayable();virtual void IsHeadingMarker();virtual void IsHeadtrackMarker();virtual void GetDangerous();virtual void QHasCurrents();virtual void GetObstacle();virtual void QIsLODLandObject();virtual void GetOnLocalMap();virtual void GetMustUpdate();virtual void SetOnLocalMap();virtual void GetIgnoredBySandbox();virtual void SetDelete();virtual void SetAltered();virtual void SaveObjectBound();virtual void LoadObjectBound();virtual void SavePreviewTransform();virtual void LoadPreviewTransform();virtual void IsBoundObject();virtual void IsObject();virtual void IsMagicItem();virtual void IsWater();virtual void slot50();virtual void slot51();virtual void GetRefCount();virtual void GetTextForParsedSubTag();virtual void Copy();virtual void BelongsInGroup();virtual void CreateGroupData();virtual void GetFormEditorIDLength();virtual void GetFormEditorID();virtual void SetFormEditorID();virtual void IsParentForm();virtual void IsParentFormTree();virtual void IsFormTypeChild();virtual void LoopingActivate();virtual void Activate();virtual void SetFormID();virtual void GetObjectTypeName();virtual void QAvailableInGame();virtual void GetObjectTemplate();virtual void GetPreviewTransform();virtual void GetSoundTagComponent();virtual void GetFilledSlots();virtual void GetFilledSlotsImpl();virtual void GetDesirability();virtual void Predestroy();virtual void PreModelLoaderQueueing();virtual void slot76();virtual void slot77();virtual void IsTalking();virtual void ForceEditorLocation();virtual void Update3DPosition();virtual void UpdateSoundCallBack();virtual void SetDialoguewithPlayer();virtual void AddDynamicIdleCRC();virtual void GetPreviousDynamicIdleCRCS();virtual void GetFullLODRef();virtual void SetFullLODRef();virtual void GetSequencer();virtual void QCanUpdateSync();virtual void GetAllowPromoteToPersistent();virtual void DoesFloat();virtual void CheckForCurrentAliasPackage();virtual void GetCurrentScene();virtual void SetCurrentScene();virtual void UpdateInDialogue();virtual void GetExclusiveBranch();virtual void SetExclusiveBranch();virtual void StopCurrentDialogue();virtual void FadeCurrentDialogue();virtual void PauseCurrentDialogue();virtual void ResumeCurrentDialogue();virtual void SetActorCause();virtual void GetActorCause();virtual void GetActorWidthOrRefDiameter();virtual void GetActorHeightOrRefBound();virtual void GetStartingAngle();virtual void GetStartingLocation();virtual void SetStartingPosition();virtual void UpdateRefLight();virtual void RemoveItem();virtual void AddWornOutfitImpl();virtual void AddWornItem();virtual void slot112();virtual void slot113();virtual void SetEquipStateLocked();virtual void SendContainerChangedEvent();virtual void UnequipArmorFromSlot();virtual void RemoveAllObjectsWorn();virtual void PostRemoveWornObject();virtual void Set3DUpdateFlag();virtual void ClearAll3DUpdateFlags();virtual void AdjustItemWeight();virtual void AddObjecttoContainer();virtual void GetLookingAtLocation();virtual void GetMagicCaster();virtual void GetMagicTarget();virtual void IsChild();virtual void GetTemplateActorBase();virtual void SetTemplateActorBase();virtual void GetFaceNodeSkinned();virtual void GetFaceNode();virtual void ClampToGround();virtual void DetachHavok();virtual void InitHavok();virtual void Load3D();virtual void Release3DRelatedData();virtual void Set3D();virtual void ShouldBackgroundClone();virtual void IsReadyForAttach();virtual void slot139();virtual void slot140();virtual void GetFullyLoaded3D();virtual void Is3rdPersonVisible();virtual void PopulateGraphProjectsToLoad();virtual void GetTESModel();virtual void GetVisualsRace();virtual void GetPhysicsTransform();virtual void GetBoundMin();virtual void GetBoundMax();virtual void GetBehaviorRootNameOverrides();virtual void GetBehaviorRootNameReplacement();virtual void GetBehaviorRootData();virtual void OnHeadInitialized();virtual void InitNonNPCAnimation();virtual void CheckAndFixSkinAndBoneOrder();virtual void ModifyAnimationUpdateData();virtual void ShouldSaveAnimationOnUnloading();virtual void ShouldSaveAnimationOnSaving();virtual void ShouldPerformRevert();virtual void UpdateAnimation();virtual void CollectPickNodes();virtual void slot161();virtual void slot162();virtual void GetCurrentBiped();virtual void SetBiped();virtual void AttachWeapon();virtual void RemoveWeapon();virtual void CreateInventoryList();virtual void DestroyInventoryList();virtual void SetRunsInLow();virtual void SetBase(void*);void*f8;void*f10;void*f18;void SetTemporary();};class NiRefObject{public:virtual void slot0();virtual void DeleteThis();long refs;void Inc(){_InterlockedIncrement(&refs);}void Dec(){long next=_InterlockedExchangeAdd(&refs,-1)-1;if((next&0x3ff)==0)DeleteThis();}};class TESObjectREFR:public TESForm,public NiRefObject{public:void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;TESObjectREFR();};template<class T>class NiPointer{public:T*m_pObject;NiPointer(T*p):m_pObject(p){if(p)p->Inc();m_pObject=p;}NiPointer(const NiPointer&o):m_pObject(o.m_pObject){if(m_pObject)m_pObject->Inc();}~NiPointer(){if(m_pObject)m_pObject->Dec();}};extern TESObjectREFR*TESQuest_pLocationsTestCharacter;extern void*pXMarker;
 class TESQuest{public:static NiPointer<TESObjectREFR>GetGoodLocationsTestCharacter();};
-NiPointer<TESObjectREFR> TESQuest::GetGoodLocationsTestCharacter(){Tag tag(0x57);if(!TESQuest_pLocationsTestCharacter){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(TESObjectREFR),0x10,true);TESObjectREFR*next=memory?new(memory)TESObjectREFR:0;TESObjectREFR*current=TESQuest_pLocationsTestCharacter;if(current!=next){TESObjectREFR*old=current;if(next)next->Inc();current=next;TESQuest_pLocationsTestCharacter=next;if(old){old->Dec();current=TESQuest_pLocationsTestCharacter;}}current->SetTemporary();TESQuest_pLocationsTestCharacter->SetBase(pXMarker);}return NiPointer<TESObjectREFR>(TESQuest_pLocationsTestCharacter);}
+NiPointer<TESObjectREFR> TESQuest::GetGoodLocationsTestCharacter(){Tag tag(0x57);if(!TESQuest_pLocationsTestCharacter){void*memory=MemoryManager::Instance().Allocate(sizeof(TESObjectREFR),0x10,true);TESObjectREFR*next=memory?new(memory)TESObjectREFR:0;TESObjectREFR*current=TESQuest_pLocationsTestCharacter;if(current!=next){TESObjectREFR*old=current;if(next)next->Inc();current=next;TESQuest_pLocationsTestCharacter=next;if(old){old->Dec();current=TESQuest_pLocationsTestCharacter;}}current->SetTemporary();TESQuest_pLocationsTestCharacter->SetBase(pXMarker);}return NiPointer<TESObjectREFR>(TESQuest_pLocationsTestCharacter);}
 }   // namespace ns_TESQuest_GetGoodLocationsTestCharacter
 
 // @f4 0x1405ddde0  shared/tesforms/character/TESQuest.cpp:6455

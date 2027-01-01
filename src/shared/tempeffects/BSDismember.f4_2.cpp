@@ -138,7 +138,6 @@ public:
 };
 
 namespace BSDismember {
-
 struct __declspec(align(16)) DismemberOutput {
     NiPoint3A MinExtents;
     NiPoint3A MaxExtents;
@@ -265,7 +264,7 @@ DismemberCSData::DismemberCSData(BSSubIndexTriShape *apTri, const __m128 &arCutP
     }
     CreatedVertexBufferSize = NewLimbIndexBufferSize * 2;
     NewSubsegmentBufferSize = NewLimbIndexBufferSize * 4;
-    NewLimbIndexBufferSize = NewLimbIndexBufferSize * 2;
+    NewLimbIndexBufferSize *= 2;
     unsigned vertexBufferDataSize = CreatedVertexBufferSize * NewStride;
     pNewVertexBuffer =
         BSGraphics_gRenderer.CreateVertexBuffer(vertexBufferDataSize, 0, NewStride, NewVertexDesc);
@@ -302,7 +301,6 @@ DismemberCSData::DismemberCSData(BSSubIndexTriShape *apTri, const __m128 &arCutP
         reinterpret_cast<const unsigned short *>(tmpSubsegmentBuffer.pPtr));
     BSGraphics::EnableBypassHeap(bpreviousHeapBypass);
 }
-
 } // namespace BSDismember
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")

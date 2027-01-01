@@ -16,7 +16,7 @@ extern unsigned char BSIStateManagerModifier_BSIStateManagerStateListener_vftabl
 
 void finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>(p + 0x10) = 0;
         *reinterpret_cast<uint64_t*>(p) = reinterpret_cast<uintptr_t>(BSIStateManagerModifier_BSIStateManagerStateListener_vftable);
     }

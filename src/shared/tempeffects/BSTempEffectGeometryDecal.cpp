@@ -166,11 +166,11 @@ uint8_t BSTempEffectGeometryDecal_GetWaitingOnCSWrite(int64_t self)
   char bufferWritePending;
 
   if (*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData != 0) {
-    bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x30)));
+    bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), *(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x30));
     if (bufferWritePending != '\0') {
-      bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x38)));
+      bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), *(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x38));
       if (bufferWritePending != '\0') {
-        bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x40)));
+        bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), *(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x40));
         if (bufferWritePending != '\0') {
           return 1;
         }
@@ -1159,13 +1159,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 {
-    uint8_t *v1;
-
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    v1 = ((uint8_t *)(((ScrapHeap *)((((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap())))))->Allocate((uint64_t)auiCount * 2, 0x10)));
-    *(uint8_t **)self = v1;
+    uint8_t *memory = ((uint8_t *)(((ScrapHeap *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap()))))->Allocate((uint64_t)auiCount * 2, 0x10)));
+    *(uint8_t **)self = memory;
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_short_ctor
@@ -1555,10 +1553,8 @@ extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float f);
 
 void DirectX_PackedVector_XMStoreHalf2(uint16_t* pDestination, Vec* V)
 {
-    __m128 v0 = _mm_load_ps(&V->x);
-    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
-    __m128 v1 = _mm_load_ss(&V->y);
-    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
+    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ps(&V->x)));
+    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ss(&V->y)));
 }
 }   // namespace ns_DirectX_PackedVector_XMStoreHalf2
 

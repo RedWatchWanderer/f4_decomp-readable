@@ -9,6 +9,7 @@
 #include <new>
 #include "shared/TESRegionList.h"
 #include "types/TESConditionItem.h"
+#include "MemoryManager.h"
 
 // @f4 0x14010e450  shared/fileio/TESDataHandler.cpp:761
 namespace ns_TESDataHandler_dtor {
@@ -16,24 +17,6 @@ void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 void BSResource_UnregisterClearArchiveRegistryEventSink(void* apSink);
 void NiFree(void* apMemory);
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -143,7 +126,7 @@ class BGSCameraPathManager {
 public:
     ~BGSCameraPathManager();
 
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 extern BGSCameraPathManager* pCameraPathManager;
@@ -361,14 +344,8 @@ struct AllocationContext {
     }
     void Leave() { etMemContextS = previous; }
 };
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void *, int32_t *);
-void *MemoryManager_Allocate(void *, size_t, uint32_t, bool);
 inline void *Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 TESForm *TESForm_GetFormByNumericID(uint32_t);
 void TESDataHandler_AddFormToDataHandler(TESDataHandler *, TESForm *);

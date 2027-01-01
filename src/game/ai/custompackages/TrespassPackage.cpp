@@ -164,16 +164,16 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
   *self = (uint64_t)TrespassPackage_vftable;
   self[0x1a] = apOwner;
   TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
-  *(uint32_t *)(self + 4) = *(uint32_t *)(self + 4) | 6;
+  *(uint32_t *)(self + 4) |= 6;
   PackageLocation_ctor((uint64_t)(loc));
-  PackageLocation_SetLocReference((uint64_t)(loc),(uint64_t)(apCriminal));
+  PackageLocation_SetLocReference((uint64_t)(loc),apCriminal);
   TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(loc));
   PackageTarget_ctor((uint64_t)(newtarget));
   TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(newtarget));
   *(uint32_t *)(self + 0x18) = 0x12;
-  PackageTarget_SetTargType((uint64_t)(self[8]),(uint64_t)(0));
-  PackageTarget_SetTargReference((uint64_t)(self[8]),(uint64_t)(apCriminal));
-  PackageTarget_SetTargValue((uint64_t)(self[8]),(uint32_t)(400));
+  PackageTarget_SetTargType(self[8],(uint64_t)(0));
+  PackageTarget_SetTargReference(self[8],apCriminal);
+  PackageTarget_SetTargValue(self[8],(uint32_t)(400));
   *(uint32_t *)(self + 0x1b) = 0xffffffff;
   *(uint32_t *)&((fields::TrespassPackage *)self)->iwarninglevel = aiwarninglevel;
   *(uint32_t *)(self + 0x1c) = 0;
@@ -693,13 +693,9 @@ struct Object2
 };
 
 extern Object2* pPlayer;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TrespassPackage_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ExtraDataList_ClearTrespassPackage(void*, void*);
 void* TESPackage_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
 {
@@ -711,11 +707,7 @@ void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
     TESPackage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

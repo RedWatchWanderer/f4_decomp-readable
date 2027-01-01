@@ -661,7 +661,7 @@ struct hknpCollisionQuery
 {
     __forceinline hknpCollisionQuery()
     {
-        m_filter = (hknpBSWorld*)0;
+        m_filter = nullptr;
         m_levelOfDetail = 0;
     }
 

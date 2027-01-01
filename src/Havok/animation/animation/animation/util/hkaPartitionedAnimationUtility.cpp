@@ -626,11 +626,10 @@ void hkArrayUtil_construct_hkStringPtr(int64_t t,uint32_t n)
       if (t != 0) {
         hkStringPtr_ctor((uint64_t)(t));
       }
-      t = t + 8;
-      value1 = value1 - 1;
+      t += 8;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x141989f50  Havok/common/base/memory/router/hkMemoryRouter.h:372
@@ -692,28 +691,25 @@ void hkAlgorithm_insertionSort_short(int64_t pArr,int size)
   short value1;
   short value2;
   int64_t value3;
-  int64_t index2;
   int value5;
-  int index;
 
-  index = 0;
-  index2 = 0;
+  int index = 0;
+  int64_t index2 = 0;
   if (0 < size) {
     do {
       value1 = *(short *)(pArr + index2 * 2);
       value5 = index;
       for (value3 = index2;
-          (0 < value5 && (value2 = *(short *)(pArr + -2 + value3 * 2), value1 < value2));
-          value3 = value3 + -1) {
-        value5 = value5 + -1;
+          (0 < value5 && (value2 = *(short *)(pArr - 2 + value3 * 2), value1 < value2));
+          value3 = value3 - 1) {
+        --value5;
         *(short *)(pArr + value3 * 2) = value2;
       }
-      index = index + 1;
-      index2 = index2 + 1;
+      ++index;
+      ++index2;
       *(short *)(pArr + value3 * 2) = value1;
     } while (index < size);
   }
-  return;
 }
 }   // namespace ns_hkAlgorithm_insertionSort_short
 
@@ -723,28 +719,25 @@ void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t pArr,int siz
   short value1;
   short value2;
   int64_t value3;
-  int64_t index2;
   int value5;
-  int index;
 
-  index = 0;
-  index2 = 0;
+  int index = 0;
+  int64_t index2 = 0;
   if (0 < size) {
     do {
       value1 = *(short *)(pArr + index2 * 2);
       value5 = index;
       for (value3 = index2;
-          (0 < value5 && (value2 = *(short *)(pArr + -2 + value3 * 2), value1 < value2));
-          value3 = value3 + -1) {
-        value5 = value5 + -1;
+          (0 < value5 && (value2 = *(short *)(pArr - 2 + value3 * 2), value1 < value2));
+          value3 = value3 - 1) {
+        --value5;
         *(short *)(pArr + value3 * 2) = value2;
       }
-      index = index + 1;
-      index2 = index2 + 1;
+      ++index;
+      ++index2;
       *(short *)(pArr + value3 * 2) = value1;
     } while (index < size);
   }
-  return;
 }
 
 // @f4 0x14198a350  Havok/animation/animation/rig/hkaSkeleton.inl:85

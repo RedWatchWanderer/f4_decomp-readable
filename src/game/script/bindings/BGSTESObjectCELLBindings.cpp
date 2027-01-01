@@ -22,8 +22,7 @@ void TESObjectCELL_SetCantTravelFrom(char*, bool);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_EnableFastTravel(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
-    bool value1 = arg1 == 0;
-    TESObjectCELL_SetCantTravelFrom(apSelf, value1);
+    TESObjectCELL_SetCantTravelFrom(apSelf, arg1 == 0);
 }
 }   // namespace ns_GameScript_mem_Cell_EnableFastTravel
 
@@ -95,13 +94,11 @@ extern char* tes;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 {
-    char* value1 = tes;
-    uint8_t result2 = TES_IsCellLoaded(value1, apSelf, 0);
+    uint8_t result2 = TES_IsCellLoaded(tes, apSelf, 0);
     if (result2 != 0) {
         GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
     }
-    uint32_t value5 = auiStackID | 0xffffffff;
-    TESObjectCELL_SetDetachTime_uint(apSelf, value5, 0);
+    TESObjectCELL_SetDetachTime_uint(apSelf, auiStackID | 0xffffffff, 0);
 }
 }   // namespace ns_GameScript_mem_Cell_Reset
 
@@ -150,18 +147,11 @@ void GameScript_BindTESObjectCELLTypeToScript(layout::BSTSmartPointer_IVirtualMa
 // @f4 0x1413f7d90  game/script/bindings/BGSTESObjectCELLBindings.cpp:153
 namespace ns_GameScript_BindTESObjectCELLToScript {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -1060,10 +1050,6 @@ NativeFunction* BSScript_NativeFunction6_ctor_TESObjectCELL(NativeFunction* apTh
 }   // namespace ns_BSScript_NativeFunction6_ctor_TESObjectCELL
 
 // @f4 0x1413f95b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESObjectCELL_TESFaction_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1071,21 +1057,13 @@ void* BSScript_NativeFunction0_TESObjectCELL_TESFaction_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1413f9610
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESNPC_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESObjectCELL_TESNPC_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1093,11 +1071,7 @@ void* BSScript_NativeFunction0_TESObjectCELL_TESNPC_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1105,10 +1079,6 @@ void* BSScript_NativeFunction0_TESObjectCELL_TESNPC_scalar_deleting_dtor(void* a
 
 // @f4 0x1413f9670
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESObjectCELL_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1116,11 +1086,7 @@ void* BSScript_NativeFunction0_TESObjectCELL_void_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1128,10 +1094,6 @@ void* BSScript_NativeFunction0_TESObjectCELL_void_scalar_deleting_dtor(void* apA
 
 // @f4 0x1413f96d0
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESObjectCELL_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1139,21 +1101,13 @@ void* BSScript_NativeFunction0_TESObjectCELL_bool_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_scalar_deleting_dtor
 
 // @f4 0x1413f9730
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_TESObjectCELL_void_float_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1161,21 +1115,13 @@ void* BSScript_NativeFunction1_TESObjectCELL_void_float_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1413f9790
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectCELL {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectCELL(void* apArg1, int apArg2)
@@ -1183,11 +1129,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1195,10 +1137,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
 
 // @f4 0x1413f97f0
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1206,11 +1144,7 @@ void* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_scalar_deleting_dtor(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1218,11 +1152,6 @@ void* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_scalar_deleting_dtor(vo
 
 // @f4 0x1413f9850
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* address, bool aligned);
-
 struct ManagedObject
 {
     ManagedObject* BSScript_NativeFunction1_TESObjectCELL_void_bool_scalar_deleting_dtor(uint32_t deletionFlags);
@@ -1235,11 +1164,7 @@ ManagedObject* ManagedObject::BSScript_NativeFunction1_TESObjectCELL_void_bool_s
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1247,10 +1172,6 @@ ManagedObject* ManagedObject::BSScript_NativeFunction1_TESObjectCELL_void_bool_s
 
 // @f4 0x1413f98b0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectCELL {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectCELL(void* apArg1, int apArg2)
@@ -1258,21 +1179,13 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectCELL
 
 // @f4 0x1413f9910
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction6_scalar_deleting_dtor_TESObjectCELL(void* apArg1, int apArg2)
@@ -1280,11 +1193,7 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

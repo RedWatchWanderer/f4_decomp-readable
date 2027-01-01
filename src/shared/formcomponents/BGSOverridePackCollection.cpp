@@ -324,22 +324,16 @@ void BGSOverridePackCollection_ValidateDataForQuest(FilteredEntries* list, void*
 {
     if (!filter)
         return;
-
     if (list->entries[0] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[0], filter))
         list->entries[0] = nullptr;
-
     if (list->entries[1] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[1], filter))
         list->entries[1] = nullptr;
-
     if (list->entries[2] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[2], filter))
         list->entries[2] = nullptr;
-
     if (list->entries[3] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[3], filter))
         list->entries[3] = nullptr;
-
     if (list->entries[4] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[4], filter))
         list->entries[4] = nullptr;
-
     if (list->entries[5] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[5], filter))
         list->entries[5] = nullptr;
 }
@@ -537,15 +531,9 @@ BSContainer::ForEachResult PackListFilterFunc::operator()(TESForm* apForm)
 
 // @f4 0x140146370
 namespace ns_BGSOverridePackCollection_scalar_deleting_dtor {
-struct MemoryManager;
 struct FormComponentVTable;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern FormComponentVTable BaseFormComponent_vftable;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 struct BGSOverridePackCollection
 {
@@ -559,9 +547,7 @@ BGSOverridePackCollection* BGSOverridePackCollection::BGSOverridePackCollection_
     vtable = &BaseFormComponent_vftable;
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

@@ -275,7 +275,7 @@ unsigned char BSInputDevice::GetKeyCodeFromID(int aiButtonID, Arg2* auiOutCode)
 extern "C" {
 void memset_2(void* dst, int val, unsigned int count);
 void BSInputDevice_ClearButtonMap(void* device);
-void* NiBinaryStream_GetLine(void* stream, char* buffer, unsigned int size);
+void* NiBinaryStream_GetLine(void* stream, char* pbufferA, unsigned int size);
 void BSInputDevice_ParseFileLine(void* device, char* line, int lineNumber);
 }
 
@@ -284,35 +284,35 @@ char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 {
 	if (((NiBinaryStream *)arStream)->operator bool())
 	{
-		char buffer[1024];
-		buffer[0] = 0;
-		memset_2(&buffer[1], 0, 0x3ff);
+		char pbufferA[1024];
+		pbufferA[0] = 0;
+		memset_2(&pbufferA[1], 0, 0x3ff);
 
 		unsigned int uiFileLine = 1;
 		BSInputDevice_ClearButtonMap(device);
 
-		if (NiBinaryStream_GetLine(arStream, buffer, 0x400) != nullptr)
+		if (NiBinaryStream_GetLine(arStream, pbufferA, 0x400) != nullptr)
 		{
 			long long mask = 0x100002600i64;
 			do
 			{
-				unsigned char first = (unsigned char)buffer[0];
+				unsigned char first = (unsigned char)pbufferA[0];
 				if (first != 0)
 				{
 					if (first == '/')
 					{
-						if (buffer[1] == '/')
+						if (pbufferA[1] == '/')
 							goto nextLine;
 					}
 					else if (first <= 0x20 && (mask & (1i64 << first)) != 0)
 					{
 						goto nextLine;
 					}
-					BSInputDevice_ParseFileLine(device, buffer, uiFileLine);
+					BSInputDevice_ParseFileLine(device, pbufferA, uiFileLine);
 				}
 			nextLine:
 				++uiFileLine;
-			} while (NiBinaryStream_GetLine(arStream, buffer, 0x400) != nullptr);
+			} while (NiBinaryStream_GetLine(arStream, pbufferA, 0x400) != nullptr);
 		}
 		return 1;
 	}
@@ -338,9 +338,9 @@ unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, uns
 	{
 	BSResourceNiBinaryStream_ctor_char(&kLocalm38, auiArg1, 0, 0, 0);
 	unsigned char bsuccess = BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(auiArg0, &kLocalm38);
-	unsigned int v0 = (unsigned char)bsuccess;
+	unsigned int v0 = bsuccess;
 	BSResourceNiBinaryStream_dtor(&kLocalm38);
-	return (unsigned char)(unsigned char)v0;
+	return (unsigned char)v0;
 	}
 	return 0;
 }

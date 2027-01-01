@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <new>
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c67620  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:124
 void NiTimeController_LoadBinary();
@@ -13,7 +14,6 @@ void NiTimeController_LoadBinary();
 void NiPSysUpdateCtlr_LoadBinary(void)
 {
     NiTimeController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c67630  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:129
@@ -22,7 +22,6 @@ void NiTimeController_LinkObject();
 void NiPSysUpdateCtlr_LinkObject(void)
 {
     NiTimeController_LinkObject();
-    return;
 }
 
 // @f4 0x141c67640  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:134
@@ -31,7 +30,6 @@ void NiTimeController_RegisterStreamables();
 void NiPSysUpdateCtlr_RegisterStreamables(void)
 {
     NiTimeController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c67650  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:139
@@ -40,7 +38,6 @@ void NiTimeController_SaveBinary();
 void NiPSysUpdateCtlr_SaveBinary(void)
 {
     NiTimeController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c67660  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:144
@@ -49,7 +46,6 @@ void NiTimeController_IsEqual();
 void NiPSysUpdateCtlr_IsEqual(void)
 {
     NiTimeController_IsEqual();
-    return;
 }
 
 // @f4 0x141c67720  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:25
@@ -192,14 +188,9 @@ void NiPSysUpdateCtlr_CreateObject();
 void CreateNS_NiPSysUpdateCtlr_Create(void)
 {
     NiPSysUpdateCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c679d0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTimeController_dtor(void*, int);
 
 void* NiPSysUpdateCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -207,11 +198,7 @@ void* NiPSysUpdateCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiTimeController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

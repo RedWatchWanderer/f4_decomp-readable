@@ -2906,7 +2906,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
                 m_firstSharedIndex = m_section->m_sharedVertices.getFirstLocal();
                 m_primitives = m_mesh->m_primitives.begin() + m_section->m_primitives.getFirst();
                 m_packedParms.load(m_section->m_codecParms);
-                m_sharedVerticesIndex = m_sharedVerticesIndex - m_section->m_sharedVertices.getFirstLocal();
+                m_sharedVerticesIndex -= m_section->m_sharedVertices.getFirstLocal();
             }
         }
 
@@ -4978,7 +4978,7 @@ static __forceinline const hknpShape* decodeCustomPrimitive(
 	}
 	else
 	{
-		radius = radius * scale(0);
+		radius *= scale(0);
 		shape = 0;
 		vertices = customVertices;
 	}
@@ -6460,7 +6460,7 @@ static __forceinline const hknpShape* decodeCustomPrimitive(
 	}
 	else
 	{
-		radius = radius * scale(0);
+		radius *= scale(0);
 		shape = 0;
 		vertices = customVertices;
 	}
@@ -8355,7 +8355,7 @@ hknpConvexShape* hknpCompressedMeshShapeInternals::decodeCustomPrimitive(hknpCom
 		}
 		else
 		{
-			convexRadius = convexRadius * scale(0);
+			convexRadius *= scale(0);
 			convexShape = 0;
 			vertices = vertexBuffer;
 		}

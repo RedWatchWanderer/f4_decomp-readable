@@ -3,6 +3,7 @@
 #include <new>
 #include <stdint.h>
 #include "types/NiInterpolator.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c32400  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:146
 namespace ns_NiBlendPoint3Interpolator_CopyMembers {
@@ -37,7 +38,7 @@ void NiBlendPoint3Interpolator::CopyMembers(Arg1* pkDest)
 	pkDest->m_kPoint3Value_y = m_kPoint3Value_y;
 	pkDest->m_kPoint3Value_z = m_kPoint3Value_z;
 	unsigned char u542 = m_bValidValue;
-	pkDest->m_bValidValue = (unsigned char)u542;
+	pkDest->m_bValidValue = u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
 
@@ -47,7 +48,6 @@ void NiBlendInterpolator_LinkObject();
 void NiBlendPoint3Interpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c324c0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:176
@@ -56,7 +56,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void NiBlendPoint3Interpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c324d0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:181
@@ -220,14 +219,9 @@ void NiBlendPoint3Interpolator_CreateObject();
 void CreateNS_NiBlendPoint3Interpolator_Create(void)
 {
     NiBlendPoint3Interpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c32aa0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiBlendInterpolator_dtor(void*, int);
 
 void* NiBlendPoint3Interpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -235,11 +229,7 @@ void* NiBlendPoint3Interpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -267,7 +257,6 @@ void NiInterpolator_Update();
 void NiBlendPoint3Interpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c32b20  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:45
@@ -276,7 +265,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBlendPoint3Interpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c32b30  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:44
@@ -285,7 +273,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBlendPoint3Interpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c32b40  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:46
@@ -294,7 +281,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBlendPoint3Interpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c32b50  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:42
@@ -303,7 +289,6 @@ void NiInterpolator_Update_bool();
 void NiBlendPoint3Interpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af14e0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:21

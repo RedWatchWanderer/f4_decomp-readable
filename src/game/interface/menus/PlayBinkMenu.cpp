@@ -181,7 +181,7 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void*, const char*, i
 __forceinline void Help_1(void* apArg2, int apArg1)
 {
     auto t1 = (void**)BSSysInfoSystemUtility_LanguageStringsA;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(apArg2, ((((t1))))[(__int64)apArg1]);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(apArg2, ((t1))[(__int64)apArg1]);
 }
 
 __forceinline void Help_2(void*& apArg2, int& apArg1)
@@ -235,7 +235,6 @@ bool GetSuffixForLanguage(int aLanguage, void* aSuffix)
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
 {
-    char* value1 = *reinterpret_cast<char**>(arMessage);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[1](arMessage);
     return (result2 + 0x18);
 }
@@ -615,11 +614,6 @@ void* nsPlayBinkMenu_InitDataMessage_dtor(InitDataMessage* self)
 
 // @f4 0x140ba2490
 namespace ns_BSTEventSink_BinkMovieStoppedPlayingEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BinkMovieStoppedPlayingEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -637,10 +631,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BinkMovieStoppedPlayingEvent>* objec
 {
     object->BSTEventSink<BinkMovieStoppedPlayingEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -650,10 +641,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BinkMovieStoppedPlayingEvent>* objec
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfBinkMovieStoppedPlayingEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t flags) {
@@ -661,10 +648,7 @@ void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -673,11 +657,7 @@ void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t fla
 namespace ns_nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void UIMessage_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* IUIMessageData_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void* nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor(void* self, int flags)
 {
@@ -686,10 +666,7 @@ extern "C" void* nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor(void* self,
     *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     return p;
 }

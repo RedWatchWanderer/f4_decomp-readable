@@ -182,30 +182,30 @@ namespace BGSMod
         // src: PC_PDB_2019 0x14004a320
         bool Data::Compare(const Data& arData) const
         {
-            bool bDiffers = false;
+            bool bdifferent = false;
             if (uiAttachmentCount != arData.uiAttachmentCount)
-                bDiffers = true;
+                bdifferent = true;
             else if (uiPropertyModCount != arData.uiPropertyModCount)
-                bDiffers = true;
+                bdifferent = true;
             else
             {
                 unsigned int i = 0;
-                while (!bDiffers && i < uiAttachmentCount)
+                while (!bdifferent && i < uiAttachmentCount)
                 {
                     if (AttachmentA[i] == arData.AttachmentA[i])
-                        bDiffers = false;
+                        bdifferent = false;
                     else
-                        bDiffers = true;
+                        bdifferent = true;
                     ++i;
                 }
                 i = 0;
-                while (!bDiffers && i < uiPropertyModCount)
+                while (!bdifferent && i < uiPropertyModCount)
                 {
-                    bDiffers = PropertyModA[i].Compare(arData.PropertyModA[i]);
+                    bdifferent = PropertyModA[i].Compare(arData.PropertyModA[i]);
                     ++i;
                 }
             }
-            return bDiffers;
+            return bdifferent;
         }
     }
 }
@@ -1163,25 +1163,24 @@ uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t self, uint8_t* 
     uint64_t l28[4];
     uint64_t v0;
     uint32_t v1;
-    uint64_t t0;
     uint64_t t1;
     uint32_t saveSize;
-    t0 = *(uint64_t*)(arMod);
-    *(uint64_t*)(l28) = (uint64_t)0;
+    uint64_t t0 = *(uint64_t*)(arMod);
+    *l28 = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l28 + 0x18) = 0x2b;
-    *(uint8_t*)((uint8_t*)l28 + 0x1c) = (uint8_t)0x0;
-    if ((t0 != (uint64_t)0)) {
-        *(uint8_t*)((uint8_t*)l28 + 0x1b) = (uint8_t)((uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0xc6) & (uint8_t)0x1);
-        *(uint8_t*)((uint8_t*)l28 + 0x1c) = (uint8_t)((uint8_t)((uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3e) >> (uint8_t)0x1) & (uint8_t)0x1);
-        *(uint8_t*)((uint8_t*)l28 + 0x18) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3a);
-        *(uint8_t*)((uint8_t*)l28 + 0x19) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3b);
-        *(uint8_t*)((uint8_t*)l28 + 0x1a) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3c);
+    *((uint8_t*)l28 + 0x1c) = (uint8_t)0x0;
+    if (t0 != (uint64_t)0) {
+        *((uint8_t*)l28 + 0x1b) = (uint8_t)(*((uint8_t*)t0 + 0xc6) & (uint8_t)0x1);
+        *((uint8_t*)l28 + 0x1c) = (uint8_t)((uint8_t)(*((uint8_t*)(t0 + (uint64_t)0x88) + 0x3e) >> (uint8_t)0x1) & (uint8_t)0x1);
+        *((uint8_t*)l28 + 0x18) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3a);
+        *((uint8_t*)l28 + 0x19) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3b);
+        *((uint8_t*)l28 + 0x1a) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3c);
         BGSMod_Container_GetData((uint8_t*)(t0 + (uint64_t)0x88), ((uint8_t*)l28));
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+        t1 = *(uint64_t*)((uint8_t*)self);
         saveSize = BGSMod_Attachment_Mod_Data_GetSaveSize(((uint8_t*)l28));
-        *(uint32_t*)((uint8_t*)(uint8_t*)t1) = (*(uint32_t*)((uint8_t*)(uint8_t*)t1) + saveSize);
+        *(uint32_t*)((uint8_t*)t1) = (*(uint32_t*)((uint8_t*)t1) + saveSize);
         v0 = t1;
         v1 = saveSize;
     } else {
@@ -3489,19 +3488,12 @@ struct BSTDataBuffer_2_BSDataBufferHeapAllocator
     uint32_t uiSize;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
 void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(BSTDataBuffer_2_BSDataBufferHeapAllocator* object)
 {
     void* allocation = object->pBuffer;
     if (allocation != NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
     object->pBuffer = NULL;
     object->uiSize = 0;
@@ -3811,12 +3803,6 @@ char* BSTDataBuffer<2, BSDataBufferHeapAllocator>::_AllocateBlock(unsigned char 
 
 // @f4 0x14004eb70  bsmain/bsdatabuffer.h:306
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-
 struct BSTDataBuffer_2_BSDataBufferHeapAllocator
 {
     uint32_t* pBuffer;
@@ -3832,10 +3818,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(BSTDataBuffer_2_BS
 
     uint32_t size = auiSize + 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    uint32_t* data = (uint32_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    uint32_t* data = (uint32_t*)MemoryManager::Instance().Allocate(size, 0, false);
     buffer->pBuffer = data;
 
     uint32_t* end;

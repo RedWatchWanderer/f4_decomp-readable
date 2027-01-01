@@ -299,26 +299,6 @@ void PlayerCharacter::WakeUp()
 
 // @f4 0x140e99ac0  game/ai/PlayerCharacter.cpp:14641
 namespace ns_PlayerCharacter_ShowShield {
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
 class TESFileArray;
 class TESForm {
 public:
@@ -367,7 +347,7 @@ public:
     ~BipedAnim();
     void IncRef() { _InterlockedIncrement(&refCount); }
     long DecRef() { return _InterlockedDecrement(&refCount); }
-    static void operator delete(void* allocation) { MemoryManager::GetSingleton().Deallocate(allocation, false); }
+    static void operator delete(void* allocation) { MemoryManager::Instance().Deallocate(allocation, false); }
     BIPOBJECT* GetBipedObject(BIPED_OBJECT slot) { return objects + slot; }
 
 private:
@@ -1472,23 +1452,6 @@ void PlayerCharacter::ResetHavokPhysics()
 
 // @f4 0x140ea4040  game/ai/PlayerCharacter.cpp:7165
 namespace ns_PlayerCharacter_AddQuestStageItem {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
 enum MEM_CONTEXT { kQuestMemoryContext = 0x66 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -1572,7 +1535,7 @@ bool PlayerCharacter::AddQuestStageItem(TESQuestStageItem* stageItem)
     }
 
     if (head->m_item) {
-        void* storage = MemoryManager::GetSingleton().Allocate(sizeof(QuestStageList), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(QuestStageList), 0, false);
         QuestStageList* node;
         if (storage) {
             const auto previousItem = head->m_item;
@@ -2286,7 +2249,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -3187,7 +3150,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.getPtr())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.getPtr())->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -9874,8 +9837,6 @@ namespace ns_PlayerCharacter_CreateAnimationChannels {
 class PlayerCharacter;
 
 extern bool Actor_CreateAnimationChannels(void *self, void *arChannelA);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern unsigned int BSTArray_Add_PlayerPitchDeltaSmoothedChannel(void *self, void *aP0);
 extern unsigned int BSTArray_Add_PlayerDirectionSmoothedChannel(void *self, void *aP0);
 extern unsigned int BSTArray_Add_PlayerFirstSpeedSmoothedChannel(void *self, void *aP0);
@@ -9885,9 +9846,6 @@ extern unsigned int BSTArray_Add_PlayerControllerYSmoothedChannel(void *self, vo
 extern unsigned int BSTArray_Add_PlayerControllerXSmoothedChannel(void *self, void *aP0);
 extern unsigned int BSTArray_Add_PlayerControllerXRawChannel(void *self, void *aP0);
 extern unsigned int BSTArray_Add_PlayerControllerYRawChannel(void *self, void *aP0);
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 struct BSTSmartPointerIntrusiveRefCount {
     BSTSmartPointerIntrusiveRefCount() : refCount(0) {}
@@ -9899,9 +9857,7 @@ public:
     BSAnimationGraphChannel(const BSFixedString &n) : ChannelName(n), iValue(0) {}
     virtual ~BSAnimationGraphChannel();
     static void *operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate((MemoryManager *)MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     BSFixedString ChannelName;
     uint32_t iValue;
@@ -11131,16 +11087,16 @@ void PerkUtilities::UpdateHighlightedObjects()
 
         for (RefArena::iterator it = highlightObjectArena.begin(), itEnd = highlightObjectArena.end(); it != itEnd; ++it)
         {
-            TESObjectREFR* pRef = *it;
-            if (PerkUtilities_HighlightedObjectMap.QContainsKey(pRef->GetHandle()))
+            TESObjectREFR* pref = *it;
+            if (PerkUtilities_HighlightedObjectMap.QContainsKey(pref->GetHandle()))
             {
-                previousHighlightedObjectMap.RemoveAt(pRef->GetHandle());
+                previousHighlightedObjectMap.RemoveAt(pref->GetHandle());
             }
             else
             {
-                VatsEffectTargetPtr spvatsTarget(new VatsEffectTarget(pRef->Get3D()));
+                VatsEffectTargetPtr spvatsTarget(new VatsEffectTarget(pref->Get3D()));
                 VatsEffectControl::AddTarget(spvatsTarget);
-                PerkUtilities_HighlightedObjectMap.SetAtImpl(pRef->GetHandle(), spvatsTarget);
+                PerkUtilities_HighlightedObjectMap.SetAtImpl(pref->GetHandle(), spvatsTarget);
             }
 
         }
@@ -12057,9 +12013,6 @@ int lambda_a9a889ce7eb889ac65e5fa8e614b21d9::operator()(const EquippedItem& arEq
 
 // @f4 0x140ec7bc0  game/ai/PlayerCharacter.cpp:17007
 namespace ns_PerkUtilities_CreateGrenadeTrajectory {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 class MemoryManager
 {
 public:
@@ -12067,11 +12020,7 @@ public:
 
     static void* AllocAligned(size_t size, uint32_t alignment)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(size, alignment, true);
+        return ::MemoryManager::Instance().Allocate(size, alignment, true);
     }
 
 protected:
@@ -13141,8 +13090,6 @@ BSContainer::ForEachResult ProcessLists::ForAllActors<CheckGetMatchesPCLevelVisi
 
 // @f4 0x140ecddd0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_5f30213e {
-
-
 // src: RTTI (MovementControllerNPC: intrusive ref count at +8)
 class MovementControllerNPC
 {
@@ -13277,7 +13224,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         uint32_t uiEntryFlags = rEntry.uiFlags;
         if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
         {
-            if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+            if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
             {
                 return arSmartPointer != 0;
             }
@@ -13545,7 +13492,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -13648,7 +13595,6 @@ public:
         for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;

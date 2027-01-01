@@ -19,23 +19,17 @@ extern uint64_t hkbInternal_hks_getMemoryNoHeader(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_HashTable_growArray(HashTable* self,lua_State* s,uint32_t arraySize)
 {
-  uint32_t value1;
-  HksObject* value2;
-  uint64_t memoryNoHeader;
-  int64_t value4;
-
-  value1 = self->m_arraySize;
-  value2 = self->m_arrayPart;
-  memoryNoHeader = hkbInternal_hks_getMemoryNoHeader((uint64_t)(s), (uint64_t)((uint64_t)arraySize << 4), (uint64_t)(2));
+  uint32_t oldArraySize = self->m_arraySize;
+  HksObject* oldArrayPart = self->m_arrayPart;
+  uint64_t memoryNoHeader = hkbInternal_hks_getMemoryNoHeader((uint64_t)(s), (uint64_t)arraySize << 4, (uint64_t)(2));
   self->m_arrayPart = reinterpret_cast<HksObject*>(memoryNoHeader);
   self->m_arraySize = arraySize;
-  memset((void *)(memoryNoHeader), (int)(0), (size_t)((uint64_t)arraySize << 4));
-  value4 = (uint64_t)value1 << 4;
-  memcpy((void *)(self->m_arrayPart), (const void *)(value2), (size_t)(value4));
-  if (value1 != 0) {
-    hkbInternal_hks_MemoryManager_release((uint64_t)(s->m_global), (uint64_t)(value2), (uint64_t)(value4), (uint64_t)(2));
+  memset((void *)(memoryNoHeader), 0, (uint64_t)arraySize << 4);
+  int64_t value4 = (uint64_t)oldArraySize << 4;
+  memcpy((void *)(self->m_arrayPart), (const void *)(oldArrayPart), (size_t)(value4));
+  if (oldArraySize != 0) {
+    hkbInternal_hks_MemoryManager_release((uint64_t)(s->m_global), (uint64_t)(oldArrayPart), (uint64_t)(value4), (uint64_t)(2));
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_HashTable_growArray
 
@@ -506,9 +500,7 @@ extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_
 
 void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t self,uint8_t x)
 {
-
-  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)(&x), (uint64_t)(1));
-  return;
+  hkbInternal_hks_BytecodeWriter_dumpBlock(self, (uint64_t)(&x), (uint64_t)(1));
 }
 
 // @f4 0x141a1d5d0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:164
@@ -813,7 +805,6 @@ void hkbInternal_hks_BytecodeWriter_dumpInstructions(BytecodeWriter* self,layout
   }
   hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(fun->instructions.size));
   hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(fun->instructions.data));
-  return;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpInstructions
 
@@ -1133,9 +1124,8 @@ extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_
 
 void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t self)
 {
-  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)("_______"), (uint64_t)((*(int64_t *)(self + 0x40) + 3U & 0xfffffffffffffffc) -
-                *(int64_t *)(self + 0x40)));
-  return;
+  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)("_______"), (*(int64_t *)(self + 0x40) + 3U & 0xfffffffffffffffc) -
+                *(int64_t *)(self + 0x40));
 }
 
 // @f4 0x141a1df60  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:80

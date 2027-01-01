@@ -88,12 +88,6 @@ uint32_t CombatSuppressiveFireBehavior_GetObjectType()
 // @f4 0x1409b5a70  game/ai/combat/CombatTacticalUtilities.cpp:274
 namespace ns_CombatSuppressiveFireRequest_CreateSuppressiveFireBehavior {
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-
 template <class T>
 class CombatFlagsT
 {
@@ -135,9 +129,7 @@ public:
 // src: PC_PDB_2019 0x1409b5a70
 NiPointer<CombatSuppressiveFireBehavior> const& CombatSuppressiveFireRequest::CreateSuppressiveFireBehavior(Actor* apSuppressor)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+	void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
 	CombatSuppressiveFireBehavior* behavior = new (memory) CombatSuppressiveFireBehavior(apSuppressor, pActor, ThreatLocation, eType, Flags);
 	spBehavior = behavior;
 	return spBehavior;
@@ -3260,13 +3252,7 @@ void BSTArray::BSTArray_dtor_Actor_float()
 
 // @f4 0x1409b8c60
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
@@ -3275,12 +3261,7 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavio
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3289,13 +3270,7 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavio
 
 // @f4 0x1409b8cb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
@@ -3304,12 +3279,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3318,13 +3288,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
 // @f4 0x1409b8d00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
@@ -3333,12 +3297,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3355,12 +3314,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -3368,53 +3321,34 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatSuppressiveFireBehavior_S
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x1409b8da0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1409b8e00
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3422,12 +3356,6 @@ void* CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior(
 
 // @f4 0x1409b8e60
 namespace ns_CombatSuppressiveFireBehavior_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 class CombatSuppressiveFireBehavior
 {
 public:
@@ -3450,9 +3378,7 @@ CombatSuppressiveFireBehavior* CombatSuppressiveFireBehavior::CombatSuppressiveF
     this->CombatSuppressiveFireBehavior::~CombatSuppressiveFireBehavior();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3467,27 +3393,7 @@ template void BSTArray<BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,
 
 // @f4 0x1409b8f70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -3577,7 +3483,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x38, 0, false);  // sizeof(CombatSuppressiveFireBehavior)
+    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);  // sizeof(CombatSuppressiveFireBehavior)
     return memory ? new (memory) CombatSuppressiveFireBehavior : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create

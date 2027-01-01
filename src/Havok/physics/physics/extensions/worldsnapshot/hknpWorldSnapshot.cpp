@@ -28,8 +28,8 @@ uint64_t hknpWorldSnapshot_save_char(uint64_t argument1,uint64_t argument2,uint6
 {
   uint8_t buffer28 [24];
 
-  hkOstream_ctor_char((uint64_t)(buffer28), (uint64_t)(argument3));
-  hknpWorldSnapshot_save_hkStreamWriter((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)&buffer28[16]), (uint64_t)(0));
+  hkOstream_ctor_char((uint64_t)(buffer28), argument3);
+  hknpWorldSnapshot_save_hkStreamWriter(argument1, argument2, *(uint64_t *)&buffer28[16], (uint64_t)(0));
   hkOstream_dtor((uint64_t)(buffer28));
   return argument2;
 }
@@ -302,18 +302,15 @@ void synchronizeMotion( const hknpMotion& sourceMotion, hknpMotion& destMotion )
 // @f4 0x141dd8890  Havok/common/base/container/array/hkArrayUtil.inl:24
 void hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry(uint64_t *t,int n,uint64_t *tcopy)
 {
-  int64_t value1;
-
-  value1 = (int64_t)n;
+  int64_t value1 = (int64_t)n;
   if (0 < n) {
     do {
       *t = *tcopy;
       t[1] = tcopy[1];
-      value1 = value1 + -1;
-      t = t + 2;
+      --value1;
+      t += 2;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x141dd88c0  Havok/common/base/container/array/hkArrayUtil.inl:24
@@ -562,8 +559,8 @@ void ObjectConverter_dtor(ObjectConverter* apArg1)
         {
             ref = *(hkReferencedObject**)((uint8_t*)apArg1->m_replacedGeometries_m_data + (uint64_t)index * 0x10 + 8);
             ref->removeReference();
-            index = index + 1;
-            count = count + 1;
+            ++index;
+            ++count;
             if (count >= apArg1->m_replacedGeometries_m_size)
                 break;
         }

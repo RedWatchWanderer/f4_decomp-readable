@@ -17,11 +17,6 @@
 
 // @f4 0x140072120  shared/magic/EffectSettingCollection.cpp:153
 namespace ns_EffectSettingCollection_GetEffectSettings_uint {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool) throw();
-
 struct FullNameComponent;
 struct FullNameMethods {
   void (*componentMethods[8])();
@@ -40,9 +35,7 @@ template <class T> struct BSSimpleList {
   BSSimpleList *m_pkNext;
   BSSimpleList(T entry = 0) : m_item(entry), m_pkNext(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   void addHead(const T &value) {
     if (!value)
@@ -321,10 +314,6 @@ int EffectSettingCollection_SortByName(const void *first, const void *second) {
 
 // @f4 0x140072880  shared/magic/EffectSettingCollection.cpp:70
 namespace ns_EffectSettingCollection_ClearData {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 class EffectSetting
 {
 public:
@@ -354,9 +343,7 @@ void EffectSettingCollection::ClearData()
         if (node)
         {
             BSSimpleList_EffectSetting_RemoveAll(node, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         m_pkNext = next;
     }
@@ -366,21 +353,6 @@ void EffectSettingCollection::ClearData()
 
 // @f4 0x140072950  shared/magic/EffectSettingCollection.cpp:303
 namespace ns_EffectSettingCollection_AddEffect {
-extern char MemoryManager_Instance_cbuffer[];         // MemoryManager singleton storage
-extern unsigned MemoryManager_Instance_uiinitFence;       // MemoryManager init state
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* apInstance, unsigned* apState);
-};
-
 class EffectSettingCollection : public BSSimpleList<EffectSetting*> {
 public:
     static void AddEffect(EffectSetting* apSetting);
@@ -393,7 +365,7 @@ void EffectSettingCollection::AddEffect(EffectSetting* apSetting) {
     if (!apSetting)
         return;
     if (EffectSettingCollection_Instance) {
-        BSSimpleList<EffectSetting*>* pNode = static_cast<BSSimpleList<EffectSetting*>*>(MemoryManager::GetSingleton().Allocate(sizeof(BSSimpleList<EffectSetting*>), 0, false));
+        BSSimpleList<EffectSetting*>* pNode = static_cast<BSSimpleList<EffectSetting*>*>(MemoryManager::Instance().Allocate(sizeof(BSSimpleList<EffectSetting*>), 0, false));
         if (pNode) {
             pNode->m_item = EffectSettingCollection_Instance;
             pNode->m_pkNext = 0;
@@ -527,13 +499,10 @@ struct EffectSetting {
     void *data_pSecondaryAV;               // 0xf8
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern EffectSetting* pUsageMonitorEffectSetting;
 
 void *TESForm_GetFormByNumericID(uint32_t formId);
-void MemoryManager_UpdateInitState(void *lock, void *state);
 void *EffectSetting_ctor(void *object);
 void EffectSetting_SetEffectName(EffectSetting *effect, const char *name);
 void EffectSetting_SetEffectArchetype(EffectSetting *effect, int32_t value);
@@ -547,9 +516,7 @@ void EffectSettingCollection_CreateDefaultEffects(void)
         pUsageMonitorEffectSetting = 0;
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *storage = MemoryManager_Instance_cbuffer.Allocate(0x1b0, 0, false);
+    void *storage = MemoryManager::Instance().Allocate(0x1b0, 0, false);
     EffectSetting *effect;
     if (storage != 0)
         effect = (EffectSetting *)EffectSetting_ctor(storage);
@@ -696,11 +663,6 @@ bool EffectSettingCollection_lambda_949e8da3_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x140073100  bscore/BSSimpleList.inl:478
 namespace ns_BSSimpleList_EffectSetting_Insert {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool alignAligned);
-
 typedef int32_t (*CmpFn)(void* a, void* b);
 typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
 
@@ -714,10 +676,7 @@ struct ListNode : BSSimpleList<void*> {
         m_pkNext = 0;
     }
     __forceinline static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -729,18 +688,18 @@ extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, voi
     }
     void* val = apNewItem;
     bool bdone = false;
-    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* pkPrev = 0;
     BSSimpleList<void*>* pkCur = self;
     while (pkCur && !bdone) {
         if (!pkCur->m_item) {
             pkCur->m_item = val;
             bdone = true;
         } else if (apCompareFn(val, pkCur->m_item) <= 0) {
-            if (!prev) {
+            if (!pkPrev) {
                 BSSimpleList_EffectSetting_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-                prev->m_pkNext = n;
+                pkPrev->m_pkNext = n;
                 n->m_pkNext = pkCur;
             }
             bdone = true;
@@ -749,7 +708,7 @@ extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, voi
             pkCur->m_pkNext = n;
             bdone = true;
         }
-        prev = pkCur;
+        pkPrev = pkCur;
         pkCur = pkCur->m_pkNext;
     }
 }

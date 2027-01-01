@@ -7,6 +7,7 @@
 #include "fields/BSGFxFunctionBase.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BSGFxFunctionBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x1420f0190  bsmenu/components/BSGFxFunctionHandler.cpp:30
 namespace ns_BSGFxFunctionHandler_ctor {
@@ -68,7 +69,6 @@ public:
 
 
 namespace Scaleform {
-
 class RefCountVImpl_Scaleform_RefCountImplCore_dtor
 {
 public:
@@ -77,7 +77,6 @@ public:
 };
 
 namespace GFx {
-
 class Value
 {
 public:
@@ -97,7 +96,7 @@ public:
         Type = 0;
     }
 
-    bool IsManagedValue() const { return ((uint32_t)Type >> 6) & 1; }
+    bool IsManagedValue() const { return (Type >> 6) & 1; }
 
     ObjectInterface* pObjectInterface;  // 0x00
     uint32_t Type;                      // 0x08
@@ -111,7 +110,6 @@ public:
     virtual ~FunctionHandler() throw() {}
     virtual void Call(void* params);
 };
-
 }
 }
 
@@ -289,33 +287,28 @@ struct Vol_0_uint64_t
 uint64_t BSGFxFunctionBase_ctor(uint8_t* self, uint64_t arOwner, uint64_t arFuncName, uint64_t arFlashTarget)
 {
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
-    uint8_t* t3;
-    uint64_t t4;
     *(uint64_t*)(self) = (uint64_t)BSGFxFunctionBase_vftable;
-    t0 = Scaleform_Memory_pGlobalHeap;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
-    t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
-    if ((r2 != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-        ((Vol_8_uint32_t*)((uint8_t*)(uint8_t*)r2))->f = 1;
-        ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)r2))->f = (uint64_t)BSGFxFunctionHandler_vftable;
-        ((uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x10))[0] = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x18) = 0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x30) = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x38) = 0;
+    uint64_t t0 = Scaleform_Memory_pGlobalHeap;
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x50);
+    if (r2 != (uint64_t)0) {
+        *(uint64_t*)((uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+        ((Vol_8_uint32_t*)((uint8_t*)r2))->f = 1;
+        ((Vol_0_uint64_t*)((uint8_t*)r2))->f = (uint64_t)BSGFxFunctionHandler_vftable;
+        ((uint64_t*)((uint8_t*)r2 + 0x10))[0] = (uint64_t)0;
+        *(uint32_t*)((uint8_t*)r2 + 0x18) = 0;
+        *(uint64_t*)((uint8_t*)r2 + 0x30) = (uint64_t)0;
+        *(uint32_t*)((uint8_t*)r2 + 0x38) = 0;
         BSFixedStringCS_ctor((uint8_t*)(r2 + (uint64_t)0x50));
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58) = (uint64_t)0;
+        *(uint64_t*)((uint8_t*)r2 + 0x58) = (uint64_t)0;
         v0 = r2;
     } else {
         v0 = 0;
     }
     *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject = v0;
     BSFixedStringCS_ctor_2((self + 0x10), (uint8_t*)arFuncName);
-    t4 = *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject;
+    uint64_t t4 = *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject;
     *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->rOwner = arOwner;
     BSGFxFunctionHandler_InitFunctionHandler((uint8_t*)t4, self, (uint8_t*)arFuncName, (uint8_t*)arFlashTarget);
     return (uint64_t)self;
@@ -359,11 +352,7 @@ struct BSGFxFunctionBase
     void* FuncName; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSGFxFunctionBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedStringCS_dtor(void*);
 void* BSGFxFunctionHandler_ClearFunctionHandler(void*, int);
 void* Scaleform_RefCountImpl_Release(void*);
@@ -379,11 +368,7 @@ void* BSGFxFunctionBase_scalar_deleting_dtor(BSGFxFunctionBase* apArg1, int apAr
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

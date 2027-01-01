@@ -555,19 +555,19 @@ uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BGSTypedItem);
     *reinterpret_cast<uint64_t*>((self + 8)) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BSTEventSink);
     TESObjectREFR_Events_UnregisterForPickNewIdleEvent((self + 8));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (value4 == 0) {
+    const uint64_t pathRequest = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (pathRequest == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(pathRequest + 0x8)->fetch_sub(1) - 1;
     if (atomicValue5 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    delete reinterpret_cast<PathingRequest*>(value4);
+    delete reinterpret_cast<PathingRequest*>(pathRequest);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -1995,12 +1995,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2008,10 +2002,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUseIdleMarker_BSTCreate
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2020,19 +2011,9 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUseIdleMarker_BSTCreate
 // @f4 0x14070b270
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Creator base for IProcedure factories: the virtual destructor releases the object when the delete flag is set.
@@ -2058,22 +2039,14 @@ template class IBSTCreator<IProcedure>;
 
 // @f4 0x14070b2c0
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2081,13 +2054,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes(v
 
 // @f4 0x14070b320
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IProcedureTreeExecState_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(PolymorphicObject* object, uint32_t flags)
@@ -2096,12 +2063,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(Polym
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2109,13 +2071,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(Polym
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState
 
 // @f4 0x14070b370
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(PolymorphicObject* object, uint32_t flags)
@@ -2124,12 +2080,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(Polymorph
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2137,13 +2088,6 @@ void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(Polymorph
 
 // @f4 0x14070b3c0
 namespace ns_BGSProcedureUseIdleMarker_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -2160,9 +2104,7 @@ void* BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker_scalar_deleting_dtor(
 {
 	this->BGSProcedureUseIdleMarker::~BGSProcedureUseIdleMarker();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2194,15 +2136,11 @@ struct PathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BSTEventSink_TESPickNewIdleEvent_vftable[];
 extern unsigned char BGSProcedureUseIdleMarkerExecState_vftable_BGSTypedItem[];
 extern unsigned char BGSProcedureUseIdleMarkerExecState_vftable_BSTEventSink[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object2*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(BGSProcedureUseIdleMarkerExecState* apArg1, int apArg2)
 {
@@ -2212,21 +2150,17 @@ void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(BGSProcedureUseIdl
     TESObjectREFR_Events_UnregisterForPickNewIdleEvent(sub, apArg2);
     if (apArg1->spPathRequest != 0)
     {
-        PathingRequest* value3 = apArg1->spPathRequest;
+        PathingRequest* pathRequest = apArg1->spPathRequest;
         if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
-            value3->vf0(1);
+            pathRequest->vf0(1);
         }
     }
     apArg1->m8 = BSTEventSink_TESPickNewIdleEvent_vftable;
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2790,7 +2724,7 @@ void init_kProcedureUseIdleMarkerParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef = BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef | 1;
+        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef |= 1;
         BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance = BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }

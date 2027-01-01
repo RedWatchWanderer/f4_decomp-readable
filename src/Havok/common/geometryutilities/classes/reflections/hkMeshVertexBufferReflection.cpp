@@ -131,11 +131,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 int64_t hkVertexFormat_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x104);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x104);
   }
   return argument1;
 }

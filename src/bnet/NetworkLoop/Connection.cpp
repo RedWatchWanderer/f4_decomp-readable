@@ -14,9 +14,7 @@ namespace bnet
     {
         Payload(Payload&& arOther) { bnet_ConnectionInfo_Server_ctor(this, &arOther); }
         ~Payload();
-
         static Payload* bnet_ConnectionInfo_Server_ctor(Payload* apThis, Payload* apOther);
-
         char m_data[0xA68];
     };
 
@@ -27,7 +25,6 @@ namespace bnet
         {
             OwnedBuffer(OwnedBuffer&& arOther);
             ~OwnedBuffer();
-
             void* m_begin;      // 00
             void* m_end;        // 08
             bool m_owned;       // 10
@@ -39,7 +36,6 @@ namespace bnet
     struct Record
     {
         Record(Record&& arOther);
-
         Payload m_payload;        // 000
         LocalOwnedBuffer m_buffer;     // A68
     };

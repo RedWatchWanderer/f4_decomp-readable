@@ -662,7 +662,6 @@ class BGSRelationship;
 
 class BGSRelationship
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -686,8 +685,8 @@ public:
 
 void BGSRelationship::SetRelationshipLevel(unsigned int aeLevel)
 {
-	uiPackedData = uiPackedData & 0x80000000;
-	uiPackedData = uiPackedData | (unsigned int)aeLevel;
+	uiPackedData &= 0x80000000;
+	uiPackedData |= (unsigned int)aeLevel;
 	AddChange(2);
 }
 }   // namespace ns_BGSRelationship_SetRelationshipLevel
@@ -753,9 +752,9 @@ uint64_t BGSAssociationType_GetAssociationLabel(uint64_t, uint32_t, uint32_t);
 uint64_t BGSRelationship_GetParentAssociationLabel(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint64_t callResult1 = TESActorBase_GetSex(value1);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
             return BGSAssociationType_GetAssociationLabel(value4, BGSAssociationType::PARENT, static_cast<uint32_t>(callResult1));
@@ -1390,10 +1389,6 @@ namespace ns_ConcreteFormFactory_BGSRelationship_125_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSRelationship_125_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfBGSRelationship; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfBGSRelationship(void* object, uint32_t flags) {
@@ -1401,10 +1396,7 @@ void* DeleteConcreteFormFactoryOfBGSRelationship(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(125);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1415,10 +1407,6 @@ namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_scalar_deleting_
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSRelationship_125_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSRelationship; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSRelationship(void* object, uint32_t flags) {
@@ -1426,10 +1414,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSRelationship(void* object, uint32_t fl
     IFormFactory_UnregisterFormFactory(125);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1437,13 +1422,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSRelationship(void* object, uint32_t fl
 
 // @f4 0x140589c80
 namespace ns_BGSRelationship_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSRelationship_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSRelationship_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1451,9 +1430,7 @@ void* BGSRelationship_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSRelationship_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1484,19 +1461,12 @@ struct Result1
 	unsigned int u38;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSRelationship_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSRelationship_125_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x40, 0, false));
 	if (r1)
 	{
 	TESForm_ctor(r1);

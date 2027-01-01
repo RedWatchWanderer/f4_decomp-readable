@@ -191,7 +191,7 @@ extern void Scaleform_System_Init_MemoryHeap(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_System_ctor(uint64_t self,uint64_t rootHeapDesc,uint64_t psysAlloc)
 {
-  Scaleform_System_Init_MemoryHeap((uint64_t)(rootHeapDesc), (uint64_t)(psysAlloc));
+  Scaleform_System_Init_MemoryHeap(rootHeapDesc, psysAlloc);
   return self;
 }
 
@@ -672,7 +672,6 @@ void Scaleform_System_Destroy();
 void Scaleform_GFx_System_Destroy(void)
 {
     Scaleform_System_Destroy();
-    return;
 }
 
 // @f4 0x142041230  Scaleform/gfx/GFx_Loader.cpp:137
@@ -913,7 +912,6 @@ void Scaleform_System_Init_MemoryHeap();
 void Scaleform_GFx_System_Init_MemoryHeap(void)
 {
     Scaleform_System_Init_MemoryHeap();
-    return;
 }
 
 // @f4 0x1420415e0  Scaleform/gfx/GFx_Loader.cpp:85
@@ -1286,16 +1284,15 @@ Scaleform::File * Scaleform::GFx::StateBag::OpenFileEx(char const * pfilename, S
     char * a1 = (char *)pfilename;
     uint8_t * a2 = (uint8_t *)plog;
     struct { int64_t *v; } w_v1;
-    uint8_t *v2;
 
     w_v1.v = (int64_t *)((::Scaleform::GFx::StateBag *)self)->GetStateAddRef(0xc);
-    if (w_v1.v == (int64_t *)0x0) {
-        if (a2 != (uint8_t *)0x0) {
+    if (w_v1.v == nullptr) {
+        if (a2 != nullptr) {
             Scaleform_Log_LogError(a2,"Loader failed to open '%s', FileOpener not installed",a1);
         }
         return (Scaleform::File *)((uint8_t *)0x0);
     }
-    v2 = (uint8_t *)(*(uint64_t (**)(int64_t *, char *, uint8_t *, uint64_t, uint32_t))(*w_v1.v + 0x18))(w_v1.v,a1,a2,0x21,0x1b6);
+    uint8_t *v2 = (uint8_t *)(*(uint64_t (**)(int64_t *, char *, uint8_t *, uint64_t, uint32_t))(*w_v1.v + 0x18))(w_v1.v,a1,a2,0x21,0x1b6);
     ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
     return (Scaleform::File *)(v2);
 }
@@ -1329,30 +1326,29 @@ void Scaleform::GFx::Loader::SetResourceLib(Scaleform::GFx::ResourceLib * plib)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)plib;
-    int64_t v1;
+    int64_t weakLib;
     struct { int64_t v; } w_v2;
-    int64_t v3;
+    int64_t oldWeakResourceLib;
 
     if (*(int64_t *)(self + 8) != 0) {
-        if (a1 != (uint8_t *)0x0) {
+        if (a1 != nullptr) {
             ((Scaleform::RefCountVImpl *)(a1))->AddRef();
         }
         if (*(int64_t *)(self + 0x10) != 0) {
             ((Scaleform::RefCountVImpl *)(*(int64_t *)(self + 0x10)))->Release();
         }
         *(uint8_t **)(self + 0x10) = a1;
-        v1 = *(int64_t *)(a1 + 0x10);
+        weakLib = *(int64_t *)(a1 + 0x10);
         w_v2.v = *(int64_t *)(self + 8);
-        if (v1 != 0) {
-            ((Scaleform::RefCountVImpl *)((uint8_t *)(v1)))->AddRef();
+        if (weakLib != 0) {
+            ((Scaleform::RefCountVImpl *)((uint8_t *)(weakLib)))->AddRef();
         }
-        v3 = *(int64_t *)(w_v2.v + 0x28);
-        if (v3 != 0) {
-            ((Scaleform::RefCountVImpl *)(v3))->Release();
+        oldWeakResourceLib = *(int64_t *)(w_v2.v + 0x28);
+        if (oldWeakResourceLib != 0) {
+            ((Scaleform::RefCountVImpl *)(oldWeakResourceLib))->Release();
         }
-        *(int64_t *)(w_v2.v + 0x28) = v1;
+        *(int64_t *)(w_v2.v + 0x28) = weakLib;
     }
-    return;
 }
 }   // namespace ns_Scaleform_GFx_Loader_SetResourceLib
 

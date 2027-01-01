@@ -195,8 +195,7 @@ static inline VisitResult VisitScene(NiAVObject *object,
     if (node) {
       unsigned count = node->childCount;
       for (unsigned i = 0; i < count && result != Stop; ++i)
-        result = static_cast<VisitResult>(
-            BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(node->GetChildAt(i), visitor));
+        result = BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(node->GetChildAt(i), visitor);
     }
   }
   return result;
@@ -249,10 +248,9 @@ class ExtraObjectBreakable {
 bool ExtraObjectBreakable::AttachBodiesBasedOnHealth(NiAVObject &ar3d) const
     throw() {
   NiAVObject *pdestructionNode = ar3d.GetObjectByName(DestructionNodeNameSC);
-  bool valid;
   CollisionArray colObjA(BodyHealthA.size);
   BSVisit_TraverseScenegraphNPCollision_lambda_c0aa17bd(pdestructionNode, CollectCollision(colObjA));
-  valid = colObjA.size == BodyHealthA.size;
+  bool valid = colObjA.size == BodyHealthA.size;
   CollisionArray rootBodyA(20);
   BSVisit_TraverseScenegraphNPCollision_lambda_164968e4(pdestructionNode, CollectCollision(rootBodyA));
   for (bhkNPCollisionObject *prootBody : rootBodyA) {

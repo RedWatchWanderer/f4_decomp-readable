@@ -25,7 +25,6 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/ValueChainNode.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
@@ -46,6 +45,7 @@
 #include "enums/BGSCharacterMorph.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 namespace BGSCharacterMorph { struct Transform; }
 template <class T, class Allocator> class BSTArray;
@@ -240,7 +240,7 @@ struct BGSTypedKeywordValue_2 {
     }
 };
 
-// A list of form indices.
+// A list of form pnewarray.
 struct BGSTypedKeywordValueArray_2 {
     BGSTypedKeywordValue_2* pArray;   // 00
     uint32_t uiSize;       // 08
@@ -252,22 +252,22 @@ bool BGSTypedKeywordValueArray_2_HasKeyword(BGSTypedKeywordValueArray_2* list, E
 uint16_t BGSKeyword_GetIndexForTypedKeyword(E410Form* form, uint32_t unk);     // the form's index
 
 // src: reasoned name (adds a form to an index list; the real name is not known yet).
-// Unless already listed: makes a list one longer, copies the indices over, appends the form's index and frees the old
+// Unless already listed: makes a list one longer, copies the pnewarray over, appends the form's index and frees the old
 // list.
 void BGSTypedKeywordValueArray_2_AddKeyword(BGSTypedKeywordValueArray_2* list, E410Form* apKeyword)
 {
     if (!apKeyword || BGSTypedKeywordValueArray_2_HasKeyword(list, apKeyword)) {
         return;
     }
-    BGSTypedKeywordValue_2* indices = new BGSTypedKeywordValue_2[list->uiSize + 1];
+    BGSTypedKeywordValue_2* pnewarray = new BGSTypedKeywordValue_2[list->uiSize + 1];
     for (uint32_t i = 0; i < list->uiSize; ++i) {
-        indices[i] = list->pArray[i];
+        pnewarray[i] = list->pArray[i];
     }
-    BGSTypedKeywordValue_2* added = &indices[list->uiSize];
+    BGSTypedKeywordValue_2* added = &pnewarray[list->uiSize];
     added->KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(apKeyword, BGSKeyword::AttachPoint);
     delete[] list->pArray;
     ++list->uiSize;
-    list->pArray = indices;
+    list->pArray = pnewarray;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_AddKeyword
 
@@ -494,33 +494,7 @@ template <> void BGSMod::Property::Bridge<TESNPC::InstanceData>::ApplyMods(void*
 }   // namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_ApplyMods_Mod
 
 // @f4 0x1405ceab0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Begin {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary30(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x30) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x30);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Begin
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Begin() const;
 
 // @f4 0x1405cebf0  bscore/BSTArray.inl:1188
 class BGSRelationship;
@@ -530,72 +504,7 @@ template void BSTArray<BGSRelationship*, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESBoundObject*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405cecb0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Clear {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-
-struct Page {
-    uint64_t cBuffer[6];
-    Page* pNext;
-};
-
-struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint64_t* pCurrAddPos;
-    uint64_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (freePages) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        } else {
-            cur->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Clears queued 64-bit entries and optionally frees active and free-list pages.
-// src: reasoned name
-void BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[6]) {
-            PopFrontPage(cur, cur->pNext, abFreeMemory);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (pAvail != NULL) {
-            Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Clear
+template void BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Clear(bool);
 
 // @f4 0x1405cedf0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ClearFront {
@@ -754,37 +663,20 @@ void BSTBTreePolicy_ClearImpl_BGSCharacterMorph(void* self, bool abFreeMemory)
 
 // @f4 0x1405cef50  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_Transform(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
-
 {
-
-  if (apEntry != (uint32_t *)0x0) {
-
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
-
     apEntry[1] = *aValue;
-
     apEntry[2] = aValue[1];
-
     apEntry[3] = aValue[2];
-
     apEntry[4] = aValue[3];
-
     apEntry[5] = aValue[4];
-
     apEntry[6] = aValue[5];
-
     apEntry[7] = aValue[6];
-
     apEntry[8] = aValue[7];
-
     apEntry[9] = aValue[8];
-
     *(uint64_t *)(apEntry + 10) = apNext;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1405cefa0  bscore/BSTScatterTable.h:209
@@ -1104,7 +996,6 @@ void TESActorBase_GetBaseActorValue(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((TESActorBase*)((__int64)(self)))->s1();
-    return;
 }
 }   // namespace ns_TESActorBase_GetBaseActorValue
 
@@ -1313,7 +1204,6 @@ void QContainsKeyImpl();
 void BSTScrapSet_BGSCharacterMorph_Group_GetIsElement(void)
 {
     QContainsKeyImpl();
-    return;
 }
 
 // @f4 0x1405cfef0  shared/tesforms/character/BGSHeadPart.h:126
@@ -1535,7 +1425,6 @@ void TESActorBase_GetPermanentActorValue(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((TESActorBase*)((__int64)(self)))->s1();
-    return;
 }
 }   // namespace ns_TESActorBase_GetPermanentActorValue
 
@@ -1679,41 +1568,22 @@ namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex {
 extern uint8_t BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 6);
-
   return 0xffffffff;
-
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex
 
@@ -2038,38 +1908,10 @@ template void BSTDefaultScatterTable<TESNPC const*, Actor*>::TableKernel::NoOpFu
 template void BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BODY_MORPH_REGION>::TableKernel::NoOpFunctor(const BSFixedString&, const BGSCharacterMorph::BODY_MORPH_REGION&);
 
 // @f4 0x1405d0a80  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_PageEnd {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* pNext;
-};
-
-void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_PageEnd(UnkObject* apPage) {
-    return &apPage->pNext;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_PageEnd
+template const char* BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::PageEnd(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Page*);
 
 // @f4 0x1405d0a90  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_PageEndT {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* pNext;
-};
-
-void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_PageEndT(UnkObject* apPage) {
-    return &apPage->pNext;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_PageEndT
+template NiAVObject* const* BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::PageEndT(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Page*);
 
 // @f4 0x1405d0aa0  shared/ai/ActorValue.h:192
 namespace ns_ActorValue_QACTION_POINTS {
@@ -2577,46 +2419,7 @@ class BGSHeadPart;
 template void BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405d23e0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_RemoveHeadPage {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
-
-struct Page {
-    uint8_t cBuffer[0x30];
-    Page* pNext;
-};
-
-struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// src: reasoned name
-void PopFrontPage(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6* queue, bool abFreeMemory) {
-    Page* cur = queue->pHead;
-    Page* next = cur->pNext;
-    if (cur == queue->pCurr) {
-        queue->ppTail = &queue->pHead;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    } else {
-        queue->pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
-    } else {
-        cur->pNext = queue->pAvail;
-        queue->pAvail = queue->pHead;
-    }
-    queue->pHead = next;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_RemoveHeadPage
+template void BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::RemoveHeadPage(bool);
 
 // @f4 0x1405d2450  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSCharacterMorph {
@@ -2676,7 +2479,7 @@ struct BGSTypedKeywordValue_2 {
     }
 };
 
-// A list of form indices.
+// A list of form pnewarray.
 struct BGSTypedKeywordValueArray_2 {
     BGSTypedKeywordValue_2* pArray;   // 00
     uint32_t uiSize;       // 08
@@ -2703,73 +2506,22 @@ void BGSTypedKeywordValueArray_2_RemoveKeyword(BGSTypedKeywordValueArray_2* list
     if (found == 0xFFFFFFFF) {
         return;
     }
-    BGSTypedKeywordValue_2* indices = new BGSTypedKeywordValue_2[list->uiSize - 1];
+    BGSTypedKeywordValue_2* pnewarray = new BGSTypedKeywordValue_2[list->uiSize - 1];
     uint32_t uiindex = 0;
     for (uint32_t i = 0; i < list->uiSize; ++i) {
         if (i != found) {
-            BGSTypedKeywordValue_2* slot = &indices[uiindex++];
+            BGSTypedKeywordValue_2* slot = &pnewarray[uiindex++];
             *slot = list->pArray[i];
         }
     }
     delete[] list->pArray;
     --list->uiSize;
-    list->pArray = indices;
+    list->pArray = pnewarray;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_RemoveKeyword
 
 // @f4 0x1405d2650  bscore/BSTObjectArena.h:72
-// A block of six 8-byte slots followed by the next-block link.
-struct Block
-{
-    uint64_t         slots[6]; // 0x00
-    Block* next;     // 0x30
-};
-
-// A queue of 8-byte slots kept in linked blocks.
-struct SlotQueue
-{
-    uint64_t* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve();
-    Block* BSTObjectArenaScrapAlloc_Allocate(uint64_t size); // allocates a block
-
-    uint8_t           unk00[0x10];
-    Block** ppTail;      // 0x10, link to fill with the next block
-    Block*  pCurr;   // 0x18
-    Block*  pAvail;  // 0x20
-    uint64_t*         pCurrAddPos;    // 0x28
-    Block*  pCurrHeadPos;     // 0x30
-    uint32_t          Size;     // 0x38
-};
-
-// Reserves the next slot, starting a new block when the current one is full.
-uint64_t* SlotQueue::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve()
-{
-    if (!pCurr || pCurrAddPos == pCurr->slots + 6)
-    {
-        Block* block = pAvail;
-        if (block)
-        {
-            pAvail = block->next;
-        }
-        else
-        {
-            block = BSTObjectArenaScrapAlloc_Allocate(sizeof(Block));
-        }
-        if (block)
-        {
-            block->next = NULL;
-            *ppTail = block;
-            ppTail = &block->next;
-        }
-        pCurr = block;
-        pCurrAddPos = block->slots;
-        if (!pCurrHeadPos)
-        {
-            pCurrHeadPos = block;
-        }
-    }
-    ++Size;
-    return pCurrAddPos++;
-}
+template void* BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Reserve();
 
 // @f4 0x1405d2700  bscore/BSTArray.inl:451
 template bool BSTArray<TESBoundObject*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
@@ -3300,33 +3052,7 @@ class MenuOpenCloseEvent;
 template void BSTEventSource<MenuOpenCloseEvent>::UnregisterSink(BSTEventSink<MenuOpenCloseEvent>*);
 
 // @f4 0x1405d3d30  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_begin {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary30(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x30) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x30);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_begin
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::begin() const;
 
 // @f4 0x1429d5dd0  shared/tesforms/character/TESNPC.cpp:207
 namespace ns_init_TESNPC_AlternateHeadPartListMap {

@@ -8,20 +8,12 @@
 #include "NiPointer.h"
 #include "types/ScrapHeap.h"
 
-extern "C" char MemoryManager_Instance_cbuffer[];            // the memory manager singleton
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // its initialisation state
-extern "C" void MemoryManager_UpdateInitState(char* apManager, unsigned int* apState);   // MemoryManager::UpdateInitState
-
-
-
 class BSTListScrapAllocator
 {
 public:
     static void Deallocate(void* apMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->GetThreadScrapHeap()->Deallocate(apMemory);
+        MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apMemory);
     }
 };
 

@@ -114,7 +114,6 @@ void NiBoolKey_LoadBinary(NiBoolKey* self, NiStream* stream)
     stream->m_pkIstr->Read(&bBool, 1);
     const uint8_t value9 = bBool;
     self->m_bBool = static_cast<uint8_t>(value9 != 0);
-    return;
 }
 
 // @f4 0x141c4d120  gamebryo/corelibs/nianimation/NiBoolKey.cpp:157
@@ -158,9 +157,9 @@ public:
 void Saver::NiBoolKey_SaveBinary(Data* pkKey)
 {
     NiAnimationKey_SaveBinary(pkKey);
-    bool flag = pkKey->flag != 0;
+    bool bBool = pkKey->flag != 0;
     Stream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&flag, 1);
+    s->m_uiAbsoluteCurrentPos += s->Write(&bBool, 1);
 }
 
 // @f4 0x141c4d180  gamebryo/corelibs/nianimation/NiBoolKey.cpp:133
@@ -209,8 +208,8 @@ bool NiBoolKey_GenInterpDefault(float fTime, NiBoolKey* pkKeys, uint32_t eType, 
         if (fTime > *reinterpret_cast<float*>(keyBytes + lastOffset)) {
             return *reinterpret_cast<bool*>(keyBytes + lastOffset + 4);
         }
-        uint32_t lastIndex = 0;
-        return NiBoolKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, &lastIndex, ucSize);
+        uint32_t uiLastIdx = 0;
+        return NiBoolKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, &uiLastIdx, ucSize);
     }
     return NiBoolKey_ms_bDefault;
 }

@@ -17,7 +17,7 @@ void* BSAwardsSystemUtility_QInstance()
 {
     if ((S1_BSAwardsSystemUtility_Steam & 1) == 0)
     {
-        S1_BSAwardsSystemUtility_Steam = S1_BSAwardsSystemUtility_Steam | 1;
+        S1_BSAwardsSystemUtility_Steam |= 1;
         BSSteamAwardsSystemUtility_ctor(stawardsSystemUtility);
         atexit_atonexit(atexit_BSAwardsSystemUtility_QInstance_stawardsSystemUtility);
     }

@@ -515,14 +515,14 @@ void BShkbAnimationGraph::BShkbAnimationGraph_GenerateHavokBones()
     hkbContext context(&m1c8, pPhysicsWorld != 0 ? pPhysicsWorld->spBehaviorInterface : 0, 0);
     if (pOutput != 0)
     {
-        hkbGeneratorOutput* value4 = pOutput;
-        for (int i = 0; i < value4->m_tracks->m4; i++)
+        hkbGeneratorOutput* output = pOutput;
+        for (int i = 0; i < output->m_tracks->m4; i++)
         {
-            value4->getTrack(i).m_onFraction = 0;
-            value4->getTrack(i).m_flags &= 0xfc;
-            if ((value4->getTrack(i).m_flags & 0xc) != 0)
+            output->getTrack(i).m_onFraction = 0;
+            output->getTrack(i).m_flags &= 0xfc;
+            if ((output->getTrack(i).m_flags & 0xc) != 0)
             {
-                value4->getTrack(i).m_numData = 0;
+                output->getTrack(i).m_numData = 0;
             }
         }
         SetNumData(pOutput, usNumBones, CharacterInstance_m_setup->m_animationSkeleton);
@@ -4435,26 +4435,6 @@ bool BShkbAnimationGraph::RemoveRagdollFromPhysicsWorldImpl()
 
 // @f4 0x1416271b0  bsanimation/BShkbAnimationGraph.cpp:3809
 namespace ns_BShkbAnimationGraph_InitRagdollImpl {
-// MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 // hkString::memCpy: the symbol map names this address hkString::memSet, but its body forwards to memcpy.
 void hkString_memCpy(void* dst, const void* src, int n);
 
@@ -4614,7 +4594,7 @@ public:
     }
     ~BShkbAutoScrapTracks() {
         if (!bBorrowedMemory) {
-            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pScrapTracks);
+            MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pScrapTracks);
         }
     }
 
@@ -5545,7 +5525,6 @@ void hkArrayUtil::constructWithArray<hkaSkeleton::Partition>(hkaSkeleton::Partit
 
 // @f4 0x14162f090  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkStringPtr {
-
 inline void* operator new(size_t, void* address) { return address; }
 inline void operator delete(void*, void*) {}
 
@@ -5560,11 +5539,10 @@ void hkArrayUtil_constructWithArray_hkStringPtr(int64_t t,uint32_t n,int64_t tco
       if (t != 0) {
         new ((void*)t) hkStringPtr(*(const hkStringPtr*)(delta + t));
       }
-      t = t + 8;
-      value1 = value1 - 1;
+      t += 8;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkStringPtr
 

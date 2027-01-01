@@ -2,31 +2,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
+#include "MemoryManager.h"
 
 // The engine's dynamic array.  src: PC_PDB_2019
 template <class T, class Allocator>

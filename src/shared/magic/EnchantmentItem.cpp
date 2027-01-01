@@ -18,6 +18,7 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140073520  shared/magic/EnchantmentItem.cpp:51
 namespace ns_EnchantmentItem_dtor {
@@ -222,7 +223,7 @@ bool __fastcall EnchantmentItem_CanAddEffect(EnchantmentItem* a_this, EffectSett
     {
         if ((unsigned int)EffectArchetypes_GetAssociatedFormType(apEffect->data.eArchetype) != NO_FORM)
         {
-            if (((unsigned char)((unsigned int)apEffect->data.iFlags >> 0x12)) & 1)
+            if (((unsigned char)(apEffect->data.iFlags >> 0x12)) & 1)
             {
                 return MagicItem_HasEffect_EffectFlag(a_this, ::EffectSetting::USE_ASSOCIATED_WEAPON) == 0;
             }
@@ -1342,10 +1343,6 @@ EnchantmentItem* LookupEnchantmentItem(void* context, const uint32_t* auiID)
 // @f4 0x140074840
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1367,10 +1364,7 @@ ConcreteFormFactory<EnchantmentItem, 24>* ConcreteFormFactory_EnchantmentItem_24
 {
     object->ConcreteFormFactory<EnchantmentItem, 24>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1380,10 +1374,6 @@ ConcreteFormFactory<EnchantmentItem, 24>* ConcreteFormFactory_EnchantmentItem_24
 // @f4 0x1400748b0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1405,10 +1395,7 @@ ConcreteFormFactory<EnchantmentItem, 24>* ConcreteObjectFormFactory_EnchantmentI
 {
     object->ConcreteFormFactory<EnchantmentItem, 24>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1417,11 +1404,6 @@ ConcreteFormFactory<EnchantmentItem, 24>* ConcreteObjectFormFactory_EnchantmentI
 
 // @f4 0x140074920
 namespace ns_EnchantmentItem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // EnchantmentItem (src: RTTI)
 struct EnchantmentItem {
     const void* const* vtable;
@@ -1453,9 +1435,7 @@ EnchantmentItem* EnchantmentItem_ScalarDeletingDestructor(EnchantmentItem* objec
     MagicItem_RemoveAllEffects(object);
     MagicItem_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1475,14 +1455,9 @@ template void BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140074a80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_Create {
-class MemoryManager;
 class EnchantmentItem;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern EnchantmentItem* EnchantmentItem_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1498,12 +1473,9 @@ public:
 EnchantmentItem* ConcreteFormFactory<EnchantmentItem, static_cast<ENUM_FORM_ID>(24)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x100;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return EnchantmentItem_ctor(storage);
     }

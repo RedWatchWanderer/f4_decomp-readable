@@ -11,7 +11,6 @@ void NiObject_CopyMembers();
 void NiAccumulator_CopyMembers(void)
 {
     NiObject_CopyMembers();
-    return;
 }
 
 // @f4 0x141bda5c0  gamebryo/corelibs/nimain/NiAccumulator.cpp:63
@@ -20,7 +19,6 @@ void NiObject_LoadBinary();
 void NiAccumulator_LoadBinary(void)
 {
     NiObject_LoadBinary();
-    return;
 }
 
 // @f4 0x141bda5d0  gamebryo/corelibs/nimain/NiAccumulator.cpp:69
@@ -29,7 +27,6 @@ void NiObject_LinkObject();
 void NiAccumulator_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bda5e0  gamebryo/corelibs/nimain/NiAccumulator.cpp:74
@@ -38,7 +35,6 @@ void NiObject_RegisterStreamables();
 void NiAccumulator_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bda5f0  gamebryo/corelibs/nimain/NiAccumulator.cpp:79
@@ -47,7 +43,6 @@ void NiObject_SaveBinary();
 void NiAccumulator_SaveBinary(void)
 {
     NiObject_SaveBinary();
-    return;
 }
 
 // @f4 0x141bda600  gamebryo/corelibs/nimain/NiAccumulator.cpp:85
@@ -56,7 +51,6 @@ void NiObject_IsEqual();
 void NiAccumulator_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141bda610  gamebryo/corelibs/nimain/NiAccumulator.cpp:23
@@ -93,7 +87,7 @@ void NiAccumulator_StartAccumulating(NiAccumulator* self, void* pkCamera) {
 // @f4 0x141bda650  gamebryo/corelibs/nimain/NiAccumulator.cpp:35
 void NiAccumulator_FinishAccumulating(void* rcx)
 {
-    *(void* *)&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
+    *&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
 }
 
 // @f4 0x141bda660  gamebryo/corelibs/nimain/NiAccumulator.cpp:40
@@ -128,20 +122,13 @@ void NiAccumulator_dtor(NiAccumulator* self) { self->m_vt = &NiRefObject_vftable
 // @f4 0x141bda690
 extern volatile long NiRefObject_ms_uiObjects;
 extern const void* const NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiAccumulator; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiAccumulator(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

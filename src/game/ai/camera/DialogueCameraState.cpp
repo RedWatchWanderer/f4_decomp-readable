@@ -44,6 +44,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/UserEvents.h"
+#include "MemoryManager.h"
 
 // @f4 0x140838f30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -96,8 +97,6 @@ uint8_t ThirdPersonState_ctor(uint8_t *, uint8_t *, uint32_t);
 
 uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiID)
 {
-    uint8_t DVar1;
-
     ThirdPersonState_ctor(self,arCamera,auiID);
     *(uint8_t ***)self = (uint8_t **)(&DialogueCameraState_vftable);
     *(uint64_t *)(self + 0x138) = 0;
@@ -129,7 +128,7 @@ uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiI
     ((fields::DialogueCameraState *)self)->PlayerStartingPos_y = NiPoint3_ZERO_y;
     ((fields::DialogueCameraState *)self)->PlayerStartingPos_z = NiPoint3_ZERO_z;
     self[0x218] = (uint8_t)0x0;
-    DVar1 = bDialgoueCameraPlayShootCameras_uValue_str;
+    uint8_t DVar1 = bDialgoueCameraPlayShootCameras_uValue_str;
     *(uint32_t *)(self + 0x21a) = 0x10000;
     self[0x219] = DVar1;
     return self;
@@ -518,7 +517,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
-        UserEvents_QForward_local_static_guard = UserEvents_QForward_local_static_guard | 1;
+        UserEvents_QForward_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
@@ -527,7 +526,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
         {
-            UserEvents_QBack_local_static_guard = UserEvents_QBack_local_static_guard | 1;
+            UserEvents_QBack_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
@@ -549,12 +548,12 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
                     Object7* value18 = (Object7*)result11;
                     if (result12->m0 != result11->m0)
                     {
-                        Object6* result13 = UserEvents_QLook(result11->m0);
+                        Object6* lookString = UserEvents_QLook(result11->m0);
                         Object2* result14 = apEvent->QUserEvent();
-                        Object7* value17 = (Object7*)result13;
-                        if (result14->m0 != result13->m0)
+                        Object7* value17 = (Object7*)lookString;
+                        if (result14->m0 != lookString->m0)
                         {
-                            Object7* result15 = UserEvents_QTogglePOV(result13->m0);
+                            Object7* result15 = UserEvents_QTogglePOV(lookString->m0);
                             Object2* result16 = apEvent->QUserEvent();
                             if (result16->m0 != result15->m0)
                             {
@@ -1904,11 +1903,6 @@ extern BSInputEnableLayer* spInputLayer;
 extern int MemoryManager_Instance_uiinitFence, iInputLayerID;
 extern bool bPlayerInputThisFrame, bDialgoueCameraPlayShootCameras_uValue_str;
 extern float fPlayerControlsTimer;
-struct MemoryManager {
-  void UpdateInitState(int *);
-  void Deallocate(void *, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void BGSCameraShot_FreeCamera(void *);
 extern int BSInputEnableLayer_DecRef(void *);
 extern void ImageSpaceModifierInstance_Stop(void *);
@@ -1936,9 +1930,7 @@ void DialogueCameraState::DialogueCameraState_ClearData() {
   if (shot) {
     spInputLayer = 0;
     if (!BSInputEnableLayer_DecRef(shot)) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(shot, false);
+      MemoryManager::Instance().Deallocate(shot, false);
     }
   }
   iInputLayerID = 0x7fffffff;
@@ -2366,22 +2358,14 @@ Ref* Ref::BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer(Re
 
 // @f4 0x14083d340
 namespace ns_DialogueCameraState_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void DialogueCameraState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* DialogueCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     DialogueCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2409,12 +2393,8 @@ struct NiAVObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSInputEventUser_vftable[];
 extern unsigned char ThirdPersonState_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* ThirdPersonState_scalar_deleting_dtor(ThirdPersonState* apArg1, int apArg2)
@@ -2432,11 +2412,7 @@ void* ThirdPersonState_scalar_deleting_dtor(ThirdPersonState* apArg1, int apArg2
     apArg1->m0 = BSInputEventUser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2454,7 +2430,7 @@ void* UserEvents_QBack()
 {
     if ((UserEvents_QBack_local_static_guard & 1) == 0)
     {
-        UserEvents_QBack_local_static_guard = UserEvents_QBack_local_static_guard | 1;
+        UserEvents_QBack_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QBack_BackStr, "Back");
         atexit_atonexit(atexit_UserEvents_QBack_BackStr);
     }
@@ -2474,7 +2450,7 @@ void* UserEvents_QForward()
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
-        UserEvents_QForward_local_static_guard = UserEvents_QForward_local_static_guard | 1;
+        UserEvents_QForward_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
@@ -2514,7 +2490,7 @@ void* UserEvents_QMove()
 {
     if ((UserEvents_QMove_local_static_guard & 1) == 0)
     {
-        UserEvents_QMove_local_static_guard = UserEvents_QMove_local_static_guard | 1;
+        UserEvents_QMove_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMove_MoveStr, "Move");
         atexit_atonexit(atexit_UserEvents_QMove_MoveStr);
     }
@@ -2534,7 +2510,7 @@ void* UserEvents_QStrafeLeft()
 {
     if ((UserEvents_QStrafeLeft_local_static_guard & 1) == 0)
     {
-        UserEvents_QStrafeLeft_local_static_guard = UserEvents_QStrafeLeft_local_static_guard | 1;
+        UserEvents_QStrafeLeft_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QStrafeLeft_StrafeLeftStr, "StrafeLeft");
         atexit_atonexit(atexit_UserEvents_QStrafeLeft_StrafeLeftStr);
     }
@@ -2554,7 +2530,7 @@ void* UserEvents_QStrafeRight()
 {
     if ((UserEvents_QStrafeRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QStrafeRight_local_static_guard = UserEvents_QStrafeRight_local_static_guard | 1;
+        UserEvents_QStrafeRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QStrafeRight_StrafeRightStr, "StrafeRight");
         atexit_atonexit(atexit_UserEvents_QStrafeRight_StrafeRightStr);
     }
@@ -2574,7 +2550,7 @@ void* UserEvents_QTogglePOV()
 {
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
     {
-        UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+        UserEvents_QTogglePOV_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
@@ -2967,13 +2943,9 @@ void atexit_UserEvents_QTogglePOV_TogglePOVStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bc4030
 namespace ns_atexit_spInputLayer_DialogueCameraState {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class BSInputEnableLayer;
 extern BSInputEnableLayer* spInputLayer;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 uint32_t BSInputEnableLayer_DecRef(void*);
 
 void atexit_spInputLayer_DialogueCameraState()
@@ -2981,10 +2953,7 @@ void atexit_spInputLayer_DialogueCameraState()
     void* value = spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
     }
 }

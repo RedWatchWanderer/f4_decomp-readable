@@ -20,6 +20,7 @@
 #include "layout/BSPrecisionTimer.h"
 #include "BSTArray.inl"
 #include "types/BSPathingCell.h"
+#include "MemoryManager.h"
 
 // @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -102,17 +103,17 @@ extern unsigned char BSPathingSearchRayCast_vftable[];
 uint64_t BSPathingSearchRayCast_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPathingSearchRayCast_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (value2 == 0) {
+    const uint64_t request = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (request == 0) {
         const uint64_t callResult1 = BSPathingLocation_dtor(self + 0x38);
         return BSPathingLocation_dtor(self + 0x8);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(request + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         const uint64_t callResult1 = BSPathingLocation_dtor(self + 0x38);
         return BSPathingLocation_dtor(self + 0x8);
     }
-    const uint64_t callResult1 = reinterpret_cast<BSPathingRequest*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<BSPathingRequest*>(request)->Invoke(1);
     BSPathingLocation_dtor(self + 0x38);
     return BSPathingLocation_dtor(self + 0x8);
 }
@@ -122,10 +123,6 @@ uint64_t BSPathingSearchRayCast_dtor(uint64_t self)
 namespace ns_BSPathingSearchRayCast_InitRayCasts {
 typedef void* (*ResolveInstanceMethod)(void* source);
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void* MemoryManager_Allocate(void* allocator, size_t size, unsigned int alignment, bool aligned);
 unsigned char* bhkPickData_ctor_BGSProcedureRange(void* storage);
 void** BSPathingLocation_GetCell(void* component);
 
@@ -139,10 +136,7 @@ bool InitializeCompanionConfiguration(unsigned char* owner) {
     if (!instance) {
         return false;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xE0, 16, true);
+    void* storage = MemoryManager::Instance().Allocate(0xE0, 16, true);
     unsigned char* configuration = storage ? bhkPickData_ctor_BGSProcedureRange(storage) : nullptr;
     *reinterpret_cast<unsigned char**>(owner + 0xA0) = configuration;
     *reinterpret_cast<uint32_t*>(configuration + 0x0C) = 0x6002A;
@@ -153,10 +147,6 @@ bool InitializeCompanionConfiguration(unsigned char* owner) {
 // @f4 0x142556040  bspathfinding/BSPathingSearchRayCast.cpp:241
 namespace ns_BSPathingSearchRayCast_CleanUpRayCasts {
 extern "C" void bhkPickData_dtor(void* ptr);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class bhkPickData;
 
@@ -169,10 +159,7 @@ extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* s
     bhkPickData_dtor(ptr);
     void* p = self->pPickData;
     if (p != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, true);
+        MemoryManager::Instance().Deallocate(p, true);
     }
     self->pPickData = nullptr;
 }
@@ -385,13 +372,9 @@ extern "C" void BSPathingSearchRayCast_RemoveDebugGeometry()
 
 // @f4 0x142556d00  bspathfinding/BSPathingSearchRayCast.cpp:392
 namespace ns_BSPathingSearchRayCast_CreateDebugGeometryRoot {
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, uint8_t flag);
 extern "C" void* NiNode_ctor(void* self, uint32_t arg);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 
 extern "C" void* BSPathingSearchRayCast_spRootDrawNode;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Obj {
     uint8_t unk00[0x28];
@@ -483,11 +466,7 @@ extern "C" void BSPathingSearchRayCast_CreateDebugGeometryRoot()
         }
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140ULL, 0x10U, 1);
+    void* mem = MemoryManager::Instance().Allocate(0x140ULL, 0x10U, true);
     void* node = nullptr;
     if (mem != nullptr) {
         node = NiNode_ctor(mem, 0);
@@ -1009,18 +988,11 @@ void bhkPickData_operator_delete(void* p)
 
 // @f4 0x142557610
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_576(void** self, uint32_t flags) {
@@ -1053,11 +1025,7 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathingSearchRayCast_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_dtor(void*);
 
 void* BSPathingSearchRayCast_scalar_deleting_dtor(BSPathingSearchRayCast* apArg1, int apArg2)
@@ -1075,11 +1043,7 @@ void* BSPathingSearchRayCast_scalar_deleting_dtor(BSPathingSearchRayCast* apArg1
     BSPathingLocation_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1244,7 +1208,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_576_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 
 // @f4 0x1425578a0  bscore/BSTArray.inl:1452

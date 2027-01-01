@@ -509,15 +509,12 @@ extern void hkbEventsFromRangeModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbEventsFromRangeModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x78);
   if (value1 == 0) {
     return;
   }
-  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbEventsFromRangeModifier_cloneNode
 
@@ -827,9 +824,9 @@ void* hkbEventRangeData_operator_assign(hkbEventRangeData* apArg1, hkbEventRange
     void* value3 = apArg2->m_event_m_payload;
     if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m_event_m_payload;
+        void* payload = apArg2->m_event_m_payload;
         HkAddReference(apArg2->m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {

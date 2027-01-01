@@ -22,6 +22,7 @@
 #include "layout/BGSEquipSlot.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 class ActorValueInfo;
 class EffectSetting;
@@ -350,7 +351,7 @@ int CompareNested(void* self, void* other)
 {
     void* p = *(void**)self;
     p = *(void**)p;
-    return *(void* *)&((fields::BGSEquipSlot *)other)->pConditionActorValue != p;
+    return *&((fields::BGSEquipSlot *)other)->pConditionActorValue != p;
 }
 
 // @f4 0x14007be00  bsmain/BSQueuedResourceCollection.h:216
@@ -643,49 +644,45 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
     uint8_t* v2;
     uint8_t* v3;
     uint64_t v4;
-    float t0;
-    uint64_t t1;
-    uint64_t t2;
     uint64_t t3;
     uint8_t* assign;
     uint64_t t5;
     uint64_t t6;
     uint8_t* assign2;
-    uint64_t t8;
-    t0 = FLT_MAX;
-    t1 = *(uint64_t*)(self + 0x20);
-    t2 = *(uint64_t*)(self + 0x18);
-    ((uint64_t*)(cbuf))[0] = (uint64_t)0;
+    float t0 = FLT_MAX;
+    uint64_t t1 = *(uint64_t*)(self + 0x20);
+    uint64_t t2 = *(uint64_t*)(self + 0x18);
+    cbuf[0] = (uint64_t)0;
     *(uint32_t*)((uint8_t*)cbuf + 0x8) = 0;
     EffectItem_GetDescription(apItem, ((uint8_t*)cbuf), (uint8_t*)t2, (uint8_t*)t1, t0, t0);
-    if (((uint16_t)*(uint16_t*)((uint8_t*)cbuf + 0x8) == (uint16_t)0xffff)) {
+    if (*(uint16_t*)((uint8_t*)cbuf + 0x8) == (uint16_t)0xffff) {
         v0 = ((uint64_t)(uint32_t)*(uint16_t*)(cbuf + 0x8) | 0xffffffffffffffffull);
         do {
             v0 = (v0 + (uint64_t)1);
-        } while ((*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)(cbuf) + v0)) != (uint8_t)0x0));
+        } while (*((uint8_t*)*cbuf + v0) != (uint8_t)0x0);
         v1 = v0;
     } else {
-        v1 = (uint64_t)(uint32_t)(uint16_t)*(uint16_t*)((uint8_t*)cbuf + 0x8);
+        v1 = (uint64_t)(uint32_t)*(uint16_t*)((uint8_t*)cbuf + 0x8);
     }
-    if (((uint32_t)v1 != 0)) {
-        if ((*(uint8_t*)(self + 0x28) != (uint8_t)0x0)) {
+    if ((uint32_t)v1 != 0) {
+        if (*(self + 0x28) != (uint8_t)0x0) {
             t3 = *(uint64_t*)(self + 0x10);
             assign = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t3, str_empty_11);
             v2 = assign;
         } else {
             v2 = (uint8_t*)v1;
         }
-        t5 = *(uint64_t*)(cbuf);
+        t5 = *cbuf;
         t6 = *(uint64_t*)(self + 0x10);
         assign2 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)""));
-        *(uint8_t*)(self + 0x28) = (uint8_t)0x1;
+        *(self + 0x28) = (uint8_t)0x1;
         v3 = assign2;
     } else {
         v3 = 0;
     }
-    t8 = *(uint64_t*)(cbuf);
-    if ((t8 != (uint64_t)0)) {
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    uint64_t t8 = *cbuf;
+    if (t8 != (uint64_t)0) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t8, false);
@@ -700,11 +697,6 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
 // @f4 0x14007c590
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_GetMagicItemDescriptionFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -713,10 +705,7 @@ MagicItemTraversalFunctor* GetMagicItemDescriptionFunctor_scalar_deleting_dtor(M
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

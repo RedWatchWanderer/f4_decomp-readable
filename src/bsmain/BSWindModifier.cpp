@@ -138,7 +138,6 @@ void NiPSysModifier_LinkObject();
 void BSWindModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cbb9a0  bsmain/BSWindModifier.cpp:147
@@ -147,7 +146,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSWindModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cbb9b0  bsmain/BSWindModifier.cpp:156
@@ -354,7 +352,6 @@ void BSWindModifier_CreateObject();
 void CreateNS_BSWindModifier_Create(void)
 {
     BSWindModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141cbbc40
@@ -363,7 +360,6 @@ void NiPSysModifier_dtor();
 void BSWindModifier_dtor(void)
 {
     NiPSysModifier_dtor();
-    return;
 }
 
 // @f4 0x141cbbc50

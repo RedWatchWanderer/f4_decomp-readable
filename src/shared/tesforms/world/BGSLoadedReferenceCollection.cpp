@@ -518,13 +518,9 @@ void BGSLoadedReferenceCollection_dtor(BGSLoadedReferenceCollection* apThis)
 
 // @f4 0x14037a170  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:87
 namespace ns_BGSLoadedReferenceCollection_Destroy {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class BGSLoadedReferenceCollection;
 extern BGSLoadedReferenceCollection* pLoadedReferenceCollection;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BGSLoadedReferenceCollection_dtor(void*);
 
 void BGSLoadedReferenceCollection_Destroy()
@@ -532,10 +528,7 @@ void BGSLoadedReferenceCollection_Destroy()
     void* value = pLoadedReferenceCollection;
     if (value != 0) {
         BGSLoadedReferenceCollection_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
     pLoadedReferenceCollection = 0;
 }
@@ -1460,26 +1453,7 @@ void LoadedReferenceMap_ForEach_lambda_b7509ea5(void* apArg1, void* arFunctor)
 
 // @f4 0x14037b710  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindObjectIterator {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2108,26 +2082,6 @@ template BSTDefaultScatterTable<unsigned int, BSPointerHandle<TESObjectREFR, BSU
 
 // @f4 0x14037c800
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadedReferenceCollection {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -2143,7 +2097,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2151,13 +2105,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x14037c850
 namespace ns_BGSLoadedReferenceCollection_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSLoadedReferenceCollection_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSLoadedReferenceCollection_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2165,9 +2113,7 @@ void* BGSLoadedReferenceCollection_scalar_deleting_dtor(void* object, uint32_t f
     BGSLoadedReferenceCollection_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2175,11 +2121,6 @@ void* BGSLoadedReferenceCollection_scalar_deleting_dtor(void* object, uint32_t f
 
 // @f4 0x14037c8b0
 namespace ns_FindObjectIterator_ObjectData_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct TBO_InstanceData {
     void** vtable;
     volatile long uiRefCount;
@@ -2200,10 +2141,7 @@ extern "C" ObjectData* FindObjectIterator_ObjectData_scalar_deleting_dtor(Object
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

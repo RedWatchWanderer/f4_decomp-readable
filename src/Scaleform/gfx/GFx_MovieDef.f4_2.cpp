@@ -2318,7 +2318,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef __int64 SInt64;
 typedef __int64 SPInt;
@@ -2374,7 +2373,6 @@ public:
 };
 
 namespace GFx {
-
 class Resource {
 public:
     virtual void* Slot0();
@@ -2396,7 +2394,6 @@ public:
     };
     Resource* GetResource(const ResourceBinding* pbindings) const;
 };
-
 }
 
 template<class Value, class HashF>
@@ -2457,7 +2454,7 @@ public:
                 return true;
             return (pHash == it.pHash) && (Index == it.Index);
         }
-        bool operator!=(const ConstIterator& it) const { return !(*this == it); }
+        bool operator!=(const ConstIterator& it) const { return *this != it; }
     };
     typedef ConstIterator Iterator;
 
@@ -2487,7 +2484,6 @@ private:
 };
 
 namespace GFx {
-
 class MovieDefImpl;
 
 typedef StringLH_HashNode<ResourceHandle, String::NoCaseHashFunctor> ExpNode;
@@ -2569,7 +2565,6 @@ Resource* MovieDefImpl::GetResource(const char* pexportName) const
     Resource* pres = iexport->Second.GetResource(&pBindData->ResourceBinding_);
     return pres;
 }
-
 }}
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetResource
 

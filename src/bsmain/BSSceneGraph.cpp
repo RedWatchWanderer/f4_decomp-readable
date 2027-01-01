@@ -117,21 +117,21 @@ void BSSceneGraph_dtor(BSSceneGraph* apArg1)
     void* value8 = apArg1->pVisArray;
     if (apArg1->pVisArray != 0)
     {
-        void* value4 = apArg1->pVisArray;
+        void* oldVisArray = apArg1->pVisArray;
         NiFree_NiMemoryDefines(apArg1->pVisArray->m_ppkArray);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value4, 0);
-        value8 = value4;
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldVisArray, 0);
+        value8 = oldVisArray;
     }
     if (apArg1->spCamera != 0)
     {
-        NiCamera* value9 = apArg1->spCamera;
+        NiCamera* oldCamera = apArg1->spCamera;
         if (_InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount) == 0)
         {
-            value9->DeleteThis();
+            oldCamera->DeleteThis();
         }
     }
     NiNode_dtor(apArg1);

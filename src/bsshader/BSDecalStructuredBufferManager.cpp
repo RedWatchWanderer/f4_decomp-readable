@@ -122,23 +122,14 @@ void BSDecalStructuredBufferManager::InvalidateBuffers()
 
 // @f4 0x1428dd920  bsshader/BSDecalStructuredBufferManager.cpp:27
 uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
-
 {
-
   *(uint32_t *)(self + 3) = 100;
-
   ((fields::BSDecalStructuredBufferManager *)self)->AverageSize = 100;
-
   self[2] = 0;
-
   self[4] = 0x78;
-
   *self = 0;
-
   self[1] = 0;
-
   return self;
-
 }
 
 // @f4 0x1428dd950  bsshader/BSDecalStructuredBufferManager.cpp:37
@@ -147,7 +138,6 @@ void BSDecalStructuredBufferManager_InvalidateBuffers();
 void BSDecalStructuredBufferManager_dtor(void)
 {
     BSDecalStructuredBufferManager_InvalidateBuffers();
-    return;
 }
 
 // @f4 0x1428dd960  bsshader/BSDecalStructuredBufferManager.cpp:122

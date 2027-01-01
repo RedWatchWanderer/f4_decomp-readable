@@ -1373,10 +1373,7 @@ void __cdecl atexit_sReferenceFactory(void)
 }
 
 // @f4 0x142b6a250
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 struct Shared {
     long uiRefCount;  // 00
 };
@@ -1389,10 +1386,7 @@ void atexit_TESObjectREFR_GetBiped_spanim()
     Shared* object = spanim_TESObjectREFR;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         BipedAnim_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 

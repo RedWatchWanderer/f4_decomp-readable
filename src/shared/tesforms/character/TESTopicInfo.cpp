@@ -1242,22 +1242,22 @@ struct FORM_GROUP {
 
 void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
 {
-    if (!(reinterpret_cast<uintptr_t>(apOutGroupFORM) == 0)) {
+    if (reinterpret_cast<uintptr_t>(apOutGroupFORM) != 0) {
         apOutGroupFORM->form = 0;
-        if (!(reinterpret_cast<uintptr_t>(apParentGroup) == 0)) {
-            const uint64_t value401 = reinterpret_cast<uint64_t>(self->pParentTopic);
-            if (!(value401 == 0)) {
+        if (reinterpret_cast<uintptr_t>(apParentGroup) != 0) {
+            const uint64_t pparenttopic = reinterpret_cast<uint64_t>(self->pParentTopic);
+            if (pparenttopic != 0) {
                 const uint32_t value491 = apParentGroup->GroupData_iFormID;
-                if (!(value491 == 0)) {
-                    if (!(value491 != 10)) {
+                if (value491 != 0) {
+                    if (value491 == 10) {
                         const uint32_t value621 = apParentGroup->GroupData_flags;
                         const uint64_t callResult661 = TESForm_GetFormByNumericID(value621);
-                        const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value401 + 0x40);
-                        if (!(callResult661 != value711)) {
+                        const uint64_t value711 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
+                        if (callResult661 == value711) {
                             const uint32_t value771 = formEnumString_2_iFormString;
                             apOutGroupFORM->iFormID = 7;
                             apOutGroupFORM->form = value771;
-                            const uint32_t value921 = *reinterpret_cast<const uint32_t*>(value401 + 0x14);
+                            const uint32_t value921 = *reinterpret_cast<const uint32_t*>(pparenttopic + 0x14);
                             apOutGroupFORM->length = 0;
                             apOutGroupFORM->iVersionControl = 0;
                             apOutGroupFORM->flags = value921;
@@ -1266,11 +1266,11 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
                 } else {
                     const uint32_t value1201 = formEnumString_80_iFormString;
                     const uint32_t value1261 = apParentGroup->GroupData_flags;
-                    if (!(value1261 != value1201)) {
+                    if (value1261 == value1201) {
                         const uint32_t value1321 = formEnumString_2_iFormString;
                         apOutGroupFORM->iFormID = 10;
                         apOutGroupFORM->form = value1321;
-                        const uint64_t value1471 = *reinterpret_cast<const uint64_t*>(value401 + 0x40);
+                        const uint64_t value1471 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
                         const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(value1471 + 0x14);
                         apOutGroupFORM->length = 0;
                         apOutGroupFORM->iVersionControl = 0;
@@ -4810,11 +4810,11 @@ uint64_t TESTopicInfo_GetResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t TESTopicInfo_CloneResponseList(uint64_t self, uint64_t aResponseListWrapper, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value1 == 0)) {
-        return TESTopicInfo_GetResponseList(value1, aResponseListWrapper, arg3, arg4);
+    const uint64_t dataInfo = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (dataInfo != 0) {
+        return TESTopicInfo_GetResponseList(dataInfo, aResponseListWrapper, arg3, arg4);
     }
-    if (!(aResponseListWrapper == 0)) {
+    if (aResponseListWrapper != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         return ResponseListWrapper_CopyResponseList(aResponseListWrapper, value2, arg3, arg4);
     }
@@ -5424,7 +5424,6 @@ struct BGSLoadFormBuffer
 
 class TESTopicInfo
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -5451,14 +5450,14 @@ void TESForm_Revert();
 void TESTopicInfo_Revert(TESTopicInfo* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	TESForm_Revert();
-	if ((apLoadGameBuffer->iOldChangeFlags & 0x80000000))
+	if (apLoadGameBuffer->iOldChangeFlags & 0x80000000)
 	{
 	apThis->bSaidOnce = 0;
 	}
-	if (((unsigned char)(apLoadGameBuffer->iOldChangeFlags >> 0x1e) & 1))
+	if ((unsigned char)(apLoadGameBuffer->iOldChangeFlags >> 0x1e) & 1)
 	{
 	apThis->RemoveChange(0x40000000);
-	apThis->m_Data_usFlags = apThis->m_Data_usFlags & 0xbfff;
+	apThis->m_Data_usFlags &= 0xbfff;
 	}
 }
 }   // namespace ns_TESTopicInfo_Revert
@@ -5479,18 +5478,18 @@ extern uint64_t sDefaultPlayerAddressFileMale_uValue_str;
 uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t arOutDisplayName, uint64_t arOutFileName)
 {
     const uint64_t callResult1 = FindPlayerAddressData();
-    if (!(static_cast<uint8_t>(callResult1) != 0)) {
+    if (static_cast<uint8_t>(callResult1) == 0) {
         const uint64_t value2 = pPlayer;
         const uint64_t callResult2 = Actor_GetSex(value2);
-        if (!(static_cast<uint32_t>(callResult2) != 0)) {
-            const uint64_t value4 = sDefaultPlayerAddressDisplayMale_uValue_str;
-            const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
+        if (static_cast<uint32_t>(callResult2) == 0) {
+            const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayMale_uValue_str;
+            const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
             const uint64_t value6 = sDefaultPlayerAddressFileMale_uValue_str;
             const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
             return 0;
         }
-        const uint64_t value4 = sDefaultPlayerAddressDisplayFemale_uValue_str;
-        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
+        const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayFemale_uValue_str;
+        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
         const uint64_t value6 = sDefaultPlayerAddressFileFemale_uValue_str;
         const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
         return 0;
@@ -7819,7 +7818,6 @@ void TESObjectREFR_AdvanceDialogueMenu();
 void TopicResultCallBack_operator_call(void)
 {
     TESObjectREFR_AdvanceDialogueMenu();
-    return;
 }
 
 // @f4 0x1406296d0
@@ -8746,9 +8744,9 @@ BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* BSTScatterTable
     BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

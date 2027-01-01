@@ -812,12 +812,12 @@ void TESShout_Preload(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             MagicItem_Preload(value191);
         }
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }
@@ -832,12 +832,12 @@ void TESShout_Unload(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             MagicItem_Unload(value191, 1);
         }
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }
@@ -1231,11 +1231,6 @@ ConcreteFormFactory<TESShout, 123>::ConcreteFormFactory(const char* name)
 
 // @f4 0x140559560
 namespace ns_ConcreteFormFactory_TESShout_123_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESShout (form type 0x7b).
 struct TESShoutFormFactory {
     const void* vtable;
@@ -1252,9 +1247,7 @@ TESShoutFormFactory* TESShoutFormFactory_DeletingDestructor(TESShoutFormFactory*
     IFormFactory_UnregisterFormFactory(0x7b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1262,11 +1255,6 @@ TESShoutFormFactory* TESShoutFormFactory_DeletingDestructor(TESShoutFormFactory*
 
 // @f4 0x1405595d0
 namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESShout (form type 0x7b).
 struct TESShoutFormFactory {
     const void* vtable;
@@ -1283,9 +1271,7 @@ TESShoutFormFactory* ConcreteObjectFormFactory_TESShout_ScalarDeletingDestructor
     IFormFactory_UnregisterFormFactory(0x7b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1357,27 +1343,6 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
 
 // @f4 0x1405596f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESShout_123_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // TESShout: a form class (0xB0 bytes).
 class TESShout {
 public:
@@ -1395,7 +1360,7 @@ public:
 // Allocates and constructs a new TESShout.
 TESForm* TESShoutFormFactory::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0xB0, 0, false);  // sizeof(TESShout)
+    void* memory = MemoryManager::Instance().Allocate(0xB0, 0, false);  // sizeof(TESShout)
     if (memory) {
         return static_cast<TESShout*>(memory)->TESShout_ctor();
     }

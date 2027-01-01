@@ -829,8 +829,6 @@ bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatControl
 
 // @f4 0x141054ae0  game/ai/combat/CombatMagicCaster.cpp:710
 namespace ns_CombatMagicCaster_FindAreaEffectTargets {
-
-
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1066,9 +1064,8 @@ bool CombatMagicCaster::FindAreaEffectTargets(const CombatController *apCombatCo
                                               const CombatInventoryItemMagic *apMagicItem,
                                               const NiPoint3 &arLocation, float afRadius,
                                               BSScrapArray<ActorHandle> &arTargetArray) {
-  bool bcheckLOS;
   CombatHandlePtr_Actor spattacker(apCombatController->Attacker());
-  bcheckLOS = apMagicItem->GetObjectInstance().pObject->cFormType == 0x19 &&
+  bool bcheckLOS = apMagicItem->GetObjectInstance().pObject->cFormType == 0x19 &&
               !(apMagicItem->GetMagicItem()->GetData()->iFlags & 0x80000);
   ForEachActor(AreaEffectTargetCheck(spattacker, arLocation, afRadius, apCombatController,
                                        apMagicItem, bcheckLOS, arTargetArray));

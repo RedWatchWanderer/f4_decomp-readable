@@ -1132,12 +1132,12 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                         if (IsBitSet(uiFlags, 26))
                         {
                             float fAngle = NiClamp(rotDir.getComponent(0).getReal() * -1.0f, -fmaxAngleC, fmaxAngleC);
-                            pcon->fRollAngle = pcon->fRollAngle + (fAngle - pcon->fRollAngle) * 0.3f;
+                            pcon->fRollAngle += (fAngle - pcon->fRollAngle) * 0.3f;
                         }
                         if (IsBitSet(uiFlags, 25))
                         {
                             float fAngle = NiClamp(rotDir.getComponent(1).getReal(), -fmaxAngleC, fmaxAngleC);
-                            pcon->fPitchAngle = pcon->fPitchAngle + (fAngle - pcon->fPitchAngle) * 0.3f;
+                            pcon->fPitchAngle += (fAngle - pcon->fPitchAngle) * 0.3f;
                         }
                         hkQuaternionf hkrot;
                         hkrot.setAxisAngle(bhkCharacterController_UpVecSC, -arActor.data.Angle.z);

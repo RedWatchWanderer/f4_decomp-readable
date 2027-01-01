@@ -38,7 +38,6 @@ void NiExtraData_CopyMembers();
 void PArrayPoint_CopyMembers(void)
 {
     NiExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x141cc1640  bsmain/BSPSysArrayEmitter.cpp:66
@@ -70,37 +69,31 @@ NiObject* PArrayPoint_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiObject* result2 = (NiObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
-    NiObject* value5;
-    if (result2 != 0)
+    NiObject* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
+    NiObject* result;
+    if (memory != 0)
     {
-        NiExtraData_ctor_BSFixedString(result2, PArrayPoint_TagS);
-        result2->m0 = PArrayPoint_vftable;
-        value5 = result2;
+        NiExtraData_ctor_BSFixedString(memory, PArrayPoint_TagS);
+        memory->m0 = PArrayPoint_vftable;
+        result = memory;
     }
     else
     {
-        value5 = 0;
+        result = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
-    return value5;
+    NiExtraData_SetName(result, BSFixedString_QEmptyString_empty);
+    return result;
 }
 }   // namespace ns_PArrayPoint_CreateObject
 
 // @f4 0x141cc16f0  bsmain/BSPSysArrayEmitter.cpp:145
 namespace ns_BSPSysArrayEmitter_CreateClone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-
 template <class T> class NiTArray
 {
 public:
@@ -172,9 +165,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     int eType;                                          // 0x78
@@ -231,7 +222,6 @@ void NiPSysVolumeEmitter_LoadBinary();
 void BSPSysArrayEmitter_LoadBinary(void)
 {
     NiPSysVolumeEmitter_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc1840  bsmain/BSPSysArrayEmitter.cpp:252
@@ -240,7 +230,6 @@ void NiPSysVolumeEmitter_LinkObject();
 void BSPSysArrayEmitter_LinkObject(void)
 {
     NiPSysVolumeEmitter_LinkObject();
-    return;
 }
 
 // @f4 0x141cc1850  bsmain/BSPSysArrayEmitter.cpp:276
@@ -249,7 +238,6 @@ void NiPSysVolumeEmitter_RegisterStreamables();
 void BSPSysArrayEmitter_RegisterStreamables(void)
 {
     NiPSysVolumeEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cc1860  bsmain/BSPSysArrayEmitter.cpp:285
@@ -258,7 +246,6 @@ void NiPSysVolumeEmitter_SaveBinary();
 void BSPSysArrayEmitter_SaveBinary(void)
 {
     NiPSysVolumeEmitter_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc1870  bsmain/BSPSysArrayEmitter.cpp:297
@@ -267,18 +254,12 @@ void NiPSysVolumeEmitter_IsEqual();
 void BSPSysArrayEmitter_IsEqual(void)
 {
     NiPSysVolumeEmitter_IsEqual();
-    return;
 }
 
 // @f4 0x141cc1880  bsmain/BSPSysArrayEmitter.cpp:230
 namespace ns_BSPSysArrayEmitter_CreateObject {
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern const void* const BSPSysArrayEmitter_vftable[];
 extern const void* const NiTPrimitiveArray_NiPointer_NiAVObject_vftable[];
-
-void MemoryManager_UpdateInitState(void* manager, unsigned* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, unsigned alignment, bool aligned);
 
 struct NiObject;
 
@@ -300,9 +281,7 @@ struct BSPSysArrayEmitter {
 // src: PC_PDB_2019 0x141cc1880
 NiObject* BSPSysArrayEmitter::CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSPSysArrayEmitter* result = static_cast<BSPSysArrayEmitter*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false));
+    BSPSysArrayEmitter* result = static_cast<BSPSysArrayEmitter*>(MemoryManager::Instance().Allocate(0x98, 0, false));
     if (result) {
         result->NiPSysVolumeEmitter_ctor();
         result->eType = ::BSPSysArrayEmitter::PAT_NODES;
@@ -721,7 +700,6 @@ void BSPSysArrayEmitter_CreateObject();
 void CreateNS_BSPSysArrayEmitter_Create(void)
 {
     BSPSysArrayEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141cc22d0  gamebryo/corelibs/nimain/NiTArray.inl:19
@@ -826,8 +804,7 @@ extern unsigned char NiTArray_vftable_NiPointer_NiAVObject[];
 uint64_t BSPSysArrayEmitter_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiPointer_NiAVObject);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x88);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x88));
     return NiPSysModifier_dtor(self);
 }
 }   // namespace ns_BSPSysArrayEmitter_dtor
@@ -835,19 +812,12 @@ uint64_t BSPSysArrayEmitter_dtor(uint64_t self)
 // @f4 0x141cc2430
 namespace ns_NiTArray_scalar_deleting_dtor_NiPointer_NiAVObject {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_vftable_NiPointer_NiAVObject[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiPointer_NiAVObject(void** self, uint32_t flags) {
@@ -863,19 +833,12 @@ void* NiTArray_scalar_deleting_dtor_NiPointer_NiAVObject(void** self, uint32_t f
 // @f4 0x141cc24a0
 namespace ns_NiTPrimitiveArray_NiPointer_NiAVObject_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_vftable_NiPointer_NiAVObject[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTPrimitiveArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -890,25 +853,6 @@ void* NiTPrimitiveArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, u
 
 // @f4 0x141cc2510
 namespace ns_BSPSysArrayEmitter_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 void NiFree_NiMemoryDefines(void* block) throw(); // NiFree
 
 // src: RTTI
@@ -942,7 +886,7 @@ BSPSysArrayEmitter* BSPSysArrayEmitter::BSPSysArrayEmitter_scalar_deleting_dtor(
     NiPSysModifier_dtor(this);
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -950,10 +894,6 @@ BSPSysArrayEmitter* BSPSysArrayEmitter::BSPSysArrayEmitter_scalar_deleting_dtor(
 
 // @f4 0x141cc2590
 namespace ns_PArrayPoint_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_dtor(void*, int);
 
 void* PArrayPoint_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -961,11 +901,7 @@ void* PArrayPoint_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

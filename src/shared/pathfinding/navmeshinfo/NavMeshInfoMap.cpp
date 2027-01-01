@@ -81,7 +81,6 @@ void NavMeshInfoMap_dtor(uint64_t *self)
   PrecomputedNavmeshInfoPathMap_dtor((uint64_t)(self + 6));
   BSNavmeshInfoMap_dtor((uint64_t)(self + 4));
   TESForm_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_NavMeshInfoMap_dtor
 
@@ -570,7 +569,7 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
         uint32_t uiCount = parray->size;
         if (uiCount > 1)
         {
-            uint32_t uiWithBounds = 0;
+            uint32_t icount = 0;
             bool bSkip = false;
             for (uint32_t i = 0; !bSkip && i < uiCount; ++i)
             {
@@ -578,10 +577,10 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
                 bSkip = bSkip || pInfo->SkipsBoundsCheck();
                 if (pInfo->pBounds != 0)
                 {
-                    ++uiWithBounds;
+                    ++icount;
                 }
             }
-            if (!bSkip && uiWithBounds < uiCount - 1)
+            if (!bSkip && icount < uiCount - 1)
             {
                 bAllValid = false;
             }
@@ -607,7 +606,7 @@ extern unsigned char ClearPrecomputedPathFlag_vftable[];
 
 void NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
-    uint64_t outputValue1;
+    uint64_t
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
     reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
 }
@@ -1586,11 +1585,11 @@ uint32_t GetKeyForNavMeshInfo(BSNavmeshInfo* apNavMeshInfo)
     BSPathingCell* value1 = apNavMeshInfo->spCell.pPtr;
     TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(value1));
     if (pcell != 0) {
-        const uint32_t value3 = pcell->iFormID;
-        return value3;
+        const uint32_t cell = pcell->iFormID;
+        return cell;
     }
-    const uint64_t value3 = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
+    const uint64_t cell = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(cell + 0x14);
     return value4;
 }
 }   // namespace ns_GetKeyForNavMeshInfo

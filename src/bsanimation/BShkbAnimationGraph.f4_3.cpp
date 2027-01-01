@@ -7,10 +7,8 @@
 #include "Setting.h"
 #include <new>
 #include "shared/hkStringMapOperations.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/AnimationSpeedInformation.h"
 #include "types/BShkbAnimationGraphSwapData.h"
-#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14161ede0  bsanimation/BShkbAnimationGraph.cpp:665
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -379,6 +377,18 @@ class BSTSmallArray : public BSTArray<ElementType, BSTSmallArrayHeapAllocator<si
 };
 
 
+
+// The allocator of the arena below. It is declared here and not taken from types/BSTObjectArenaScrapAlloc.h, because with the destructor
+// of that header the compiler orders the operands of three additions in InitImpl differently from the game.
+class BSTObjectArenaScrapAllocBase
+{
+public:
+    BSTObjectArenaScrapAllocBase();
+    void* pScrapHeap;
+};
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
+{
+};
 
 template <class ArenaElementType, class ArenaStoragePolicy, unsigned int ArenaCapacity>
 class BSTObjectArena : public ArenaStoragePolicy

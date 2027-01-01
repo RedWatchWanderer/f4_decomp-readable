@@ -32,9 +32,8 @@ struct vc0 {
 
 void BSSysInfoSystemUtility_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoInitialize();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoInitialize();
 }
 
 // @f4 0x14292cfa0  bssystemutilities/BSSysInfoSystemUtility.cpp:102
@@ -63,16 +62,16 @@ extern const char* BSSysInfoSystemUtility_LanguageStringsA[21];
 
 int BSSysInfoSystemUtility_GetLanguage(const char* apLanguage)
 {
-    int index = 20;
+    int lang = 20;
     const char* const* entry = BSSysInfoSystemUtility_LanguageStringsA;
     for (int i = 0; i < 21; ++i)
     {
-        if (index != 20)
+        if (lang != 20)
             break;
         if (_stricmp(entry[i], apLanguage) == 0)
-            index = i;
+            lang = i;
     }
-    return index;
+    return lang;
 }
 
 // @f4 0x14292d030  bssystemutilities/BSSysInfoSystemUtility.cpp:81
@@ -104,13 +103,6 @@ BSSysInfoSystemUtility* BSSysInfoSystemUtility_ctor(BSSysInfoSystemUtility* apTh
 
 // @f4 0x14292d070
 namespace ns_BSSysInfoSystemUtility_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSSysInfoSystemUtility, vtable slot 0 is its scalar deleting destructor)
 class BSSysInfoSystemUtility
 {
@@ -124,9 +116,7 @@ void* BSSysInfoSystemUtility::BSSysInfoSystemUtility_scalar_deleting_dtor(unsign
 {
 	this->BSSysInfoSystemUtility::~BSSysInfoSystemUtility();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

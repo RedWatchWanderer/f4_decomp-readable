@@ -247,13 +247,9 @@ struct ActorCause;
 
 extern "C" {
 extern const unsigned char SpawnHazardEffect_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 }
 
 void ActiveEffect_ctor(void* effect, Actor* caster, MagicItem* spell, EffectItem* item);
-void MemoryManager_UpdateInitState(unsigned char* state, unsigned* fence);
-void* MemoryManager_Allocate(unsigned char* pool, size_t size, unsigned alignment, bool aligned);
 ActorCause* ActorCause_ctor_Actor(void* memory, Actor* actor);
 void ActorCause_DecRefCount(ActorCause* cause);
 
@@ -292,9 +288,7 @@ SpawnHazardEffect::SpawnHazardEffect(Actor* apCaster, MagicItem* apSpell, Effect
 
     ActorCause* pcause = (*(ActorVtable**)apCaster)->GetActorCause(apCaster);
     if (!pcause) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
         pcause = memory ? ActorCause_ctor_Actor(memory, apCaster) : 0;
         (*(ActorVtable**)apCaster)->SetActorCause(apCaster, pcause);
     }
@@ -322,14 +316,13 @@ extern char SpawnHazardEffect_vftable[];
 void SpawnHazardEffect_dtor(SpawnHazardEffect* self)
 {
     *reinterpret_cast<char**>(self) = SpawnHazardEffect_vftable;
-    ActorCause* value1 = self->spActorCause.m_pObject;
-    if (value1 != 0) {
+    ActorCause* oldActorCause = self->spActorCause.m_pObject;
+    if (oldActorCause != 0) {
         self->spActorCause.m_pObject = 0;
-        ActorCause_DecRefCount(value1);
+        ActorCause_DecRefCount(oldActorCause);
     }
-    ActorCause* value4 = self->spActorCause.m_pObject;
-    if (value4 != 0) {
-        ActorCause_DecRefCount(value4);
+    if (self->spActorCause.m_pObject != 0) {
+        ActorCause_DecRefCount(self->spActorCause.m_pObject);
     }
     ActiveEffect_dtor(reinterpret_cast<char*>(self));
 }
@@ -347,13 +340,9 @@ struct SpawnHazardEffect
     ActorCause* spActorCause; // +0x98
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SpawnHazardEffect_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ActorCause_DecRefCount(void*);
 void* ActiveEffect_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* SpawnHazardEffect_scalar_deleting_dtor(SpawnHazardEffect* apArg1, int apArg2)
 {
@@ -371,11 +360,7 @@ void* SpawnHazardEffect_scalar_deleting_dtor(SpawnHazardEffect* apArg1, int apAr
     ActiveEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -773,11 +758,10 @@ void ActiveEffect_Dispel(SpawnHazardEffect*, unsigned char);
 void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 {
 	unsigned __int64 r0 = apThis->pTarget->GetTargetStatsObject();
-	unsigned __int64 v0 = r0;
 	Result1* effectSetting = ActiveEffect_QEffectSetting(apThis);
 	if (effectSetting->data_pAssociatedForm)
 	{
-	if (v0)
+	if (r0)
 	{
 	TaskQueueInterface_QueueActiveEffectStart(TaskQueueInterface_pInstance, apThis);
 	return;

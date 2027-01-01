@@ -139,14 +139,12 @@ void Object::CommandSummonedEffect_Start()
 {
     Object2* __restrict value4;
     {
-        void* tmp;
-        int tmp2;
-        tmp = 0;
-        tmp2 = (this->hCaster);
+        void* tmp = 0;
+        int tmp2 = (this->hCaster);
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
-        void* result2 = MagicTarget_GetTargetAsActor(this->pTarget);
+        void* targetAsActor = MagicTarget_GetTargetAsActor(this->pTarget);
         value4 = (Object2*)tmp;
-        Actor_TransferCommandedActor(result2, tmp);
+        Actor_TransferCommandedActor(targetAsActor, tmp);
     }
     if (value4)
     {
@@ -252,11 +250,6 @@ bool CommandSummonedEffect_lambda_8ebe113b_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x140c58e90
 namespace ns_CommandSummonedEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CommandSummonedEffect;
 
 void ActiveEffect_dtor(CommandSummonedEffect* object);  // CommandSummonedEffect's destructor
@@ -267,10 +260,7 @@ void* ScalarDeletingDestructor(CommandSummonedEffect* object, unsigned int flags
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

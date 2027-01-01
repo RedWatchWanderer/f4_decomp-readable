@@ -7,12 +7,12 @@
 // src: PDB 1.10.155 name CombatAIFormulas::Interpolate; description (ours): (a clamped linear range remap)
 float CombatAIFormulas_Interpolate(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax)
 {
-    float t = (afValue - afInputRangeMin) / (afInputRangeMax - afInputRangeMin);
-    if (t > 1.0f)
-        t = 1.0f;
-    else if (t < 0.0f)
-        t = 0.0f;
-    return (afOutputRangeMax - afOutputRangeMin) * t + afOutputRangeMin;
+    float finputRangeValue = (afValue - afInputRangeMin) / (afInputRangeMax - afInputRangeMin);
+    if (finputRangeValue > 1.0f)
+        finputRangeValue = 1.0f;
+    else if (finputRangeValue < 0.0f)
+        finputRangeValue = 0.0f;
+    return (afOutputRangeMax - afOutputRangeMin) * finputRangeValue + afOutputRangeMin;
 }
 
 // @f4 0x14123bad0  game/ai/combat/CombatAIFormulas.cpp:169

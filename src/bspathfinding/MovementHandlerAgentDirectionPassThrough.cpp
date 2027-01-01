@@ -48,7 +48,7 @@ void* MovementHandlerAgentDirectionPassThrough_GetAgentType()
 {
     if ((S4_MovementHandlerAgentDirectionPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentDirectionPassThrough = S4_MovementHandlerAgentDirectionPassThrough | 1;
+        S4_MovementHandlerAgentDirectionPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectionPassThrough, "Direction Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString);
     }
@@ -68,7 +68,7 @@ void* MovementHandlerAgentDirectionPassThrough_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentDirectionPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentDirectionPassThrough = S4_MovementHandlerAgentDirectionPassThrough | 1;
+        S4_MovementHandlerAgentDirectionPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectionPassThrough, "Direction Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString);
     }
@@ -389,12 +389,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementHandlerAgentDirectionPassThrough, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -402,10 +396,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentDirectionPas
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -413,13 +404,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentDirectionPas
 
 // @f4 0x1425488f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentDirectionPassThrough {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -435,9 +419,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -445,13 +427,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x142548940
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentDirectionPassThrough {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -467,9 +442,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -485,12 +458,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementHandlerAgentDirectionPassThrough, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -498,19 +465,12 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentDirectionPassT
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x1425489e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementHandlerAgent_dtor(void*, int);
 
 void* MovementHandlerAgentDirectionPassThrough_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -518,23 +478,13 @@ void* MovementHandlerAgentDirectionPassThrough_scalar_deleting_dtor(void* apArg1
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x142548a40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentDirectionPassThrough {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementHandlerAgentDirectionPassThrough@@6B@
 extern const void* const MovementHandlerAgentDirectionPassThrough_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentDirectionPassThrough@@6BIMovementHandlerAgent@@@
@@ -553,9 +503,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentDirectionPassThrough* object)
 // src: RTTI (allocates and constructs a MovementHandlerAgentDirectionPassThrough)
 MovementHandlerAgentDirectionPassThrough* CreateMovementHandlerAgentDirectionPassThrough()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementHandlerAgentDirectionPassThrough* object = static_cast<MovementHandlerAgentDirectionPassThrough*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentDirectionPassThrough), 0, false));
+    MovementHandlerAgentDirectionPassThrough* object = static_cast<MovementHandlerAgentDirectionPassThrough*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentDirectionPassThrough), 0, false));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentDirectionPassThrough_vftable_MovementAgent;

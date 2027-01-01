@@ -171,28 +171,6 @@ public:
 };
 
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The handle of a game object, without its type.  src: PC_PDB_2019 (class name)
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -226,7 +204,7 @@ class ExtraDataList {
 public:
     // src: PC_PDB_2019 (bound name)
     ExtraDataList();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     long uiRefCount;           // +00  src: reasoned (the count the smart pointer raises)
     uint8_t pad04[0x24];
 };
@@ -534,8 +512,6 @@ struct InputState {
 };
 extern InputState *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern bool Main_bGameSystemsShouldUpdate;
 extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern PlayerCharacter *pPlayer;
@@ -547,8 +523,6 @@ extern void MenuCursor_SetCursorConstraints(MenuCursor *, float, float, float, f
 extern void BGSInventoryInterface_SetPlayerHasTakenStack(BGSInventoryInterface *, const unsigned &, unsigned);
 extern BSKeyboardDevice *BSInputDeviceManager_QGamepad(BSInputDeviceManager *);
 extern unsigned BSInputEnableLayer_DecRef(BSInputEnableLayer *);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(void *, void *, bool);
 extern void PipboyManager_RaisePipboy(PipboyManager *);
 extern void PlayerCharacter_UpdatePipboyRadNeedle(PlayerCharacter *);
 extern void ExamineConfirmMenu_SetConfirmCallback(void *);
@@ -564,9 +538,7 @@ extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(v
 extern void BSTEventSource_InvInterfaceStateChangeEvent_dtor(void *);
 
 inline void FreeMemory(void *memory) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, memory, false);
+  MemoryManager::Instance().Deallocate(memory, false);
 }
 struct BSTSmartPointer_BSInputEnableLayer {
   BSInputEnableLayer *pPtr;

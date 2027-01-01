@@ -84,11 +84,6 @@ template void ConcreteFormFactory<TESLevItem, 56>::ConcreteObjectFormFactory_TES
 
 // @f4 0x14031d980  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLevItem_56_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 class TESBoundObject;
 class TESLeveledList;
@@ -148,9 +143,7 @@ template<>
 // src: PC_PDB_2019 0x14031d980
 TESForm* ConcreteFormFactory<TESLevItem, 56>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESLevItem), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(TESLevItem), 0, false);
     return new (storage) TESLevItem;
 }
 }   // namespace ns_ConcreteFormFactory_TESLevItem_56_Create

@@ -60,8 +60,8 @@ void ScaleYRotation(NiAVObject& arGeometry, float afScale)
     if (kY.UnitizeGetLength() == 0.0f)
     {
         NiPoint3 kX(kLocal.m_Rotate.m_pEntry[0].v.x, kLocal.m_Rotate.m_pEntry[0].v.y, kLocal.m_Rotate.m_pEntry[0].v.z);
-        NiPoint3 kZ(kLocal.m_Rotate.m_pEntry[2].v.x, kLocal.m_Rotate.m_pEntry[2].v.y, kLocal.m_Rotate.m_pEntry[2].v.z);
-        kY = kZ.Cross(kX);
+        NiPoint3 zCol(kLocal.m_Rotate.m_pEntry[2].v.x, kLocal.m_Rotate.m_pEntry[2].v.y, kLocal.m_Rotate.m_pEntry[2].v.z);
+        kY = zCol.Cross(kX);
     }
     kY *= afScale;
 

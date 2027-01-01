@@ -29,18 +29,18 @@ uint64_t hclSkinOperator_ctor(uint8_t* self)
     hkStringPtr_ctor_char((self + 0x10), 0);
     ((fields::hclSkinOperator *)self)->m_type_m_storage = 8;
     *(uint64_t*)(self) = (uint64_t)hclSkinOperator_vftable;
-    ((uint16_t*)((uint8_t*)(self + 0x2c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(self + 0x2c))[0] = (uint16_t)0x0;
+    ((uint16_t*)((self + 0x2c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(self + 0x2c))[0] = (uint16_t)0x0;
     *(uint64_t *)&((fields::hclSkinOperator *)self)->m_boneInfluences_m_data = (uint64_t)0;
     *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneInfluences_m_size = 0;
     *(uint64_t *)&((fields::hclSkinOperator *)self)->m_boneInfluenceStartPerVertex_m_data = (uint64_t)0;
     *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneInfluenceStartPerVertex_m_size = 0;
-    ((uint16_t*)((uint8_t*)(self + 0x3c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(self + 0x3c))[0] = (uint16_t)0x0;
+    ((uint16_t*)((self + 0x3c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(self + 0x3c))[0] = (uint16_t)0x0;
     *(uint64_t *)&((fields::hclSkinOperator *)self)->m_boneFromSkinMeshTransforms_m_data = (uint64_t)0;
     *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneFromSkinMeshTransforms_m_size = 0;
     *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneFromSkinMeshTransforms_m_capacityAndFlags = 0x80000000u;
     *(uint64_t *)&((fields::hclSkinOperator *)self)->m_usedBoneGroupIds_m_data = (uint64_t)0;
     *(uint32_t *)&((fields::hclSkinOperator *)self)->m_usedBoneGroupIds_m_size = 0;
-    ((uint16_t*)(self + 0x5c))[0] = (uint16_t)0x0; ((uint16_t*)((uint8_t*)(self + 0x5c) + 2))[0] = (uint16_t)0x8000;
+    ((uint16_t*)(self + 0x5c))[0] = (uint16_t)0x0; ((uint16_t*)((self + 0x5c) + 2))[0] = (uint16_t)0x8000;
     *(uint64_t*)(self + 0x64) = (uint64_t)0;
     ((fields::hclSkinOperator *)self)->m_transformSetIndex = 0;
     hkStringPtr_operator_assign_char((self + 0x10), str_Skin_Operator);
@@ -1573,10 +1573,10 @@ void hclBuffer_operator_assign(void*, void*, int, void*);
 void hclBufferUtils_clampBuffer(hclBuffer* original, unsigned int startElement, unsigned int numVertices, hclBuffer* bufferInOut)
 {
     hclBuffer_operator_assign(bufferInOut, original, numVertices, bufferInOut);
-    bufferInOut->m_positions_m_bufferStart = ((uint8_t*)original->m_positions_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_positions_m_stride * startElement)));
-    bufferInOut->m_normals_m_bufferStart = ((uint8_t*)original->m_normals_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_normals_m_stride * startElement)));
-    bufferInOut->m_tangents_m_bufferStart = ((uint8_t*)original->m_tangents_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_tangents_m_stride * startElement)));
-    void* value3 = (uint8_t*)original->m_biTangents_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_biTangents_m_stride * startElement));
+    bufferInOut->m_positions_m_bufferStart = ((uint8_t*)original->m_positions_m_bufferStart + ((unsigned __int64)(original->m_positions_m_stride * startElement)));
+    bufferInOut->m_normals_m_bufferStart = ((uint8_t*)original->m_normals_m_bufferStart + ((unsigned __int64)(original->m_normals_m_stride * startElement)));
+    bufferInOut->m_tangents_m_bufferStart = ((uint8_t*)original->m_tangents_m_bufferStart + ((unsigned __int64)(original->m_tangents_m_stride * startElement)));
+    void* value3 = (uint8_t*)original->m_biTangents_m_bufferStart + ((unsigned __int64)(original->m_biTangents_m_stride * startElement));
     bufferInOut->m_positions_m_numElements = numVertices;
     bufferInOut->m_normals_m_numElements = numVertices;
     bufferInOut->m_tangents_m_numElements = numVertices;

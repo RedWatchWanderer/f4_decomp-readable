@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "shared/Color.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c38550  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:139
 // src: checked FO4 clone template; target RTTI identifies NiBSplineFloatInterpolator. Field defaults, base constructor/copy bindings and TLS category recovered independently.

@@ -137,10 +137,6 @@ ConcreteFormFactory<BGSOutfit, 128>::~ConcreteFormFactory()
 // @f4 0x1402f8ae0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSOutfit_128_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -162,10 +158,7 @@ ConcreteFormFactory<BGSOutfit, 128>* ConcreteFormFactory_BGSOutfit_128_scalar_de
 {
     object->ConcreteFormFactory<BGSOutfit, 128>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -175,10 +168,6 @@ ConcreteFormFactory<BGSOutfit, 128>* ConcreteFormFactory_BGSOutfit_128_scalar_de
 // @f4 0x1402f8b50
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -200,10 +189,7 @@ ConcreteFormFactory<BGSOutfit, 128>* ConcreteObjectFormFactory_BGSOutfit_128_83_
 {
     object->ConcreteFormFactory<BGSOutfit, 128>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -211,13 +197,8 @@ ConcreteFormFactory<BGSOutfit, 128>* ConcreteObjectFormFactory_BGSOutfit_128_83_
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x1402f8bc0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSOutfit_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -225,9 +206,7 @@ void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSOutfit_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -237,11 +216,6 @@ template unsigned int BSTArray<TESForm*, BSTArrayHeapAllocator>::Add(TESForm*&&)
 
 // @f4 0x1402f8c80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSOutfit_128_Create {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
 public:
@@ -288,9 +262,7 @@ public:
 
 BGSOutfit* ConcreteFormFactory_BGSOutfit_128_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x38, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
     return memory ? new (memory) BGSOutfit() : 0;
 }
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_Create

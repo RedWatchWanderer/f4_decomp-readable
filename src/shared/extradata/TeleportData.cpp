@@ -570,10 +570,8 @@ uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, BGSWorldLocati
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     arOutTeleportWorld->pSpace = reinterpret_cast<TESForm*>(callResult1);
     *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.x) = value2;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = value7;
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = *reinterpret_cast<const uint32_t*>(self + 0x14);
     return callResult1;
 }
 
@@ -707,21 +705,21 @@ uint64_t TESObjectCELL_SetWarnToLeave(uint64_t, uint32_t);
 
 void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef, bool abIsPublic)
 {
-    if (!(apDoorRef == 0)) {
+    if (apDoorRef != 0) {
         const uint64_t callResult311 = DoorTeleportData_GetTeleportCell();
-        if (!(callResult311 == 0)) {
+        if (callResult311 != 0) {
             const uint64_t callResult471 = TESObjectCELL_GetOwner(callResult311);
-            if (!(callResult471 == 0)) {
+            if (callResult471 != 0) {
                 TESObjectCELL_SetTempPublic(callResult311, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
                 TESObjectCELL_SetWarnToLeave(callResult311, 0);
             }
         }
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(apDoorRef + 0xb8);
-        if (!(value791 == 0)) {
-            const uint64_t callResult941 = TESObjectCELL_GetOwner(value791);
-            if (!(callResult941 == 0)) {
-                TESObjectCELL_SetTempPublic(value791, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
-                TESObjectCELL_SetWarnToLeave(value791, 0);
+        const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(apDoorRef + 0xb8);
+        if (parentCell != 0) {
+            const uint64_t callResult941 = TESObjectCELL_GetOwner(parentCell);
+            if (callResult941 != 0) {
+                TESObjectCELL_SetTempPublic(parentCell, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
+                TESObjectCELL_SetWarnToLeave(parentCell, 0);
             }
         }
     }
@@ -1020,7 +1018,7 @@ void DoorTeleportData::Copy(Arg1* apCopy)
 	rotation_y = apCopy->rotation_y;
 	rotation_z = apCopy->rotation_z;
 	unsigned char u242 = apCopy->cFlags;
-	cFlags = (unsigned char)u242;
+	cFlags = u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
 

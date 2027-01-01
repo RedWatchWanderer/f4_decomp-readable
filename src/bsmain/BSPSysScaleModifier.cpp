@@ -15,6 +15,7 @@
 #include "shared/NiQuaternion.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cfe280  bsmain/BSPSysScaleModifier.cpp:80
 uint64_t NiPSysModifier_CopyMembers();
@@ -31,18 +32,18 @@ public:
 void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysModifier_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value211 == value251)) {
-        if (!(value251 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
+    const uint64_t oldTableCurve = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
+    const uint64_t tableCurve = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (oldTableCurve != tableCurve) {
+        if (tableCurve != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(tableCurve)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkDest + 0x30) = value251;
-        if (!(value211 == 0)) {
-            const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
-            if (!(atomicValue521 != 0)) {
-                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
-                reinterpret_cast<DispatchInterface_3d*>(value211)->DeleteThis();
+        *reinterpret_cast<uint64_t*>(pkDest + 0x30) = tableCurve;
+        if (oldTableCurve != 0) {
+            const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTableCurve)->value));
+            if (atomicValue521 == 0) {
+                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(oldTableCurve);
+                reinterpret_cast<DispatchInterface_3d*>(oldTableCurve)->DeleteThis();
             }
         }
     }
@@ -89,21 +90,20 @@ void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
-    Object2* value5 = (Object2*)result3;
-    if (result3 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    Object2* value5 = (Object2*)memory;
+    if (memory != 0)
     {
-        Object2* result4 = BSTableCurve_ctor(result3);
-        value5 = result4;
+        value5 = BSTableCurve_ctor(memory);
     }
     if (apArg1->spTableCurve != (void*)value5)
     {
         BSTableCurve* value7 = apArg1->spTableCurve;
         if (value5 != 0)
         {
-            void* value6 = apArg1->spTableCurve;
+            void* tableCurve = apArg1->spTableCurve;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (BSTableCurve*)value6;
+            value7 = (BSTableCurve*)tableCurve;
         }
         apArg1->spTableCurve = (BSTableCurve*)value5;
         if (value7 != 0)
@@ -125,7 +125,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysScaleModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cfe390  bsmain/BSPSysScaleModifier.cpp:104
@@ -134,7 +133,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysScaleModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfe3a0  bsmain/BSPSysScaleModifier.cpp:109
@@ -165,9 +163,7 @@ extern uint64_t NiPSysModifier_IsEqual(void);
 
 uint8_t BSPSysScaleModifier_IsEqual(int64_t self,int64_t pkObject)
 {
-  uint64_t equal;
-
-  equal = NiPSysModifier_IsEqual();
+  uint64_t equal = NiPSysModifier_IsEqual();
   if ((char)equal == '\0') {
     return (uint8_t)(equal);
   }
@@ -183,11 +179,7 @@ extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;    // thread-local memory-manager marker  // src: PDB 1.10.155
 
 extern const unsigned char BSPSysScaleModifier_vftable[];     // BSPSysScaleModifier vftable  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];           // MemoryManager instance buffer  // src: PDB 1.10.155
-extern unsigned MemoryManager_Instance_uiinitFence;                  // MemoryManager init fence  // src: PDB 1.10.155
 
-void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);              // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(unsigned char* buffer, unsigned size, unsigned alignment, bool clear);  // MemoryManager::Allocate  // src: PDB 1.10.155
 void NiPSysModifier_ctor(void* object);                                        // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
 
 struct BSPSysScaleModifier
@@ -208,10 +200,7 @@ void* BSPSysScaleModifier_CreateObject()
 {
     Marker marker;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);
     if (pkObject != nullptr)
     {
         NiPSysModifier_ctor(pkObject);
@@ -235,11 +224,10 @@ void BSFixedString_dtor(uint64_t);
 uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *self,uint64_t pcName,int64_t apTableCurve)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(3000));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(3000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *self = (uint64_t)BSPSysScaleModifier_vftable;
   self[6] = apTableCurve;
@@ -386,7 +374,6 @@ void BSPSysScaleModifier_CreateObject();
 void CreateNS_BSPSysScaleModifier_Create(void)
 {
     BSPSysScaleModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141cfe6d0  gamebryo/corelibs/nimain/nismartpointer.h:143
@@ -444,8 +431,6 @@ RefCell42a* NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2(RefCell
 // @f4 0x141cfe770
 namespace ns_BSPSysScaleModifier_scalar_deleting_dtor {
 extern "C" const void* const BSPSysScaleModifier_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSTableCurve
 {
@@ -467,8 +452,6 @@ struct BSPSysScaleModifier
 };
 
 extern "C" void NiPSysModifier_dtor(BSPSysScaleModifier* object);
-void MemoryManager_UpdateInitState(void*, int*);
-extern "C" void MemoryManager_Deallocate(uint64_t* heap, BSPSysScaleModifier* object, int mode);
 
 void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint32_t flags)
 {
@@ -494,9 +477,7 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

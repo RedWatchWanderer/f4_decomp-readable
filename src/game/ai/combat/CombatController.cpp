@@ -2176,30 +2176,23 @@ struct StackPair3
 
 int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
 {
-    int tmp;
     StackPair3 spattacker;
     char tmp4;
-    void* value;
-    Object2* sub;
-    int value3;
-    Object4* value5;
-    void* value6;
     void* result;
-    void* result2;
     unsigned char result3;
     unsigned char result4;
     NiRefObject* sub2;
-    long result5;
+    long oldRefCount;
     void* result6;
-    tmp = hAttacker_iBits;
-    value = spCachedAttacker_m_pObject;
+    int tmp = hAttacker_iBits;
+    void* value = spCachedAttacker_m_pObject;
     spattacker.tmp2.m10 = value;
-    sub = (Object2*)(value != 0 ? (void*)(BSUntypedPointerHandle_21_5_hNull) : (void*)(&tmp));
-    value3 = sub->m0;
+    Object2* sub = (Object2*)(value != 0 ? (void*)(BSUntypedPointerHandle_21_5_hNull) : (void*)(&tmp));
+    int value3 = sub->m0;
     spattacker.tmp2.m0 = 0;
     spattacker.tmp3 = value3;
-    value5 = 0;
-    value6 = value;
+    Object4* value5 = 0;
+    void* value6 = value;
     if (value3 != 0)
     {
         result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&spattacker.tmp3, &spattacker.tmp2, arTargetLocation, value3);
@@ -2207,11 +2200,11 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
         value6 = spattacker.tmp2.m0;
     }
     spattacker.tmp2.m8 = value6;
-    result2 = Actor_GetFullStance(value6, &tmp4);
+    void* result2 = Actor_GetFullStance(value6, &tmp4);
     unsigned char value10;
     if ((&pActiveAimController)[0] != 0)
     {
-        if ((((uint8_t)(pActiveAimController->Flags >> 11) & 1)) == 0)
+        if (((uint8_t)(pActiveAimController->Flags >> 11) & 1) == 0)
         {
             goto L_9a;
         }
@@ -2227,8 +2220,8 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     if (value5 != 0)
     {
         sub2 = (NiRefObject*)&value5->m20;
-        result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             result6 = sub2->DeleteThis();
         }
@@ -3425,7 +3418,7 @@ uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGS
 void CombatController_CacheActorHandles(CombatController* self)
 {
     const uint32_t value61 = self->uiCacheCount;
-    if (!(value61 != 0)) {
+    if (value61 == 0) {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((reinterpret_cast<uint64_t>(&self->hAttacker)), reinterpret_cast<uint64_t>(&self->spCachedAttacker));
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(reinterpret_cast<uint64_t>(&self->hTarget), reinterpret_cast<uint64_t>(&self->spCachedTarget));
     }
@@ -3778,7 +3771,6 @@ void CombatController::ClearBehaviorTree(const BSFixedString& arTreeName)
 
 // @f4 0x1408a2680  game/ai/combat/CombatController.cpp:2064
 namespace ns_CombatController_StartBehaviorController {
-
 struct CombatBehaviorTree
 {
     uint8_t pad0[0x10];
@@ -3829,12 +3821,11 @@ void CombatController::StartBehaviorController()
 {
     Actor* __restrict spattacker;
     {
-        uint32_t handle;
         AttackerScratch scratch;
         BSFixedString combat;
         BSFixedString lowCombat;
 
-        handle = hAttacker;
+        uint32_t handle = hAttacker;
         scratch.cached = spCachedAttacker;
         const uint32_t* selected = spCachedAttacker != 0 ? &BSUntypedPointerHandle_21_5_hNull : &handle;
         uint32_t value = *selected;
@@ -4775,18 +4766,18 @@ int CombatController_lambda_af896bd3_operator_call(Object2* apArg1, StaticAvoidN
     if ((arAvoidNode->m10 & 1) != 0)
     {
         float value = arAvoidNode->Location_x;
-        float value2 = arAvoidNode->Location_y;
-        Object3* value3 = apArg1->apRequest;
+        float locationY = arAvoidNode->Location_y;
+        Object3* request = apArg1->apRequest;
         tmp.eType = 5;
         tmp.Point1_x = value;
-        float value4 = arAvoidNode->Location_z;
-        tmp.Point1_y = value2;
-        float value5 = arAvoidNode->fRadius;
-        tmp.Point1_z = value4;
+        float locationZ = arAvoidNode->Location_z;
+        tmp.Point1_y = locationY;
+        float radius = arAvoidNode->fRadius;
+        tmp.Point1_z = locationZ;
         float value6 = fCombatPathingObstacleAvoidNodeCost_uValue_str;
-        tmp.fRadius = value5;
+        tmp.fRadius = radius;
         tmp.fCost = value6;
-        CombatPathingRequest_AddAvoidNode(value3->m0, &tmp);
+        CombatPathingRequest_AddAvoidNode(request->m0, &tmp);
     }
     return BSContainer::Continue;
 }
@@ -9325,7 +9316,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384::BSTArray_Combat
 // @f4 0x1408a8b90  game/ai/combat/CombatArea.h:76
 void CombatArea_ClearCombatController(void* rcx)
 {
-    *(void* *)&((fields::CombatArea *)rcx)->pCombatController = nullptr;
+    *&((fields::CombatArea *)rcx)->pCombatController = nullptr;
 }
 
 // @f4 0x1408a8ba0  bscore/BSTArray.inl:1313

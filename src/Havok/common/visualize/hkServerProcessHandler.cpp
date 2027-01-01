@@ -229,9 +229,9 @@ extern void hkOArchive_write32(uint64_t, uint64_t);
 
 uint32_t * hkServerProcessHandler_selectProcess(int64_t argument1,uint32_t *argument2,uint32_t argument3)
 {
-  hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(5));
-  hkOArchive_write8u((uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint8_t)(0xc1));
-  hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(argument3));
+  hkOArchive_write32(*(uint64_t *)(argument1 + 0x20), (uint64_t)(5));
+  hkOArchive_write8u(*(uint64_t *)(argument1 + 0x20), (uint8_t)(0xc1));
+  hkOArchive_write32(*(uint64_t *)(argument1 + 0x20), (uint64_t)(argument3));
   *argument2 = 0;
   return argument2;
 }
@@ -439,11 +439,9 @@ extern uint64_t hkServerProcessHandler_findProcessByTag(uint64_t, uint32_t);
 
 uint64_t hkServerProcessHandler_getProcessByName(int64_t *self)
 {
-  int value1;
-
-  value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*self + 0x10)))());
+  int value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*self + 0x10)))());
   if (value1 != -1) {
-    value1 = (int)hkServerProcessHandler_findProcessByTag((uint64_t)(self + -2), (uint32_t)(value1));
+    value1 = (int)hkServerProcessHandler_findProcessByTag((uint64_t)(self - 2), (uint32_t)(value1));
     if (value1 != -1) {
       return *(uint64_t *)(self[0xc] + (int64_t)value1 * 8);
     }

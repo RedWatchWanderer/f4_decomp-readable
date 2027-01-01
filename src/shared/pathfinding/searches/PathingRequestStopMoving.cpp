@@ -25,9 +25,8 @@ uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
 {
   PathingRequest_ctor();
   *self = (uint64_t)&DAT_13f798bed[0x142d01328u - 0x13f798bed];
-  uint8_t *bytes;
-  bytes = (uint8_t *)self;
-  bytes[0x83] = bytes[0x83] & 0xfe;
+  uint8_t *bytes = (uint8_t *)self;
+  bytes[0x83] &= 0xfe;
   bytes[131] = bytes[0x83] | 2;
   *(uint32_t *)(bytes + 0x8c) = 0x7f7fffff;
   ((uint32_t *)bytes)[0x36] |= 0x200u;
@@ -212,9 +211,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving(Fa
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestStopMoving;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -239,12 +237,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<PathingRequestStopMoving, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -252,10 +244,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_PathingRequestStopMoving_Scal
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -264,11 +253,6 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_PathingRequestStopMoving_Scal
 // @f4 0x140798ea0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestStopMoving {
 extern const unsigned char IBSTCreator_BSPathingRequest_vftable[];  // IBSTCreator<BSPathingRequest> vftable
-extern unsigned char MemoryManager_Instance_cbuffer[];        // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;           // MemoryManager init fence
-
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);      // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // AutoRegisterFactory<BSTDerivedCreator<PathingRequestStopMoving,BSPathingRequest>,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`scalar deleting destructor'  // src: PDB 1.10.155
 void *AutoRegisterFactory_scalar_deleting_dtor_PathingRequestStopMoving(void *thisPtr, int shouldDeallocate)
@@ -277,9 +261,7 @@ void *AutoRegisterFactory_scalar_deleting_dtor_PathingRequestStopMoving(void *th
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -287,13 +269,7 @@ void *AutoRegisterFactory_scalar_deleting_dtor_PathingRequestStopMoving(void *th
 
 // @f4 0x140798ef0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestStopMoving {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestStopMoving(PolymorphicObject* object, uint32_t flags)
@@ -302,12 +278,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -324,12 +295,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingRequestStopMoving, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -337,32 +302,21 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestStopMoving_Scalar
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x140798f90
 namespace ns_PathingRequestStopMoving_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PathingRequestStopMoving_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -389,7 +343,7 @@ void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(BSPathingGoal* self, float afR
 {
     self->Location.uiClientData = (self->Location.uiClientData & 0xfc);
     self->Location.uiClientData = (self->Location.uiClientData | static_cast<uint8_t>(aeType));
-    if (!(static_cast<uint32_t>(aeType) == 0)) {
+    if (static_cast<uint32_t>(aeType) != 0) {
         if (!(!(afRadius > _mm_cvtss_f32(_mm_setzero_ps())))) {
             self->fGoalRadius = afRadius;
             return;
@@ -400,7 +354,6 @@ void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(BSPathingGoal* self, float afR
     }
     const float value3 = real_7f7fffff;
     self->fGoalRadius = value3;
-    return;
 }
 
 // @f4 0x142a665f0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:18

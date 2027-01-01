@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSTSingletonImplicit.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1410013b0  game/ai/combat/CombatBlackboard.cpp:33
 namespace ns_CombatBlackboardFlag_ctor {
@@ -37,16 +38,9 @@ CombatBlackboardFlag::CombatBlackboardFlag(const char* apName, unsigned int auiI
 
 // @f4 0x141001480  game/ai/combat/CombatBlackboard.cpp:50
 namespace ns_CombatBlackboard_dtor {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(char* apManager, uint32_t* apInitState);
-extern void MemoryManager_Deallocate(char* apManager, void* apMemory, bool abAligned);
-
 static inline void DeallocateMemory(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 class CombatBlackboardMemberBase
@@ -236,7 +230,7 @@ template <class K, class V> struct BlackboardTable {
     if (entries) {
       Entry *e = entries + (hash & (capacity - 1));
       if (e && e->next) {
-        while (e && !(e->key == key)) {
+        while (e && e->key != key) {
           Entry *next = e->next;
           e = (next && next != sentinel) ? next : 0;
         }

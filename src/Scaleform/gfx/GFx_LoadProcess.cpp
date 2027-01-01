@@ -595,13 +595,12 @@ RefCountVImpl* Scaleform_Render_SubImage_ctor(void*, void*, void*);
 // src: PC_PDB_2019 0x142200c20
 SubImageResource::SubImageResource(Scaleform_GFx_ImageResource* pbase, Object6* baseid, Scaleform_Render_Rect_unsigned_long* rect)
 {
-    int tmp;
-    tmp = 3;
+    int tmp = 3;
     void* result = Scaleform_Memory_pGlobalHeap->vf14(pbase->pImage, 0x40, &tmp);
     RefCountVImpl* value4;
     if (result != 0)
     {
-        RefCountVImpl* result2 = (RefCountVImpl*)(Scaleform_Render_SubImage_ctor(result, pbase->pImage, rect));
+        RefCountVImpl* result2 = Scaleform_Render_SubImage_ctor(result, pbase->pImage, rect);
         value4 = result2;
     }
     else
@@ -1212,8 +1211,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountVImpl_3_operator_new(void* sz, void* adr)
 {
-    int tmp;
-    tmp = 3;
+    int tmp = 3;
     Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountVImpl_3_operator_new
@@ -3554,9 +3552,7 @@ extern FrameBindData* Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass
 
 FrameBindData* Scaleform_GFx_LoadProcess_CreateFrameBindData(layout::LoadProcess* self)
 {
-  FrameBindData* allocMovieDefClass;
-
-  allocMovieDefClass = Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass((uint64_t)(self->pLoadData.pObject));
+  FrameBindData* allocMovieDefClass = Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass((uint64_t)(self->pLoadData.pObject));
   if (allocMovieDefClass != 0) {
     allocMovieDefClass->ImportCount = self->ImportDataCount;
     allocMovieDefClass->pImportData = self->pImportData;
@@ -4109,13 +4105,12 @@ void Scaleform_GFx_LoadProcess_OnAbandon(int64_t self,char started)
   int64_t value1;
 
   if (started != '\0') {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease((uint64_t)(*(uint64_t *)(self + 0x38)));
+    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(*(uint64_t *)(self + 0x38));
   }
   if (((*(int64_t *)(self + 0x30) != 0) && (started == '\0')) &&
      (value1 = *(int64_t *)(*(int64_t *)(self + 0x30) + 0x38), value1 != 0)) {
     Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState((uint64_t)(value1), (uint64_t)(3));
   }
-  return;
 }
 
 // @f4 0x142203a60  Scaleform/gfx/GFx_LoadProcess.cpp:120
@@ -4436,17 +4431,14 @@ extern void Scaleform_String_Clear(uint64_t);
 
 void Scaleform_GFx_LoadStates_SetRelativePathForDataDef(int64_t self,layout::MovieDataDef* pdef)
 {
-  char extractFilePath;
-
-  self = self + 0x68;
-  Scaleform_String_operator_assign_char((uint64_t)(self), (uint64_t)((*(uint64_t *)(reinterpret_cast<int64_t>(pdef->pData.pObject) + 0x48) & 0xfffffffffffffffc)
-                        + 0xc));
-  extractFilePath = (char)Scaleform_GFx_URLBuilder_ExtractFilePath((uint64_t)(self));
+  self += 0x68;
+  Scaleform_String_operator_assign_char((uint64_t)(self), (*(uint64_t *)(reinterpret_cast<int64_t>(pdef->pData.pObject) + 0x48) & 0xfffffffffffffffc)
+                        + 0xc);
+  char extractFilePath = (char)Scaleform_GFx_URLBuilder_ExtractFilePath((uint64_t)(self));
   if (extractFilePath == '\0') {
     Scaleform_String_Clear((uint64_t)(self));
     return;
   }
-  return;
 }
 
 // @f4 0x142203c80  Scaleform/gfx/GFx_LoadProcess.cpp:177

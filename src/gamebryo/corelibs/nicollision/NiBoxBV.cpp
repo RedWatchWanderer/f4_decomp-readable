@@ -139,12 +139,12 @@ uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* self, uint8_t* kExtent, uint8_t* kCenter
     *(uint32_t*)(self + 0x14) = *(uint32_t*)(kXAvis);
     *(uint32_t*)(self + 0x18) = *(uint32_t*)(kXAvis + 0x4);
     *(uint32_t*)(self + 0x1c) = *(uint32_t*)(kXAvis + 0x8);
-    *(uint32_t*)(self + 0x20) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis);
-    *(uint32_t*)(self + 0x24) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis + 0x4);
-    *(uint32_t*)(self + 0x28) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis + 0x8);
-    *(uint32_t*)(self + 0x2c) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis);
-    *(uint32_t*)(self + 0x30) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis + 0x4);
-    *(uint32_t*)(self + 0x34) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis + 0x8);
+    *(uint32_t*)(self + 0x20) = *(uint32_t*)((uint8_t*)kYAvis);
+    *(uint32_t*)(self + 0x24) = *(uint32_t*)((uint8_t*)kYAvis + 0x4);
+    *(uint32_t*)(self + 0x28) = *(uint32_t*)((uint8_t*)kYAvis + 0x8);
+    *(uint32_t*)(self + 0x2c) = *(uint32_t*)((uint8_t*)kZAxis);
+    *(uint32_t*)(self + 0x30) = *(uint32_t*)((uint8_t*)kZAxis + 0x4);
+    *(uint32_t*)(self + 0x34) = *(uint32_t*)((uint8_t*)kZAxis + 0x8);
     return (uint64_t)self;
 }
 }   // namespace ns_NiBoxBV_ctor_NiPoint3
@@ -234,19 +234,12 @@ void NiBoxBV::Copy(const NiBoundingVolume *kABV)
 }   // namespace ns_NiBoxBV_Copy
 
 // @f4 0x141be2a40  gamebryo/corelibs/nicollision/NiBoxBV.cpp:2031
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiBoxBV_ctor(void*, void*);
 
 void NiBoxBV_Clone(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 72, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(72, 0, false);
     if (result != 0) {
         NiBoxBV_ctor(result, object);
     }
@@ -582,8 +575,7 @@ NiSegment* NiSegment_ctor(NiSegment* apThis)
 	apThis->m_kOrigin_y = NiPoint3_ZERO_y;
 	apThis->m_kOrigin_z = NiPoint3_ZERO_z;
 	apThis->m_kDirection_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	apThis->m_kDirection_y = v0;
+	apThis->m_kDirection_y = NiPoint3_ZERO_y;
 	apThis->m_kDirection_z = NiPoint3_ZERO_z;
 	return apThis;
 }
@@ -620,7 +612,6 @@ void NiIntersector_dtor();
 void NiBoxCapsuleIntersector_dtor(void)
 {
     NiIntersector_dtor();
-    return;
 }
 
 // @f4 0x141bec620
@@ -630,7 +621,6 @@ void NiIntersector_dtor();
 void NiBoxSphereIntersector_dtor(void)
 {
     NiIntersector_dtor();
-    return;
 }
 }   // namespace ns_NiBoxSphereIntersector_dtor
 
@@ -706,12 +696,6 @@ Object* NiBox_operator_assign(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141bec6a0
 namespace ns_NiBoundingVolume_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
 class NiBoundingVolume
 {
@@ -725,9 +709,7 @@ void* NiBoundingVolume::NiBoundingVolume_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -736,11 +718,6 @@ void* NiBoundingVolume::NiBoundingVolume_scalar_deleting_dtor(unsigned int flags
 // @f4 0x141bec6f0
 namespace ns_NiBoxBV_scalar_deleting_dtor {
 extern const unsigned char NiBoundingVolume_vftable[];  // NiBoundingVolume vftable
-extern unsigned char MemoryManager_Instance_cbuffer[];        // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;           // MemoryManager initFence
-
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);      // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // NiBoxBV::`scalar deleting destructor'  // src: PDB 1.10.155
 void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
@@ -749,9 +726,7 @@ void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -759,25 +734,6 @@ void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
 
 // @f4 0x141bec740  gamebryo/corelibs/nicollision/NiBoxBV.inl:28
 namespace ns_NiBoxBV_Create {
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class NiPoint3 {
 public:
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
@@ -846,7 +802,7 @@ private:
 // src: PC_PDB_2019 0x141bec740
 NiBoundingVolume* NiBoxBV::Create() const
 {
-    void* storage = MemoryManager::GetSingleton().Allocate(sizeof(NiBoxBV), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(NiBoxBV), 0, false);
     return storage ? new (storage) NiBoxBV : 0;
 }
 }   // namespace ns_NiBoxBV_Create

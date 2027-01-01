@@ -383,7 +383,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -486,7 +486,6 @@ public:
         for (; it.current != end && result == BSContainer::kContinue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
@@ -498,10 +497,7 @@ template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHa
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a9527d0
 
 // @f4 0x140713ae0  bssystem/bstcreatefactory.h:110
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -530,9 +526,7 @@ class BGSProcedureBase
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void operator delete(void* memory);
 

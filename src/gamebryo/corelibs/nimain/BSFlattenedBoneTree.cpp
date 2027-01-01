@@ -400,10 +400,6 @@ void BSFlattenedBoneTree::RemoveBone(unsigned int aBoneIndex)
 namespace ns_BSFlattenedBoneTree_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct NiRefObject {
     virtual ~NiRefObject() throw();
     virtual void DeleteThis();
@@ -468,9 +464,7 @@ BSFlattenedBoneTree::~BSFlattenedBoneTree() throw()
             FlattenedBone* array = pBoneA;
             if (array)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(array, true);
+                MemoryManager::Instance().Deallocate(array, true);
             }
         }
     }
@@ -655,8 +649,6 @@ void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* arUpdateData, in
 
 // @f4 0x141ba1d60  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:399
 namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass {
-
-
 void BSFlattenedBoneTree_AttachDeferredNodes();
 void NiNode_UpdateSelectedDownwardPass(unsigned __int64, NiUpdateData*, unsigned int);
 void BSFlattenedBoneTree_UpdateBoneArray(unsigned __int64);
@@ -667,7 +659,7 @@ void BSFlattenedBoneTree_UpdateSelectedDownwardPass(unsigned __int64 auiArg0, Ni
 	{
 	BSFlattenedBoneTree_AttachDeferredNodes();
 	}
-	NiNode_UpdateSelectedDownwardPass(auiArg0, &arUpdateData, (unsigned int)auFlags);
+	NiNode_UpdateSelectedDownwardPass(auiArg0, &arUpdateData, auFlags);
 	BSFlattenedBoneTree_UpdateBoneArray(auiArg0);
 }
 }   // namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass
@@ -1239,19 +1231,19 @@ BSVisit::BSVisitControl BSFlattenedBoneTree_lambda_697500f7_operator_call(
             auto t1 = apThis->apTrans;
             uint64_t value = *t1;
 
-            if (value >= ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) &&
-                value < ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + (int64_t)boneCount * 0xa0)
+            if (value >= (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) &&
+                value < (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + (int64_t)boneCount * 0xa0)
             {
-                uint64_t index = (value - ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)))) / 0xa0;
-                if (value == ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + index * 0xa0 + 0x40)
+                uint64_t index = (value - (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) / 0xa0;
+                if (value == (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + index * 0xa0 + 0x40)
                 {
                     int32_t iBone = (int32_t)index;
                     if (0 <= iBone)
                     {
-                        if (((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + 0x40 + (int64_t)iBone * 0xa0 == value)
+                        if ((*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + 0x40 + (int64_t)iBone * 0xa0 == value)
                         {
                             NiAVObject* pBoneObject =
-                                *(NiAVObject**)(((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + (int64_t)iBone * 0xa0 + 0x88);
+                                *(NiAVObject**)((*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + (int64_t)iBone * 0xa0 + 0x88);
                             if (0 != pBoneObject)
                             {
                                 BSFlattenedBoneRef* pResult = apThis->arOutRef;
@@ -1615,23 +1607,23 @@ int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141ba2d90  bsmain/bsnodevisitation.h:431
@@ -1643,23 +1635,23 @@ int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141ba2e60  bscore/BSScrapArray.inl:35
@@ -1885,10 +1877,6 @@ int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
 }
 
 // @f4 0x141ba3230
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFlattenedBoneTree_dtor(void*, int);
 
 void* BSFlattenedBoneTree_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1896,11 +1884,7 @@ void* BSFlattenedBoneTree_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFlattenedBoneTree_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1925,10 +1909,6 @@ struct NiNode
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apArg1, int apArg2)
@@ -1936,19 +1916,15 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apAr
     BSFixedString_dtor(&apArg1->Name, apArg2);
     if (apArg1->spGBNode != 0)
     {
-        NiNode* value2 = apArg1->spGBNode;
+        NiNode* oldGbNode = apArg1->spGBNode;
         if (_InterlockedDecrement((long*)&apArg1->spGBNode->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldGbNode->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

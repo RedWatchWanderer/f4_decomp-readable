@@ -23,18 +23,21 @@ history under their own names.
 - Original names in about 9,600 comments that said the name was unknown, or gave a wrong one.
 - The original class name for more than 2,500 stand-in structs that had a made-up name, where the size and the members agree with the original class.
 - All original parameters for about 3,400 more functions, with their original types, and the original result type for about 4,900 (most of them return nothing).
-- Shared classes: about 17,000 member functions of template classes (`BSTArray`, `BSTHashMap`, `hkArray`, `BSTEventSource`, the script thunks of Scaleform) now come
-  from one definition each, and about 3,800 local copies of plain classes (`BSFixedString`, `NiPoint3`, `NiPointer`, `TESForm`, `Actor` and others) are gone. That is about
-  620,000 lines less.
+- Shared classes: about 18,000 member functions of template classes (`BSTArray`, `BSTHashMap`, `BSTObjectArena`, `hkArray`, `BSTEventSource`, the script thunks of
+  Scaleform) now come from one definition each, and about 3,800 local copies of plain classes (`BSFixedString`, `NiPoint3`, `NiPointer`, `TESForm`, `Actor` and others) are gone. That is about
+  650,000 lines less.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 111 more functions: real classes, containers, lambdas and `std::function` in place of imitations.
   One function is left that still differs.
-- Original small functions called again, in place of their written-out code: about 850 calls so far, such as `NiPoint3::Dot` and
-  `MemoryManager::Instance`.
+- Original small functions called again, in place of their written-out code: `MemoryManager::Instance()` in more than 15,000 places (over 200,000 lines less), and about 850
+  other calls such as `NiPoint3::Dot`.
+- Plainer lines: more than 35,000 places without needless casts, `x = x + 1`, `== false` or a `return;` at the end.
+- About 7,500 fewer numbered variables (`value6`): those that nothing needed are gone, and others have a plain name. The plain names are ours, not the original ones.
 - The game's global variables under their original names (`pPlayer`, not `pPlayer_2`), and over 1,100 pointers to them with the original class.
 
 **Where the names come from.** The debug symbols of the game's 1.10.155 build, and for most of the local variables those of a beta build. The symbol files are not
 here. Most names were placed by programs that line the builds up. Matching machine code does not prove a name, so **some names can be wrong**.
+A search by program has found about 4,000 places that contradict the original records. They are being corrected.
 
 **How it was checked.** All 269,826 functions matched in a full comparison of this exact source. For 440 names of constants, members and virtual functions, 60 of them
 made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. For 300 names of local variables

@@ -29,19 +29,13 @@ struct BSDistantObjectInstanceDataBlock
 
 
 extern uint8_t BSDistantObjectInstanceDataBlock_vftable[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
-uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
 uint8_t* NiObject_ctor(uint8_t*);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 struct Slot32 {
     uint8_t b[32];
     static void* operator new[](size_t sz)
     {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -49,24 +43,20 @@ struct Slot4 {
     uint8_t b[4];
     static void* operator new[](size_t sz)
     {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
 uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiObject, uint32_t auiInstanceCount)
 {
-    uint8_t* r0;
-    uint8_t* r1;
     NiObject_ctor((uint8_t*)self);
     ((BSDistantObjectInstanceDataBlock*)self)->uiObject = auiObject;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSDistantObjectInstanceDataBlock_vftable;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x20) = auiInstanceCount;
-    r0 = (uint8_t*)new Slot32[auiInstanceCount];
+    *(uint64_t*)((uint8_t*)self) = (uint64_t)BSDistantObjectInstanceDataBlock_vftable;
+    *(uint32_t*)((uint8_t*)self + 0x20) = auiInstanceCount;
+    uint8_t* r0 = (uint8_t*)new Slot32[auiInstanceCount];
     ((BSDistantObjectInstanceDataBlock*)self)->pData = (uint64_t)r0;
-    r1 = (uint8_t*)new Slot4[auiInstanceCount];
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18) = (uint64_t)r1;
+    uint8_t* r1 = (uint8_t*)new Slot4[auiInstanceCount];
+    *(uint64_t*)((uint8_t*)self + 0x18) = (uint64_t)r1;
     return self;
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint
@@ -193,12 +183,6 @@ BSDistantObjectInstanceDataBlock* Owner::BSDistantObjectInstanceDataBlock_Create
 namespace ns_BSDistantObjectInstanceDataBlock_CopyMembers {
 // src: PC_PDB_2019 0x141d028d0
 
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-
 class NiObject {
 public:
     virtual ~NiObject();
@@ -215,25 +199,11 @@ public:
     void CopyMembers(BSDistantObjectInstanceDataBlock* pkDest, NiCloningProcess& kCloning);
 };
 
-class MemoryManager {
-public:
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bDebug);
-    void Deallocate(void* pMemory, bool bAligned);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-    friend void BSDistantObjectInstanceDataBlock::CopyMembers(
-        BSDistantObjectInstanceDataBlock*, NiCloningProcess&);
-};
-
-extern "C" void MemoryManager_UpdateInitState(char*, unsigned int*);
-
 struct Instance {
     char pad[0x20];
     static void* operator new[](size_t n)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 };
 
@@ -241,9 +211,7 @@ struct InstanceID {
     unsigned int value;
     static void* operator new[](size_t n)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 };
 
@@ -254,9 +222,7 @@ void BSDistantObjectInstanceDataBlock::CopyMembers(
 
     void* pData = pkDest->pData;
     if (pData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(pData, false);
+        MemoryManager::Instance().Deallocate(pData, false);
     }
 
     pkDest->pData = new Instance[uiInstanceCount];
@@ -270,19 +236,13 @@ void BSDistantObjectInstanceDataBlock::CopyMembers(
 namespace ns_BSDistantObjectInstanceDataBlock_LoadBinary {
 // src: PC_PDB_2019 0x141d029f0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
-uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void NiObject_LoadBinary();
 
 struct Slot32 {
     uint8_t b[32];
     static void* operator new[](size_t sz)
     {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -290,45 +250,31 @@ struct Slot4 {
     uint8_t b[4];
     static void* operator new[](size_t sz)
     {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
 void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
-    uint64_t t0;
-    uint64_t t3;
-    uint32_t t6;
-    uint8_t* r7;
-    uint32_t t8;
-    uint64_t t9;
-    uint64_t r11;
-    uint32_t t12;
-    uint8_t* r13;
-    uint32_t t14;
-    uint64_t t15;
-    uint64_t r17;
     NiObject_LoadBinary();
-    t0 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t0 = *(uint64_t*)(kStream + 0x398);
     reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x24), 4);
-    t3 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t3 = *(uint64_t*)(kStream + 0x398);
     reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x20), 4);
-    t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
-    r7 = (uint8_t*)new Slot32[t6];
-    t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint32_t t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint8_t* r7 = (uint8_t*)new Slot32[t6];
+    uint32_t t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pData = (uint64_t)r7;
-    t9 = *(uint64_t*)(kStream + 0x398);
-    r11 = ((NiBinaryStream *)t9)->DoRead(r7, ((uint64_t)t8 << (uint8_t)0x5));
-    *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) + r11);
-    t12 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
-    r13 = (uint8_t*)new Slot4[t12];
-    t14 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint64_t t9 = *(uint64_t*)(kStream + 0x398);
+    uint64_t r11 = ((NiBinaryStream *)t9)->DoRead(r7, ((uint64_t)t8 << (uint8_t)0x5));
+    *(uint64_t*)((uint8_t*)t9 + 0x8) = (*(uint64_t*)((uint8_t*)t9 + 0x8) + r11);
+    uint32_t t12 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    uint8_t* r13 = (uint8_t*)new Slot4[t12];
+    uint32_t t14 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pIDs = (uint64_t)r13;
-    t15 = *(uint64_t*)(kStream + 0x398);
-    r17 = ((NiBinaryStream *)t15)->DoRead(r13, ((uint64_t)t14 << (uint8_t)0x2));
-    *(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) + r17);
+    uint64_t t15 = *(uint64_t*)(kStream + 0x398);
+    uint64_t r17 = ((NiBinaryStream *)t15)->DoRead(r13, ((uint64_t)t14 << (uint8_t)0x2));
+    *(uint64_t*)((uint8_t*)t15 + 0x8) = (*(uint64_t*)((uint8_t*)t15 + 0x8) + r17);
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_LoadBinary
 
@@ -338,7 +284,6 @@ void NiObject_LinkObject();
 void BSDistantObjectInstanceDataBlock_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141d02b60  bsmain/BSDistantObjectInstanceDataBlock.cpp:65
@@ -347,7 +292,6 @@ void NiObject_RegisterStreamables();
 void BSDistantObjectInstanceDataBlock_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141d02b70  bsmain/BSDistantObjectInstanceDataBlock.cpp:39
@@ -540,7 +484,6 @@ void NiObject_IsEqual();
 void BSDistantObjectInstanceDataBlock_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141d02d00  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
@@ -550,7 +493,6 @@ void BSDistantObjectInstanceDataBlock_CreateObject();
 void CreateNS_BSDistantObjectInstanceDataBlock_Create(void)
 {
     BSDistantObjectInstanceDataBlock_CreateObject();
-    return;
 }
 
 // @f4 0x141d02d10  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -601,9 +543,9 @@ public:
 
 void NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(NiStream* kStream, uint64_t pValue, uint64_t uiNumEls)
 {
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(value1)->DoRead(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::NiBinaryStream* istr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(istr)->DoRead(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
+    istr->m_uiAbsoluteCurrentPos = (istr->m_uiAbsoluteCurrentPos + callResult1);
 }
 
 // @f4 0x141d02d80  gamebryo/corelibs/nimain/NiStream.inl:55
@@ -620,17 +562,13 @@ public:
 
 void NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(NiStream* arStream, uint64_t apValue, uint64_t auiNumEls)
 {
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(value1)->DoWrite(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::NiBinaryStream* ostr = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(ostr)->DoWrite(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
+    ostr->m_uiAbsoluteCurrentPos = (ostr->m_uiAbsoluteCurrentPos + callResult1);
 }
 
 // @f4 0x141d02db0
 namespace ns_BSDistantObjectInstanceDataBlock_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSDistantObjectInstanceDataBlock_dtor(void*, int);
 
 void* BSDistantObjectInstanceDataBlock_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -638,11 +576,7 @@ void* BSDistantObjectInstanceDataBlock_scalar_deleting_dtor(void* apArg1, int ap
     BSDistantObjectInstanceDataBlock_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

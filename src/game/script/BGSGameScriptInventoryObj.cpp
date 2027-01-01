@@ -42,12 +42,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_GameVM;
 
 FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_uint64(FormOrInventoryObj* self, uint64_t ahObj)
 {
-    uint64_t outputValue1;
     self->pFormOrContainer = 0;
     self->usUniqueID = 0;
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GameVM;
-    outputValue1 = static_cast<uint64_t>(0);
-    GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((value3 + 0x1e0), ahObj, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uint64_t>(&self->usUniqueID), reinterpret_cast<uint64_t>(self));
+    const uint64_t gameVM = BSTSingletonSDMBase_pinstanceS_GameVM;
+    uint64_t outputValue1 = static_cast<uint64_t>(0);
+    GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((gameVM + 0x1e0), ahObj, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uint64_t>(&self->usUniqueID), reinterpret_cast<uint64_t>(self));
     const uint64_t value6 = outputValue1;
     if (value6 == 0) {
         return self;
@@ -71,10 +70,9 @@ void* GameScript_FormOrInventoryObj_GetForm(GameScript::FormOrInventoryObj* self
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 {
-    uint16_t value1 = *reinterpret_cast<uint16_t*>((self + 0x8));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        return reinterpret_cast<TESForm*>(value2)->IsReference();
+    uint16_t uniqueID = *reinterpret_cast<uint16_t*>((self + 0x8));
+    if (uniqueID != 0) {
+        return reinterpret_cast<TESForm*>(*reinterpret_cast<char**>(self))->IsReference();
     }
     return 0;
 }
@@ -212,8 +210,7 @@ unsigned char GameScript_IsInContainer_FormOrInventoryObj(FormOrInventoryObj* aV
 	if (aValue->usUniqueID)
 	{
 	unsigned __int64 r0 = aValue->pFormOrContainer->IsReference();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
 	if (aValue->usUniqueID)
 	{

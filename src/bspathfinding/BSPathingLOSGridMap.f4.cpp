@@ -21,6 +21,7 @@
 #include "types/BSPathingLOSGridCell.h"
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14251b6d0  bspathfinding/BSPathingLOSGridMap.cpp:529
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -80,7 +81,7 @@ struct MeshArena : BSTObjectArenaScrapAlloc {
     if (slot)
       new (slot) MeshPointer(mesh);
   }
-  void BSTObjectArena_dtor_BSNavmesh();
+    ~MeshArena();
 };
 struct GridTable {
   struct Entry {
@@ -165,32 +166,12 @@ bool BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(
     } while (it.p < bound && !it.p->next);
   }
   BSReadWriteLock_UnlockRead(&Lock);
-  loadedNavMeshes.BSTObjectArena_dtor_BSNavmesh();
   return true;
 }
 }   // namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles
 
 // @f4 0x14251b9a0  bspathfinding/BSPathingLOSGridMap.cpp:585
 namespace ns_BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap {
-class MemoryManager {
-public:
-    void* Allocate(uint64_t aSize, uint32_t aAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
@@ -244,7 +225,7 @@ public:
 class BSPathingLOSGrid {
 public:
     BSPathingLOSGrid(BSNavmeshInfo* apInfo);
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
+    __forceinline void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount>& aspLOSMap);
 
     char pad[0x28];
@@ -449,48 +430,6 @@ public:
   }
 };
 typedef BSTSmartPointer<BSNavmesh> MeshPointer;
-template <class T, class A, unsigned N> class BSTObjectArena : private A {
-  struct Page {
-    T entries[N];
-    Page *next;
-  };
-  Page *pHead;
-  Page **ppTail;
-  Page *tail;
-  Page *pAvail;
-  T *pCurrAddPos;
-  T *pCurrHeadPos;
-  unsigned Size;
-
-public:
-  struct const_iterator {
-    const T *pos;
-    const Page *page;
-    const_iterator(const T *p, const Page *b) : pos(p), page(b) {}
-    const_iterator(const const_iterator &it)
-        : pos(it.pos), page(it.page) {}
-    const_iterator &operator++() {
-      if (++pos >= page->entries + N) {
-        page = page->next;
-        if (page)
-          pos = page->entries;
-      }
-      return *this;
-    }
-    const T &operator*() const { return *pos; }
-    bool operator!=(const const_iterator &it) const { return pos != it.pos; }
-  };
-  const_iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos ? end()
-                              : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-  const_iterator end() const {
-    const T *p = pCurrAddPos;
-    if (tail && p >= tail->entries + N && tail->next)
-      p = tail->next->entries;
-    return const_iterator(p, 0);
-  }
-};
 
 typedef BSTObjectArena<MeshPointer, BSTObjectArenaScrapAlloc, 32> MeshArena;
 class BSPathingLOSGrid {
@@ -634,10 +573,6 @@ private:
     T* pPtr;
 };
 
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* initFence);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // src: PC_PDB_2019 0x14251c1c0 and shared array bases
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -710,10 +645,7 @@ void BSPathingLOSGrid::Setup(const BSTSmartPointer<BSNavmesh>& aspNavMesh)
     uint32_t i = 0;
     if (igridCellCount) {
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager& manager = MemoryManager_Instance_cbuffer;
-            void* memory = manager.Allocate(sizeof(BSPathingLOSGridCell), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(BSPathingLOSGridCell), 0, false);
             LOSGridCells.Add(new (memory) BSPathingLOSGridCell(
                 aspNavMesh->QNavmeshInfo(), i));
         } while (++i < igridCellCount);

@@ -59,9 +59,9 @@ int Geometry::Clear()
         void* value5 = pTriIndices;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value3 = pTriIndices;
+            void* triIndices = pTriIndices;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            value5 = value3;
+            value5 = triIndices;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
         NiGeometryData_DeallocateColors(&VertColors);
@@ -259,12 +259,12 @@ struct Object
 
 unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, BSProceduralGeometry::Lightning::GenerationParams* arParam2)
 {
-	if (apThis->usSubdivisions == (unsigned short)arParam2->usSubdivisions)
+	if (apThis->usSubdivisions == arParam2->usSubdivisions)
 	{
-	if (apThis->usNumBranches == (unsigned short)arParam2->usNumBranches)
+	if (apThis->usNumBranches == arParam2->usNumBranches)
 	{
 	unsigned short v0 = arParam2->usNumBranchesVar;
-	if (apThis->usNumBranchesVar == (unsigned short)v0)
+	if (apThis->usNumBranchesVar == v0)
 	{
 	return 1;
 	}

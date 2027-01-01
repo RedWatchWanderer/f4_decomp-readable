@@ -6,14 +6,8 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 extern "C" __declspec(dllimport) void __stdcall
 InitializeCriticalSection(_RTL_CRITICAL_SECTION *);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 inline void *allocate(size_t size, unsigned align, bool aligned) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, align, aligned);
+  return MemoryManager::Instance().Allocate(size, align, aligned);
 }
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);

@@ -189,7 +189,7 @@ void hkbBehaviorGraph::computeTimestepForActiveNodes(float rootTimestep, float* 
 {
     hkArray<hkbNodeInfo*>& nodes = *m_activeNodes;
     const int n = nodes.getSize();
-    if ((float)rootTimestep == 0.0f)
+    if (rootTimestep == 0.0f)
     {
         hkString_memSet(nodeTimesteps, 0, n * 4);
         return;
@@ -206,8 +206,7 @@ void hkbBehaviorGraph::computeTimestepForActiveNodes(float rootTimestep, float* 
     {
         int32_t i = i32;
         hkbNodeInfo* info = nodeData[i];
-        float ts;
-        ts = 0.0f;
+        float ts = 0.0f;
         if (hkBool(info->m_flags.get() & 8))
         {
             ts = 0.0f;

@@ -91,9 +91,8 @@ void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, layout::BSPointerHandle_TESObjectREFR* arContainerRef)
 {
-    uint32_t l38;
     uint32_t v1 = arContainerRef->iBits;
-    l38 = v1;
+    uint32_t l38 = v1;
     DisableHeavyItemsFunc_FindEncumbrance(self, &l38);
 }
 }   // namespace ns_DisableHeavyItemsFunc_SetContainerRef
@@ -133,20 +132,20 @@ bool DisableHeavyItemsFunc::IsItemTooHeavy(const BGSInventoryItem& arItem, unsig
                                            bool abIsDestPlayer) const
 {
     float fDestCurrEncumbrance;
-    float fMaxEncumbrance;
+    float fDestMaxEncumbrance;
     if (abIsDestPlayer) {
         fDestCurrEncumbrance = fPlayerCurrEncumbrance;
-        fMaxEncumbrance = fPlayerMaxEncumbrance;
+        fDestMaxEncumbrance = fPlayerMaxEncumbrance;
     } else {
         fDestCurrEncumbrance = fContainerCurrEncumbrance;
-        fMaxEncumbrance = fContainerMaxEncumbrance;
+        fDestMaxEncumbrance = fContainerMaxEncumbrance;
     }
 
     const TESForm* pForm = (const TESForm*)arItem.pObject;
     float fobjWeight = TESWeightForm::GetFormWeight(pForm, arItem.GetInstanceData(auiStackID));
-    bool bTooHeavy = fobjWeight > 0.0f && (float)auiAmount * fobjWeight + fDestCurrEncumbrance > fMaxEncumbrance;
+    bool bTooHeavy = fobjWeight > 0.0f && (float)auiAmount * fobjWeight + fDestCurrEncumbrance > fDestMaxEncumbrance;
     if (bTooHeavy)
-        auiValidAmount = (unsigned int)((fMaxEncumbrance - fDestCurrEncumbrance) / fobjWeight);
+        auiValidAmount = (unsigned int)((fDestMaxEncumbrance - fDestCurrEncumbrance) / fobjWeight);
     else
         auiValidAmount = auiAmount;
     return bTooHeavy;
@@ -243,8 +242,8 @@ void ContainerMenuBase_dtor(__int64 obj)
         Interface3D_Renderer_Release(byName);
     }
     *(int *)&((fields::ContainerMenuBase *)obj)->hContainerRef_iBits = (unsigned int)BSUntypedPointerHandle_21_5_hNull;
-    __int64 value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value7, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
+    __int64 uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     Rumble_AutoRumblePause_dtor(obj + 1044);
     if (*(__int64 *)&((fields::ContainerMenuBase *)obj)->PartialContainerUpdateList_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 1016);
@@ -387,15 +386,13 @@ extern uint64_t IMenu_ShouldHandleEvent(uint64_t, uint64_t);
 
 uint8_t ContainerMenuBase_ShouldHandleEvent(int64_t self,int64_t *apEvent)
 {
-  int64_t *rightStick;
-  int64_t *value2;
   char value3;
 
   if ((*(char *)(self + 0x41d) != '\0') || (*(char *)(self + 0x41c) != '\0')) {
     return 0;
   }
-  rightStick = (int64_t *)UserEvents_QRightStick();
-  value2 = (int64_t *)(uint64_t)(&((InputEvent *)apEvent)->QUserEvent());
+  int64_t *rightStick = (int64_t *)UserEvents_QRightStick();
+  int64_t *value2 = (int64_t *)(uint64_t)(&((InputEvent *)apEvent)->QUserEvent());
   if ((*value2 == *rightStick) || (value3 = (char)(IMenu_ShouldHandleEvent((uint64_t)(self), (uint64_t)(apEvent))), value3 != '\0')) {
     return 1;
   }
@@ -519,15 +516,14 @@ void BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink(char*, char*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ContainerMenuBase_SetContainerRef(layout::ContainerMenuBase* self, layout::BSPointerHandle_TESObjectREFR* ahContainerRef)
 {
-    uint32_t value1 = ahContainerRef->iBits;
-    self->hContainerRef.iBits = value1;
+    uint32_t containerRefBits = ahContainerRef->iBits;
+    self->hContainerRef.iBits = containerRefBits;
     {
-        uint32_t out1 = value1;
+        uint32_t out1 = containerRefBits;
         DisableHeavyItemsFunc_FindEncumbrance((&self->DisableHeavyFunc), &out1);
     }
-    uint32_t value3 = self->hContainerRef.iBits;
     {
-        uint32_t out1 = value3;
+        uint32_t out1 = self->hContainerRef.iBits;
         InventoryUserUIInterface_SetInventoryRef((reinterpret_cast<char*>(&self->ContainerInv)), &out1);
     }
     BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink((reinterpret_cast<char*>(&self->ContainerInv)), (reinterpret_cast<char*>(self) + 0xE0));
@@ -540,11 +536,8 @@ void BSGFxShaderFXTarget_SetToHUDColor(BSGFxShaderFXTarget*, bool);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ContainerMenuBase_SetContainerMenuMode(layout::ContainerMenuBase* self, uint32_t aeMode)
 {
-    uint32_t value1 = aeMode - 1;
     self->eMode = aeMode;
-    BSGFxShaderFXTarget* value2 = self->pContainerList_mc._Myptr;
-    bool value3 = value1 <= 1;
-    BSGFxShaderFXTarget_SetToHUDColor(value2, value3);
+    BSGFxShaderFXTarget_SetToHUDColor(self->pContainerList_mc._Myptr, (aeMode - 1) <= 1);
 }
 
 // @f4 0x140b0ba00  game/interface/menus/ContainerMenuBase.cpp:1030
@@ -648,7 +641,7 @@ extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
 {
     void* result = InterfaceStrings_QExamineMenu();
     uint64_t value = *reinterpret_cast<uint64_t*>(result);
-    if (*reinterpret_cast<uint64_t*>(arg) == value && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
+    if (*reinterpret_cast<uint64_t*>(arg) == value && *(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
         uint8_t* obj = reinterpret_cast<uint8_t*>(self) - 0xE8;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, void*);
@@ -984,8 +977,8 @@ uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t self, uint64_t
     uint32_t result;
     const uint64_t pname1 = BGSInventoryItem_GetDisplayFullName_uint(apItem1, static_cast<uint32_t>(auiStackID1));
     const uint64_t pname2 = BGSInventoryItem_GetDisplayFullName_uint(apItem2, static_cast<uint32_t>(auiStackID2));
-    if (!(pname1 == 0)) {
-        if (!(pname2 == 0)) {
+    if (pname1 != 0) {
+        if (pname2 != 0) {
             result = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname1), reinterpret_cast<const char*>(pname2), static_cast<size_t>(0x104)));
         } else {
             result = (static_cast<uint32_t>(pname2) | 0xffffffffu);
@@ -1041,7 +1034,7 @@ int ContainerMenuBase_lambda_0a5a10cb_operator_call(void* apArg1, void* apItem1,
         unsigned int count1 = pstack1->uiCount;
         if (count2 > count1)
         {
-            iretVal = iretVal + 1;
+            ++iretVal;
         }
         else
         {
@@ -1597,10 +1590,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ContainerMenuBase_lambda_d2e32f9e_operator_call()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    char* result2 = BGSInventoryInterface_GetObjectA(value1);
-    bool value3 = result2 == 0;
-    return value3;
+    char* result2 = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface);
+    return result2 == 0;
 }
 }   // namespace ns_ContainerMenuBase_lambda_d2e32f9e_operator_call
 
@@ -2761,17 +2752,11 @@ struct BSGFxShaderFXTarget {
 };
 
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_20(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
@@ -2836,17 +2821,11 @@ struct BSGFxShaderFXTarget {
 };
 
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_27(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
@@ -2875,17 +2854,11 @@ struct BSGFxShaderFXTarget {
 };
 
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_30(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
@@ -2950,17 +2923,11 @@ struct BSGFxShaderFXTarget {
 };
 
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_60(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
@@ -3007,19 +2974,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_22(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_22
@@ -3141,11 +3101,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 
 // @f4 0x140b10420
 namespace ns_BSTEventSink_InvInterfaceStateChangeEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct InvInterfaceStateChangeEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -3163,10 +3118,7 @@ void* ScalarDeletingDestructor(BSTEventSink<InvInterfaceStateChangeEvent>* objec
 {
     object->BSTEventSink<InvInterfaceStateChangeEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3197,10 +3149,6 @@ void *ContainerMenuBase::ContainerMenuBase_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x140b104b0
 namespace ns_ContainerMenuBase_FXQuantityMenu_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Memberb0
 {
 	char data[0xb0];
@@ -3233,9 +3181,7 @@ FXQuantityMenu* ContainerMenuBase_FXQuantityMenu_scalar_deleting_dtor(FXQuantity
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -3289,7 +3235,7 @@ void* UserEvents_QRightStick()
 {
     if ((UserEvents_QRightStick_local_static_guard & 1) == 0)
     {
-        UserEvents_QRightStick_local_static_guard = UserEvents_QRightStick_local_static_guard | 1;
+        UserEvents_QRightStick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRightStick_RightStickStr, "RightStick");
         atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
     }

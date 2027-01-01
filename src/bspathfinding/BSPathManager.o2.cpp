@@ -27,6 +27,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 class BSPathingRequest;
 
@@ -42,10 +43,6 @@ struct PathManagerMessage
 
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* PathingTaskData_dtor(void*);
 
 void* PathManagerMessage_ctor(PathManagerMessage* apArg1)
@@ -60,11 +57,7 @@ void* PathManagerMessage_ctor(PathManagerMessage* apArg1)
         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
             PathingTaskData_dtor(value);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
         value5 = value;
     }
@@ -519,7 +512,6 @@ void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
 void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop(void)
 {
     BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop
 
@@ -636,7 +628,6 @@ void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
 void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push(void)
 {
     BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push
 
@@ -696,28 +687,18 @@ template void BSTDefaultScatterTable<BSPathingRequest*, BSTSmartPointer<PathingT
 
 // @f4 0x1424abb20  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release {
-class MemoryManager;
-
 struct PathingTaskData {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void PathingTaskData_dtor(PathingTaskData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(PathingTaskData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         PathingTaskData_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release
@@ -785,70 +766,14 @@ class BSPathingRequest;
 template bool BSTDefaultScatterTable<BSPathingRequest*, BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>>::TableKernel::Remove(BSTDefaultScatterTable<BSPathingRequest*, BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSPathingRequest* const&);
 
 // @f4 0x1424abc90  bscore/BSTObjectArena.h:105
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
+template void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1424abd10  bscore/BSTScatterTable.h:1159
 class BSPathingRequest;
 template bool BSTDefaultScatterTable<BSPathingRequest*, BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>>::TableBase::RemoveImpl(BSPathingRequest* const&);
 
 // @f4 0x1424abd60  bscore/BSTObjectArena.h:72
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_Reserve_PathingTaskData(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
+template void* BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1424abdf0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize {
@@ -907,10 +832,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 void BSPathManager::SetUpdateTime(float afTime)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	UpdateTimer_iStartTime = v0;
+	UpdateTimer_iStartTime = timer;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afTime);
-	float v2 = BSPrecisionTimer_fFrequencyMS * afTime;
 	UpdateTimer_iTargetTime = v1;
 }
 
@@ -1016,11 +939,11 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(BSTCommonStatic
         }
         if (pmessage->m_pObject != 0)
         {
-            NiRefObject* value9 = pmessage->m_pObject;
+            NiRefObject* oldMessage = pmessage->m_pObject;
             long count0 = _InterlockedDecrement((long*)&pmessage->m_pObject->m_uiRefCount);
             if (count0 == 0)
             {
-                value9->DeleteThis();
+                oldMessage->DeleteThis();
             }
         }
         BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->pLLQueue + 0x1a00, pmessage);
@@ -1041,11 +964,11 @@ struct BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256 {
 
 extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256* self, layout::NiPointer_NiAVObject* aMessage)
 {
-    layout::NiPointer_NiAVObject* rax = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->pLLQueue) + 0x1a00);
-    layout::NiPointer_NiAVObject* rdx = rax;
-    bool bresult = (rax != nullptr);
+    layout::NiPointer_NiAVObject* pmessage = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->pLLQueue) + 0x1a00);
+    layout::NiPointer_NiAVObject* rdx = pmessage;
+    bool bresult = (pmessage != nullptr);
     if (bresult) {
-        if (rax != nullptr) {
+        if (pmessage != nullptr) {
             void* val = aMessage->m_pObject;
             rdx->m_pObject = reinterpret_cast<NiAVObject*>(val);
             void* val2 = aMessage->m_pObject;

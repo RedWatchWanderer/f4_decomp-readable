@@ -1240,8 +1240,8 @@ int64_t TESDataHandler_GetCellFromCellCoord(uint64_t self,int aiX,int aiY,int64_
     if (value1 != 0) {
       return value1;
     }
-    if ((TESDataHandler_bSaveLoad == '\0') && (abCreateCell != '\0')) {
-      value1 = TESDataHandler_NewCell((uint64_t)(self),(uint64_t)(""),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
+    if ((TESDataHandler_bSaveLoad == '\0') && abCreateCell) {
+      value1 = TESDataHandler_NewCell(self,(uint64_t)(""),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
       return value1;
     }
   }
@@ -1824,37 +1824,21 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateHazardAtLocation(TESBoundOb
 // @f4 0x140115390  shared/fileio/TESDataHandler.cpp:3533
 namespace ns_TESDataHandler_GetListFile {
 int64_t TESDataHandler_GetListFile(int64_t self,int64_t pname)
-
 {
-
-  int64_t *value1;
-
   int64_t value2;
-
   int value3;
-
-  value1 = (int64_t *)(self + 0xfb0);
+  int64_t *value1 = (int64_t *)(self + 0xfb0);
 
   if (pname != 0) {
-
-    for (; (value1 != (int64_t *)0x0 && (value2 = *value1, value2 != 0));
-
+    for (; (value1 != nullptr && (value2 = *value1, value2 != 0));
         value1 = (int64_t *)value1[1]) {
-
       value3 = _stricmp((const char*)(pname), (const char*)(value2 + 0x70));
-
       if (value3 == 0) {
-
         return value2;
-
       }
-
     }
-
   }
-
   return 0;
-
 }
 }   // namespace ns_TESDataHandler_GetListFile
 
@@ -2786,7 +2770,6 @@ extern "C" void TESDataHandler_CloseAllTES(TESDataHandler* self, bool abForceClo
 
 // @f4 0x140118750  shared/fileio/TESDataHandler.cpp:6904
 namespace ns_TESDataHandler_ConstructObjectList {
-
 struct TESFile {
     char pad_0000[0x29C];
     FORM m_currentform;             // 29C  src: CommonLibF4
@@ -2900,7 +2883,6 @@ extern void TESFile_CloseTES(TESFile* pFile, bool abForceClose);
 // TESDataHandler::ConstructObjectList  src: PDB 1.10.155
 unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExistingForms)
 {
-    unsigned __int8 ucOk;        // 1 when every record was handled  src: PDB 1.10.155
     bool abAdvanceForm;          // skip this record's payload and step on  src: PDB 1.10.155
     bool bcontinue;             // false ends the loop  src: PDB 1.10.155
     unsigned int ioffset;        // current record's form ID  src: PDB 1.10.155
@@ -2912,7 +2894,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
 
     TESFile_OpenTES(pFile, NiFile::READ_ONLY, false);
     LoadInStartsEnabledQuestsForFile(pFile);
-    ucOk = 1;
+    unsigned __int8 ucOk = 1;
     pLastLoadedCell = nullptr;
     pLastLoadedWorld = nullptr;
     if ( TESFile_QDelocalized(pFile) )
@@ -3235,8 +3217,8 @@ unsigned __int64 TESDataHandler_GetModFileSize(TESDataHandler *plugins, const ch
         BSSystemFile_dtor(&file);
     }
     totalSize += archiveSize;
-    TESFile *plugin = TESDataHandler_GetListFile(plugins, apPluginName);
-    return plugin ? totalSize + plugin->m_filesize : totalSize;
+    TESFile *pfile = TESDataHandler_GetListFile(plugins, apPluginName);
+    return pfile ? totalSize + pfile->m_filesize : totalSize;
 }
 }   // namespace ns_TESDataHandler_GetModFileSize
 
@@ -4585,16 +4567,16 @@ unsigned char TESForm_IsUnloadedFormID(unsigned int);
 
 unsigned char TESDataHandler_IsFormIDInUse(void*, unsigned int aiFormID)
 {
-	unsigned __int64 formByNumericID = TESForm_GetFormByNumericID((unsigned int)aiFormID);
+	unsigned __int64 formByNumericID = TESForm_GetFormByNumericID(aiFormID);
 	if (!formByNumericID)
 	{
-	unsigned char formIDInUse = BGSSaveLoadGame_IsFormIDInUse(pSaveLoadGame, (unsigned int)aiFormID);
-	if (!(unsigned char)formIDInUse)
+	unsigned char formIDInUse = BGSSaveLoadGame_IsFormIDInUse(pSaveLoadGame, aiFormID);
+	if (!formIDInUse)
 	{
-	unsigned char unloadedFormID = TESForm_IsUnloadedFormID((unsigned int)aiFormID);
-	if (!(unsigned char)unloadedFormID)
+	unsigned char unloadedFormID = TESForm_IsUnloadedFormID(aiFormID);
+	if (!unloadedFormID)
 	{
-	return (unsigned char)unloadedFormID;
+	return unloadedFormID;
 	}
 	}
 	}
@@ -4981,12 +4963,9 @@ uint64_t TESDataHandler_ConstructObjectList(TESDataHandler*, uint64_t, uint32_t)
 
 uint32_t TESDataHandler_lambda_e042c936_operator_call(lambda_e042c936* self, uint64_t apFile)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->initialload);
-    TESDataHandler* value2 = self->__this;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
-    TESDataHandler_ConstructObjectList(value2, apFile, static_cast<uint32_t>(value3));
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->initialload);
-    *reinterpret_cast<uint8_t*>(value5) = 0;
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self->initialload);
+    TESDataHandler_ConstructObjectList(self->__this, apFile, static_cast<uint32_t>(value3));
+    *reinterpret_cast<uint8_t*>(self->initialload) = 0;
     return 1;
 }
 }   // namespace ns_TESDataHandler_lambda_e042c936_operator_call
@@ -5285,8 +5264,7 @@ uint32_t TESDataHandler_lambda_b0b98d44_operator_call(uint64_t self, TESForm* ap
     if (apRace == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = apRace->cFormType;
-    if (value1 != 0x11) {
+    if (apRace->cFormType != 0x11) {
         return BSContainer::Continue;
     }
     TESRace_InitializeRootBehaviorGraphNames(reinterpret_cast<uint64_t>(apRace));
@@ -5411,9 +5389,7 @@ extern layout::TES* tes;
 
 uint32_t TESDataHandler_lambda_48af346b_helper_func_cdecl(uint64_t arCell)
 {
-    layout::TES* value1 = tes;
-    NiNode* value2 = value1->pObjRoot;
-    TESObjectCELL_AttachToWorld(arCell, value2);
+    TESObjectCELL_AttachToWorld(arCell, tes->pObjRoot);
     TESObjectCELL_AttachModels(arCell, 1);
     return BSContainer::Continue;
 }
@@ -6995,35 +6971,33 @@ void TESObjectCELL_AttachModels(uint64_t, uint8_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
-  uint32_t iDimension2;
+  int64_t pcell;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_AttachToWorld((uint64_t)(value1),(uint64_t)(*(uint64_t *)(tes + 0x20)));
-            TESObjectCELL_AttachModels((uint64_t)(value1),(uint8_t)(1));
+            TESObjectCELL_AttachToWorld((uint64_t)(pcell),*(uint64_t *)(tes + 0x20));
+            TESObjectCELL_AttachModels((uint64_t)(pcell),(uint8_t)(1));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;
@@ -7041,37 +7015,35 @@ void TESObjectCELL_Clear3D(uint64_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_75764778(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
-  uint32_t iDimension2;
+  int64_t pcell;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_Detach((uint64_t)(value1),(uint8_t)(1),(uint64_t)(0));
-            TESObjectCELL_ClearWaterObjects((uint64_t)(value1));
-            TESObjectCELL_ClearReference3D((uint64_t)(value1));
-            TESObjectCELL_Clear3D((uint64_t)(value1));
+            TESObjectCELL_Detach((uint64_t)(pcell),(uint8_t)(1),(uint64_t)(0));
+            TESObjectCELL_ClearWaterObjects((uint64_t)(pcell));
+            TESObjectCELL_ClearReference3D((uint64_t)(pcell));
+            TESObjectCELL_Clear3D((uint64_t)(pcell));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;
@@ -7089,37 +7061,35 @@ void TESObjectCELL_Clear3D(uint64_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_dbd4a933(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
-  uint32_t iDimension2;
+  int64_t pcell;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_Detach((uint64_t)(value1),(uint8_t)(1),(uint64_t)(0));
-            TESObjectCELL_ClearWaterObjects((uint64_t)(value1));
-            TESObjectCELL_ClearReference3D((uint64_t)(value1));
-            TESObjectCELL_Clear3D((uint64_t)(value1));
+            TESObjectCELL_Detach((uint64_t)(pcell),(uint8_t)(1),(uint64_t)(0));
+            TESObjectCELL_ClearWaterObjects((uint64_t)(pcell));
+            TESObjectCELL_ClearReference3D((uint64_t)(pcell));
+            TESObjectCELL_Clear3D((uint64_t)(pcell));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;
@@ -8404,7 +8374,7 @@ struct DoorLambda
                 rbFound = pTeleport->DoorTeleportData_GetTeleportCell() && pTeleport->DoorTeleportData_GetTeleportCell()->IsAttached();
             }
         }
-        return rbFound == false ? BSContainer::Continue : BSContainer::Stop;
+        return !rbFound ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -10094,7 +10064,7 @@ LocalProjectileLaunchData::LocalProjectileLaunchData()
     pShooterCombatController = 0;
     BGSObjectInstance_ctor_TESForm(&FromWeapon, 0, 0);
     pFromAmmo = 0;
-    EquipIndex.unk00 = (uint32_t)0xffffffff;
+    EquipIndex.unk00 = 0xffffffff;
     fZAngle = 0.0f;
     fXAngle = 0.0f;
     fYAngle = 0.0f;
@@ -10107,7 +10077,7 @@ LocalProjectileLaunchData::LocalProjectileLaunchData()
     fPower = 1.0f;
     fScale = 1.0f;
     fConeOfFireRadiusMult = 1.0f;
-    eTargetLimb.unk00 = (uint32_t)0xffffffff;
+    eTargetLimb.unk00 = 0xffffffff;
     bAlwaysHit = false;
     bNoDamageOutsideCombat = false;
     bAutoAim = false;
@@ -13603,7 +13573,7 @@ void InitJL_DoCopyPhasesAndActions(void*)
     BGSScene** end = nullptr;
     if (list->count) {
         end = list->items;
-        end = end + list->count;
+        end += list->count;
     }
     for (; cur != end; cur++) {
         if (*cur != nullptr) {
@@ -13731,7 +13701,6 @@ void ActorValue_InitializeActorValues();
 void InitJL_DoInitAV(void)
 {
     ActorValue_InitializeActorValues();
-    return;
 }
 }   // namespace ns_InitJL_DoInitAV
 
@@ -13885,17 +13854,16 @@ void InitJL_DoIntInit(void*)
     int count = rcellsA->mf6a;
     if (count != 0)
     {
-        Object2* value4 = rcellsA;
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)count;
         do
         {
-            if ((*(void**)((uint8_t*)value4->mf60 + cur)) != 0)
+            if ((*(void**)((uint8_t*)rcellsA->mf60 + cur)) != 0)
             {
-                TESObjectCELL_InitItem((*(void**)((uint8_t*)value4->mf60 + cur)), &lfb);
+                TESObjectCELL_InitItem((*(void**)((uint8_t*)rcellsA->mf60 + cur)), &lfb);
             }
-            cur = cur + 8;
-            cur2 = cur2 - 1;
+            cur += 8;
+            --cur2;
         } while ((cur2) != 0);
     }
     ScrapHeap_Deallocate(lfb.Buffer_pScrapHeap, lfb.Buffer_pBuffer);

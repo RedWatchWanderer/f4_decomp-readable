@@ -433,22 +433,20 @@ void BarterMenu::ClearTradingData()
     InventoryUserUIInterface_ClearEntries(self->PlayerTentativeInv);
     InventoryUserUIInterface_QueueListUpdate(self->PlayerInv);
     InventoryUserUIInterface_QueueListUpdate(self->listB);
-    *(unsigned char*)InventoryUpdateData_bSuppressInventoryUpdateMessages = 0;
+    *InventoryUpdateData_bSuppressInventoryUpdateMessages = 0;
 
     Message* first = NewMessage();
     int firstType = *(int*)hPlayer;
     Message* toDestroy;
     {   // Q14: address-taken locals live in a block that ends before the final call
-        Message* pinvDataContainer;
-        Message* pinvDataPlayer;
-        pinvDataPlayer = first;
+        Message* pinvDataPlayer = first;
         first->type = firstType;
         __int64 queue = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), UIMT_INVENTORY_UPDATE, &pinvDataPlayer);
 
         Message* second = NewMessage();
         int secondType = self->hContainerRef;
-        pinvDataContainer = second;
+        Message* pinvDataContainer = second;
         second->type = secondType;
         queue = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), UIMT_INVENTORY_UPDATE, &pinvDataContainer);
@@ -1775,8 +1773,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t self, uint64_t arEntry, uint64_t arbRemove, uint64_t arg4)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem(value1, arEntry, arbRemove, arg4);
+    const uint64_t inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem(inventoryInterface, arEntry, arbRemove, arg4);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (callResult1 != value3) {
         return BSContainer::Continue;
@@ -1827,44 +1825,44 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
     __int64 v1062;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1004 = (__int64)((__int64)(self));
-    v1005 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface));
-    v1006 = (__int64)((__int64)(arEntry));
-    requestInventoryItem = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1005), (__int64)((__int64)(arEntry)), (__int64)((__int64)(a2)));
-    v1020 = (__int64)(*(__int64*)((char*)(v1004)));
-    v1021 = (unsigned int)((unsigned int)0);
-    if (requestInventoryItem == (__int64)*(__int64*)((char*)(v1020))) {
-        v1022 = (__int64)(*(__int64*)((char*)(v1004) + 8));
-        v1023 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface));
-        v1024 = (__int64)(v1006);
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1022);
-        v1025 = (__int64)(*(__int64*)((char*)(v1004) + 16));
-        *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1006);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
-        requestInventoryItem2 = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1023), (__int64)(v1024), (__int64)(v1020));
+    v1004 = self;
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+    v1006 = arEntry;
+    requestInventoryItem = BGSInventoryInterface_RequestInventoryItem(v1005, arEntry, a2);
+    v1020 = *(__int64*)((char*)(v1004));
+    v1021 = (unsigned int)0;
+    if (requestInventoryItem == *(__int64*)((char*)(v1020))) {
+        v1022 = *(__int64*)((char*)(v1004) + 8);
+        v1023 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+        v1024 = v1006;
+        *(__int64*)((char*)((__int64)&lframe)) = v1022;
+        v1025 = *(__int64*)((char*)(v1004) + 16);
+        *(__int64*)((char*)((__int64)&lframe) + 16) = v1006;
+        *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
+        requestInventoryItem2 = BGSInventoryInterface_RequestInventoryItem(v1023, v1024, v1020);
         if (requestInventoryItem2 != (__int64)0) {
-            v1039 = (__int64)((__int64)&v_lh0);
-            v1040 = (__int64)((__int64)&lframe + (__int64)24);
+            v1039 = (__int64)&v_lh0;
+            v1040 = (__int64)&lframe + (__int64)24;
             v_lh0 = (int)(v1021);
-            *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1039);
-            v1041 = (__int64)((__int64)&v_lh1);
+            *(__int64*)((char*)((__int64)&lframe) + 32) = v1039;
+            v1041 = (__int64)&v_lh1;
             v_lh1 = (int)(v1021);
-            *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1041);
-            v1042 = (__int64)((__int64)&lframe);
-            *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1006);
-            *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)(v1042);
-            v1043 = (__int64)(requestInventoryItem2);
-            BGSInventoryItem_ForEachStack_lambda_6847ba7c((__int64)(v1043), (__int64)(v1040));
+            *(__int64*)((char*)((__int64)&lframe) + 40) = v1041;
+            v1042 = (__int64)&lframe;
+            *(__int64*)((char*)((__int64)&lframe) + 24) = v1006;
+            *(__int64*)((char*)((__int64)&lframe) + 48) = v1042;
+            v1043 = requestInventoryItem2;
+            BGSInventoryItem_ForEachStack_lambda_6847ba7c(v1043, v1040);
         }
     }
-    v1057 = (__int64)(*(__int64*)((char*)(v1004) + 16));
-    v1058 = (__int64)((__int64)&v_l8);
-    v1059 = (__int64)(*(__int64*)((char*)(v1058) + 40));
-    v1060 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1057)) == (unsigned char)(v1021));
-    v1061 = (unsigned int)(v1060);
-    v1062 = (__int64)(*(__int64*)((char*)(v1058) + 32));
-    v_w_rsp = (__int64)(v1058);
-    return (int)((int)(v1061));
+    v1057 = *(__int64*)((char*)(v1004) + 16);
+    v1058 = (__int64)&v_l8;
+    v1059 = *(__int64*)((char*)(v1058) + 40);
+    v1060 = (unsigned char)(*(unsigned char*)((char*)(v1057)) == (unsigned char)(v1021));
+    v1061 = v1060;
+    v1062 = *(__int64*)((char*)(v1058) + 32);
+    v_w_rsp = v1058;
+    return (int)(v1061);
 }
 }   // namespace ns_BarterMenu_lambda_86793691_operator_call
 
@@ -2650,10 +2648,9 @@ struct Type3_8
 unsigned int BarterMenu_lambda_90691672_operator_call(Object* apThis, void*, unsigned int aStackID)
 {
 	Type2_0* v0 = apThis->pbarterData->p0;
-	unsigned int partialQuantity;
-	partialQuantity = 0;
-	Get(apThis->pbarterData->p0->k0, (unsigned int)aStackID, partialQuantity);
-	apThis->barterQuantity->u0 = apThis->barterQuantity->u0 + partialQuantity;
+	unsigned int partialQuantity = 0;
+	Get(apThis->pbarterData->p0->k0, aStackID, partialQuantity);
+	apThis->barterQuantity->u0 += partialQuantity;
 	return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_90691672_operator_call
@@ -2750,10 +2747,9 @@ struct Type3_8
 unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, unsigned int aStackID)
 {
 	Type2_0* v0 = apThis->pbarterData->p0;
-	unsigned int partialQuantity;
-	partialQuantity = 0;
-	Get(apThis->pbarterData->p0->k0, (unsigned int)aStackID, partialQuantity);
-	apThis->barterQuantity->u0 = apThis->barterQuantity->u0 + partialQuantity;
+	unsigned int partialQuantity = 0;
+	Get(apThis->pbarterData->p0->k0, aStackID, partialQuantity);
+	apThis->barterQuantity->u0 += partialQuantity;
 	return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_5ead4c7d_operator_call
@@ -6648,9 +6644,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 void nsBarterMenu_HideMenuCallback_operator_call(HideMenuCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+        char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         char* result2 = InterfaceStrings_QBarterMenu();
-        UIMessageQueue_AddMessage(value1, result2, UIMT_HIDE);
+        UIMessageQueue_AddMessage(uiMessageQueue, result2, UIMT_HIDE);
     }
     BarterMenu* value4 = arg0->pThisMenu;
     ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value4), 0);
@@ -7573,9 +7569,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -7664,10 +7660,10 @@ void Scaleform_GFx_Value_Invoke_BarterMenu(char* self, char* name, char* presult
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
     char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    char* value3 = *reinterpret_cast<char**>(self);
+    char* objectInterface = *reinterpret_cast<char**>(self);
     uint32_t value4 = value1 & 0x8f;
     bool value5 = value4 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value2, presult, name, 0, 0, value5);
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu
 
@@ -7755,7 +7751,7 @@ void* UserEvents_QCancel()
 {
     if ((UserEvents_QCancel_local_static_guard & 1) == 0)
     {
-        UserEvents_QCancel_local_static_guard = UserEvents_QCancel_local_static_guard | 1;
+        UserEvents_QCancel_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
@@ -7775,7 +7771,7 @@ void* UserEvents_QL3()
 {
     if ((UserEvents_QL3_local_static_guard & 1) == 0)
     {
-        UserEvents_QL3_local_static_guard = UserEvents_QL3_local_static_guard | 1;
+        UserEvents_QL3_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QL3_L3Str, "L3");
         atexit_atonexit(atexit_UserEvents_QL3_L3Str);
     }
@@ -7795,7 +7791,7 @@ void* UserEvents_QR3()
 {
     if ((UserEvents_QR3_local_static_guard & 1) == 0)
     {
-        UserEvents_QR3_local_static_guard = UserEvents_QR3_local_static_guard | 1;
+        UserEvents_QR3_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QR3_R3Str, "R3");
         atexit_atonexit(atexit_UserEvents_QR3_R3Str);
     }
@@ -7815,7 +7811,7 @@ void* UserEvents_QRShoulder()
 {
     if ((UserEvents_QRShoulder_local_static_guard & 1) == 0)
     {
-        UserEvents_QRShoulder_local_static_guard = UserEvents_QRShoulder_local_static_guard | 1;
+        UserEvents_QRShoulder_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRShoulder_RShoulderStr, "RShoulder");
         atexit_atonexit(atexit_UserEvents_QRShoulder_RShoulderStr);
     }
@@ -7835,7 +7831,7 @@ void* UserEvents_QXButton()
 {
     if ((UserEvents_QXButton_local_static_guard & 1) == 0)
     {
-        UserEvents_QXButton_local_static_guard = UserEvents_QXButton_local_static_guard | 1;
+        UserEvents_QXButton_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QXButton_XButtonStr, "XButton");
         atexit_atonexit(atexit_UserEvents_QXButton_XButtonStr);
     }
@@ -7855,7 +7851,7 @@ void* UserEvents_QYButton()
 {
     if ((UserEvents_QYButton_local_static_guard & 1) == 0)
     {
-        UserEvents_QYButton_local_static_guard = UserEvents_QYButton_local_static_guard | 1;
+        UserEvents_QYButton_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QYButton_YButtonStr, "YButton");
         atexit_atonexit(atexit_UserEvents_QYButton_YButtonStr);
     }

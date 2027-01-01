@@ -230,7 +230,6 @@ namespace ns_Scaleform_Render_GlyphCache_addShapeAutoFit {
 // src: PC_PDB_2019 0x1424376b0
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 typedef short SInt16;
 typedef unsigned char UByte;
@@ -374,8 +373,7 @@ public:
     }
     void SnapVertex(VertexType& v)
     {
-        int i;
-        i = v.y - MinY;
+        int i = v.y - MinY;
         if(i >= 0 && i < (int)LerpRampY.GetSize())
         {
             v.y = LerpRampY[i] + MinY;
@@ -525,7 +523,6 @@ void GlyphCache::addShapeAutoFit(const ShapeDataInterface* shape, unsigned nomHe
     }
     Fitter.Clear();
 }
-
 }}
 }   // namespace ns_Scaleform_Render_GlyphCache_addShapeAutoFit
 

@@ -88,10 +88,6 @@ ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm()
 
 // @f4 0x140396840  shared/tesforms/world/ImageSpaceModifierInstance.cpp:128
 namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier {
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
@@ -100,9 +96,7 @@ public:
     ~MemoryContext() { etMemContextS = previous; }
 };
 static inline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {
@@ -153,10 +147,6 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(
 
 // @f4 0x140396a70  shared/tesforms/world/ImageSpaceModifierInstance.cpp:178
 namespace ns_ImageSpaceModifierInstanceForm_TriggerIfNotActive {
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
@@ -165,9 +155,7 @@ public:
     ~MemoryContext() { etMemContextS = previous; }
 };
 static __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm;
@@ -389,8 +377,8 @@ ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB(float afStrength, NiA
 
 // @f4 0x140397b70  shared/tesforms/world/ImageSpaceModifierInstance.cpp:576
 namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
+struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
+inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
 extern __declspec(thread) unsigned etMemContextS;struct MemoryContext{unsigned old;MemoryContext(unsigned n):old(etMemContextS){etMemContextS=n;}~MemoryContext(){etMemContextS=old;}};
 class NiPoint2{public:float x,y;NiPoint2():x(0),y(0){}};class ImageSpaceModifierInstanceRB{public:virtual void Delete(unsigned);virtual void Release();long m_uiRefCount;unsigned unk0c;unsigned long long unk10;unsigned long long spTarget;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;
 ImageSpaceModifierInstanceRB(float,NiAVObject*,float,float,float,float,float,const NiPoint2&);static void* operator new(size_t n){return Allocate(n);}static ImageSpaceModifierInstanceRB* Trigger(float,float,float,float,float,NiAVObject*,float);

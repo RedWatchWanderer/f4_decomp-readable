@@ -81,7 +81,7 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_SGMLElementDesc(Cls* arr, void* 
             void* elem = reinterpret_cast<void*>(reinterpret_cast<intptr_t>(arr->data) + (reinterpret_cast<intptr_t>(mid) << 4));
             if (compare(elem, val) != 0) {
                 start = reinterpret_cast<void*>(reinterpret_cast<intptr_t>(mid) + 1);
-                count = count + (-1 - half);
+                count += (-1 - half);
             } else {
                 count = half;
             }
@@ -2214,7 +2214,7 @@ bool Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement::Scaleform_
             }
             if (c->pNextChar < c->pEnd) {
                 c->CurChar = *c->pNextChar;
-                c->pNextChar = c->pNextChar + 1;
+                ++c->pNextChar;
             }
             return true;
         }
@@ -3101,10 +3101,10 @@ uint64_t Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(uint64_t, uint6
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(newSize >= value1)) {
+    const uint64_t oldSize = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= oldSize)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(((newSize << 6) + value2), (value1 - newSize));
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(((newSize << 6) + value2), (oldSize - newSize));
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(newSize >= (value4 >> 1))) {
             Scaleform_ArrayDataBase_Reserve_StyledText(self, pheapAddr, newSize);
@@ -3121,7 +3121,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, u
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
-    return;
 }
 
 // @f4 0x1423e5300  Scaleform/kernel/SF_Std.h:397

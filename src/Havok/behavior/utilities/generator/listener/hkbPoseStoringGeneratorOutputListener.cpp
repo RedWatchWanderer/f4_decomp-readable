@@ -209,13 +209,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_hkbNode_int_hkContainerHeapAllocator_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

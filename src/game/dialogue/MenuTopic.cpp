@@ -217,8 +217,6 @@ struct Type
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern void* MenuTopicManager_vftable_MenuOpenCloseEvent[];
 extern void* MenuTopicManager_vftable_PositionPlayerEvent[];
@@ -227,7 +225,6 @@ extern void* BSTEventSink_MenuOpenCloseEvent_vftable[];
 void MenuTopicManager_ClearData();
 void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void*, MenuTopicManager*);
 unsigned int BSInputEnableLayer_DecRef(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void MenuTopicManager_dtor(MenuTopicManager* apThis)
 {
@@ -239,13 +236,9 @@ void MenuTopicManager_dtor(MenuTopicManager* apThis)
 	if (u202)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
+	MemoryManager::Instance().Deallocate((void*)u202, false);
 	}
 	}
 	apThis->pVtable8 = BSTEventSink_PositionPlayerEvent_vftable;
@@ -390,12 +383,11 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
 {
     MenuTopicTarget* pspeaker = nullptr;
     MenuTopicTarget* temp = nullptr;
-    bool isTarget;
 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hSpeaker_iBits, &temp);
     if (temp != nullptr && temp->unk1a == 0x41)
         pspeaker = temp;
-    isTarget = pspeaker != nullptr;
+    bool isTarget = pspeaker != nullptr;
     if (temp != nullptr)
     {
         MenuTopicRefCounted* ref = &temp->ref;
@@ -455,8 +447,6 @@ extern "C" int MenuTopicManager_ProcessEvent_PositionPlayerEvent(MenuTopicManage
 
 // @f4 0x140ca2880  game/dialogue/MenuTopic.cpp:76
 namespace ns_MenuTopicManager_ClearData {
-extern unsigned char MemoryManager_Instance_cbuffer[];              // MemoryManager::Instance cbuffer  // src: PDB 1.10.155
-extern unsigned MemoryManager_Instance_uiinitFence;                     // MemoryManager::Instance uiinitFence  // src: PDB 1.10.155
 extern unsigned char bSkipVoiceAdvance;                // bSkipVoiceAdvance  // src: PDB 1.10.155
 extern "C" __declspec(thread) int etMemContextS;   // thread-local load marker
 
@@ -527,8 +517,6 @@ private:
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle* apHandle, BSPointerHandleSmartPointer* apOut);  // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer  // src: PDB 1.10.155
 int BSInputEnableLayer_DecRef(BSInputEnableLayer* apLayer);                                     // BSInputEnableLayer::DecRef  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* apBuffer, unsigned int* apFence);                          // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* apBuffer, void* apMemory, bool abArg);                     // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // Saves and restores the thread-local load marker.
 struct AllocationTagScope
@@ -552,9 +540,7 @@ void MenuTopicManager::ClearData()
         pInputLayer = nullptr;
         if (BSInputEnableLayer_DecRef(pLayer) == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pLayer, false);
+            MemoryManager::Instance().Deallocate(pLayer, false);
         }
     }
 
@@ -833,34 +819,34 @@ unsigned char MenuTopicManager_IsCraftingMenuOpen()
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 workshopMenu = InterfaceStrings_QWorkshopMenu();
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
 	unsigned char bSFixedString2 = UI_GetMenuOpen_BSFixedString(v1, cookingMenu);
-	if (!(unsigned char)bSFixedString2)
+	if (!bSFixedString2)
 	{
 	unsigned __int64 v2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 craftingMenu = InterfaceStrings_QCraftingMenu();
 	unsigned char bSFixedString3 = UI_GetMenuOpen_BSFixedString(v2, craftingMenu);
-	if (!(unsigned char)bSFixedString3)
+	if (!bSFixedString3)
 	{
 	unsigned __int64 v3 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
 	unsigned char bSFixedString4 = UI_GetMenuOpen_BSFixedString(v3, examineMenu);
-	if (!(unsigned char)bSFixedString4)
+	if (!bSFixedString4)
 	{
 	unsigned __int64 v4 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 powerArmorModMenu = InterfaceStrings_QPowerArmorModMenu();
 	unsigned char bSFixedString5 = UI_GetMenuOpen_BSFixedString(v4, powerArmorModMenu);
-	if (!(unsigned char)bSFixedString5)
+	if (!bSFixedString5)
 	{
 	unsigned __int64 v5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 caravanMenu = InterfaceStrings_QWorkshop_CaravanMenu();
 	unsigned char bSFixedString6 = UI_GetMenuOpen_BSFixedString(v5, caravanMenu);
-	if (!(unsigned char)bSFixedString6)
+	if (!bSFixedString6)
 	{
-	return (unsigned char)bSFixedString6;
+	return bSFixedString6;
 	}
 	}
 	}
@@ -907,8 +893,7 @@ extern float appTimer_fDelta;
 
 void MenuTopicManager::UpdateOutofDialogueMenuTimer()
 {
-	float v0 = fNotInMenuTimer - appTimer_fDelta;
-	fNotInMenuTimer = v0;
+	fNotInMenuTimer = fNotInMenuTimer - appTimer_fDelta;
 }
 
 // @f4 0x140ca30f0  game/dialogue/MenuTopic.cpp:336
@@ -956,13 +941,11 @@ void MenuTopicManager_SetLastSpeaker(MenuTopicManager* self, char* apActor)
 {
     uint64_t out1;
     if (apActor != 0) {
-        char* result2 = TESObjectREFR_GetHandle(apActor, &out1);
-        uint32_t value3 = *reinterpret_cast<uint32_t*>(result2);
+        uint32_t value3 = *reinterpret_cast<uint32_t*>(TESObjectREFR_GetHandle(apActor, &out1));
         self->hLastSpeaker.iBits = value3;
         return;
     }
-    uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    self->hLastSpeaker.iBits = value1;
+    self->hLastSpeaker.iBits = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_MenuTopicManager_SetLastSpeaker
 
@@ -1349,16 +1332,15 @@ uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
 {
-    BSInputEnableLayer* value1 = self->pInputLayer.pPtr;
-    if (value1 != 0) {
+    BSInputEnableLayer* oldInputLayer = self->pInputLayer.pPtr;
+    if (oldInputLayer != 0) {
         self->pInputLayer.pPtr = nullptr;
-        uint32_t result2 = BSInputEnableLayer_DecRef(value1);
+        uint32_t result2 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result2 == 0) {
-            int value3 = MemoryManager_Instance_uiinitFence;
-            if (value3 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldInputLayer), false);
         }
         return;
     }
@@ -1833,14 +1815,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSInputEnableManager_DebugNameFunctor_lambda_0183a108_vftable[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_0183a108(void** self, uint32_t flags) {
@@ -1853,11 +1831,6 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_0183a108
 
 // @f4 0x140ca5110
 namespace ns_MenuTopicManager_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MenuTopicManager;
 
 void MenuTopicManager_dtor(MenuTopicManager* object);  // MenuTopicManager's destructor
@@ -1868,10 +1841,7 @@ void* ScalarDeletingDestructor(MenuTopicManager* object, unsigned int flags)
 {
     MenuTopicManager_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

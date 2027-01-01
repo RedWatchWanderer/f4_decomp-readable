@@ -309,7 +309,6 @@ void bnet_impl_Mutex_unlock();
 void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback(void)
 {
     bnet_impl_Mutex_unlock();
-    return;
 }
 
 // @f4 0x1425f5fa0
@@ -318,5 +317,4 @@ void bnet_impl_Mutex_unlock();
 void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job(void)
 {
     bnet_impl_Mutex_unlock();
-    return;
 }

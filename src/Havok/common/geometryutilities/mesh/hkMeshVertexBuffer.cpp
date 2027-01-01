@@ -18,13 +18,13 @@ extern unsigned char lambda_1472f570_operator_call_helper[];
 
 void hkVertexFormat_Element_getText(layout::hkVertexFormat_Element* self, uint64_t buf)
 {
-    const uint8_t value1 = self->m_numValues;
-    const uint8_t value2 = self->m_dataType.m_storage;
-    const uint8_t value3 = self->m_usage.m_storage;
-    const uint8_t value4 = self->m_subUsage;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value3)) * 8) + 0x2e08f60);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 8) + 0x2e08f00);
-    hkStringBuf_printf(buf, reinterpret_cast<uintptr_t>("%s(%i) %s(%i)"), value5, static_cast<uint32_t>(value4), value6, static_cast<uint32_t>(value1));
+    const uint8_t numValues = self->m_numValues;
+    const uint8_t dataType = self->m_dataType.m_storage;
+    const uint8_t usage = self->m_usage.m_storage;
+    const uint8_t subUsage = self->m_subUsage;
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(usage)) * 8) + 0x2e08f60);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(dataType)) * 8) + 0x2e08f00);
+    hkStringBuf_printf(buf, reinterpret_cast<uintptr_t>("%s(%i) %s(%i)"), value5, static_cast<uint32_t>(subUsage), value6, static_cast<uint32_t>(numValues));
 }
 }   // namespace ns_hkVertexFormat_Element_getText
 
@@ -120,7 +120,6 @@ void hkVertexFormat_set();
 void hkVertexFormat_operator_assign(void)
 {
     hkVertexFormat_set();
-    return;
 }
 
 // @f4 0x141ac7af0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:190

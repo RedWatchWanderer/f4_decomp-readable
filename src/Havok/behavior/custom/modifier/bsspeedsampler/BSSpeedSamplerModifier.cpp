@@ -225,13 +225,13 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apTh
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSSpeedSamplerModifier_vftable;
 	apThis->m_state = mod->m_state;
 	apThis->m_direction = mod->m_direction;
 	apThis->m_goalSpeed = mod->m_goalSpeed;
 	unsigned int u642 = mod->m_speedOut;
-	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_userData |= 2;
 	apThis->m_speedOut = u642;
 	return apThis;
 }

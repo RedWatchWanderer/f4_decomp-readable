@@ -113,7 +113,7 @@ void Argument::GetVarName(void* arsVar)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+            BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
@@ -173,7 +173,7 @@ void Argument::GetTypeName(void* arsTypeName)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+            BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
@@ -811,7 +811,6 @@ void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions();
 void BSScript_ByteCode_PackedInstructionStream_dtor(void)
 {
     BSScript_ByteCode_PackedInstructionStream_RemoveInstructions();
-    return;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_dtor
 
@@ -911,14 +910,14 @@ namespace ByteCode
         unsigned int uiinstructionNumber = 0;
         const void* pstreamStart = pkInstructions;
         BSBitReader stream(pstreamStart, 0);
-        bool bValid = true;
-        while (bValid && stream.GetBitOffset(pstreamStart) < uiNumInstructionBits && uiinstructionNumber < auiInstructionNumber)
+        bool bvalid = true;
+        while (bvalid && stream.GetBitOffset(pstreamStart) < uiNumInstructionBits && uiinstructionNumber < auiInstructionNumber)
         {
             ++uiinstructionNumber;
-            bValid = ScanInstruction(stream, Argument::SkipBitStream);
+            bvalid = ScanInstruction(stream, Argument::SkipBitStream);
         }
 
-        if (!bValid || stream.GetBitOffset(pstreamStart) >= uiNumInstructionBits)
+        if (!bvalid || stream.GetBitOffset(pstreamStart) >= uiNumInstructionBits)
             stream = BSBitReader(pstreamStart, uiNumInstructionBits);
 
         return stream.GetBitOffset(pstreamStart);
@@ -964,16 +963,16 @@ int32_t PackedInstructionStream::GetInstructionNumberForOffset(uint32_t auiInstr
 {
     const uint8_t* pstreamStart = pkInstructions;
     uint32_t uiinstructionNumber = 0;
-    bool ok = true;
+    bool bvalid = true;
     BSBitReader stream = { pstreamStart, 0 };
 
-    while (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) < auiInstructionOffset)
+    while (bvalid && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) < auiInstructionOffset)
     {
         ++uiinstructionNumber;
-        ok = ScanInstruction(stream, &Argument::SkipBitStream);
+        bvalid = ScanInstruction(stream, &Argument::SkipBitStream);
     }
 
-    if (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) == auiInstructionOffset)
+    if (bvalid && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) == auiInstructionOffset)
         return uiinstructionNumber;
 
     return -1;
@@ -1008,12 +1007,12 @@ void BSCRC32_GenerateCRC(uint32_t* checksum, const void* data, uint32_t bytes, u
 uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() const
 {
     const uint32_t* data = pkInstructions;
-    uint32_t checksum = 0;
+    uint32_t uiresult = 0;
     if (data && uiNumInstructionBits)
     {
         const uint32_t uinumInstructionBytes = ((uiNumInstructionBits + 31) >> 3) & ~3u;
-        BSCRC32_GenerateCRC(&checksum, data, uinumInstructionBytes, 0);
-        return checksum;
+        BSCRC32_GenerateCRC(&uiresult, data, uinumInstructionBytes, 0);
+        return uiresult;
     }
     return 0;
 }
@@ -1160,11 +1159,10 @@ uint64_t BSScript_ByteCode_PackedInstructionStream_ScanInstruction(int64_t a1,in
 
 void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(PackedInstructionStream* self)
 {
-  uint64_t u1;
   char c2;
   uint64_t stream[2];
 
-  u1 = reinterpret_cast<uint64_t>(self->pkInstructions);
+  uint64_t u1 = reinterpret_cast<uint64_t>(self->pkInstructions);
   stream[1] = 0;
   stream[0] = u1;
   do {
@@ -1182,7 +1180,6 @@ void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(PackedInstruct
   self->usJumpTargetBitCount = 0;
   self->ubLocalVariableBitCount = 0;
   self->ubMemberVariableBitCount = 0;
-  return;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_RemoveInstructions
 
@@ -1232,18 +1229,11 @@ void* BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode_2(void* apThis
 // @f4 0x14278a990
 namespace ns_BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -290,10 +290,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 
 // @f4 0x14000df10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSActorPathingMessage {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution*);
 class BSPathingSolution {
@@ -302,9 +298,7 @@ public:
     void DecRef() {
         if (_InterlockedDecrement(&uiRefCount) == 0) {
             BSPathingSolution_dtor(this);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };

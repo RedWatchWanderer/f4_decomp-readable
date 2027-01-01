@@ -270,7 +270,7 @@ static __forceinline void ClearA(Pool_AnimationFileLookupSingletonHelper_Process
     if (item != 0) {
         int n = pool->count;
         while (n != 0) {
-            n = n - 1;
+            --n;
             if (*(int64_t *)(item + 0x10) != 0) {
                 if (*(uint8_t **)(item + 8) != 0) {
                     BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(*(uint8_t **)(item + 8), 1);
@@ -278,7 +278,7 @@ static __forceinline void ClearA(Pool_AnimationFileLookupSingletonHelper_Process
                 *(uint64_t *)(item + 0x10) = 0;
                 BSFixedString_dtor(item);
             }
-            item = item + 0x18;
+            item += 0x18;
         }
     }
     else {
@@ -295,14 +295,14 @@ static __forceinline void ClearB(Pool_AnimationFileLookupSingletonHelper_Process
         if (n != 0) {
             int64_t *v1 = (int64_t *)(pool->data + 0x10);
             do {
-                n = n - 1;
+                --n;
                 if (*v1 != 0) {
                     if (v1[-1] != 0) {
                         BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor((uint8_t *)v1[-1], 1);
                     }
                     *v1 = 0;
                 }
-                v1 = v1 + 3;
+                v1 += 3;
             } while (n != 0);
         }
     }
@@ -518,8 +518,7 @@ extern char EmptyAS[];
 
 unsigned __int64 AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(AnimationFileLookupSingletonHelper* apThis, const BSFixedString& arProject)
 {
-	unsigned __int64 hv0;
-	hv0 = 0;
+	unsigned __int64 hv0 = 0;
 	Get(apThis->mProjectFiles, arProject.pData, hv0);
 	return hv0 ? hv0 : (unsigned __int64)EmptyAS;
 }
@@ -1093,7 +1092,7 @@ BSTArray_BSFixedString* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_dele
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

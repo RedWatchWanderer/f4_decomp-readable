@@ -22,6 +22,7 @@
 #include "types/BGSLocationRefType.h"
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402d1b70  shared/tesforms/gameplay/BGSDefaultObject.cpp:52
 namespace ns_BGSDefaultObject_ctor {
@@ -60,26 +61,6 @@ public:
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound names)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
@@ -97,8 +78,8 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 template <class T>
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     PointerArray() { BSTArrayHeapAllocator_ctor(static_cast<BSTArrayHeapAllocator*>(this)); BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this)); }
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     uint32_t Add(T item)
     {
         uint32_t currentCapacity = capacity;

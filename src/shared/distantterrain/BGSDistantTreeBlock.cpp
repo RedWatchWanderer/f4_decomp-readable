@@ -528,7 +528,6 @@ void BGSDistantTreeBlock_ClearTrees();
 void BGSDistantTreeBlock_Detach(void)
 {
     BGSDistantTreeBlock_ClearTrees();
-    return;
 }
 
 // @f4 0x1407b03b0  shared/distantterrain/BGSDistantTreeBlock.cpp:643
@@ -564,23 +563,23 @@ unsigned short BSUtilities_ConvertFloatToHalf(float);
 void BGSDistantTreeBlock_CompressInstance(StoredInstanceData* aSourceInstance, InstanceData* aDestInstance)
 {
 	unsigned short r0 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_x);
-	aDestInstance->x = (unsigned short)r0;
+	aDestInstance->x = r0;
 	unsigned __int64 v0 = r0;
 	unsigned short r1 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_y);
-	aDestInstance->y = (unsigned short)r1;
+	aDestInstance->y = r1;
 	unsigned __int64 v1 = r1;
 	unsigned short r2 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_z);
-	aDestInstance->z = (unsigned short)r2;
+	aDestInstance->z = r2;
 	unsigned __int64 v2 = r2;
 	unsigned short f102 = BSUtilities_ConvertFloatToHalf(aSourceInstance->fScale);
-	aDestInstance->fScale = (unsigned short)f102;
+	aDestInstance->fScale = f102;
 	unsigned __int64 v3 = f102;
 	float v4 = aSourceInstance->fRotZ;
 	unsigned short convertFloatToHalf = BSUtilities_ConvertFloatToHalf(v4);
-	aDestInstance->fRotZ = (unsigned short)convertFloatToHalf;
+	aDestInstance->fRotZ = convertFloatToHalf;
 	aDestInstance->id = aSourceInstance->id;
 	unsigned char u1c2 = aSourceInstance->bHidden;
-	aDestInstance->bHidden = (unsigned char)u1c2;
+	aDestInstance->bHidden = u1c2;
 }
 }   // namespace ns_BGSDistantTreeBlock_CompressInstance
 
@@ -599,16 +598,16 @@ void BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t aDest
     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0x8);
     const float callResult3 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value7));
     *reinterpret_cast<float*>(aDestInstance + 0x8) = callResult3;
-    const uint16_t value10 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xc);
-    const float callResult4 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value10));
+    const uint16_t scale = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xc);
+    const float callResult4 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(scale));
     *reinterpret_cast<float*>(aDestInstance + 0x10) = callResult4;
-    const uint16_t value13 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xa);
-    const float callResult5 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value13));
+    const uint16_t rotZ = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xa);
+    const float callResult5 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(rotZ));
     *reinterpret_cast<float*>(aDestInstance + 0xc) = callResult5;
     const uint32_t value16 = *reinterpret_cast<const uint32_t*>(aSourceInstance);
     *reinterpret_cast<uint32_t*>(aDestInstance + 0x14) = value16;
-    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(aSourceInstance + 0xe);
-    *reinterpret_cast<uint8_t*>(aDestInstance + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
+    const uint8_t hidden = *reinterpret_cast<const uint8_t*>(aSourceInstance + 0xe);
+    *reinterpret_cast<uint8_t*>(aDestInstance + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(hidden));
 }
 }   // namespace ns_BGSDistantTreeBlock_ExpandInstance
 
@@ -1116,16 +1115,13 @@ struct TreeType {
 };
 
 void BGSDistantTreeBlock_AllocateStaticDataForTreeType(TreeType *aType) {
-  NiPoint3 *pvertices;
-  NiPoint2 *ptexcoords;
-  unsigned short *pindices;
   MemoryContext context(83);
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
   ScrapHeap *heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-  pvertices = static_cast<NiPoint3 *>(heap->Allocate(8 * sizeof(NiPoint3), 8));
-  ptexcoords = static_cast<NiPoint2 *>(heap->Allocate(8 * sizeof(NiPoint2), 8));
-  pindices = static_cast<unsigned short *>(
+  NiPoint3 *pvertices = static_cast<NiPoint3 *>(heap->Allocate(8 * sizeof(NiPoint3), 8));
+  NiPoint2 *ptexcoords = static_cast<NiPoint2 *>(heap->Allocate(8 * sizeof(NiPoint2), 8));
+  unsigned short *pindices = static_cast<unsigned short *>(
       heap->Allocate(12 * sizeof(unsigned short), 8));
   float fhalfBaseWidth = aType->fWidth * .5f, fbaseHeight = aType->fHeight;
   float u0 = aType->left, v0 = aType->top, u1 = aType->right,
@@ -3777,11 +3773,11 @@ TreeGroup* BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor(TreeGroup* apArg1,
     BSTArrayHeapAllocator_dtor(&apArg1->Instances_pBuffer);
     if (apArg1->spGeometry != 0)
     {
-        BSMultiStreamInstanceTriShape* value4 = apArg1->spGeometry;
+        BSMultiStreamInstanceTriShape* oldGeometry = apArg1->spGeometry;
         long count0 = _InterlockedDecrement((long*)&apArg1->spGeometry->m_uiRefCount);
         if (count0 == 0)
         {
-            value4->DeleteThis();
+            oldGeometry->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -4113,10 +4109,10 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->uiNumber;
@@ -6970,7 +6966,7 @@ void atexit_BGSDistantTreeBlock_TreeTypes()
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value5 = cur;
         }

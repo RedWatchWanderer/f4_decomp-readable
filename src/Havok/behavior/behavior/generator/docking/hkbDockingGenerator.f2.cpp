@@ -12,13 +12,11 @@ extern void hkbDockingGenerator_intializeDockingInterval(void);
 void hkbDockingGenerator_update(int64_t self,uint64_t context,float timestep)
 {
   if ((*(char *)&((fields::hkbDockingGenerator *)self)->m_blendType_m_storage == '\0') &&
-     ((HK_INTERVAL_UNINITALIZED == ((fields::hkbDockingGenerator *)self)->m_intervalStartLocalTime || (HK_INTERVAL_UNINITALIZED == ((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime))
-     )) {
+     (HK_INTERVAL_UNINITALIZED == ((fields::hkbDockingGenerator *)self)->m_intervalStartLocalTime || (HK_INTERVAL_UNINITALIZED == ((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime))) {
     hkbDockingGenerator_intializeDockingInterval();
   }
   ((fields::hkbDockingGenerator *)self)->m_previousLocalTime = ((fields::hkbDockingGenerator *)self)->m_localTime;
-  ((fields::hkbDockingGenerator *)self)->m_localTime = ((fields::hkbDockingGenerator *)self)->m_localTime + timestep;
-  return;
+  ((fields::hkbDockingGenerator *)self)->m_localTime += timestep;
 }
 
 // @f4 0x141ed0150  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:222
@@ -41,19 +39,19 @@ void hkbDockingGenerator::intializeDockingInterval(hkbContext const & context)
     int64_t v1;
     int64_t v2;
     uint8_t *this_00;
-    uint8_t *v3;
+    uint8_t *nodeClone;
     int64_t index2;
     uint8_t *this_01;
     int index;
-    float v6;
+    float durationLocalTime;
     float v7;
 
     *(float *)(self + 0xd0) = HK_INTERVAL_INVALID;
     *(float *)(self + 0xd4) = HK_INTERVAL_INVALID;
     if (!((*(int *)(self + 0xc0) == -1) || (*(int *)(self + 0xc4) == -1))) {
         this_00 = ((uint8_t *)(((hkbDockingGenerator *)(self))->findFirstLeafWardClip(*(hkbContext const *)(a1), (hkbNode *)(*(uint8_t **)(self + 0xb8)))));
-        if ((this_00 != (uint8_t *)0x0) && (v1 = *(int64_t *)(this_00 + 0x98), v1 != 0)) {
-            v6 = ((hkbClipGenerator *)(this_00))->getDurationLocalTime();
+        if ((this_00 != nullptr) && (v1 = *(int64_t *)(this_00 + 0x98), v1 != 0)) {
+            durationLocalTime = ((hkbClipGenerator *)(this_00))->getDurationLocalTime();
             index = 0;
             if (0 < *(int *)(v1 + 0x18)) {
                 index2 = 0;
@@ -65,7 +63,7 @@ void hkbDockingGenerator::intializeDockingInterval(hkbContext const & context)
                         }
                         else {
                             if (*(char *)(v2 + 0x18 + index2) != '\0') {
-                                v7 = v6 + *(float *)(v2 + index2);
+                                v7 = durationLocalTime + *(float *)(v2 + index2);
                             }
                             else {
                                 v7 = *(float *)(v2 + index2);
@@ -73,8 +71,8 @@ void hkbDockingGenerator::intializeDockingInterval(hkbContext const & context)
                             if (!(0.0f <= v7)) {
                                 v7 = 0.0f;
                             }
-                            if (v7 > v6) {
-                                v7 = v6;
+                            if (v7 > durationLocalTime) {
+                                v7 = durationLocalTime;
                             }
                         }
                         *(float *)(self + 0xd0) = v7;
@@ -87,7 +85,7 @@ void hkbDockingGenerator::intializeDockingInterval(hkbContext const & context)
                         }
                         else {
                             if (*(char *)(v2 + 0x18 + index2) != '\0') {
-                                v7 = v6 + *(float *)(v2 + index2);
+                                v7 = durationLocalTime + *(float *)(v2 + index2);
                             }
                             else {
                                 v7 = *(float *)(v2 + index2);
@@ -95,15 +93,15 @@ void hkbDockingGenerator::intializeDockingInterval(hkbContext const & context)
                             if (!(0.0f <= v7)) {
                                 v7 = 0.0f;
                             }
-                            if (v7 > v6) {
-                                v7 = v6;
+                            if (v7 > durationLocalTime) {
+                                v7 = durationLocalTime;
                             }
                         }
                         *(float *)(self + 0xd4) = v7;
                         if (0.0f < *(float *)(self + 0xd0)) break;
                     }
-                    index = index + 1;
-                    index2 = index2 + 0x20;
+                    ++index;
+                    index2 += 0x20;
                 } while (index < *(int *)(v1 + 0x18));
             }
             if ((HK_INTERVAL_INVALID == *(float *)(self + 0xd0)) || (HK_INTERVAL_INVALID == *(float *)(self + 0xd4))) {
@@ -114,17 +112,16 @@ void hkbDockingGenerator::intializeDockingInterval(hkbContext const & context)
     }
     else {
         this_01 = *(uint8_t **)(a1 + 8);
-        if (this_01 == (uint8_t *)0x0) {
+        if (this_01 == nullptr) {
             this_01 = *(uint8_t **)(*(int64_t *)a1 + 0x80);
         }
-        v3 = ((uint8_t *)(((hkbBehaviorGraph *)(this_01))->getNodeClone((hkbNode *)(*(uint8_t **)(self + 0xb8)))));
-        v1 = *(int64_t *)(v3 + 0x78);
+        nodeClone = ((uint8_t *)(((hkbBehaviorGraph *)(this_01))->getNodeClone((hkbNode *)(*(uint8_t **)(self + 0xb8)))));
+        v1 = *(int64_t *)(nodeClone + 0x78);
         if (*(float *)(v1 + 0x80) != 0.0f) {
             *(uint32_t *)(self + 0xd0) = 0;
             *(uint32_t *)(self + 0xd4) = *(uint32_t *)(v1 + 0x80);
             return;
         }
     }
-    return;
 }
 }   // namespace ns_hkbDockingGenerator_intializeDockingInterval

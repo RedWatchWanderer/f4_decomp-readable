@@ -6182,8 +6182,7 @@ struct Object
 Object* bnet_UniquePtr_bnet_BaseCallback_ctor_BeamAuthResult(Object* apThis, Arg1* apArg1)
 {
 	apThis->u0 = apArg1->u0;
-	unsigned __int64 v0 = apArg1->u8;
-	apThis->u8 = v0;
+	apThis->u8 = apArg1->u8;
 	apArg1->u0 = 0;
 	apArg1->u8 = 0;
 	return apThis;
@@ -7124,8 +7123,7 @@ struct Object
 Object* bnet_UniquePtr_bnet_BaseCallback_ctor_TwitchAccountInfoResult(Object* apThis, Arg1* apArg1)
 {
 	apThis->u0 = apArg1->u0;
-	unsigned __int64 v0 = apArg1->u8;
-	apThis->u8 = v0;
+	apThis->u8 = apArg1->u8;
 	apArg1->u0 = 0;
 	apArg1->u8 = 0;
 	return apThis;

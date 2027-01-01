@@ -13,6 +13,7 @@
 #include "types/NiPSysBombModifier.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c6a790  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:152
 namespace ns_NiPSysBombModifier_CopyMembers {
@@ -121,10 +122,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysBombModifier_LinkObject(NiPSysBombModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkBombObj = v1;
+	apThis->m_pkBombObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysBombModifier_LinkObject
 
@@ -134,7 +133,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysBombModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6a8f0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:213
@@ -159,8 +157,7 @@ uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 void NiPSysBombModifier_SaveBinary(NiPSysBombModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    NiAVObject* value3 = self->m_pkBombObj;
-    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value3));
+    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(self->m_pkBombObj));
     NiPoint3_SaveBinary(reinterpret_cast<uint64_t>(&self->m_kBombAxis), kStream);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
@@ -350,7 +347,6 @@ void NiPSysBombModifier_CreateObject();
 void CreateNS_NiPSysBombModifier_Create(void)
 {
     NiPSysBombModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6b390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
@@ -524,10 +520,6 @@ void NiStreamSaveEnum_NiPSysBombModifier_SymmType(NiStream* kStream, void* conte
 }   // namespace ns_NiStreamSaveEnum_NiPSysBombModifier_SymmType
 
 // @f4 0x141c6b4e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -535,11 +527,7 @@ void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

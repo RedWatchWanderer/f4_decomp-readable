@@ -2056,24 +2056,21 @@ public:
 // src: PC_PDB_2019 0x140befd70
 void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 {
-    uint8_t *self;
     uint8_t *this_00;
     uint8_t *v2;
-    uint8_t *v3;
 
     MemoryContextScope ctx0(0x42);
     if (aAllowReentry) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
-        v2 = (uint8_t *)0x0;
-        nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        v2 = nullptr;
+        nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != nullptr ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
     }
-    self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    v3 = ((uint8_t *)&(InterfaceStrings::QWorkshopMenu()));
+    uint8_t *self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    uint8_t *v3 = ((uint8_t *)&(InterfaceStrings::QWorkshopMenu()));
     ((UIMessageQueue *)(self))->AddMessage(*(BSFixedString const *)(v3), (UI_MESSAGE_TYPE)(3));
-    return;
 }
 }   // namespace ns_WorkshopMenu_HideWorkshopMenu
 
@@ -3900,8 +3897,8 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         obj.SetMember("requiresWorker", brequiresWorker);
         const float fPowerRequired = QActorValue(*spref, &ActorValue::pPowerRequired);
         obj.SetMember("powerRequired", static_cast<unsigned int>(fPowerRequired));
-        const bool bPowerRequired = PowerUtils::ItemCanBePowered(*spref);
-        obj.SetMember("bpowerRequired", bPowerRequired);
+        const bool bpowerRequired = PowerUtils::ItemCanBePowered(*spref);
+        obj.SetMember("bpowerRequired", bpowerRequired);
         const float fPowerGenerated = QActorValue(*spref, &ActorValue::pPowerGenerated);
         obj.SetMember("powerGenerated", static_cast<unsigned int>(fPowerGenerated));
         const float fFood = QActorValue(*spref, &ActorValue::pFood);
@@ -3920,13 +3917,13 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             obj.SetMember("happyCount", static_cast<unsigned int>(fHappiness));
         }
 
-        if (bAssigned || brequiresWorker || bPowerRequired
+        if (bAssigned || brequiresWorker || bpowerRequired
             || fPowerGenerated + fPowerRequired + fFood + fWater + fSafety + fHappiness > 0.0f)
         {
             MenuObj.SetMember("showIconCard", obj);
-            const bool bPowerWarning = !Workshop::QNewItemMode() && bPowerRequired && !Workshop::IsPowered(*spref);
+            const bool bPowerWarning = !Workshop::QNewItemMode() && bpowerRequired && !Workshop::IsPowered(*spref);
             const bool bWorkerWarning = !btempItem && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
-            if (bPowerRequired)
+            if (bpowerRequired)
             {
                 pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bPowerWarning);
                 if (brequiresWorker)

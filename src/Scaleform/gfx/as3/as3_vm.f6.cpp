@@ -1553,7 +1553,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -2122,7 +2122,6 @@ namespace Scaleform
                 KillFocus = 0,
                 SetFocus = 1
             };
-
         };
 
         // src: PDB 1.10.155 (class, base, members pDocument and Flags, the link-event enumeration,
@@ -2589,7 +2588,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -3781,7 +3780,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else

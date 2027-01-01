@@ -148,12 +148,11 @@ uint64_t CombatEquipment_ctor(uint64_t self, uint64_t arg2, uint64_t arg3, uint6
     localState1.value2 = self;
     BSTArrayBase_InitialReserve(self + 0x10, reinterpret_cast<uintptr_t>(&localState1), value1, 8);
     *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
-    const float value8 = fCombatMaximumRange_uValue_str;
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
-    const float value10 = fCombatMaximumRange_uValue_str;
+    *reinterpret_cast<float*>(self + 0x1c) = fCombatMaximumRange_uValue_str;
+    const float combatMaximumRange = fCombatMaximumRange_uValue_str;
     *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
     *reinterpret_cast<uint16_t*>(self + 0x28) = static_cast<uint16_t>(0);
-    *reinterpret_cast<float*>(self + 0x20) = value10;
+    *reinterpret_cast<float*>(self + 0x20) = combatMaximumRange;
     return self;
 }
 }   // namespace ns_CombatEquipment_ctor
@@ -570,8 +569,7 @@ void CombatEquipment::Clear()
         NiPointer_CombatInventoryItem* value7 = (NiPointer_CombatInventoryItem*)ItemArray_pBuffer;
         if (ItemArray_iSize)
         {
-            NiPointer_CombatInventoryItem* cur;
-            cur = (NiPointer_CombatInventoryItem*)(ItemArray_pBuffer);
+            NiPointer_CombatInventoryItem* cur = (NiPointer_CombatInventoryItem*)(ItemArray_pBuffer);
             unsigned __int64 cur2 = (unsigned int)((&ItemArray_iSize)[0]);
             do
             {
@@ -585,7 +583,7 @@ void CombatEquipment::Clear()
                     }
                 }
                 cur = (NiPointer_CombatInventoryItem*)(0x8 + (uint8_t*)cur);
-                cur2 = cur2 - 1;
+                --cur2;
             } while (0 != (cur2));
             value7 = cur;
         }
@@ -1131,7 +1129,7 @@ void CombatInventory_dtor(CombatInventory* apThis)
     BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor((uint8_t*)apThis + 0x118);
     BSTScatterTableBase_dtor_BGSObjectInstance((uint8_t*)apThis + 0xf0);
     void* zero = 0;
-    if (*(void* *)&(apThis)->SecondaryItemArray_pBuffer != zero)
+    if (*&(apThis)->SecondaryItemArray_pBuffer != zero)
     {
         BSTArrayHeapAllocator_Deallocate((uint8_t*)apThis + 0xc8);
         (apThis)->SecondaryItemArray_iSize = 0;
@@ -1244,11 +1242,9 @@ struct CombatInventory { char pad00[0xe0]; const BSTArray_EquipSlotData* pEquipS
 
 uint64_t CombatInventory_GetEquipSlot(CombatInventory* self, uint64_t auiIndex)
 {
-    const BSTArray_EquipSlotData* value1 = self->pEquipSlotArray;
-    const uint32_t value2 = value1->iSize;
-    if (!(static_cast<uint32_t>(auiIndex) >= value2)) {
-        const uint64_t value3 = reinterpret_cast<uint64_t>(value1->pBuffer);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex))) * 8));
+    if (!(static_cast<uint32_t>(auiIndex) >= self->pEquipSlotArray->iSize)) {
+        const uint64_t equipSlotArrayBuffer = reinterpret_cast<uint64_t>(self->pEquipSlotArray->pBuffer);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(equipSlotArrayBuffer + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex))) * 8));
         return value4;
     }
     return static_cast<uint64_t>(0);
@@ -1737,10 +1733,10 @@ float CombatInventory_CalculateCurrentEquipmentScore(const CombatInventory* targ
             }
             else
             {
-                float v2 = apItem->GetMinRange();
-                if (v2 > 0.0f)
+                float minRange = apItem->GetMinRange();
+                if (minRange > 0.0f)
                 {
-                    float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + v2;
+                    float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + minRange;
                     if (t > target->fEffectiveDistanceMax)
                         fscore *= fCombatInventoryMinRangeScoreMult_uValue_str;
                 }
@@ -1857,9 +1853,9 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
             uint64_t loopValue3 = static_cast<uint64_t>(value371);
             for (;;) {
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(loopValue2);
-                if (!(value541 == 0)) {
+                if (value541 != 0) {
                     const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
-                    if (!(atomicValue621 != 0)) {
+                    if (atomicValue621 == 0) {
                         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value541);
                         loopValue1 = value681;
                         const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value541)->DeleteThis();
@@ -3331,11 +3327,10 @@ unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int
 	Result0* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 	unsigned __int64 ua82 = instance->ua8;
 	unsigned char checkSlot = CombatInventory_CheckSlot(auiArg0, ua82);
-	if ((unsigned char)checkSlot)
+	if (checkSlot)
 	{
 	unsigned __int64 createMagicInventoryItem = CombatInventory_CreateMagicInventoryItem(auiArg0, CombatInventoryItem::POTION, apPotion, apPotion);
 	return CombatInventory_AddItem_CombatInventoryItem(auiArg0, createMagicInventoryItem, ua82);
-
 	}
 	return 0;
 }
@@ -3798,12 +3793,9 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint32_t CombatInventory_lambda_e5e79c06_operator_call(lambda_e5e79c06* self, uint64_t objectInstance, uint64_t uicount)
 {
-    const uint64_t value181 = reinterpret_cast<uint64_t>(self->apSaveGameBuffer);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value181);
-    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(objectInstance, value241);
+    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(objectInstance, *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer));
     const uint32_t value381 = *reinterpret_cast<const uint32_t*>(uicount);
-    const uint64_t value401 = reinterpret_cast<uint64_t>(self->apSaveGameBuffer);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value401);
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer);
     const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value431 + 0x14);
     const uint32_t value521 = *reinterpret_cast<const uint32_t*>(value431 + 0x10);
     if (!((value461 + 4) <= value521)) {
@@ -3826,9 +3818,9 @@ extern "C" void BGSInventoryItem_ForEachStack_lambda_26edd084(void* a2, void** a
 // src: reasoned name
 int CombatInventory_lambda_259552b6_operator_call(void* self, void* arItem)
 {
-    unsigned char flag = 0;
+    unsigned char bnullInstanceData = 0;
     void* context[3];
-    context[0] = &flag;
+    context[0] = &bnullInstanceData;
     context[1] = arItem;
     context[2] = self;
     BGSInventoryItem_ForEachStack_lambda_26edd084(arItem, context);
@@ -4446,13 +4438,13 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
     uint32_t t1;
     uint64_t t2;
     uint64_t t3;
-    if (((uint64_t)apContObj != (uint64_t)0)) {
+    if ((uint64_t)apContObj != (uint64_t)0) {
         t0 = *(uint64_t*)(self);
         t1 = *(uint32_t*)(apContObj);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
-        t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
-        if ((t2 != (uint64_t)0)) {
-            *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
+        *(uint64_t*)((uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
+        t2 = *(uint64_t*)((uint8_t*)t0 + 0x8);
+        if (t2 != (uint64_t)0) {
+            *(uint32_t*)((uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
             v0 = t2;
         } else {
             v0 = (uint64_t)0;
@@ -4460,7 +4452,7 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
         t3 = *(uint64_t*)(self);
         *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(self + 0x8);
         h10 = (uint8_t)0x0;
-        *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h10;
+        *l28 = (uint64_t)&h10;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = t3;
         BGSInventoryItem_ForEachStack_lambda_26edd084(t3, ((uint8_t*)l28));
         return BSContainer::Continue;
@@ -4528,8 +4520,8 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(layout::ContainerObje
     }
     else
     {
-        fallback = (int)1;
-        return (int)fallback;
+        fallback = 1;
+        return fallback;
     }
 }
 }   // namespace ns_CombatInventory_lambda_53770f84_operator_call
@@ -4664,9 +4656,9 @@ unsigned int BSTArray_Add_CombatEquippedItem(Object* apThis, CombatInventoryItem
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->p0 = aP0;
@@ -4674,8 +4666,7 @@ unsigned int BSTArray_Add_CombatEquippedItem(Object* apThis, CombatInventoryItem
 	{
 	_InterlockedIncrement(&aP0->m_uiRefCount);
 	}
-	float v2 = AITimer_fTimer;
-	v1->f8 = v2;
+	v1->f8 = AITimer_fTimer;
 	}
 	}
 	return iindex;
@@ -8648,7 +8639,7 @@ struct RefCounted {
 extern "C" bool FindEquippedItemFunctor2_operator_call(void* a, layout::CombatEquippedItem* arEquippedItem, layout::BGSObjectInstance* arItem)
 {
     void* out[2];
-    BGSObjectInstance_ctor(out, &(reinterpret_cast<layout::CombatInventoryItem*>(arEquippedItem->spItem.m_pObject))->Item);
+    BGSObjectInstance_ctor(out, &reinterpret_cast<layout::CombatInventoryItem*>(arEquippedItem->spItem.m_pObject)->Item);
     bool result;
     if (reinterpret_cast<void*>(arItem->pObject) == out[0] && reinterpret_cast<void*>(arItem->spInstanceData.pPtr) == out[1]) {
         result = true;
@@ -9703,9 +9694,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_BGSObjectInstance_unsigned_int* BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_uint(BSTScatterTableKernel* t, BSTScatterTableEntry_BGSObjectInstance_unsigned_int* apTable) {
     BSTScatterTableEntry_BGSObjectInstance_unsigned_int* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BGSObjectInstance_unsigned_int* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -9737,9 +9728,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

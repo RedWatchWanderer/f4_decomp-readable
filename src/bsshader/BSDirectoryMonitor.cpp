@@ -35,16 +35,11 @@ namespace ns_BSDirectoryMonitor_StartMonitoring {
 class BSThread;
 struct BSDirectoryMonitor { BSThread* pThread; };   // the members used here
 
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void* BSDirectoryMonitorThread_ctor(void* self, void* a, void* b);
 extern "C" void BSThread_Initialize(void* self, uint32_t a, const char* name);
 extern "C" void BSThread_SetThreadPriority(void* self, uint32_t a);
 extern "C" void BSThread_SetName(void* self, const char* name);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long count, long* prev);
-
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[0x50];
@@ -57,10 +52,7 @@ extern "C" bool BSDirectoryMonitor_StartMonitoring(BSDirectoryMonitor* self, voi
 {
     void* rbx = self->pThread;
     if (rbx == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);
+        void* mem = MemoryManager::Instance().Allocate(0x78, 0, false);
         if (mem != nullptr) {
             rbx = BSDirectoryMonitorThread_ctor(mem, apDirectoryPath, arNotificationReceiver);
         } else {
@@ -165,15 +157,9 @@ extern "C" void BSDirectoryMonitorThread_dtor(BSDirectoryMonitorThread* self)
 namespace ns_BSDirectoryMonitorThread_scalar_deleting_dtor {
 // BSDirectoryMonitorThread vftable  // src: RTTI
 extern const unsigned char BSDirectoryMonitorThread_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];   // MemoryManager::cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager::uiinitFence
 
 // BSThread::~BSThread  // src: PDB 1.10.155
 extern void BSThread_dtor(void* pThread);
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* pInitFence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* pMemory, bool bZero);
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
@@ -200,9 +186,7 @@ void* BSDirectoryMonitorThread_scalar_deleting_dtor(BSDirectoryMonitorThread* se
     CloseHandle(self->SuspendSema.hSemaphore);
     BSThread_dtor(self);
     if ((shouldDelete & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

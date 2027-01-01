@@ -387,10 +387,6 @@ void DetectionState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_DetectionState_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class DetectionState {
@@ -405,10 +401,7 @@ DetectionState* DetectionState::DetectionState_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

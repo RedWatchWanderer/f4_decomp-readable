@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDInventoryChangeMessageEvent.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ae1160  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:43
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
@@ -102,8 +103,8 @@ HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_TESBoundObje
 {
 	apThis->pBoundObject = apBoundObject;
 	BSFixedStringCS_ctor_char(&apThis->FullDisplayName, apFullDisplayName);
-	apThis->Count = (unsigned int)aCount;
-	apThis->eChangeType = (unsigned int)aeChangeType;
+	apThis->Count = aCount;
+	apThis->eChangeType = aeChangeType;
 	return apThis;
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject
@@ -539,10 +540,6 @@ EntrySmallArray::~EntrySmallArray() throw()
 }   // namespace ns_BSTArray_dtor_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1830
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* HUDInventoryChangeMessageEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -550,11 +547,7 @@ void* HUDInventoryChangeMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

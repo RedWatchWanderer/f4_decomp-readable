@@ -22,11 +22,10 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpRackAndPinionConstraintData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpRackAndPinionConstraintData_vftable);
   }
-  return;
 }
 
 // @f4 0x141df2e00  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:144

@@ -272,7 +272,6 @@ void DOFIsActive();
 void ImageSpaceEffectBokehDepthOfField_IsActive(void)
 {
     DOFIsActive();
-    return;
 }
 
 // @f4 0x142875c90  gamebryo/corelibs/nimain/NiTArray.inl:19
@@ -391,8 +390,7 @@ extern unsigned char NiTArray_bool_NiTMallocInterface_bool_vftable[];
 uint64_t ImageSpaceEffectOption_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0xb0) = reinterpret_cast<uintptr_t>(NiTArray_bool_NiTMallocInterface_bool_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0xb8));
     return ImageSpaceEffect_dtor(self);
 }
 

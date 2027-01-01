@@ -17,7 +17,6 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <cstdint>
-#include "shared/ArenaPage.h"
 #include "shared/ArrayCount.h"
 #include "shared/BSIntToType.h"
 #include "shared/BlockTree.h"
@@ -34,7 +33,6 @@
 #include "shared/Member18_Object.h"
 #include "shared/Member20_Object.h"
 #include "shared/NoOpPreviousValueFunctor.h"
-#include "shared/ObjectArena.h"
 #include "shared/OwnedObject.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolEntry.h"
@@ -73,6 +71,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
@@ -247,23 +246,20 @@ public:
 };
 
 namespace BSTArrayInternal {
-
 // 4-byte specialization of BSTArrayInternal::SwapItems<T, sizeof(T)>::Swap
 template <class T>
 void SwapFourByteItems(T* apFirst, T* apSecond)
 {
     // Q14: typed pointer locals reproduce the r8/ecx register assignment in the swap
     uint32_t* pFirst = apFirst;
-    uint32_t* pSecond = (uint32_t*)apSecond;
+    uint32_t* pSecond = apSecond;
     uint32_t uiTemp = *pFirst;
     *pFirst = *pSecond;
     *pSecond = uiTemp;
 }
-
 }
 
 namespace BSAudioManager {
-
 class SyncedPlaybackManager {
 public:
     BSTArrayHeapAllocator syncFamiliesAlloc;
@@ -306,7 +302,6 @@ bool SyncedPlaybackManager::PromoteNextBoss(BSTSmallArray<unsigned int, 2>& arFa
 
     return bPromoted;
 }
-
 }
 }   // namespace ns_BSAudioManager_SyncedPlaybackManager_PromoteNextBoss
 
@@ -1338,7 +1333,6 @@ void BSAudioManager_SetLocationOverride(uint64_t self, uint64_t apAVObj, uint64_
         return;
     }
     BSAudioManager_ComposeMessage(self, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x32), 0, 0, apAVObj, 0, arLoc);
-    return;
 }
 }   // namespace ns_BSAudioManager_SetLocationOverride
 
@@ -1841,7 +1835,6 @@ void BSAudioManager_SetSoundCategory(uint64_t self, uint64_t auiSoundID, uint64_
         return;
     }
     BSAudioManager_ComposeMessage(self, MSET_CATEGORY, static_cast<uint32_t>(auiSoundID), static_cast<uint32_t>(static_cast<uint16_t>(ausTransitionOver)), apCategory, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
-    return;
 }
 }   // namespace ns_BSAudioManager_SetSoundCategory
 
@@ -1857,7 +1850,6 @@ void BSAudioManager_SetSoundOutputModel(uint64_t self, uint64_t auiSoundID, uint
         return;
     }
     BSAudioManager_ComposeMessage(self, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2b), static_cast<uint32_t>(auiSoundID), 0, apOutputModel, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
-    return;
 }
 }   // namespace ns_BSAudioManager_SetSoundOutputModel
 
@@ -2242,7 +2234,7 @@ int BSAudioManager_IsValid(__int64 self)
     __int64 v1032;
     unsigned int v1033;
     unsigned int v1034;
-    __int64 v1048;
+    __int64 soundStateMapTable;
     unsigned int v1049;
     __int64 v1050;
     int v_lh0;
@@ -2256,44 +2248,44 @@ int BSAudioManager_IsValid(__int64 self)
     __int64 v1072;
     __int64 t6;
     __int64 t7;
-    v1003 = (__int64)((__int64)(self));
-    multisoundMasterID = (int)BSAudioManager_GetMultisoundMasterID();
-    v1017 = (__int64)((__int64)StateMapRWLock);
-    v1018 = (unsigned int)(multisoundMasterID);
-    BSReadWriteLock_LockForRead((__int64)(v1017));
-    v1032 = (__int64)((__int64)&v_lh0);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (unsigned int)(v1018);
-    BSCRC32_GenerateCRC_2((__int64)(v1032), (int)((int)(v1034)), (int)((int)(v1033)));
-    v1048 = (__int64)(*(__int64*)((char*)(v1003) + 128));
-    if (v1048 != (__int64)0) {
+    v1003 = self;
+    multisoundMasterID = BSAudioManager_GetMultisoundMasterID();
+    v1017 = (__int64)StateMapRWLock;
+    v1018 = multisoundMasterID;
+    BSReadWriteLock_LockForRead(v1017);
+    v1032 = (__int64)&v_lh0;
+    v1033 = (unsigned int)0;
+    v1034 = v1018;
+    BSCRC32_GenerateCRC_2(v1032, (int)(v1034), (int)(v1033));
+    soundStateMapTable = *(__int64*)((char*)(v1003) + 128);
+    if (soundStateMapTable != (__int64)0) {
         v1049 = (unsigned int)(*(int*)((char*)(v1003) + 100));
         v1050 = (unsigned int)(v_lh0);
-        v1051 = (unsigned int)(v1049 - (unsigned int)1);
-        v1041 = (__int64)(v1051 & v1050);
-        t6 = (__int64)(v1041 << (int)1);
-        v1052 = (__int64)(v1041 + t6);
-        t7 = (__int64)(v1052 << (int)3);
-        v1053 = (__int64)(v1048 + t7);
-        if (v1053 != (__int64)0 && (__int64)*(__int64*)((char*)(v1053) + 16) != (__int64)0) {
+        v1051 = v1049 - (unsigned int)1;
+        v1041 = v1051 & v1050;
+        t6 = v1041 << 1;
+        v1052 = v1041 + t6;
+        t7 = v1052 << 3;
+        v1053 = soundStateMapTable + t7;
+        if (v1053 != (__int64)0 && *(__int64*)((char*)(v1053) + 16) != (__int64)0) {
             do {
-                if ((int)*(int*)((char*)(v1053)) == (int)(v1018)) {
+                if (*(int*)((char*)(v1053)) == (int)(v1018)) {
                     if (v1053 <= (__int64)0 && v1053 >= (__int64)0) break;
-                    v1072 = (__int64)(*(__int64*)((char*)(v1053) + 8));
-                    if (v1072 == (__int64)0 || (int)*(int*)((char*)(v1072) + 24) != (int)(v1018)) break;
-                    v1054 = (unsigned char)((unsigned char)1);
+                    v1072 = *(__int64*)((char*)(v1053) + 8);
+                    if (v1072 == (__int64)0 || *(int*)((char*)(v1072) + 24) != (int)(v1018)) break;
+                    v1054 = (unsigned char)1;
                     goto LType;
                 }
-                v1053 = (__int64)(*(__int64*)((char*)(v1053) + 16));
-            } while (v1053 != (__int64)0 && v1053 != (__int64)*(__int64*)((char*)(v1003) + 112));
+                v1053 = *(__int64*)((char*)(v1053) + 16);
+            } while (v1053 != (__int64)0 && v1053 != *(__int64*)((char*)(v1003) + 112));
         }
     }
-    v1054 = (unsigned char)((unsigned char)0);
+    v1054 = (unsigned char)0;
     LType:;
-    v1055 = (__int64)((__int64)StateMapRWLock);
-    BSReadWriteLock_UnlockRead((__int64)(v1055));
+    v1055 = (__int64)StateMapRWLock;
+    BSReadWriteLock_UnlockRead(v1055);
     v1069 = (unsigned int)(v1054);
-    return (int)((int)(v1069));
+    return (int)(v1069);
 }
 }   // namespace ns_BSAudioManager_IsValid
 
@@ -2406,7 +2398,7 @@ void BSAudioManager_ComposeMessage(unsigned __int64, unsigned int, unsigned int,
 
 void BSAudioManager_SetCompletionCallback(unsigned __int64 auiArg0, unsigned int auiSoundID, unsigned __int64 apfnCallback, unsigned __int64 apSoundContext)
 {
-	BSAudioManager_ComposeMessage(auiArg0, MSET_COMPLETION_CALLBACK, (unsigned int)auiSoundID, apSoundContext, apfnCallback, 0, NiPoint3_ZERO);
+	BSAudioManager_ComposeMessage(auiArg0, MSET_COMPLETION_CALLBACK, auiSoundID, apSoundContext, apfnCallback, 0, NiPoint3_ZERO);
 }
 }   // namespace ns_BSAudioManager_SetCompletionCallback
 
@@ -2832,7 +2824,7 @@ void BSAudioManager_ComposeMessage(unsigned __int64, unsigned int, unsigned int,
 
 void BSAudioManager_StopMovingSounds(unsigned __int64 auiArg0, unsigned __int64 apObj, float afFadeSeconds, unsigned int auiFlags)
 {
-	BSAudioManager_ComposeMessage(auiArg0, MSTOP_MOVING_SOUNDS_ON_TARGET, 0, (__int64)(afFadeSeconds * 1000.0f), (unsigned __int64)((unsigned int)auiFlags), apObj, NiPoint3_ZERO);
+	BSAudioManager_ComposeMessage(auiArg0, MSTOP_MOVING_SOUNDS_ON_TARGET, 0, (__int64)(afFadeSeconds * 1000.0f), (unsigned __int64)(auiFlags), apObj, NiPoint3_ZERO);
 }
 }   // namespace ns_BSAudioManager_StopMovingSounds
 
@@ -3492,7 +3484,7 @@ unsigned char BSAudioManager::DropOrDeferMessage(BSSoundMessage& arMsg, Arg2* ar
 	{
 	arpExtractedSound->u0 = (unsigned __int64)hv0;
 	unsigned int v1 = hv0->uiStateFlags >> 4;
-	if (((unsigned char)(v1) & 1))
+	if ((unsigned char)(v1) & 1)
 	{
 	return 0;
 	}
@@ -4396,7 +4388,7 @@ struct BSISoundDescriptor_Resolution {
 extern "C" void* GetGameSoundFromResolution(BSISoundDescriptor_Resolution* arResolution, uint32_t auiFlags, uint32_t auiID)
 {
     void* mgr = tPlatformInstanceS;
-    BSGameSound* presult = reinterpret_cast<BSGameSound*>(reinterpret_cast<BSAudio*>(mgr)->GetGameSound(*reinterpret_cast<const BSResource::ID*>(arResolution)));
+    BSGameSound* presult = reinterpret_cast<BSAudio*>(mgr)->GetGameSound(*reinterpret_cast<const BSResource::ID*>(arResolution));
     void* rbx = presult;
     if (presult != nullptr) {
         uint32_t uiflags = arResolution->uiFlags;
@@ -4621,12 +4613,12 @@ uint64_t BSAudioManager_lambda_71e87d4c_operator_call(uint64_t *self,uint64_t ar
   char inCategory;
 
   if (apSound != 0) {
-    inCategory = (char)BSGameSound_IsInCategory((uint64_t)(apSound), (uint64_t)(*(uint64_t *)*self), (uint64_t)(*(uint8_t *)self[1]));
+    inCategory = (char)BSGameSound_IsInCategory((uint64_t)(apSound), *(uint64_t *)*self, (uint64_t)(*(uint8_t *)self[1]));
     if (inCategory != '\0') {
       if (*(char *)self[2] != '\0') {
         BSGameSound_UnPause((uint64_t)(apSound), (uint8_t)(1));
       }
-      BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet((uint64_t)(self[3]), (uint64_t)(&apSound), (uint64_t)(&apSound));
+      BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet(self[3], (uint64_t)(&apSound), (uint64_t)(&apSound));
       if (*(char *)self[4] != '\0') {
         BSGameSound_Pause((uint64_t)(apSound), (uint8_t)(1));
       }
@@ -4811,73 +4803,73 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     __int64 t22;
     __int64 t23;
     unsigned char t31;
-    v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (float)((float)(*(float*)real_bf800000));
-    v1013 = (__int64)((__int64)(self));
-    v1014 = (__int64)((__int64)&lframe + (__int64)40);
-    v1015 = (__int64)((__int64)(apMSound));
-    v1016 = (unsigned int)((unsigned int)(auiMSID));
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1011);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1011);
+    v1011 = (unsigned int)0;
+    v1012 = *(float*)real_bf800000;
+    v1013 = self;
+    v1014 = (__int64)&lframe + (__int64)40;
+    v1015 = apMSound;
+    v1016 = auiMSID;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1011;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1011;
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1011));
-    BSTArrayBase_ctor((__int64)(v1014));
-    v1030 = (__int64)((__int64)&lframe + (__int64)16);
+    BSTArrayBase_ctor(v1014);
+    v1030 = (__int64)&lframe + (__int64)16;
     v1031 = (unsigned int)(v1016);
-    v1032 = (__int64)(v1015);
-    BSMultisound_GetForwardingList((__int64)(v1032), (int)((int)(v1031)), (__int64)(v1030));
-    v1046 = (__int64)(v1015);
-    masterID = (int)BSMultisound_QMasterID((__int64)(v1046));
+    v1032 = v1015;
+    BSMultisound_GetForwardingList(v1032, (int)(v1031), v1030);
+    v1046 = v1015;
+    masterID = BSMultisound_QMasterID(v1046);
     v1060 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 32));
-    v1061 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-    v1062 = (unsigned int)(masterID);
-    v1063 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    v1064 = (__int64)((__int64)&lframe);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1063);
-    v1065 = (__int64)((__int64)&lframe + (__int64)16);
-    v1066 = (__int64)((__int64)&lframe + (__int64)40);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1065);
-    insertUninitialized = (unsigned char)BSTArrayBase_InsertUninitialized((__int64)(v1066), (__int64)(v1064), (__int64)(v1061), (int)((int)(v1060)), (int)((int)(v1011)), (int)((int)4));
-    v1080 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+    v1061 = *(__int64*)((char*)((__int64)&lframe) + 24);
+    v1062 = masterID;
+    v1063 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    v1064 = (__int64)&lframe;
+    *(__int64*)((char*)((__int64)&lframe)) = v1063;
+    v1065 = (__int64)&lframe + (__int64)16;
+    v1066 = (__int64)&lframe + (__int64)40;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1065;
+    insertUninitialized = (unsigned char)BSTArrayBase_InsertUninitialized(v1066, v1064, v1061, (int)(v1060), (int)(v1011), 4);
+    v1080 = *(__int64*)((char*)((__int64)&lframe) + 24);
     if (insertUninitialized != (unsigned char)0) {
         std::atomic_signal_fence(std::memory_order_seq_cst); if (v1080 != (__int64)0) {
             *(int*)((char*)(v1080)) = (int)(v1062);
-            v1080 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+            v1080 = *(__int64*)((char*)((__int64)&lframe) + 24);
         }
     }
     v1081 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
-    v1082 = (__int64)(v1080);
-    v1083 = (__int64)(v1011);
-    v1084.rz_v = (__int64)(((unsigned int)(v1081) == (unsigned int)0) ? v1011 : v1082);
+    v1082 = v1080;
+    v1083 = v1011;
+    v1084.rz_v = ((unsigned int)(v1081) == (unsigned int)0) ? v1011 : v1082;
     if ((unsigned int)(v1081) != (unsigned int)0) {
-        std::atomic_signal_fence(std::memory_order_seq_cst); t16 = (__int64)(v1081 << (int)2);
-        v1083 = (__int64)(v1080 + t16);
+        std::atomic_signal_fence(std::memory_order_seq_cst); t16 = v1081 << 2;
+        v1083 = v1080 + t16;
     }
     if (v1084.rz_v != v1083) {
         do {
             rz_v2 = (unsigned int)(*(int*)((char*)(v1084.rz_v)));
-            v1086 = (__int64)(*(__int64*)((char*)(v1013)));
-            v1087 = (__int64)((__int64)&v_lh0);
-            v1088 = (unsigned int)(rz_v2);
-            v1089 = (unsigned int)((unsigned int)0);
-            BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1089)));
-            v1103 = (__int64)(*(__int64*)((char*)(v1086) + 80));
-            v1104 = (__int64)(v1011);
+            v1086 = *(__int64*)((char*)(v1013));
+            v1087 = (__int64)&v_lh0;
+            v1088 = rz_v2;
+            v1089 = (unsigned int)0;
+            BSCRC32_GenerateCRC_2(v1087, (int)(v1088), (int)(v1089));
+            v1103 = *(__int64*)((char*)(v1086) + 80);
+            v1104 = v1011;
             if (v1103 != (__int64)0) {
                 v1105 = (unsigned int)(*(int*)((char*)(v1086) + 52));
                 v1106 = (unsigned int)(v_lh0);
-                v1107 = (unsigned int)(v1105 - (unsigned int)1);
-                v1108 = (__int64)(v1107 & v1106);
-                t22 = (__int64)(v1108 << (int)1);
-                v1094 = (__int64)(v1108 + t22);
-                t23 = (__int64)(v1094 << (int)3);
-                v1109 = (__int64)(v1103 + t23);
-                if (v1109 != (__int64)0 && (__int64)*(__int64*)((char*)(v1109) + 16) != v1104) {
+                v1107 = v1105 - (unsigned int)1;
+                v1108 = v1107 & v1106;
+                t22 = v1108 << 1;
+                v1094 = v1108 + t22;
+                t23 = v1094 << 3;
+                v1109 = v1103 + t23;
+                if (v1109 != (__int64)0 && *(__int64*)((char*)(v1109) + 16) != v1104) {
                     for (;;) {
-                        if ((int)*(int*)((char*)(v1109)) != (int)(rz_v2)) {
-                            v1109 = (__int64)(*(__int64*)((char*)(v1109) + 16));
-                            if (v1109 != (__int64)0 && v1109 != (__int64)*(__int64*)((char*)(v1086) + 64)) continue;
+                        if (*(int*)((char*)(v1109)) != (int)(rz_v2)) {
+                            v1109 = *(__int64*)((char*)(v1109) + 16);
+                            if (v1109 != (__int64)0 && v1109 != *(__int64*)((char*)(v1086) + 64)) continue;
                         } else {
-                            v1104 = (__int64)(v1109);
+                            v1104 = v1109;
                         }
                         break;
                     }
@@ -4885,36 +4877,36 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
             }
             if (GetAtEntry(v1104, v1111)) {
                 v1112 = (unsigned int)(*(int*)((char*)(v1111) + 152));
-                v1113 = (unsigned int)(v1112 >> (unsigned char)5);
+                v1113 = v1112 >> (unsigned char)5;
                 t31 = (unsigned char)((unsigned char)(v1113) & (unsigned char)1);
                 if (t31 != (unsigned char)0) goto LType;
             }
-            v1084.rz_v = (__int64)(v1084.rz_v + (__int64)4);
+            v1084.rz_v = v1084.rz_v + (__int64)4;
         } while (v1084.rz_v != v1083);
         goto L141ad4cdf;
         LType:;
-        v1012 = (float)(*(float*)((char*)(v1111) + 168));
+        v1012 = *(float*)((char*)(v1111) + 168);
         L141ad4cdf:;
     }
-    v1116 = (float)(v1012);
-    v1117 = (__int64)(v1015);
-    update = (unsigned char)BSMultisound_Update((__int64)(v1117), (float)(v1116));
+    v1116 = v1012;
+    v1117 = v1015;
+    update = (unsigned char)BSMultisound_Update(v1117, v1116);
     if (update == (unsigned char)0) {
-        v1135 = (__int64)(*(__int64*)((char*)(v1013) + 8));
-        reserve = (__int64)BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve((__int64)(v1135));
+        v1135 = *(__int64*)((char*)(v1013) + 8);
+        reserve = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(v1135);
         if (reserve != (__int64)0) {
             *(int*)((char*)(reserve)) = (int)(v1016);
         }
     }
-    if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1011) {
-        v1151 = (__int64)((__int64)&lframe + (__int64)16);
-        BSScrapArrayAllocator_Deallocate((__int64)(v1151));
+    if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1011) {
+        v1151 = (__int64)&lframe + (__int64)16;
+        BSScrapArrayAllocator_Deallocate(v1151);
         *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1011));
     }
-    v1165 = (__int64)((__int64)&lframe + (__int64)40);
-    BSTArrayBase_dtor((__int64)(v1165));
-    v1179 = (unsigned int)((int)1);
-    return (int)((int)(v1179));
+    v1165 = (__int64)&lframe + (__int64)40;
+    BSTArrayBase_dtor(v1165);
+    v1179 = (unsigned int)(1);
+    return (int)(v1179);
 }
 }   // namespace ns_BSAudioManager_lambda_1be2ce7b_operator_call
 
@@ -7506,15 +7498,9 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 
 int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
 {
-    __int64 ptr;
-    unsigned int count;
-    __int64 cursor;
-    __int64 value;
     unsigned int value2;
     __int64 ptr2;
-    __int64 value3;
-    __int64 value4;
-    unsigned int value5;
+    __int64 crc;
     __int64 ptr3;
     __int64 ptr4;
     __int64 value6;
@@ -7524,21 +7510,19 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
     __int64 ptr7;
     __int64 value8;
     __int64 value9;
-    ptr = *(__int64*)(obj + 8);
-    count = *(int*)(obj + 0x38);
-    cursor = *(__int64*)(obj + 0x30);
-    value = ptr + 128;
+    __int64 ptr = *(__int64*)(obj + 8);
+    unsigned int count = *(int*)(obj + 0x38);
+    __int64 cursor = *(__int64*)(obj + 0x30);
+    __int64 value = ptr + 128;
     while (count != 0) {
         value2 = *(int*)cursor;
         ptr2 = *(__int64*)aFunctor;
-        value3 = (__int64)&value4;
-        value5 = value2;
         --count;
         ptr3 = ptr2 + 288;
-        BSCRC32_GenerateCRC_2(value3, value5, 0);
+        BSCRC32_GenerateCRC_2((__int64)&crc, value2, 0);
         ptr4 = *(__int64*)(ptr3 + 0x20);
         if (ptr4 != 0) {
-            value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
+            value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)crc;
             value7 = value6 + (value6 << 1);
             ptr5 = ptr4 + (value7 << 3);
             if (*(__int64*)(ptr4 + value7 * 8 + 16) != 0) {
@@ -11459,8 +11443,7 @@ Object* BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(Object* apArg1, 
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     functor.allocator = apArg1;
     BSTArrayBase_InitialReserve(&apArg1->m28, *(BSTArrayBase::IAllocatorFunctor*)&functor, aCopy->iSize, 8);
-    uint32_t count;
-    count = aCopy->iSize;
+    uint32_t count = aCopy->iSize;
     void* __restrict first;
     if (count == 0)
     {
@@ -11477,12 +11460,11 @@ Object* BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(Object* apArg1, 
             first = *(void**)((uint8_t*)aCopy + 8);
         }
     }
-    void* last;
-    last = 0;
+    void* last = 0;
     if (0 != count)
     {
         void* src = aCopy;
-        if (!((aCopy->m0 & 0x80000000) == 0)) {
+        if ((aCopy->m0 & 0x80000000) != 0) {
             src = (uint8_t*)aCopy + 8;
         } else {
             src = *(void**)((uint8_t*)aCopy + 8);
@@ -11510,8 +11492,7 @@ Object* BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(Object* apArg1, 
                 {
                     destBase = *(void**)((uint8_t*)apArg1 + 8);
                 }
-                void* dest;
-                dest = (uint8_t*)destBase + (uint64_t)index * 8;
+                void* dest = (uint8_t*)destBase + (uint64_t)index * 8;
                 if (dest != 0)
                 {
                     *(void**)dest = *(void**)cur;
@@ -11735,35 +11716,7 @@ BlockTree* BSTHashMapBase_ctor_BSGameSound(BlockTree* tree)
 }   // namespace ns_BSTHashMapBase_ctor_BSGameSound
 
 // @f4 0x141adc130  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x141adcae0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_BSGameSound_ctor {
@@ -12682,52 +12635,7 @@ void BSTList_BSGameSound_BSTListHeapAllocator_dtor(layout::BSTList_BSGameSound* 
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_dtor
 
 // @f4 0x141adddf0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x141addff0  bscore/BSTScatterTable.h:1024
 template BSTDefaultScatterTable<unsigned int, BSGameSound*>::TableBase::~BSTScatterTableBase();
@@ -14212,9 +14120,9 @@ BSAudioInit* BSAudioInit_operator_assign(BSAudioInit* apThis, Arg1* apArg1)
 	apThis->uiAudioHWThread = apArg1->uiAudioHWThread;
 	apThis->uiStreamingThreshold = apArg1->uiStreamingThreshold;
 	apThis->fDefaultMasterVolume = apArg1->fDefaultMasterVolume;
-	apThis->bRunDisabled = (unsigned char)apArg1->bRunDisabled;
-	apThis->bEnableAudioCache = (unsigned char)apArg1->bEnableAudioCache;
-	apThis->bEnableAsyncLoads = (unsigned char)apArg1->bEnableAsyncLoads;
+	apThis->bRunDisabled = apArg1->bRunDisabled;
+	apThis->bEnableAudioCache = apArg1->bEnableAudioCache;
+	apThis->bEnableAsyncLoads = apArg1->bEnableAsyncLoads;
 	return apThis;
 }
 }   // namespace ns_BSAudioInit_operator_assign
@@ -14891,8 +14799,8 @@ DataOwner* BSTSmallArray_unsigned_int_2_scalar_deleting_dtor(DataOwner* object, 
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
     }
 
     return object;
@@ -15619,18 +15527,7 @@ template class BSTArray<PendingAudioIO, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_Add
 
 // @f4 0x141ae1460  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Add {
-void** BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Add(BSGameSound* const&);
 
 // @f4 0x141ae14d0  bscore/bstlist.inl:156
 namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_AddFront {
@@ -15959,33 +15856,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSISoundCategoryUtils(ArrayAllocator
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSISoundCategoryUtils
 
 // @f4 0x141ae1c30  bscore/BSTObjectArena.h:554
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+template BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x141ae1ee0  bsaudio/BSAudioManager.cpp:392
 namespace ns_VolumeFadeDesc_CalcCurrentVolume {
@@ -16295,74 +16166,7 @@ void BSTList_BSGameSound_BSTListHeapAllocator_Clear(BSTList_BSGameSound_ptr_BSTL
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_Clear
 
 // @f4 0x141ae22e0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page {
-    void* cBuffer[32];
-    BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
-    BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x141ae2450  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_ClearFront {

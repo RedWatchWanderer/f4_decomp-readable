@@ -888,7 +888,7 @@ int hkbGeneratorOutputUtils::computeNumSparseTrackWeights(const hkbGeneratorOutp
 // @f4 0x14188d020  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1595
 uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t count)
 {
-    uint64_t n = (uint64_t)(uint32_t)(count + 1);
+    uint64_t n = (uint64_t)(count + 1);
     return (n * 4 + 0xf) & 0xfffffffffffffff0ull;
 }
 

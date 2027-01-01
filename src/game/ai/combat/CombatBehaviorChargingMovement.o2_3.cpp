@@ -457,16 +457,14 @@ void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(Combat
     CombatPathingRequest_SaveGame();
     CombatPathingGoalPolicyWithdraw_SaveGame(reinterpret_cast<uint64_t>(&self->GoalData), apSaveGameBuffer);
     CombatPathingSearchPolicyStandard_SaveGame(reinterpret_cast<uint64_t>(&self->SearchData), apSaveGameBuffer);
-    const float value561 = self->SearchData.fGoalDirection;
-    const uint32_t value641 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value701 = apSaveGameBuffer->iBufferSize;
-    if (!((value641 + 4) <= value701)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value641 + 4));
+    const float goalDirection = self->SearchData.fGoalDirection;
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 4) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
-    const uint32_t value851 = apSaveGameBuffer->iBufferPosition;
-    const uint64_t value881 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>(static_cast<uint64_t>(value851) + value881) = value561;
-    apSaveGameBuffer->iBufferPosition = (value641 + 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + buffer) = goalDirection;
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 4);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw
 
@@ -3289,16 +3287,16 @@ void CombatSharedPathT_CombatCoveredPath_Update(uint64_t self)
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(value91) - 0x4) <= 2)) {
         CombatPath_SetLastState(self, value91);
         const uint32_t value301 = *reinterpret_cast<const uint32_t*>(self + 0xb8);
-        if (!(value301 != 2)) {
+        if (value301 == 2) {
             CombatSharedPathT_CombatCoveredPath_UpdatePath(self);
         } else {
-            if (!(((value301 + 0xfffffff9u) & 0xfffffffdu) == 0)) {
-                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-                if (!(value641 == 0)) {
+            if (((value301 + 0xfffffff9u) & 0xfffffffdu) != 0) {
+                const uint64_t movementRequest = *reinterpret_cast<const uint64_t*>(self + 0x98);
+                if (movementRequest != 0) {
                     CombatSharedPathT_CombatCoveredPath_UpdatePartner(self);
                 } else {
-                    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x78);
-                    if (!(value841 == 0)) {
+                    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x78);
+                    if (path != 0) {
                         CombatSharedPathT_CombatCoveredPath_UpdatePartnerSearch(self);
                     } else {
                         CombatPath_SetState(self, CombatPath::FAILED);
@@ -3310,7 +3308,7 @@ void CombatSharedPathT_CombatCoveredPath_Update(uint64_t self)
             }
         }
     } else {
-        if (!(value91 != 4)) {
+        if (value91 == 4) {
             CombatCoveredPath_Update(self);
         }
     }

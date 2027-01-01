@@ -142,7 +142,6 @@ void hclConvexGeometryShape_createTransformedShape();
 void hclConvexGeometryShape_createTransformedShapeVirtual(void)
 {
     hclConvexGeometryShape_createTransformedShape();
-    return;
 }
 
 // @f4 0x141dfadd0  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.inl:12
@@ -203,7 +202,6 @@ void hclConvexGeometryShape_getClosestPoint();
 void hclConvexGeometryShape_getClosestPointVirtual(void)
 {
     hclConvexGeometryShape_getClosestPoint();
-    return;
 }
 
 // @f4 0x142b0c2f0  Havok/cloth/cloth/classes/reflections/hclConvexGeometryShapeReflection.cpp:69

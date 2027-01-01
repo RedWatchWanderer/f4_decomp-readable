@@ -13,7 +13,6 @@ void NiGeometry_CopyMembers();
 void NiTriBasedGeom_CopyMembers(void)
 {
     NiGeometry_CopyMembers();
-    return;
 }
 
 // @f4 0x141bc9b00  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:58
@@ -22,7 +21,6 @@ void NiGeometry_LoadBinary();
 void NiTriBasedGeom_LoadBinary(void)
 {
     NiGeometry_LoadBinary();
-    return;
 }
 
 // @f4 0x141bc9b10  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:63
@@ -31,7 +29,6 @@ void NiGeometry_LinkObject();
 void NiTriBasedGeom_LinkObject(void)
 {
     NiGeometry_LinkObject();
-    return;
 }
 
 // @f4 0x141bc9b20  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:68
@@ -40,7 +37,6 @@ void NiGeometry_RegisterStreamables();
 void NiTriBasedGeom_RegisterStreamables(void)
 {
     NiGeometry_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc9b30  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:73
@@ -49,7 +45,6 @@ void NiGeometry_SaveBinary();
 void NiTriBasedGeom_SaveBinary(void)
 {
     NiGeometry_SaveBinary();
-    return;
 }
 
 // @f4 0x141bc9b40  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:78
@@ -58,7 +53,6 @@ void NiGeometry_IsEqual();
 void NiTriBasedGeom_IsEqual(void)
 {
     NiGeometry_IsEqual();
-    return;
 }
 
 // @f4 0x141bc9b50  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:35
@@ -79,7 +73,6 @@ void NiGeometry_SetModelData();
 void NiTriBasedGeom_SetModelData(void)
 {
     NiGeometry_SetModelData();
-    return;
 }
 
 // @f4 0x141bc9b80  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:99
@@ -193,20 +186,13 @@ CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor()
 namespace ns_NiTriBasedGeom_scalar_deleting_dtor {
 extern const void* const NiTriBasedGeom_vftable[];
 void NiGeometry_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTriBasedGeom; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteNiTriBasedGeom(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiTriBasedGeom_vftable;
     NiGeometry_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

@@ -15,6 +15,7 @@
 #include "NiPoint3A.h"
 #include "types/MovementCorrection.h"
 #include "types/IdleResultMovementData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1424f3b40  bspathfinding/MovementSelectIdleUtils.cpp:55
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -556,12 +557,6 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
 
 // @f4 0x1424f58f0
 namespace ns_IMovementPlayIdleResult_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IMovementPlayIdleResult, vtable slot 0 is its scalar deleting destructor)
 class IMovementPlayIdleResult
 {
@@ -575,9 +570,7 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 {
 	this->IMovementPlayIdleResult::~IMovementPlayIdleResult();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -585,13 +578,6 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 
 // @f4 0x1424f5940
 namespace ns_ISelectIdleFilter_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -605,9 +591,7 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -615,13 +599,6 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x1424f5990
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToMovementSelectionData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -635,9 +612,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -645,13 +620,6 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 
 // @f4 0x1424f59e0
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -665,49 +633,14 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
 }   // namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_deleting_dtor
 
 // @f4 0x1424f5a30  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_IdleResultMovementData {
-struct Page
-{
-    unsigned char cBuffer[0x1c00];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x1c00 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position BSTObjectArena_Begin_IdleResultMovementData() const;
-
-    uint8_t unknown000[0x8];
-    void* pHead;
-    uint8_t unknown010[0x8];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_Begin_IdleResultMovementData() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_Begin_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Begin() const;
 
 // @f4 0x1424f5aa0  bspathfinding/MovementSelectIdleUtils.cpp:203
 namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_BuildCorrectionData {
@@ -1065,40 +998,7 @@ unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequir
 }
 
 // @f4 0x1424f5e50  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_IdleResultMovementData {
-struct Page
-{
-    unsigned char cBuffer[0x1c00];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x1c00 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position BSTObjectArena_begin_IdleResultMovementData() const;
-
-    uint8_t unknown000[0x8];
-    void* pHead;
-    uint8_t unknown010[0x8];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_begin_IdleResultMovementData() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_begin_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::begin() const;
 
 // @f4 0x142b39ae0  bscore/bscoremath.h:47
 extern float DEG_1_MovementSelectIdleUtils;

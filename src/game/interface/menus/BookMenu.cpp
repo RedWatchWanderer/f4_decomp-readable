@@ -87,10 +87,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
-
 // src: modding community, the mutable string stores 16-bit length and capacity.
 struct BSString {
     char* data;
@@ -323,10 +319,7 @@ BookMenu::~BookMenu() {
         size_t required = 1;
         char* previous = buffer;
         if (static_cast<uint16_t>(required) > text.capacity) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            buffer = static_cast<char*>(MemoryManager_Instance_cbuffer.Allocate(required, 0, false));
+            buffer = static_cast<char*>(MemoryManager::Instance().Allocate(required, 0, false));
             text.data = buffer;
             size_t allocated = buffer ? required : 0;
             text.capacity = allocated <= UINT16_MAX ? static_cast<uint16_t>(allocated) : UINT16_MAX;
@@ -344,10 +337,7 @@ BookMenu::~BookMenu() {
                 text.data = nullptr;
             }
             if (previous != text.data && previous) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+                MemoryManager::Instance().Deallocate(previous, false);
             }
         }
     }
@@ -847,13 +837,12 @@ void BookMenu_SetButtonVisibility(char*, uint32_t, uint32_t, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BookMenu_Call(char* self, char* arParams)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arParams + 0x28));
-    if (value1 == 3) {
-        char* value2 = *reinterpret_cast<char**>((arParams + 0x20));
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((value2 + 0x50));
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((value2 + 0x30));
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((value2 + 0x10));
-        BookMenu_SetButtonVisibility(self, value5, value4, value3);
+    uint32_t argCount = *reinterpret_cast<uint32_t*>((arParams + 0x28));
+    if (argCount == 3) {
+        char* args = *reinterpret_cast<char**>((arParams + 0x20));
+        uint32_t value4 = *reinterpret_cast<uint32_t*>((args + 0x30));
+        uint32_t value5 = *reinterpret_cast<uint32_t*>((args + 0x10));
+        BookMenu_SetButtonVisibility(self, value5, value4, *reinterpret_cast<uint32_t*>((args + 0x50)));
     }
 }
 }   // namespace ns_BookMenu_Call
@@ -865,12 +854,10 @@ extern char* pBookMenu;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BookMenu::SetBookVisibility(bool aVisible)
 {
-    char* value1 = pBookMenu;
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x118));
+    if (pBookMenu != 0) {
+        char* value2 = *reinterpret_cast<char**>((pBookMenu + 0x118));
         if (value2 != 0) {
-            bool value4 = aVisible == 0;
-            reinterpret_cast<NiNode*>(value2)->SetAppCulled(value4);
+            reinterpret_cast<NiNode*>(value2)->SetAppCulled(aVisible == 0);
         }
         return;
     }
@@ -1611,7 +1598,7 @@ void* UserEvents_QNextPage()
 {
     if ((UserEvents_QNextPage_local_static_guard & 1) == 0)
     {
-        UserEvents_QNextPage_local_static_guard = UserEvents_QNextPage_local_static_guard | 1;
+        UserEvents_QNextPage_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QNextPage_NextPageStr, "NextPage");
         atexit_atonexit(atexit_UserEvents_QNextPage_NextPageStr);
     }
@@ -2196,22 +2183,14 @@ void atexit_BookMenu_spBookREFR()
 
 // @f4 0x142bf0470
 namespace ns_atexit_BookMenu_strBookText {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BookMenu_strBookText;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_BookMenu_strBookText()
 {
     void* rbx = BookMenu_strBookText;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
         BookMenu_strBookText = 0;
     }
 }

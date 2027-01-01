@@ -60,13 +60,13 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSModelMaterialSwap_vftable);
     TESModel_ClearDataComponent();
     const uint8_t value481 = TESDataHandler_bSaveLoad;
-    if (!(value481 != 0)) {
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value541 == 0)) {
-            const uint32_t value631 = *reinterpret_cast<const uint32_t*>(value541 + 0x10);
-            if (!((static_cast<uint8_t>((value631 >> 14)) & 1) == 0)) {
-                const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value541);
-                delete reinterpret_cast<BGSMaterialSwap*>(value541);
+    if (value481 == 0) {
+        const uint64_t oldSwapForm = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        if (oldSwapForm != 0) {
+            const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
+            if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
+                const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldSwapForm);
+                delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
     }
@@ -104,13 +104,13 @@ void BGSModelMaterialSwap_ClearDataComponent(BGSModelMaterialSwap* self)
 {
     TESModel_ClearDataComponent();
     const uint8_t value381 = TESDataHandler_bSaveLoad;
-    if (!(value381 != 0)) {
-        const uint64_t value441 = reinterpret_cast<uint64_t>(self->pSwapForm);
-        if (!(value441 == 0)) {
-            const uint32_t value531 = *reinterpret_cast<const uint32_t*>(value441 + 0x10);
-            if (!((static_cast<uint8_t>((value531 >> 14)) & 1) == 0)) {
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value441);
-                delete reinterpret_cast<BGSMaterialSwap*>(value441);
+    if (value381 == 0) {
+        const uint64_t oldSwapForm = reinterpret_cast<uint64_t>(self->pSwapForm);
+        if (oldSwapForm != 0) {
+            const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
+            if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
+                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(oldSwapForm);
+                delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
     }
@@ -830,20 +830,13 @@ public:
     void* BGSModelMaterialSwap_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSModelMaterialSwap_dtor(void* object);
 
 void* BGSModelMaterialSwap::BGSModelMaterialSwap_scalar_deleting_dtor(unsigned int flags)
 {
     BGSModelMaterialSwap_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

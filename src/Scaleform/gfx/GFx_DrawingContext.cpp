@@ -265,10 +265,10 @@ void Scaleform_GFx_DrawingContext_dtor(DrawingContext* apArg1)
     }
     if (apArg1->pTreeContainer != 0)
     {
-        void* value8 = apArg1->pTreeContainer;
+        void* treeContainer = apArg1->pTreeContainer;
         if (--apArg1->pTreeContainer->m8 == 0)
         {
-            Scaleform_Render_ContextImpl_Entry_destroyHelper(value8);
+            Scaleform_Render_ContextImpl_Entry_destroyHelper(treeContainer);
         }
     }
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
@@ -657,12 +657,10 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uin
 
 uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(ShapeDataPacked* self,uint64_t stroke)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(&self->StrokeStyles.Data), (uint64_t)(reinterpret_cast<int64_t>(self) + 0x48), (uint64_t)(static_cast<int64_t>(self->StrokeStyles.Data.Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->StrokeStyles.Data.Data) + (self->StrokeStyles.Data.Size * 5 + -5) * 8;
+  int64_t value1 = reinterpret_cast<int64_t>(self->StrokeStyles.Data.Data) + (self->StrokeStyles.Data.Size * 5 - 5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(stroke));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), stroke);
   }
   return *(uint32_t *)(reinterpret_cast<int64_t>(self) + 0x50);
 }
@@ -847,8 +845,7 @@ void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool hin
     unsigned int rgba = apArg3;
     if ((rgba & 0xff000000) != 0)
     {
-        float lineWidth;
-        lineWidth = apArg2;
+        float lineWidth = apArg2;
         if (0.0f >= apArg2)
         {
             lineWidth = 0.05f;
@@ -1820,7 +1817,6 @@ template class Scaleform::Render::ShapeDataPacked<Scaleform::ArrayDH<unsigned ch
 // @f4 0x142266ac0  Scaleform/render/render_shapedatapacked.h:255
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_EndShape_ArrayDH {
 namespace Scaleform {
-
 struct ArrayDefaultPolicy {};
 template<class T, int N> struct AllocatorDH {};
 
@@ -1839,7 +1835,6 @@ public:
 template<class T, int N, class P> class ArrayDH {};
 
 namespace Render {
-
 struct PathDataEncoder {
     ArrayDataBase<unsigned char, AllocatorDH<unsigned char, 2>, ArrayDefaultPolicy>* Data;
 };
@@ -1852,7 +1847,6 @@ public:
     float Multiplier;
     void EndShape();
 };
-
 } // namespace Render
 } // namespace Scaleform
 
@@ -1863,7 +1857,7 @@ void Scaleform::Render::ShapeDataPackedEncoder<ArrayType>::EndShape()
     unsigned __int64 size = this->Encoder.Data->Size;
     DataT* data = this->Encoder.Data;
     void* heap = data->Heap;
-    size = size + 1;
+    ++size;
     if (size < data->Size)
     {
         if (size < (data->Capacity >> 1))
@@ -2648,14 +2642,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uin
 
 void Scaleform_ArrayBase_PushBack_StrokeStyleType(ArrayBase* self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->Data.Data) + (self->Data.Size * 5 + -5) * 8;
+  int64_t value1 = reinterpret_cast<int64_t>(self->Data.Data) + (self->Data.Size * 5 - 5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), val);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_StrokeStyleType
 
@@ -2665,14 +2656,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uin
 
 void Scaleform_ArrayData_PushBack_StrokeStyleType(layout::ArrayData_StrokeStyleType* self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->Data) + (self->Size * 5 + -5) * 8;
+  int64_t value1 = reinterpret_cast<int64_t>(self->Data) + (self->Size * 5 - 5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), val);
   }
-  return;
 }
 
 // @f4 0x142267180  Scaleform/kernel/sf_array.h:306
@@ -3412,7 +3400,6 @@ void Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode(int64_t *self)
   *(int64_t *)(self[1] + 0x10) = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142267f80  Scaleform/kernel/sf_array.h:114
@@ -3674,17 +3661,17 @@ void Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH(Scaleform_Render_ShapeDa
     Scaleform_Render_ShapeDataPackedEncoder encoder;
     void* value = apArg1->pContainer;
     encoder.Multiplier = apArg1->Multiplier;
-    float value2 = apArg1->Multiplier;
+    float multiplier = apArg1->Multiplier;
     encoder.Encoder = value;
     Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayDH(&encoder, type, type, leftStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, leftStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, rightStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, strokeStyle);
-    int x = (int)(value2 * startX);
+    int x = (int)(multiplier * startX);
     pos->LastX = x;
     pos->StartX = x;
     Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH(&encoder, x);
-    int y = (int)(value2 * startY);
+    int y = (int)(multiplier * startY);
     pos->LastY = y;
     pos->StartY = y;
     Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH(&encoder, y);

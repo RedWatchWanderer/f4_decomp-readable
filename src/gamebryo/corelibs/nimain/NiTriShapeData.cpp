@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bd5be0  gamebryo/corelibs/nimain/NiTriShapeData.cpp:200
 namespace ns_NiTriShapeData_LoadBinary {
@@ -58,13 +59,13 @@ void NiTriShapeData::LoadBinary(NiStream& kStream)
         reader->Read(buffer, (uint64_t)m_uiTriListLength * 2);
     }
 
-    uint16_t num;
+    uint16_t usnormals;
     reader = kStream.m_pkIstr;
-    reader->Read(&num, 2);
+    reader->Read(&usnormals, 2);
 
-    if (num)
+    if (usnormals)
     {
-        for (uint16_t usI = 0; usI < num; ++usI)
+        for (uint16_t usI = 0; usI < usnormals; ++usI)
         {
             NiBinaryStream* r = kStream.m_pkIstr;
             uint16_t usCount;
@@ -86,7 +87,6 @@ void NiTriBasedGeomData_LinkObject();
 void NiTriShapeData_LinkObject(void)
 {
     NiTriBasedGeomData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd5d20  gamebryo/corelibs/nimain/NiTriShapeData.cpp:239
@@ -95,7 +95,6 @@ void NiTriBasedGeomData_RegisterStreamables();
 void NiTriShapeData_RegisterStreamables(void)
 {
     NiTriBasedGeomData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd5d30  gamebryo/corelibs/nimain/NiTriShapeData.cpp:244
@@ -822,7 +821,6 @@ void NiTriShapeData_CreateObject();
 void CreateNS_NiTriShapeData_Create(void)
 {
     NiTriShapeData_CreateObject();
-    return;
 }
 
 // @f4 0x141bd64e0
@@ -836,11 +834,7 @@ struct NiTriShapeData
     void* m_pusTriList; // +0x88
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTriShapeData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiTriBasedGeomData_dtor(void*);
 
@@ -854,11 +848,7 @@ void* NiTriShapeData_scalar_deleting_dtor(NiTriShapeData* apArg1, int apArg2)
     NiTriBasedGeomData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

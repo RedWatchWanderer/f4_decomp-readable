@@ -7397,7 +7397,7 @@ namespace Scaleform
         {
             DataDescUnion bits;
             bits.pData = pData;
-            bits.HeapTypeBits = bits.HeapTypeBits & ~(unsigned __int64)HT_Mask;
+            bits.HeapTypeBits &= ~(unsigned __int64)HT_Mask;
             return bits.pData;
         }
         const char* ToCStr() const { return GetData()->Data; }
@@ -7796,7 +7796,7 @@ namespace Scaleform
         {
             DataDescUnion bits;
             bits.pData = pData;
-            bits.HeapTypeBits = bits.HeapTypeBits & ~(unsigned __int64)HT_Mask;
+            bits.HeapTypeBits &= ~(unsigned __int64)HT_Mask;
             return bits.pData;
         }
         const char* ToCStr() const { return GetData()->Data; }
@@ -8153,7 +8153,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetBinaryData {
 // src: PC_PDB_2019 0x1421c86f0
 
 namespace Scaleform {
-
 template <class T, int SID, class Policy>
 class ArrayPOD
 {
@@ -8172,7 +8171,6 @@ struct ArrayDefaultPolicy
 };
 
 namespace GFx { namespace AS3 {
-
 class ASVM;
 class VMAppDomain;
 class Object;
@@ -8281,7 +8279,7 @@ private:
                 pPtr = (T*)((uintptr_t)p - 1);
             else if (p->RefCount & 0x3fffff)
             {
-                p->RefCount = p->RefCount - 1;
+                --p->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
@@ -8291,7 +8289,6 @@ private:
 };
 
 namespace Instances { namespace fl_events {
-
 class EventDispatcher : public Object
 {
 public:
@@ -8301,11 +8298,9 @@ public:
     void* unk48;
     void* unk50;
 };
-
 }}
 
 namespace Instances { namespace fl_net {
-
 class URLLoader : public fl_events::EventDispatcher
 {
 public:
@@ -8315,7 +8310,6 @@ public:
     unsigned bytesTotal;    // 0x5C
     Value data;             // 0x60
 };
-
 }}
 
 Class* Scaleform_GFx_AS3_VM_GetClass(ASVM* vm, const StringDataPtr& name, VMAppDomain& appDomain);
@@ -8324,7 +8318,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Set_uint64(Object* byteArray
 void Scaleform_GFx_AS3_Value_Assign_Object(Value* value, Object* object);
 
 namespace Instances { namespace fl_net {
-
 void URLLoader::SetBinaryData(const Scaleform::ArrayPOD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>& binaryData)
 {
     ASVM* vm = pTraits->pVM;
@@ -8338,9 +8331,7 @@ void URLLoader::SetBinaryData(const Scaleform::ArrayPOD<unsigned char, 2, Scalef
         Scaleform_GFx_AS3_Value_Assign_Object(&data, arrObj.GetPtr());
     }
 }
-
 }}
-
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetBinaryData
 
@@ -11153,14 +11144,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -11349,7 +11338,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -11511,7 +11499,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

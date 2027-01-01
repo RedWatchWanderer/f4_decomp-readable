@@ -199,7 +199,6 @@ struct Result2
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -215,14 +214,13 @@ BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifie
 {
 	hkStringPtr_dtor(&apThis->m_targetName);
 	hkbNode_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	unsigned short v0 = apThis->ua;
-	unsigned int v1;
-	v1 = 0xe0;
-	if ((unsigned short)v0 != 0xffff)
+	unsigned int v1 = 0xe0;
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = v0;
 	}
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r2->p58->blockFree(apThis, v1);
@@ -236,7 +234,6 @@ class Type;
 
 class Type
 {
-
 public:
 	virtual void V0();
 	virtual void GetTargetInfoImpl(unsigned __int64, unsigned int, unsigned __int64, unsigned char, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
@@ -246,9 +243,9 @@ extern Type* BSIAlignBoneModifierSingleton_pInstanceS;
 
 void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned __int64 auiArg8)
 {
-	Type* v0 = BSIAlignBoneModifierSingleton_pInstanceS;
-	if (v0)
+	Type* instanceS = BSIAlignBoneModifierSingleton_pInstanceS;
+	if (instanceS)
 	{
-	v0->GetTargetInfoImpl(auiArg0, (unsigned int)auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
+	instanceS->GetTargetInfoImpl(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
 	}
 }

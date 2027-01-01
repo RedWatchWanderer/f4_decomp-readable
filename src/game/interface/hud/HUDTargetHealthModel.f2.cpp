@@ -75,7 +75,6 @@ float HUDTargetHealthModel::GetAngleDeltaToPlayer(const NiPointer<Actor>& arspAc
 
 // @f4 0x140adb820  game/interface/hud/HUDTargetHealthModel.cpp:205
 namespace ns_HUDTargetHealthModel_lambda_0369d940_operator_call {
-
 struct __declspec(align(16)) NiPoint3A {
     float x;
     float y;
@@ -166,7 +165,7 @@ int lambda_0369d9403e711b80996fe54eab096c63::operator()() const
     float degrees = angle * RAD_TO_DEG_HUDTargetHealthModel;
     float rounded = static_cast<float>(static_cast<int>(degrees));
     if (rounded - degrees < 0.0f)
-        rounded = rounded + 1.0f;
+        rounded += 1.0f;
     int heading = static_cast<int>(rounded);
     (void)delta;
 

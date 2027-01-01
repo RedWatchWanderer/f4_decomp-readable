@@ -172,7 +172,7 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
             break;
         }
         const float& fHeldDownSecs = apEvent->fHeldDownSecs;
-        if ((apEvent->fValue != 0.0f && 0.0f == fHeldDownSecs))
+        if (apEvent->fValue != 0.0f && 0.0f == fHeldDownSecs)
         {
             ButtonPressRegistered = rUserEvent;
             break;

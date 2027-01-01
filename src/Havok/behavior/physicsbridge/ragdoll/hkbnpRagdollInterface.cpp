@@ -259,9 +259,9 @@ void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, hkaSkeleto
     hknpRagdoll* value5 = apArg1->m_ragdoll;
     if (skeleton != 0)
     {
-        void* value4 = apArg1->m_ragdoll;
+        void* ragdoll = apArg1->m_ragdoll;
         HkAddReference(skeleton);
-        value5 = (hknpRagdoll*)value4;
+        value5 = (hknpRagdoll*)ragdoll;
     }
     if (value5->m_skeleton != 0)
     {
@@ -1711,7 +1711,7 @@ hkRefPtr_hkReferencedObject* AddElement(hkArray_hkRefPtr_hkReferencedObject* sel
     if (element != NULL)
         element->m_pntr = 0;
     hkRefPtr_hkReferencedObject* result = &self->m_data[self->m_size];
-    self->m_size = self->m_size + 1;
+    ++self->m_size;
     return result;
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_expandOne

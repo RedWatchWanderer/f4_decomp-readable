@@ -59,7 +59,6 @@ void NiBoolInterpController_LoadBinary();
 void NiVisController_LoadBinary(void)
 {
     NiBoolInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c25e30  gamebryo/corelibs/nianimation/NiVisController.cpp:90
@@ -68,7 +67,6 @@ void NiBoolInterpController_LinkObject();
 void NiVisController_LinkObject(void)
 {
     NiBoolInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c25e40  gamebryo/corelibs/nianimation/NiVisController.cpp:95
@@ -77,7 +75,6 @@ void NiBoolInterpController_RegisterStreamables();
 void NiVisController_RegisterStreamables(void)
 {
     NiBoolInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c25e50  gamebryo/corelibs/nianimation/NiVisController.cpp:100
@@ -86,7 +83,6 @@ void NiBoolInterpController_SaveBinary();
 void NiVisController_SaveBinary(void)
 {
     NiBoolInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c25e60  gamebryo/corelibs/nianimation/NiVisController.cpp:105
@@ -95,7 +91,6 @@ void NiBoolInterpController_IsEqual();
 void NiVisController_IsEqual(void)
 {
     NiBoolInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c25e70  gamebryo/corelibs/nianimation/NiVisController.cpp:82
@@ -428,7 +423,6 @@ void NiVisController_CreateObject();
 void CreateNS_NiVisController_Create(void)
 {
     NiVisController_CreateObject();
-    return;
 }
 
 // @f4 0x141c26090
@@ -477,11 +471,6 @@ void NiVisController_dtor(NiVisController* apThis)
 
 // @f4 0x141c260f0
 namespace ns_NiVisController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiInterpController;
 
 void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
@@ -519,10 +508,7 @@ void* ScalarDeletingDestructor(NiVisController* object, unsigned int flags)
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

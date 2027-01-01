@@ -64,8 +64,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_65_operator_new(void* sz, void* adr)
 {
-    int tmp;
-    tmp = 0x41;
+    int tmp = 0x41;
     Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_65_operator_new
@@ -216,9 +215,8 @@ void Scaleform_Render_Renderer2DImpl_BeginDisplay(void*, void*, const Scaleform:
 
 void Renderer2D::BeginDisplay(Object* backgroundColor, const Scaleform::Render::Viewport& viewport)
 {
-    int tmp;
     void* value = pImpl;
-    tmp = backgroundColor->m0;
+    int    tmp = backgroundColor->m0;
     Scaleform_Render_Renderer2DImpl_BeginDisplay(value, &tmp, viewport);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_BeginDisplay
@@ -552,9 +550,7 @@ void* Renderer2DImpl::GetToleranceParams()
 // @f4 0x142142320  Scaleform/render/Renderer2D.cpp:62
 void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *params)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)(self + 0x10);
+  int64_t value1 = *(int64_t *)(self + 0x10);
   *(uint32_t *)(value1 + 0xcd8) = *params;
   *(uint32_t *)(value1 + 0xcdc) = params[1];
   *(uint32_t *)(value1 + 0xce0) = params[2];
@@ -573,7 +569,6 @@ void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *param
   *(uint32_t *)(value1 + 0xd14) = params[0xf];
   *(uint32_t *)(value1 + 0xd18) = params[0x10];
   *(uint32_t *)(value1 + 0xd1c) = params[0x11];
-  return;
 }
 
 // @f4 0x1421423e0  Scaleform/render/Renderer2DImpl.h:92
@@ -597,7 +592,6 @@ void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t self,uint32_t *p
   *(uint32_t *)(self + 0xd14) = params[0xf];
   *(uint32_t *)(self + 0xd18) = params[0x10];
   *(uint32_t *)(self + 0xd1c) = params[0x11];
-  return;
 }
 
 // @f4 0x142b16070  Scaleform/kernel/sf_array.h:61

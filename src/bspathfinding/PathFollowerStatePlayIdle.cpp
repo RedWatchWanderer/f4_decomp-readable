@@ -10,6 +10,7 @@
 #include "fields/PathFollowerStatePlayIdle.h"
 #include "types/PathFollowerStatePlayIdle.h"
 #include "types/BSPathingStreamWrite.h"
+#include "MemoryManager.h"
 
 // @f4 0x142567a40  bspathfinding/PathFollowerStatePlayIdle.cpp:31
 uint64_t MovementCorrection_Write(uint64_t);
@@ -52,12 +53,11 @@ void PathIdleData_Write(uint64_t self, uint64_t arStream)
 {
     MovementCorrection_Write((self + 4));
     IdleResultMovementData_Write(self + 0xa0, arStream);
-    const float value4 = *reinterpret_cast<const float*>(self + 0x180);
-    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->DoWrite(value4);
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self + 0x184);
-    reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->DoWrite(static_cast<uint32_t>(value7));
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(self + 0x185);
-    reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->DoWrite(static_cast<uint32_t>(value10));
+    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x180));
+    const uint8_t usingGoalAngle = *reinterpret_cast<const uint8_t*>(self + 0x184);
+    reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->DoWrite(static_cast<uint32_t>(usingGoalAngle));
+    const uint8_t strafingIdle = *reinterpret_cast<const uint8_t*>(self + 0x185);
+    reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->DoWrite(static_cast<uint32_t>(strafingIdle));
 }
 
 // @f4 0x142567ab0  bspathfinding/PathFollowerStatePlayIdle.cpp:41
@@ -120,12 +120,8 @@ PathFollowerStatePlayIdle* PathFollowerStatePlayIdle_ctor(PathFollowerStatePlayI
 namespace ns_PathFollowerStatePlayIdle_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void IPathFollowerState_dtor(void* self);
 extern "C" void* PathFollowerStatePlayIdle_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 struct PathFollowerStatePlayIdle {
     void* vtable;
@@ -140,10 +136,7 @@ extern "C" void PathFollowerStatePlayIdle_dtor(PathFollowerStatePlayIdle* self)
         if (_InterlockedDecrement(ref) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(ref) + 0x170);
             MovementCorrection_dtor(reinterpret_cast<uint8_t*>(ref) + 4);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
+            MemoryManager::Instance().Deallocate(ref, false);
         }
     }
     IPathFollowerState_dtor(self);
@@ -248,23 +241,15 @@ typedef void (*StoredCallback3)(uint64_t, uint64_t);
 void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
 {
-
-  bool bhasIdleData;
-
-  bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
+  bool bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
 
   reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(bhasIdleData);
 
   if (bhasIdleData) {
-
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWriteNumericID(*(uint32_t *)(*(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr + 0x178));
-
   }
 
   reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState);
-
-  return;
-
 }
 
 // @f4 0x142567f20  bspathfinding/PathFollowerStatePlayIdle.cpp:193
@@ -391,7 +376,6 @@ BSTSmartPointer_PathIdleData* BSTSmartPointer_PathIdleData::BSTSmartPointer_oper
 // @f4 0x142568040
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void PathFollowerStatePlayIdle_dtor(void*, int);
 
@@ -400,11 +384,7 @@ void* PathFollowerStatePlayIdle_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathFollowerStatePlayIdle_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

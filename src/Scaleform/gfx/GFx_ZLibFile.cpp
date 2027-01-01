@@ -45,15 +45,15 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(ZLibFile* self, uint8_t* psourceFile)
     self->RefCount = 1;
     self->pImpl = nullptr;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ZLibFile_vftable;
-    if (((uint64_t)psourceFile != (uint64_t)0)) {
+    if ((uint64_t)psourceFile != (uint64_t)0) {
         r1 = ((Scaleform::File *)psourceFile)->IsValid();
-        if (((uint8_t)r1 != (uint8_t)0x0)) {
+        if ((uint8_t)r1 != (uint8_t)0x0) {
             t2 = Scaleform_Memory_pGlobalHeap;
             h8 = 2;
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70))(t2, reinterpret_cast<uint8_t*>(self), 0x2080, (uint8_t*)&h8);
-            t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70);
-            if ((r4 != (uint64_t)0)) {
+            t3 = *(uint64_t*)((uint8_t*)t2);
+            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)t3 + 0x70))(t2, reinterpret_cast<uint8_t*>(self), 0x2080, (uint8_t*)&h8);
+            t5 = *(uint8_t**)((uint8_t*)t3 + 0x70);
+            if (r4 != (uint64_t)0) {
                 r6 = Scaleform_GFx_ZLibFileImpl_ctor((uint8_t*)r4, psourceFile);
                 v0 = r6;
                 v1 = r6;
@@ -368,7 +368,7 @@ extern "C" bool Scaleform_GFx_ZLibFile_Close(ZLibFile* self)
     if (reinterpret_cast<Inner*>(rdi)->unk10 > 0) {
         int eax = (*reinterpret_cast<Scaleform::File**>(rdi))->Tell();
         void* obj = *reinterpret_cast<void**>(rdi);
-        uint32_t edx = static_cast<uint32_t>(eax - reinterpret_cast<Inner*>(rdi)->unk10);
+        uint32_t edx = eax - reinterpret_cast<Inner*>(rdi)->unk10;
         reinterpret_cast<Scaleform::File*>(obj)->Seek(edx, 0);
     }
     int esi = inflateEnd_2(reinterpret_cast<uint8_t*>(self->pImpl) + 8);
@@ -821,17 +821,17 @@ void Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
     *reinterpret_cast<uint32_t*>((self + 8) + 0x64) = 0;
     *reinterpret_cast<uint8_t*>((self + 8) + 0x60) = static_cast<uint8_t>(0);
     const uint64_t callResult1 = inflateReset_2((self + 8));
-    if (!(static_cast<uint32_t>(callResult1) == 0)) {
+    if (static_cast<uint32_t>(callResult1) != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x6c) = 1;
         return;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    const uint64_t in = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t initialStreamPos = *reinterpret_cast<const uint32_t*>(self + 0x60);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
-    reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
+    reinterpret_cast<DispatchInterface_59*>(in)->Seek(initialStreamPos, 0);
     *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x74) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0;

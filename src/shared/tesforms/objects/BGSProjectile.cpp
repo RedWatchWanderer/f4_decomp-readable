@@ -1096,10 +1096,8 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     NiAVObject* value;
     void* result;
     void* ploadedArt;
-    unsigned char result3;
-    unsigned char result4;
-    void* result5;
-    void* result6;
+    unsigned char isFormIDCreated;
+    unsigned char isMissileProjectile;
     BSFadeNode* pfn;
     if (arsp3d->m_pObject != 0)
     {
@@ -1116,15 +1114,15 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
         ploadedArt = apThis->LoadGraphics(apRequester);
         if (ploadedArt != 0)
         {
-            result3 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
-            if (result3 != 0)
+            isFormIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
+            if (isFormIDCreated != 0)
             {
                 if ((((unsigned int)pSaveLoadGame->m360 >> 1) & 1) == 0 && apRequester->pSpell == 0)
                 {
-                    result4 = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
-                    if (result4 == 0)
+                    isMissileProjectile = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
+                    if (isMissileProjectile == 0)
                     {
-                        result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
+                        BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
                         if (arsp3d->m_pObject == 0)
                         {
                             goto L_c2;
@@ -1139,12 +1137,12 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
             goto L_e0;
         }
         L_c2: ;
-        result6 = TESBoundObject_CloneLoadedGraphics(apThis, apRequester, ploadedArt, arsp3d, aDeepCopy);
+        TESBoundObject_CloneLoadedGraphics(apThis, apRequester, ploadedArt, arsp3d, aDeepCopy);
     }
     if (arsp3d->m_pObject != 0)
     {
         L_e0: ;
-        if ((((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1)) != 0)
+        if (((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1) != 0)
         {
             pfn = arsp3d->m_pObject->IsFadeNode();
             if (pfn != 0)
@@ -1318,13 +1316,13 @@ int BGSProjectile::GetProjectileRefFormType()
 // @f4 0x1402face0  shared/tesforms/objects/BGSProjectile.cpp:318
 unsigned char BGSProjectile_UsesCollisionRadius(unsigned int aeMotionFlag)
 {
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
 	{
 	return 0;
 	}
@@ -1927,10 +1925,6 @@ TESObjectWEAP* TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call(void* c
 // @f4 0x1402fb8d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSProjectile_51_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1952,10 +1946,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteFormFactory_BGSProjectile_51_sca
 {
     object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1965,10 +1956,6 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteFormFactory_BGSProjectile_51_sca
 // @f4 0x1402fb940
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1990,10 +1977,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteObjectFormFactory_BGSProjectile_
 {
     object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2002,13 +1986,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteObjectFormFactory_BGSProjectile_
 
 // @f4 0x1402fb9b0
 namespace ns_BGSProjectile_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSProjectile_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2016,9 +1994,7 @@ void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSProjectile_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2026,14 +2002,9 @@ void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1402fbab0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSProjectile_51_Create {
-class MemoryManager;
 class BGSProjectile;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSProjectile* BGSProjectile_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2049,12 +2020,9 @@ public:
 BGSProjectile* ConcreteFormFactory<BGSProjectile, static_cast<ENUM_FORM_ID>(51)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x188;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSProjectile_ctor(storage);
     }
@@ -2452,7 +2420,7 @@ int BGSProjectile::GetSoundLevel() { return eSoundLevel; }
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
 bool Projectile_IsFlagSet(char* self, uint64_t mask)
 {
-    return (*(uint64_t *)&((fields::Projectile *)self)->uiFlags & mask) != 0;
+    return (*&((fields::Projectile *)self)->uiFlags & mask) != 0;
 }
 
 // @f4 0x1402fbbe0  game/ai/combat/Projectile.h:543

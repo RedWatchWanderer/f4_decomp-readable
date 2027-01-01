@@ -38,7 +38,7 @@ public:
 };
 
 hkUuid::hkUuid(unsigned int d0, unsigned int d1, unsigned int d2, unsigned int d3)
-    : m_data((uint32_t)d0, (uint32_t)d1, (uint32_t)d2, (uint32_t)d3)
+    : m_data(d0, d1, d2, d3)
 {
 }
 }   // namespace ns_hkUuid_ctor_uint
@@ -97,7 +97,7 @@ bool hkUuid_isValidUuidString(Object* uuidString)
         {
             return false;
         }
-        cur = cur + 1;
+        ++cur;
     } while ((cur) <= 7);
     __int64 value8 = cur;
     if (uuidString->m8 == 0x2d)
@@ -109,7 +109,7 @@ bool hkUuid_isValidUuidString(Object* uuidString)
             {
                 return false;
             }
-            cur2 = cur2 + 1;
+            ++cur2;
         } while ((cur2) <= 0xc);
         __int64 value7 = cur2;
         if (uuidString->md == 0x2d)
@@ -121,7 +121,7 @@ bool hkUuid_isValidUuidString(Object* uuidString)
                 {
                     return false;
                 }
-                cur3 = cur3 + 1;
+                ++cur3;
             } while ((cur3) <= 0x11);
             __int64 value6 = cur3;
             if (uuidString->m12 == 0x2d)
@@ -133,7 +133,7 @@ bool hkUuid_isValidUuidString(Object* uuidString)
                     {
                         return false;
                     }
-                    cur4 = cur4 + 1;
+                    ++cur4;
                 } while ((cur4) <= 0x16);
                 if (uuidString->m17 == 0x2d)
                 {
@@ -144,7 +144,7 @@ bool hkUuid_isValidUuidString(Object* uuidString)
                         {
                             return false;
                         }
-                        cur5 = cur5 + 1;
+                        ++cur5;
                     } while ((cur5) <= 0x23);
                     return true;
                 }
@@ -402,15 +402,12 @@ extern void hkUuidPseudoRandomGenerator_ctor(uint64_t);
 
 void hkUuidPseudoRandomGeneratorcreate(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
   if (value1 == 0) {
     return;
   }
   hkUuidPseudoRandomGenerator_ctor((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_hkUuidPseudoRandomGeneratorcreate
 

@@ -1098,7 +1098,6 @@ void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Acto
     Actor_EvaluatePackage(apSelf, 0, 0);
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_StopCombatandAlarmonActor(value5, apSelf, 1);
-    return;
 }
 }   // namespace ns_GameScript_mem_Actor_ClearArrested
 
@@ -1300,17 +1299,14 @@ uint8_t ExtraDataList_GetQuickkeyIndex(ExtraDataList*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSActorBindings_lambda_7c024ea4_operator_call(lambda_7c024ea4* self, layout::BGSInventoryItem_Stack* arStack)
 {
-    ExtraDataList* value1 = arStack->spExtra.pPtr;
-    uint8_t cindex = ExtraDataList_GetQuickkeyIndex(value1);
+    uint8_t cindex = ExtraDataList_GetQuickkeyIndex(arStack->spExtra.pPtr);
     char* value3 = self->copenHotkey;
     uint8_t value4 = *value3;
     if (cindex == value4) {
         *value3 = 0xFF;
     }
-    char* value5 = self->copenHotkey;
-    uint8_t value6 = *value5;
-    bool value7 = value6 != 0xFF;
-    return value7;
+    uint8_t value6 = *self->copenHotkey;
+    return value6 != 0xFF;
 }
 }   // namespace ns_BGSActorBindings_lambda_7c024ea4_operator_call
 
@@ -1507,10 +1503,9 @@ extern uint64_t Actor_GetPackageSetAsPcurrent(uint64_t);
 int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID,int64_t apSelf)
 {
   char spExtraList_pPtr2;
-  int64_t packageSetAsPcurrent;
   int64_t value3;
 
-  packageSetAsPcurrent = Actor_GetPackageSetAsPcurrent((uint64_t)(apSelf));
+  int64_t packageSetAsPcurrent = Actor_GetPackageSetAsPcurrent((uint64_t)(apSelf));
   int64_t result = packageSetAsPcurrent;
   if (!(((packageSetAsPcurrent == 0) || (spExtraList_pPtr2 = (char)TESPackage_GetIsCreated((uint64_t)(packageSetAsPcurrent)), spExtraList_pPtr2 == '\0')) ||
       (value3 = ExtraDataList_GetPackageExtra((uint64_t)(*(uint64_t *)&((fields::Actor *)apSelf)->spExtraList_pPtr)), value3 == 0))) {
@@ -1906,7 +1901,7 @@ uint64_t GameScript_mem_Actor_GetLowestRelationshipRank(uint64_t apVM, uint64_t 
 {
     const uint64_t pnpc = Actor_GetActorBase(apSelf);
     const uint64_t pworst = TESNPC_GetWorstRelationship(pnpc);
-    if (!(pworst == 0)) {
+    if (pworst != 0) {
         const uint64_t callResult3 = BGSRelationship_GetRelationshipLevel(pworst);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BGSRelationship_iNumericValueForRelationShip) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult3)))) * 4));
         return static_cast<uint64_t>(value4);
@@ -1923,11 +1918,9 @@ bool MovementControllerNPC_GetControlsDriven(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Actor_GetPlayerControls(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* result1 = Actor_QMovementControllerNPC(apSelf);
-    char* value2 = *reinterpret_cast<char**>(result1);
+    char* value2 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
     if (value2 != 0) {
-        char* result3 = Actor_QMovementControllerNPC(apSelf);
-        char* value4 = *reinterpret_cast<char**>(result3);
+        char* value4 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
         return MovementControllerNPC_GetControlsDriven(value4);
     }
     return false;
@@ -2602,14 +2595,11 @@ bool GameScript_mem_Actor_IsPlayersLastRiddenHorse(char* apVM, char* auiStackID,
 {
     uint64_t out1;
     uint64_t out2;
-    char* value1 = pPlayer;
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* result3 = (*reinterpret_cast<char* (***)(char*, uint64_t*)>(value1))[285](value1, &out2);
+    char* result3 = (*reinterpret_cast<char* (***)(char*, uint64_t*)>(pPlayer))[285](pPlayer, &out2);
     char* result4 = TESObjectREFR_GetHandle(apSelf, &out1);
     uint32_t value5 = *reinterpret_cast<uint32_t*>(result3);
     uint32_t value6 = *reinterpret_cast<uint32_t*>(result4);
-    bool value7 = value6 == value5;
-    return value7;
+    return value6 == value5;
 }
 }   // namespace ns_GameScript_mem_Actor_IsPlayersLastRiddenHorse
 
@@ -3235,15 +3225,11 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, layout::Actor* apSelf)
 {
-    char* value1 = pPlayer;
-    Actor_AttackAlarm(apSelf, value1, 0);
-    uint32_t value3 = apSelf->m_uFlags.Flags;
-    uint32_t value4 = value3 >> 0x1e;
+    Actor_AttackAlarm(apSelf, pPlayer, 0);
+    uint32_t value4 = apSelf->m_uFlags.Flags >> 0x1e;
     if ((value4 & 1) == 0) {
-        AIProcess* value5 = apSelf->pCurrentProcess;
-        if (value5 != 0) {
-            char* value6 = pPlayer;
-            return AIProcess_EnterCombat(value5, apSelf, value6, 0);
+        if (apSelf->pCurrentProcess != 0) {
+            return AIProcess_EnterCombat(apSelf->pCurrentProcess, apSelf, pPlayer, 0);
         }
         return value4;
     }
@@ -3505,8 +3491,7 @@ void Actor_CalculateEssentialProtected(layout::Actor*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetEssential(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
-    ExtraDataList* v1 = apSelf->spExtraList.pPtr;
-    ExtraDataList_OverrideEssential(v1, arg1);
+    ExtraDataList_OverrideEssential(apSelf->spExtraList.pPtr, arg1);
     Actor_CalculateEssentialProtected(apSelf);
 }
 }   // namespace ns_GameScript_mem_Actor_SetEssential
@@ -3832,17 +3817,15 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor
             if (arg2 != 0)
             {
                 Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, 1.17549435e-38f, 1.0f, 1.0f);
-                void* value2 = apSelf->pCurrentProcess;
-                void* result2 = TESObjectREFR_GetHandle(apArg4, &tmp);
-                AIProcess_SetPathLookAtTarget(value2, result2);
+                void* currentProcess = apSelf->pCurrentProcess;
+                AIProcess_SetPathLookAtTarget(currentProcess, TESObjectREFR_GetHandle(apArg4, &tmp));
                 TESObjectREFR_SetTargeted(apArg4, 1);
                 apSelf->AddChange(0x80000000);
                 return;
             }
             AIProcess_SetScriptHeadTrackTarget(apSelf->pCurrentProcess, apSelf, apArg4, apArg4);
-            void* value8 = apSelf->spExtraList;
-            void* result7 = TESObjectREFR_GetHandle(apArg4, &tmp);
-            ExtraDataList_SetHeadTrackTargetExtra(value8, result7);
+            void* extraList = apSelf->spExtraList;
+            ExtraDataList_SetHeadTrackTargetExtra(extraList, TESObjectREFR_GetHandle(apArg4, &tmp));
             apSelf->AddChange(0x80000000);
             return;
         }
@@ -3944,13 +3927,10 @@ char* MovementControllerNPC_SetControlsDriven(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
-    char* result1 = Actor_QMovementControllerNPC(apSelf);
-    char* value2 = *reinterpret_cast<char**>(result1);
+    char* value2 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
     if (value2 != 0) {
-        bool value3 = arg1 == 0;
-        Actor_SetProcessMe(apSelf, value3, 0);
-        char* result5 = Actor_QMovementControllerNPC(apSelf);
-        char* value6 = *reinterpret_cast<char**>(result5);
+        Actor_SetProcessMe(apSelf, arg1 == 0, 0);
+        char* value6 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
         if (arg1 != 0) {
             MovementControllerNPC_SetControlsDriven(value6);
             return;
@@ -3980,8 +3960,7 @@ void Actor_CalculateEssentialProtected(layout::Actor*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetProtected(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
-    ExtraDataList* v1 = apSelf->spExtraList.pPtr;
-    ExtraDataList_OverrideProtected(v1, arg1);
+    ExtraDataList_OverrideProtected(apSelf->spExtraList.pPtr, arg1);
     Actor_CalculateEssentialProtected(apSelf);
 }
 }   // namespace ns_GameScript_mem_Actor_SetProtected
@@ -3999,25 +3978,22 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
-    if (arg1 == value1) {
+    const uint64_t race = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
+    if (arg1 == race) {
         return;
     }
-    const uint64_t value2 = TESObjectREFR_pPlayerRefr;
-    Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
-    if (value4 == 0) {
+    Actor_SwitchRace(apSelf, arg1, apSelf == TESObjectREFR_pPlayerRefr, 1);
+    const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
+    if (parentCell == 0) {
         return;
     }
-    const uint64_t value5 = tes;
-    const uint64_t callResult2 = TES_IsCellLoaded(value5, value4, 0);
+    const uint64_t callResult2 = TES_IsCellLoaded(tes, parentCell, 0);
     if (static_cast<uint8_t>(callResult2) == 0) {
         return;
     }
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
-    AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
-    const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
+    const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
+    AIProcess_Set3DUpdateFlag(currentProcess, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
+    ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
 
@@ -4245,7 +4221,7 @@ uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 void GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
     AIProcess* pproc = apSelf->pCurrentProcess;
-    if (!(pproc == 0)) {
+    if (pproc != 0) {
         AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
         return;
     } else {
@@ -4270,10 +4246,9 @@ void Actor_SetCommandState(void* item, uint8_t flag, void* context);
 
 void GameScript_mem_Actor_SetCommandState(void* apVM, void* auiStackID, void* apSelf, uint8_t arg1)
 {
-    BSPointerHandle_TESObjectREFR* first;
     void* holder = BSTSingletonSDMBase_pinstanceS_ViewCaster;
     uint32_t firstId;
-    first = TESObjectREFR_GetHandle(apSelf, &firstId);
+    BSPointerHandle_TESObjectREFR* first = TESObjectREFR_GetHandle(apSelf, &firstId);
     uint32_t secondId;
     BSPointerHandle_TESObjectREFR* second = ViewCasterBase_QActivatePickRef(holder, &secondId);
     if (second->iBits == first->iBits)
@@ -4395,9 +4370,8 @@ void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor
 {
     uint64_t out1;
     if (arg3 != 0) {
-        ExtraDataList* value1 = apSelf->spExtraList.pPtr;
-        char* result2 = TESObjectREFR_GetHandle(arg3, &out1);
-        ExtraDataList_SetHorse(value1, result2);
+        ExtraDataList* extraList = apSelf->spExtraList.pPtr;
+        ExtraDataList_SetHorse(extraList, TESObjectREFR_GetHandle(arg3, &out1));
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetVehicle
@@ -4409,8 +4383,7 @@ void ExtraDataList_SetOverrideVoiceType(char*, void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, char* apSelf, void* arg1)
 {
-    char* v1 = *reinterpret_cast<char**>((apSelf + 0x100));
-    ExtraDataList_SetOverrideVoiceType(v1, arg1);
+    ExtraDataList_SetOverrideVoiceType(*reinterpret_cast<char**>((apSelf + 0x100)), arg1);
     reinterpret_cast<Actor*>(apSelf)->AddChange(0x80000000);
 }
 }   // namespace ns_GameScript_mem_Actor_SetOverrideVoiceType
@@ -4504,9 +4477,9 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     struct { uint8_t **f0; char *f1; } m_s28;
     uint8_t s18[16];
 
-    if (arg1 != (uint8_t *)0x0) {
+    if (arg1 != nullptr) {
         v2 = arg1[0x1a] == 0x41 ? arg1 : (uint8_t *)0x0;
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x600)))(arg1,0));
             if ((v1 != '\0') && (*(int64_t *)&((fields::Actor *)arg1)->pCurrentProcess != 0)) {
                 reinterpret_cast<Actor*>(apSelf)->InitiateCannibalPackage(reinterpret_cast<Actor *>(arg1));
@@ -4531,18 +4504,11 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apVM + 0x1e0)))(apVM,&m_s28.f0,auiStackID,2);
     BSFixedString_dtor(s18);
     BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
-    return;
 }
 }   // namespace ns_GameScript_mem_Actor_StartCannibal
 
 // @f4 0x14138bab0  game/script/bindings/BGSActorBindings.cpp:2733
 namespace ns_GameScript_mem_Actor_StartFrenzyAttack {
-// The process memory manager and its one-time-init state.  src: reasoned name
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* pManager, int* pState);
-extern "C" void* MemoryManager_Allocate(void* pManager, size_t uiSize, bool bAligned, uint32_t uiExtra);
-
 // Builds the random target selector.  src: reasoned name
 extern "C" void* CombatTargetSelectorRandom_ctor(void* pNew, void* pParent, uint32_t uiFlags, float fFirst, float fSecond);
 
@@ -4570,10 +4536,7 @@ void GameScript_mem_Actor_StartFrenzyAttack(int apVM, float auiStackID, Actor* a
         void* pContainer = apSelf->pCombatController;
         if (pContainer != NULL)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            void* pNew = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(TargetSelector), false, 0);
+            void* pNew = MemoryManager::Instance().Allocate(sizeof(TargetSelector), false, false);
             if (pNew != NULL)
                 pNew = CombatTargetSelectorRandom_ctor(pNew, pContainer, CombatTargetSelector_PRIORITY::HIGH, arg1, arg2);
 
@@ -4591,17 +4554,15 @@ extern char* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* value1 = *reinterpret_cast<char**>((apSelf + 0x328));
-    if (value1 != 0) {
-        *((value1 + 0x189)) = 1;
+    char* combatController = *reinterpret_cast<char**>((apSelf + 0x328));
+    if (combatController != 0) {
+        *((combatController + 0x189)) = 1;
     } else {
-        char* value2 = TESObjectREFR_pPlayerRefr;
-        if (apSelf == value2) {
+        if (apSelf == TESObjectREFR_pPlayerRefr) {
             reinterpret_cast<Actor*>(apSelf)->StopCombat();
         }
     }
-    char* value7 = *reinterpret_cast<char**>((apSelf + 0x100));
-    ExtraDataList_RemovePlayerCrimeListExtra(value7, apSelf);
+    ExtraDataList_RemovePlayerCrimeListExtra(*reinterpret_cast<char**>((apSelf + 0x100)), apSelf);
     Actor_SetAngryAtPlayer(apSelf, 0);
 }
 
@@ -4614,8 +4575,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_StopCombatAlarm(void* apVM, void* auiStackID, char* apSelf)
 {
-    char* v1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_StopCombatandAlarmonActor(v1, apSelf, 0);
+    ProcessLists_StopCombatandAlarmonActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, apSelf, 0);
     reinterpret_cast<Actor*>(apSelf)->StopCombat();
     Actor_SetAngryAtPlayer(apSelf, 0);
 }
@@ -5230,18 +5190,13 @@ void GameScript_BindActorTypeToScript(void** owner)
 // @f4 0x14138c960  game/script/bindings/BGSActorBindings.cpp:3249
 namespace ns_GameScript_BindActorToScript {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -8111,10 +8066,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -8125,9 +8076,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -11440,12 +11389,11 @@ void GameScript_DelayFunctor_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_AttachAshPileFunctor_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x20));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* vm = *reinterpret_cast<char**>((self + 0x20));
+    if (vm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
         }
     }
     GameScript_DelayFunctor_dtor(self);
@@ -11523,11 +11471,6 @@ struct AttachAshPileFunctorFactory
 
 extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_AttachAshPileFunctor[];  // ConcreteDelayFunctorFactory<AttachAshPileFunctor, 13> vftable
 
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
 void GameScript_DelayFunctorFactory_dtor(AttachAshPileFunctorFactory* factory);  // DelayFunctorFactory base destructor
 
@@ -11538,10 +11481,7 @@ AttachAshPileFunctorFactory* AttachAshPileFunctorFactory_ScalarDeletingDestructo
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -11557,11 +11497,6 @@ struct MoveToPackLocFunctorFactory
 
 extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_MoveToPackLocFunctor[];  // ConcreteDelayFunctorFactory<MoveToPackLocFunctor, 10> vftable
 
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
 void GameScript_DelayFunctorFactory_dtor(MoveToPackLocFunctorFactory* factory);  // DelayFunctorFactory base destructor
 
@@ -11572,10 +11507,7 @@ MoveToPackLocFunctorFactory* MoveToPackLocFunctorFactory_ScalarDeletingDestructo
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -11591,11 +11523,6 @@ struct ResurrectFunctorFactory
 
 extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_ResurrectFunctor[];  // ConcreteDelayFunctorFactory<ResurrectFunctor, 20> vftable
 
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
 void GameScript_DelayFunctorFactory_dtor(ResurrectFunctorFactory* factory);  // DelayFunctorFactory base destructor
 
@@ -11606,10 +11533,7 @@ ResurrectFunctorFactory* ResurrectFunctorFactory_ScalarDeletingDestructor(Resurr
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -11619,10 +11543,6 @@ ResurrectFunctorFactory* ResurrectFunctorFactory_ScalarDeletingDestructor(Resurr
 namespace ns_BSScript_NativeFunction0_Actor_int_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11630,9 +11550,7 @@ Obj* BSScript_NativeFunction0_Actor_int_scalar_deleting_dtor(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11642,10 +11560,6 @@ Obj* BSScript_NativeFunction0_Actor_int_scalar_deleting_dtor(Obj* self, int flag
 namespace ns_BSScript_NativeFunction0_Actor_unsigned_int_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11653,9 +11567,7 @@ Obj* BSScript_NativeFunction0_Actor_unsigned_int_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11665,10 +11577,6 @@ Obj* BSScript_NativeFunction0_Actor_unsigned_int_scalar_deleting_dtor(Obj* self,
 namespace ns_BSScript_NativeFunction0_Actor_float_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11676,9 +11584,7 @@ Obj* BSScript_NativeFunction0_Actor_float_scalar_deleting_dtor(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11688,10 +11594,6 @@ Obj* BSScript_NativeFunction0_Actor_float_scalar_deleting_dtor(Obj* self, int fl
 namespace ns_BSScript_NativeFunction0_Actor_Actor_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11699,9 +11601,7 @@ Obj* BSScript_NativeFunction0_Actor_Actor_scalar_deleting_dtor(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11711,10 +11611,6 @@ Obj* BSScript_NativeFunction0_Actor_Actor_scalar_deleting_dtor(Obj* self, int fl
 namespace ns_BSScript_NativeFunction0_Actor_TESFaction_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11722,9 +11618,7 @@ Obj* BSScript_NativeFunction0_Actor_TESFaction_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11734,10 +11628,6 @@ Obj* BSScript_NativeFunction0_Actor_TESFaction_scalar_deleting_dtor(Obj* self, i
 namespace ns_BSScript_NativeFunction0_Actor_TESNPC_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11745,9 +11635,7 @@ Obj* BSScript_NativeFunction0_Actor_TESNPC_scalar_deleting_dtor(Obj* self, int f
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11760,19 +11648,13 @@ namespace ns_BSScript_NativeFunction0_Actor_TESObjectARMO_scalar_deleting_dtor {
 // destroy the base function object, then remove it from the global function table.
 
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* function);
-extern "C" void MemoryManager_UpdateInitState(void* table, int* lockState);
-extern "C" void MemoryManager_Deallocate(void* table, void* function, bool recurse);
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
 
 void* NativeFunction0_VActor_TESObjectARMO_Delete(void* function, unsigned int flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(function);
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, function, false);
+        MemoryManager::Instance().Deallocate(function, false);
     }
     return function;
 }
@@ -11782,10 +11664,6 @@ void* NativeFunction0_VActor_TESObjectARMO_Delete(void* function, unsigned int f
 namespace ns_BSScript_NativeFunction0_Actor_TESObjectREFR_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11793,9 +11671,7 @@ Obj* BSScript_NativeFunction0_Actor_TESObjectREFR_scalar_deleting_dtor(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11805,10 +11681,6 @@ Obj* BSScript_NativeFunction0_Actor_TESObjectREFR_scalar_deleting_dtor(Obj* self
 namespace ns_BSScript_NativeFunction0_Actor_TESPackage_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11816,9 +11688,7 @@ Obj* BSScript_NativeFunction0_Actor_TESPackage_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11828,10 +11698,6 @@ Obj* BSScript_NativeFunction0_Actor_TESPackage_scalar_deleting_dtor(Obj* self, i
 namespace ns_BSScript_NativeFunction0_Actor_TESRace_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11839,9 +11705,7 @@ Obj* BSScript_NativeFunction0_Actor_TESRace_scalar_deleting_dtor(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11851,10 +11715,6 @@ Obj* BSScript_NativeFunction0_Actor_TESRace_scalar_deleting_dtor(Obj* self, int 
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_Actor_ArrayWrapper {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11862,9 +11722,7 @@ Obj* BSScript_NativeFunction0_scalar_deleting_dtor_Actor_ArrayWrapper(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11874,10 +11732,6 @@ Obj* BSScript_NativeFunction0_scalar_deleting_dtor_Actor_ArrayWrapper(Obj* self,
 namespace ns_BSScript_NativeFunction0_Actor_void_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11885,9 +11739,7 @@ Obj* BSScript_NativeFunction0_Actor_void_scalar_deleting_dtor(Obj* self, int fla
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11897,10 +11749,6 @@ Obj* BSScript_NativeFunction0_Actor_void_scalar_deleting_dtor(Obj* self, int fla
 namespace ns_BSScript_NativeFunction0_Actor_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11908,9 +11756,7 @@ Obj* BSScript_NativeFunction0_Actor_bool_scalar_deleting_dtor(Obj* self, int fla
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11920,10 +11766,6 @@ Obj* BSScript_NativeFunction0_Actor_bool_scalar_deleting_dtor(Obj* self, int fla
 namespace ns_BSScript_NativeFunction1_Actor_int_unsigned_int_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11931,9 +11773,7 @@ Obj* BSScript_NativeFunction1_Actor_int_unsigned_int_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11943,10 +11783,6 @@ Obj* BSScript_NativeFunction1_Actor_int_unsigned_int_scalar_deleting_dtor(Obj* s
 namespace ns_BSScript_NativeFunction1_Actor_int_Actor_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -11954,9 +11790,7 @@ Obj* BSScript_NativeFunction1_Actor_int_Actor_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11964,11 +11798,6 @@ Obj* BSScript_NativeFunction1_Actor_int_Actor_scalar_deleting_dtor(Obj* self, in
 
 // @f4 0x14139a080
 namespace ns_BSScript_NativeFunction1_Actor_int_TESFaction_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager allocation buffer
-extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager initialization fence
-
-extern void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);      // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 extern void BSScript_NF_util_NativeFunctionBase_dtor(void* self);                          // NativeFunctionBase::~NativeFunctionBase  // src: PDB 1.10.155
 
 // BSScript::NativeFunction1<Actor,int,TESFaction *>::`scalar deleting destructor'  // src: PDB 1.10.155
@@ -11978,9 +11807,7 @@ void* BSScript_NativeFunction1_Actor_int_TESFaction_scalar_deleting_dtor(void* t
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
 
     return thisPtr;
@@ -11991,10 +11818,6 @@ void* BSScript_NativeFunction1_Actor_int_TESFaction_scalar_deleting_dtor(void* t
 namespace ns_BSScript_NativeFunction1_Actor_unsigned_int_Actor_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12002,9 +11825,7 @@ Obj* BSScript_NativeFunction1_Actor_unsigned_int_Actor_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12014,10 +11835,6 @@ Obj* BSScript_NativeFunction1_Actor_unsigned_int_Actor_scalar_deleting_dtor(Obj*
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_Actor_TESObjectREFR {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12025,9 +11842,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_Actor_TESObjectREFR(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12037,10 +11852,6 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_Actor_TESObjectREFR(Obj* self
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_SpellItem {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12048,9 +11859,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_SpellItem(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12060,10 +11869,6 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_SpellItem(Obj* self, int flag
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectWEAP {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12071,9 +11876,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectWEAP(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12083,10 +11886,6 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectWEAP(Obj* self, int 
 namespace ns_BSScript_NativeFunction1_Actor_void_BSFixedString_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12094,9 +11893,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BSFixedString_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12106,10 +11903,6 @@ Obj* BSScript_NativeFunction1_Actor_void_BSFixedString_scalar_deleting_dtor(Obj*
 namespace ns_BSScript_NativeFunction1_Actor_void_unsigned_int_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12117,9 +11910,7 @@ Obj* BSScript_NativeFunction1_Actor_void_unsigned_int_scalar_deleting_dtor(Obj* 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12129,10 +11920,6 @@ Obj* BSScript_NativeFunction1_Actor_void_unsigned_int_scalar_deleting_dtor(Obj* 
 namespace ns_BSScript_NativeFunction1_Actor_void_Actor_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12140,9 +11927,7 @@ Obj* BSScript_NativeFunction1_Actor_void_Actor_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12152,10 +11937,6 @@ Obj* BSScript_NativeFunction1_Actor_void_Actor_scalar_deleting_dtor(Obj* self, i
 namespace ns_BSScript_NativeFunction1_Actor_void_BGSKeyword_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12163,9 +11944,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSKeyword_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12175,10 +11954,6 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSKeyword_scalar_deleting_dtor(Obj* se
 namespace ns_BSScript_NativeFunction1_Actor_void_BGSPerk_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12186,9 +11961,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSPerk_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12198,10 +11971,6 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSPerk_scalar_deleting_dtor(Obj* self,
 namespace ns_BSScript_NativeFunction1_Actor_void_BGSTextureSet_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12209,9 +11978,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSTextureSet_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12221,10 +11988,6 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSTextureSet_scalar_deleting_dtor(Obj*
 namespace ns_BSScript_NativeFunction1_Actor_void_BGSVoiceType_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12232,9 +11995,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSVoiceType_scalar_deleting_dtor(Obj* 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12244,10 +12005,6 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSVoiceType_scalar_deleting_dtor(Obj* 
 namespace ns_BSScript_NativeFunction1_Actor_void_TESCombatStyle_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12255,9 +12012,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESCombatStyle_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12267,10 +12022,6 @@ Obj* BSScript_NativeFunction1_Actor_void_TESCombatStyle_scalar_deleting_dtor(Obj
 namespace ns_BSScript_NativeFunction1_Actor_void_TESFaction_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12278,9 +12029,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESFaction_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12290,10 +12039,6 @@ Obj* BSScript_NativeFunction1_Actor_void_TESFaction_scalar_deleting_dtor(Obj* se
 namespace ns_BSScript_NativeFunction1_Actor_void_TESForm_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12301,9 +12046,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESForm_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12313,10 +12056,6 @@ Obj* BSScript_NativeFunction1_Actor_void_TESForm_scalar_deleting_dtor(Obj* self,
 namespace ns_BSScript_NativeFunction1_Actor_void_TESObjectREFR_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12324,9 +12063,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESObjectREFR_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12336,10 +12073,6 @@ Obj* BSScript_NativeFunction1_Actor_void_TESObjectREFR_scalar_deleting_dtor(Obj*
 namespace ns_BSScript_NativeFunction1_Actor_void_TESRace_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12347,9 +12080,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESRace_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12359,10 +12090,6 @@ Obj* BSScript_NativeFunction1_Actor_void_TESRace_scalar_deleting_dtor(Obj* self,
 namespace ns_BSScript_NativeFunction1_Actor_void_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12370,9 +12097,7 @@ Obj* BSScript_NativeFunction1_Actor_void_bool_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12382,10 +12107,6 @@ Obj* BSScript_NativeFunction1_Actor_void_bool_scalar_deleting_dtor(Obj* self, in
 namespace ns_BSScript_NativeFunction1_Actor_bool_BSFixedString_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12393,9 +12114,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BSFixedString_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12405,10 +12124,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_BSFixedString_scalar_deleting_dtor(Obj*
 namespace ns_BSScript_NativeFunction1_Actor_bool_Actor_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12416,9 +12131,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_Actor_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12428,10 +12141,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_Actor_scalar_deleting_dtor(Obj* self, i
 namespace ns_BSScript_NativeFunction1_Actor_bool_BGSKeyword_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12439,9 +12148,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSKeyword_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12451,10 +12158,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSKeyword_scalar_deleting_dtor(Obj* se
 namespace ns_BSScript_NativeFunction1_Actor_bool_BGSPerk_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12462,9 +12165,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSPerk_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12474,10 +12175,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSPerk_scalar_deleting_dtor(Obj* self,
 namespace ns_BSScript_NativeFunction1_Actor_bool_EffectSetting_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12485,9 +12182,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_EffectSetting_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12495,13 +12190,8 @@ Obj* BSScript_NativeFunction1_Actor_bool_EffectSetting_scalar_deleting_dtor(Obj*
 
 // @f4 0x14139a920
 namespace ns_BSScript_NativeFunction1_Actor_bool_SpellItem_scalar_deleting_dtor {
-struct MemoryManager;
 struct ManagedObject;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSScript_NF_util_NativeFunctionBase_dtor(ManagedObject* object);
 
 ManagedObject* BSScript_NativeFunction1_Actor_bool_SpellItem_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
@@ -12509,9 +12199,7 @@ ManagedObject* BSScript_NativeFunction1_Actor_bool_SpellItem_scalar_deleting_dto
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -12521,10 +12209,6 @@ ManagedObject* BSScript_NativeFunction1_Actor_bool_SpellItem_scalar_deleting_dto
 namespace ns_BSScript_NativeFunction1_Actor_bool_TESFaction_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12532,9 +12216,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESFaction_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12544,10 +12226,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESFaction_scalar_deleting_dtor(Obj* se
 namespace ns_BSScript_NativeFunction1_Actor_bool_TESForm_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12555,9 +12233,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESForm_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12567,10 +12243,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESForm_scalar_deleting_dtor(Obj* self,
 namespace ns_BSScript_NativeFunction1_Actor_bool_TESIdleForm_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12578,9 +12250,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESIdleForm_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12590,10 +12260,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESIdleForm_scalar_deleting_dtor(Obj* s
 namespace ns_BSScript_NativeFunction1_Actor_bool_TESObjectREFR_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12601,9 +12267,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESObjectREFR_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12613,10 +12277,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESObjectREFR_scalar_deleting_dtor(Obj*
 namespace ns_BSScript_NativeFunction1_Actor_bool_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12624,9 +12284,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_bool_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12636,10 +12294,6 @@ Obj* BSScript_NativeFunction1_Actor_bool_bool_scalar_deleting_dtor(Obj* self, in
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Actor_SpellItem_TESObjectREFR {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12647,9 +12301,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_SpellItem_TESObjectREFR
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12659,10 +12311,6 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_SpellItem_TESObjectREFR
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Actor_BSFixedString_float {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12670,9 +12318,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_BSFixedString_float(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12682,10 +12328,6 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_BSFixedString_float(Obj
 namespace ns_BSScript_NativeFunction2_Actor_void_float_float_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12693,9 +12335,7 @@ Obj* BSScript_NativeFunction2_Actor_void_float_float_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12705,20 +12345,11 @@ Obj* BSScript_NativeFunction2_Actor_void_float_float_scalar_deleting_dtor(Obj* s
 namespace ns_BSScript_NativeFunction2_Actor_void_float_bool_scalar_deleting_dtor {
 struct Resource;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 void BSScript_NF_util_NativeFunctionBase_dtor(Resource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t alignment);
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct Resource
@@ -12744,10 +12375,6 @@ Resource* Resource::BSScript_NativeFunction2_Actor_void_float_bool_scalar_deleti
 namespace ns_BSScript_NativeFunction2_Actor_void_Actor_int_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12755,9 +12382,7 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_int_scalar_deleting_dtor(Obj* sel
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12767,10 +12392,6 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_int_scalar_deleting_dtor(Obj* sel
 namespace ns_BSScript_NativeFunction2_Actor_void_Actor_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12778,9 +12399,7 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_bool_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12790,10 +12409,6 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_bool_scalar_deleting_dtor(Obj* se
 namespace ns_BSScript_NativeFunction2_Actor_void_BGSOutfit_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12801,9 +12416,7 @@ Obj* BSScript_NativeFunction2_Actor_void_BGSOutfit_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12811,13 +12424,8 @@ Obj* BSScript_NativeFunction2_Actor_void_BGSOutfit_bool_scalar_deleting_dtor(Obj
 
 // @f4 0x14139ae00
 namespace ns_BSScript_NativeFunction2_Actor_void_BGSPerk_bool_scalar_deleting_dtor {
-struct MemoryManager;
 struct ScriptObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSScript_NF_util_NativeFunctionBase_dtor(ScriptObject* object);
 
 struct ScriptObject
@@ -12830,9 +12438,7 @@ ScriptObject* ScriptObject::BSScript_NativeFunction2_Actor_void_BGSPerk_bool_sca
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -12842,10 +12448,6 @@ ScriptObject* ScriptObject::BSScript_NativeFunction2_Actor_void_BGSPerk_bool_sca
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Actor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12853,9 +12455,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor(Obj* self, int flag)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12863,29 +12463,19 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor(Obj* self, int flag)
 
 // @f4 0x14139aec0
 namespace ns_BSScript_NativeFunction2_Actor_void_TESFaction_int_scalar_deleting_dtor {
-struct MemoryManager;
 struct NativeFunctionBase
 {
     NativeFunctionBase* BSScript_NativeFunction2_Actor_void_TESFaction_int_scalar_deleting_dtor(uint32_t flags);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunctionBase* function);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NativeFunctionBase* NativeFunctionBase::BSScript_NativeFunction2_Actor_void_TESFaction_int_scalar_deleting_dtor(uint32_t flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -12895,10 +12485,6 @@ NativeFunctionBase* NativeFunctionBase::BSScript_NativeFunction2_Actor_void_TESF
 namespace ns_BSScript_NativeFunction2_Actor_void_TESForm_int_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12906,9 +12492,7 @@ Obj* BSScript_NativeFunction2_Actor_void_TESForm_int_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12916,23 +12500,13 @@ Obj* BSScript_NativeFunction2_Actor_void_TESForm_int_scalar_deleting_dtor(Obj* s
 
 // @f4 0x14139af80
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Actor_bool {
-struct MemoryManager;
 struct NativeFunction;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunction* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t alignment);
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct NativeFunction
@@ -12958,10 +12532,6 @@ NativeFunction* NativeFunction::BSScript_NativeFunction2_scalar_deleting_dtor_Ac
 namespace ns_BSScript_NativeFunction2_Actor_void_bool_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12969,9 +12539,7 @@ Obj* BSScript_NativeFunction2_Actor_void_bool_bool_scalar_deleting_dtor(Obj* sel
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12981,10 +12549,6 @@ Obj* BSScript_NativeFunction2_Actor_void_bool_bool_scalar_deleting_dtor(Obj* sel
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSAction {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -12992,9 +12556,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAction(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13004,10 +12566,6 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAction(Obj* self, int flag
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSAssociationType {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13015,9 +12573,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAssociationType(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13027,10 +12583,6 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAssociationType(Obj* self,
 namespace ns_BSScript_NativeFunction2_Actor_bool_SpellItem_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13038,9 +12590,7 @@ Obj* BSScript_NativeFunction2_Actor_bool_SpellItem_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13050,10 +12600,6 @@ Obj* BSScript_NativeFunction2_Actor_bool_SpellItem_bool_scalar_deleting_dtor(Obj
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESIdleForm {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13061,9 +12607,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_TESIdleForm(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13073,10 +12617,6 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_TESIdleForm(Obj* self, int fl
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Actor_bool_float {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13084,9 +12624,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_bool_float(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13096,10 +12634,6 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_bool_float(Obj* self, i
 namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_BGSHeadPart {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13107,9 +12641,7 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_BGSHeadPart(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13119,10 +12651,6 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_BGSHeadPart(Obj* self, int fl
 namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_Actor_TESForm {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13130,9 +12658,7 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_Actor_TESForm(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13142,10 +12668,6 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_Actor_TESForm(Obj* self, int 
 namespace ns_BSScript_NativeFunction3_Actor_void_bool_bool_bool_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13153,9 +12675,7 @@ Obj* BSScript_NativeFunction3_Actor_void_bool_bool_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13165,10 +12685,6 @@ Obj* BSScript_NativeFunction3_Actor_void_bool_bool_bool_scalar_deleting_dtor(Obj
 namespace ns_BSScript_NativeFunction4_scalar_deleting_dtor_Actor_BSFixedString {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -13176,9 +12692,7 @@ Obj* BSScript_NativeFunction4_scalar_deleting_dtor_Actor_BSFixedString(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -13186,10 +12700,6 @@ Obj* BSScript_NativeFunction4_scalar_deleting_dtor_Actor_BSFixedString(Obj* self
 
 // @f4 0x14139b3a0
 namespace ns_BSScript_NativeLatentFunction0_Actor_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction0_Actor_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -13197,11 +12707,7 @@ void* BSScript_NativeLatentFunction0_Actor_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -13209,10 +12715,6 @@ void* BSScript_NativeLatentFunction0_Actor_void_scalar_deleting_dtor(void* apArg
 
 // @f4 0x14139b400
 namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
@@ -13220,11 +12722,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_Actor(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -13248,11 +12746,7 @@ struct IVirtualMachine
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* GameScript_DelayFunctor_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* GameScript_AttachAshPileFunctor_scalar_deleting_dtor(AttachAshPileFunctor* apArg1, int apArg2)
 {
@@ -13267,11 +12761,7 @@ void* GameScript_AttachAshPileFunctor_scalar_deleting_dtor(AttachAshPileFunctor*
     GameScript_DelayFunctor_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -13281,10 +12771,6 @@ void* GameScript_AttachAshPileFunctor_scalar_deleting_dtor(AttachAshPileFunctor*
 namespace ns_GameScript_MoveToPackLocFunctor_scalar_deleting_dtor {
 extern "C" {
 void GameScript_DelayFunctor_dtor(void* target);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, int c);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 }
 
 // A reference-counted object whose first virtual slot is invoked when the
@@ -13313,10 +12799,7 @@ MoveToPackLocFunctor* MoveToPackLocFunctor::operator()(uint32_t move)
     }
     GameScript_DelayFunctor_dtor(this);
     if (move & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -13324,13 +12807,7 @@ MoveToPackLocFunctor* MoveToPackLocFunctor::operator()(uint32_t move)
 
 // @f4 0x14139b560
 namespace ns_GameScript_ResurrectFunctor_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* GameScript_ResurrectFunctor_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -13346,10 +12823,7 @@ void* GameScript_ResurrectFunctor_scalar_deleting_dtor(FunctorObject* object, un
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -16597,20 +16071,11 @@ template void BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14139ee30  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AttachAshPileFunctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern const void* const GameScript_AttachAshPileFunctor_vftable[];
-
-extern void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-extern void* MemoryManager_Allocate(char* buffer, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -16761,7 +16226,6 @@ void ConcreteDelayFunctorFactory<AttachAshPileFunctor, 13>::Create(
 
 // @f4 0x14139eed0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor {
-struct MemoryManager;
 struct ClearDestructionFunctor;
 
 struct FunctorDispatch
@@ -16824,18 +16288,9 @@ struct BSTSmartPointer_GameScript_DelayFunctor
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -16843,7 +16298,6 @@ void GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor(const vo
 
 // @f4 0x14139ef70  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ResurrectFunctor {
-struct MemoryManager;
 struct ClearDestructionFunctor;
 
 struct FunctorDispatch
@@ -16906,18 +16360,9 @@ struct BSTSmartPointer_GameScript_DelayFunctor
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 void GameScript_ConcreteDelayFunctorFactory_Create_ResurrectFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -17874,16 +17319,13 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSScript_TypeTraits_BSFixedString_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
-    if (auiIndex < value1) {
-        char* value6 = *reinterpret_cast<char**>(akFrame);
-        char* result7 = BSScript_Stack_GetStackFrameVariable(value6, akFrame, auiIndex, auiPageHint);
-        return BSScript_Variable_AsStringReference(result7);
+    uint32_t size = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
+    if (auiIndex < size) {
+        char* stackFrameVariable = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
+        return BSScript_Variable_AsStringReference(stackFrameVariable);
     }
-    uint32_t value2 = BSFixedString_QEmptyString_local_static_guard;
-    if ((value2 & 1) == 0) {
-        uint32_t value3 = value2 | 1;
-        BSFixedString_QEmptyString_local_static_guard = value3;
+    if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
+        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

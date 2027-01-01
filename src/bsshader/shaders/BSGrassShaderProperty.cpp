@@ -7,6 +7,7 @@
 #include "types/BSGrassShaderProperty.h"
 #include "types/NiStream.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x142825580  bsshader/shaders/BSGrassShaderProperty.cpp:166
 struct Object;
@@ -42,7 +43,6 @@ void BSLightingShaderProperty_LoadBinary();
 void BSGrassShaderProperty_LoadBinary(void)
 {
     BSLightingShaderProperty_LoadBinary();
-    return;
 }
 
 // @f4 0x1428255d0  bsshader/shaders/BSGrassShaderProperty.cpp:65
@@ -51,7 +51,6 @@ void BSShaderProperty_LinkObject();
 void BSGrassShaderProperty_LinkObject(void)
 {
     BSShaderProperty_LinkObject();
-    return;
 }
 
 // @f4 0x1428255e0  bsshader/shaders/BSGrassShaderProperty.cpp:77
@@ -60,7 +59,6 @@ void BSShaderProperty_RegisterStreamables();
 void BSGrassShaderProperty_RegisterStreamables(void)
 {
     BSShaderProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428255f0  bsshader/shaders/BSGrassShaderProperty.cpp:86
@@ -69,7 +67,6 @@ void BSShaderProperty_SaveBinary();
 void BSGrassShaderProperty_SaveBinary(void)
 {
     BSShaderProperty_SaveBinary();
-    return;
 }
 
 // @f4 0x142825600  bsshader/shaders/BSGrassShaderProperty.cpp:96
@@ -178,7 +175,6 @@ void BSGrassShaderProperty_CreateObject();
 void CreateNS_BSGrassShaderProperty_Create(void)
 {
     BSGrassShaderProperty_CreateObject();
-    return;
 }
 
 // @f4 0x142825870  bsmain/BSQueuedResourceCollection.h:216
@@ -228,10 +224,6 @@ bool BSGrassShaderProperty_lambda_009c4fe1_helper_func_cdecl(void* apArg)
 
 // @f4 0x142825960
 namespace ns_BSGrassShaderProperty_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGrassShaderProperty_dtor(void*, int);
 
 void* BSGrassShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -239,11 +231,7 @@ void* BSGrassShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGrassShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

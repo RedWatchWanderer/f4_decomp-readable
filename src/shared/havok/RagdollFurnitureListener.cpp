@@ -148,10 +148,10 @@ unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apTh
 	{
 	if (apThis->abInFurniture)
 	{
-	accessBody->m_flags = accessBody->m_flags | 0x20000;
+	accessBody->m_flags |= 0x20000;
 	return BSVisit::Continue;
 	}
-	accessBody->m_flags = accessBody->m_flags & 0xfffdffff;
+	accessBody->m_flags &= 0xfffdffff;
 	}
 	}
 	}

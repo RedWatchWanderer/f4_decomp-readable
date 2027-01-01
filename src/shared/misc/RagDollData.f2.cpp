@@ -288,7 +288,7 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* apRef)
 {
     TESObjectREFR* node = nullptr;
     if (apRef) {
-        TESObjectREFR* checked = *(uint8_t*)((uint8_t*)apRef + 0x1A) == 0x41 ? apRef : nullptr;
+        TESObjectREFR* checked = *((uint8_t*)apRef + 0x1A) == 0x41 ? apRef : nullptr;
         if (checked) {
             node = apRef->vtbl->Get3D(apRef);
         }

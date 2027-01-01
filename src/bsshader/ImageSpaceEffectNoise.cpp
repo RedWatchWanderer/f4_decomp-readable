@@ -13,6 +13,7 @@
 #include "types/ImageSpaceManager.h"
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d50c0  bsshader/ImageSpaceEffectNoise.cpp:57
 namespace ns_ImageSpaceEffectNoise_ctor {
@@ -154,14 +155,12 @@ struct Type1_30
 
 class Type2_0
 {
-
 public:
 	virtual ~Type2_0();
 };
 
 class Type3_8
 {
-
 public:
 	virtual void V0(unsigned int);
 };
@@ -185,7 +184,7 @@ void ImageSpaceEffectNoise_dtor(ImageSpaceEffectNoise* apThis)
 	{
 	if (apThis->pEffectParamList_m_pBase->p0)
 	{
-	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
+	apThis->pEffectParamList_m_usESize += 0xffff;
 	}
 	}
 	apThis->pEffectParamList_m_pBase->p0 = 0;
@@ -202,7 +201,7 @@ void ImageSpaceEffectNoise_dtor(ImageSpaceEffectNoise* apThis)
 	{
 	if (apThis->pEffectParamList_m_pBase->p8)
 	{
-	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
+	apThis->pEffectParamList_m_usESize += 0xffff;
 	}
 	}
 	apThis->pEffectParamList_m_pBase->p8 = 0;
@@ -593,10 +592,6 @@ float ImageSpaceEffectNoise_Bias(void* unused, float base, float b)
 }
 
 // @f4 0x1428d6430
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectNoise_dtor(void*, int);
 
 void* ImageSpaceEffectNoise_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -604,11 +599,7 @@ void* ImageSpaceEffectNoise_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectNoise_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

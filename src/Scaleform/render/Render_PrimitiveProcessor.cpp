@@ -40,16 +40,15 @@ unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Scaleform_Has
 
 unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Scaleform_HashSetBase* apThis, MeshContent* key, Arg2* pval)
 {
-	Type2_0* v0 = apThis->pTable;
-	if (v0)
+	Type2_0* table = apThis->pTable;
+	if (table)
 	{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->HashKey & v0->SizeMask);
+	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->HashKey & table->SizeMask);
 	if ((__int64)r0 >= 0)
 	{
 	if (pval)
 	{
-	unsigned __int64 v1 = r0 * 3;
-	pval->u0 = v0->a20[v1];
+	pval->u0 = table->a20[r0 * 3];
 	}
 	return 1;
 	}
@@ -555,15 +554,13 @@ extern void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t, uin
 
 uint64_t Scaleform_Render_Primitive_Prepare(int64_t self,int64_t item,uint64_t *qp,uint8_t waitForCache)
 {
-  uint64_t processPrimitive;
-
   if (*(int *)((int64_t)qp + 0x2c) != 0) {
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
   if (item != qp[9]) {
-    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self + -0x10), (uint64_t)(qp + 0x21), (uint64_t)(*qp), (uint64_t)(qp[1]));
+    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self - 0x10), (uint64_t)(qp + 0x21), *qp, qp[1]);
   }
-  processPrimitive = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(qp + 9), (uint64_t)(waitForCache));
+  uint64_t processPrimitive = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(qp + 9), (uint64_t)(waitForCache));
   return processPrimitive;
 }
 
@@ -637,7 +634,7 @@ template<class T, class B = T> class List
 {
 public:
     typedef T ValueType;
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
     void PushFront(ValueType* p)
     {
         p->pNext          =  Root.pNext;

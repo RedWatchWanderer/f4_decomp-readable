@@ -386,10 +386,8 @@ void bhkCharacterPointCollector::ClearCollisionData()
         Object4* value7 = (Object4*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = &sub->m0->m70;
-            int value3 = sub->m10;
-            Object4* cur = (Object4*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object4* cur = (Object4*)&sub->m0->m70;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m0 != 0)
@@ -402,7 +400,7 @@ void bhkCharacterPointCollector::ClearCollisionData()
                     }
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x80);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -549,10 +547,9 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(lambda_3bb9f513* ob
     BSTArray* ptr = obj->arColObjA;
     unsigned int value = ptr->iAllocSize;
     __int64 value2 = (__int64)&locals;
-    __int64 value3 = reinterpret_cast<__int64>(ptr) + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = reinterpret_cast<__int64>(ptr);
-    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value3, value2, value, 8);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(reinterpret_cast<__int64>(ptr) + 16, value2, value, 8);
     if (addUninitialized != -1) {
         ptr2 = reinterpret_cast<__int64>(ptr->pBuffer) + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
@@ -935,9 +932,8 @@ void BSTArray_dtor_bhkCharacterPointCollector(BSTArray* apArg1)
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->spColObj;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -950,7 +946,7 @@ void BSTArray_dtor_bhkCharacterPointCollector(BSTArray* apArg1)
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x80);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -965,9 +961,6 @@ void BSTArray_dtor_bhkCharacterPointCollector(BSTArray* apArg1)
 
 // @f4 0x141e1c6c0
 namespace ns_bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -992,9 +985,7 @@ CollisionData* bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor(Col
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1470,7 +1461,7 @@ void* hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne(hkArray_hkn
         sub->m50 = 0;
     }
     void* value4 = (uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 96);
-    apArg1->m_size = apArg1->m_size + 1;
+    ++apArg1->m_size;
     return value4;
 }
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne
@@ -1512,8 +1503,7 @@ void init_fCosAngleToleranceG()
     __m128 c2 = hkMath_hkSse_DP1;
     __m128i magic = hkMath_hkSse_intOne;
     __m128 v0 = _mm_andnot_ps(c0, deg);
-    __m128 v1 = _mm_mul_ps(c1, v0);
-    __m128i q = _mm_add_epi32(_mm_cvttps_epi32(v1), magic);
+    __m128i q = _mm_add_epi32(_mm_cvttps_epi32(_mm_mul_ps(c1, v0)), magic);
     __m128 c4 = hkMath_hkSse_DP2;
     __m128i magic2 = _mm_add_epi32(magic, magic);
     __m128i part = _mm_andnot_si128(magic, q);

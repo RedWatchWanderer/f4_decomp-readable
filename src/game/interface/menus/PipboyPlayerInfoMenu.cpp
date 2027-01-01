@@ -266,19 +266,19 @@ void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_GoldKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_GoldKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformGoldKeySC, value);
         value.Release();
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_PerkPointsKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_PerkPointsKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC, value);
         value.Release();
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_LevelKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_LevelKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformLevelKeySC, value);
         value.Release();
     }
@@ -290,7 +290,7 @@ void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_DateMonthKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_DateMonthKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformDateMonthKeySC, value);
         value.Release();
     }
@@ -302,7 +302,7 @@ void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_DateYearKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_DateYearKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformDateYearKeySC, value);
         value.Release();
     }
@@ -512,10 +512,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 }   // namespace ns_PipboyObject_GetPrimitiveMember_char
 
 // @f4 0x140b9da20
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 struct PipboyValueChangedEvent;
 
@@ -546,10 +542,7 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoMenu* object, unsigned int flags)
 {
     object->PipboyPlayerInfoMenu::~PipboyPlayerInfoMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

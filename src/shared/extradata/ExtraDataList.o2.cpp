@@ -40,7 +40,6 @@
 #include "shared/PointerEntry.h"
 #include "Actor.h"
 #include "NiAVObject.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "fields/ExtraMissingRefIDs.h"
@@ -95,6 +94,7 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -531,13 +531,13 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObjectREFR& arSource)
 {
-    Object2* result = (Object2*)(ExtraDataList_GetExtraData(arSource.spExtraList, EXTRA_BENDABLE_SPLINE_PARAMS));
+    Object2* result = ExtraDataList_GetExtraData(arSource.spExtraList, EXTRA_BENDABLE_SPLINE_PARAMS);
     if (result != 0)
     {
         unsigned char result2 = ExtraBendableSplineParams_IsDefault(result);
         if (result2 == 0)
         {
-            Object2* result3 = (Object2*)(ExtraDataList_GetExtraData(apThis, EXTRA_BENDABLE_SPLINE_PARAMS));
+            Object2* result3 = ExtraDataList_GetExtraData(apThis, EXTRA_BENDABLE_SPLINE_PARAMS);
             Object3* value10 = (Object3*)result3;
             if (result3 == 0)
             {
@@ -545,12 +545,11 @@ void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObject
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+                void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
                 Object3* value8;
-                if (result5 != 0)
+                if (memory != 0)
                 {
-                    Object3* result6 = ExtraBendableSplineParams_ctor(result5);
-                    value8 = result6;
+                    value8 = ExtraBendableSplineParams_ctor(memory);
                 }
                 else
                 {
@@ -804,8 +803,7 @@ void ExtraDataList_SetSavedDynamicIdles(unsigned __int64 auiArg0, unsigned __int
 	if (arSavedIdleFilenameAC->Size)
 	{
 	unsigned __int64 extraData = ExtraDataList_GetExtraData(auiArg0, EXTRA_SAVED_DYNAMIC_IDLES);
-	unsigned __int64 v1;
-	v1 = extraData;
+	unsigned __int64 v1 = extraData;
 	if (!extraData)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -3300,13 +3298,13 @@ unsigned int ExtraDataList_lambda_ca04d696_operator_call(Object* apThis, ExtraLi
 {
 	Local8 kLocal8;
 	Result0* r0 = ExtraLinkedRef_GetReferenceFromData(apThis->__this, arData, apThis->abWarn->u0);
-	unsigned __int64 v0 = arData->pKeyword;
+	unsigned __int64 keyword = arData->pKeyword;
 	Type3_0* v1 = apThis->arFunc;
 	if (r0)
 	{
 	unsigned __int64 u1002 = r0->u100;
 	unsigned __int64 handle = TESObjectREFR_GetHandle(v1->u0, &kLocal8);
-	ExtraDataList_AddLinkedRefChild(u1002, handle, v0);
+	ExtraDataList_AddLinkedRefChild(u1002, handle, keyword);
 	}
 	return BSContainer::Continue;
 }
@@ -3376,10 +3374,10 @@ int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::E
     layout::TESObjectREFR* referenceFromData;
     const lambda_b8a9239f* v1022;
     layout::TESObjectREFR* v1023;
-    BGSKeyword* v1024;
+    BGSKeyword* keyword;
     unsigned char transientLinkedRefKeyword;
-    layout::TESObjectREFR* v1038;
-    ExtraDataList* v1039;
+    layout::TESObjectREFR* owner;
+    ExtraDataList* extraList;
     __int64 v1040;
 
     unsigned int v1054;
@@ -3394,28 +3392,27 @@ int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::E
     v1006 = self->__this;
     v1007 = (unsigned int)(*(unsigned char*)((char*)(v1004)));
     v1008 = arData;
-    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(arData)), (int)((int)(v1007)));
+    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)(arData), (int)(v1007));
 
-    v1023 = referenceFromData; v1024 = v1008->pKeyword; v1022 = v1005->arFunc;
+    v1023 = referenceFromData; keyword = v1008->pKeyword; v1022 = v1005->arFunc;
     if (referenceFromData != (__int64)0) {
-
-        transientLinkedRefKeyword = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
+        transientLinkedRefKeyword = ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(keyword));
         if (transientLinkedRefKeyword == (unsigned char)0) {
-            v1038 = v1022->apOwner;
-            v1039 = v1023->spExtraList.pPtr;
-            v1040 = (__int64)((__int64)&v_lh0);
+            owner = v1022->apOwner;
+            extraList = v1023->spExtraList.pPtr;
+            v1040 = (__int64)&v_lh0;
             ;
-            v1054 = (unsigned int)((unsigned int)0);
-            v1055 = v1039;
+            v1054 = (unsigned int)0;
+            v1055 = extraList;
             ;
-            ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), (__int64)(TESObjectREFR_GetHandle((__int64)(v1038), (__int64)(v1040))), (int)((int)(v1054)));
+            ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), TESObjectREFR_GetHandle((__int64)(owner), v1040), (int)(v1054));
         }
         v1070 = v1022->apOwner;
         v1071 = v1023->spExtraList.pPtr;
         ExtraDataList_RemovePromotedRefOwner((__int64)(v1071), (__int64)(v1070));
     }
-    v1087 = (unsigned int)((int)1);
-    return (int)((int)(v1087));
+    v1087 = (unsigned int)(1);
+    return (int)(v1087);
 }
 }   // namespace ns_ExtraDataList_lambda_fd7f5e64_operator_call
 
@@ -6770,8 +6767,7 @@ extern void * TESKey_RTTI_Type_Descriptor; // TESKey RTTI Type Descriptor
 // Load a TESKey form ID from the save buffer and dynamic-cast the result // src: PDB 1.10.155
 int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESKey(void *thisPtr, TESKey **arpForm) // src: PDB 1.10.155
 {
-    uint32_t iformID;
-    iformID = 0;
+    uint32_t iformID = 0;
     int8_t bresult = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
     TESForm *formByNumericID = TESForm_GetFormByNumericID(iformID);
     *arpForm = RTDynamicCast(formByNumericID, 0, (void *)&TESForm_RTTI_Type_Descriptor, (void *)&TESKey_RTTI_Type_Descriptor, 0);
@@ -7686,7 +7682,7 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D_ctor(ExtraAttachedArrows3D* apThis,
 	BSTArrayHeapAllocator_ctor(&apThis->DataArray);
 	BSTArrayBase_ctor(&apThis->k28);
 	apThis->u30 = 0;
-	BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&apThis->DataArray, (unsigned int)auiMaxSize);
+	BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&apThis->DataArray, auiMaxSize);
 	return apThis;
 }
 }   // namespace ns_ExtraAttachedArrows3D_ctor_uint
@@ -7981,7 +7977,7 @@ ExtraTextDisplayData* ExtraTextDisplayData_ctor_BGSMessage(ExtraTextDisplayData*
 	BSFixedStringCS_ctor(&apThis->DisplayName);
 	apThis->pDisplayNameText = apMessage;
 	apThis->pOwnerQuest = apQuest;
-	apThis->uiOwnerInstance = (unsigned int)auiInstance;
+	apThis->uiOwnerInstance = auiInstance;
 	apThis->pTextPairA = 0;
 	apThis->usCustomNameLength = 0;
 	return apThis;
@@ -8191,34 +8187,10 @@ ILinkedReferenceFunctor::ILinkedReferenceFunctor()
 }
 
 // @f4 0x1400aa450  bscore/BSTObjectArena.h:526
-namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_Page {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct BSTObjectArena_Iterator {
-    void* pCurrPos;
-    void* pCurrPage;
-};
-
-// Initializes the record from the two arguments and returns it.
-BSTObjectArena_Iterator* BSTObjectArena_Iterator_ctor_NiAVObject_Page(BSTObjectArena_Iterator* self, void* apCurrPos, void* apCurrPage)
-{
-    self->pCurrPos = apCurrPos;
-    self->pCurrPage = apCurrPage;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_Page
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(NiAVObject**, BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400aa460  bscore/BSTObjectArena.h:474
-struct Pair16 {
-    uint64_t pCurrPos;
-    uint64_t pCurrPage;
-};
-
-Pair16* BSTObjectArena_Iterator_ctor_NiAVObject_32(Pair16* self, const Pair16* aRhs)
-{
-    self->pCurrPos = aRhs->pCurrPos;
-    self->pCurrPage = aRhs->pCurrPage;
-    return self;
-}
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator&);
 
 // @f4 0x1400aa480
 namespace ns_ExtraLinkedRefChildren_LinkedRefChild_ctor_ExtraDataList {
@@ -8738,18 +8710,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -8757,7 +8728,6 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(BS
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor
 
@@ -9369,9 +9339,8 @@ struct ExtraActorCause {
 
 extern "C" void ExtraActorCause_dtor(ExtraActorCause* self)
 {
-    void* ptr;
     self->vtable = &ExtraActorCause_vftable;
-    ptr = self->spActorCause_m_pObject;
+    void* ptr = self->spActorCause_m_pObject;
     if (ptr != nullptr) {
         self->spActorCause_m_pObject = nullptr;
         ActorCause_DecRefCount(ptr);
@@ -11026,19 +10995,7 @@ bool BSSoundHandle_operator_ne(const BSSoundHandle* left, const BSSoundHandle* a
 }
 
 // @f4 0x1400ad1f0  bscore/BSTObjectArena.h:488
-namespace ns_BSTObjectArena_Iterator_operator_ne_NiAVObject {
-class BSTObjectArena_Iterator {
-public:
-    bool BSTObjectArena_Iterator_operator_ne_NiAVObject(const BSTObjectArena_Iterator* other);
-
-    void* pCurrPos;
-};
-
-bool BSTObjectArena_Iterator::BSTObjectArena_Iterator_operator_ne_NiAVObject(const BSTObjectArena_Iterator* aRhs)
-{
-    return pCurrPos != aRhs->pCurrPos;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_ne_NiAVObject
+template bool BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator&) const;
 
 // @f4 0x1400ad230  bscore/BSTArray.inl:462
 template float& BSTArray<float, BSTArrayHeapAllocator>::operator[](unsigned int);

@@ -181,13 +181,10 @@ extern void hkFindUniquePositionsUtil_addPosition(uint64_t, uint64_t);
 
 void hkFindUniquePositionsUtil_addPositions(uint64_t self,int64_t pos,int numPos)
 {
-  int64_t value1;
-
-  value1 = (int64_t)numPos * 0x10 + pos;
-  for (; pos != value1; pos = pos + 0x10) {
-    hkFindUniquePositionsUtil_addPosition((uint64_t)(self), (uint64_t)(pos));
+  int64_t value1 = (int64_t)numPos * 0x10 + pos;
+  for (; pos != value1; pos += 0x10) {
+    hkFindUniquePositionsUtil_addPosition(self, (uint64_t)(pos));
   }
-  return;
 }
 
 // @f4 0x141ffc770  Havok/common/geometryutilities/mesh/utils/finduniquepositionsutil/hkFindUniquePositionsUtil.cpp:105

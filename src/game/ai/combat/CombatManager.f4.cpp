@@ -1316,7 +1316,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
 
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -2036,7 +2036,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -2165,7 +2165,7 @@ void CombatUpdateJob(void* apData)
     if (spactor)
     {
         // Actor::UpdateCombat
-        reinterpret_cast<Actor*>(spactor.getPtr())->UpdateCombat();
+        spactor.getPtr()->UpdateCombat();
     }
 }
 }   // namespace ns_CombatUpdateJob

@@ -353,9 +353,9 @@ static inline void HkRemoveReference(void* p)
 static __forceinline void Help_1(uint64_t*& dst, uint64_t*& src, int64_t& count)
 {
     *dst = *src;
-    dst = dst + 1;
-    src = src + 1;
-    count = count - 1;
+    ++dst;
+    ++src;
+    --count;
 }
 
 static inline void Help_2(uint64_t*& dst, uint64_t* arr2, uint64_t r14, uint64_t* src)
@@ -372,9 +372,8 @@ void hknpPhysicsSystemData_removeConstraint(void* self, int constraintIdx)
 {
     uint64_t* rsi = *(uint64_t**)(0x50 + (uint8_t*)self);
 
-    uint64_t idx3;
     int rdi = constraintIdx;
-    idx3 = (uint64_t)rdi + (uint64_t)rdi * 2;
+    uint64_t idx3 = (uint64_t)rdi + (uint64_t)rdi * 2;
     uint64_t r14 = 8 * idx3;
     {
       uint64_t ref = rsi[idx3];
@@ -388,7 +387,6 @@ void hknpPhysicsSystemData_removeConstraint(void* self, int constraintIdx)
     int newSize = ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size;
     if (newSize != rdi)
     {
-
         uint64_t* arr2 = *(uint64_t* *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data;
         uint64_t* r8 = arr2 + ((int64_t)newSize + (int64_t)newSize * 2);
         uint64_t* src = r8;
@@ -402,23 +400,21 @@ extern void updateConstraintBodiesCollisionFilters(uint64_t, uint64_t, uint32_t,
 
 void hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies(int64_t self,uint32_t groupFilterSystemGroup)
 {
-  int index;
   int64_t index2;
   uint32_t buffer8 [2];
 
-  index = 0;
+  int index = 0;
   buffer8[0] = 0;
   if (0 < ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size) {
     index2 = 0;
     do {
       updateConstraintBodiesCollisionFilters((uint64_t)((int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 8 + index2) * 0x60 +
                     *(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_bodyCinfos_m_data + 0x14), (uint64_t)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_bodyCinfos_m_data + 0x14 +
-                    (int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 0xc + index2) * 0x60), (uint32_t)(groupFilterSystemGroup), (uint64_t)(buffer8));
-      index = index + 1;
-      index2 = index2 + 0x18;
+                    (int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 0xc + index2) * 0x60), groupFilterSystemGroup, (uint64_t)(buffer8));
+      ++index;
+      index2 += 0x18;
     } while (index < ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size);
   }
-  return;
 }
 
 // @f4 0x1414de140  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:488
@@ -2244,8 +2240,8 @@ void hkArrayUtil_constructWithArray_hknpMaterial(unsigned __int64 apArg1, int ap
             {
                 hknpMaterial_ctor_2(cur, (apArg3 - apArg1) + cur);
             }
-            cur = cur + 0x50;
-            cur2 = cur2 - 1;
+            cur += 0x50;
+            --cur2;
         } while ((cur2) != 0);
     }
 }

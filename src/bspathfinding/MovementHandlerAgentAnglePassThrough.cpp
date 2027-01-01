@@ -35,7 +35,7 @@ void* MovementHandlerAgentAnglePassThrough_GetAgentType()
 {
     if ((S4_MovementHandlerAgentAnglePassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentAnglePassThrough = S4_MovementHandlerAgentAnglePassThrough | 1;
+        S4_MovementHandlerAgentAnglePassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnglePassThrough, "Angle Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString);
     }
@@ -54,7 +54,7 @@ void* MovementHandlerAgentAnglePassThrough_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentAnglePassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentAnglePassThrough = S4_MovementHandlerAgentAnglePassThrough | 1;
+        S4_MovementHandlerAgentAnglePassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnglePassThrough, "Angle Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString);
     }
@@ -304,19 +304,9 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::AutoRegister
 // @f4 0x142548260
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentAnglePassThrough {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 template <class Agent>
@@ -341,13 +331,6 @@ template class IBSTCreator<MovementAgent>;
 
 // @f4 0x1425482b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentAnglePassThrough {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -363,9 +346,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -373,13 +354,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x142548300
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentAnglePassThrough {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -395,9 +369,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -413,12 +385,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementHandlerAgentAnglePassThrough, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -426,20 +392,13 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAnglePassThrou
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x1425483a0
 namespace ns_MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementHandlerAgent_dtor(void*, int);
 
 void* MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -447,11 +406,7 @@ void* MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor(void* apArg1, in
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -459,12 +414,6 @@ void* MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x142548400  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnglePassThrough {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementHandlerAgentAnglePassThrough@@6B@
 extern const void* const MovementHandlerAgentAnglePassThrough_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentAnglePassThrough@@6BIMovementHandlerAgent@@@
@@ -483,9 +432,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentAnglePassThrough* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentAnglePassThrough)
 MovementHandlerAgentAnglePassThrough* CreateMovementHandlerAgentAnglePassThrough()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementHandlerAgentAnglePassThrough* object = static_cast<MovementHandlerAgentAnglePassThrough*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentAnglePassThrough), 0, false));
+    MovementHandlerAgentAnglePassThrough* object = static_cast<MovementHandlerAgentAnglePassThrough*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentAnglePassThrough), 0, false));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentAnglePassThrough_vftable_MovementAgent;

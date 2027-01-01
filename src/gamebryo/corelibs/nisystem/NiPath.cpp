@@ -55,24 +55,24 @@ size_t NiPath_ConvertToRelative(char *pcRelativePath, size_t stRelBytes, const c
     return 0;
 
   strcpy_s(pcRelativePath, stRelBytes, ".\\");
-  char common[260];
-  strcpy_s(common, sizeof(common), pcRelativeNoRoot);
-  length = strlen(common);
-  if (length >= 1 && common[length - 1] == '\\')
-    common[length - 1] = 0;
+  char acSubString[260];
+  strcpy_s(acSubString, sizeof(acSubString), pcRelativeNoRoot);
+  length = strlen(acSubString);
+  if (length >= 1 && acSubString[length - 1] == '\\')
+    acSubString[length - 1] = 0;
 
-  char *separator;
+  char *pcEndOfNextSubDir;
   do {
-    if (_strnicmp(pcAbsoluteNoRoot, common, strlen(common)) == 0)
+    if (_strnicmp(pcAbsoluteNoRoot, acSubString, strlen(acSubString)) == 0)
       break;
     strcat_s(pcRelativePath, stRelBytes, "..\\");
-    separator = strrchr(common, '\\');
-    if (separator)
-      *separator = 0;
+    pcEndOfNextSubDir = strrchr(acSubString, '\\');
+    if (pcEndOfNextSubDir)
+      *pcEndOfNextSubDir = 0;
     else
-      common[0] = 0;
-  } while (separator);
-  size_t prefix = strlen(common);
+      acSubString[0] = 0;
+  } while (pcEndOfNextSubDir);
+  size_t prefix = strlen(acSubString);
   if (pcAbsoluteNoRoot[prefix] == '\\')
     ++prefix;
   strcat_s(pcRelativePath, stRelBytes, pcAbsoluteNoRoot + prefix);
@@ -284,5 +284,4 @@ void NiPath_StripAbsoluteBase_NiPath_Win32();
 void NiPath_StripAbsoluteBase(void)
 {
     NiPath_StripAbsoluteBase_NiPath_Win32();
-    return;
 }

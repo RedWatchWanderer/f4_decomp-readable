@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141c347e0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:136
 // src: checked FO4 clone template; target RTTI identifies NiBoolTimelineInterpolator. Field defaults, base constructor/copy bindings and TLS category recovered independently.

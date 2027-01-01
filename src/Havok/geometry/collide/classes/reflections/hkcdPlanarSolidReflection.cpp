@@ -316,8 +316,8 @@ void* hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor(NodeStorage* apArg1, int 
         {
             value3 = apArg1->ma;
         }
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, value3);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value3);
     }
     return apArg1;
 }

@@ -353,37 +353,20 @@ namespace ns_ConeProjectile_Process3D {
 extern uint8_t NiNode_ms_RTTI[];
 
 void ConeProjectile_Process3D(int64_t *self)
-
 {
-
-  int64_t *value1;
-
   int64_t value2;
+  int64_t *value1 = (int64_t *)reinterpret_cast<ConeProjectile*>(self)->Get3D();
 
-  value1 = (int64_t *)reinterpret_cast<ConeProjectile*>(self)->Get3D();
-
-  if ((value1 != (int64_t *)0x0) && (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(value1)->GetRTTI()), value2 != 0)) {
-
+  if ((value1 != nullptr) && (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(value1)->GetRTTI()), value2 != 0)) {
     do {
-
       if (value2 == reinterpret_cast<uintptr_t>(NiNode_ms_RTTI)) {
-
         reinterpret_cast<NiAVObject*>(value1)->SetAppCulled(false);
-
         return;
-
       }
-
       value2 = *(int64_t *)(value2 + 8);
-
     } while (value2 != 0);
-
     return;
-
   }
-
-  return;
-
 }
 }   // namespace ns_ConeProjectile_Process3D
 
@@ -534,7 +517,6 @@ void Projectile_InitLoadGame();
 void ConeProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fa7ec0  game/ai/combat/ConeProjectile.cpp:622
@@ -543,7 +525,6 @@ void Projectile_FinishLoadGame();
 void ConeProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fa7ed0  game/ai/combat/ConeProjectile.cpp:629
@@ -696,23 +677,23 @@ extern "C" int Projectile_AddImpact(void*, Object*);
 
 unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
 {
-    unsigned int v1003;
+    unsigned int collisionBodyId;
     __int64 v1004;
     unsigned int v1005;
     __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
+    __int64 collidee;
     unsigned int uiimpactIndex;
     FlagsA* flags1;
     Flags16* flags2;
 
-    v1003 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 44));
-    v1004 = (__int64)((__int64)(arCData));
-    v1005 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 40));
-    v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)((__int64)(self));
-    v1008 = (__int64)(*(__int64*)((char*)(v1004) + 32));
-    if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
+    collisionBodyId = (unsigned int)(*(int*)((char*)(arCData) + 44));
+    v1004 = arCData;
+    v1005 = (unsigned int)(*(int*)((char*)(arCData) + 40));
+    v1006 = self;
+    v1007 = self;
+    collidee = *(__int64*)((char*)(v1004) + 32);
+    if (Projectile_IsValidImpact((void*)collidee, (int)v1005, (void*)v1007, (int)collisionBodyId) != 0)
     {
         uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);
         if (uiimpactIndex == (unsigned int)-1 || *(int*)(v1006 + 288) == 0) return uiimpactIndex;
@@ -1291,11 +1272,6 @@ ConeProjectile::~ConeProjectile()
 
 // @f4 0x140fa9970
 namespace ns_ConeProjectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ConeProjectile;
 
 void ConeProjectile_dtor(ConeProjectile* object);  // ConeProjectile's destructor
@@ -1306,10 +1282,7 @@ void* ScalarDeletingDestructor(ConeProjectile* object, unsigned int flags)
 {
     ConeProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

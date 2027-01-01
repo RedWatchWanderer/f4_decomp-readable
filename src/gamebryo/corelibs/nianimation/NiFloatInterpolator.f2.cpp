@@ -285,7 +285,7 @@ void NiFloatInterpolator_Collapse(NiFloatInterpolator* self)
 uint8_t NiInterpolator_TimeHasChanged(NiInterpolator* self, float fTime)
 {
     const float value1 = self->m_fLastTime;
-    if (!(fTime == value1)) {
+    if (fTime != value1) {
         return 1;
     } else {
         return 0;

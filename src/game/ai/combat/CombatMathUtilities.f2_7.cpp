@@ -47,14 +47,14 @@ public:
 // src: PC_PDB_2019 0x1408c49b0
 void Box::AddPoint(const NiPoint3 &arPoint, float afOffset) {
   NiPoint3 local = Orientation * (arPoint - Center);
-  NiPoint3 boxMin(Min(-HalfExtents.x, local.x - afOffset),
+  NiPoint3 min(Min(-HalfExtents.x, local.x - afOffset),
                   Min(-HalfExtents.y, local.y - afOffset),
                   Min(-HalfExtents.z, local.z - afOffset));
-  NiPoint3 boxMax(Max(HalfExtents.x, local.x + afOffset),
+  NiPoint3 max(Max(HalfExtents.x, local.x + afOffset),
                   Max(HalfExtents.y, local.y + afOffset),
                   Max(HalfExtents.z, local.z + afOffset));
-  Center -= (boxMax + boxMin) * 0.5f;
-  HalfExtents = (boxMax - boxMin) * 0.5f;
+  Center -= (max + min) * 0.5f;
+  HalfExtents = (max - min) * 0.5f;
 }
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

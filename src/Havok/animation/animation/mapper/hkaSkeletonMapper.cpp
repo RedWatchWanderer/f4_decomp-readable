@@ -192,7 +192,7 @@ void hkaSkeletonMapper::mapPose(void* poseAIn, void* poseBInOut, int source)
 {
     if (m_mapping_m_mappingType == 0)
     {
-        Object2* result = (Object2*)(hkaPose_getSyncedPoseModelSpace(poseAIn, poseAIn, poseBInOut, source));
+        Object2* result = hkaPose_getSyncedPoseModelSpace(poseAIn, poseAIn, poseBInOut, source);
         void* value2 = result->m0;
         hkArray_hkQsTransformf* result2 = hkaPose_getSyncedPoseLocalSpace(poseBInOut);
         void* value4 = result2->m_data;
@@ -239,7 +239,6 @@ void hkaSkeletonMapper_combineSparsePoseWithFullPose();
 void hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose(void)
 {
     hkaSkeletonMapper_combineSparsePoseWithFullPose();
-    return;
 }
 
 // @f4 0x1418747d0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1336
@@ -630,15 +629,13 @@ int getBoneIndexFromPartition(bool mapToFullPose, int boneIndex, int partitionSt
 // @f4 0x141876fb0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 namespace ns_hkMath_max2_short_short {
 namespace hkMath {
-
 // Returns the larger of the two values, converted to the first argument's type.
 template <typename T1, typename T2> T1 max2(T1 x, T2 y) // src: PC_PDB_2019 0x141876fb0
 {
-    return x > y ? x : static_cast<T1>(y);
+    return x > y ? x : y;
 }
 
 template short max2<short, short>(short x, short y);
-
 } // namespace hkMath
 }   // namespace ns_hkMath_max2_short_short
 
@@ -965,7 +962,7 @@ public:
 
 struct ChainMappingArray : hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>
 {
-    int getCapFlags() const { return static_cast<int>(m_capacityAndFlags); }
+    int getCapFlags() const { return m_capacityAndFlags; }
     void setCapFlags(int v) { m_capacityAndFlags = v; }
     int getSizeVal() const { return static_cast<uint32_t>(m_size); }
     void setSizeVal(int v) { m_size = v; }

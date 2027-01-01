@@ -375,17 +375,13 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(lambda_ad73c806* self,uint64_t arsWarning)
 
 {
-  uint64_t string;
-  uint64_t string2;
-  uint64_t string3;
   uint8_t swarningText [1024];
 
-  string = BSFixedString_QString((uint64_t)(self->newGroupInfo));
-  string2 = BSFixedString_QString((uint64_t)(&self->newGroupInfo->sGroupName));
-  string3 = BSFixedString_QString((uint64_t)(self->spropertyName));
-  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group info \"%s\" appears in a different group for object \"%s\". Ignoring second appearance"),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
-  return;
+  uint64_t string = BSFixedString_QString((uint64_t)(self->newGroupInfo));
+  uint64_t string2 = BSFixedString_QString((uint64_t)(&self->newGroupInfo->sGroupName));
+  uint64_t string3 = BSFixedString_QString((uint64_t)(self->spropertyName));
+  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group info \"%s\" appears in a different group for object \"%s\". Ignoring second appearance"),string3,string2,string);
+  BSFixedString_operator_shl(arsWarning,(uint64_t)(swarningText));
 }
 }   // namespace ns_BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call
 
@@ -4750,8 +4746,8 @@ void* BSScript_UnlinkedTypes_ObjVariable_ctor_BSScriptCompiledScriptLoader(void*
     BSFixedString_ctor_2(apArg1, apArg2);
     int value = *(int*)((uint8_t*)apArg2 + 8);
     ((BSScript::UnlinkedTypes::ObjVariable*)apArg1)->uiUserFlags = value;
-    uint8_t flag = *(uint8_t*)((uint8_t*)apArg2 + 0xc);
-    *(uint8_t*)((uint8_t*)apArg1 + 0xc) = flag;
+    uint8_t flag = *((uint8_t*)apArg2 + 0xc);
+    *((uint8_t*)apArg1 + 0xc) = flag;
     return apArg1;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_ObjVariable_ctor_BSScriptCompiledScriptLoader
@@ -7423,7 +7419,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_0ea3f818_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -7829,7 +7825,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_8e0f4ac9_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -7909,7 +7905,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b541d196_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -7962,7 +7958,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c5582e3d_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -8170,9 +8166,9 @@ BSTScatterTableEntry* AcquireUnusedHashSlot(HashSlotPool* pool, BSTScatterTableE
 {
     BSTScatterTableEntry* presult = 0;
     if (pool->freeCount) {
-        unsigned int mask = pool->capacity - 1;
+        unsigned int uimask = pool->capacity - 1;
         do {
-            pool->freeSearchIndex = (pool->freeSearchIndex - 1) & mask;
+            pool->freeSearchIndex = (pool->freeSearchIndex - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[pool->freeSearchIndex];
             if (!pentry->pNext)
                 presult = pentry;
@@ -8198,9 +8194,9 @@ BSTScatterTableEntry_BSFixedString_BSScript_ByteCode_Argument* BSTScatterTableKe
     BSTScatterTableEntry_BSFixedString_BSScript_ByteCode_Argument* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_BSScript_ByteCode_Argument* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -9039,57 +9035,57 @@ void BSScript_UnlinkedTypes_Function_Swap(BSScript_UnlinkedTypes_Function* apArg
     int value3 = arOther->bStatic;
     (&arOther->bStatic)[0] = apArg1->bStatic;
     (&apArg1->bStatic)[0] = value3;
-    int value5 = arOther->eFunctionType;
+    int functionType = arOther->eFunctionType;
     (&arOther->eFunctionType)[0] = apArg1->eFunctionType;
-    (&apArg1->eFunctionType)[0] = value5;
-    int value7 = arOther->uiUserFlags;
+    (&apArg1->eFunctionType)[0] = functionType;
+    int userFlags = arOther->uiUserFlags;
     (&arOther->uiUserFlags)[0] = apArg1->uiUserFlags;
-    (&apArg1->uiUserFlags)[0] = value7;
-    int value9 = arOther->ArgumentNamesA_iSize;
+    (&apArg1->uiUserFlags)[0] = userFlags;
+    int argumentNamesSize = arOther->ArgumentNamesA_iSize;
     (&arOther->ArgumentNamesA_iSize)[0] = apArg1->ArgumentNamesA_iSize;
-    (&apArg1->ArgumentNamesA_iSize)[0] = value9;
+    (&apArg1->ArgumentNamesA_iSize)[0] = argumentNamesSize;
     void* value11 = arOther->ArgumentNamesA_pScrapHeap;
     (&arOther->ArgumentNamesA_pScrapHeap)[0] = apArg1->ArgumentNamesA_pScrapHeap;
     (&apArg1->ArgumentNamesA_pScrapHeap)[0] = value11;
-    void* value13 = arOther->ArgumentNamesA_pBuffer;
+    void* argumentNamesBuffer = arOther->ArgumentNamesA_pBuffer;
     (&arOther->ArgumentNamesA_pBuffer)[0] = apArg1->ArgumentNamesA_pBuffer;
-    (&apArg1->ArgumentNamesA_pBuffer)[0] = value13;
+    (&apArg1->ArgumentNamesA_pBuffer)[0] = argumentNamesBuffer;
     int value15 = arOther->ArgumentNamesA_uiAllocSize;
     (&arOther->ArgumentNamesA_uiAllocSize)[0] = apArg1->ArgumentNamesA_uiAllocSize;
     (&apArg1->ArgumentNamesA_uiAllocSize)[0] = value15;
-    int value17 = arOther->ArgumentTypesA_iSize;
+    int argumentTypesSize = arOther->ArgumentTypesA_iSize;
     (&arOther->ArgumentTypesA_iSize)[0] = apArg1->ArgumentTypesA_iSize;
-    (&apArg1->ArgumentTypesA_iSize)[0] = value17;
+    (&apArg1->ArgumentTypesA_iSize)[0] = argumentTypesSize;
     void* value19 = arOther->ArgumentTypesA_pScrapHeap;
     (&arOther->ArgumentTypesA_pScrapHeap)[0] = apArg1->ArgumentTypesA_pScrapHeap;
     (&apArg1->ArgumentTypesA_pScrapHeap)[0] = value19;
-    void* value21 = arOther->ArgumentTypesA_pBuffer;
+    void* argumentTypesBuffer = arOther->ArgumentTypesA_pBuffer;
     (&arOther->ArgumentTypesA_pBuffer)[0] = apArg1->ArgumentTypesA_pBuffer;
-    (&apArg1->ArgumentTypesA_pBuffer)[0] = value21;
+    (&apArg1->ArgumentTypesA_pBuffer)[0] = argumentTypesBuffer;
     int value23 = arOther->ArgumentTypesA_uiAllocSize;
     (&arOther->ArgumentTypesA_uiAllocSize)[0] = apArg1->ArgumentTypesA_uiAllocSize;
     (&apArg1->ArgumentTypesA_uiAllocSize)[0] = value23;
-    int value25 = arOther->LocalNamesA_iSize;
+    int localNamesSize = arOther->LocalNamesA_iSize;
     (&arOther->LocalNamesA_iSize)[0] = apArg1->LocalNamesA_iSize;
-    (&apArg1->LocalNamesA_iSize)[0] = value25;
+    (&apArg1->LocalNamesA_iSize)[0] = localNamesSize;
     void* value27 = arOther->LocalNamesA_pScrapHeap;
     (&arOther->LocalNamesA_pScrapHeap)[0] = apArg1->LocalNamesA_pScrapHeap;
     (&apArg1->LocalNamesA_pScrapHeap)[0] = value27;
-    void* value29 = arOther->LocalNamesA_pBuffer;
+    void* localNamesBuffer = arOther->LocalNamesA_pBuffer;
     (&arOther->LocalNamesA_pBuffer)[0] = apArg1->LocalNamesA_pBuffer;
-    (&apArg1->LocalNamesA_pBuffer)[0] = value29;
+    (&apArg1->LocalNamesA_pBuffer)[0] = localNamesBuffer;
     int value31 = arOther->LocalNamesA_uiAllocSize;
     (&arOther->LocalNamesA_uiAllocSize)[0] = apArg1->LocalNamesA_uiAllocSize;
     (&apArg1->LocalNamesA_uiAllocSize)[0] = value31;
-    int value33 = arOther->LocalTypesA_iSize;
+    int localTypesSize = arOther->LocalTypesA_iSize;
     (&arOther->LocalTypesA_iSize)[0] = apArg1->LocalTypesA_iSize;
-    (&apArg1->LocalTypesA_iSize)[0] = value33;
+    (&apArg1->LocalTypesA_iSize)[0] = localTypesSize;
     void* value35 = arOther->LocalTypesA_pScrapHeap;
     (&arOther->LocalTypesA_pScrapHeap)[0] = apArg1->LocalTypesA_pScrapHeap;
     (&apArg1->LocalTypesA_pScrapHeap)[0] = value35;
-    void* value37 = (&arOther->LocalTypesA_pBuffer)[0];
+    void* oldLocalTypesBuffer = (&arOther->LocalTypesA_pBuffer)[0];
     (&arOther->LocalTypesA_pBuffer)[0] = apArg1->LocalTypesA_pBuffer;
-    (&apArg1->LocalTypesA_pBuffer)[0] = value37;
+    (&apArg1->LocalTypesA_pBuffer)[0] = oldLocalTypesBuffer;
     int value39 = arOther->LocalTypesA_uiAllocSize;
     (&arOther->LocalTypesA_uiAllocSize)[0] = apArg1->LocalTypesA_uiAllocSize;
     (&apArg1->LocalTypesA_uiAllocSize)[0] = value39;
@@ -9159,19 +9155,19 @@ void FunctionDebugInfo::Swap(BSScript_UnlinkedTypes_FunctionDebugInfo* arOther)
     BSFixedString_operator_assign_2(&arOther->m18, &m18);
     BSFixedString_operator_assign_2(&m18, &tmp);
     BSFixedString_dtor(&tmp);
-    int value3 = arOther->InstructionLineNumberA_iSize;
+    int oldInstructionLineNumberSize = arOther->InstructionLineNumberA_iSize;
     arOther->InstructionLineNumberA_iSize = InstructionLineNumberA_iSize;
-    InstructionLineNumberA_iSize = value3;
-    void* value5 = (&arOther->m20)[0];
+    InstructionLineNumberA_iSize = oldInstructionLineNumberSize;
+    void* oldScrapHeap = (&arOther->m20)[0];
     (&arOther->m20)[0] = (&InstructionLineNumberA_pScrapHeap)[0];
-    (&InstructionLineNumberA_pScrapHeap)[0] = value5;
-    void* value7 = arOther->InstructionLineNumberA_pBuffer;
+    (&InstructionLineNumberA_pScrapHeap)[0] = oldScrapHeap;
+    void* oldInstructionLineNumberBuffer = arOther->InstructionLineNumberA_pBuffer;
     arOther->InstructionLineNumberA_pBuffer = InstructionLineNumberA_pBuffer;
-    InstructionLineNumberA_pBuffer = value7;
-    int value9 = arOther->InstructionLineNumberA_uiAllocSize;
+    InstructionLineNumberA_pBuffer = oldInstructionLineNumberBuffer;
+    int oldAllocSize = arOther->InstructionLineNumberA_uiAllocSize;
     arOther->InstructionLineNumberA_uiAllocSize = (&InstructionLineNumberA_uiAllocSize)[0];
     int value10 = InstructionLineNumberA_uiAllocSize;
-    InstructionLineNumberA_uiAllocSize = value9;
+    InstructionLineNumberA_uiAllocSize = oldAllocSize;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_FunctionDebugInfo_Swap
 

@@ -321,8 +321,7 @@ uint64_t BSScript_Object_PreSave(Object* self, uint64_t akSaveLoadInterface)
     if ((value721 & 1) == 0) {
         return callResult671;
     } else {
-        ObjectTypeInfo* value771 = self->pType.pPtr;
-        const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(value771);
+        const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(self->pType.pPtr);
         if (static_cast<uint32_t>(callResult811) == 0) {
             return callResult811;
         } else {
@@ -869,21 +868,20 @@ void BSScript_Object_Reset(uint32_t *self,unsigned int auiRemainingPropsToInit)
   uint64_t value3;
 
   if ((*self & 1) != 0) {
-    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount((uint64_t)(*(uint64_t *)(self + 2))));
+    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(*(uint64_t *)(self + 2)));
     if (variableCount != 0) {
       value3 = (uint64_t)variableCount;
       value2 = self + 0xc;
       do {
         BSScript_Variable_Cleanup((uint64_t)(value2));
-        value2 = value2 + 4;
-        value3 = value3 - 1;
+        value2 += 4;
+        --value3;
       } while (value3 != 0);
     }
-    *self = *self & 0xfffffffc;
+    *self &= 0xfffffffc;
   }
   BSScript_Object_Construct((uint64_t)(self));
   *self = *self & 7 | auiRemainingPropsToInit * 8;
-  return;
 }
 }   // namespace ns_BSScript_Object_Reset
 
@@ -997,8 +995,7 @@ void BSScript_Object_ClearCircularRefsToSelf(uint64_t self)
     if ((value61 & 1) == 0) {
         return;
     } else {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(value141);
+        const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(*reinterpret_cast<const uint64_t*>(self + 0x8));
         if (static_cast<uint32_t>(callResult181) == 0) {
             return;
         } else {
@@ -1326,7 +1323,7 @@ void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* a
     BSsprintf_char_uint64(pselfName, 0x400, "[%s <%s>]", result4, result3);
     BSFixedString_dtor(&name);
     BSFixedString_ctor(&varName);
-    BSScript_ObjectTypeInfo_GetNameForVariable((void*)*(void**)((uint8_t*)*(void**)apArg1 + 8), &varName, apArg1->curVar);
+    BSScript_ObjectTypeInfo_GetNameForVariable(*(void**)((uint8_t*)*(void**)apArg1 + 8), &varName, apArg1->curVar);
     void* zero = 0;
     *(void**)((uint8_t*)&buffer + 0x400) = zero;
     *(int*)((uint8_t*)&buffer + 0x408) = 0;
@@ -1354,11 +1351,6 @@ namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -1366,10 +1358,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1396,8 +1385,8 @@ struct ScriptArrayCallbackImpl_c4dfd8b8 {
 void ThreadScrapFunction_c4dfd8b8_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_c4dfd8b8));
-    function->impl = new (block) ScriptArrayCallbackImpl_c4dfd8b8(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_c4dfd8b8));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_c4dfd8b8(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8
 
@@ -1406,11 +1395,6 @@ namespace ns_std_Func_class_Reset_alloc_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -1418,10 +1402,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1456,12 +1437,8 @@ void ThreadScrapFunction_c4dfd8b8_ResetAlloc(ScriptArrayCallbackFunction* functi
 // @f4 0x1426ee410  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSScript_Stack_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -1476,10 +1453,7 @@ void BSTSmartPointer_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_dtor(RefCou
 
     BSScript_Stack_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_dtor
 
@@ -1572,18 +1546,11 @@ void ObjectStub::std_function_bool_cdecl_BSScript_Object_dtor()
 // @f4 0x1426ee5d0
 namespace ns_std_Func_base_scalar_deleting_dtor_bool_Object {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_bool_Object[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_base_scalar_deleting_dtor_bool_Object(void** self, uint32_t flags) {
@@ -1600,14 +1567,6 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_aa508c04 {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const std_Func_base_vftable_bool_Object[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -1621,11 +1580,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_
     vftable = std_Func_base_vftable_bool_Object;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1634,18 +1589,11 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_
 // @f4 0x1426ee670
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSFixedString[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8(void** self, uint32_t flags) {
@@ -1659,10 +1607,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8(void** self, uint32_t f
 
 // @f4 0x1426ee6c0
 namespace ns_BSScript_Stack_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Stack_dtor(void*, int);
 
 void* BSScript_Stack_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1670,11 +1614,7 @@ void* BSScript_Stack_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScript_Stack_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1735,28 +1675,18 @@ const BSFixedString* ObjectTypeInfo::QInitialState()
 
 // @f4 0x1426ee8b0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release {
-class MemoryManager;
-
 struct Stack {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSScript_Stack_dtor(Stack* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(Stack* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_Stack_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release
@@ -1766,11 +1696,6 @@ namespace ns_std_Func_impl_Copy_lambda_aa508c04 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_aa508c04;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -1778,10 +1703,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1816,11 +1738,6 @@ namespace ns_std_Func_impl_Copy_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -1828,10 +1745,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1871,11 +1785,6 @@ namespace ns_std_Func_impl_Delete_this_lambda_aa508c04 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct BSTThreadScrapSTLAllocator
@@ -1886,9 +1795,7 @@ struct BSTThreadScrapSTLAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -1921,11 +1828,6 @@ namespace ns_std_Func_impl_Delete_this_lambda_c4dfd8b8 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct BSTThreadScrapSTLAllocator
@@ -1936,9 +1838,7 @@ struct BSTThreadScrapSTLAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -2079,11 +1979,6 @@ namespace ns_std_Func_impl_Move_lambda_aa508c04 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_aa508c04;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -2091,10 +1986,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2129,11 +2021,6 @@ namespace ns_std_Func_impl_Move_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -2141,10 +2028,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2232,97 +2116,55 @@ void std_Func_class_Tidy_bool_Object(std__Func_class* self)
 }   // namespace ns_std_Func_class_Tidy_bool_Object
 
 // @f4 0x1426eece0  bscore/bstscrapstlallocator.h:105
-class MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 24;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 
 // @f4 0x1426eed30  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class ScrapAllocator;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 40;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8
 
 // @f4 0x1426eed80  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_aa508c04 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTThreadScrapSTLAllocator_deallocate_lambda_aa508c04(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_aa508c04
 
 // @f4 0x1426eedd0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c4dfd8b8 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTThreadScrapSTLAllocator_deallocate_lambda_c4dfd8b8(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c4dfd8b8

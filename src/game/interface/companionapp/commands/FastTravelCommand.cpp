@@ -131,16 +131,13 @@ bool PlayerCharacter_CanFastTravel(uint8_t *, uint32_t, uint8_t *);
 PipboyCommandResult const * FastTravelCommand::DoValidate() const
 {
     uint8_t *self = (uint8_t *)this;
-    bool bcanFastTravel;
-    uint8_t *this_00;
-    uint8_t *v2;
     char *v3;
     struct { char *f0; uint32_t f1; } fastTravelFailureMessage;
 
-    v2 = (uint8_t *)0x0;
-    fastTravelFailureMessage.f0 = (char *)0x0;
+    uint8_t *v2 = nullptr;
+    fastTravelFailureMessage.f0 = nullptr;
     fastTravelFailureMessage.f1 = 0;
-    bcanFastTravel = nsPipboyMenu::CheckHardcoreFastTravel(*(uint32_t *)(self + 0x28));
+    bool bcanFastTravel = nsPipboyMenu::CheckHardcoreFastTravel(*(uint32_t *)(self + 0x28));
     if (!bcanFastTravel) {
         ((BSString *)((uint8_t *)&fastTravelFailureMessage.f0))->Set((char const *)((char *)(sNoFastTravelSurvivalMode_uValue_str)), 0);
     }
@@ -149,24 +146,24 @@ PipboyCommandResult const * FastTravelCommand::DoValidate() const
         if (bcanFastTravel) goto LAB;
     }
     v3 = "";
-    if (fastTravelFailureMessage.f0 != (char *)0x0) {
+    if (fastTravelFailureMessage.f0 != nullptr) {
         v3 = fastTravelFailureMessage.f0;
     }
     SendHUDMessage::ShowHUDMessage((char const *)(v3), (char const *)((char *)0x0), true, true);
 LAB:
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
-    if (this_00 != (uint8_t *)0x0) {
+    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+    if (this_00 != nullptr) {
         v2 = (uint8_t *) FastTravelCommandResult_ctor (this_00,*(uint32_t *)(self + 8),bcanFastTravel,bcanFastTravel, (uint8_t *)&fastTravelFailureMessage.f0);
     }
     v3 = fastTravelFailureMessage.f0;
-    if (fastTravelFailureMessage.f0 != (char *)0x0) {
+    if (fastTravelFailureMessage.f0 != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v3)), false);
+        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v3)), false);
     }
     return (PipboyCommandResult const *)(v2);
 }
@@ -312,22 +309,14 @@ bool FastTravelCommand_lambda_c4d82778_helper_func_cdecl(ManagedObject* const& a
 
 // @f4 0x1409f8c60
 namespace ns_CheckHardcoreFastTravelCommand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CheckHardcoreFastTravelCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -335,22 +324,14 @@ void* CheckHardcoreFastTravelCommand_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1409f8cc0
 namespace ns_FastTravelCommand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* FastTravelCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

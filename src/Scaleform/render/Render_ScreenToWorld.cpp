@@ -286,9 +286,8 @@ void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0
 {
 	Localm18 kLocalm18;
 	Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(auiArg0, &kLocalm18);
-	float v0 = kLocalm18.x;
 	float v1 = kLocalm18.y;
-	apArg1->x = v0;
+	apArg1->x = kLocalm18.x;
 	apArg1->y = v1;
 }
 
@@ -344,5 +343,4 @@ void Scaleform_Render_ScreenToWorld_VectorMult(uint64_t self, uint64_t po, uint6
     const float value18 = *reinterpret_cast<const float*>(pa + 0x38);
     const float value19 = *reinterpret_cast<const float*>(pa + 0x3c);
     *reinterpret_cast<float*>(po + 0xc) = ((((x * value16) + (y * value17)) + (z * value18)) + (w * value19));
-    return;
 }

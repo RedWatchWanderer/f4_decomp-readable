@@ -11,7 +11,6 @@ void NiTimeController_LoadBinary();
 void NiPSysResetOnLoopCtlr_LoadBinary(void)
 {
     NiTimeController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c77d20  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:80
@@ -20,7 +19,6 @@ void NiTimeController_LinkObject();
 void NiPSysResetOnLoopCtlr_LinkObject(void)
 {
     NiTimeController_LinkObject();
-    return;
 }
 
 // @f4 0x141c77d30  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:85
@@ -29,7 +27,6 @@ void NiTimeController_RegisterStreamables();
 void NiPSysResetOnLoopCtlr_RegisterStreamables(void)
 {
     NiTimeController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c77d40  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:90
@@ -38,7 +35,6 @@ void NiTimeController_SaveBinary();
 void NiPSysResetOnLoopCtlr_SaveBinary(void)
 {
     NiTimeController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c77d50  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:95
@@ -47,7 +43,6 @@ void NiTimeController_IsEqual();
 void NiPSysResetOnLoopCtlr_IsEqual(void)
 {
     NiTimeController_IsEqual();
-    return;
 }
 
 // @f4 0x141c77d60  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:72
@@ -191,7 +186,6 @@ void NiPSysResetOnLoopCtlr_CreateObject();
 void CreateNS_NiPSysResetOnLoopCtlr_Create(void)
 {
     NiPSysResetOnLoopCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c77f20

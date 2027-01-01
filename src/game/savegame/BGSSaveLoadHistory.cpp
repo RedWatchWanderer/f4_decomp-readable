@@ -38,12 +38,11 @@ char* BGSSaveLoadHistory_ctor(char* self)
     Local30 out1;
     BSTArrayHeapAllocator_ctor();
     BSTArrayBase_ctor((self + 0x10));
-    uint8_t value3 = bUseSaveGameHistory_uValue_str;
-    if (value3 != 0) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    if (bUseSaveGameHistory_uValue_str != 0) {
+        uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
         out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         out1.f8 = self;
-        BSTArrayBase_SetAllocSize((self + 0x10), &out1, value4, 0x40, 0x8);
+        BSTArrayBase_SetAllocSize((self + 0x10), &out1, allocSize, 0x40, 0x8);
     }
     return self;
 }
@@ -78,7 +77,6 @@ void ClearArrayOfArrays_char_BSTArrayHeapAllocator();
 void BGSSaveLoadHistory_Clear(void)
 {
     ClearArrayOfArrays_char_BSTArrayHeapAllocator();
-    return;
 }
 
 // @f4 0x140ce9c40  game/savegame/BGSSaveLoadHistory.cpp:38
@@ -96,30 +94,6 @@ void BGSSaveLoadHistory_AddNote(void* target, const char* apNote, ...)
 // @f4 0x140ce9c70  game/savegame/BGSSaveLoadHistory.cpp:49
 namespace ns_BGSSaveLoadHistory_AddNoteVarArgs {
 // Formats a note and appends a heap copy of it to the save/load history.
-
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // Whether notes are recorded.
 extern bool bUseSaveGameHistory_uValue_str;
@@ -142,7 +116,7 @@ void BGSSaveLoadHistory::AddNoteVarArgs(const char* apNote, char* aVarList)
     char ptempString[1024];
     int isize = vsprintf(ptempString, apNote, aVarList);
     if (isize > 0) {
-        char* note = static_cast<char*>(MemoryManager::GetSingleton().Allocate(isize + 1, 0, false));
+        char* note = static_cast<char*>(MemoryManager::Instance().Allocate(isize + 1, 0, false));
         strcpy_s(note, isize + 1, ptempString);
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
         uint32_t index = notes.AddUninitialized(functor, allocator.capacity, sizeof(char*));
@@ -180,31 +154,29 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
     uint32_t addUninitialized;
     char *pstring;
     uint32_t i;
-    uint32_t icount;
     struct { uint8_t **f0; uint8_t *f1; } m_s58;
     uint8_t loadBuffer[48];
 
     BGSLoadGameBuffer_ctor(loadBuffer);
     ((BGSLoadGameBuffer *)(loadBuffer))->Load((BGSSaveLoadFile *)(a1));
-    icount = 0;
+    uint32_t icount = 0;
     ((BGSLoadGameBuffer *)(loadBuffer))->LoadDataEndian((void *)((uint8_t *)(&icount)), 4, 4);
     if (*(int *)(self + 0x10) + icount > *(uint32_t *)(self + 8)) {
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
+        BSTArrayBase_SetAllocSize(self + 0x10,(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
     }
-    for (i = 0; i < icount; i = i + 1) {
+    for (i = 0; i < icount; ++i) {
         pstring = ((BGSLoadGameBuffer *)(loadBuffer))->LoadStringA((char *)0x0);
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0, acc_8_1((uint8_t *)(self)),8);
+        addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s58.f0, acc_8_1(self),8);
         m_s58.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((addUninitialized != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v1 != (uint64_t *)0x0)) {
+        if ((addUninitialized != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v1 != nullptr)) {
             *v1 = (uint64_t)(pstring);
         }
     }
     BGSLoadGameBuffer_dtor(loadBuffer);
-    return;
 }
 }   // namespace ns_BGSSaveLoadHistory_Load
 
@@ -212,26 +184,6 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
 namespace ns_BGSSaveLoadHistory_Rewind {
 // src: PC_PDB_2019 0x140ce9f50 (BGSSaveLoadHistory::Rewind, Game/SaveGame/BGSSaveLoadHistory.cpp)
 // Frees the notes from index aiCount on and drops them from the array.
-
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T>
@@ -264,7 +216,7 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
         uint32_t uiSize = Notes.size;
         for (uint32_t i = aiCount; i < uiSize; ++i) {
             char* pNote = Notes[i];
-            MemoryManager::GetSingleton().Deallocate(pNote, false);
+            MemoryManager::Instance().Deallocate(pNote, false);
         }
         Notes.RemoveFast(aiCount, uiSize - aiCount);
     }
@@ -274,37 +226,22 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
 // @f4 0x140cea030  game/savegame/BGSSaveLoadHistory.cpp:122
 namespace ns_BGSSaveLoadHistory_AddHistory {
 struct BGSSaveLoadHistory { layout::BSTArray_char Notes; };   // the members used here
-
 void BGSSaveLoadHistory_AddNote(uint64_t, uint64_t);
 
 void BGSSaveLoadHistory_AddHistory(uint64_t self,BGSSaveLoadHistory* apHistory)
-
 {
-
   int64_t index;
-
   uint64_t value2;
 
   if (apHistory->Notes.iSize != 0) {
-
     value2 = (uint64_t)apHistory->Notes.iSize;
-
     index = 0;
-
     do {
-
-      BGSSaveLoadHistory_AddNote((uint64_t)(self),(uint64_t)(*(uint64_t *)(reinterpret_cast<int64_t>(apHistory->Notes.pBuffer) + index)));
-
-      index = index + 8;
-
-      value2 = value2 - 1;
-
+      BGSSaveLoadHistory_AddNote(self,*(uint64_t *)(reinterpret_cast<int64_t>(apHistory->Notes.pBuffer) + index));
+      index += 8;
+      --value2;
     } while (value2 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BGSSaveLoadHistory_AddHistory
 
@@ -347,17 +284,9 @@ void AllocateSufficient_char_BSTArrayHeapAllocator(PointerArray* arArray, uint32
 
 // @f4 0x140cea110  bscore/bstarrayalg.h:148
 namespace ns_ClearArrayOfArrays_char_BSTArrayHeapAllocator {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 inline void ReleaseStorage(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct OwnedBuffer;
@@ -405,17 +334,6 @@ namespace ns_BSTArray_ForEach_char {
 // returns 1. The array uses include/ BSTArray.h (begin and end after CommonLibF4's BSTArray: null for an
 // empty array); MemoryManager::Deallocate is bound by name; the owning struct is a private stand-in.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BlockArray
 {
     uint32_t BSTArray_ForEach_char();
@@ -431,7 +349,7 @@ struct BlockArray
 uint32_t BlockArray::BSTArray_ForEach_char()
 {
     for (void* block : *this)
-        GetMemoryManager().Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_char
@@ -475,18 +393,10 @@ void CharPtrArray::BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory()
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory
 
 // @f4 0x140cea360  bscore/bstarrayalg.h:125
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* apThing)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+    MemoryManager::Instance().Deallocate(apThing, false);
     return BSContainer::Continue;
 }
 

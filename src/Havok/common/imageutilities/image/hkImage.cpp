@@ -19,7 +19,7 @@ namespace ns_hkImage_Descriptor_ctor {
 
 struct hkArray_hkImage_ChannelInfo
 {
-    hkArray_hkImage_ChannelInfo() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkImage_ChannelInfo() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -135,25 +135,22 @@ extern uint64_t hkImage_getSizeOf(uint64_t);
 
 int hkImage_Descriptor_getNumBitsPerPixel(int64_t self)
 {
-  char isInterleaved;
   int sizeOf;
   uint8_t *value3;
-  int64_t value4;
-  int index;
 
-  isInterleaved = (char)hkImage_Descriptor_isInterleaved();
+  char isInterleaved = (char)hkImage_Descriptor_isInterleaved();
   if (isInterleaved == '\0') {
     return -1;
   }
-  value4 = (int64_t)*(int *)(self + 0x10);
-  index = 0;
+  int64_t value4 = (int64_t)*(int *)(self + 0x10);
+  int index = 0;
   if (0 < value4) {
     value3 = (uint8_t *)(*(int64_t *)(self + 8) + 10);
     do {
       sizeOf = (int)hkImage_getSizeOf((uint64_t)(*value3));
-      value3 = value3 + 0xc;
-      index = index + sizeOf;
-      value4 = value4 + -1;
+      value3 += 0xc;
+      index += sizeOf;
+      --value4;
     } while (value4 != 0);
   }
   return index * 8;
@@ -185,15 +182,12 @@ extern void hkDefaultImage_ctor(uint64_t, uint64_t);
 
 void hkImage_createImage(uint64_t imageInfo)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x38);
   if (value1 == 0) {
     return;
   }
-  hkDefaultImage_ctor((uint64_t)(value1), (uint64_t)(imageInfo));
-  return;
+  hkDefaultImage_ctor((uint64_t)(value1), imageInfo);
 }
 }   // namespace ns_hkImage_createImage
 

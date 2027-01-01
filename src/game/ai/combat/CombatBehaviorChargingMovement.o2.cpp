@@ -388,17 +388,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(layout::BSTArray_BSPathingNode_BSTArrayHeapAllocator* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSPathingNode_dtor((uint64_t)(value1));
-        value1 = value1 + 0x48;
-        value2 = value2 - 1;
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -406,7 +405,6 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(layout::BSTArray_BSPathin
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor
 
@@ -1637,12 +1635,12 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue461 != 0)) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
-            delete reinterpret_cast<CombatPathingRequest*>(value341);
+    const uint64_t request = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    if (request != 0) {
+        const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(request + 0x8)->fetch_sub(1) - 1;
+        if (atomicValue461 == 0) {
+            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(request);
+            delete reinterpret_cast<CombatPathingRequest*>(request);
         }
     }
     return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
@@ -2011,17 +2009,16 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
         if (pObject != 0) {
             void* v1023 = *(void**)((char*)pObject + 0x328);
             if (v1023 != 0) {
-                int v1024 = CombatBlackboardDisableMovementRequestFlag_uiFlag;
                 void* v1025 = *(void**)((char*)v1023 + 0x58);
-                *(int*)((char*)v1025 + 0x48) &= ~v1024;
+                *(int*)((char*)v1025 + 0x48) &= ~CombatBlackboardDisableMovementRequestFlag_uiFlag;
             }
         }
     }
-    void* v1027 = *(void**)((char*)self + 0x60);
-    if (v1027 != 0) {
-        int v1028 = *(int*)((char*)v1027 + 0x10);
+    void* movementRequest = *(void**)((char*)self + 0x60);
+    if (movementRequest != 0) {
+        int v1028 = *(int*)((char*)movementRequest + 0x10);
         int v1030 = (*(int*)((char*)self + 0x14) == 6);
-        *(int*)((char*)v1027 + 0x10) = (v1028 & 0x1fffffff) | ((v1030 + 2) << 29);
+        *(int*)((char*)movementRequest + 0x10) = (v1028 & 0x1fffffff) | ((v1030 + 2) << 29);
     }
     if (pObject != 0) {
         void* v1036 = (char*)pObject + 0x20;
@@ -2036,25 +2033,25 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
     }
     BSTArrayBase_dtor((char*)self + 0x78);
     BSTArrayHeapAllocator_dtor((char*)self + 0x68);
-    NiRefObject* v1096 = *(NiRefObject**)((char*)self + 0x60);
-    if (v1096 != 0)
-        v1096->DecRefCount();
-    NiRefObject* v1111 = *(NiRefObject**)((char*)self + 0x58);
-    if (v1111 != 0)
-        v1111->DecRefCount();
-    NiRefObject* v1126 = *(NiRefObject**)((char*)self + 0x50);
-    if (v1126 != 0)
-        v1126->DecRefCount();
-    NiRefObject* v1141 = *(NiRefObject**)((char*)self + 0x48);
-    if (v1141 != 0)
-        v1141->DecRefCount();
-    void* v1156 = *(void**)((char*)self + 0x40);
-    if (v1156 != 0) {
-        if (_InterlockedDecrement((long*)v1156) == 0) {
-            BSPathingSolution_dtor(v1156);
+    NiRefObject* oldMovementRequest = *(NiRefObject**)((char*)self + 0x60);
+    if (oldMovementRequest != 0)
+        oldMovementRequest->DecRefCount();
+    NiRefObject* partnerFollowPath = *(NiRefObject**)((char*)self + 0x58);
+    if (partnerFollowPath != 0)
+        partnerFollowPath->DecRefCount();
+    NiRefObject* partnerPath = *(NiRefObject**)((char*)self + 0x50);
+    if (partnerPath != 0)
+        partnerPath->DecRefCount();
+    NiRefObject* meetPartnerPath = *(NiRefObject**)((char*)self + 0x48);
+    if (meetPartnerPath != 0)
+        meetPartnerPath->DecRefCount();
+    void* oldPath = *(void**)((char*)self + 0x40);
+    if (oldPath != 0) {
+        if (_InterlockedDecrement((long*)oldPath) == 0) {
+            BSPathingSolution_dtor(oldPath);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, v1156, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
     }
     CombatPath_dtor(self);
@@ -3144,9 +3141,9 @@ void CombatPathingSolution_dtor(RefCountedBlock** slot)
     BSPathingSolution_dtor((Request*)object);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
 }
 }   // namespace ns_CombatPathingSolution_dtor
 
@@ -7754,10 +7751,10 @@ void* CombatBehaviorAOEAttack_scalar_deleting_dtor(CombatBehaviorAOEAttack* apAr
     }
     if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatDisableAimController* value2 = apArg1->spAimController_m_pObject;
+        CombatDisableAimController* oldAimController = apArg1->spAimController_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldAimController->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -7840,10 +7837,10 @@ void* CombatBehaviorAnimate_scalar_deleting_dtor(CombatBehaviorAnimate* apArg1, 
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -9070,13 +9067,12 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t)
 
 uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *self,uint8_t *aValue)
 {
-    uint32_t iindex;
     uint8_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable);
     m_s18.f1 = self;
-    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x38),(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x38,(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
     if (iindex != 0xffffffff) {
         if ((*(uint32_t *)self & 0x80000000) != 0) {
             v2 = self + 8;
@@ -9084,8 +9080,8 @@ uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *
         else {
             v2 = *(uint8_t **)(self + 8);
         }
-        v2 = v2 + (uint64_t)iindex * 0x18;
-        if (v2 != (uint8_t *)0x0) {
+        v2 += (uint64_t)iindex * 0x18;
+        if (v2 != nullptr) {
             *(uint64_t *)v2 = *(uint64_t *)aValue;
             *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
             *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(aValue + 0x10);
@@ -10279,8 +10275,7 @@ uint32_t BSCRC32_CRC_char_uint(uint64_t apString, uint64_t aInitialValue)
 {
     uint32_t uiCRC;
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&uiCRC), apString, BSCRC32::FORCE_CASE_NONE, static_cast<uint32_t>(aInitialValue));
-    const uint32_t value2 = uiCRC;
-    return value2;
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_char_uint
 

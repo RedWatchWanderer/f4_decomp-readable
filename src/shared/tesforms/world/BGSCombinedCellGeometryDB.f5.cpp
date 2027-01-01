@@ -320,16 +320,16 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
     if (eState == 6 || !bUseCombinedObjects_uValue_str)
         return;
     MemoryContext context(0x67);
-    BSPackedCombinedGeomDataExtra *extra =
+    BSPackedCombinedGeomDataExtra *pextra =
         static_cast<BSPackedCombinedGeomDataExtra *>(apTriShape->GetExtraData(BSPackedCombinedGeomDataExtra_TagS));
     NiPointer<BSFadeNode> fade;
     if (apTriShape->spProperties[1] && (apTriShape->spProperties[1]->ulFlags & (1ULL << 61)) > 0) {
         BSLeafAnimNode *node = new BSLeafAnimNode;
         fade = node;
         float leafAnimParams[2] = {0, 0};
-        if (extra) {
-            leafAnimParams[0] = extra->fExtraLeafAnimDatas[0];
-            leafAnimParams[1] = extra->fExtraLeafAnimDatas[1];
+        if (pextra) {
+            leafAnimParams[0] = pextra->fExtraLeafAnimDatas[0];
+            leafAnimParams[1] = pextra->fExtraLeafAnimDatas[1];
         }
         BSLeafAnimNode *leaf = static_cast<BSLeafAnimNode *>(fade.getPtr());
         leaf->fLeafAnimParams[0] = leafAnimParams[0];
@@ -341,8 +341,8 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
     if (!bDataAvailableForPicking)
         fade->m_uFlags |= 1ULL << 44;
     NiPointer<BSTriShape> pShape;
-    if (extra) {
-        if (bAllowMergeInstancing_uValue_str && (bMergeInstancingOnAllCombinedMeshes_uValue_str || extra->ShouldUseMergeInstancing())) {
+    if (pextra) {
+        if (bAllowMergeInstancing_uValue_str && (bMergeInstancingOnAllCombinedMeshes_uValue_str || pextra->ShouldUseMergeInstancing())) {
             BSMergeInstancedTriShape *mergedShape = new BSMergeInstancedTriShape(apTriShape);
             if (apTriShape->ucType == 5) {
                 unsigned char *type = &mergedShape->ucType;
@@ -351,11 +351,11 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
                 flags |= 0x1000;
             }
             pShape = mergedShape;
-            extra->BuildMergeInstancedTriShapeData(
+            pextra->BuildMergeInstancedTriShapeData(
                 *static_cast<BSMergeInstancedTriShape *>(pShape.getPtr()), fade);
         } else {
             pShape = static_cast<BSTriShape *>(apTriShape->Clone());
-            extra->BuildTriShapeData(*pShape, fade);
+            pextra->BuildTriShapeData(*pShape, fade);
         }
     } else {
         pShape = static_cast<BSTriShape *>(apTriShape->Clone());

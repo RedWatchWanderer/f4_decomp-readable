@@ -450,7 +450,7 @@ static inline void SetDimensions(ImageSpaceEffectParam* pass, int index, uint32_
 bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectParam*)
 {
     const CameraFrustum& frustum = BSShaderManager_spCamera->frustum;
-    const float nearPlane = frustum.nearPlane, ffar = frustum.farPlane;
+    const float fnear = frustum.nearPlane, ffar = frustum.farPlane;
     const uint32_t width = uint32_t(BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     const uint32_t height = uint32_t(BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     const uint32_t minifyStep1Width = width >> 1, minifyStep1Height = height >> 1;
@@ -461,7 +461,7 @@ bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectPar
     const float yScale = 2.0f / (frustum.top - frustum.bottom);
 
     ImageSpaceEffectParam* pparam = effectParamList.data[0];
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, ffar * nearPlane, nearPlane - ffar,
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, ffar * fnear, fnear - ffar,
                   ffar, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, float(width), float(height), 0, 0);
     SetDimensions(effectParamList.data[1], 0, minifyStep1Width, minifyStep1Height);

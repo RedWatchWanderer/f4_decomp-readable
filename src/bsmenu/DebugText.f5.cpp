@@ -181,18 +181,12 @@ struct DebugTextData {
   DrawText *pDrawText;
   DebugTextData();
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void ResizeDrawText(DrawText &, float, float, int);
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
 extern DrawText *CreateDrawText(const char *, float, float, int);
 static inline void *allocate(size_t size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
+  return MemoryManager::Instance().Allocate(size,
                        0, false);
 }
 struct MemoryContext {

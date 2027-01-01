@@ -145,24 +145,24 @@ void MovementAgentPathFollowerVirtual_dtor(MovementAgentPathFollowerVirtual* apA
     void* value7 = apArg1->spPath;
     if (apArg1->spPath != 0)
     {
-        void* value3 = apArg1->spPath;
+        void* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(value3);
+            BSPathingSolution_dtor(oldPath);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
-        value7 = value3;
+        value7 = oldPath;
     }
     if (apArg1->spRequest != 0)
     {
-        BSPathingRequest* value8 = apArg1->spRequest;
+        BSPathingRequest* request = apArg1->spRequest;
         if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
-            value8->vf0(1);
+            request->vf0(1);
         }
     }
     apArg1->m30 = IMovementSetPathFollowing_vftable;
@@ -274,7 +274,7 @@ void* MovementAgentPathFollowerVirtual_GetAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -293,7 +293,7 @@ void* MovementAgentPathFollowerVirtual_QClassAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -597,16 +597,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-class MemoryManager {
-public:
-    void Deallocate(void*, bool) throw();
-protected:
-    static void UpdateInitState(char*, unsigned int*) throw();
-    friend struct SmartPtrSolution;
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 class BSPathingRequest
 {
 public:
@@ -650,9 +640,7 @@ struct SmartPtrSolution
             if (_InterlockedDecrement(&o->refCount) == 0)
             {
                 o->~BSPathingSolution();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(o, false);
+                MemoryManager::Instance().Deallocate(o, false);
             }
         }
     }
@@ -804,8 +792,8 @@ struct vc0 {
 
 bool MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((vc0*)((__int64)(self)))->IsPathing();
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->IsPathing();
 }
 
 // @f4 0x142542e60  bspathfinding/MovementAgentPathFollowerVirtual.cpp:609
@@ -1015,15 +1003,14 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStr
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value351 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self + 0x40) = value351;
+    *reinterpret_cast<uint32_t*>(self + 0x40) = outputValue1;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
     const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->DoReadPathingSolution(self + 0x50);
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (value681 == 0) {
+    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (path == 0) {
         return callResult651;
     } else {
-        const uint64_t callResult771 = BSPathingSolution_IsValid(value681);
+        const uint64_t callResult771 = BSPathingSolution_IsValid(path);
         if (static_cast<uint8_t>(callResult771) != 0) {
             return callResult771;
         } else {
@@ -1171,12 +1158,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementAgentPathFollowerVirtual, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1184,10 +1165,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementAgentPathFollowerVirtual
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1195,13 +1173,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementAgentPathFollowerVirtual
 
 // @f4 0x142543970
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementAgentPathFollowerVirtual {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1217,9 +1188,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1227,13 +1196,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x1425439c0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentPathFollowerVirtual {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1249,9 +1211,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1267,12 +1227,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1280,19 +1234,12 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentPathFollowerVirtual_M
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x142543a60
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementAgentPathFollowerVirtual_dtor(void*, int);
 
 void* MovementAgentPathFollowerVirtual_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1300,39 +1247,26 @@ void* MovementAgentPathFollowerVirtual_scalar_deleting_dtor(void* apArg1, int ap
     MovementAgentPathFollowerVirtual_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x142543ac0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Create {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementAgentPathFollowerVirtual;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementAgentPathFollowerVirtual_ctor(void* memory);  // MovementAgentPathFollowerVirtual's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementAgentPathFollowerVirtual on the
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
     if (memory) {
         return MovementAgentPathFollowerVirtual_ctor(memory);
     }

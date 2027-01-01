@@ -18,7 +18,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
 extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags) throw();
 extern const void* const BSEffectShaderPropertyFloatController_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
@@ -43,9 +42,7 @@ public:
     }
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     BSEffectShaderPropertyFloatController()
     {
@@ -178,7 +175,6 @@ void NiFloatInterpController_RegisterStreamables();
 void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c5ce0  bsshader/BSEffectShaderPropertyFloatController.cpp:78
@@ -449,10 +445,9 @@ extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[]
 
 void BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
 {
-    const uint32_t value1 = self->uiType;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(value1) * 4));
-    NiObjectNET* value3 = self->m_pkTarget;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x58);
+    const uint32_t type = self->uiType;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(type) * 4));
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self->m_pkTarget) + 0x58);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + (static_cast<uint64_t>(value2) * 4));
     *reinterpret_cast<uint32_t*>(fValue) = value5;
 }
@@ -520,14 +515,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void NiTimeController_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSEffectShaderPropertyFloatController_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -1599,19 +1599,18 @@ uint64_t PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(uint64_
 void PipboyMapData_UpdateCurrLocationNames(int64_t self)
 
 {
-  int64_t value1;
-  uint64_t value2;
+  uint64_t fullName;
   int64_t *value3;
   int64_t *value4;
   uint8_t *pworldMapTextureName;
   uint8_t *value6;
   uint8_t auStackX_10 [8];
 
-  value1 = WorldCameraMode_DetermineMapWorld();
+  int64_t value1 = WorldCameraMode_DetermineMapWorld();
   if (value1 != 0) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
-    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
-    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC)));
+    fullName = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
+    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),fullName);
+    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject,reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x28)))((uint64_t)(value4));
@@ -1619,11 +1618,11 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
     BSFixedStringCS_dtor((uint64_t)(value3));
     pworldMapTextureName = (uint8_t *)TESWorldSpace_GetWorldMapTextureName((uint64_t)(value1));
     value6 = str_empty;
-    if (pworldMapTextureName != (uint8_t *)0x0) {
+    if (pworldMapTextureName != nullptr) {
       value6 = pworldMapTextureName;
     }
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value6));
-    value4 = (int64_t *)PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_WorldMapTextureKeySC)));
+    value4 = (int64_t *)PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject,reinterpret_cast<uintptr_t>(PipboyMapData_WorldMapTextureKeySC));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback3*>((*value4 + 0x28)))((uint64_t)(value4));
@@ -1632,16 +1631,15 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
   }
   value1 = *(int64_t *)(pPlayer + 0xb8);
   if (value1 != 0) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
-    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
-    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC)));
+    fullName = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
+    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),fullName);
+    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject,reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback5*>((*value4 + 0x28)))((uint64_t)(value4));
     }
     BSFixedStringCS_dtor((uint64_t)(value3));
   }
-  return;
 }
 }   // namespace ns_PipboyMapData_UpdateCurrLocationNames
 
@@ -1951,12 +1949,10 @@ void* PipboyMapData_UpdateMarkerPosition(void*, void*, float);
 
 void PipboyMapData_UpdateMarkerPositionFromRef(void* rMarker, BSPointerHandle_TESObjectREFR* aObjectRefr, int aeScope, float afHeightReference)
 {
-    TESObjectREFR* tmp;
-    int tmp2;
     NiPoint3 tmp3;
     int value = aObjectRefr->iBits;
-    tmp = 0;
-    tmp2 = value;
+    TESObjectREFR* tmp = 0;
+    int tmp2 = value;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&tmp2, &tmp, aeScope);
     tmp3.x = tmp->data_Location_x;
     tmp3.y = tmp->data_Location_y;
@@ -1973,8 +1969,8 @@ void PipboyMapData_UpdateMarkerPositionFromRef(void* rMarker, BSPointerHandle_TE
     if (value5 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value5->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -2846,7 +2842,7 @@ Result1* PipboyObject_CreateMember_unsigned_char_PipboyMapData(unsigned __int64 
 	{
 	unsigned char v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
-	r1->u18 = (unsigned char)v0;
+	r1->u18 = v0;
 	r1->pVtable = PipboyPrimitiveValue_unsigned_char_vftable;
 	v1 = r1;
 	}
@@ -2975,7 +2971,6 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
     const BSFixedString* arName,
     const BGSLocalizedString* aValue)
 {
-    void* v6;
     __int64 aRhs[1];
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2983,23 +2978,23 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
         MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    v6 = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* pmember = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
 
-    if (v6 != nullptr)
+    if (pmember != nullptr)
     {
         BSFixedStringCS_ctor_2(aRhs, aValue);
-        PipboyValue_ctor(v6, thisPtr);
-        *(__int64*)v6 = (__int64)PipboyPrimitiveValue_BGSLocalizedString_vftable;
-        BSFixedStringCS_ctor_2((void*)((char*)v6 + 0x18), aRhs);
+        PipboyValue_ctor(pmember, thisPtr);
+        *(__int64*)pmember = (__int64)PipboyPrimitiveValue_BGSLocalizedString_vftable;
+        BSFixedStringCS_ctor_2((void*)((char*)pmember + 0x18), aRhs);
         BSFixedStringCS_dtor(aRhs);
     }
     else
     {
-        v6 = nullptr;
+        pmember = nullptr;
     }
 
-    PipboyObject_AddMember(thisPtr, arName, (PipboyValue*)v6);
-    return (PipboyPrimitiveValue_BGSLocalizedString*)v6;
+    PipboyObject_AddMember(thisPtr, arName, (PipboyValue*)pmember);
+    return (PipboyPrimitiveValue_BGSLocalizedString*)pmember;
 }
 }   // namespace ns_PipboyObject_CreateMember_BGSLocalizedString
 
@@ -4398,7 +4393,7 @@ struct Item {
     uint64_t unk08;  // 08
 };
 
-// The engine's allocation: start the heap if needed, then take the block from it.
+// The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4409,13 +4404,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_203712f3(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_203712f3
 
@@ -4434,7 +4429,7 @@ struct Item {
     uint64_t unk08;  // 08
 };
 
-// The engine's allocation: start the heap if needed, then take the block from it.
+// The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4445,13 +4440,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_b1f3e94a(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_b1f3e94a
 
@@ -4470,7 +4465,7 @@ struct Item {
     uint64_t unk08;  // 08
 };
 
-// The engine's allocation: start the heap if needed, then take the block from it.
+// The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4481,13 +4476,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_c0f98d04(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_c0f98d04
 
@@ -4506,7 +4501,7 @@ struct Item {
     uint64_t unk08;  // 08
 };
 
-// The engine's allocation: start the heap if needed, then take the block from it.
+// The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4517,13 +4512,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_d254e71f(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_d254e71f
 
@@ -4542,7 +4537,7 @@ struct Item {
     uint64_t unk08;  // 08
 };
 
-// The engine's allocation: start the heap if needed, then take the block from it.
+// The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4553,13 +4548,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_ed11d247(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_ed11d247
 
@@ -4937,10 +4932,8 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
 void PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor(uint64_t *self)
 {
-  int64_t value1;
-
   *self = reinterpret_cast<uint64_t>(PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_vftable);
-  value1 = self[3];
+  int64_t value1 = self[3];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
@@ -4949,7 +4942,6 @@ void PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor(uint6
     self[3] = 0;
   }
   PipboyValue_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor
 
@@ -6142,7 +6134,6 @@ void PipboyValue_SetDirtyToGame();
 void PipboyPrimitiveThrottledValue_unsigned_char_OnValueChanged(void)
 {
     PipboyValue_SetDirtyToGame();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_OnValueChanged
 
@@ -6153,7 +6144,6 @@ void PipboyValue_SetDirtyToGame();
 void PipboyPrimitiveThrottledValue_float_OnValueChanged(void)
 {
     PipboyValue_SetDirtyToGame();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_float_OnValueChanged
 
@@ -6164,7 +6154,6 @@ void PipboyValue_SetDirtyToGame();
 void PipboyPrimitiveThrottledValue_bool_OnValueChanged(void)
 {
     PipboyValue_SetDirtyToGame();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_bool_OnValueChanged
 
@@ -6175,7 +6164,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_unsigned_char_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_char_OnValueChanged
 
@@ -6186,7 +6174,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_OnValueChanged
 
@@ -6197,7 +6184,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_BGSLocalizedString_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 }   // namespace ns_PipboyPrimitiveValue_BGSLocalizedString_OnValueChanged
 
@@ -6515,24 +6501,22 @@ extern void BSBinarySerializer_Serialize(uint64_t, uint64_t, uint64_t);
 void PipboyPrimitiveValue_SerializeChanges(int64_t self,uint64_t arSerializer)
 {
   uint64_t value1;
-  uint8_t *value2;
 
   PipboyValue_SerializeChanges();
   if (*(uint16_t *)(self + 0x20) == 0xffff) {
     value1 = 0xffffffffffffffff;
     do {
-      value1 = value1 + 1;
+      ++value1;
     } while (*(char *)(*(int64_t *)(self + 0x18) + value1) != '\0');
   }
   else {
     value1 = (uint64_t)*(uint16_t *)(self + 0x20);
   }
-  value2 = str_empty;
-  if (*(uint8_t **)(self + 0x18) != (uint8_t *)0x0) {
+  uint8_t *value2 = str_empty;
+  if (*(uint8_t **)(self + 0x18) != nullptr) {
     value2 = *(uint8_t **)(self + 0x18);
   }
-  BSBinarySerializer_Serialize((uint64_t)(arSerializer), (uint64_t)(value2), (uint64_t)(value1 & 0xffffffff));
-  return;
+  BSBinarySerializer_Serialize(arSerializer, (uint64_t)(value2), value1 & 0xffffffff);
 }
 }   // namespace ns_PipboyPrimitiveValue_SerializeChanges
 

@@ -20,7 +20,7 @@ extern unsigned char hkbExtrapolatingTransitionEffectInternalState_vftable[];
 
 void finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hkbExtrapolatingTransitionEffectInternalState_vftable);
         hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -117,11 +117,11 @@ void* hkbExtrapolatingTransitionEffectInternalState_dtor(hkbExtrapolatingTransit
     }
     apArg1->m_additivePose_m_data = 0;
     (&apArg1->m_additivePose_m_capacityAndFlags)[0] = 0x80000000;
-    int value5 = apArg1->m_pose_m_capacityAndFlags;
+    int poseCapacityAndFlags = apArg1->m_pose_m_capacityAndFlags;
     apArg1->m_pose_m_size = 0;
-    if (value5 >= 0)
+    if (poseCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_pose_m_data, ((value5 & 0x3fffffff) + (value5 & 0x3fffffff) * 2) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_pose_m_data, ((poseCapacityAndFlags & 0x3fffffff) + (poseCapacityAndFlags & 0x3fffffff) * 2) * 0x10);
     }
     apArg1->m_pose_m_data = 0;
     (&apArg1->m_pose_m_capacityAndFlags)[0] = 0x80000000;

@@ -55,6 +55,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x1402991b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -624,7 +625,6 @@ struct Type6_10;
 
 class BSGeometry
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -742,13 +742,11 @@ Type3_0* BSDismember_CalculateValidDismembermentLocations_BSGeometry(unsigned __
 	processBone.p18 = &apActor;
 	processBone.p20 = &psegdata;
 	processBone.p28 = &processBone;
-	Type3_0* v4;
-	v4 = (Type3_0*)r0;
+	Type3_0* v4 = (Type3_0*)r0;
 	if (r0)
 	{
 	Type5_10* p102 = r0->p10;
-	Type3_0* v3;
-	v3 = (Type3_0*)p102;
+	Type3_0* v3 = (Type3_0*)p102;
 	if (!p102 || !p102->u60)
 	{
 	unsigned __int64 bodyPartData = Actor_GetBodyPartData(apActor);
@@ -1859,14 +1857,11 @@ uint64_t BSDismemberUtils_lambda_2a0e6c0b_operator_call(lambda_2a0e6c0b*, uint64
 
 uint32_t BSDismemberUtils_lambda_b23c6cc7_operator_call(lambda_b23c6cc7* self, layout::NiNode* apNode)
 {
-    NiCollisionObject* value1 = apNode->m_spCollisionObject.m_pObject;
-    if (value1 == 0) {
+    if (apNode->m_spCollisionObject.m_pObject == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->segmentid);
-    lambda_2a0e6c0b* value3 = self->processBone;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2);
-    BSDismemberUtils_lambda_2a0e6c0b_operator_call(value3, reinterpret_cast<uint64_t>(apNode), value4);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self->segmentid);
+    BSDismemberUtils_lambda_2a0e6c0b_operator_call(self->processBone, reinterpret_cast<uint64_t>(apNode), value4);
     return BSVisit::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_b23c6cc7_operator_call
@@ -1901,14 +1896,14 @@ extern uint64_t FixedStrings_strSkinnedDecalNode;
 uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t apGeometry)
 {
     const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
-    if (!(psitri == 0)) {
+    if (psitri != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(psitri + 0x28);
-        const uint64_t value341 = FixedStrings_strSkinnedDecalNode;
+        const uint64_t skinnedDecalNode = FixedStrings_strSkinnedDecalNode;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value301 + 0x10);
-        if (!(value411 == value341)) {
+        if (value411 != skinnedDecalNode) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self);
-            const uint64_t callResult501 = BSTObjectArena_Reserve_BSSubIndexTriShape(value471, value341, value301);
-            if (!(callResult501 == 0)) {
+            const uint64_t callResult501 = BSTObjectArena_Reserve_BSSubIndexTriShape(value471, skinnedDecalNode, value301);
+            if (callResult501 != 0) {
                 *reinterpret_cast<uint64_t*>(callResult501) = psitri;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(psitri)->value);
             }
@@ -1933,23 +1928,23 @@ uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(lambda_c15769e4* self, l
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->abRecalculate);
     const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value101);
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         BSSubIndexTriShape* value241 = arShape->m_pObject;
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value241);
         const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(value241));
-        if (!(callResult301 == 0)) {
+        if (callResult301 != 0) {
             BSSubIndexTriShape* value411 = arShape->m_pObject;
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value411);
             const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(value411));
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult471 + 0x10);
-            if (!(value531 == 0)) {
+            if (value531 != 0) {
                 BSGeometrySegmentSharedData_ClearValidCutOffsets(value531);
             }
             BSSubIndexTriShape* value671 = arShape->m_pObject;
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value671);
             const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(value671));
             const uint64_t value791 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x10);
-            if (!(value791 == 0)) {
+            if (value791 != 0) {
                 *reinterpret_cast<uint8_t*>(value791 + 0x60) = 0;
             }
         }
@@ -1993,10 +1988,10 @@ struct InterlockedWord4At8 {
 uint32_t BSDismemberUtils_lambda_40041bb6_operator_call(uint64_t self, uint64_t apGeometry)
 {
     const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
-    if (!(psitri == 0)) {
+    if (psitri != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult331 = BSTObjectArena_Reserve_BSSubIndexTriShape(value301);
-        if (!(callResult331 == 0)) {
+        if (callResult331 != 0) {
             *reinterpret_cast<uint64_t*>(callResult331) = psitri;
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(psitri)->value);
         }
@@ -3004,27 +2999,7 @@ public:
     T* m_pObject;
 };
 
-template <unsigned int ALIGN>
-struct BSTObjectArenaScrapAlignAlloc
-{
-};
 
-// src: PC_PDB_2019 (BSTObjectArena<T, Allocator, PAGE>; only what this function uses)
-template <class T, class Allocator, unsigned int PAGE>
-class BSTObjectArena
-{
-public:
-    template <class Arg>
-    void Add(Arg arg)
-    {
-        void* pSlot = Reserve();
-        if (pSlot)
-            new (pSlot) T(arg);
-    }
-
-private:
-    void* Reserve();
-};
 
 namespace BSVisit
 {
@@ -3256,13 +3231,6 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* ap3D, void* visit
 
 // @f4 0x14029f2f0  VC/xmemory0:22
 namespace ns_std_Allocate_BSFlattenedBoneTree {
-// The scrap-heap manager and the word holding its one-time setup state.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 namespace std {
     __declspec(dllimport, noreturn) void _Xbad_alloc(void);
 }
@@ -3270,9 +3238,7 @@ namespace std {
 // Take a block from the shared scrap heap, setting the manager up on first use.
 inline void* ScrapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* std_Allocate_BSFlattenedBoneTree(size_t _Count)
@@ -3435,8 +3401,6 @@ namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
-
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
     const void* const* vtable;
@@ -3565,35 +3529,7 @@ BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator* BSTArray_BSDismember_
 }   // namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_ctor
 
 // @f4 0x14029f830  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_ctor
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
 
 // @f4 0x14029f870  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSSubIndexTriShape {
@@ -3659,12 +3595,7 @@ void* BSTObjectArena_ctor_BSDismember(void* apArg1)
 
 // @f4 0x14029f8f0  bscore/BSTObjectArena.h:632
 void BSTObjectArenaScrapAllocBase_ctor(void* apThis);
-
-void* BSTObjectArenaScrapAlignAlloc_16_ctor(void* apThis)
-{
-	BSTObjectArenaScrapAllocBase_ctor(apThis);
-	return apThis;
-}
+template BSTObjectArenaScrapAlignAlloc<16>::BSTObjectArenaScrapAlignAlloc();
 
 // @f4 0x14029f920  gamebryo/corelibs/nimain/nismartpointer.h:106
 namespace ns_NiPointer_BSSubIndexTriShape_ctor {
@@ -3867,8 +3798,6 @@ struct TriShape {
     uint32_t uiNumCustomIndices;    // 180
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSGraphics_gRenderer;
 extern const __m128 xmm_7f7fffff7f7fffff7f7fffff7f7fffff;
 extern const __m128 xmm_ff7fffffff7fffffff7fffffff7fffff;
@@ -3876,8 +3805,6 @@ extern const __m128 xmm_ff7fffffff7fffffff7fffffff7fffff;
 BSGraphics::TriShapeDataAccess* BSGraphics_Utility_GetTriShapeDataAccess(TriShape* shape, bool create);                                   // Utility::GetTriShapeDataAccess
 BSGraphics::TriShapeDataAccess* BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer(void* renderer, IndexBuffer* buffer, bool create);  // Renderer::GetTriShapeDataAccess
 uint64_t BSGeometry_GetVertexDesc(TriShape* shape);                                                                        // BSGeometry::GetVertexDesc
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);                                                             // MemoryManager::UpdateInitState
-void* MemoryManager_GetThreadScrapHeap(void* manager);                                                                             // MemoryManager::GetThreadScrapHeap
 void* ScrapHeap_Allocate(void* scrapHeap, uint64_t size, uint64_t alignment);                                        // ScrapHeap::Allocate
 
 namespace BSDismember {
@@ -3950,10 +3877,7 @@ DismembermentData::DismembermentData(const InitParams& arInitParams)
         }
         uiVertDesc = BSGeometry_GetVertexDesc(pOriginalTri);
         uiStride = static_cast<uint32_t>((uiVertDesc << 2) & 0x3c);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        pFlags = static_cast<uint8_t*>(ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), uiNumTris, 16));
+        pFlags = static_cast<uint8_t*>(ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uiNumTris, 16));
         memset(pFlags, 0, uiNumTris);
         const __m128 minExtents = _mm_load_ps(reinterpret_cast<const float*>(&xmm_7f7fffff7f7fffff7f7fffff7f7fffff));
         const __m128 maxExtents = _mm_load_ps(reinterpret_cast<const float*>(&xmm_ff7fffffff7fffffff7fffffff7fffff));
@@ -4164,14 +4088,12 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor();
 void BSScrapArray_BSDismember_ConnectedTRI_dtor(void)
 {
     BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor();
-    return;
 }
 }   // namespace ns_BSScrapArray_BSDismember_ConnectedTRI_dtor
 
 // @f4 0x14029ff20
 namespace ns_BSScrapArray_BSDismember_SortedBoneData_dtor {
 struct BSDismember_SortedBoneData;  // BSDismember::SortedBoneData
-class ScrapHeap;
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4229,20 +4151,19 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(BSTArray_BSDis
       value1 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 0x20);
       value2 = (uint64_t)self->iSize;
       do {
-        if (*(int64_t *)(value1 + -4) != 0) {
-          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
+        if (*(int64_t *)(value1 - 4) != 0) {
+          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 - 6));
           *value1 = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1));
-        value1 = value1 + 0xc;
-        value2 = value2 - 1;
+        value1 += 0xc;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor
 
@@ -4273,67 +4194,7 @@ void BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator::BSTArray_BSDisme
 }   // namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor
 
 // @f4 0x1402a0070  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_dtor {
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Page {
-    uint32_t cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint32_t* pCurrAddPos;
-    uint32_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        ScrapHeap_Deallocate(pScrapHeap, cur);
-        pHead = next;
-    }
-
-    ~BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32();
-};
-
-// Drains remaining uint32 items and returns pages via the queue allocator.
-// src: reasoned name
-BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::~BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32() {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        Page* next = pAvail->pNext;
-        ScrapHeap_Deallocate(pScrapHeap, pAvail);
-        pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_dtor
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena();
 
 // @f4 0x1402a0190  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSSubIndexTriShape {
@@ -4545,19 +4406,8 @@ void BSDismember_ConnectedTRI_dtor(ConnectedTRI* self) {
 
 // @f4 0x1402a03f0  shared/tempeffects/BSDismember.h:368
 namespace ns_BSDismember_DismembermentData_dtor {
-class ScrapHeap;
-
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char BSGraphics_gRenderer;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 void BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* pool, void* block);
 
@@ -4577,9 +4427,7 @@ void DismembermentData::BSDismember_DismembermentData_dtor()
 {
     if (pFlags)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), pFlags);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pFlags);
     }
     if (pTriData)
         BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, pTriData);
@@ -4911,11 +4759,6 @@ void std_Func_class_operator_call_BSFlattenedBoneTree(std__Func_class* self, int
 // @f4 0x1402a0870
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_BSSubIndexTriShape_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -4933,10 +4776,7 @@ NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** ob
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4945,13 +4785,7 @@ NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** ob
 
 // @f4 0x1402a08e0
 namespace ns_std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSFlattenedBoneTree;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* object, uint32_t flags)
@@ -4960,12 +4794,7 @@ void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4974,13 +4803,7 @@ void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
 // @f4 0x1402a0930
 namespace ns_std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSFlattenedBoneTree;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* object, uint32_t flags)
@@ -4989,12 +4812,7 @@ void* std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5003,27 +4821,6 @@ void* std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
 // @f4 0x1402a0980
 namespace ns_BSDismember_ConnectedTRI_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class BSScrapArrayAllocator {
 public:
@@ -5054,8 +4851,8 @@ public:
 namespace BSDismember {
     // src: PC_PDB_2019 (struct and member names, layout)
     struct ConnectedTRI {
-        static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-        static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+        static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+        static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         uint64_t uiMyTriID;                    // 00
         BSScrapArray<unsigned int> EdgeIndex;  // 08
@@ -5075,13 +4872,7 @@ namespace BSDismember {
 
 // @f4 0x1402a0a00
 namespace ns_BSDismember_DismembermentData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSDismember_DismembermentData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5089,9 +4880,7 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
     BSDismember_DismembermentData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5123,8 +4912,6 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SortedBoneData::Sort
 
 // @f4 0x1402a0c30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Clear {
-struct ScrapHeap;
-
 template <class Entry>
 struct ScrapArray
 {
@@ -5187,72 +4974,7 @@ struct SortedBoneData {
 template void BSTArray<ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear::SortedBoneData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1402a0cf0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Clear {
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
-
-struct Page {
-    uint32_t cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint32_t* pCurrAddPos;
-    uint32_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (freePages) {
-            ScrapHeap_Deallocate(pScrapHeap, cur);
-        } else {
-            cur->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Clears queued 32-bit items and optionally frees active and free-list pages.
-// src: reasoned name
-void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext, abFreeMemory);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (pAvail != NULL) {
-            Page* pnext = pAvail->pNext;
-            ScrapHeap_Deallocate(pScrapHeap, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Clear
+template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool);
 
 // @f4 0x1402a0e40  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSSubIndexTriShape {
@@ -5346,11 +5068,7 @@ void BSTObjectArena::Clear(bool freePages) {
 // @f4 0x1402a0fa0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSDismember {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSGraphics_gRenderer[];
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_GetThreadScrapHeap(void* mgr);
 void __fastcall ScrapHeap_Deallocate(void* heap, void* ptr);
 void __fastcall BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* pool, void* ptr);
 }
@@ -5365,10 +5083,7 @@ struct Item {
 
     ~Item() {
         if (pBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+            void* heap = MemoryManager::Instance().GetThreadScrapHeap();
             ScrapHeap_Deallocate(heap, pBuf);
         }
         if (pA) {
@@ -5448,7 +5163,6 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 // @f4 0x1402a1170  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_uint_BSTObjectArenaScrapAlignAlloc {
 // src: reasoned
-struct ScrapHeap;
 
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* memory);  // frees a scrap-heap block  src: reasoned
 
@@ -5540,7 +5254,6 @@ void SmartPointerQueue::BSTObjectArena_ClearFront_BSSubIndexTriShape(bool a_flag
 
 // @f4 0x1402a1260  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSDismember {
-struct ScrapHeap;
 struct WorkBlock;
 
 struct WorkRecord
@@ -5621,8 +5334,7 @@ bool NiPoint3A::CloseEnough(const NiPoint3A& aptOther, float afDelta)
     __m128 z = _mm_setzero_ps();
     __m128 d = _mm_sub_ps(av, _mm_load_ps(&aptOther.x));
     __m128 ad = _mm_max_ps(_mm_sub_ps(z, d), d);
-    __m128 v1 = _mm_set1_ps(afDelta);
-    __m128 c = _mm_cmple_ps(ad, v1);
+    __m128 c = _mm_cmple_ps(ad, _mm_set1_ps(afDelta));
     return (_mm_movemask_ps(c) & 7) == 7;
 }
 }   // namespace ns_NiPoint3A_CloseEnough
@@ -5643,14 +5355,7 @@ void BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom(BSStringT_char_
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom
 
 // @f4 0x1402a13c0  bscore/BSTObjectArena.h:641
-namespace ns_BSTObjectArenaScrapAlignAlloc_16_Deallocate {
-void ScrapHeap_Deallocate(void*);
-
-void BSTObjectArenaScrapAlignAlloc_16_Deallocate(void* apArg1)
-{
-    ScrapHeap_Deallocate(*(void**)apArg1);
-}
-}   // namespace ns_BSTObjectArenaScrapAlignAlloc_16_Deallocate
+template void BSTObjectArenaScrapAlignAlloc<16>::Deallocate(void*) const;
 
 // @f4 0x1402a13d0  bscore/bsstring.h:939
 namespace ns_FixedLengthMemoryManagementPol_char_4096_Deallocate {
@@ -5668,8 +5373,6 @@ void Object::FixedLengthMemoryManagementPol_char_4096_Deallocate(void** arpArray
 
 // @f4 0x1402a13e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_DestructItems {
-class ScrapHeap;
-
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator*);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
@@ -5742,7 +5445,7 @@ void* BSFlattenedBoneRef::GetName()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -5750,7 +5453,7 @@ void* BSFlattenedBoneRef::GetName()
     {
         if (iBone >= 0)
         {
-            return (uint8_t*)&spBaseObj->m148->m90 + ((__int64)iBone * 160);
+            return &spBaseObj->m148->m90 + ((__int64)iBone * 160);
         }
         return &spBaseObj->m10;
     }
@@ -5838,10 +5541,7 @@ __m128 NiMatrix3ApplyToV4(NiMatrix3* arM, V4a* aV)
 }   // namespace ns_NiMatrix3ApplyToV4
 
 // @f4 0x1402a1850  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x80); }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
+template const char* BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(const BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x1402a1860  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* apPage)
@@ -5852,14 +5552,11 @@ void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* apPage)
 // @f4 0x1402a1870  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BSDismember {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSDismember(Obj* apPage) { return (Obj*)(apPage + 0x347170); }
+Obj* BSTObjectArena_PageEnd_BSDismember(Obj* apPage) { return apPage + 0x347170; }
 }   // namespace ns_BSTObjectArena_PageEnd_BSDismember
 
 // @f4 0x1402a1880  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x80); }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT
+template const unsigned int* BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEndT(const BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x1402a1890  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_BSSubIndexTriShape {
@@ -5934,21 +5631,7 @@ int FindLoopFunctor::QConnected() { return Connected; }
 }   // namespace ns_BSDismember_FindLoopFunctor_QConnected
 
 // @f4 0x1402a1910  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty {
-class NiAVObject {
-public:
-    bool BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty
+template bool BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
 
 // @f4 0x1402a1920  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSSubIndexTriShape {
@@ -6112,16 +5795,7 @@ void* Instance::QRootParent() {
 }   // namespace ns_BSSkin_Instance_QRootParent
 
 // @f4 0x1402a19e0  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize {
-// Stand-in for the pointed-to type until include/ defines it.
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
-    uint8_t unknown0[56];
-    int Size;
-};
-
-// Reads the value through argument 1.
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* p) { return p->Size; }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize
+template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::QSize() const;
 
 // @f4 0x1402a19f0  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_QSize_BSSubIndexTriShape {
@@ -6201,58 +5875,7 @@ void NiPointer_BSSubIndexTriShape_Release(void* self, BSSubIndexTriShape* apObje
 }   // namespace ns_NiPointer_BSSubIndexTriShape_Release
 
 // @f4 0x1402a1a80  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc {
-struct Pool;
-struct Block
-{
-    Block*& Next()
-    {
-        const size_t nextOffset = 0x80;
-        return *reinterpret_cast<Block**>(reinterpret_cast<unsigned char*>(this) + nextOffset);
-    }
-};
-
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
-{
-    Pool* pScrapHeap;
-    Block* pHead;
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    Block* pCurrAddPos;
-    Block* pCurrHeadPos;
-};
-
-void ScrapHeap_Deallocate(Pool* pool, Block* block);
-
-void BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* queue, bool abFreeMemory)
-{
-    Block*& head = queue->pHead;
-    Block* removed = head;
-    Block* next = removed->Next();
-    if (removed == queue->pCurr)
-    {
-        queue->ppTail = &head;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    }
-    else
-        queue->pCurrHeadPos = next;
-
-    if (abFreeMemory)
-    {
-        ScrapHeap_Deallocate(queue->pScrapHeap, removed);
-        head = next;
-    }
-    else
-    {
-        removed->Next() = queue->pAvail;
-        std::swap(head, next);
-        queue->pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc
+template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1402a1b00  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape {
@@ -6450,7 +6073,6 @@ extern "C" void* BSTObjectArena_Reserve_BSSubIndexTriShape(BSTObjectArena* self)
 
 // @f4 0x1402a1c90  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSDismember {
-struct ScrapHeap;
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, size_t alignment);
 
 struct WorkRecord
@@ -6653,9 +6275,6 @@ int BSString::Format(char* apFormat, va_list aList)
 
 // @f4 0x1402a2210  VC/functional:239
 namespace ns_std_Func_impl_Copy_BSFlattenedBoneTree {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6675,9 +6294,7 @@ Object* std_Func_impl_Copy_BSFlattenedBoneTree(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6696,20 +6313,12 @@ namespace ns_std_Func_impl_Delete_this_BSFlattenedBoneTree {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6816,9 +6425,6 @@ bool std__Func_class::std_Func_class_Local_BSFlattenedBoneTree()
 
 // @f4 0x1402a23a0  VC/functional:239
 namespace ns_std_Func_impl_Move_BSFlattenedBoneTree {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6838,9 +6444,7 @@ Object* std_Func_impl_Move_BSFlattenedBoneTree(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6902,10 +6506,6 @@ namespace ns_std_allocator_allocate_BSFlattenedBoneTree {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t processBone;  // 08
@@ -6917,10 +6517,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -6952,20 +6549,15 @@ struct ConnectedTRI {
 template BSTArrayIterator<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin::ConnectedTRI> BSTArray<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin::ConnectedTRI, BSScrapArrayAllocator>::begin();
 
 // @f4 0x1402a2520  VC/xmemory0:585
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_deallocate_BSFlattenedBoneTree(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x1402a2560  bscore/BSTArray.inl:297

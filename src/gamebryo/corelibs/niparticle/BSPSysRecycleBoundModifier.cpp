@@ -575,7 +575,6 @@ void BSPSysRecycleBoundModifier_CreateObject();
 void CreateNS_BSPSysRecycleBoundModifier_Create(void)
 {
     BSPSysRecycleBoundModifier_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSPSysRecycleBoundModifier_Create
 

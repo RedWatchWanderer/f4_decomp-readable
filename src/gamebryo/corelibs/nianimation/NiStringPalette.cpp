@@ -29,13 +29,11 @@ void NiObject_LoadBinary(NiStringPalette*, NiStream*);  // NiObject::LoadBinary 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void NiStringPalette::LoadBinary(NiStream& stream)
 {
-    NiBinaryStream* entry;
-    int64_t value;
     void* object;
 
     NiObject_LoadBinary(this, &stream);
-    entry = stream.m_pkIstr;
-    value = entry->Read(&this->m_uiAllocatedSize, 4);
+    NiBinaryStream* entry = stream.m_pkIstr;
+    int64_t value = entry->Read(&this->m_uiAllocatedSize, 4);
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
@@ -53,7 +51,6 @@ void NiObject_LinkObject();
 void NiStringPalette_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c464b0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:30
@@ -62,7 +59,6 @@ void NiObject_RegisterStreamables();
 void NiStringPalette_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c464c0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:35
@@ -163,14 +159,8 @@ bool NiStringPalette::IsEqual(NiObject* pkObject)
 
 // @f4 0x141c465e0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:27
 namespace ns_NiStringPalette_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -219,7 +209,6 @@ void NiStringPalette_CreateObject();
 void CreateNS_NiStringPalette_Create(void)
 {
     NiStringPalette_CreateObject();
-    return;
 }
 
 // @f4 0x141c466b0  gamebryo/corelibs/nianimation/NiStringPalette.inl:18
@@ -254,8 +243,7 @@ extern volatile long NiRefObject_ms_uiObjects;
 uint64_t NiStringPalette_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiStringPalette_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x10));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
@@ -273,13 +261,9 @@ struct NiStringPalette
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char NiStringPalette_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 
 void* NiStringPalette_scalar_deleting_dtor(NiStringPalette* apArg1, int apArg2)
@@ -290,11 +274,7 @@ void* NiStringPalette_scalar_deleting_dtor(NiStringPalette* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

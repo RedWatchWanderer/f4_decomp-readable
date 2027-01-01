@@ -39,16 +39,9 @@ extern __declspec(thread) int etMemContextS;
 void* BSTSingletonImplicit_StageEventSource_QInstance();
 void BSTEventSource_MainStatus_StageEvent_Notify(void* p, int* a);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* mm, int* state);
-
 static inline void* HeapAlloc_FUN(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct ContextSave {
@@ -818,8 +811,6 @@ struct Provider {
 
 extern EngineGlobals* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern uint8_t BSGraphics_gRenderer;
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern uint8_t BSGraphics_gRenderTargetManager;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
@@ -860,7 +851,6 @@ void BSGraphics_Renderer_ResetState(void* renderer);
 void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* targets, int target, int index, int mode);
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* targets, int target, int index, int depth, bool flag);
 bool MenuControls_IsScreenshotQueued(void* manager);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 
 void ScrapHeap_SetKeepPages(void* scrapHeap);
 void HUDMenuUtils_CacheWorldToScreenMatrix(NiCamera* context);
@@ -914,9 +904,7 @@ void Main::Swap()
     bool bscreenshot = MenuControls_IsScreenshotQueued(BSTSingletonSDMBase_pinstanceS_MenuControls);
     if (Main_bGameSystemsShouldUpdate && pPlayer && pPlayer->vtable->unk460(pPlayer) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_SetKeepPages(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->GetThreadScrapHeap());
+        ScrapHeap_SetKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
         HUDMenuUtils_CacheWorldToScreenMatrix(Main_spWorldRoot->unk140);
         FloatTriple* tint = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) ? &pPlayer->color : &NiPoint3_ZERO;
         NiTransform_PlayerAdjust = tint->x;
@@ -1023,7 +1011,6 @@ void Main::PostSwapProcess()
 	float fupdateTime = appTimer_fDelta;
 	EyeTrackingService_UpdateEyeTracking(fupdateTime);
 	unsigned __int64 update = PendingHeadTrackQueue_Update(fupdateTime);
-	unsigned __int64 v1 = update;
 	NonMorphFaceManagement_Update(fupdateTime);
 	}
 	}
@@ -1057,24 +1044,8 @@ struct ContextScope
     uint32_t old;
 };
 
-class ScrapHeap;
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
 void ScrapHeap_SetKeepPages(ScrapHeap* heap);
 void ScrapHeap_ClearKeepPages(ScrapHeap* heap);
-
-static inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
 
 struct UI
 {
@@ -1130,7 +1101,6 @@ extern BSSceneGraph* Main_spWorldRoot;
 
 struct IOManager
 {
-
     uint8_t unk00[0x1430];
     volatile long uiQueuedCount;             // +0x1430
 };
@@ -1618,7 +1588,7 @@ void Main::OnIdle()
     if (bnotMenu)
     {
         AITimer_fLastTime = AITimer_fTimer;
-        AITimer_fTimer = AITimer_fTimer + appTimer_fDelta;
+        AITimer_fTimer += appTimer_fDelta;
         JobListManager_StartThreads();
     }
 
@@ -1713,7 +1683,7 @@ void Main::OnIdle()
 
     bool bAIThreadsWereRunning = JobListManager_CheckState(JobListManager::RS_NONE);
     JobListManager_WaitForThreads();
-    ScrapHeap_SetKeepPages(GetMemoryManager()->GetThreadScrapHeap());
+    ScrapHeap_SetKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
 
     if (!bAIThreadsWereRunning)
     {
@@ -1768,7 +1738,7 @@ void Main::OnIdle()
             BSFaceGenNiNode_UpdateAllChildrenMorphData(reinterpret_cast<PlayerCharacter*>(pPlayer)->GetFaceNodeSkinned(), true);
     }
 
-    ScrapHeap_ClearKeepPages(GetMemoryManager()->GetThreadScrapHeap());
+    ScrapHeap_ClearKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
     Script_ClearOptimizations();
     ScriptLocals_ClearOptimizations();
 
@@ -1832,8 +1802,6 @@ extern "C" void Main_LaunchVisibilityQueries() {
         if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
         BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
     }
-
-    return;
 }
 
 // @f4 0x140d3c1f0  game/misc/Main.cpp:8441
@@ -1956,7 +1924,6 @@ void InitGameDataThread_Start();
 void Main_StartLoadGameData(void)
 {
     InitGameDataThread_Start();
-    return;
 }
 
 // @f4 0x140d3c330  game/misc/Main.cpp:9257
@@ -2146,11 +2113,7 @@ void Main_FreeMenuRootNode3D()
 
 // @f4 0x140d3c770  game/misc/Main.cpp:6822
 namespace ns_Main_CreateMenuRootNode {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* SceneGraph_ctor(void* self, const char* name, bool a, uint32_t b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* Main_spMenuRoot;
 
 struct RefCounted {
@@ -2160,10 +2123,7 @@ struct RefCounted {
 
 extern "C" void Main_CreateMenuRootNode()
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* obj = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x170, 0x10, true);
+    void* obj = MemoryManager::Instance().Allocate(0x170, 0x10, true);
     if (obj != nullptr) {
         obj = SceneGraph_ctor(obj, "Menu", true, 0);
     }
@@ -2536,10 +2496,9 @@ char* DrawWorld_QGeometryListCullingProcess(void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* Main_GetCameraRootMultiBound(Main* self)
 {
-    char* result1 = DrawWorld_QGeometryListCullingProcess(self);
-    char* value2 = *reinterpret_cast<char**>((result1 + 0x150));
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x30));
-    return value3;
+    char* geometryListCullingProcess = DrawWorld_QGeometryListCullingProcess(self);
+    char* value2 = *reinterpret_cast<char**>((geometryListCullingProcess + 0x150));
+    return *reinterpret_cast<char**>((value2 + 0x30));
 }
 }   // namespace ns_Main_GetCameraRootMultiBound
 
@@ -3184,9 +3143,7 @@ extern char* Main_spWorldRoot;
 uint32_t InitTESThread_ThreadProc(InitTESThread* self)
 {
     BSGraphics_Renderer_SetContext(BSGraphics_gRenderer, 0);
-    char* value2 = Main_spWorldRoot;
-    char* value3 = appMain;
-    Main_InitTES(value3, value2);
+    Main_InitTES(appMain, Main_spWorldRoot);
     self->bThreadIsActive = false;
     BSThread_Exit(reinterpret_cast<char*>(self), 0);
     return 0;

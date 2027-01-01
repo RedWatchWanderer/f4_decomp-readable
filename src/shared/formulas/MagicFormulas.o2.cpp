@@ -142,13 +142,13 @@ extern "C" float MagicFormulas_GetMagicEffectCost(float afBaseEffectCost, int ai
 {
     float one = 1.0f;
     float x7 = static_cast<float>(aiArea);
-    x7 = x7 * fMagicAreaBaseCostMult_uValue_str;
+    x7 *= fMagicAreaBaseCostMult_uValue_str;
     if (!(x7 > one)) {
         x7 = one;
     }
-    float x3 = afMagnitude;
-    if (!(x3 > one)) {
-        x3 = one;
+    float fmagnitudeFactor = afMagnitude;
+    if (!(fmagnitudeFactor > one)) {
+        fmagnitudeFactor = one;
     }
     float x0;
     if (!abIsConcentration && aiDuration >= 1) {
@@ -157,9 +157,9 @@ extern "C" float MagicFormulas_GetMagicEffectCost(float afBaseEffectCost, int ai
         x0 = one;
     }
     float x1 = fMagicCostScale_uValue_str;
-    x0 = powf_2(x0 * x3, x1);
-    x7 = x7 * afBaseEffectCost;
-    x0 = x0 * x7;
+    x0 = powf_2(x0 * fmagnitudeFactor, x1);
+    x7 *= afBaseEffectCost;
+    x0 *= x7;
     float x6 = one;
     if (abIsRangeTarget) {
         x6 = fMagicRangeTargetCostMult_uValue_str;
@@ -324,7 +324,7 @@ float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arActorValue, fl
     const float value1 = fMagicDefaultAccumulatingModifierEffectRate_uValue_str;
     const uint64_t callResult1 = BSTSingletonImplicit_ActorValue_QInstance();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x270);
-    if (!(arActorValue != value3)) {
+    if (arActorValue == value3) {
         const float value4 = fMagicWardPowerMaxMult_uValue_str;
         const float value5 = fMagicWardPowerMaxBase_uValue_str;
         return (((value4 * afSkillLevel) + value5) * afMaximum);
@@ -440,11 +440,10 @@ extern uint64_t pPlayer;
 
 uint32_t MagicFormulas::CalcMaxPlayerRunes()
 {
-    uint32_t outputValue1;
     const uint32_t value1 = iMaxPlayerRunes_uValue_str;
-    const uint64_t value2 = pPlayer;
-    outputValue1 = value1;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, value2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t player = pPlayer;
+    uint32_t outputValue1 = value1;
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, player, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value5 = outputValue1;
     return value5;
 }

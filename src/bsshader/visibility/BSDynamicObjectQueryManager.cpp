@@ -20,6 +20,7 @@
 #include "types/BSShaderPropertyLightData.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14286e550  bsshader/visibility/BSDynamicObjectQueryManager.cpp:215
 // mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
@@ -53,26 +54,6 @@ uint32_t BSDynamicObjectQueryManager_QActive()
 
 // @f4 0x14286e780  bsshader/visibility/BSDynamicObjectQueryManager.cpp:361
 namespace ns_BSDynamicObjectQueryManager_KillSDM {
-extern char MemoryManager_Instance_cbuffer[];        // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Sets the thread's memory context for a scope; Restore puts the previous one back.
 struct MemoryContextScope {
     explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
@@ -86,7 +67,7 @@ namespace BSJobs {
     public:
         ~JobList();
 
-        void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
+        void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
     };
 }
 
@@ -158,10 +139,8 @@ extern uint64_t BSDynamicObjectQueryManager_pUmbraOcclusionBuffer;
 
 uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(BSTSet_NiAVObject_ptr* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = aDynamicObjectsA->uiSize;
-    const uint32_t value2 = aDynamicObjectsA->uiFree;
-    if (value1 == value2) {
-        return static_cast<uint64_t>(value1);
+    if (aDynamicObjectsA->uiSize == aDynamicObjectsA->uiFree) {
+        return static_cast<uint64_t>(aDynamicObjectsA->uiSize);
     }
     BSDynamicObjectQueryManager_pUmbraOcclusionBuffer = apUmbraObject;
     const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(aDynamicObjectsA, apCamera, apUmbraObject, aUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
@@ -180,10 +159,8 @@ extern uint64_t BSDynamicObjectQueryManager_pUmbraShadowCullerExt;
 
 uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(BSTSet_NiAVObject_ptr* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = aDynamicObjectsA->uiSize;
-    const uint32_t value2 = aDynamicObjectsA->uiFree;
-    if (value1 == value2) {
-        return static_cast<uint64_t>(value1);
+    if (aDynamicObjectsA->uiSize == aDynamicObjectsA->uiFree) {
+        return static_cast<uint64_t>(aDynamicObjectsA->uiSize);
     }
     BSDynamicObjectQueryManager_pUmbraShadowCullerExt = apUmbraObject;
     const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(aDynamicObjectsA, apCamera, apUmbraObject, aUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
@@ -200,9 +177,9 @@ extern __declspec(thread) uint64_t BSDynamicObjectQueryManager_pJobDataTLS;
 
 void BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64_t apFadeNode)
 {
-    const uint64_t value411 = BSDynamicObjectQueryManager_pJobDataTLS;
-    const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(value411);
-    if (!(callResult451 == 0)) {
+    const uint64_t jobDataTLS = BSDynamicObjectQueryManager_pJobDataTLS;
+    const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(jobDataTLS);
+    if (callResult451 != 0) {
         *reinterpret_cast<uint64_t*>(callResult451) = apLight;
         *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = apFadeNode;
     }

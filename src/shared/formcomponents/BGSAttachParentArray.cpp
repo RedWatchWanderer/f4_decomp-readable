@@ -71,10 +71,6 @@ BGSAttachParentArray* BGSAttachParentArray_ctor(BGSAttachParentArray* self)
 namespace ns_BGSAttachParentArray_dtor {
 extern "C" char BGSAttachParentArray_vftable[];
 extern "C" char BaseFormComponent_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, int);
 extern "C" void BGSAttachParentArray_ClearAllParentGroups(void* self);
 
 struct BGSAttachParentArray { void* vtbl; void* pArray; uint32_t uiSize; };
@@ -84,9 +80,7 @@ void BGSAttachParentArray_dtor(BGSAttachParentArray* self)
     self->vtbl = BGSAttachParentArray_vftable;
     BGSAttachParentArray_ClearAllParentGroups(self);
     void* p = self->pArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+    MemoryManager::Instance().Deallocate(p, false);
     self->pArray = nullptr;
     self->uiSize = 0;
     self->vtbl = BaseFormComponent_vftable;
@@ -96,7 +90,6 @@ void BGSAttachParentArray_dtor(BGSAttachParentArray* self)
 // @f4 0x140046e70  shared/formcomponents/BGSAttachParentArray.cpp:77
 namespace ns_BGSAttachParentArray_ClearDataComponent {
 struct AttachParent;
-struct MemoryManager;
 
 struct BGSAttachParentArray
 {
@@ -107,18 +100,11 @@ struct BGSAttachParentArray
     void ClearDataComponent();
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BGSAttachParentArray_ClearAllParentGroups(BGSAttachParentArray* parents);
 
 inline void FreeParents(AttachParent** parents)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, parents, false);
+    MemoryManager::Instance().Deallocate(parents, false);
 }
 
 void BGSAttachParentArray::ClearDataComponent()
@@ -959,18 +945,10 @@ struct BGSTypedKeywordValueArray_2
     uint32_t uiSize;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
-void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
-
 void BGSTypedKeywordValueArray_2_dtor(BGSTypedKeywordValueArray_2* object)
 {
     void* link = object->pArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
+    MemoryManager::Instance().Deallocate(link, false);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -1003,13 +981,8 @@ BGSKeyword* KeywordLookup::TESForm_DefaultFormIDResolver_BGSKeyword_operator_cal
 
 // @f4 0x1400487e0
 namespace ns_BSTArray_scalar_deleting_dtor_BGSKeyword {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BSTTuple_BGSKeyword_unsigned_int {
@@ -1028,9 +1001,7 @@ void* BSTArray_scalar_deleting_dtor_BGSKeyword(BSTArray_BSTTuple_BGSKeyword_unsi
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1038,26 +1009,6 @@ void* BSTArray_scalar_deleting_dtor_BGSKeyword(BSTArray_BSTTuple_BGSKeyword_unsi
 
 // @f4 0x140048860
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray_BGSKeyword {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BGSAttachParentArray*, BSTArray<BSTTuple<BGSKeyword*,uint>,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     void* Key;
@@ -1073,7 +1024,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1086,20 +1037,13 @@ public:
     void* BGSAttachParentArray_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSAttachParentArray_dtor(void* object);
 
 void* BGSAttachParentArray::BGSAttachParentArray_scalar_deleting_dtor(unsigned int flags)
 {
     BGSAttachParentArray_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1108,11 +1052,6 @@ void* BGSAttachParentArray::BGSAttachParentArray_scalar_deleting_dtor(unsigned i
 // @f4 0x140048910
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_BaseFormComponent_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -1125,10 +1064,7 @@ BaseFormComponent* BaseFormComponent_scalar_deleting_dtor(BaseFormComponent* obj
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1150,19 +1086,10 @@ template BSTScatterTableEntry<BGSAttachParentArray const*, BSTArray<BSTTuple<BGS
 
 // @f4 0x140048aa0  shared/tesforms/character/BGSKeyword.h:383
 namespace ns_BGSTypedKeywordValueArray_2_Clear {
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
-}
-
 void BGSTypedKeywordValueArray_2_Clear(layout::BGSTypedKeywordValueArray* self)
 {
     void* p = self->pArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+    MemoryManager::Instance().Deallocate(p, false);
     self->pArray = nullptr;
     self->uiSize = 0;
 }
@@ -1306,11 +1233,6 @@ public:
   static unsigned short GetIndexForTypedKeyword(const BGSKeyword *apKeyword, KeywordType aeType);
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
 namespace BSStreamer {
 class ScrapStreamer {
 public:
@@ -1328,9 +1250,7 @@ public:
   unsigned short KeywordIndex;
   BGSTypedKeywordValue() : KeywordIndex(0xFFFF) {}
   static void *operator new[](size_t aSize) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
   }
 };
 

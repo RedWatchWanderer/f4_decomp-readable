@@ -126,8 +126,7 @@ void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
             unsigned int old = this->mc;
             int diff = (int)((old >> 0xe) & 0xf) - 6;
             bool b = diff == 0 || diff == 2;
-            int v;
-            v = (b != 0);
+            int v = (b != 0);
             v += 7;
             this->mc = (old ^ (v << 0xe)) & 0x3c000 ^ old;
             return;
@@ -184,8 +183,8 @@ extern void* ActorState_vftable[];
 
 ActorState* ActorState_ctor(ActorState* apThis)
 {
-	apThis->uc = apThis->uc & 0xfff00100;
-	apThis->uc = apThis->uc | 0x100100;
+	apThis->uc &= 0xfff00100;
+	apThis->uc |= 0x100100;
 	apThis->pVtable = ActorState_vftable;
 	apThis->u8 = 0x80000000;
 	return apThis;
@@ -656,12 +655,6 @@ DispatchObject* IMovementState_ctor(DispatchObject* self)
 
 // @f4 0x140e23880
 namespace ns_ActorState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -678,9 +671,7 @@ void* IMovementState::ActorState_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IMovementState::~IMovementState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

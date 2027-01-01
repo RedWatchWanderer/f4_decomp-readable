@@ -148,7 +148,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiColorInterpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c1ee10  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:259
@@ -434,13 +433,13 @@ public:
 
 void NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value131 == 0)) {
+    const uint64_t oldColorData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldColorData != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue331 != 0)) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface141c1f260_2a*>(value131)->DeleteThis();
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColorData)->value));
+        if (atomicValue331 == 0) {
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldColorData);
+            reinterpret_cast<DispatchInterface141c1f260_2a*>(oldColorData)->DeleteThis();
         }
     }
     const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
@@ -659,7 +658,6 @@ void NiColorInterpolator_CreateObject();
 void CreateNS_NiColorInterpolator_Create(void)
 {
     NiColorInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c1f600
@@ -826,7 +824,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiColorInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c1f7b0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:74
@@ -835,7 +832,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiColorInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c1f7c0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:77
@@ -844,7 +840,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiColorInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c1f7d0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:73
@@ -853,7 +848,6 @@ void NiInterpolator_Update_bool();
 void NiColorInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0a80  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:20

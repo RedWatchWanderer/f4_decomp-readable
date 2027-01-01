@@ -207,7 +207,6 @@ void BGSScene_dtor(BGSScene* self)
   BSTArrayHeapAllocator_dtor((uint64_t)(&self->PhasesA));
   IKeywordFormBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 4));
   TESForm_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BGSScene_dtor
 
@@ -707,38 +706,38 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
     bool v1043;
     __int64 t5;
     __int64 t6;
-    v1004 = (__int64)((__int64)(self) + (__int64)(-32));
-    v1005 = (__int64)((__int64)(apData));
-    v1006 = (__int64)((__int64)(apKeyword));
-    v1007 = (__int64)((__int64)&v_lh0);
-    v1008 = (unsigned int)((unsigned int)0);
-    v1009 = (__int64)(v1004);
-    v1014 = (unsigned char)BSCRC32_GenerateCRC_uint64((__int64)(v1007), (__int64)(v1009), (int)((int)(v1008)));
-    v1023 = (__int64)((__int64)(*(__int64*)BGSScene_AllKeywordDataMap_pTable));
+    v1004 = self + (__int64)(-32);
+    v1005 = apData;
+    v1006 = apKeyword;
+    v1007 = (__int64)&v_lh0;
+    v1008 = (unsigned int)0;
+    v1009 = v1004;
+    v1014 = BSCRC32_GenerateCRC_uint64(v1007, v1009, (int)(v1008));
+    v1023 = *(__int64*)BGSScene_AllKeywordDataMap_pTable;
     if (v1023 != (__int64)0) {
-        v1024 = (unsigned int)((int)(*(int*)BGSScene_AllKeywordDataMap_uiSize));
+        v1024 = (unsigned int)(*(int*)BGSScene_AllKeywordDataMap_uiSize);
         v1025 = (unsigned int)(v_lh0);
-        v1026 = (unsigned int)(v1024 - (unsigned int)1);
-        v1027 = (__int64)(v1026 & v1025);
-        t5 = (__int64)(v1027 << (int)1);
-        v1028 = (__int64)(v1027 + t5);
-        t6 = (__int64)(v1028 << (int)3);
-        v1014 = (__int64)(v1023 + t6);
-        if (v1014 != (__int64)0 && (__int64)*(__int64*)((char*)(v1014) + 16) != (__int64)0) {
-            v1029 = (__int64)((__int64)(*(__int64*)BGSScene_AllKeywordDataMap_pTerminator));
+        v1026 = v1024 - (unsigned int)1;
+        v1027 = v1026 & v1025;
+        t5 = v1027 << 1;
+        v1028 = v1027 + t5;
+        t6 = v1028 << 3;
+        v1014 = v1023 + t6;
+        if (v1014 != (__int64)0 && *(__int64*)((char*)(v1014) + 16) != (__int64)0) {
+            v1029 = *(__int64*)BGSScene_AllKeywordDataMap_pTerminator;
             do {
-                if ((__int64)*(__int64*)((char*)(v1014)) == v1004) {
+                if (*(__int64*)((char*)(v1014)) == v1004) {
                     if ((uint64_t)v1014 <= (uint64_t)0) return false;
-                    v1034 = (__int64)(*(__int64*)((char*)(v1014) + 8));
+                    v1034 = *(__int64*)((char*)(v1014) + 8);
                     if (v1034 == (__int64)0) return false;
-                    v1035 = (__int64)(*(__int64*)((char*)(v1034) + 8));
-                    v1036 = (__int64)(v1034 + (__int64)8);
-                    v1037 = (__int64)(v1005);
-                    v1038 = (__int64)(v1006);
-                    v1043 = ((bool (*)(__int64, __int64, __int64, __int64))(*(__int64*)((char*)(v1035) + 8)))((__int64)(v1036), (__int64)(v1038), (__int64)(v1037), (__int64)(v1023));
+                    v1035 = *(__int64*)((char*)(v1034) + 8);
+                    v1036 = v1034 + (__int64)8;
+                    v1037 = v1005;
+                    v1038 = v1006;
+                    v1043 = ((bool (*)(__int64, __int64, __int64, __int64))(*(__int64*)((char*)(v1035) + 8)))(v1036, v1038, v1037, v1023);
                     return v1043;
                 }
-                v1014 = (__int64)(*(__int64*)((char*)(v1014) + 16));
+                v1014 = *(__int64*)((char*)(v1014) + 16);
             } while (v1014 != (__int64)0 && v1014 != v1029);
         }
     }
@@ -2620,7 +2619,6 @@ void BGSScene_ScriptCallback(unsigned int auiSceneId)
         return;
     }
     *reinterpret_cast<uint32_t*>(callResult1 + 0x28) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x28) | 8);
-    return;
 }
 }   // namespace ns_BGSScene_ScriptCallback
 
@@ -4448,22 +4446,22 @@ struct ObservedLayout2 {
 
 uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(RestartAllCurrentPhaseActionsFunctor* arg1, const ObservedLayout2* apAction)
 {
-    if (!(reinterpret_cast<uintptr_t>(apAction) == 0)) {
+    if (reinterpret_cast<uintptr_t>(apAction) != 0) {
         const uint8_t value211 = apAction->field14;
-        if (!((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 1) == 0)) {
-            if (!((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 2) != 0)) {
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 1) != 0) {
+            if ((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 2) == 0) {
                 const uint64_t value331 = apAction->field0;
                 const uint64_t callResult391 = reinterpret_cast<BGSSceneAction*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
-                if (!(static_cast<uint32_t>(callResult391) == 0)) {
+                if (static_cast<uint32_t>(callResult391) != 0) {
                     const uint64_t value461 = apAction->field0;
                     const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
-                    if (!(static_cast<uint32_t>(callResult521) == 3)) {
+                    if (static_cast<uint32_t>(callResult521) != 3) {
                         const uint64_t value601 = apAction->field0;
                         const uint64_t callResult661 = reinterpret_cast<DispatchInterface_42*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
-                        if (!(static_cast<uint32_t>(callResult661) == 5)) {
+                        if (static_cast<uint32_t>(callResult661) != 5) {
                             const uint64_t value741 = apAction->field0;
-                            BGSScene* value771 = arg1->pParentScene;
-                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(reinterpret_cast<uint64_t>(value771));
+                            BGSScene* parentScene = arg1->pParentScene;
+                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(reinterpret_cast<uint64_t>(parentScene));
                         }
                     }
                 }
@@ -4790,9 +4788,9 @@ public:
 
 bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uint64_t apAction)
 {
-    if (!(apAction == 0)) {
+    if (apAction != 0) {
         const uint8_t value171 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
-        if (!((value171 & 1) == 0)) {
+        if ((value171 & 1) != 0) {
             const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apAction);
             const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
@@ -5061,18 +5059,18 @@ public:
 
 uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint64_t arg1, uint64_t apAction)
 {
-    if (!(apAction == 0)) {
+    if (apAction != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        if (!(apAction == value1)) {
+        if (apAction != value1) {
             const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apAction);
             const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(apAction)->QActionCanEnd();
-            if (!(static_cast<uint8_t>(callResult1) != 0)) {
+            if (static_cast<uint8_t>(callResult1) == 0) {
                 const uint8_t value4 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
-                if (!((value4 & 2) != 0)) {
+                if ((value4 & 2) == 0) {
                     const uint16_t value5 = *reinterpret_cast<const uint16_t*>(apAction + 0xe);
                     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
                     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(value6 + 0xe);
-                    if (!(value7 != static_cast<uint16_t>(static_cast<uint32_t>(value5)))) {
+                    if (value7 == static_cast<uint16_t>(static_cast<uint32_t>(value5))) {
                         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 0;
                         return BSContainer::Continue;
                     }
@@ -7400,7 +7398,6 @@ void SceneResultsCallBack_operator_call(SceneResultsCallBack* arg1)
         return;
     }
     *reinterpret_cast<uint32_t*>(callResult1 + 0x28) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x28) | 8);
-    return;
 }
 }   // namespace ns_SceneResultsCallBack_operator_call
 

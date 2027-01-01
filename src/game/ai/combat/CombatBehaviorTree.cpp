@@ -186,13 +186,12 @@ void CombatBehaviorTree_TreeBuilder_ctor(uint64_t, uint64_t);
 uint64_t CombatBehaviorTree_AddNode(uint64_t argument1,uint64_t apName,int64_t apNode)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  BSFixedString_operator_assign_2((uint64_t)(apNode + 8),(uint64_t)(value1));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  BSFixedString_operator_assign_2((uint64_t)(apNode + 8),value1);
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  CombatBehaviorTree_TreeBuilder_ctor((uint64_t)(argument1),(uint64_t)(apNode));
+  CombatBehaviorTree_TreeBuilder_ctor(argument1,(uint64_t)(apNode));
   return argument1;
 }
 }   // namespace ns_CombatBehaviorTree_AddNode
@@ -241,12 +240,8 @@ public:
     void CreateTree(CombatBehaviorTreeNode* child);
 };
 
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" char CombatBehaviorTreeRootNode_vftable;
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, int32_t* state);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t flags, uint32_t align);
 extern "C" void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node);
 extern "C" void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode* node, CombatBehaviorTreeNode* child);
 extern "C" BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* value);
@@ -258,9 +253,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Take a block from the shared memory manager, starting it on first use.
 inline void* AllocateNode(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // A new root node with the root vtable, or null when the heap is out of memory.
@@ -460,9 +453,9 @@ TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned _
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r2 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)r2 != 0xffffffff)
+	if (r2 != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r2)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(r2)];
 	if (!v1)
 	{
 	return apThis;
@@ -489,19 +482,12 @@ void CombatBehaviorTreeLinkNode_dtor(CombatBehaviorTreeLinkNode* obj)
 
 // @f4 0x1410c9cf0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
 void CombatBehaviorTreeNode_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* CombatBehaviorTreeLinkNode_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -515,11 +501,6 @@ void* CombatBehaviorTreeLinkNode_scalar_deleting_dtor(uint8_t* self, uint32_t fl
 
 // @f4 0x1410c9d60
 namespace ns_CombatBehaviorTreeRootNode_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorTreeRootNode;
 
 void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeRootNode* object);  // CombatBehaviorTreeRootNode's destructor
@@ -530,10 +511,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeRootNode* object, unsigned int 
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

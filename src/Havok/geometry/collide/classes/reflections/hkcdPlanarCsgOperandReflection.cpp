@@ -23,7 +23,6 @@ void hkcdPlanarCsgOperand_GeomSource_dtor();
 void cleanupLoadedObjecthkcdPlanarCsgOperandGeomSource(void)
 {
     hkcdPlanarCsgOperand_GeomSource_dtor();
-    return;
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperandGeomSource
 

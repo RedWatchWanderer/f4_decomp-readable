@@ -8,6 +8,7 @@
 #include "types/NiFloatKey.h"
 #include "shared/NiAnimationKey.h"
 #include "layout/NiStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c2bf80  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:65
 int NiAnimationKey_CreateFromStream(NiStream&, unsigned int)
@@ -157,10 +158,6 @@ NiRotKey* NiRotKey_ctor(NiRotKey* object)
 }   // namespace ns_NiRotKey_ctor
 
 // @f4 0x141c2c720
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NiEulerRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
@@ -168,21 +165,13 @@ void* NiEulerRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)apArg1 - 8, 0);
+            MemoryManager::Instance().Deallocate((uint8_t*)apArg1 - 8, false);
         }
         return (uint8_t*)apArg1 - 8;
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

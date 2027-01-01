@@ -80,13 +80,12 @@ public:
 
 void BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
 {
-    uint32_t uiunused;
     NiPoint3_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
-    uiunused = 0;
+    uint32_t uiunused = 0;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->DoRead(reinterpret_cast<uintptr_t>(&uiunused), 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
 }
@@ -118,11 +117,10 @@ public:
 
 void BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
 {
-    uint32_t outputValue1;
     NiPoint3_SaveBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(self + 0x18, 4);
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value7 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc67d0_58*>(value7)->DoWrite(reinterpret_cast<uintptr_t>(&outputValue1), 4);
@@ -219,7 +217,6 @@ void NiExtraData_LinkObject();
 void BSFurnitureMarkerNode_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cc6b00  bsmain/BSFurnitureMarker.cpp:163
@@ -228,7 +225,6 @@ void NiExtraData_RegisterStreamables();
 void BSFurnitureMarkerNode_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cc6b10  bsmain/BSFurnitureMarker.cpp:172
@@ -325,7 +321,6 @@ void NiExtraData_IsEqual();
 void BSFurnitureMarkerNode_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cc6d00  bsmain/BSFurnitureMarker.cpp:252
@@ -430,11 +425,6 @@ void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructItems<const BS
 
 // @f4 0x141cc7040
 namespace ns_BSFurnitureMarkerNode_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-ins for destructors that have no shared declaration yet.
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -479,9 +469,7 @@ public:
 
     static void operator delete(void* memory) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     LocalBSTArray<void*> MarkersA;   // 0x18

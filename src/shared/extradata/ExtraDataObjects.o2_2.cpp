@@ -105,6 +105,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -468,8 +469,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, TESRace* apRace)
     tmp.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (result4 != 0)
     {
-        void* value7 = sub->m0;
-        Object4* cur = (Object4*)value7;
+        Object4* cur = (Object4*)sub->m0;
         unsigned __int64 cur2 = (unsigned int)(0 + 7);
         do
         {
@@ -479,7 +479,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, TESRace* apRace)
                 BSTArrayBase_ctor((uint8_t*)cur + 0x18);
             }
             cur = (Object4*)((uint8_t*)cur + 0x20);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
         sub2->iSize = 7;
     }
@@ -882,8 +882,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreload* apThis, BSTSmartPointer_BShkbAnimationGraph* aspAnimGraph)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m148, &tmp);
     if (tmp != 0)
     {
@@ -894,13 +893,12 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value4 = value2;
         }
-        void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x3d0, 0x10, 1);
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x3d0, 0x10, 1);
         Object3* value8 = 0;
-        if (result3 != 0)
+        if (memory != 0)
         {
-            unsigned char result4;
-            result4 = Actor_DoesFly(value4);
-            Object3* result5 = (Object3*)(BShkbAnimationGraph_ctor(result3, value4, (0 == result4)));
+            unsigned char result4 = Actor_DoesFly(value4);
+            Object3* result5 = BShkbAnimationGraph_ctor(memory, value4, (0 == result4));
             value8 = result5;
         }
         Object5* value15 = (Object5*)value4;
@@ -910,17 +908,17 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
             BShkbAnimationGraph* value11 = aspAnimGraph->pPtr;
             if (value8 != 0)
             {
-                void* value9 = aspAnimGraph->pPtr;
+                void* animGraph = aspAnimGraph->pPtr;
                 _InterlockedIncrement((long*)&value8->m8);
                 value10 = tmp;
-                value11 = (BShkbAnimationGraph*)value9;
+                value11 = (BShkbAnimationGraph*)animGraph;
             }
             void* value14 = value10;
             aspAnimGraph->pPtr = (BShkbAnimationGraph*)value8;
             if (value11)
             {
-                long result6 = _InterlockedExchangeAdd((long*)&value11->uiRefCount, -1);
-                if ((result6 - 1) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&value11->uiRefCount, -1);
+                if ((oldRefCount - 1) == 0)
                 {
                     delete value11;
                 }
@@ -930,8 +928,8 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
         }
         bool value17 = (aspAnimGraph->pPtr != 0);
         NiRefObject* sub = (NiRefObject*)&value15->m20;
-        long result8 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if ((0x3ff & (result8)) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if ((0x3ff & (refCount)) == 0)
         {
             sub->DeleteThis();
         }
@@ -1153,11 +1151,9 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
+    const uint64_t callResult2 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult3;
 }
@@ -2320,13 +2316,13 @@ void InteractionUtils_CollectQualifyingSubgraphsForRace(uint64_t, uint32_t, uint
 uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *apRace)
 
 {
-  char value1;
+  char playable;
 
-  if ((apRace != (int64_t *)0x0) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
-    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
-    value1 = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
-    if (value1 != '\0') {
-      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
+  if ((apRace != nullptr) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
+    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),*self,self[1]);
+    playable = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
+    if (playable != '\0') {
+      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),*self,self[1]);
     }
   }
   return BSContainer::Continue;
@@ -2597,13 +2593,13 @@ unsigned int BSTArray_Add_ExtraPowerLinks_Element_int(Object* apThis, unsigned i
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
-	v1->u4 = (unsigned int)aP1;
+	v1->u0 = aP0;
+	v1->u4 = aP1;
 	}
 	}
 	return iindex;
@@ -2710,13 +2706,13 @@ unsigned int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add_TESFaction_char(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned char)((unsigned char)aP1);
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;
@@ -5908,19 +5904,19 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
     aInOutText.Set("", 0);
 
     char* ptext = pbuffer;
-    char* pTagStart = strchr(pbuffer, '<');
-    while (pTagStart)
+    char* ptag = strchr(pbuffer, '<');
+    while (ptag)
     {
         bool bReplaced = false;
-        char* pTagEnd = strchr(pTagStart, '>');
-        if (pTagEnd)
+        char* ptagend = strchr(ptag, '>');
+        if (ptagend)
         {
-            *pTagEnd = 0;
-            char* psubtag = strchr(pTagStart, '.');
-            if (psubtag && psubtag > pTagEnd)
+            *ptagend = 0;
+            char* psubtag = strchr(ptag, '.');
+            if (psubtag && psubtag > ptagend)
                 psubtag = NULL;
-            char* plabel = strchr(pTagStart, '=');
-            if (plabel && plabel > pTagEnd)
+            char* plabel = strchr(ptag, '=');
+            if (plabel && plabel > ptagend)
                 plabel = NULL;
             if (psubtag)
                 *psubtag++ = 0;
@@ -5938,10 +5934,10 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
                 }
             }
 
-            const char* pswaptext = arReplaceFunc.TextPairParserFunc_operator_call(pTagStart + 1, psubtag, plabel);
+            const char* pswaptext = arReplaceFunc.TextPairParserFunc_operator_call(ptag + 1, psubtag, plabel);
             if (pswaptext)
             {
-                *pTagStart = 0;
+                *ptag = 0;
                 aInOutText += ptext;
                 unsigned int uiStart = 0;
                 if (bforcecap)
@@ -5949,12 +5945,12 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
                 aInOutText += pswaptext;
                 if (bforcecap && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
                     aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
-                ptext = pTagEnd + 1;
+                ptext = ptagend + 1;
                 bReplaced = true;
             }
             else
             {
-                *pTagEnd = '>';
+                *ptagend = '>';
                 if (psubtag)
                     psubtag[-1] = '.';
                 if (plabel)
@@ -5963,12 +5959,12 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
         }
         if (!bReplaced)
         {
-            *pTagStart = 0;
+            *ptag = 0;
             aInOutText += ptext;
             aInOutText += "<";
-            ptext = pTagStart + 1;
+            ptext = ptag + 1;
         }
-        pTagStart = strchr(ptext, '<');
+        ptag = strchr(ptext, '<');
     }
     aInOutText += ptext;
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
@@ -8216,15 +8212,14 @@ void BSScrapArray_BSStaticStringT_260_dtor(BSScrapArray* self)
         if (*value1 != 0) {
           *value1 = 0;
         }
-        value1 = value1 + 0x23;
-        value2 = value2 - 1;
+        value1 += 0x23;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSScrapArray_BSStaticStringT_260_dtor
 
@@ -8898,78 +8893,7 @@ void DestroyScrapArrayStorage(ScrapArrayStorage* array)
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_dtor
 
 // @f4 0x1400d3290  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
-struct BSFixedString {
-    const char* data;
-    ~BSFixedString();
-};
-struct QueueElem {
-    BSFixedString name;
-    uint64_t payload[2];
-};
-
-struct BSTObjectArena_Page {
-    QueueElem cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    QueueElem* pCurrAddPos;
-    QueueElem* pCurrHeadPos;
-    uint32_t Size;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* page);
-
-inline void BSTObjectArena::ReleaseHeadPage(bool freeMem) {
-    BSTObjectArena_Page* next = pHead->pNext;
-    if (pHead == pCurr) {
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
-    } else {
-        pHead->pNext = pAvail;
-        pAvail = pHead;
-    }
-    pHead = next;
-}
-
-// src: reasoned name (destroy BSFixedString-keyed paged queue entries and release all pages)
-void DestroyPagedQueue(BSTObjectArena* q) {
-    while (q->Size != 0) {
-        q->pCurrHeadPos->~QueueElem();
-        ++q->pCurrHeadPos;
-        if (q->pCurrHeadPos >= q->pHead->cBuffer + 32) {
-            q->ReleaseHeadPage(true);
-        }
-        --q->Size;
-    }
-    while (q->pHead != 0) {
-        q->ReleaseHeadPage(true);
-    }
-    q->pCurr = 0;
-    q->pCurrAddPos = 0;
-    q->pCurrHeadPos = 0;
-    q->ppTail = &q->pHead;
-    while (q->pAvail != 0) {
-        BSTObjectArena_Page* next = q->pAvail->pNext;
-        BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-        q->pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_dtor_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc
+template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1400d33b0  bscore/BSTScatterTable.h:1024
 template BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableBase::~BSTScatterTableBase();
@@ -9475,7 +9399,7 @@ void ExtraInputEnableLayer_dtor(ExtraInputEnableLayer* apThis)
 	if (u182)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u182);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -10559,7 +10483,7 @@ DismemberedLimb* DismemberedLimb_scalar_deleting_dtor(DismemberedLimb* object, u
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
     return object;
@@ -12031,10 +11955,10 @@ void* ExtraLight_scalar_deleting_dtor(ExtraLight* apArg1, int apArg2)
     }
     if (apArg1->LightData_spLight != 0)
     {
-        NiLight* value3 = apArg1->LightData_spLight;
+        NiLight* oldLight = apArg1->LightData_spLight;
         if (_InterlockedDecrement((long*)&apArg1->LightData_spLight->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldLight->DeleteThis();
         }
     }
     apArg1->m0 = BSExtraData_vftable;

@@ -342,7 +342,7 @@ void MovementCorrection::Read(BSPathingStreamRead& arStream)
         arStream.vf1((uint8_t*)cur - 4);
         arStream.vf1(cur);
         cur = (uint8_t*)cur + 0xc;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) != 0);
     arStream.vf1(&this->m7c);
     arStream.vf1(&this->m80);

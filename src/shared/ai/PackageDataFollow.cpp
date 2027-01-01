@@ -52,17 +52,6 @@ TESFollowPackageData* TESFollowPackageData_ctor_PACK_FOLLOW_DATA(TESFollowPackag
 
 // @f4 0x140723590  shared/ai/PackageDataFollow.cpp:56
 namespace ns_TESFollowPackageData_Copy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class PackageTarget {
 public:
     virtual ~PackageTarget();
@@ -89,7 +78,7 @@ void TESFollowPackageData::Copy(TESPackageData* apCopy) {
             target = 0;
         }
         if (pcopy->target) {
-            void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
             target = memory ? static_cast<PackageTarget*>(memory)->PackageLocation_ctor() : 0;
             target->PackageLocation_Copy(pcopy->target, false);
         }
@@ -254,12 +243,8 @@ struct PackageLocation
     virtual ~PackageLocation();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_vftable[];
 extern unsigned char TESFollowPackageData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TESFollowPackageData_scalar_deleting_dtor(TESFollowPackageData* apArg1, int apArg2)
 {
@@ -271,11 +256,7 @@ void* TESFollowPackageData_scalar_deleting_dtor(TESFollowPackageData* apArg1, in
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

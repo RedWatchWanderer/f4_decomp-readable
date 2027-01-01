@@ -828,8 +828,7 @@ struct BSStateVariableFilter_XAPO
 void BSStateVariableFilter_XAPO::DoApplyParams(Arg1* arParams)
 {
 	fCenterFrequency = arParams->u8;
-	float v0 = 1.0f / arParams->fc;
-	fInverseQ = v0;
+	fInverseQ = 1.0f / arParams->fc;
 	unsigned int u102 = arParams->u10;
 	eFilterMode = u102;
 }
@@ -853,7 +852,6 @@ void BSAudioEffects_BSDelayEffectParams_GetKeyS();
 void BSDelayEffect_XAPO_GetKey(void)
 {
     BSAudioEffects_BSDelayEffectParams_GetKeyS();
-    return;
 }
 
 // @f4 0x141b04820  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:59
@@ -863,7 +861,6 @@ void BSAudioEffects_BSOverdriveParams_GetKeyS();
 void BSOverdrive_XAPO_GetKey(void)
 {
     BSAudioEffects_BSOverdriveParams_GetKeyS();
-    return;
 }
 }   // namespace ns_BSOverdrive_XAPO_GetKey
 
@@ -874,7 +871,6 @@ void BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 void BSStateVariableFilter_XAPO_GetKey(void)
 {
     BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
-    return;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetKey
 
@@ -885,7 +881,6 @@ void BSAudioEffects_BSDelayEffectParams_GetNameS();
 void BSDelayEffect_XAPO_GetName(void)
 {
     BSAudioEffects_BSDelayEffectParams_GetNameS();
-    return;
 }
 }   // namespace ns_BSDelayEffect_XAPO_GetName
 
@@ -895,7 +890,6 @@ void BSAudioEffects_BSOverdriveParams_GetNameS();
 void BSOverdrive_XAPO_GetName(void)
 {
     BSAudioEffects_BSOverdriveParams_GetNameS();
-    return;
 }
 
 // @f4 0x141b04860  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:168
@@ -905,7 +899,6 @@ void BSAudioEffects_BSStateVariableFilterParams_GetNameS();
 void BSStateVariableFilter_XAPO_GetName(void)
 {
     BSAudioEffects_BSStateVariableFilterParams_GetNameS();
-    return;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetName
 
@@ -960,8 +953,8 @@ uint64_t CXAPOBase_LockForProcess(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BSOverdrive_XAPO_LockForProcess(uint64_t self, uint64_t auiInputParamCount, uint64_t apInputParams, uint64_t auiOutputParamCount)
 {
-    if (!(static_cast<uint32_t>(auiInputParamCount) == 0)) {
-        if (!(apInputParams == 0)) {
+    if (static_cast<uint32_t>(auiInputParamCount) != 0) {
+        if (apInputParams != 0) {
             const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apInputParams);
             const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x2);
             *reinterpret_cast<uint32_t*>(self + 0x30) = static_cast<uint32_t>(value2);
@@ -1532,7 +1525,6 @@ void init_BSDelayEffect_XAPO_RegPropC()
 {
     __m128 t0;
     __m128 t1;
-    uint16_t t2;
     __m128 t3;
     __m128 t4;
     __m128 t5;
@@ -1540,11 +1532,11 @@ void init_BSDelayEffect_XAPO_RegPropC()
     t0 = str_Copyright_c_2013_ZeniMax_Media;
     t1 = init_BSOverdrive_XAPO_RegPropC_data;
     BSDelayEffect_XAPO_RegPropC_CopyrightInfo_44 = init_BSOverdrive_XAPO_RegPropC_data_6;
-    t2 = init_BSOverdrive_XAPO_RegPropC_data_7;
+    uint16_t t2 = init_BSOverdrive_XAPO_RegPropC_data_7;
     BSDelayEffect_XAPO_RegPropC_CopyrightInfo_0 = t0;
     t3 = init_BSOverdrive_XAPO_RegPropC_data_2;
     BSDelayEffect_XAPO_RegPropC_CopyrightInfo_8 = t1;
-    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_46 = (uint16_t)t2;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_46 = t2;
     t4 = init_BSOverdrive_XAPO_RegPropC_data_3;
     BSDelayEffect_XAPO_RegPropC_CopyrightInfo_16 = t3;
     t5 = init_BSOverdrive_XAPO_RegPropC_data_4;
@@ -1597,7 +1589,6 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(void* table, unsigned __in
 
 void init_BSOverdrive_XAPOCreator()
 {
-    unsigned int aKey;
     unsigned int aiCRC;
     XapoFactory previousValueHandler;
     XapoFactory value;
@@ -1606,7 +1597,7 @@ void init_BSOverdrive_XAPOCreator()
     value = GetBSOverdrive_XAPOInstance;
     unsigned int keyS = BSAudioEffects_BSOverdriveParams_GetKeyS();
     previousValueHandler = nullptr;
-    aKey = keyS;
+    unsigned int aKey = keyS;
     BSCRC32_GenerateCRC_2(&aiCRC, keyS, 0);
     unsigned int crc = aiCRC;
 

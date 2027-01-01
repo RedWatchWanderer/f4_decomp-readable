@@ -248,9 +248,6 @@ extern "C" void HUDCrosshair_UpdateCrosshairAlpha(HUDCrosshair* self)
 
 // @f4 0x140a24010  game/interface/hud/HUDCrosshair.cpp:205
 namespace ns_HUDCrosshair_UpdateSpreadReticleRadius {
-
-
-
 class BSGFxObject
 {
 public:
@@ -320,8 +317,8 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
 
         paimModel->GetFireConeRadiusExtents(fmaxRadius, fminRadius);
 
-        fmaxRadius = fmaxRadius * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
-        fminRadius = fminRadius * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
+        fmaxRadius *= (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
+        fminRadius *= (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
 
         float fradius = paimModel->GetFireConeRadius() * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
 

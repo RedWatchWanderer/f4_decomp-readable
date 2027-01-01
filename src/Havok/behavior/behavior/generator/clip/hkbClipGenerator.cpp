@@ -386,15 +386,12 @@ extern void hkbClipGenerator_ctor(uint64_t, uint64_t);
 
 void hkbClipGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x160);
   if (value1 == 0) {
     return;
   }
-  hkbClipGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbClipGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbClipGenerator_cloneNode
 
@@ -694,7 +691,7 @@ float hkbClipGenerator::getDurationLocalTime() const
         else {
             v2 = 0.01333f;
         }
-        v2 = v2 - (*(float *)(self + 0xa8) + *(float *)(self + 0xa4));
+        v2 -= (*(float *)(self + 0xa8) + *(float *)(self + 0xa4));
         if (!(0.0f <= v2)) {
             v2 = 0.0f;
         }
@@ -2913,9 +2910,9 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger
     void* value3 = trigger.m_event_m_payload;
     if (trigger.m_event_m_payload != 0)
     {
-        void* value2 = trigger.m_event_m_payload;
+        void* payload = trigger.m_event_m_payload;
         HkAddReference(trigger.m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {
@@ -2997,9 +2994,9 @@ hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float localTim
     void* value3 = event.m_payload;
     if (event.m_payload != 0)
     {
-        void* value2 = event.m_payload;
+        void* payload = event.m_payload;
         HkAddReference(event.m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {
@@ -3480,13 +3477,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbClipTrigger_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkbClipTrigger_operator_delete
 
@@ -3671,9 +3667,9 @@ void* hkbClipTrigger_operator_assign(hkbClipTrigger* apArg1, hkbClipTrigger* apA
     void* value3 = apArg2->m_event_m_payload;
     if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m_event_m_payload;
+        void* payload = apArg2->m_event_m_payload;
         HkAddReference(apArg2->m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {

@@ -824,7 +824,7 @@ void hknpCharacterProxyInternals::validateManifold() throw()
             {
                 hknpWorld* world = m_world;
                 hkl_ReadCheck rc(&world->m_threadSafetyCheck);
-                valid = (unsigned int)bodyId.value() < (unsigned int)world->m_bodyManager.m_bodies.getCapacity()
+                valid = bodyId.value() < (unsigned int)world->m_bodyManager.m_bodies.getCapacity()
                     && world->m_bodyManager.m_bodies[(int)bodyId.value()].m_flags.anyIsSet(3);
             }
             if (valid)
@@ -834,7 +834,7 @@ void hknpCharacterProxyInternals::validateManifold() throw()
                 int valid2;
                 {
                     hkl_ReadCheck rc2(&world->m_threadSafetyCheck);
-                    valid2 = (unsigned int)bodyId.value() < (unsigned int)world->m_bodyManager.m_bodies.getCapacity()
+                    valid2 = bodyId.value() < (unsigned int)world->m_bodyManager.m_bodies.getCapacity()
                         && world->m_bodyManager.m_bodies[(int)bodyId.value()].m_flags.anyIsSet(3);
                 }
                 keep = valid2 && world->m_bodyManager.m_bodies[(int)bodyId.value()].m_broadPhaseId + 1 != 0;
@@ -901,14 +901,14 @@ void hknpCharacterProxyInternals::createConstraintsFromManifold(float timeTravel
         {
             hknpCharacterProxyInternals_createSurfaceConstraint(this, (uint8_t*)m_manifold_m_data + r14v, timeTravelled, (uint8_t*)constraints->m_data + r14v);
             hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, m_maxSlopeCosine, &md0, count, constraints);
-            count = count + 1;
-            r14v = r14v + 0x40;
+            ++count;
+            r14v += 0x40;
         } while (count < value);
         offset = r14v;
     }
-    if (((int)((constraints->m_capacityAndFlags & 0x3fffffff) - constraints->m_size)) < m_userPlanes && ((int)(constraints->m_capacityAndFlags & 0x3fffffff)) < ((int)(m_userPlanes + constraints->m_size)))
+    if (((constraints->m_capacityAndFlags & 0x3fffffff) - constraints->m_size) < m_userPlanes && (constraints->m_capacityAndFlags & 0x3fffffff) < (m_userPlanes + constraints->m_size))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, constraints, (((int)(m_userPlanes + constraints->m_size)) < ((int)((constraints->m_capacityAndFlags & 0x3fffffff) + (constraints->m_capacityAndFlags & 0x3fffffff))) ? (constraints->m_capacityAndFlags & 0x3fffffff) + (constraints->m_capacityAndFlags & 0x3fffffff) : m_userPlanes + constraints->m_size), 0x40);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, constraints, ((m_userPlanes + constraints->m_size) < ((constraints->m_capacityAndFlags & 0x3fffffff) + (constraints->m_capacityAndFlags & 0x3fffffff)) ? (constraints->m_capacityAndFlags & 0x3fffffff) + (constraints->m_capacityAndFlags & 0x3fffffff) : m_userPlanes + constraints->m_size), 0x40);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold

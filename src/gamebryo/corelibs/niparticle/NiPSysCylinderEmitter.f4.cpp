@@ -4,26 +4,10 @@
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c62190  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:68
 namespace ns_NiPSysCylinderEmitter_CreateClone {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
 extern __declspec(thread) unsigned int etMemContextS;
 class MemoryContext {
 public:
@@ -45,7 +29,7 @@ public:
     NiPSysCylinderEmitter() : m_fEmitterRadius(0), m_fEmitterHeight(0) {}
     virtual ~NiPSysCylinderEmitter();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::GetSingleton()->Allocate(n,0,false); }
+    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     float m_fEmitterRadius;
     float m_fEmitterHeight;
 };
@@ -63,27 +47,8 @@ NiObject* NiPSysCylinderEmitter::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiPSysCylinderEmitter_CreateClone
 
 // @f4 0x141c62400  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:89
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
 
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -118,7 +83,7 @@ public:
 NiObject* NiPSysCylinderEmitter::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = GetMemoryManager().Allocate(sizeof(NiPSysCylinderEmitter), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysCylinderEmitter), 0, false);
     if (memory) {
         return new (memory) NiPSysCylinderEmitter;
     }

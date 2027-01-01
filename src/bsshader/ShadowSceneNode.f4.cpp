@@ -46,14 +46,8 @@
 
 // @f4 0x14280ddc0  bsshader/ShadowSceneNode.cpp:120
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_float {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 static inline void *allocate(size_t bytes, unsigned alignment, bool aligned) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, alignment, aligned);
+  return MemoryManager::Instance().Allocate(bytes, alignment, aligned);
 }
 extern long NiRefObject_ms_uiObjects;
 struct NiRefObject {
@@ -232,14 +226,8 @@ BSDeferredDecal::BSDFDecal::BSDFDecal(
 
 // @f4 0x14280e140  bsshader/ShadowSceneNode.cpp:155
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_DECAL_CREATION_DATA {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 static inline void *allocate(size_t bytes, unsigned alignment, bool aligned) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, alignment, aligned);
+  return MemoryManager::Instance().Allocate(bytes, alignment, aligned);
 }
 extern long NiRefObject_ms_uiObjects;
 struct NiRefObject {
@@ -1410,7 +1398,7 @@ public:
 
     static void* operator new(size_t auiSize)
     {
-        return MemoryManager::Instance().Allocate(auiSize, 0x10, true);
+        return ::MemoryManager::Instance().Allocate(auiSize, 0x10, true);
     }
 
     NiPoint3 m_kWorldDir;      // +0x170
@@ -1429,7 +1417,7 @@ public:
 
     static void* operator new(size_t auiSize)
     {
-        return MemoryManager::Instance().Allocate(auiSize, 0x10, true);
+        return ::MemoryManager::Instance().Allocate(auiSize, 0x10, true);
     }
     static void operator delete(void* apBlock);
 

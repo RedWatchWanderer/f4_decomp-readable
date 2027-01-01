@@ -99,7 +99,6 @@ struct Arg1;
 
 class MapMarkerData
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -127,9 +126,9 @@ struct Arg1
 void MapMarkerData::Copy(Arg1* apCopy)
 {
 	V6();
-	cFlags = (unsigned char)apCopy->cFlags;
+	cFlags = apCopy->cFlags;
 	unsigned short u122 = apCopy->sType;
-	sType = (unsigned short)u122;
+	sType = u122;
 }
 }   // namespace ns_MapMarkerData_Copy
 
@@ -177,9 +176,8 @@ struct vc0 {
 
 void MapMarkerData_GetLocationName(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->GetFullName();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->GetFullName();
 }
 
 // @f4 0x1400dea40  shared/extradata/MapMarkerData.cpp:240

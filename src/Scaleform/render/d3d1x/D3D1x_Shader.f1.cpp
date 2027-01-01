@@ -859,7 +859,7 @@ namespace Scaleform
                 {
                     if ((fillflags & (FF_AlphaWrite | FF_Cxform)) == (FF_AlphaWrite | FF_Cxform))
                         shader += Q1::ST_base_CxformAc;
-                    else if ((fillflags & FF_Cxform))
+                    else if (fillflags & FF_Cxform)
                         shader += Q1::ST_base_Cxform;
                 }
 

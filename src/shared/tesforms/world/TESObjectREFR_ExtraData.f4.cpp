@@ -836,28 +836,6 @@ int32_t TESObjectREFR::SetFirstFreeMarkerReserved(Actor* apActor, bool abIgnoreR
 
 // @f4 0x14047ca00  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:709
 namespace ns_TESObjectREFR_SetRadioStation {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-
-
-
 enum EXTRA_DATA_TYPE : uint8_t { kExtraRadioData = 0x64 };
 
 class BSExtraData {
@@ -866,12 +844,12 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        return MemoryManager::GetSingleton()->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* memory) throw()
     {
-        MemoryManager::GetSingleton()->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
 protected:
@@ -1942,7 +1920,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   if (apTestOwner && apTestOwner->pCurrentProcess &&
       AIProcess_GetCommandWorkShopState(apTestOwner->pCurrentProcess))
     return true;
-  bool result = !abRequiresOwner;
+  bool bretval = !abRequiresOwner;
   int value = TESValueForm::GetFormValue(data.objectReference,
                                          spExtraList->GetInstanceData());
   bool freeItem = false;
@@ -1959,7 +1937,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
     case Key:
     case Alchemy:
     case Note:
-      result = freeItem = true;
+      bretval = freeItem = true;
       break;
     default:
       freeItem = false;
@@ -1973,7 +1951,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
       PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
       if (plock->pKey && apTestOwner &&
           apTestOwner->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem)) {
-        result = true;
+        bretval = true;
         goto done;
       }
     }
@@ -2000,7 +1978,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   if (pownerData) {
     if (pownerData->ownerRefID) {
       if (apTestOwner)
-        result = pownerData->ownerRefID == apTestOwner->iFormID;
+        bretval = pownerData->ownerRefID == apTestOwner->iFormID;
     } else if (pownerData->owner && apTestOwner) {
       TESForm *pownership = pownerData->owner;
       if (pownership == apTestOwner->GetOriginalObjectReference())
@@ -2008,15 +1986,15 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
       TESFaction *pfac =
           pownership->cFormType == Faction ? static_cast<TESFaction *>(pownership) : 0;
       if (abUseFaction) {
-        result = pfac && apTestOwner->IsInFaction(pfac);
-        if (result) {
+        bretval = pfac && apTestOwner->IsInFaction(pfac);
+        if (bretval) {
           int irank = spExtraList->GetRank();
           if (apTestOwner->GetFactionRank(pfac,
                                           apTestOwner == TESObjectREFR_pPlayerRefr) < irank)
-            result = false;
+            bretval = false;
         }
       }
-      if (!result &&
+      if (!bretval &&
           (apTestOwner == pPlayer->GetActorDoingPlayerCommand() ||
            apTestOwner->IsPlayerTeammate())) {
         if (pownership == pPlayer->GetNPC())
@@ -2027,17 +2005,17 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
             goto owned;
         }
       }
-      if (!result && apTestOwner == TESObjectREFR_pPlayerRefr && pfac) {
+      if (!bretval && apTestOwner == TESObjectREFR_pPlayerRefr && pfac) {
         PlayerCharacter *player = pPlayer;
-        result = player->IsFriendAnOwner(pownership, GetValue());
+        bretval = player->IsFriendAnOwner(pownership, GetValue());
       }
     }
   }
   goto done;
 owned:
-  result = true;
+  bretval = true;
 done:
-  return result;
+  return bretval;
 }
 }   // namespace ns_TESObjectREFR_IsAnOwner
 
@@ -2705,7 +2683,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex) {
+                || (aspObject->m_uiRefCount >> 11) != uiIndex) {
                 ahHandle.m_uiHandle = 0;
                 aspObject = 0;
             }
@@ -2725,7 +2703,7 @@ public:
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             aspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         } else {
             aspObject = 0;
@@ -2754,7 +2732,6 @@ void TESObjectREFR::SetEnableStateParent(BSPointerHandle<TESObjectREFR> ahParent
 // @f4 0x140482090  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3385
 namespace ns_TESObjectREFR_UpdateEnableStateChildrenFlagsRecursive {
 class Actor;
-class MemoryManager;
 class TESObjectREFR;
 
 template <int I, int J> class BSUntypedPointerHandle {
@@ -2767,15 +2744,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer,
-                          unsigned *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned auiAlignment,
-                           bool abAlignmentRequired) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired) throw();
 extern ObjectRefHandleList *ExtraDataList_GetEnableStateChildren(ExtraDataList *self) throw();
 extern bool ExtraDataList_IsEnableStateInverse(const ExtraDataList *self) throw();
 extern void BSSimpleList_RemoveAll(ObjectRefHandleList *self, void *apDeallocateFn,
@@ -2862,9 +2830,7 @@ public:
   char data[0xe8];
   AIProcess() throw();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 
@@ -2880,9 +2846,7 @@ public:
 
 static inline void DeleteNode(ObjectRefHandleList *apNode) {
   BSSimpleList_RemoveAll(apNode, 0, 0);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
+  MemoryManager::Instance().Deallocate(apNode, false);
 }
 
 // src: PC_PDB_2019 0x140482090
@@ -3170,10 +3134,6 @@ struct LOADED_REF_DATA {
   bool GetChildMarkersUpdated() const { return bChildMarkersUpdated; }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer, unsigned *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 extern ObjectRefHandleList *ExtraDataList_GetAttachRefChildren(const ExtraDataList *self) throw();
 extern void BSSimpleList_RemoveAll(ObjectRefHandleList *self, void *apDeallocateFn, void *apArg) throw();
 
@@ -3254,9 +3214,7 @@ public:
 
 static inline void DeleteNode(ObjectRefHandleList *apNode) {
   BSSimpleList_RemoveAll(apNode, 0, 0);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
+  MemoryManager::Instance().Deallocate(apNode, false);
 }
 
 // src: PC_PDB_2019 0x140482bb0
@@ -4439,18 +4397,6 @@ struct BSAutoWriteLock
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
@@ -4477,7 +4423,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_24564d09(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = GetMemoryManager().Allocate(0x20, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);

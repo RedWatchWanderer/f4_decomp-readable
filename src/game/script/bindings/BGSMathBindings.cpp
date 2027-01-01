@@ -42,18 +42,11 @@ float GameScript_st_Math_RadiansToDegrees(void*, void*, void*, float arg1)
 // @f4 0x1413d52a0  game/script/bindings/BGSMathBindings.cpp:176
 namespace ns_GameScript_BindMathToScript {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -481,10 +474,6 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* ap
 }   // namespace ns_BSScript_NativeFunction2_ctor_BGSMathBindings
 
 // @f4 0x1413d6020
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_int_float(void* apArg1, int apArg2)
@@ -492,11 +481,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_int_float(void* apArg1, int 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -505,12 +490,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_int_float(void* apArg1, int 
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings {
 // BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class CombatValueNode
 {
@@ -524,10 +503,7 @@ CombatValueNode* CombatValueNode::BSScript_NativeFunction1_scalar_deleting_dtor_
 {
     BSScript_NF_util_NativeFunctionBase_dtor();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -535,10 +511,6 @@ CombatValueNode* CombatValueNode::BSScript_NativeFunction1_scalar_deleting_dtor_
 
 // @f4 0x1413d60e0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings(void* apArg1, int apArg2)
@@ -546,11 +518,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -610,7 +578,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     local.VarType.uData = oldType;
     local.uiValue = oldValue;
     arRetValue->uiValue = packed;
-    BSScript_Variable_Cleanup((Variable*)&local);
+    BSScript_Variable_Cleanup(&local);
 
     return true;
 }

@@ -59,7 +59,6 @@ void NiObject_LinkObject();
 void NiColorData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c1e5f0  gamebryo/corelibs/nianimation/NiColorData.cpp:137
@@ -68,7 +67,6 @@ void NiObject_RegisterStreamables();
 void NiColorData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c1e600  gamebryo/corelibs/nianimation/NiColorData.cpp:142
@@ -208,8 +206,8 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
     if (*(int64_t *)(self + 0x18) != 0) {
         (*(void (**)(int64_t))(&NiAnimationKey_ms_deletes_18 + (int64_t)*(int *)(self + 0x20) * 8))(*(int64_t *)(self + 0x18));
     }
-    if (!((a1 == (uint8_t *)0x0) || (uiNumKeys == 0))) {
-        w_NVar1.v = *(uint8_t *)(&NiAnimationKey_ms_keysizes_18 + (int)a3);
+    if (!((a1 == nullptr) || (uiNumKeys == 0))) {
+        w_NVar1.v = *(&NiAnimationKey_ms_keysizes_18 + (int)a3);
         *(uint32_t *)(self + 0x10) = uiNumKeys;
         *(uint8_t **)(self + 0x18) = a1;
         *(uint32_t *)(self + 0x20) = a3;
@@ -221,7 +219,6 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
         *(uint32_t *)(self + 0x20) = 0;
     }
     self[0x24] = w_NVar1.v;
-    return;
 }
 
 // @f4 0x141c1e930  gamebryo/corelibs/nianimation/NiColorData.cpp:69
@@ -229,18 +226,16 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    uint64_t pkKeys;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (value1 <= 0) {
+    const uint32_t numKeys = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (numKeys <= 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    pkKeys = value2;
+    uint64_t pkKeys = value2;
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
     const uint64_t value6 = pkKeys;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
-    return;
 }
 
 // @f4 0x141c1e980  gamebryo/corelibs/nianimation/NiColorData.cpp:80
@@ -294,10 +289,9 @@ extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, 
 
 void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiColorData* apArg4)
 {
-    Object* spDeepCopy;
     unsigned int uiNewNumKeys;
     void* pkNewKeys;
-    spDeepCopy = 0;
+    Object* spDeepCopy = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
     NiRefObject* value8 = (NiRefObject*)spDeepCopy;
     if (spDeepCopy != 0)
@@ -306,12 +300,9 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
-        void* value3 = m_pkKeys;
-        int value4 = m_eType;
         pkNewKeys = 0;
         uiNewNumKeys = 0;
-        NiAnimationKey_CopySequence(3, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(3, m_eType, m_pkKeys, m_uiNumKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiColorData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)
@@ -358,7 +349,6 @@ void NiColorData_CreateObject();
 void CreateNS_NiColorData_Create(void)
 {
     NiColorData_CreateObject();
-    return;
 }
 
 // @f4 0x141c1eb00  gamebryo/corelibs/nimain/nismartpointer.h:143

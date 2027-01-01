@@ -166,7 +166,7 @@ void* MovementHandlerAgentStandard_GetAgentType()
 {
     if ((S7_MovementHandlerAgentStandard & 1) == 0)
     {
-        S7_MovementHandlerAgentStandard = S7_MovementHandlerAgentStandard | 1;
+        S7_MovementHandlerAgentStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStandard, "Standard Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentStandard_QClassAgentType_typeString);
     }
@@ -184,7 +184,7 @@ void* MovementHandlerAgentStandard_QClassAgentType()
 {
     if ((S7_MovementHandlerAgentStandard & 1) == 0)
     {
-        S7_MovementHandlerAgentStandard = S7_MovementHandlerAgentStandard | 1;
+        S7_MovementHandlerAgentStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStandard, "Standard Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentStandard_QClassAgentType_typeString);
     }
@@ -1129,12 +1129,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1142,10 +1136,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStandard_Sca
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1153,12 +1144,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStandard_Sca
 
 // @f4 0x142553d80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentStandard {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
@@ -1176,9 +1161,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1186,12 +1169,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x142553dd0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentStandard {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
@@ -1209,9 +1186,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1229,12 +1204,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1242,10 +1211,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentStandard_Scala
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1269,13 +1235,9 @@ struct Object2
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementHandlerAgentStandard_vftable_MovementAgent[];
 extern unsigned char MovementHandlerAgentStandard_vftable_IMovementHandlerAgent[];
 extern unsigned char MovementHandlerAgentStandard_vftable_IMovementTweenerAgent[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* MovementAgent_dtor(void*);
 void* IPipelineStageInterface_dtor(void*);
 
@@ -1290,11 +1252,7 @@ void* MovementHandlerAgentStandard_scalar_deleting_dtor(Object* apArg1, int apAr
     MovementAgent_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1302,28 +1260,19 @@ void* MovementHandlerAgentStandard_scalar_deleting_dtor(Object* apArg1, int apAr
 
 // @f4 0x142553f10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Create {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementHandlerAgentStandard;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementHandlerAgentStandard_ctor(void* memory);  // MovementHandlerAgentStandard's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementHandlerAgentStandard on the
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (memory) {
         return MovementHandlerAgentStandard_ctor(memory);
     }

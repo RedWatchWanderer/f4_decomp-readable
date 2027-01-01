@@ -55,11 +55,6 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct NiTimeController
 {
     virtual void v0();
@@ -90,9 +85,7 @@ void NiObjectNET_LinkObject(NiObjectNET* self, NiStream* kStream)
     {
         if (!self->pExtra)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
             self->pExtra = memory ? NiExtraDataContainer_ctor(memory, uiSize) : 0;
         }
         NiExtraDataContainer_LinkObject(self->pExtra, kStream, uiSize);
@@ -637,10 +630,7 @@ struct NiObjectNET {
 };
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(NiExtraDataContainer* s);
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* p);
 }
 
 void NiObjectNET::RemoveAllExtraData() {
@@ -650,10 +640,7 @@ void NiObjectNET::RemoveAllExtraData() {
             AutoWriteLock guard(&s->lock18);
         }
         BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(s);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(s, false);
+        MemoryManager::Instance().Deallocate(s, false);
         pExtra = 0;
     }
 }
@@ -767,12 +754,11 @@ void NiObjectNET_RemoveAllControllers(NiObjectNET* self)
         return;
     }
     self->m_spControllers.m_pObject = nullptr;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return;
     }
     reinterpret_cast<DispatchInterface141b97d20_1d*>(value1)->DeleteThis();
-    return;
 }
 }   // namespace ns_NiObjectNET_RemoveAllControllers
 
@@ -806,8 +792,7 @@ unsigned char NiObjectNET::InsertExtraData(unsigned __int64 pkExtra)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
-	unsigned __int64 v0;
-	v0 = r1;
+	unsigned __int64 v0 = r1;
 	if (r1)
 	{
 	unsigned __int64 r2 = NiExtraDataContainer_ctor(r1, 1);
@@ -876,7 +861,6 @@ void NiObject_PostLinkObject();
 void NiObjectNET_PostLinkObject(void)
 {
     NiObject_PostLinkObject();
-    return;
 }
 
 // @f4 0x141b97e70  gamebryo/corelibs/nimain/NiObjectNET.cpp:85
@@ -1069,10 +1053,10 @@ BSStringT_141b98000& BSStringT_141b98000::Append(const char* apStr) {
 namespace ns_NiObjectNET_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained-member deleting teardown; target adds pre-cleanup, fixed string lifetime and global object-count decrement.
 struct NiRefObject {virtual void slot0();virtual void DeleteThis();long m_uiRefCount;};inline void Release(NiRefObject* p){if(p && !_InterlockedDecrement(&p->m_uiRefCount))p->DeleteThis();}
-struct BSFixedString {void* pData;~BSFixedString();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern long NiRefObject_ms_uiObjects;extern const unsigned char NiObjectNET_vftable[],NiRefObject_vftable[];
+struct BSFixedString {void* pData;~BSFixedString();};extern long NiRefObject_ms_uiObjects;extern const unsigned char NiObjectNET_vftable[],NiRefObject_vftable[];
 // src: original RTTI NiObjectNET and NiRefObject vtable transitions. Explicit ABI storage prefix.
 struct NiObjectNET {const void* vtable;long m_uiRefCount;unsigned fieldc;BSFixedString m_kName;NiRefObject* m_spControllers;void NiObjectNET_RemoveAllExtraData();NiObjectNET* NiObjectNET_scalar_deleting_dtor(unsigned);};
-NiObjectNET* NiObjectNET::NiObjectNET_scalar_deleting_dtor(unsigned flags){vtable=NiObjectNET_vftable;NiObjectNET_RemoveAllExtraData();Release(m_spControllers);m_kName.~BSFixedString();vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+NiObjectNET* NiObjectNET::NiObjectNET_scalar_deleting_dtor(unsigned flags){vtable=NiObjectNET_vftable;NiObjectNET_RemoveAllExtraData();Release(m_spControllers);m_kName.~BSFixedString();vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_NiObjectNET_scalar_deleting_dtor
 
 // @f4 0x141b98380  gamebryo/corelibs/nimain/NiObjectNET.h:63

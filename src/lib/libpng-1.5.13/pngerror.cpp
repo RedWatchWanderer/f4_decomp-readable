@@ -68,7 +68,7 @@ extern "C" int png_default_warning(const char* msg)
 // @f4 0x14245f8b0
 void png_set_error_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x118) = arg2;
         *reinterpret_cast<uint64_t*>(arg1 + 0x108) = arg3;
         *reinterpret_cast<uint64_t*>(arg1 + 0x110) = arg4;

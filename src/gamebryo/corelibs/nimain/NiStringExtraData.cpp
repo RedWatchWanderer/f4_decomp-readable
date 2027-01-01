@@ -109,7 +109,6 @@ void NiExtraData_LinkObject();
 void NiStringExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141ba9f60  gamebryo/corelibs/nimain/NiStringExtraData.cpp:63
@@ -278,10 +277,6 @@ NiStringExtraData::~NiStringExtraData() throw()
 // @f4 0x141baa1b0
 namespace ns_NiStringExtraData_scalar_deleting_dtor {
 struct LocalMemoryManager;
-extern LocalMemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(LocalMemoryManager* pool, int* initFlag);
-void MemoryManager_Deallocate(LocalMemoryManager* pool, void* block, int flags);
 void BSFixedString_dtor(void** str);       // BSFixedString destructor
 void NiExtraData_dtor(void* extraData); // NiExtraData destructor
 
@@ -302,9 +297,7 @@ NiStringExtraData* NiStringExtraData_ScalarDelete(NiStringExtraData* data, unsig
     BSFixedString_dtor(&data->m_kString);
     NiExtraData_dtor(data);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, 0);
+        MemoryManager::Instance().Deallocate(data, false);
     }
     return data;
 }

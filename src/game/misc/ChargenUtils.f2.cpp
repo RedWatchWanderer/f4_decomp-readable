@@ -157,16 +157,13 @@ typedef uint64_t code_t(...);
 
 float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(NiPoint2* aTriCoord)
 {
-  float f1;
-  float f2;
-
-  f2 = aTriCoord->x;
+  float f2 = aTriCoord->x;
   if (!(0.5 < f2)) {
     f2 = (float)(f2 - aTriCoord->y * 0.25);
   } else {
     f2 = (float)((f2 * 1.5 - aTriCoord->y * 0.25) - 0.25);
   }
-  f1 = 1.0;
+  float f1 = 1.0;
   if ((f2 <= 1.0) && (f1 = 0.0, 0.0 <= f2)) {
     f1 = f2;
   }
@@ -561,7 +558,7 @@ private:
 float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int auiRegionID, unsigned int& aruiActivePresetIndex) const
 {
     aruiActivePresetIndex = 0;
-    float value = 0.0f;
+    float fvalue = 0.0f;
     const void* region = FindRegion(auiRegionID);
     if (region) {
         const FacialMorphPresetArray* presets;
@@ -569,15 +566,15 @@ float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int auiRegionID, unsig
             const unsigned int uipresetCount = presets->size;
             for (unsigned int i = 0; i < uipresetCount; ++i) {
                 const unsigned int sliderID = (*presets)[i].sliderID;
-                value = pTargetNPC->GetMorphSliderValue(sliderID);
-                if (value != 0.0f) {
+                fvalue = pTargetNPC->GetMorphSliderValue(sliderID);
+                if (fvalue != 0.0f) {
                     aruiActivePresetIndex = i;
                     break;
                 }
             }
         }
     }
-    return value;
+    return fvalue;
 }
 }   // namespace ns_BGSChargenUtils_GetFacialMorphPresetValue
 

@@ -120,8 +120,8 @@ QueueSlot* Scaleform_Render_ArrayPaged_operator_index_ContourType(BlockedQueue* 
 // @f4 0x1424765c0  Scaleform/render/render_containers.h:230
 uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType* self, uint64_t i)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->Pages);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((i >> 4) * 8));
+    const uint64_t pages = reinterpret_cast<uint64_t>(self->Pages);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((i >> 4) * 8));
     return value2 + (static_cast<uint64_t>((static_cast<uint32_t>(i) & 15)) * 4);
 }
 
@@ -160,7 +160,6 @@ void Scaleform_Render_GlyphFitter_LineTo();
 void Scaleform_Render_GlyphFitter_AddVertex(void)
 {
     Scaleform_Render_GlyphFitter_LineTo();
-    return;
 }
 
 // @f4 0x142476640  Scaleform/render/render_containers.h:240
@@ -663,15 +662,14 @@ uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(layout::Re
 
 void Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType* self, uint64_t val)
 {
-    const uint64_t value151 = self->Size;
-    const uint64_t value291 = self->NumPages;
-    if (!((value151 >> 4) < value291)) {
-        Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(self, (value151 >> 4));
+    const uint64_t oldSize = self->Size;
+    if (!((oldSize >> 4) < self->NumPages)) {
+        Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(self, (oldSize >> 4));
     }
     const uint32_t value431 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x8);
-    const uint64_t value461 = reinterpret_cast<uint64_t>(self->Pages);
+    const uint64_t pages = reinterpret_cast<uint64_t>(self->Pages);
     const uint32_t value501 = *reinterpret_cast<const uint32_t*>(val);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value461 + ((value151 >> 4) * 8));
+    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(pages + ((oldSize >> 4) * 8));
     *reinterpret_cast<uint32_t*>(value521 + (static_cast<uint64_t>((value431 & 15)) * 4)) = value501;
     self->Size = (self->Size + 1);
 }
@@ -813,7 +811,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -821,7 +819,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++table->NumPages;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_ContourType
@@ -848,7 +846,7 @@ void* LocalReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x10;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
@@ -856,7 +854,7 @@ void* LocalReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x40);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++table->NumPages;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType

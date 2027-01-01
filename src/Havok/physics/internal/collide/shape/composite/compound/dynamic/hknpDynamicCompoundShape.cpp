@@ -23965,8 +23965,8 @@ hknpDynamicCompoundShapeData* hknpDynamicCompoundShapeData_scalar_deleting_dtor(
         {
             value3 = apArg1->ma;
         }
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, value3);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value3);
         value6 = value3;
     }
     return apArg1;
@@ -25777,35 +25777,19 @@ void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompo
 
 // @f4 0x14153d200  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:560
 void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hkArray(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t queryShapeInfo,
-
                   uint64_t targetShape,int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[0xb] = targetShapeFilterData;
-
-  self[1] = value1;
-
+  self[1] = shapeKeyMask;
   self[8] = queryContext;
-
   self[9] = query;
-
   self[10] = queryShapeInfo;
-
   self[0xc] = targetShapeInfo;
-
   self[0xd] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
   self[2] = collector;
-
-  return;
-
 }
 
 // @f4 0x14153d240  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:560
@@ -25876,33 +25860,18 @@ void hknpCompoundShapeInternals_Accessor::hknpCompoundShapeInternals_Accessor_0_
 
 // @f4 0x14153d310  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:671
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
-
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[3] = query;
-
-  self[1] = value1;
-
+  self[1] = shapeKeyMask;
   self[2] = queryContext;
-
   self[6] = targetShapeFilterData;
-
   self[5] = targetShapeInfo;
-
   self[7] = collector;
-
   self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
-  return;
-
 }
 
 // @f4 0x14153d350  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:823
@@ -26212,7 +26181,7 @@ namespace hkcdDynamicTree
 		__forceinline Index getParent() const { return (Index)m_aabb.m_min.getInt16W(); }
 		__forceinline void setParent(Index i) { m_aabb.m_min.setInt24W(i); }
 		__forceinline Index getChild(int i) const { return (reinterpret_cast<const Index*>(&m_aabb.m_max))[6 + i]; }
-		__forceinline void setChild(int i, Index c) { (reinterpret_cast<Index*>(&m_aabb.m_max))[6 + i] = c; }
+		__forceinline void setChild(int i, Index c) { reinterpret_cast<Index*>(&m_aabb.m_max)[6 + i] = c; }
 		__forceinline Index getNext() const { return *reinterpret_cast<const Index*>(this); }
 		__forceinline void setNext(Index i) { *reinterpret_cast<Index*>(this) = i; }
 		__forceinline void getAabb(hkAabb& aabbOut) const { aabbOut.m_max.setXYZ_0(m_aabb.m_max); aabbOut.m_min = m_aabb.m_min; }
@@ -27335,7 +27304,7 @@ namespace hkcdDynamicTree
 		__forceinline Index getParent() const { return (Index)m_aabb.m_min.getInt16W(); }
 		__forceinline void setParent(Index i) { m_aabb.m_min.setInt24W(i); }
 		__forceinline Index getChild(int i) const { return (reinterpret_cast<const Index*>(&m_aabb.m_max))[6 + i]; }
-		__forceinline void setChild(int i, Index c) { (reinterpret_cast<Index*>(&m_aabb.m_max))[6 + i] = c; }
+		__forceinline void setChild(int i, Index c) { reinterpret_cast<Index*>(&m_aabb.m_max)[6 + i] = c; }
 		__forceinline Index getNext() const { return *reinterpret_cast<const Index*>(this); }
 		__forceinline void setNext(Index i) { *reinterpret_cast<Index*>(this) = i; }
 		__forceinline void getAabb(hkAabb& aabbOut) const { aabbOut.m_max.setXYZ_0(m_aabb.m_max); aabbOut.m_min = m_aabb.m_min; }
@@ -27786,43 +27755,23 @@ extern "C" void hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap(hk
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32(uint64_t, uint64_t, uint64_t);
 
 uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(layout::hkcdDynamicTree_DynamicStorage* self,layout::hkResult* res)
-
 {
-
-  uint16_t value1;
-
   int value2;
-
   int *codec;
 
   uint8_t auStackX_8 [8];
-
   if ((short)reinterpret_cast<int64_t*>(self)[2] == 0) {
-
     codec = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(1));
-
     value2 = *codec;
-
     res->m_enum = value2;
-
     if (value2 != 0) {
-
       return 0;
-
     }
-
   }
-
   else {
-
     res->m_enum = 0;
-
   }
-
-  value1 = self->m_firstFree;
-
-  self->m_firstFree = *(uint16_t *)((uint64_t)value1 * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
-
-  return value1;
-
+  uint16_t oldFirstFree = self->m_firstFree;
+  self->m_firstFree = *(uint16_t *)((uint64_t)oldFirstFree * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
+  return oldFirstFree;
 }

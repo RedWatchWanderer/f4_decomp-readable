@@ -93,7 +93,7 @@ void* Scaleform::HeapPT::AllocBitSet2::Alloc(unsigned __int64 bytes, unsigned __
     {
         Scaleform::Heap::HeapSegment* pSegment = node->pSegment;
         char* pData = (char*)pSegment->pData;
-        unsigned char* aligned = (unsigned char*)Scaleform_HeapPT_ListBin_GetAlignedPtr(node, alignSize - 1);
+        unsigned char* aligned = Scaleform_HeapPT_ListBin_GetAlignedPtr(node, alignSize - 1);
         unsigned __int64 shortSize = node->ShortSize;
         unsigned __int64 headBytes = (unsigned __int64)((char*)aligned - (char*)node);
         if (shortSize >= 0x41)
@@ -382,10 +382,9 @@ unsigned int Scaleform::Heap::BitSet2::GetAlignShift(const unsigned long* buf, u
     unsigned __int64 index1 = n + (start - 1);
     unsigned __int64 index2 = start + (n - 2);
     unsigned __int64 index3 = start + (n - 3);
-    unsigned int v3 = (buf[index3 >> 4] >> ((2 * index3) & 0x1E)) & 3;
     unsigned int v2 = (buf[index2 >> 4] >> ((2 * index2) & 0x1E)) & 3;
     unsigned int v1 = buf[index1 >> 4] >> ((2 * index1) & 0x1E);
-    return ((v1 & 2) != 0) | (2 * ((v3 << 2) | v2));
+    return ((v1 & 2) != 0) | (2 * ((((buf[index3 >> 4] >> ((2 * index3) & 0x1E)) & 3) << 2) | v2));
 }
 }   // namespace ns_Scaleform_Heap_BitSet2_GetAlignShift
 

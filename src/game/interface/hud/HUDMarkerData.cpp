@@ -83,11 +83,10 @@ Object* HUDMarkerData_ctor(Object* apThis)
 	apThis->hMarkerTarget = BSUntypedPointerHandle_21_5_hNull;
 	apThis->tMarkerLocation_x = NiPoint3_ZERO;
 	apThis->tMarkerLocation_y = NiPoint3_ZERO_y;
-	float v0 = NiPoint3_ZERO_z;
-	apThis->tMarkerLocation_z = v0;
-	unsigned __int64 v1 = NiPoint2_ZERO;
+	apThis->tMarkerLocation_z = NiPoint3_ZERO_z;
+	unsigned __int64 zero = NiPoint2_ZERO;
 	apThis->eMapMarkerType = 0x5a;
-	apThis->MovieCoords = v1;
+	apThis->MovieCoords = zero;
 	apThis->u18 = 0;
 	apThis->u20 = 0;
 	apThis->u28 = 0;
@@ -453,15 +452,12 @@ extern float fQuestMarkerMinSizeDistance_uValue_str;
 
 float HUDMarkerData_CalculateQuestMarkerDisplayScale(HUDMarkerData* self)
 {
-  float value1;
-  float lerpscale;
-
-  lerpscale = ((self->fMarkerDisplayDistance - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
+  float lerpscale = ((self->fMarkerDisplayDistance - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
           (fQuestMarkerMinPercentSize_uValue_str - fQuestMarkerMaxPercentSize_uValue_str) + fQuestMarkerMaxPercentSize_uValue_str;
   if (fQuestMarkerMaxPercentSize_uValue_str < lerpscale) {
     return fQuestMarkerMaxPercentSize_uValue_str;
   }
-  value1 = fQuestMarkerMinPercentSize_uValue_str;
+  float value1 = fQuestMarkerMinPercentSize_uValue_str;
   if (fQuestMarkerMinPercentSize_uValue_str <= lerpscale) {
     value1 = lerpscale;
   }
@@ -497,7 +493,7 @@ void* nsHUDMarkerData_QCSQuest()
 {
     if ((S3_HUDMarkerData & 1) == 0)
     {
-        S3_HUDMarkerData = S3_HUDMarkerData | 1;
+        S3_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(QuestStr, "Quest");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSQuest_QuestStr);
     }
@@ -517,7 +513,7 @@ void* nsHUDMarkerData_QCSQuestDoor()
 {
     if ((S4_HUDMarkerData & 1) == 0)
     {
-        S4_HUDMarkerData = S4_HUDMarkerData | 1;
+        S4_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(QuestDoorStr, "QuestDoor");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSQuestDoor_QuestDoorStr);
     }
@@ -557,7 +553,7 @@ void* nsHUDMarkerData_QCSEnemy()
 {
     if ((S6_HUDMarkerData & 1) == 0)
     {
-        S6_HUDMarkerData = S6_HUDMarkerData | 1;
+        S6_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(EnemyStr, "Enemy");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSEnemy_EnemyStr);
     }
@@ -577,7 +573,7 @@ void* nsHUDMarkerData_QCSLocation()
 {
     if ((S7_HUDMarkerData & 1) == 0)
     {
-        S7_HUDMarkerData = S7_HUDMarkerData | 1;
+        S7_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LocationStr, "Location");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLocation_LocationStr);
     }
@@ -597,7 +593,7 @@ void* nsHUDMarkerData_QCSEnemyTargeted()
 {
     if ((S8_HUDMarkerData & 1) == 0)
     {
-        S8_HUDMarkerData = S8_HUDMarkerData | 1;
+        S8_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(EnemyTargetedStr, "EnemyTargeted");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSEnemyTargeted_EnemyTargetedStr);
     }
@@ -617,7 +613,7 @@ void* nsHUDMarkerData_QCSFollower()
 {
     if ((S9_HUDMarkerData & 1) == 0)
     {
-        S9_HUDMarkerData = S9_HUDMarkerData | 1;
+        S9_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FollowerStr, "Follower");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFollower_FollowerStr);
     }
@@ -637,7 +633,7 @@ void* nsHUDMarkerData_QCSRecon()
 {
     if ((S10_HUDMarkerData & 1) == 0)
     {
-        S10_HUDMarkerData = S10_HUDMarkerData | 1;
+        S10_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ReconStr, "Recon");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRecon_ReconStr);
     }
@@ -657,7 +653,7 @@ void* nsHUDMarkerData_QCSDirection()
 {
     if ((S11_HUDMarkerData & 1) == 0)
     {
-        S11_HUDMarkerData = S11_HUDMarkerData | 1;
+        S11_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DirectionStr, "Direction");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDirection_DirectionStr);
     }
@@ -677,7 +673,7 @@ void* nsHUDMarkerData_QCSBelowPlayer()
 {
     if ((S12_HUDMarkerData & 1) == 0)
     {
-        S12_HUDMarkerData = S12_HUDMarkerData | 1;
+        S12_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BelowPlayerStr, "BelowPlayer");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBelowPlayer_BelowPlayerStr);
     }
@@ -697,7 +693,7 @@ void* nsHUDMarkerData_QCSLevelWithPlayer()
 {
     if ((S13_HUDMarkerData & 1) == 0)
     {
-        S13_HUDMarkerData = S13_HUDMarkerData | 1;
+        S13_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LevelWithPlayerStr, "LevelWithPlayer");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLevelWithPlayer_LevelWithPlayerStr);
     }
@@ -717,7 +713,7 @@ void* nsHUDMarkerData_QCSAbovePlayer()
 {
     if ((S14_HUDMarkerData & 1) == 0)
     {
-        S14_HUDMarkerData = S14_HUDMarkerData | 1;
+        S14_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(AbovePlayerStr, "AbovePlayer");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSAbovePlayer_AbovePlayerStr);
     }
@@ -737,7 +733,7 @@ void* nsHUDMarkerData_QCSDiscovered()
 {
     if ((S15_HUDMarkerData & 1) == 0)
     {
-        S15_HUDMarkerData = S15_HUDMarkerData | 1;
+        S15_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DiscoveredStr, "Discovered");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDiscovered_DiscoveredStr);
     }
@@ -757,7 +753,7 @@ void* nsHUDMarkerData_QCSUndiscovered()
 {
     if ((S16_HUDMarkerData & 1) == 0)
     {
-        S16_HUDMarkerData = S16_HUDMarkerData | 1;
+        S16_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(UndiscoveredStr, "Undiscovered");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSUndiscovered_UndiscoveredStr);
     }
@@ -777,7 +773,7 @@ void* nsHUDMarkerData_QCSTargeted()
 {
     if ((S17_HUDMarkerData & 1) == 0)
     {
-        S17_HUDMarkerData = S17_HUDMarkerData | 1;
+        S17_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(TargetedStr, "Targeted");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSTargeted_TargetedStr);
     }
@@ -797,7 +793,7 @@ void* nsHUDMarkerData_QCSCaveMarker()
 {
     if ((S18_HUDMarkerData & 1) == 0)
     {
-        S18_HUDMarkerData = S18_HUDMarkerData | 1;
+        S18_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CaveMarkerStr, "CaveMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCaveMarker_CaveMarkerStr);
     }
@@ -817,7 +813,7 @@ void* nsHUDMarkerData_QCSCityMarker()
 {
     if ((S19_HUDMarkerData & 1) == 0)
     {
-        S19_HUDMarkerData = S19_HUDMarkerData | 1;
+        S19_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CityMarkerStr, "CityMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCityMarker_CityMarkerStr);
     }
@@ -837,7 +833,7 @@ void* nsHUDMarkerData_QCSDiamondCityMarker()
 {
     if ((S20_HUDMarkerData & 1) == 0)
     {
-        S20_HUDMarkerData = S20_HUDMarkerData | 1;
+        S20_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DiamondCityMarkerStr, "DiamondCityMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDiamondCityMarker_DiamondCityMarkerStr);
     }
@@ -857,7 +853,7 @@ void* nsHUDMarkerData_QCSEncampmentMarker()
 {
     if ((S21_HUDMarkerData & 1) == 0)
     {
-        S21_HUDMarkerData = S21_HUDMarkerData | 1;
+        S21_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(EncampmentMarkerStr, "EncampmentMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSEncampmentMarker_EncampmentMarkerStr);
     }
@@ -877,7 +873,7 @@ void* nsHUDMarkerData_QCSFactoryMarker()
 {
     if ((S22_HUDMarkerData & 1) == 0)
     {
-        S22_HUDMarkerData = S22_HUDMarkerData | 1;
+        S22_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FactoryMarkerStr, "FactoryMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFactoryMarker_FactoryMarkerStr);
     }
@@ -897,7 +893,7 @@ void* nsHUDMarkerData_QCSMonumentMarker()
 {
     if ((S23_HUDMarkerData & 1) == 0)
     {
-        S23_HUDMarkerData = S23_HUDMarkerData | 1;
+        S23_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(MonumentMarkerStr, "MonumentMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSMonumentMarker_MonumentMarkerStr);
     }
@@ -917,7 +913,7 @@ void* nsHUDMarkerData_QCSMetroMarker()
 {
     if ((S24_HUDMarkerData & 1) == 0)
     {
-        S24_HUDMarkerData = S24_HUDMarkerData | 1;
+        S24_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(MetroMarkerStr, "MetroMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSMetroMarker_MetroMarkerStr);
     }
@@ -957,7 +953,7 @@ void* nsHUDMarkerData_QCSLandmarkMarker()
 {
     if ((S26_HUDMarkerData & 1) == 0)
     {
-        S26_HUDMarkerData = S26_HUDMarkerData | 1;
+        S26_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LandmarkMarkerStr, "LandmarkMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLandmarkMarker_LandmarkMarkerStr);
     }
@@ -977,7 +973,7 @@ void* nsHUDMarkerData_QCSOfficeMarker()
 {
     if ((S27_HUDMarkerData & 1) == 0)
     {
-        S27_HUDMarkerData = S27_HUDMarkerData | 1;
+        S27_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(OfficeMarkerStr, "OfficeMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSOfficeMarker_OfficeMarkerStr);
     }
@@ -997,7 +993,7 @@ void* nsHUDMarkerData_QCSTownRuinsMarker()
 {
     if ((S28_HUDMarkerData & 1) == 0)
     {
-        S28_HUDMarkerData = S28_HUDMarkerData | 1;
+        S28_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(TownRuinsMarkerStr, "TownRuinsMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSTownRuinsMarker_TownRuinsMarkerStr);
     }
@@ -1040,7 +1036,7 @@ void* nsHUDMarkerData_QCSSancHillsMarker()
 {
     if ((S30_HUDMarkerData & 1) == 0)
     {
-        S30_HUDMarkerData = S30_HUDMarkerData | 1;
+        S30_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SancHillsMarkerStr, "SancHillsMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSancHillsMarker_SancHillsMarkerStr);
     }
@@ -1060,7 +1056,7 @@ void* nsHUDMarkerData_QCSSettlementMarker()
 {
     if ((S31_HUDMarkerData & 1) == 0)
     {
-        S31_HUDMarkerData = S31_HUDMarkerData | 1;
+        S31_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SettlementMarkerStr, "SettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSettlementMarker_SettlementMarkerStr);
     }
@@ -1080,7 +1076,7 @@ void* nsHUDMarkerData_QCSSewerMarker()
 {
     if ((S32_HUDMarkerData & 1) == 0)
     {
-        S32_HUDMarkerData = S32_HUDMarkerData | 1;
+        S32_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SewerMarkerStr, "SewerMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSewerMarker_SewerMarkerStr);
     }
@@ -1100,7 +1096,7 @@ void* nsHUDMarkerData_QCSVaultMarker()
 {
     if ((S33_HUDMarkerData & 1) == 0)
     {
-        S33_HUDMarkerData = S33_HUDMarkerData | 1;
+        S33_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(VaultMarkerStr, "VaultMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSVaultMarker_VaultMarkerStr);
     }
@@ -1120,7 +1116,7 @@ void* nsHUDMarkerData_QCSAirfieldMarker()
 {
     if ((S34_HUDMarkerData & 1) == 0)
     {
-        S34_HUDMarkerData = S34_HUDMarkerData | 1;
+        S34_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(AirfieldMarkerStr, "AirfieldMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSAirfieldMarker_AirfieldMarkerStr);
     }
@@ -1160,7 +1156,7 @@ void* nsHUDMarkerData_QCSCamperMarker()
 {
     if ((S36_HUDMarkerData & 1) == 0)
     {
-        S36_HUDMarkerData = S36_HUDMarkerData | 1;
+        S36_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CamperMarkerStr, "CamperMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCamperMarker_CamperMarkerStr);
     }
@@ -1180,7 +1176,7 @@ void* nsHUDMarkerData_QCSCarMarker()
 {
     if ((S37_HUDMarkerData & 1) == 0)
     {
-        S37_HUDMarkerData = S37_HUDMarkerData | 1;
+        S37_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CarMarkerStr, "CarMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCarMarker_CarMarkerStr);
     }
@@ -1200,7 +1196,7 @@ void* nsHUDMarkerData_QCSChurchMarker()
 {
     if ((S38_HUDMarkerData & 1) == 0)
     {
-        S38_HUDMarkerData = S38_HUDMarkerData | 1;
+        S38_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ChurchMarkerStr, "ChurchMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSChurchMarker_ChurchMarkerStr);
     }
@@ -1220,7 +1216,7 @@ void* nsHUDMarkerData_QCSCountryClubMarker()
 {
     if ((S39_HUDMarkerData & 1) == 0)
     {
-        S39_HUDMarkerData = S39_HUDMarkerData | 1;
+        S39_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CountryClubMarkerStr, "CountryClubMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCountryClubMarker_CountryClubMarkerStr);
     }
@@ -1240,7 +1236,7 @@ void* nsHUDMarkerData_QCSCustomHouseMarker()
 {
     if ((S40_HUDMarkerData & 1) == 0)
     {
-        S40_HUDMarkerData = S40_HUDMarkerData | 1;
+        S40_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CustomHouseMarkerStr, "CustomHouseMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCustomHouseMarker_CustomHouseMarkerStr);
     }
@@ -1260,7 +1256,7 @@ void* nsHUDMarkerData_QCSDriveInMarker()
 {
     if ((S41_HUDMarkerData & 1) == 0)
     {
-        S41_HUDMarkerData = S41_HUDMarkerData | 1;
+        S41_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DriveInMarkerStr, "DriveInMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDriveInMarker_DriveInMarkerStr);
     }
@@ -1280,7 +1276,7 @@ void* nsHUDMarkerData_QCSElevatedHighwayMarker()
 {
     if ((S42_HUDMarkerData & 1) == 0)
     {
-        S42_HUDMarkerData = S42_HUDMarkerData | 1;
+        S42_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ElevatedHighwayMarkerStr, "ElevatedHighwayMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSElevatedHighwayMarker_ElevatedHighwayMarkerStr);
     }
@@ -1300,7 +1296,7 @@ void* nsHUDMarkerData_QCSFaneuilHallMarker()
 {
     if ((S43_HUDMarkerData & 1) == 0)
     {
-        S43_HUDMarkerData = S43_HUDMarkerData | 1;
+        S43_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FaneuilHallMarkerStr, "FaneuilHallMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFaneuilHallMarker_FaneuilHallMarkerStr);
     }
@@ -1320,7 +1316,7 @@ void* nsHUDMarkerData_QCSFarmMarker()
 {
     if ((S44_HUDMarkerData & 1) == 0)
     {
-        S44_HUDMarkerData = S44_HUDMarkerData | 1;
+        S44_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FarmMarkerStr, "FarmMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFarmMarker_FarmMarkerStr);
     }
@@ -1340,7 +1336,7 @@ void* nsHUDMarkerData_QCSFillingStationMarker()
 {
     if ((S45_HUDMarkerData & 1) == 0)
     {
-        S45_HUDMarkerData = S45_HUDMarkerData | 1;
+        S45_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FillingStationMarkerStr, "FillingStationMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFillingStationMarker_FillingStationMarkerStr);
     }
@@ -1360,7 +1356,7 @@ void* nsHUDMarkerData_QCSForestedMarker()
 {
     if ((S46_HUDMarkerData & 1) == 0)
     {
-        S46_HUDMarkerData = S46_HUDMarkerData | 1;
+        S46_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ForestedMarkerStr, "ForestedMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSForestedMarker_ForestedMarkerStr);
     }
@@ -1380,7 +1376,7 @@ void* nsHUDMarkerData_QCSGoodneighborMarker()
 {
     if ((S47_HUDMarkerData & 1) == 0)
     {
-        S47_HUDMarkerData = S47_HUDMarkerData | 1;
+        S47_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(GoodneighborMarkerStr, "GoodneighborMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSGoodneighborMarker_GoodneighborMarkerStr);
     }
@@ -1423,7 +1419,7 @@ void* nsHUDMarkerData_QCSHospitalMarker()
 {
     if ((S49_HUDMarkerData & 1) == 0)
     {
-        S49_HUDMarkerData = S49_HUDMarkerData | 1;
+        S49_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(HospitalMarkerStr, "HospitalMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSHospitalMarker_HospitalMarkerStr);
     }
@@ -1443,7 +1439,7 @@ void* nsHUDMarkerData_QCSIndustrialDomeMarker()
 {
     if ((S50_HUDMarkerData & 1) == 0)
     {
-        S50_HUDMarkerData = S50_HUDMarkerData | 1;
+        S50_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(IndustrialDomeMarkerStr, "IndustrialDomeMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSIndustrialDomeMarker_IndustrialDomeMarkerStr);
     }
@@ -1463,7 +1459,7 @@ void* nsHUDMarkerData_QCSIndustrialStacksMarker()
 {
     if ((S51_HUDMarkerData & 1) == 0)
     {
-        S51_HUDMarkerData = S51_HUDMarkerData | 1;
+        S51_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(IndustrialStacksMarkerStr, "IndustrialStacksMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSIndustrialStacksMarker_IndustrialStacksMarkerStr);
     }
@@ -1483,7 +1479,7 @@ void* nsHUDMarkerData_QCSInstituteMarker()
 {
     if ((S52_HUDMarkerData & 1) == 0)
     {
-        S52_HUDMarkerData = S52_HUDMarkerData | 1;
+        S52_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(InstituteMarkerStr, "InstituteMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSInstituteMarker_InstituteMarkerStr);
     }
@@ -1503,7 +1499,7 @@ void* nsHUDMarkerData_QCSIrishPrideMarker()
 {
     if ((S53_HUDMarkerData & 1) == 0)
     {
-        S53_HUDMarkerData = S53_HUDMarkerData | 1;
+        S53_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(IrishPrideMarkerStr, "IrishPrideMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSIrishPrideMarker_IrishPrideMarkerStr);
     }
@@ -1523,7 +1519,7 @@ void* nsHUDMarkerData_QCSJunkyardMarker()
 {
     if ((S54_HUDMarkerData & 1) == 0)
     {
-        S54_HUDMarkerData = S54_HUDMarkerData | 1;
+        S54_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(JunkyardMarkerStr, "JunkyardMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSJunkyardMarker_JunkyardMarkerStr);
     }
@@ -1543,7 +1539,7 @@ void* nsHUDMarkerData_QCSObservatoryMarker()
 {
     if ((S55_HUDMarkerData & 1) == 0)
     {
-        S55_HUDMarkerData = S55_HUDMarkerData | 1;
+        S55_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ObservatoryMarkerStr, "ObservatoryMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSObservatoryMarker_ObservatoryMarkerStr);
     }
@@ -1563,7 +1559,7 @@ void* nsHUDMarkerData_QCSMechanistMarker()
 {
     if ((S56_HUDMarkerData & 1) == 0)
     {
-        S56_HUDMarkerData = S56_HUDMarkerData | 1;
+        S56_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(MechanistMarkerStr, "MechanistMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSMechanistMarker_MechanistMarkerStr);
     }
@@ -1583,7 +1579,7 @@ void* nsHUDMarkerData_QCSRaiderSettlementMarker()
 {
     if ((S57_HUDMarkerData & 1) == 0)
     {
-        S57_HUDMarkerData = S57_HUDMarkerData | 1;
+        S57_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RaiderSettlementMarkerStr, "RaiderSettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRaiderSettlementMarker_RaiderSettlementMarkerStr);
     }
@@ -1603,7 +1599,7 @@ void* nsHUDMarkerData_QCSVassalSettlementMarker()
 {
     if ((S58_HUDMarkerData & 1) == 0)
     {
-        S58_HUDMarkerData = S58_HUDMarkerData | 1;
+        S58_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(VassalSettlementMarkerStr, "VassalSettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSVassalSettlementMarker_VassalSettlementMarkerStr);
     }
@@ -1623,7 +1619,7 @@ void* nsHUDMarkerData_QCSPotentialVassalSettlementMarker()
 {
     if ((S59_HUDMarkerData & 1) == 0)
     {
-        S59_HUDMarkerData = S59_HUDMarkerData | 1;
+        S59_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PotentialVassalSettlementMarkerStr, "PotentialVassalSettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPotentialVassalSettlementMarker_PotentialVassalSettlementMarkerStr);
     }
@@ -1643,7 +1639,7 @@ void* nsHUDMarkerData_QCSPierMarker()
 {
     if ((S60_HUDMarkerData & 1) == 0)
     {
-        S60_HUDMarkerData = S60_HUDMarkerData | 1;
+        S60_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PierMarkerStr, "PierMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPierMarker_PierMarkerStr);
     }
@@ -1663,7 +1659,7 @@ void* nsHUDMarkerData_QCSPondLakeMarker()
 {
     if ((S61_HUDMarkerData & 1) == 0)
     {
-        S61_HUDMarkerData = S61_HUDMarkerData | 1;
+        S61_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PondLakeMarkerStr, "PondLakeMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPondLakeMarker_PondLakeMarkerStr);
     }
@@ -1707,7 +1703,7 @@ void* nsHUDMarkerData_QCSRadioactiveAreaMarker()
 {
     if ((S63_HUDMarkerData & 1) == 0)
     {
-        S63_HUDMarkerData = S63_HUDMarkerData | 1;
+        S63_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RadioactiveAreaMarkerStr, "RadioactiveAreaMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRadioactiveAreaMarker_RadioactiveAreaMarkerStr);
     }
@@ -1727,7 +1723,7 @@ void* nsHUDMarkerData_QCSRadioTowerMarker()
 {
     if ((S64_HUDMarkerData & 1) == 0)
     {
-        S64_HUDMarkerData = S64_HUDMarkerData | 1;
+        S64_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RadioTowerMarkerStr, "RadioTowerMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRadioTowerMarker_RadioTowerMarkerStr);
     }
@@ -1747,7 +1743,7 @@ void* nsHUDMarkerData_QCSSalemMarker()
 {
     if ((S65_HUDMarkerData & 1) == 0)
     {
-        S65_HUDMarkerData = S65_HUDMarkerData | 1;
+        S65_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SalemMarkerStr, "SalemMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSalemMarker_SalemMarkerStr);
     }
@@ -1767,7 +1763,7 @@ void* nsHUDMarkerData_QCSSchoolMarker()
 {
     if ((S66_HUDMarkerData & 1) == 0)
     {
-        S66_HUDMarkerData = S66_HUDMarkerData | 1;
+        S66_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SchoolMarkerStr, "SchoolMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSchoolMarker_SchoolMarkerStr);
     }
@@ -1787,7 +1783,7 @@ void* nsHUDMarkerData_QCSShipwreckMarker()
 {
     if ((S67_HUDMarkerData & 1) == 0)
     {
-        S67_HUDMarkerData = S67_HUDMarkerData | 1;
+        S67_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ShipwreckMarkerStr, "ShipwreckMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSShipwreckMarker_ShipwreckMarkerStr);
     }
@@ -1807,7 +1803,7 @@ void* nsHUDMarkerData_QCSSubmarineMarker()
 {
     if ((S68_HUDMarkerData & 1) == 0)
     {
-        S68_HUDMarkerData = S68_HUDMarkerData | 1;
+        S68_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SubmarineMarkerStr, "SubmarineMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSubmarineMarker_SubmarineMarkerStr);
     }
@@ -1852,7 +1848,7 @@ void* nsHUDMarkerData_QCSSynthHeadMarker()
 {
     if ((S70_HUDMarkerData & 1) == 0)
     {
-        S70_HUDMarkerData = S70_HUDMarkerData | 1;
+        S70_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SynthHeadMarkerStr, "SynthHeadMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSynthHeadMarker_SynthHeadMarkerStr);
     }
@@ -1872,7 +1868,7 @@ void* nsHUDMarkerData_QCSTownMarker()
 {
     if ((S71_HUDMarkerData & 1) == 0)
     {
-        S71_HUDMarkerData = S71_HUDMarkerData | 1;
+        S71_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(TownMarkerStr, "TownMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSTownMarker_TownMarkerStr);
     }
@@ -1892,7 +1888,7 @@ void* nsHUDMarkerData_QCSBoSMarker()
 {
     if ((S72_HUDMarkerData & 1) == 0)
     {
-        S72_HUDMarkerData = S72_HUDMarkerData | 1;
+        S72_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BoSMarkerStr, "BoSMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr);
     }
@@ -1912,7 +1908,7 @@ void* nsHUDMarkerData_QCSBrownstoneMarker()
 {
     if ((S73_HUDMarkerData & 1) == 0)
     {
-        S73_HUDMarkerData = S73_HUDMarkerData | 1;
+        S73_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BrownstoneMarkerStr, "BrownstoneMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBrownstoneMarker_BrownstoneMarkerStr);
     }
@@ -1931,7 +1927,7 @@ void* nsHUDMarkerData_QCSBunkerMarker()
 {
     if ((S74_HUDMarkerData & 1) == 0)
     {
-        S74_HUDMarkerData = S74_HUDMarkerData | 1;
+        S74_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BunkerMarkerStr, "BunkerMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBunkerMarker_BunkerMarkerStr);
     }
@@ -1950,7 +1946,7 @@ void* nsHUDMarkerData_QCSCastleMarker()
 {
     if ((S75_HUDMarkerData & 1) == 0)
     {
-        S75_HUDMarkerData = S75_HUDMarkerData | 1;
+        S75_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CastleMarkerStr, "CastleMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCastleMarker_CastleMarkerStr);
     }
@@ -1970,7 +1966,7 @@ void* nsHUDMarkerData_QCSSkyscraperMarker()
 {
     if ((S76_HUDMarkerData & 1) == 0)
     {
-        S76_HUDMarkerData = S76_HUDMarkerData | 1;
+        S76_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SkyscraperMarkerStr, "SkyscraperMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSkyscraperMarker_SkyscraperMarkerStr);
     }
@@ -1990,7 +1986,7 @@ void* nsHUDMarkerData_QCSLibertaliaMarker()
 {
     if ((S77_HUDMarkerData & 1) == 0)
     {
-        S77_HUDMarkerData = S77_HUDMarkerData | 1;
+        S77_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LibertaliaMarkerStr, "LibertaliaMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLibertaliaMarker_LibertaliaMarkerStr);
     }
@@ -2032,7 +2028,7 @@ void* nsHUDMarkerData_QCSPoliceStationMarker()
 {
     if ((S80_HUDMarkerData & 1) == 0)
     {
-        S80_HUDMarkerData = S80_HUDMarkerData | 1;
+        S80_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PoliceStationMarkerStr, "PoliceStationMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPoliceStationMarker_PoliceStationMarkerStr);
     }
@@ -2052,7 +2048,7 @@ void* nsHUDMarkerData_QCSPrydwenMarker()
 {
     if ((S81_HUDMarkerData & 1) == 0)
     {
-        S81_HUDMarkerData = S81_HUDMarkerData | 1;
+        S81_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PrydwenMarkerStr, "PrydwenMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPrydwenMarker_PrydwenMarkerStr);
     }
@@ -2072,7 +2068,7 @@ void* nsHUDMarkerData_QCSRailroadFactionMarker()
 {
     if ((S82_HUDMarkerData & 1) == 0)
     {
-        S82_HUDMarkerData = S82_HUDMarkerData | 1;
+        S82_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RailroadFactionMarkerStr, "RailroadFactionMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRailroadFactionMarker_RailroadFactionMarkerStr);
     }
@@ -2092,7 +2088,7 @@ void* nsHUDMarkerData_QCSRailroadMarker()
 {
     if ((S83_HUDMarkerData & 1) == 0)
     {
-        S83_HUDMarkerData = S83_HUDMarkerData | 1;
+        S83_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RailroadMarkerStr, "RailroadMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRailroadMarker_RailroadMarkerStr);
     }
@@ -2112,7 +2108,7 @@ void* nsHUDMarkerData_QCSSatelliteMarker()
 {
     if ((S84_HUDMarkerData & 1) == 0)
     {
-        S84_HUDMarkerData = S84_HUDMarkerData | 1;
+        S84_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SatelliteMarkerStr, "SatelliteMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSatelliteMarker_SatelliteMarkerStr);
     }
@@ -2132,7 +2128,7 @@ void* nsHUDMarkerData_QCSSentinelMarker()
 {
     if ((S85_HUDMarkerData & 1) == 0)
     {
-        S85_HUDMarkerData = S85_HUDMarkerData | 1;
+        S85_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SentinelMarkerStr, "SentinelMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSentinelMarker_SentinelMarkerStr);
     }
@@ -2152,7 +2148,7 @@ void* nsHUDMarkerData_QCSUSSConstitutionMarker()
 {
     if ((S86_HUDMarkerData & 1) == 0)
     {
-        S86_HUDMarkerData = S86_HUDMarkerData | 1;
+        S86_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(USSConstitutionMarkerStr, "USSConstitutionMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSUSSConstitutionMarker_USSConstitutionMarkerStr);
     }
@@ -2172,7 +2168,7 @@ void* nsHUDMarkerData_QCSDoorMarker()
 {
     if ((S87_HUDMarkerData & 1) == 0)
     {
-        S87_HUDMarkerData = S87_HUDMarkerData | 1;
+        S87_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DoorMarkerStr, "DoorMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDoorMarker_DoorMarkerStr);
     }
@@ -2192,7 +2188,7 @@ void* nsHUDMarkerData_QCSQuestMarker()
 {
     if ((S88_HUDMarkerData & 1) == 0)
     {
-        S88_HUDMarkerData = S88_HUDMarkerData | 1;
+        S88_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(QuestMarkerStr, "QuestMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSQuestMarker_QuestMarkerStr);
     }
@@ -2212,7 +2208,7 @@ void* nsHUDMarkerData_QCSPlayerSetMarker()
 {
     if ((S89_HUDMarkerData & 1) == 0)
     {
-        S89_HUDMarkerData = S89_HUDMarkerData | 1;
+        S89_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PlayerSetMarkerStr, "PlayerSetMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPlayerSetMarker_PlayerSetMarkerStr);
     }
@@ -2232,7 +2228,7 @@ void* nsHUDMarkerData_QCSPlayerLocMarker()
 {
     if ((S90_HUDMarkerData & 1) == 0)
     {
-        S90_HUDMarkerData = S90_HUDMarkerData | 1;
+        S90_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PlayerLocMarkerStr, "PlayerLocMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPlayerLocMarker_PlayerLocMarkerStr);
     }
@@ -2252,7 +2248,7 @@ void* nsHUDMarkerData_QCSPowerArmorLocMarker()
 {
     if ((S91_HUDMarkerData & 1) == 0)
     {
-        S91_HUDMarkerData = S91_HUDMarkerData | 1;
+        S91_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PowerArmorLocMarkerStr, "PowerArmorLocMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr);
     }
@@ -2272,7 +2268,7 @@ void* nsHUDMarkerData_QCSDogmeatMarker()
 {
     if ((S92_HUDMarkerData & 1) == 0)
     {
-        S92_HUDMarkerData = S92_HUDMarkerData | 1;
+        S92_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DogmeatMarkerStr, "DogmeatMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDogmeatMarker_DogmeatMarkerStr);
     }
@@ -2314,7 +2310,7 @@ void* nsHUDMarkerData_QCSBottlingPlantMarker()
 {
     if ((S94 & 1) == 0)
     {
-        S94 = S94 | 1;
+        S94 |= 1;
         BSFixedStringCS_ctor_char(BottlingPlantMarkerStr, "BottlingPlantMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr);
     }
@@ -2334,7 +2330,7 @@ void* nsHUDMarkerData_QCSGalacticMarker()
 {
     if ((S95 & 1) == 0)
     {
-        S95 = S95 | 1;
+        S95 |= 1;
         BSFixedStringCS_ctor_char(GalacticMarkerStr, "GalacticMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr);
     }
@@ -2354,7 +2350,7 @@ void* nsHUDMarkerData_QCSHubMarker()
 {
     if ((S96 & 1) == 0)
     {
-        S96 = S96 | 1;
+        S96 |= 1;
         BSFixedStringCS_ctor_char(HubMarkerStr, "HubMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr);
     }
@@ -2423,7 +2419,7 @@ void* nsHUDMarkerData_QCSRidesMarker()
 {
     if ((S99 & 1) == 0)
     {
-        S99 = S99 | 1;
+        S99 |= 1;
         BSFixedStringCS_ctor_char(RidesMarkerStr, "RidesMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr);
     }
@@ -2443,7 +2439,7 @@ void* nsHUDMarkerData_QCSSafariMarker()
 {
     if ((S100_HUDMarkerData & 1) == 0)
     {
-        S100_HUDMarkerData = S100_HUDMarkerData | 1;
+        S100_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SafariMarkerStr, "SafariMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSafariMarker_SafariMarkerStr);
     }
@@ -2463,7 +2459,7 @@ void* nsHUDMarkerData_QCSWildWestMarker()
 {
     if ((S101_HUDMarkerData & 1) == 0)
     {
-        S101_HUDMarkerData = S101_HUDMarkerData | 1;
+        S101_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(WildWestMarkerStr, "WildWestMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSWildWestMarker_WildWestMarkerStr);
     }
@@ -2483,7 +2479,7 @@ void* nsHUDMarkerData_QCSPOIMarker()
 {
     if ((S102 & 1) == 0)
     {
-        S102 = S102 | 1;
+        S102 |= 1;
         BSFixedStringCS_ctor_char(POIMarkerStr, "POIMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr);
     }
@@ -2525,7 +2521,7 @@ void* nsHUDMarkerData_QCSPackMarker()
 {
     if ((S104 & 1) == 0)
     {
-        S104 = S104 | 1;
+        S104 |= 1;
         BSFixedStringCS_ctor_char(PackMarkerStr, "PackMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr);
     }
@@ -2545,7 +2541,7 @@ void* nsHUDMarkerData_QCSOperatorsMarker()
 {
     if ((S105 & 1) == 0)
     {
-        S105 = S105 | 1;
+        S105 |= 1;
         BSFixedStringCS_ctor_char(OperatorsMarkerStr, "OperatorsMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr);
     }

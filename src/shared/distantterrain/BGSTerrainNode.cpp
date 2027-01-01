@@ -250,17 +250,16 @@ void BGSTerrainNode_StartFadeRecurse(uint8_t*, int32_t);
 
 void BGSTerrainNode_StartFadeRecurse(uint8_t* self, int32_t aeFadeState)
 {
-    uint32_t i;
     BGSTerrainNode_StartFade(self, aeFadeState);
-    i = 0;
+    uint32_t i = 0;
     do {
-        if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
-            if ((((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+        if (*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0) {
+            if (((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0) {
                 BGSTerrainNode_StartFadeRecurse((uint8_t*)((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeFadeState);
             }
         }
         i = (i + 1);
-    } while (((int32_t)i < 4));
+    } while ((int32_t)i < 4);
 }
 
 // @f4 0x1407c5c20  shared/distantterrain/BGSTerrainNode.cpp:694
@@ -400,27 +399,26 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t*, int32_t);
 
 void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
 {
-    uint32_t i;
-    if (((uint8_t)(*(uint8_t*)(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if ((uint8_t)(*(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0) {
         BGSTerrainNode_UnloadData(self, aeDataToUnload);
     }
-    if (((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x2) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x2) != (uint8_t)0x0) {
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffffe3fu);
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x20);
     }
-    if (((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x4) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x4) != (uint8_t)0x0) {
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffff3ffu);
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x200);
     }
-    i = 0;
+    uint32_t i = 0;
     do {
-        if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
-            if ((((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+        if (*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0) {
+            if (((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0) {
                 BGSTerrainNode_UnloadDataRecurse((uint8_t*)((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeDataToUnload);
             }
         }
         i = (i + 1);
-    } while (((int32_t)i < 4));
+    } while ((int32_t)i < 4);
 }
 
 // @f4 0x1407c5fa0  shared/distantterrain/BGSTerrainNode.cpp:997
@@ -750,13 +748,13 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
     corner.x -= halfWidth;
     corner.y -= halfWidth;
 
-    float dx = 0.0f;
+    float distx = 0.0f;
     if (aPt.x > corner.x) {
         corner.x += afWidth;
         if (aPt.x > corner.x)
-            dx = aPt.x - corner.x;
+            distx = aPt.x - corner.x;
     } else {
-        dx = corner.x - aPt.x;
+        distx = corner.x - aPt.x;
     }
 
     float disty = 0.0f;
@@ -768,7 +766,7 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
         disty = corner.y - aPt.y;
     }
 
-    return disty * disty + dx * dx;
+    return disty * disty + distx * distx;
 }
 
 // @f4 0x1407c6900  shared/distantterrain/BGSTerrainNode.cpp:1507
@@ -1470,23 +1468,23 @@ extern "C" uint32_t BGSTerrainNode_Settings_uGridsToLoad;
 // them and copying the remaining settings.
 void BGSTerrainNode_RefreshSettings()
 {
-    float a = fBlockLevel0Distance_uValue_str;
-    float b = fBlockLevel1Distance_uValue_str;
-    float c = fBlockLevel2Distance_uValue_str;
+    float level0Distance = fBlockLevel0Distance_uValue_str;
+    float level1Distance = fBlockLevel1Distance_uValue_str;
+    float level2Distance = fBlockLevel2Distance_uValue_str;
 
     BGSTerrainNode_Settings_uLockedTerrainLOD = uLockedTerrainLOD_uValue_str;
     BGSTerrainNode_Settings_uLockedObjectMapLOD = uLockedObjectMapLOD_uValue_str;
 
-    BGSTerrainNode_Settings = a * a;
-    BGSTerrainNode_Settings_fBlockLevel1DistanceSq = b * b;
+    BGSTerrainNode_Settings = level0Distance * level0Distance;
+    BGSTerrainNode_Settings_fBlockLevel1DistanceSq = level1Distance * level1Distance;
     BGSTerrainNode_Settings_uGridsToLoad = uGridsToLoad_uValue_str;
-    BGSTerrainNode_Settings_fBlockLevel2DistanceSq = c * c;
+    BGSTerrainNode_Settings_fBlockLevel2DistanceSq = level2Distance * level2Distance;
 
-    float d = fBlockMaximumDistance_uValue_str;
-    BGSTerrainNode_Settings_fBlockMaximumDistanceSq = d * d;
+    float blockMaximumDistance = fBlockMaximumDistance_uValue_str;
+    BGSTerrainNode_Settings_fBlockMaximumDistanceSq = blockMaximumDistance * blockMaximumDistance;
 
-    float e = fTreeLoadDistance_uValue_str;
-    BGSTerrainNode_Settings_fTreeLoadDistanceSq = e * e;
+    float treeLoadDistance = fTreeLoadDistance_uValue_str;
+    BGSTerrainNode_Settings_fTreeLoadDistanceSq = treeLoadDistance * treeLoadDistance;
 
     BGSTerrainNode_Settings_fSplitDistanceMult = fSplitDistanceMult_uValue_str;
 }
@@ -1536,11 +1534,11 @@ void BGSTerrainNode_CreateChildren(Grid* self, uint32_t size)
 
     self->pChildren = BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, self->sBaseCellY, inewLevel);
 
-    cell = cell + 1;
+    ++cell;
     if (cell)
         BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, highEnd, inewLevel);
 
-    cell = cell + 1;
+    ++cell;
     if (cell)
         BGSTerrainNode_ctor(cell, self->pManager, self, lowEnd, self->sBaseCellY, inewLevel);
 

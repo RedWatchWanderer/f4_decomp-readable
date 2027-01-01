@@ -74,10 +74,6 @@ NiObject* BSMultiBound::CreateClone(NiCloningProcess& arCloneData)
 
 // @f4 0x141caa7e0  bsmain/BSMultiBound.cpp:158
 namespace ns_BSMultiBound_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class MultiBoundBase_NiObject_ctor {
 public:
     MultiBoundBase_NiObject_ctor() throw();
@@ -115,9 +111,7 @@ public:
 
 BSMultiBound* BSMultiBound_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
     if (memory)
         return new (memory) BSMultiBound;
     return 0;

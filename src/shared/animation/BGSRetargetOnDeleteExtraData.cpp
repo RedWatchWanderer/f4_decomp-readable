@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "fields/BGSRetargetOnDeleteExtraData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "MemoryManager.h"
 
 // @f4 0x1400371b0  shared/animation/BGSRetargetOnDeleteExtraData.cpp:17
 namespace ns_BGSRetargetOnDeleteExtraData_ctor {
@@ -171,20 +172,13 @@ public:
     void* BGSRetargetOnDeleteExtraData_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSRetargetOnDeleteExtraData_dtor(void* object);
 
 void* BGSRetargetOnDeleteExtraData::BGSRetargetOnDeleteExtraData_scalar_deleting_dtor(unsigned int flags)
 {
     BGSRetargetOnDeleteExtraData_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

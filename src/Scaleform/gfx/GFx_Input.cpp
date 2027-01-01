@@ -864,12 +864,11 @@ void ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Alloca
 // @f4 0x14220b520  Scaleform/gfx/GFx_Input.cpp:33
 void Scaleform_GFx_MouseState_ResetState(int64_t self)
 {
-  *(uint8_t *)(self + 0x4c) = *(uint8_t *)(self + 0x4c) & 0xe0;
+  *(uint8_t *)(self + 0x4c) &= 0xe0;
   *(uint32_t *)(self + 0x40) = 0xffffffff;
   *(uint64_t *)(self + 0x44) = 0;
   *(uint64_t *)(self + 0x30) = 0;
   *(uint64_t *)(self + 0x38) = 0;
-  return;
 }
 
 // @f4 0x14220b540  Scaleform/kernel/sf_array.h:458
@@ -1910,8 +1909,8 @@ void MouseState::UpdateState(const InputEventsQueue::QueueEntry& qe)
         WheelDelta = qe.GetMouseEntry().WheelScrollDelta;
     else
         WheelDelta = 0;
-    if (((int)qe.GetMouseEntry().GetPosition().x != (int)LastPosition.x ||
-        (int)qe.GetMouseEntry().GetPosition().y != (int)LastPosition.y))
+    if ((int)qe.GetMouseEntry().GetPosition().x != (int)LastPosition.x ||
+        (int)qe.GetMouseEntry().GetPosition().y != (int)LastPosition.y)
         MouseMoved = true;
     else
         MouseMoved = false;

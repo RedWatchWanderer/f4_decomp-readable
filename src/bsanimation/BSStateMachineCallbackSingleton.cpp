@@ -215,12 +215,8 @@ struct BSStateMachineCallbackSingleton
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IStateMachineCallbackSingleton_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSStateMachineCallbackSingleton_scalar_deleting_dtor(BSStateMachineCallbackSingleton* apArg1, unsigned char apArg2)
 {
@@ -228,11 +224,7 @@ void* BSStateMachineCallbackSingleton_scalar_deleting_dtor(BSStateMachineCallbac
     apArg1->m0 = IStateMachineCallbackSingleton_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -240,11 +232,6 @@ void* BSStateMachineCallbackSingleton_scalar_deleting_dtor(BSStateMachineCallbac
 
 // @f4 0x141710740
 namespace ns_IStateMachineCallbackSingleton_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIStateMachineCallbackSingleton@@)
 class IStateMachineCallbackSingleton {
 public:
@@ -257,10 +244,7 @@ void* ScalarDeletingDestructor(IStateMachineCallbackSingleton* object, unsigned 
 {
     object->IStateMachineCallbackSingleton::~IStateMachineCallbackSingleton();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

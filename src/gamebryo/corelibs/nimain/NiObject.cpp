@@ -74,10 +74,9 @@ void BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256(BSTSca
 
 void NiObject_CopyMembers(NiObject* apArg1, NiObject* pDest, NiCloningProcess& apArg3)
 {
-    void* tmp;
     uint32_t tmp2;
     char tmp3;
-    tmp = apArg1;
+    void* tmp = apArg1;
     BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg3.m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, apArg1, 0);
     int value2 = tmp2;
@@ -529,9 +528,8 @@ struct vc0 {
 
 void NiObject_GetStreamableRTTI(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->GetRTTI();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->GetRTTI();
 }
 
 // @f4 0x141b94ea0  gamebryo/corelibs/nimain/NiObject.cpp:107
@@ -1151,9 +1149,9 @@ BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* BSTScatterTableKernel::GetNewEnt
 {
     BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1189,9 +1187,9 @@ BSTScatterTableEntry_NiObject_ptr_bool* BSTScatterTableKernel::GetNewEntry(BSTSc
 {
     BSTScatterTableEntry_NiObject_ptr_bool* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1218,11 +1216,11 @@ struct DeepCopyStream {
 extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 {
     void* obj = self->m_pkIstr;
-    uint32_t value;
+    uint32_t uiObjects;
     typedef uint64_t(__fastcall* LocalFn)(void*, uint32_t*, uint32_t);
-    uint64_t result = reinterpret_cast<NiBinaryStream*>(obj)->DoRead(&value, 4);
+    uint64_t result = reinterpret_cast<NiBinaryStream*>(obj)->DoRead(&uiObjects, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
-    NiTLargeArray_SetSize(self->field318, value);
+    NiTLargeArray_SetSize(self->field318, uiObjects);
     return true;
 }
 }   // namespace ns_DeepCopyStream_LoadHeader
@@ -1386,10 +1384,9 @@ template void BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, 
 
 void DeepCopyStream_SaveHeader(uint64_t self)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
 }
 

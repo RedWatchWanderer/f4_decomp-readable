@@ -101,12 +101,11 @@ void ScopeMenu_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
-    char* value1 = pPlayer;
-    *((value1 + 0xE01)) &= 0xF7;
-    char* result2 = Interface3D_Renderer_GetByName((self + 0x48));
-    if (result2 != 0) {
-        Interface3D_Renderer_Disable(result2);
-        Interface3D_Renderer_Release(result2);
+    *((pPlayer + 0xE01)) &= 0xF7;
+    char* prenderer = Interface3D_Renderer_GetByName((self + 0x48));
+    if (prenderer != 0) {
+        Interface3D_Renderer_Disable(prenderer);
+        Interface3D_Renderer_Release(prenderer);
     }
     char* value6 = *reinterpret_cast<char**>((self + 0xF0));
     if (value6 != 0) {
@@ -121,22 +120,21 @@ void ScopeMenu_dtor(char* self)
     if (value15 != 0) {
         reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
     }
-    char* value21 = *reinterpret_cast<char**>((self + 0xE8));
-    if (value21 != 0) {
-        uint32_t result22 = BSInputEnableLayer_DecRef(value21);
+    char* oldInputLayer = *reinterpret_cast<char**>((self + 0xE8));
+    if (oldInputLayer != 0) {
+        uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
-            int value23 = MemoryManager_Instance_uiinitFence;
-            if (value23 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value21, false);
+            MemoryManager_Instance_cbuffer.Deallocate(oldInputLayer, false);
         }
     }
-    char* value29 = *reinterpret_cast<char**>((self + 0xE0));
-    if (value29 != 0) {
-        long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((value29 + 0x8)));
+    char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
+    if (oldFadeCallback != 0) {
+        long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((oldFadeCallback + 0x8)));
         if (interlockedDecrement3 == 0) {
-            delete reinterpret_cast<ScopeMenuUtil::FadeCallback*>(value29);
+            delete reinterpret_cast<ScopeMenuUtil::FadeCallback*>(oldFadeCallback);
         }
     }
     GameMenuBase_dtor(self);
@@ -554,20 +552,17 @@ void ScopeMenu::OnEnteringFade()
     Object4* value6;
     ImageSpaceModifierInstance* value10;
     void* value5;
-    void* result;
     void* result2;
-    void* result3;
-    void* result4;
     void* result5;
     void* result6;
     void* result7;
-    result = IMenu_SetMenuCanBeVisible(this, true);
+    void* result = IMenu_SetMenuCanBeVisible(this, true);
     if (0 != bWasIn3rdPerson)
     {
         result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
-    result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
-    result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
+    void* result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
+    void* result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject != 0)
     {
         if (weapon.spInstanceData != 0)
@@ -610,10 +605,10 @@ L_82:
     pPlayer->me01 |= 4;
     if (weapon.spInstanceData != 0)
     {
-        Object2* value12 = weapon.spInstanceData;
+        Object2* instanceData = weapon.spInstanceData;
         if (_InterlockedDecrement((long*)&weapon.spInstanceData->uiRefCount) == 0)
         {
-            value12->vf0(1);
+            instanceData->vf0(1);
         }
     }
 }
@@ -637,8 +632,6 @@ void IMenu_SetMenuCanBeVisible(uint8_t*, bool);
 
 void ScopeMenu_OnExitingFade(uint8_t* self)
 {
-    uint64_t t0;
-    bool cameraEquals;
     uint64_t t2;
     uint8_t* vATSMenu;
     bool bSFixedString;
@@ -646,17 +639,17 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
     uint64_t r7;
     uint64_t t8;
     IMenu_SetMenuCanBeVisible(self, false);
-    t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-    cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
-    if (((uint8_t)cameraEquals == (uint8_t)0x0)) {
+    uint64_t t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+    bool cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
+    if ((uint8_t)cameraEquals == (uint8_t)0x0) {
         t2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         vATSMenu = InterfaceStrings_QVATSMenu();
         bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
-        if (((uint8_t)bSFixedString == (uint8_t)0x0)) {
+        if ((uint8_t)bSFixedString == (uint8_t)0x0) {
             t5 = pPlayer;
             r7 = ((PlayerCharacter *)t5)->IsDead(false);
-            if (((uint8_t)r7 == (uint8_t)0x0)) {
-                if ((*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0)) {
+            if ((uint8_t)r7 == (uint8_t)0x0) {
+                if (*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0) {
                     PlayerCamera_Force3rdPerson((uint8_t*)BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 } else {
                     TaskQueueInterface_QueueCullPlayerGeometry((uint8_t*)TaskQueueInterface_pInstance, true, false);
@@ -664,15 +657,15 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             }
         }
     }
-    if ((*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject != (uint64_t)0) {
         ImageSpaceModifierInstance_Stop((uint8_t*)*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject);
         t8 = *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject;
-        if ((t8 != (uint64_t)0)) {
+        if (t8 != (uint64_t)0) {
             *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject = (uint64_t)0;
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
+    *((uint8_t*)pPlayer + 0xe01) = (uint8_t)(*((uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
 }
 }   // namespace ns_ScopeMenu_OnExitingFade
 
@@ -935,9 +928,9 @@ extern char IFadeDoneCallback_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        Scaleform_RefCountImpl_Release(value1);
+    char* oldMenu = *reinterpret_cast<char**>((self + 0x18));
+    if (oldMenu != 0) {
+        Scaleform_RefCountImpl_Release(oldMenu);
     }
     *reinterpret_cast<char**>(self) = IFadeDoneCallback_vftable;
 }
@@ -1013,10 +1006,6 @@ namespace ns_ScopeMenuUtil_FadeCallback_scalar_deleting_dtor {
 // Releases the owned object, installs the IFadeDoneCallback vtable, and optionally re-registers the callback.
 
 extern "C" void Scaleform_RefCountImpl_Release(void*);
-extern "C" void MemoryManager_UpdateInitState(char*, int32_t*);
-extern "C" void MemoryManager_Deallocate(char*, void*, int);
-extern "C" char  MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" char  IFadeDoneCallback_vftable[];   // ??_7IFadeDoneCallback@@6B@
 
 struct FadeCallback {
@@ -1033,9 +1022,7 @@ FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self
         Scaleform_RefCountImpl_Release(owned);
     self->vtable = IFadeDoneCallback_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1155,7 +1142,7 @@ void* UserEvents_QSteady()
 {
     if ((UserEvents_QSteady_local_static_guard & 1) == 0)
     {
-        UserEvents_QSteady_local_static_guard = UserEvents_QSteady_local_static_guard | 1;
+        UserEvents_QSteady_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSteady_SteadyStr, "Steady");
         atexit_atonexit(atexit_UserEvents_QSteady_SteadyStr);
     }

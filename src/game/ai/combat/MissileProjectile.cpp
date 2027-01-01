@@ -578,7 +578,6 @@ void Projectile_DetachHavok();
 void MissileProjectile_DetachHavok(void)
 {
     Projectile_DetachHavok();
-    return;
 }
 
 // @f4 0x140fc43a0  game/ai/combat/MissileProjectile.cpp:133
@@ -609,8 +608,7 @@ unsigned char MissileProjectile_GetKillOnCollision(const MissileProjectile* apTh
 {
 	if (apThis->eImpactResult == IR_DESTROY)
 	{
-	unsigned __int64 v0 = apThis->uiFlags >> 0x26;
-	if (!((unsigned char)(v0) & 1) || apThis->ImpactsA_iSize >= 3)
+	if (!((unsigned char)(apThis->uiFlags >> 0x26) & 1) || apThis->ImpactsA_iSize >= 3)
 	{
 	return 1;
 	}
@@ -634,11 +632,11 @@ unsigned char Projectile_GetAllowMovement();
 unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis)
 {
 	unsigned char allowMovement = Projectile_GetAllowMovement();
-	if (!(unsigned char)allowMovement)
+	if (!allowMovement)
 	{
 	if (apThis->eImpactResult != IR_IMPALE)
 	{
-	return (unsigned char)allowMovement;
+	return allowMovement;
 	}
 	}
 	return 1;
@@ -648,9 +646,9 @@ unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis
 // @f4 0x140fc46c0  game/ai/combat/MissileProjectile.cpp:138
 uint64_t MissileProjectile_Handle3DLoaded(MissileProjectile* self)
 {
-    const uint64_t value1 = self->uiFlags;
-    self->uiFlags = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
-    return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+    const uint64_t oldFlags = self->uiFlags;
+    self->uiFlags = ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
+    return ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
 }
 
 // @f4 0x140fc46f0  game/ai/combat/MissileProjectile.cpp:882
@@ -757,7 +755,6 @@ void Projectile_InitLoadGame();
 void MissileProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fc4840  game/ai/combat/MissileProjectile.cpp:910
@@ -950,7 +947,6 @@ void Projectile_Revert(uint8_t*, uint8_t*);
 
 void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer)
 {
-    uint64_t r1;
     uint64_t t2;
     uint64_t r3;
     uint8_t* t4;
@@ -960,17 +956,17 @@ void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer
     uint8_t* objectByName;
     Projectile_Revert(reinterpret_cast<uint8_t*>(self), apLoadGameBuffer);
     self->eImpactResult = 0;
-    r1 = (uint64_t)((MissileProjectile *)self)->Get3D();
-    if ((r1 != (uint64_t)0)) {
+    uint64_t r1 = (uint64_t)(self)->Get3D();
+    if (r1 != (uint64_t)0) {
         t2 = *(uint64_t*)(self);
-        r3 = (uint64_t)((MissileProjectile *)self)->Get3D();
-        t4 = *(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460);
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)r3);
+        r3 = (uint64_t)(self)->Get3D();
+        t4 = *(uint8_t**)((uint8_t*)t2 + 0x460);
+        t5 = *(uint64_t*)((uint8_t*)r3);
         r6 = (uint64_t)((NiAVObject *)r3)->IsNode();
-        t7 = *(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20);
-        if ((r6 != (uint64_t)0)) {
+        t7 = *(uint8_t**)((uint8_t*)t5 + 0x20);
+        if (r6 != (uint64_t)0) {
             objectByName = BSUtilities_GetObjectByName((uint8_t*)r6, FixedStrings_strPinnedLimb, true, true);
-            if (((uint64_t)objectByName != (uint64_t)0)) {
+            if ((uint64_t)objectByName != (uint64_t)0) {
                 ((NiNode *)r6)->DetachChild((NiAVObject *)objectByName);
                 return;
             } else {
@@ -1613,10 +1609,6 @@ template void InstantiateVtable<MissileProjectile>();
 }   // namespace ns_MissileProjectile_vector_deleting_dtor_7
 
 // @f4 0x140fc6be0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class MissileProjectile;
 
@@ -1628,10 +1620,7 @@ void* ScalarDeletingDestructor(MissileProjectile* object, unsigned int flags)
 {
     MissileProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

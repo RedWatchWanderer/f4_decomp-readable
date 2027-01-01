@@ -28,10 +28,6 @@ namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize {
 // CombatBehaviorTreeActionEquipmentSelector, virtual function slot 0: builds the equipment selection behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
@@ -83,9 +79,7 @@ public:
     virtual void Unk00();
 
     void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSFixedString name;
@@ -361,11 +355,8 @@ struct Owner
     uint8_t Name[8];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CombatBehaviorTreeValueNodeT_vftable_COMBAT_WEAPON_TYPE;
 
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
 void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
@@ -374,9 +365,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
     NodeBase* node;
     if (memory)
     {
@@ -412,11 +401,6 @@ public:
 
 	const char* m_data;
 };
-
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
@@ -476,9 +460,7 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 // and the result for the value node is returned.
 TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(const char* apName, const WeaponTypeConstantExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	WeaponTypeConstantValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(WeaponTypeConstantValueNode), 0, false)) WeaponTypeConstantValueNode(apNode, *arValue);
+	WeaponTypeConstantValueNode* node = new (MemoryManager::Instance().Allocate(sizeof(WeaponTypeConstantValueNode), 0, false)) WeaponTypeConstantValueNode(apNode, *arValue);
 
 	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];

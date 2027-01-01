@@ -1339,7 +1339,6 @@ struct Localm18
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1367,7 +1366,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void*, un
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, apShader, aeLevel);
 	unsigned __int64 v0 = pgroup->pBuffer;
 	if (v0)
 	{
@@ -1573,7 +1572,7 @@ class BSImagespaceShaderCopyScaleBias;
 extern "C" void ImageSpaceTexture_SetClampMode(void* rcx, uint32_t edx);
 
 void BSImagespaceShaderCopyScaleBias_PreRender(BSImagespaceShaderCopyScaleBias* rcx) {
-    void* ptr_160 = *(void* *)&((fields::BSImagespaceShaderCopyScaleBias *)rcx)->pTextures_m_pBase;
+    void* ptr_160 = *&((fields::BSImagespaceShaderCopyScaleBias *)rcx)->pTextures_m_pBase;
     void* ptr_8 = *(void**)((uint8_t*)ptr_160 + 0x8);
     uint32_t edx = 3;
 
@@ -1585,7 +1584,7 @@ void BSImagespaceShaderCopyScaleBias_PreRender(BSImagespaceShaderCopyScaleBias* 
 extern "C" void ImageSpaceTexture_SetClampMode(void* rcx, uint32_t edx);
 
 void BSImagespaceShaderCopyVisAlpha_PreRender(void* rcx) {
-    void* ptr_160 = *(void* *)&((fields::BSImagespaceShaderCopyVisAlpha *)rcx)->pTextures_m_pBase;
+    void* ptr_160 = *&((fields::BSImagespaceShaderCopyVisAlpha *)rcx)->pTextures_m_pBase;
     void* ptr_8 = *(void**)((uint8_t*)ptr_160 + 0x8);
     uint32_t edx = 3;
 
@@ -2634,33 +2633,33 @@ void BSImagespaceShaderVLSSliceScatterInterp_Render(uint8_t* self, uint8_t* apGe
     uint64_t v1;
     uint32_t t0;
     BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 0, (int32_t)3, 0, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 0, 3, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(BSGraphics_gRenderTargetManager);
-    if ((BSGraphics_pCurContext != (uint64_t)0)) {
+    if (BSGraphics_pCurContext != (uint64_t)0) {
         v0 = (BSGraphics_pCurContext + (uint64_t)0x1b70);
     } else {
         v0 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0xa8) != 0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v0) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0) | 4);
-        *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0xa8) = 0;
+    if (*(uint32_t*)((uint8_t*)v0 + 0xa8) != 0) {
+        *(uint32_t*)((uint8_t*)v0) = (*(uint32_t*)((uint8_t*)v0) | 4);
+        *(uint32_t*)((uint8_t*)v0 + 0xa8) = 0;
     }
-    if ((BSGraphics_pCurContext != (uint64_t)0)) {
+    if (BSGraphics_pCurContext != (uint64_t)0) {
         v1 = (BSGraphics_pCurContext + (uint64_t)0x1b70);
     } else {
         v1 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xac) == 0)) {
-        if ((*(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xb4) != 0xff)) {
-            *(uint32_t*)((uint8_t*)(uint8_t*)v1) = (*(uint32_t*)((uint8_t*)(uint8_t*)v1) | 4);
-            *(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xac) = 0;
-            *(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xb4) = 0xff;
+    if (*(uint32_t*)((uint8_t*)v1 + 0xac) == 0) {
+        if (*(uint32_t*)((uint8_t*)v1 + 0xb4) != 0xff) {
+            *(uint32_t*)((uint8_t*)v1) = (*(uint32_t*)((uint8_t*)v1) | 4);
+            *(uint32_t*)((uint8_t*)v1 + 0xac) = 0;
+            *(uint32_t*)((uint8_t*)v1 + 0xb4) = 0xff;
         }
     } else {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v1) = (*(uint32_t*)((uint8_t*)(uint8_t*)v1) | 4);
-        t0 = *(uint32_t*)((uint8_t*)(uint8_t*)v1);
-        *(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xac) = 0;
-        ((uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xb4))[0] = 0xff;
+        *(uint32_t*)((uint8_t*)v1) = (*(uint32_t*)((uint8_t*)v1) | 4);
+        t0 = *(uint32_t*)((uint8_t*)v1);
+        *(uint32_t*)((uint8_t*)v1 + 0xac) = 0;
+        ((uint32_t*)((uint8_t*)v1 + 0xb4))[0] = 0xff;
     }
     BSRenderPass_ctor_BSShader(((uint8_t*)l68), (self - 0x118), 0, apGeometry, 0, (uint8_t)0x0, 0);
     BSBatchRenderer_RenderPassImmediately(((uint8_t*)l68), 0, false);
@@ -2864,32 +2863,31 @@ void BSImagespaceShaderVLSSliceStencil::Render(BSTriShape * apGeometry, ImageSpa
     int64_t v2;
     uint8_t pass[96];
 
-    ((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->SetClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    ((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->SetClearStencil(0);
-    ((BSGraphics::RenderTargetManager *)((uint8_t *)&BSGraphics_gRenderTargetManager))->SetCurrentRenderTarget(0, -1, (BSGraphics::SetRenderTargetMode)(3));
-    ((BSGraphics::RenderTargetManager *)((uint8_t *)&BSGraphics_gRenderTargetManager))->SetCurrentDepthStencilTarget(9, (BSGraphics::SetRenderTargetMode)(2), 0, false);
+    ((BSGraphics::Renderer *)(&BSGraphics_gRenderer))->SetClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    ((BSGraphics::Renderer *)(&BSGraphics_gRenderer))->SetClearStencil(0);
+    ((BSGraphics::RenderTargetManager *)(&BSGraphics_gRenderTargetManager))->SetCurrentRenderTarget(0, -1, (BSGraphics::SetRenderTargetMode)(3));
+    ((BSGraphics::RenderTargetManager *)(&BSGraphics_gRenderTargetManager))->SetCurrentDepthStencilTarget(9, (BSGraphics::SetRenderTargetMode)(2), 0, false);
         v2 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
     if (*(int *)(v2 + 0xa8) != 0) {
-        *(uint32_t *)(v2) = *(uint32_t *)(v2) | 4;
+        *(uint32_t *)(v2) |= 4;
         *(uint32_t *)(v2 + 0xa8) = 0;
     }
     v2 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
     if ((*(int *)(v2 + 0xac) != 1) || (*(int *)(v2 + 0xb4) != 0xff)) {
-        *(uint32_t *)(v2) = *(uint32_t *)(v2) | 4;
+        *(uint32_t *)(v2) |= 4;
         *(uint32_t *)(v2 + 0xac) = 1;
         *(uint32_t *)(v2 + 0xb4) = 0xff;
     }
-    ((BSGraphics::RenderTargetManager *)((uint8_t *)&BSGraphics_gRenderTargetManager))->SetCurrentViewportDefault();
+    ((BSGraphics::RenderTargetManager *)(&BSGraphics_gRenderTargetManager))->SetCurrentViewportDefault();
     v2 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
-    *(uint32_t *)(v2) = *(uint32_t *)(v2) | 2;
+    *(uint32_t *)(v2) |= 2;
     *(uint64_t *)(v2 + 0x90) = 0;
     *(uint32_t *)(v2 + 0x98) = 0x43000000;
     *(uint64_t *)(v2 + 0x9c) = 0x44000000;
     *(uint32_t *)(v2 + 0xa4) = 0x3f800000;
-    BSRenderPass_ctor_BSShader(pass,(uint8_t *)(self + -0x118),(uint8_t *)0x0,a1,0, '\0',(uint8_t **)0x0);
+    BSRenderPass_ctor_BSShader(pass,self - 0x118,(uint8_t *)0x0,a1,0, '\0',(uint8_t **)0x0);
     BSBatchRenderer::RenderPassImmediately((BSRenderPass *)(pass), 0, false);
     BSRenderPass_dtor(pass);
-    return;
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceStencil_Render
 

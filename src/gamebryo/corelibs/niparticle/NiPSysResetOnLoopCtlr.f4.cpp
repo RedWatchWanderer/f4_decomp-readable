@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141c77c30  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:60
 // src: checked FO4 clone template; target RTTI identifies NiPSysResetOnLoopCtlr. Field defaults, base constructor/copy bindings and TLS category recovered independently.

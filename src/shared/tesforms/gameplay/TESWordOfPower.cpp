@@ -363,11 +363,6 @@ ConcreteFormFactory<TESWordOfPower, 122>::~ConcreteFormFactory()
 
 // @f4 0x14055aac0
 namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESWordOfPower (form type 0x7a).
 struct TESWordOfPowerFormFactory {
     const void* vtable;
@@ -384,9 +379,7 @@ TESWordOfPowerFormFactory* ConcreteObjectFormFactory_TESWordOfPower_ScalarDeleti
     IFormFactory_UnregisterFormFactory(0x7a);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -394,11 +387,6 @@ TESWordOfPowerFormFactory* ConcreteObjectFormFactory_TESWordOfPower_ScalarDeleti
 
 // @f4 0x14055ab30
 namespace ns_TESWordOfPower_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // TESWordOfPower (src: RTTI)
 struct TESWordOfPower {
     const void* const* vtable;
@@ -427,9 +415,7 @@ TESWordOfPower* TESWordOfPower_ScalarDeletingDestructor(TESWordOfPower* object, 
     object->vtableTESFullName = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -460,22 +446,15 @@ struct Result1
 	Member30_Result1 k30;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESFullName_vftable[];
 extern void* TESWordOfPower_vftable_TESForm[];
 extern void* TESWordOfPower_vftable_TESFullName[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 void BGSLocalizedString_ctor(void*);
 
 Result1* ConcreteFormFactory_TESWordOfPower_122_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
 	if (r1)
 	{
 	TESForm_ctor(r1);

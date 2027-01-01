@@ -1480,7 +1480,6 @@ extern const float pD4_BC6HBC7[];   // pD4
 
 namespace DirectX
 {
-
 struct HDRColorA
 {
     float r, g, b, a;
@@ -1554,8 +1553,7 @@ float OptimizeRGB(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY, 
         Pt.g = (pPoints[pIndex[iPoint]].g - Mid.g) * Dir.g;
         Pt.b = (pPoints[pIndex[iPoint]].b - Mid.b) * Dir.b;
 
-        float f;
-        f = Pt.r + Pt.g + Pt.b; fDir[0] += f * f;
+        float f = Pt.r + Pt.g + Pt.b; fDir[0] += f * f;
         f = Pt.r + Pt.g - Pt.b; fDir[1] += f * f;
         f = Pt.r - Pt.g + Pt.b; fDir[2] += f * f;
         f = Pt.r - Pt.g - Pt.b; fDir[3] += f * f;
@@ -1676,7 +1674,6 @@ float OptimizeRGB(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY, 
     pY->r = Y.r; pY->g = Y.g; pY->b = Y.b;
     return fError;
 }
-
 }
 }   // namespace ns_DirectX_OptimizeRGB_BC6HBC7
 
@@ -1688,7 +1685,6 @@ extern "C" const float pC4_BC6HBC7[4];
 extern "C" const float pD4_BC6HBC7[4];
 
 namespace DirectX {
-
 class HDRColorA {
 public:
     float r, g, b, a;
@@ -1777,8 +1773,7 @@ float OptimizeRGBA(
         Pt.b = (pPoints[pIndex[iPoint]].b - Mid.b) * Dir.b;
         Pt.a = (pPoints[pIndex[iPoint]].a - Mid.a) * Dir.a;
 
-        float f;
-        f = Pt.r + Pt.g + Pt.b + Pt.a; fDir[0] += f * f;
+        float f = Pt.r + Pt.g + Pt.b + Pt.a; fDir[0] += f * f;
         f = Pt.r + Pt.g + Pt.b - Pt.a; fDir[1] += f * f;
         f = Pt.r + Pt.g - Pt.b + Pt.a; fDir[2] += f * f;
         f = Pt.r + Pt.g - Pt.b - Pt.a; fDir[3] += f * f;
@@ -1881,7 +1876,6 @@ float OptimizeRGBA(
         *pY = Y;
     return FLT_MAX;
 }
-
 } // namespace DirectX
 }   // namespace ns_DirectX_OptimizeRGBA
 

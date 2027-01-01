@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "types/BGSPropertySheet.h"
+#include "MemoryManager.h"
 
 // @f4 0x140054d30  shared/formcomponents/BGSPropertySheet.cpp:31
 namespace ns_BGSPropertySheet_dtor {
@@ -185,10 +186,6 @@ bool BGSPropertySheet_lambda_4ec7a831_helper_func_cdecl(void** aHandle)
 // @f4 0x140054f70
 
 extern "C" void BGSTypedFormValuePair_Clear(void*);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
 BGSPropertySheet* BGSPropertySheet_scalar_deleting_dtor(BGSPropertySheet* self, uint32_t flags)
 {
@@ -196,9 +193,7 @@ BGSPropertySheet* BGSPropertySheet_scalar_deleting_dtor(BGSPropertySheet* self, 
     BGSTypedFormValuePair_Clear((char*)self + 8);
     self->BaseFormComponent::BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

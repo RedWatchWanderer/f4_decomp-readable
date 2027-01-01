@@ -67,7 +67,7 @@ ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* arCopyEven
 	apThis->fValue = arCopyEvent->fValue;
 	apThis->fHeldDownSecs = arCopyEvent->fHeldDownSecs;
 	BSFixedString_operator_assign(&apThis->strUserEvent, &arCopyEvent->strUserEvent);
-	apThis->bDisabled = (unsigned char)arCopyEvent->bDisabled;
+	apThis->bDisabled = arCopyEvent->bDisabled;
 	return apThis;
 }
 }   // namespace ns_ButtonEvent_ctor_BSInputEvent
@@ -110,7 +110,7 @@ void ButtonEvent::Init(int aeDevice, int aDeviceID, int aiButtonID, float afValu
     fHeldDownSecs = afHeldDownSecs;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "", aDeviceID, aiButtonID);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

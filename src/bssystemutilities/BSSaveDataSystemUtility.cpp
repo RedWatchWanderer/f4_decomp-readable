@@ -18,7 +18,6 @@ void BSSaveDataSystemUtility_dtor(uint64_t *self)
   if (self[0x48] != 0) {
     self[0x48] = 0;
   }
-  return;
 }
 
 // @f4 0x14292c190  bssystemutilities/BSSaveDataSystemUtility.cpp:40
@@ -31,9 +30,8 @@ struct vc0 {
 
 void BSSaveDataSystemUtility_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Destroy();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Destroy();
 }
 
 // @f4 0x14292c1a0  bssystemutilities/BSSaveDataSystemUtility.cpp:49
@@ -277,11 +275,6 @@ BSSaveDataSystemUtility::BSSaveDataSystemUtility()
 
 // @f4 0x14292c2c0
 namespace ns_BSSaveDataSystemUtility_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned layout: a handle the utility owns, cleared when it is destroyed
 struct SaveDataHandle {
     void* handle;
@@ -380,10 +373,7 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 {
     object->BSSaveDataSystemUtility::~BSSaveDataSystemUtility();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

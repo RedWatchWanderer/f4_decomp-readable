@@ -6,6 +6,7 @@
 #include "shared/HandleManager.h"
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x14070a020  shared/ai/BGSProcedureUseIdleMarker.cpp:500
 namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow {
@@ -153,10 +154,6 @@ extern PathingRequest* PathingRequest_ctor(void*);
 extern void* TESObjectREFR_GetWorldSpace(TESObjectREFR*);
 extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor*, PathingRequest**);
 extern void Actor_BuildRequest_TESObjectCELL(Actor*, PathingRequest**, const Point*, void*, void*, float, void*, bool);
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
-extern void* MemoryManager_Allocate(char*, size_t, unsigned, bool);
 extern __declspec(thread) int etMemContextS;
 extern float fIdleMarkerAngleTolerance_uValue_str;
 extern const float DEG_TO_RAD_BGSProcedureUseIdleMarker;
@@ -182,9 +179,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
         if (!spPathRequest) {
             AllocationContextScope scope;
             scope.Enter(74);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x140, 0, false);
             PathingRequest* fresh = memory ? PathingRequest_ctor(memory) : 0;
             PathingRequest* old = spPathRequest;
             if (fresh != old) {

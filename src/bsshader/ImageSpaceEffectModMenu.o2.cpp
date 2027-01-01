@@ -131,19 +131,19 @@ void ImageSpaceEffectModMenu_dtor(ImageSpaceEffectModMenu* apArg1)
     }
     if (apArg1->spVScanTexture != 0)
     {
-        NiTexture* value7 = apArg1->spVScanTexture;
+        NiTexture* oldVScanTexture = apArg1->spVScanTexture;
         long count0 = _InterlockedDecrement((long*)&apArg1->spVScanTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value7->DeleteThis();
+            oldVScanTexture->DeleteThis();
         }
     }
     if (apArg1->spEffectsTexture != 0)
     {
-        NiRefObject* value9 = apArg1->spEffectsTexture;
+        NiRefObject* oldEffectsTexture = apArg1->spEffectsTexture;
         if (_InterlockedDecrement((long*)&apArg1->spEffectsTexture->m_uiRefCount) == 0)
         {
-            value9->DeleteThis();
+            oldEffectsTexture->DeleteThis();
         }
     }
     ImageSpaceEffect_dtor(apArg1);

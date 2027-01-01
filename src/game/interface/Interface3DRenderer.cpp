@@ -59,21 +59,6 @@ namespace Interface3D { class Renderer; }
 
 // @f4 0x140ae5890  game/interface/Interface3DRenderer.cpp:225
 namespace ns_Interface3D_Renderer_KillSDM {
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* state);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 namespace BSGraphics {
 class RenderTargetManager {
 public:
@@ -84,7 +69,7 @@ namespace Interface3D {
 class Renderer {
 public:
     static void KillSDM();
-    static void operator delete(void* ptr) { MemoryManager::GetSingleton().Deallocate(ptr, false); }
+    static void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 private:
     ~Renderer();
 };
@@ -152,10 +137,6 @@ struct ArrAe59b0 {
 extern BSReadWriteLock Interface3D_RenderersRWLock;
 extern ArrAe59b0 Interface3D_Renderers;
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(void* mm, uint32_t* pId);
-extern void* MemoryManager_Allocate(void* mm, size_t sz, uint32_t align, uint8_t flag);
 extern Renderer* Interface3D_Renderer_GetByName(void* arg1);
 extern Renderer* Interface3D_Renderer_ctor(void* mem, void* arg1, float fArg3, uint8_t bArg4);
 
@@ -164,10 +145,7 @@ Renderer* LocalFn(void* astrName, uint32_t aeDepth, float aFOV, uint8_t aAlwaysR
     BSReadWriteLock_LockForWrite(&Interface3D_RenderersRWLock);
     Renderer* pr = Interface3D_Renderer_GetByName(astrName);
     if (!pr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x248, 0, 0);
+        void* mem = MemoryManager::Instance().Allocate(0x248, 0, false);
         pr = mem ? Interface3D_Renderer_ctor(mem, astrName, aFOV, aAlwaysRenderWhenEnabled) : 0;
         MsgAe59b0 msg(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &Interface3D_Renderers);
         int32_t idx = BSTArrayBase_AddUninitialized(&Interface3D_Renderers.count, &msg, Interface3D_Renderers.cap, 8);
@@ -184,25 +162,6 @@ Renderer* LocalFn(void* astrName, uint32_t aeDepth, float aFOV, uint8_t aAlwaysR
 // @f4 0x140ae5ad0  game/interface/Interface3DRenderer.cpp:294
 namespace ns_Interface3D_Renderer_Release {
 
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;     // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned* pFence);
-};
-
 namespace Interface3D
 {
     class Renderer
@@ -211,7 +170,7 @@ namespace Interface3D
         void Release();
         void operator delete(void* pMemory)
         {
-            MemoryManager::GetSingleton().Deallocate(pMemory, false);
+            MemoryManager::Instance().Deallocate(pMemory, false);
         }
     private:
         ~Renderer();
@@ -721,19 +680,16 @@ void ShadowSceneNode_RemoveAllLights(void*);
 
 void Renderer::MainScreen_ClearLights()
 {
-    Object3* value11;
-    value11 = (Object3*)MainLightsA_pBuffer;
+    Object3* value11 = (Object3*)MainLightsA_pBuffer;
     if (MainLightsA_pBuffer)
     {
         Object3* value9 = (Object3*)MainLightsA_pBuffer;
         if (MainLightsA_iSize != 0)
         {
-            void* value;
-            Object3* cur;
-            value = &MainLightsA_pBuffer->spLookAtObject;
+            void* value = &MainLightsA_pBuffer->spLookAtObject;
             auto t2 = MainLightsA_iSize;
             unsigned __int64 cur2 = (unsigned int)(t2);
-            cur = (Object3*)value;
+            Object3* cur = (Object3*)value;
             do
             {
                 if (0 != cur->m8)
@@ -754,8 +710,8 @@ void Renderer::MainScreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
-                cur = (Object3*)((((uint8_t*)cur)) + 0x28);
+                --cur2;
+                cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while (0 != (cur2));
             value9 = cur;
             value11 = value9;
@@ -1118,9 +1074,8 @@ void Renderer::Offscreen_ClearLights()
         Object3* value9 = (Object3*)OffscreenLightsA_pBuffer;
         if (OffscreenLightsA_iSize != 0)
         {
-            int value2 = OffscreenLightsA_iSize;
             Object3* cur = (Object3*)(&OffscreenLightsA_pBuffer->spLookAtObject);
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)OffscreenLightsA_iSize;
             do
             {
                 if (cur->m8 != 0)
@@ -1140,7 +1095,7 @@ void Renderer::Offscreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
+                --cur2;
                 cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while ((cur2) != 0);
             value9 = cur;
@@ -1191,15 +1146,9 @@ struct VatsEffectTarget
     long uiRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
 void VatsEffectControl_ClearTargets(void);
 void* VatsEffectControl_Enable(int, int);
 void VatsEffectControl_AddTarget(void**);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
 VatsEffectTarget* VatsEffectTarget_ctor(VatsEffectTarget*, void*);
 void VatsEffectTarget_dtor(VatsEffectTarget*);
 
@@ -1208,9 +1157,7 @@ static __forceinline void Help_1(VatsEffectTarget*& old)
         if (_InterlockedDecrement(&old->uiRefCount) == 0)
         {
             VatsEffectTarget_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, 0);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
 void Renderer::Highlight_SetElement(NiAVObject* ap3D, bool abOffscreen)
@@ -1222,10 +1169,8 @@ void Renderer::Highlight_SetElement(NiAVObject* ap3D, bool abOffscreen)
         return;
 
     VatsEffectControl_ClearTargets();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    VatsEffectTarget* target = (VatsEffectTarget*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, 0);
+    VatsEffectTarget* target = (VatsEffectTarget*)MemoryManager::Instance().Allocate(0xa8, 0, false);
     if (nullptr != target)
         target = VatsEffectTarget_ctor(target, highlightedElement);
 
@@ -2834,10 +2779,6 @@ void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode
 
 // @f4 0x140ae9b20  game/interface/Interface3DRenderer.cpp:1333
 namespace ns_Interface3D_Renderer_SetupCamera {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 extern const float DEG_TO_RAD_Interface3DRenderer;  // degrees to radians
 
 template <class T> struct NiRect {
@@ -2859,9 +2800,7 @@ class NiAVObject {
 public:
   virtual ~NiAVObject();
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   char pad08[0x120 - 8];
 };
@@ -3177,10 +3116,8 @@ void Renderer::DisableDisplays()
         Object4* value12 = (Object4*)sub2->m0;
         if (sub2->m10 != 0)
         {
-            int value6 = sub2->m10;
-            void* value7 = sub2->m0;
-            Object4* cur2 = (Object4*)value7;
-            unsigned __int64 cur3 = (unsigned int)value6;
+            Object4* cur2 = (Object4*)sub2->m0;
+            unsigned __int64 cur3 = (unsigned int)sub2->m10;
             do
             {
                 if (cur2->m0 != 0)
@@ -3193,7 +3130,7 @@ void Renderer::DisableDisplays()
                     }
                 }
                 cur2 = (Object4*)((uint8_t*)cur2 + 0x8);
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value11 = cur3;
             value12 = cur2;
@@ -3303,12 +3240,8 @@ int Interface3D_EnumerateRenderers(HandlerCallback* apFn, bool abEnabledOnly)
 // @f4 0x140aea610  game/interface/Interface3DRenderer.cpp:232
 namespace ns_Interface3DRenderer_lambda_b1e03932_operator_call {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void Interface3D_Renderer_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void Interface3DRenderer_lambda_b1e03932_operator_call(void* unused, void* pR)
@@ -3318,29 +3251,19 @@ void Interface3DRenderer_lambda_b1e03932_operator_call(void* unused, void* pR)
 
     Interface3D_Renderer_dtor(pR);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pR, false);
+    MemoryManager::Instance().Deallocate(pR, false);
 }
 }   // namespace ns_Interface3DRenderer_lambda_b1e03932_operator_call
 
 // @f4 0x140aea660  game/interface/Interface3DRenderer.cpp:232
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void Interface3D_Renderer_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* pR)
 {
     if (pR != 0) {
         Interface3D_Renderer_dtor(pR);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pR, 0);
+        MemoryManager::Instance().Deallocate(pR, false);
     }
 }
 
@@ -4057,7 +3980,7 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
     BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
 
     uint32_t count = Interface3D_Renderer_Create_data;
-    uint32_t matched = 0;
+    uint32_t uicount = 0;
     for (uint32_t i = 0; i < count; ++i)
     {
         if (abEnabledOnly)
@@ -4073,11 +3996,11 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
             *arFn->pr = entry;
             count = Interface3D_Renderer_Create_data;
         }
-        ++matched;
+        ++uicount;
     }
 
     BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
-    return matched;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_2487eac1
 
@@ -4085,14 +4008,6 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
 namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932 {
 
 class Interface3DEnumHelper;
-
-class MemoryManager {
-    friend class Interface3DEnumHelper;
-public:
-    void Deallocate(void* ptr, bool aligned);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-};
 
 namespace Interface3D {
     class Renderer {
@@ -4108,8 +4023,6 @@ namespace Interface3D {
 extern BSReadWriteLock Interface3D_RenderersRWLock;
 extern Interface3D::Renderer** Interface3D_Renderers;
 extern unsigned int Interface3D_Renderer_Create_data;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 class Interface3DEnumHelper {
 public:
@@ -4118,22 +4031,19 @@ public:
 
 unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
     Interface3D_RenderersRWLock.LockForRead();
-    unsigned int count = 0;
+    unsigned int uicount = 0;
     for (unsigned int i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->unk4c != 0) {
             Interface3D::Renderer* r = Interface3D_Renderers[i];
             if (r) {
                 r->~Renderer();
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(r, false);
+                MemoryManager::Instance().Deallocate(r, false);
             }
-            ++count;
+            ++uicount;
         }
     }
     Interface3D_RenderersRWLock.UnlockRead();
-    return count;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932
 
@@ -4163,15 +4073,15 @@ void BSReadWriteLock_UnlockRead(void*);
 uint32_t Interface3D_EnumerateRenderersT(const std::function<void(Item*)>& arFn, bool abEnabledOnly)
 {
     BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
-    uint32_t count = 0;
+    uint32_t uicount = 0;
     for (uint32_t i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->flag) {
             arFn(Interface3D_Renderers[i]);
-            ++count;
+            ++uicount;
         }
     }
     BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
-    return count;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT
 
@@ -4898,11 +4808,6 @@ struct NiAVObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1, int apArg2)
 {
     if (apArg1->spLight != 0)
@@ -4916,19 +4821,15 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
     }
     if (apArg1->spLookAtObject != 0)
     {
-        NiAVObject* value2 = apArg1->spLookAtObject;
+        NiAVObject* oldLookAtObject = apArg1->spLookAtObject;
         if (_InterlockedDecrement((long*)&apArg1->spLookAtObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldLookAtObject->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4936,22 +4837,14 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
 
 // @f4 0x140aebba0
 namespace ns_Interface3D_Renderer_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void Interface3D_Renderer_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Interface3D_Renderer_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     Interface3D_Renderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5016,10 +4909,10 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->Type;
@@ -5341,7 +5234,6 @@ struct Scaleform_GFx_Viewport
 
 class Movie
 {
-
 public:
 	virtual void V0();
 	virtual void ProcessEvent();
@@ -5368,7 +5260,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 	desc.Left = (unsigned int)left;
 	desc.Height = (unsigned int)h;
 	desc.AspectRatio = 0x3f800000;
-	desc.Flags = (unsigned int)flags;
+	desc.Flags = flags;
 	desc.Scale = 0x3f800000;
 	desc.u20 = 0;
 	desc.u18 = 0;

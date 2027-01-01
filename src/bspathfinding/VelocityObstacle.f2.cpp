@@ -271,15 +271,15 @@ namespace VelocityObstacle
 // src: PC_PDB_2019 0x142563bc0
 bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arActorPos, const NiPoint3& arVector, float& arfRetFirstIntersection, float& arfRetLastIntersection) const
 {
-    bool bClear = false;
+    bool bret = false;
     if (arVector.SqrLength() > 0.010000001f)
     {
         const NiPoint3 kRelative = arActorPos + arVector - SphereData.Velocity - arActorPos;
-        bClear = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.Center, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;
-        if (!bClear)
+        bret = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.Center, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;
+        if (!bret)
         {
-            bClear = arfRetLastIntersection < 0.0f;
-            if (!bClear)
+            bret = arfRetLastIntersection < 0.0f;
+            if (!bret)
             {
                 if (arfRetFirstIntersection > arfRetLastIntersection)
                     arfRetFirstIntersection = arfRetLastIntersection;
@@ -298,7 +298,7 @@ bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arAct
             arfRetFirstIntersection = 0.0f;
         arfRetLastIntersection = FLT_MAX;
     }
-    return bClear;
+    return bret;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -394,7 +394,7 @@ inline float InvSqrtFast(float afValue)
     int iBits = *(int*)&afValue;    // src: reasoned
     iBits = 0x5f3759df - (iBits >> 1);
     afValue = *(float*)&iBits;
-    afValue = afValue * (1.5f - fHalf * afValue * afValue);
+    afValue *= (1.5f - fHalf * afValue * afValue);
     return afValue;
 }
 
@@ -417,7 +417,6 @@ void AngleSinCos::DivideBy2()
 
 namespace VelocityObstacle {
 namespace Utilities {
-
 // src: PC_PDB_2019 VelocityObstacle::Utilities::EdgeData
 struct EdgeData {
     NiPoint3 Edge;
@@ -480,7 +479,6 @@ void AddVerticesForCorner(const EdgeData& arPrevEdge, const NiPoint3& arCurrentv
         arOutOffsetVerts.Add(arCurrentvertLoc + prevOffset);
     }
 }
-
 }
 }
 }   // namespace ns_VelocityObstacle_Utilities_AddVerticesForCorner

@@ -13,6 +13,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c780d0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:154
 namespace ns_NiPSysRotationModifier_CopyMembers {
@@ -55,10 +56,10 @@ void NiPSysRotationModifier::CopyMembers(Arg1* pkDest)
 	NiPSysModifier_CopyMembers();
 	pkDest->m_fInitialRotSpeed = u30;
 	pkDest->m_fInitialRotSpeedVar = u34;
-	pkDest->m_bRandomRotSpeedSign = (unsigned char)u4d;
+	pkDest->m_bRandomRotSpeedSign = u4d;
 	pkDest->m_fInitialRotAngle = u38;
 	pkDest->m_fInitialRotAngleVar = u3c;
-	pkDest->m_bRandomInitialAxis = (unsigned char)u4c;
+	pkDest->m_bRandomInitialAxis = u4c;
 	pkDest->m_kInitialAxis_x = u40;
 	pkDest->m_kInitialAxis_y = u44;
 	unsigned int u482 = m_kInitialAxis_z;
@@ -149,9 +150,9 @@ void NiPSysRotationModifier::LoadBinary(NiStream& kStream)
         kStream.ReadBytes(&bRandomRotSpeedSign, 1);
         m_bRandomRotSpeedSign = bRandomRotSpeedSign != 0;
     }
-    uint8_t signFlag;
-    kStream.ReadBytes(&signFlag, 1);
-    m_bRandomInitialAxis = signFlag != 0;
+    uint8_t bRandomInitialAxis;
+    kStream.ReadBytes(&bRandomInitialAxis, 1);
+    m_bRandomInitialAxis = bRandomInitialAxis != 0;
     NiPoint3_LoadBinary(m_kInitialAxis, &kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
@@ -162,7 +163,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysRotationModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c78260  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:221
@@ -171,7 +171,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysRotationModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c78270  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:226
@@ -474,15 +473,10 @@ void NiPSysRotationModifier_CreateObject();
 void CreateNS_NiPSysRotationModifier_Create(void)
 {
     NiPSysRotationModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c78c50
 extern "C" void NiPSysModifier_dtor(void *obj);
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *item, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 struct ObjStub
 {
@@ -495,9 +489,7 @@ void *ObjStub::DestroyAndRelease(unsigned int mode)
     NiPSysModifier_dtor(this);
 
     if (mode & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;

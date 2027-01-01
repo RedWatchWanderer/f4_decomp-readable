@@ -85,6 +85,7 @@
 #include "enums/WEAPON_TYPE.h"
 #include "types/ActionInput.h"
 #include "types/MovementMessageFreezeDirection.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -328,33 +329,15 @@ void WeaponHandlerHelper::WeaponSheatheHandler(Actor& arActor)
 
 // @f4 0x140d6ed80  game/ai/Actor.cpp:1530
 namespace ns_Actor_ctor_BSTSmartPointer {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* apThis);
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apMem, bool abAlignmentRequired);
-};
 
 class ExtraDataList {
 public:
     ~ExtraDataList();
 
     static void operator delete(void* apMem) {
-        MemoryManager::GetSingleton()->Deallocate(apMem, false);
+        MemoryManager::Instance().Deallocate(apMem, false);
     }
 
     volatile long uiRefCount;
@@ -368,7 +351,7 @@ struct BSTSmartPointerIntrusiveRefCount {
     static void Release(T* apObj) {
         if (_InterlockedDecrement(&apObj->uiRefCount) == 0) {
             apObj->~T();
-            MemoryManager::GetSingleton()->Deallocate(apObj, false);
+            MemoryManager::Instance().Deallocate(apObj, false);
         }
     }
 };
@@ -1362,68 +1345,7 @@ private:
     const char* pData;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    class ScrapHeap* heap;
-};
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
-
-template <class T, class Allocator, unsigned int BlockSize>
-class BSTObjectArena : public Allocator {
-    struct Block {
-        T items[BlockSize];
-        Block* next;
-    };
-
-public:
-    struct Iterator {
-        T* item;
-        Block* block;
-        Iterator(T* position, Block* page) : item(position), block(page) {}
-        Iterator(const Iterator& other) : item(other.item), block(other.block) {}
-
-        const T& operator*() const { return *item; }
-        bool operator!=(const Iterator& other) const { return item != other.item; }
-        Iterator& operator++()
-        {
-            ++item;
-            if (item >= block->items + BlockSize) {
-                block = block->next;
-                if (block)
-                    item = block->items;
-            }
-            return *this;
-        }
-    };
-
-    BSTObjectArena()
-        : pHead(0), ppTail(&pHead), lastBlock(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
-    {}
-    ~BSTObjectArena();
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    Iterator end() const
-    {
-        T* item = pCurrAddPos;
-        if (lastBlock && item >= lastBlock->items + BlockSize && lastBlock->next)
-            item = lastBlock->next->items;
-        return Iterator(item, 0);
-    }
-
-private:
-    Block* pHead;
-    Block** ppTail;
-    Block* lastBlock;
-    Block* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    unsigned int Size;
-};
 
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> IdleRoots;
 
@@ -1568,10 +1490,6 @@ bool Actor::DoesStrafe()
 
 // @f4 0x140d744b0  game/ai/Actor.cpp:17341
 namespace ns_Actor_UpdateWeaponState {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 // A shared block whose reference count sits at 0x00.
 struct BipedAnim {
     int32_t uiRefCount;
@@ -1592,10 +1510,7 @@ struct BSTSmartPointer_BipedAnim {
         BipedAnim* held = pPtr;
         if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             BipedAnim_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            MemoryManager::Instance().Deallocate(held, false);
         }
     }
 
@@ -2699,13 +2614,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
-// The memory manager's storage and its initialisation fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
 class TESWorldSpace;
 class Actor;
 
@@ -2746,9 +2654,7 @@ class AIProcess
 public:
     static void* operator new(size_t auiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void*) {}
 
@@ -4294,25 +4200,6 @@ extern const float fFurnitureScaleAnimDurationNPC_uValue_str;
 class Actor;
 extern Actor* pPlayer;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMemoryManager, unsigned int* apInitState);
-public:
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    static MemoryManager* GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager* MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class NiTimeController;
 
 class NiObjectNET {
@@ -4379,7 +4266,7 @@ void Actor::StartFurnitureScaleAnim(float afNewScale)
     BSSimpleScaleController* pCtrl =
         static_cast<BSSimpleScaleController*>(p3D->GetController(&BSSimpleScaleController_ms_RTTI));
     if (!pCtrl) {
-        void* pMem = MemoryManager::GetSingleton()->Allocate(sizeof(BSSimpleScaleController), 0, false);
+        void* pMem = MemoryManager::Instance().Allocate(sizeof(BSSimpleScaleController), 0, false);
         pCtrl = pMem ? new (pMem) BSSimpleScaleController() : 0;
         pCtrl->SetTarget(p3D);
     }
@@ -9444,12 +9331,12 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
     uint8_t ploc[40];
 
     MemoryContextScope ctx0(0x6d);
-    if ((apTarget != (uint8_t *)0x0) && (pParentCell2 = ((Actor *)apTarget)->IsDead(false), pParentCell2 != '\0')) {
+    if ((apTarget != nullptr) && (pParentCell2 = ((Actor *)apTarget)->IsDead(false), pParentCell2 != '\0')) {
         v5 = TESObjectCELL_GetLocation(*(uint8_t * *)&((fields::Actor *)self)->pParentCell);
         BGSDiscoverDeadBodyEvent_ctor(discoverdeadbody,self,apTarget,v5);
         this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
         BGSStoryEventManager_AddEvent(this_00,BGSDiscoverDeadBodyEvent_uiIndex,discoverdeadbody);
-        if (!((*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference == (uint8_t *)0x0) || (v6 = TESNPC_ComputeCorpseOverrideInteruptPackage(*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference,self), v6 == (uint8_t *)0x0))) {
+        if (!((*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference == nullptr) || (v6 = TESNPC_ComputeCorpseOverrideInteruptPackage(*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference,self), v6 == nullptr))) {
             Actor_EndInterruptPackage(self,false);
             TESPackage_InitializeChosenPackage(v6,self);
             AIProcess_SetCurrentPackage(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess,v6,self);
@@ -9460,7 +9347,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
         }
         else {
             v6 = TESPackage_CreatePackage(PTYPE_GREET);
-            *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x400006;
+            *(uint32_t *)(v6 + 0x20) |= 0x400006;
             PackageLocation_ctor(ploc);
             PackageLocation_SetLocType(ploc,PLT_REFERENCE);
             PackageLocation_SetLocReference(ploc,apTarget);
@@ -9473,11 +9360,11 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),apTarget);
             TESPackage_SetIsCreated(v6,true);
             AIProcess_ComputeLastTimeProcessed(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess);
-            if (*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20) != (uint8_t *)0x0) {
+            if (*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20) != nullptr) {
                 TESPackage_CopyAllFlags(v6,*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20));
             }
             ((Actor *)self)->PutCreatedPackage((TESPackage *)v6, true, true, false);
-            if (*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess != (uint8_t *)0x0) {
+            if (*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess != nullptr) {
                 AIProcess_SetGreetingFlag(*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess,true);
             }
             ((fields::Actor *)apTarget)->fCheckMyDeadBodyTimer = fCheckDeadBodyTimer_uValue_str;
@@ -9485,7 +9372,6 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             PackageLocation_dtor(ploc);
         }
     }
-    return;
 }
 }   // namespace ns_Actor_InitiateDeadReaction
 
@@ -11116,17 +11002,8 @@ extern void AIProcess_CallforHelp(AIProcess *self, Actor *apActor, Crime *apCrim
 extern int BGSRelationship_GetRelationshipLevel_TESNPC(TESNPC const *apNPC1, TESNPC const *apNPC2);
 extern BGSLocation *TESObjectREFR_GetCurrentLocation(TESObjectREFR const *self);
 
-class MemoryManager {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer, unsigned int *apuiInitFence);
 static inline void *AllocateFromManager(unsigned __int64 aSize) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false);
+  return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 class ScrapHeap;
@@ -11708,7 +11585,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -15390,12 +15267,12 @@ extern SettingT<GameSettingCollection> fBribeScale;
 unsigned int Actor::CalculateBribeAmount() {
     const ActorValueInfo& morality = *BSTSingletonImplicit<ActorValue>::QInstance().morality;
     const float moralityMult = fBribeMoralityMult.uValue.f;
-    const float moralityMultiplier = GetActorValue(morality) * moralityMult + 1.0f;
+    const float fmorality = GetActorValue(morality) * moralityMult + 1.0f;
     const unsigned short playerLevel = static_cast<TESActorBase*>(pPlayer->objectReference)->GetLevel();
     const float npcLevelMult = fBribeNPCLevelMult.uValue.f;
     const unsigned short npcLevel = static_cast<TESActorBase*>(objectReference)->GetLevel();
     const float level = npcLevel * npcLevelMult + playerLevel;
-    float famount = powf(level, fBribeCostCurve.uValue.f) * (fBribeScale.uValue.f * moralityMultiplier);
+    float famount = powf(level, fBribeCostCurve.uValue.f) * (fBribeScale.uValue.f * fmorality);
     BGSObjectInstance instance(this, 0);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModBribeAmount, pPlayer, &instance, &famount);
     return static_cast<unsigned int>(famount);
@@ -17492,14 +17369,8 @@ typedef BSPointerHandleSmartPointer<RefManager> RefSmartPointer;
 class ActorKnowledge;
 class ActorMover;
 class DetectionState;
-class MemoryManager;
 extern bool TESObjectREFR_GetDismembered(TESObjectREFR *self, int aeLimb) throw();
 extern void AIProcess_ClearRunOncePackage(AIProcess *self, class Actor &arActor) throw();
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment,
-                           bool abAlignmentRequired) throw();
 extern void TESPackage_CopyAllFlags(TESPackage *self, class TESPackage *apCopy) throw();
 extern void TESPackage_SetPackType(TESPackage *self, int aeType) throw();
 extern void PackageLocation_Copy(PackageLocation *self,
@@ -17933,12 +17804,8 @@ public:
   DialoguePackage(ActorHandle, ActorHandle, bool) throw();
   static void *operator new(size_t bytes) throw();
 };
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 inline void *DialoguePackage::operator new(size_t bytes) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), bytes,
+  return MemoryManager::Instance().Allocate(bytes,
                        0, false);
 }
 extern float fSandBoxExtraDialogueRange_uValue_str;
@@ -18886,16 +18753,15 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apActor;
     int64_t v2;
-    char v3;
-    bool v4;
+    bool isInterruptPackage;
     uint64_t v5;
     uint8_t *v6;
     uint8_t target[24];
     uint8_t loc[40];
 
     MemoryContextScope ctx0(0x6d);
-    v3 = ((::Actor *)self)->IsInCombat();
-    if (v3 == '\0') {
+    char isInCombat = ((::Actor *)self)->IsInCombat();
+    if (isInCombat == '\0') {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(Actor *)(self));
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((Actor *)(self), true);
         v5 = *(int64_t *)(self + 0x300);
@@ -18903,19 +18769,19 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         if (v5 > 0) {
             v5 = AIProcess_GetPackageThatIsRunning_2(v5);
             if (v5 != 0) {
-                v6 = (uint8_t *)0x0;
+                v6 = nullptr;
                 if (*(int64_t *)(self + 0x300) != 0) {
                     v6 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300));
                 }
-                v4 = ((TESPackage *)(v6))->IsInterruptPackage();
-                if (v4) {
+                isInterruptPackage = ((TESPackage *)(v6))->IsInterruptPackage();
+                if (isInterruptPackage) {
                     ((::Actor *)self)->EndDialogue();
                 }
             }
         }
         v6 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x23))));
         ((TESPackage *)(v6))->SetPackType((PTYPE)(0x23));
-        *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 6;
+        *(uint32_t *)(v6 + 0x20) |= 6;
         PackageLocation_ctor(loc);
         ((PackageLocation *)(loc))->SetLocReference((TESObjectREFR *)(a1));
         ((TESPackage *)(v6))->SetPackageLocation((PackageLocation const *)(loc));
@@ -18927,10 +18793,10 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargValue(0);
         if (v2 != 0) {
             if (bit_21(*(uint32_t *)(v2 + 0x20))) {
-                *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x200000;
+                *(uint32_t *)(v6 + 0x20) |= 0x200000;
             }
             else {
-                *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) & 0xffdfffff;
+                *(uint32_t *)(v6 + 0x20) &= 0xffdfffff;
             }
         }
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
@@ -18940,7 +18806,6 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
     }
-    return;
 }
 }   // namespace ns_Actor_InitiatePickPocketWarning
 
@@ -19805,12 +19670,6 @@ float Actor::CalcArmorRating()
 
 // @f4 0x140d972a0  game/ai/Actor.cpp:25674
 namespace ns_Actor_SetTrespassing {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *self, unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
-
 class TESForm;
 class TESObjectREFR;
 class Actor;
@@ -19838,9 +19697,7 @@ class TrespassPackage {
 public:
   TrespassPackage(Actor *apActor, TESForm *apOwner, int aiValue);
   static __forceinline void *operator new(unsigned __int64 size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   char data[0xe8];
 };
@@ -20164,30 +20021,12 @@ void Actor::SetTrespassing() {
 
 // @f4 0x140d977b0  game/ai/Actor.cpp:35351
 namespace ns_Actor_HideShield {
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 class BipedAnim {
 public:
     ~BipedAnim();
     void IncRef() { _InterlockedIncrement(&refCount); }
     long DecRef() { return _InterlockedDecrement(&refCount); }
-    static void operator delete(void* allocation) { MemoryManager::GetSingleton().Deallocate(allocation, false); }
+    static void operator delete(void* allocation) { MemoryManager::Instance().Deallocate(allocation, false); }
 
 private:
     long refCount;
@@ -23157,14 +22996,6 @@ public:
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-class MemoryManager {
-public:
-  void Deallocate(void *apMem, bool abAlignmentRequired);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
@@ -23186,9 +23017,7 @@ class Container {
 public:
   ~Container();
   void operator delete(void *mem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
   }
   volatile long refCount;
 };
@@ -25253,11 +25082,7 @@ struct Actor {
     BSReadWriteLock PerkArrayLock;
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern void MemoryManager_UpdateInitState(void* mm, uint32_t* pId);
-extern void* MemoryManager_Allocate(void* mm, size_t sz, uint32_t align, uint8_t flag);
 extern void Perks_AddTemporaryPerk(Perks* sub, Actor* self, void* arg2);
 extern void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* pOut, Actor* self);
 extern void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* sub, PerkValueChangedEvent* msg);
@@ -25266,10 +25091,7 @@ extern void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* su
 void LocalFn(Actor* self, void* apPerk) {
     ScopedWriteLock guard(&self->PerkArrayLock);
     if (!self->pPerks) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        Perks* mem = (Perks*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        Perks* mem = (Perks*)MemoryManager::Instance().Allocate(0x18, 0, false);
         if (mem) {
             mem->q0 = 0;
             mem->q8 = 0;
@@ -25922,23 +25744,6 @@ void Actor_ForceDetectEvent(Actor* self, Actor& arTarget, DETECTION_TYPE aeEvent
 
 // @f4 0x140dac560  game/ai/Actor.cpp:30251
 namespace ns_Actor_RequestFlight {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     uint32_t value;
 };
@@ -25987,7 +25792,7 @@ extern "C" PathingRequestFlyTakeOff* PathingRequestFlyTakeOff_ctor(void* storage
 
 inline PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::Create()
 {
-    void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PathingRequestFlyTakeOff), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(PathingRequestFlyTakeOff), 0, false);
     return storage ? PathingRequestFlyTakeOff_ctor(storage) : nullptr;
 }
 
@@ -26773,11 +26578,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class Actor;
 
 class RefreshableObject {
@@ -26803,9 +26603,7 @@ public:
 class MovementControllerNPC : public ProcedureExecState {
 public:
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     MovementControllerNPC(Actor* actor) throw();
@@ -27795,24 +27593,6 @@ bool Actor::SetPathfindingGoal(const BSTSmartPointer_BSPathingRequest& aspPathin
 
 // @f4 0x140dae740  game/ai/Actor.cpp:21068
 namespace ns_Actor_SetPathfindingRequestAndPath {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned);
-
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 enum MEM_CONTEXT { kPathingContext = 0x4a };
 
 class AutoMemContext {
@@ -28651,27 +28431,6 @@ class Actor;
 class TESObjectCELL;
 class PlayerCharacter;
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>
@@ -28750,7 +28509,7 @@ class BSPathingSolution
 {
 public:
     ~BSPathingSolution();
-    void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     volatile long uiRefCount;
 };
@@ -30465,7 +30224,7 @@ void Actor::InitiateClearMountPosition()
     MemoryContextScope ctx0(0x6d);
     if (*(int64_t *)(self + 0x300) != 0) {
         this_00 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x2b))));
-        *(uint32_t *)(this_00 + 0x20) = *(uint32_t *)(this_00 + 0x20) & 0xfffffff9;
+        *(uint32_t *)(this_00 + 0x20) &= 0xfffffff9;
         PackageLocation_ctor(loc);
         ((PackageLocation *)(loc))->SetLocReference((TESObjectREFR *)(self));
         ((TESPackage *)(this_00))->SetPackageLocation((PackageLocation const *)(loc));
@@ -30474,7 +30233,7 @@ void Actor::InitiateClearMountPosition()
         *(uint32_t *)(this_00 + 0xc0) = 0x20;
         ((PackageTarget *)(*(uint8_t **)(this_00 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
         ((PackageTarget *)(*(uint8_t **)(this_00 + 0x40)))->SetTargReference((TESObjectREFR *)(self));
-        if (*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20) != (uint8_t *)0x0) {
+        if (*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20) != nullptr) {
             ((TESPackage *)(this_00))->CopyAllFlags((TESPackage *)(*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20)));
         }
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
@@ -30482,7 +30241,6 @@ void Actor::InitiateClearMountPosition()
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
     }
-    return;
 }
 }   // namespace ns_Actor_InitiateClearMountPosition
 
@@ -32443,23 +32201,6 @@ void Actor::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
 
 // @f4 0x140dbb0d0  game/ai/Actor.cpp:33336
 namespace ns_Actor_RemoveTorch {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* allocation, bool aligned);
-};
-
 class BipedAnim {
 public:
     ~BipedAnim();
@@ -32469,7 +32210,7 @@ public:
     {
         if (_InterlockedDecrement(&refCount) == 0) {
             this->~BipedAnim();
-            MemoryManager::GetSingleton().Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 
@@ -32596,9 +32337,9 @@ namespace ns_Actor_ConstructAnimationGraph {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct Config{char fields[0x1a0];unsigned flags;bool HasFlag()const{return(flags>>7)&1;}};struct Provider{char fields[0x1b8];Config* config;};
-struct BShkbAnimationGraph {virtual ~BShkbAnimationGraph();long uiRefCount;char fields[0x3c4];BShkbAnimationGraph(void*,bool);static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}};
+struct BShkbAnimationGraph {virtual ~BShkbAnimationGraph();long uiRefCount;char fields[0x3c4];BShkbAnimationGraph(void*,bool);static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,16,true);}};
 struct Actor{char fields[0x98];Provider* provider;char rest[0x330];Config* config;bool Actor_ConstructAnimationGraph(BShkbAnimationGraph**);};
 bool Actor::Actor_ConstructAnimationGraph(BShkbAnimationGraph** aspAnimGraph){if(provider)config=provider->config;BShkbAnimationGraph* result=new BShkbAnimationGraph((char*)this-0x48,!config->HasFlag());BShkbAnimationGraph* old=*aspAnimGraph;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);*aspAnimGraph=result;if(old&&!_InterlockedDecrement(&old->uiRefCount))delete old;}return *aspAnimGraph!=0;}
 }   // namespace ns_Actor_ConstructAnimationGraph
@@ -32616,14 +32357,8 @@ public:
     void* data;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Channel names kept as globals.
@@ -33036,19 +32771,6 @@ public:
   long refCount;
 };
 
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer,
-                          unsigned int *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
-static inline MemoryManager *GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return &MemoryManager_Instance_cbuffer;
-}
-
 class ExtraRefractionProperty {
 public:
   char pad00[0x18];
@@ -33062,7 +32784,7 @@ class ExtraDataList {
 public:
   ~ExtraDataList() { ExtraDataList_dtor(this); }
   static void operator delete(void *apMem) {
-    MemoryManager_Deallocate(GetMemoryManager(), apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
   }
   long refCount;
 };

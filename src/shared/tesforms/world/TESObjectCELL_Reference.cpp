@@ -276,10 +276,10 @@ void QueuedCellAttachManager_PerformAttaches(unsigned __int64, void*);
 
 void TESObjectCELL_PerformQueuedChildAttaches()
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
+	unsigned __int64 queuedCellAttachManager = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 	unsigned int v1 = etMemContextS;
 	etMemContextS = 0x67;
-	QueuedCellAttachManager_PerformAttaches(v0, TESObjectCELL_PerformCellNodeAttachHelper);
+	QueuedCellAttachManager_PerformAttaches(queuedCellAttachManager, TESObjectCELL_PerformCellNodeAttachHelper);
 	etMemContextS = v1;
 }
 }   // namespace ns_TESObjectCELL_PerformQueuedChildAttaches
@@ -1051,7 +1051,6 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
 {
     bhkAutoWorldMark writeMark;
     StackObj30 tmp2;
-    void* value10;
     bhkWorld* result;
     bhkWorld* result2;
     void* result3;
@@ -1059,7 +1058,7 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
     void* result5;
     void* result6;
     void* result7;
-    value10 = apThis;
+    void* value10 = apThis;
     if (arRef.pLoadedData != 0)
     {
         result = TESObjectCELL_GetbhkWorld(apThis);
@@ -1301,7 +1300,7 @@ extern "C" {
 
 extern "C" void TESObjectCELL_RemoveFlightAvoidArea(void* rcx)
 {
-    void* unk_d0 = *(void* *)&((fields::TESObjectCELL *)rcx)->pLoadedData;
+    void* unk_d0 = *&((fields::TESObjectCELL *)rcx)->pLoadedData;
 
     if (unk_d0 != nullptr)
     {
@@ -1531,8 +1530,7 @@ extern unsigned char UpdateAllDecalsRefFunctor_vftable[];
 
 void TESObjectCELL_UpdateAllDecals(uint64_t self)
 {
-    uint64_t func;
-    func = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
+    uint64_t func = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
     TESObjectCELL_ForEachDecalRef(self, reinterpret_cast<uintptr_t>(&func));
     TESObjectCELL_IDecalRefFunctor_dtor(reinterpret_cast<uintptr_t>(&func));
 }
@@ -3964,9 +3962,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1403e5510  bscore/BSTScatterTable.h:606
@@ -5330,15 +5328,15 @@ public:
 uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 {
     const uint64_t callResult1 = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor((self + 16));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    if (value2 == 0) {
+    const uint64_t oldParentNode = *reinterpret_cast<const uint64_t*>(self);
+    if (oldParentNode == 0) {
         return callResult1;
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(oldParentNode + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return callResult1;
     }
-    return reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
+    return reinterpret_cast<NiRefObject*>(oldParentNode)->DeleteThis();
 }
 }   // namespace ns_QueuedNodeAttaches_dtor
 
@@ -5440,7 +5438,7 @@ Object2* BShkbAnimationGraph_GetGraphTypeImpl(void*, BSTSmartPointer_BShkbAnimat
 
 int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledClipGenerator(Object3* apArg1, BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
-    int value7 = 1;
+    int result = 1;
     if (aspGraph->pPtr != 0)
     {
         int value6 = 1;
@@ -5461,9 +5459,9 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledCl
             }
             value6 = value5;
         }
-        value7 = value6;
+        result = value6;
     }
-    return value7;
+    return result;
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledClipGenerator
 
@@ -5605,11 +5603,11 @@ Object* std_unique_ptr_scalar_deleting_dtor_QueuedNodeAttaches(Object* apArg1, i
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(apArg1->_Myptr->ChildrenToAttach, apArg2);
         if (value->spParentNode != 0)
         {
-            NiNode* value3 = value->spParentNode;
+            NiNode* oldParentNode = value->spParentNode;
             long count0 = _InterlockedDecrement((long*)&value->spParentNode->m_uiRefCount);
             if (count0 == 0)
             {
-                value3->DeleteThis();
+                oldParentNode->DeleteThis();
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5868,12 +5866,12 @@ unsigned int BSTArray_Add_QueuedNodeAttaches(Object* apThis, Arg1* amValue)
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	unsigned __int64 v2 = amValue->_Myptr;
 	amValue->_Myptr = 0;
-	ploc->u0 = (unsigned __int64)v2;
+	ploc->u0 = v2;
 	}
 	return iindex;
 }
@@ -6313,7 +6311,7 @@ void BSTArray_Clear_QueuedNodeAttaches(Object* apArg1, unsigned char abFreeMemor
                     value11 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -6665,9 +6663,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -6736,7 +6734,7 @@ unsigned char TESForm::GetReflectedByAutoWater() const
     struct Sky { char m_pad[1];
     Sky* GetSkyStaticColor();
 };
-Sky* Sky::GetSkyStaticColor() { return (Sky*)(this + 0x144); }
+Sky* Sky::GetSkyStaticColor() { return this + 0x144; }
 
 // @f4 0x1403e8ec0  bscore/BSTScatterTable.h:1634
 template unsigned int BSTScatterTableDefaultHashPolicy<BSMultiBoundNode*>::Hash(BSMultiBoundNode* const&) const;

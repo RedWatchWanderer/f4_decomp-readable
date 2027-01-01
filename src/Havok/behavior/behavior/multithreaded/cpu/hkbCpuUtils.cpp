@@ -306,17 +306,15 @@ void hkbCpuUtils_flattenModifiers(hkbModifier* __restrict rootModifierClone, hkb
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, modifiersLeafFirst, 8);
         }
         *(hkbModifier**)((uint8_t*)modifiersLeafFirst->m_data + (int64_t)modifiersLeafFirst->m_size * 8) = rootModifierClone;
-        modifiersLeafFirst->m_size = modifiersLeafFirst->m_size + 1;
+        ++modifiersLeafFirst->m_size;
     }
     int64_t remaining = count;
     if (remaining > 0)
     {
-        int64_t offset;
-        offset = 0;
+        int64_t offset = 0;
         do
         {
-            hkbModifier* child;
-            child = *(hkbModifier**)((uint8_t*)behaviorData->m_activeChildren_m_data + offset + 8);
+            hkbModifier* child = *(hkbModifier**)((uint8_t*)behaviorData->m_activeChildren_m_data + offset + 8);
             hkbCpuUtils_flattenModifiers(child, rootBehavior, modifiersLeafFirst);
             offset += 0x18;
         } while (--remaining != 0);

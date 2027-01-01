@@ -3441,12 +3441,11 @@ public:
 
 // src: PC_PDB_2019 0x14089f5c0
 void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-  unsigned int icombatGroupID;
   BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, hAttacker);
   hAttacker = apLoadGameBuffer->formData.GetActor()->GetActorHandle();
   BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, hTarget);
   hLastTarget = hTarget;
-  icombatGroupID = 0;
+  unsigned int icombatGroupID = 0;
   apLoadGameBuffer->LoadDataEndian(&icombatGroupID, 4, 4);
   pCombatGroup = CombatManager_GetCombatGroup(BSTSingletonSDMBase_pinstanceS_CombatManager, icombatGroupID);
   apLoadGameBuffer->LoadDataEndian(&eCurrentStance, 4, 4);
@@ -4561,31 +4560,6 @@ namespace ns_CombatController_StartHoldPosition {
 
 class CombatController;
 
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -4747,7 +4721,7 @@ void CombatController::StartHoldPosition(TESPackage* apPackage, const IAIWorldLo
     };
     if (holdAreaArray[0].location || holdAreaArray[1].location || holdAreaArray[2].location) {
         CombatAreaHoldPosition* area =
-            new (MemoryManager::GetSingleton().Allocate(sizeof(CombatAreaHoldPosition), 0, false)) CombatAreaHoldPosition(this, holdAreaArray);
+            new (MemoryManager::Instance().Allocate(sizeof(CombatAreaHoldPosition), 0, false)) CombatAreaHoldPosition(this, holdAreaArray);
         area->package = apPackage;
         CombatAreaArray.Add(area);
     }

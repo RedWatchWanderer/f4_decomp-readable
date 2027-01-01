@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141bd53a0  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:84
 // src: checked FO4 clone template; target RTTI identifies NiSwitchStringExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.

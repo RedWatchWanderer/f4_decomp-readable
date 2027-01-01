@@ -537,10 +537,6 @@ extern "C" void BSResourceNiBinaryStream_BufferType_dtor(BufferType* self)
 }   // namespace ns_BSResourceNiBinaryStream_BufferType_dtor
 
 // @f4 0x141b93f20
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BSResourceNiBinaryStream;
 
@@ -552,22 +548,13 @@ void* ScalarDeletingDestructor(BSResourceNiBinaryStream* object, unsigned int fl
 {
     BSResourceNiBinaryStream_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x141b93f80
 namespace ns_BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class Stream
 {
 public:
@@ -605,9 +592,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor(uint32_t deleteFlags);

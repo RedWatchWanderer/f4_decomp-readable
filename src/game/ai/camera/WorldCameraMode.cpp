@@ -320,7 +320,6 @@ struct Sun
 
 class NiAVObject
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -372,7 +371,6 @@ public:
 
 class Type7_18
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -472,7 +470,7 @@ void WorldCameraMode_DoCameraMoveTransition()
 	TESWaterReflections* pwaterReflections = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
 	if (pwaterReflections)
 	{
-	pwaterReflections->usFlags = pwaterReflections->usFlags | 0x1000;
+	pwaterReflections->usFlags |= 0x1000;
 	}
 	WorldCameraMode_pPreviousLightingTemplate = psky->pExtLightingOverride;
 	psky->pExtLightingOverride = 0;
@@ -528,7 +526,7 @@ extern uint8_t * ImageSpaceManager_pInstance;
 void WorldCameraMode::UndoCameraMoveTransition()
 {
     uint8_t *self;
-    uint8_t *v1;
+    uint8_t *waterReflectionCubeMap;
 
     if (WorldCameraMode_bInMapMode != '\0') {
         BGSTerrainManager_bLockedUpdates = 1;
@@ -543,7 +541,7 @@ void WorldCameraMode::UndoCameraMoveTransition()
         BGSTerrainChunk::SetMapMode(false);
         BGSDistantObjectBlock::SetMapMode(false);
         self = *(uint8_t **)(tes + 0x98);
-        if (self != (uint8_t *)0x0) {
+        if (self != nullptr) {
             ((Sky *)(self))->PerformWeatherStateOp((Sky::WeatherStateOperation)(1));
             {
                 uint64_t saved = WorldCameraMode_pPreviousRegion;
@@ -562,14 +560,13 @@ void WorldCameraMode::UndoCameraMoveTransition()
             ((Sky *)(self))->ClearStoredCloudTextures();
         }
         WorldCameraMode_pPreviousRegion = 0;
-        v1 = ((uint8_t *)(((TESWaterSystem *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem))->FindWaterReflectionCubeMap(false)));
-        if (v1 != (uint8_t *)0x0) {
-            *(uint16_t *)(v1 + 0x10) = *(uint16_t *)(v1 + 0x10) & 0xefff;
+        waterReflectionCubeMap = ((uint8_t *)(((TESWaterSystem *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem))->FindWaterReflectionCubeMap(false)));
+        if (waterReflectionCubeMap != nullptr) {
+            *(uint16_t *)(waterReflectionCubeMap + 0x10) &= 0xefff;
         }
         *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem + 0xa0) = 0;
         WorldCameraMode_bUndidCameraMoveTransition = 1;
     }
-    return;
 }
 }   // namespace ns_WorldCameraMode_UndoCameraMoveTransition
 
@@ -1168,7 +1165,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         }
 
         void* skyCell = TES_GetSkyCell(tes);
-        if (skyCell != 0 && *(uint8_t*)((uint8_t*)skyCell + 0x44) == 8)
+        if (skyCell != 0 && *((uint8_t*)skyCell + 0x44) == 8)
         {
             CullCellNodeFunctor_operator_call(cullNodeFunc, skyCell);
         }

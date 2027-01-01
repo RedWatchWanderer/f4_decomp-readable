@@ -16,7 +16,6 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "shared/AllocatorStub.h"
-#include "shared/ArenaPage.h"
 #include "shared/BlockPool.h"
 #include "shared/BucketNode.h"
 #include "shared/Container.h"
@@ -30,7 +29,6 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/OwnedObject.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
@@ -46,7 +44,6 @@
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/HashEntry.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/Output.h"
@@ -80,6 +77,7 @@
 #include "BSTEventSource.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1065,9 +1063,8 @@ void* WorkbenchMenuBase_UpdateMenu(void*);
 void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
 {
     int tmp;
-    TESObjectREFR* sprobot;
     void* result = BuildABot_QBuildRobot(&tmp);
-    sprobot = 0;
+    TESObjectREFR* sprobot = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &sprobot);
     Object5* value8 = (Object5*)sprobot;
     if (BuildABot_pCurrentModNode != 0)
@@ -1077,7 +1074,7 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
         if (result3 != 0)
         {
             Object3* result4 = value3->Get3D();
-            if ((((uint8_t)(result4->m108 >> 37) & 1)) != 0)
+            if (((uint8_t)(result4->m108 >> 37) & 1) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
@@ -1092,8 +1089,8 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
     if (value8 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value8->m20;
-        long result7 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result7 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -1609,16 +1606,13 @@ void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, TESBoundObject*
 
 int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGSInventoryItem* obj2)
 {
-    TESBoundObject* pobj;
-    layout::BGSInventoryItem_Stack* ptr2;
-    unsigned int value;
     unsigned int modRank;
     RobotModMenu* ptr3;
     __int64 ptr4;
     RobotModMenu* ptr5;
-    pobj = obj2->pObject;
-    ptr2 = obj2->spStackData.pPtr;
-    value = 0;
+    TESBoundObject* pobj = obj2->pObject;
+    layout::BGSInventoryItem_Stack* ptr2 = obj2->spStackData.pPtr;
+    unsigned int value = 0;
     again:
     if (ptr2 != 0) {
         modRank = ExtraDataList_GetModRank(ptr2->spExtra.pPtr);
@@ -1627,12 +1621,12 @@ int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGS
         if (modRank == 0) goto again;
     }
     if (pobj->cFormType == 35) {
-        if (((unsigned char)((unsigned int)pobj->iFormFlags >> 7) & 1) != 0) {
+        if (((unsigned char)(pobj->iFormFlags >> 7) & 1) != 0) {
             ptr3 = obj->__this;
-            ptr4 = (__int64)(unsigned int)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
+            ptr4 = (__int64)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
             if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(reinterpret_cast<__int64>(pobj))) {
                 ptr5 = obj->__this;
-                if (*(unsigned char*)((char*)((__int64)(unsigned int)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
+                if (*(unsigned char*)((char*)((__int64)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
                     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<__int64>(ptr5), pobj, 1);
                     *(unsigned char*)obj->foundLooseMod = 1;
                 }
@@ -2013,6 +2007,14 @@ uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, BGSKey
 
 // @f4 0x140baf510  game/interface/menus/RobotModMenu.cpp:822
 namespace ns_RobotModMenu_lambda_6230ca1a_operator_call {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 namespace BuildABot { class ModTreeNode; }
 
 struct FilterClosure;
@@ -2471,7 +2473,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     __int64 v1119;
     __int64 v1120;
     __int64 v1121;
-    unsigned char v1126;
+    unsigned char shouldShowModSlot;
     unsigned char v1135;
     __int64 v1136;
     __int64 v1137;
@@ -2496,94 +2498,94 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     unsigned char t12;
     unsigned char t24;
     unsigned char t38;
-    v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1008 = (__int64)((__int64)(apForm));
-    v1009 = (__int64)(*(__int64*)((char*)(v1007) + 64));
-    v1010 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (unsigned int)((unsigned int)0);
-    v1013 = (unsigned int)((unsigned int)0);
-    Scaleform_GFx_Movie_CreateObject((__int64)(v1009), (__int64)(v1010), (int)((int)(v1013)), (int)((int)(v1012)), (int)((int)(v1011)));
-    v1027 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)2);
-    *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)((unsigned char)1);
+    v1006 = self;
+    v1007 = *(__int64*)((char*)(self));
+    v1008 = apForm;
+    v1009 = *(__int64*)((char*)(v1007) + 64);
+    v1010 = *(__int64*)((char*)(v1006) + 8);
+    v1011 = (unsigned int)0;
+    v1012 = (unsigned int)0;
+    v1013 = (unsigned int)0;
+    Scaleform_GFx_Movie_CreateObject(v1009, v1010, (int)(v1013), (int)(v1012), (int)(v1011));
+    v1027 = *(__int64*)((char*)(v1006) + 8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(int*)((char*)((__int64)&lframe) + 8) = 2;
+    *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)1;
     v1028 = (unsigned int)(*(int*)((char*)(v1027) + 8));
-    v1029 = (__int64)(*(__int64*)((char*)(v1027) + 16));
-    v1030 = (__int64)(*(__int64*)((char*)(v1027)));
-    v1031 = (unsigned int)(v1028 & (unsigned int)143);
-    v1032 = (__int64)((__int64)&lframe);
+    v1029 = *(__int64*)((char*)(v1027) + 16);
+    v1030 = *(__int64*)((char*)(v1027));
+    v1031 = v1028 & (unsigned int)143;
+    v1032 = (__int64)&lframe;
     v1033 = (__int64)(const char*)"enabled";
     v1034 = (unsigned char)(v1031 == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1030), (__int64)(v1029), (__int64)(v1033), (__int64)(v1032), (unsigned char)(v1034));
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1030, v1029, v1033, v1032, v1034);
     v1048 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    v1049 = (unsigned int)(v1048 >> (unsigned char)6);
+    v1049 = v1048 >> (unsigned char)6;
     t12 = (unsigned char)((unsigned char)(v1049) & (unsigned char)1);
     if (t12 != (unsigned char)0) {
-        v1050 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1051 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1052 = (__int64)((__int64)&lframe);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
+        v1050 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1051 = *(__int64*)((char*)((__int64)&lframe));
+        v1052 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1051, v1052, v1050);
     }
-    v1066 = (__int64)(v1008);
-    displayName = (__int64)BGSKeyword_GetDisplayName((__int64)(v1066));
-    v1080 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(displayName);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)6);
+    v1066 = v1008;
+    displayName = BGSKeyword_GetDisplayName(v1066);
+    v1080 = *(__int64*)((char*)(v1006) + 8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = displayName;
+    *(int*)((char*)((__int64)&lframe) + 8) = 6;
     v1081 = (unsigned int)(*(int*)((char*)(v1080) + 8));
-    v1082 = (__int64)(*(__int64*)((char*)(v1080) + 16));
-    v1083 = (__int64)(*(__int64*)((char*)(v1080)));
-    v1084 = (unsigned int)(v1081 & (unsigned int)143);
-    v1085 = (__int64)((__int64)&lframe);
+    v1082 = *(__int64*)((char*)(v1080) + 16);
+    v1083 = *(__int64*)((char*)(v1080));
+    v1084 = v1081 & (unsigned int)143;
+    v1085 = (__int64)&lframe;
     v1086 = (__int64)(const char*)"text";
     v1087 = (unsigned char)(v1084 == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1083), (__int64)(v1082), (__int64)(v1086), (__int64)(v1085), (unsigned char)(v1087));
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1083, v1082, v1086, v1085, v1087);
     v1101 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    v1102 = (unsigned int)(v1101 >> (unsigned char)6);
+    v1102 = v1101 >> (unsigned char)6;
     t24 = (unsigned char)((unsigned char)(v1102) & (unsigned char)1);
     if (t24 != (unsigned char)0) {
-        v1103 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1104 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1105 = (__int64)((__int64)&lframe);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1104), (__int64)(v1105), (__int64)(v1103));
+        v1103 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1104 = *(__int64*)((char*)((__int64)&lframe));
+        v1105 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1104, v1105, v1103);
     }
-    v1119 = (__int64)(*(__int64*)((char*)(v1006)));
-    v1120 = (__int64)(v1008);
-    v1121 = (__int64)(*(__int64*)((char*)(v1119)));
-    v1126 = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot((__int64)(v1120));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)3);
-    v1135 = (unsigned char)(-v1126);
-    v1136 = (__int64)((__int64)&lframe);
+    v1119 = *(__int64*)((char*)(v1006));
+    v1120 = v1008;
+    v1121 = *(__int64*)((char*)(v1119));
+    shouldShowModSlot = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot(v1120);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(int*)((char*)((__int64)&lframe) + 8) = 3;
+    v1135 = (unsigned char)(-shouldShowModSlot);
+    v1136 = (__int64)&lframe;
     v1137 = (__int64)(const char*)"filterFlag";
-    v1138 = (unsigned int)((v1126 != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1139 = (unsigned int)(v1138 + (unsigned int)2);
+    v1138 = (shouldShowModSlot != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0;
+    v1139 = v1138 + (unsigned int)2;
     *(int*)((char*)((__int64)&lframe) + 16) = (int)(v1139);
-    v1140 = (__int64)(*(__int64*)((char*)(v1006) + 8));
+    v1140 = *(__int64*)((char*)(v1006) + 8);
     v1141 = (unsigned int)(*(int*)((char*)(v1140) + 8));
-    v1142 = (__int64)(*(__int64*)((char*)(v1140) + 16));
-    v1143 = (__int64)(*(__int64*)((char*)(v1140)));
-    v1144 = (unsigned int)(v1141 & (unsigned int)143);
+    v1142 = *(__int64*)((char*)(v1140) + 16);
+    v1143 = *(__int64*)((char*)(v1140));
+    v1144 = v1141 & (unsigned int)143;
     v1145 = (unsigned char)(v1144 == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1143), (__int64)(v1142), (__int64)(v1137), (__int64)(v1136), (unsigned char)(v1145));
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1143, v1142, v1137, v1136, v1145);
     v1159 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    v1160 = (unsigned int)(v1159 >> (unsigned char)6);
+    v1160 = v1159 >> (unsigned char)6;
     t38 = (unsigned char)((unsigned char)(v1160) & (unsigned char)1);
     if (t38 != (unsigned char)0) {
-        v1161 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1162 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1163 = (__int64)((__int64)&lframe);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1162), (__int64)(v1163), (__int64)(v1161));
+        v1161 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1162 = *(__int64*)((char*)((__int64)&lframe));
+        v1163 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1162, v1163, v1161);
     }
-    v1177 = (__int64)(*(__int64*)((char*)(v1006) + 16));
-    v1178 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    v1179 = (__int64)(*(__int64*)((char*)(v1177) + 16));
-    v1180 = (__int64)(*(__int64*)((char*)(v1177)));
-    Scaleform_GFx_Value_ObjectInterface_PushBack((__int64)(v1180), (__int64)(v1179), (__int64)(v1178));
-    v1197 = (unsigned int)((int)1);
-    return (int)((int)(v1197));
+    v1177 = *(__int64*)((char*)(v1006) + 16);
+    v1178 = *(__int64*)((char*)(v1006) + 8);
+    v1179 = *(__int64*)((char*)(v1177) + 16);
+    v1180 = *(__int64*)((char*)(v1177));
+    Scaleform_GFx_Value_ObjectInterface_PushBack(v1180, v1179, v1178);
+    v1197 = (unsigned int)(1);
+    return (int)(v1197);
 }
 }   // namespace ns_RobotModMenu_lambda_ffce3b7b_operator_call
 
@@ -6222,35 +6224,8 @@ struct ModChoiceData {
 template BSTArray<ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_ctor::ModChoiceData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140bb45e0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140bb4830  bsmenu/tmenufactory.h:39
 struct UI;
@@ -6318,52 +6293,8 @@ void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(BSTArra
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140bb4b00  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140bb4c40  bscore/BSTScatterTable.h:1024
 namespace BuildABot { class ModTreeNode; }
@@ -6629,18 +6560,8 @@ template unsigned int BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocat
 template unsigned int BSTArray<BSTTuple<NiAVObject*,BGSKeyword const*>, BSTArrayHeapAllocator>::Add(BSTTuple<NiAVObject*,BGSKeyword const*>&&);
 
 // @f4 0x140bb5300  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add {
-void** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add
+namespace BuildABot { class ModTreeNode; }
+template unsigned int BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Add(BuildABot::ModTreeNode* const&);
 
 // @f4 0x140bb5330  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
@@ -6665,108 +6586,15 @@ template BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*, BSTScatterTa
 template BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140bb5490  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140bb5500  bscore/BSTArray.inl:1188
 template void BSTArray<BSTTuple<TESObjectWEAP*,unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bb5550  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_Page {
-    void* cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* list, BSTObjectArena_Page* block);
-
-inline void DiscardBlock(BSTObjectArena* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear
+namespace BuildABot { class ModTreeNode; }
+template void BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140bb56a0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BuildABot {
@@ -7044,22 +6872,8 @@ template const BGSKeyword* const& BSTScatterTableEntry<BGSKeyword const*, unsign
 template unsigned int BSTHashMap<BGSKeyword const*, unsigned int>::MapBase::QSize() const;
 
 // @f4 0x140bb5fe0  bscore/BSTObjectArena.h:154
-// src: PDB 1.10.155 name BSTObjectArena::QSize.
-struct ObjectWithValue38 {
-  void *pScrapHeap;
-  void *pHead;
-  void *ppTail;
-  void *pCurr;
-  void *pAvail;
-  void *pCurrAddPos;
-  void *pCurrHeadPos;
-  uint32_t Size;
-};
-
-// description (ours): reads the 32-bit value at offset 0x38.
-uint32_t BSTObjectArena_ModTreeNode_ptr_BSTObjectArenaScrapAlloc_QSize(const ObjectWithValue38 *object) {
-  return object->Size;
-}
+namespace BuildABot { class ModTreeNode; }
+template unsigned int BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x140bb5ff0  bscore/BSTScatterTable.h:1243
 template unsigned int BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::QSizeImpl() const;
@@ -7099,70 +6913,12 @@ template void BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase
 template void BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140bb6490  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BuildABot {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BuildABot(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template void BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140bb6510  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve
+namespace BuildABot { class ModTreeNode; }
+template void* BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140bb65c0  bscore/BSTScatterTable.h:370
 namespace BuildABot { class ModTreeNode; }
@@ -7192,35 +6948,8 @@ bool RobotModMenu_ShouldInitToFirstMod(const RobotModMenu*)
 template void BSTEventSource<ActorCPMEvent>::UnregisterSink(BSTEventSink<ActorCPMEvent>*);
 
 // @f4 0x140bb6bd0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142a8a390  bscore/bscoremath.h:47
 extern float DEG_1_RobotModMenu;

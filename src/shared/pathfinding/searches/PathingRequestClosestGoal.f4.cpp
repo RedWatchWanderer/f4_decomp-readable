@@ -619,11 +619,6 @@ uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathing
 
 // @f4 0x1407907b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class BSPathingAvoidNodeArray;
 
 
@@ -682,9 +677,7 @@ class PathingRequestClosestGoal : public PathingRequest {
 public:
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual ~PathingRequestClosestGoal();
@@ -741,8 +734,7 @@ public:
 		base->size = 0;
 		unsigned int requested = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
 		BSTArrayAllocatorFunctor<A> functor(this);
-		bool bres;
-		bres = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
+		bool bres = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
 		if (bres && aiInitialSize != 0)
 		{
 			T* items = reinterpret_cast<T*>(data);

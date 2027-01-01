@@ -33,6 +33,7 @@
 #include "enums/HUDColorTypes.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -315,18 +316,17 @@ void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t);
 uint64_t * PowerArmorHUDCompass_ctor(uint64_t *self,uint64_t arFlashObject,uint64_t apMemberName)
 
 {
-  uint64_t value1;
   uint8_t value2 [464];
 
-  value1 = nsHUDModes_QPowerArmorGeometryModesA();
-  HUDCompassBase_ctor((uint64_t)(self),(uint64_t)(arFlashObject),(uint64_t)(apMemberName),(uint64_t)(value1));
+  uint64_t value1 = nsHUDModes_QPowerArmorGeometryModesA();
+  HUDCompassBase_ctor((uint64_t)(self),arFlashObject,apMemberName,value1);
   *self = (uint64_t)PowerArmorHUDCompass_vftable_BSGFxDisplayObject;
   self[10] = (uint64_t)PowerArmorHUDCompass_vftable_BSTEventSink;
   value1 = BSGFxDisplayObjectScopedUpdate_ctor((uint64_t)(value2),(uint64_t)(self + 0x1f));
-  BSGFxDisplayObjectScopedUpdate_SetVisible((uint64_t)(value1),(uint64_t)(0));
+  BSGFxDisplayObjectScopedUpdate_SetVisible(value1,(uint64_t)(0));
   BSGFxDisplayObjectScopedUpdate_dtor((uint64_t)(value2));
   value1 = BSGFxDisplayObjectScopedUpdate_ctor((uint64_t)(value2),(uint64_t)(self + 0x35));
-  BSGFxDisplayObjectScopedUpdate_SetVisible((uint64_t)(value1),(uint64_t)(0));
+  BSGFxDisplayObjectScopedUpdate_SetVisible(value1,(uint64_t)(0));
   BSGFxDisplayObjectScopedUpdate_dtor((uint64_t)(value2));
   return self;
 }
@@ -1466,33 +1466,7 @@ BSTEventSource_ShowingLongSubtitleEvent::BSTEventSource_ShowingLongSubtitleEvent
 }   // namespace ns_BSTEventSource_ShowingLongSubtitleEvent_ctor
 
 // @f4 0x140a1e260  bscore/BSTObjectArena.h:145
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::BSTObjectArena();
 
 // @f4 0x140a1e380  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_ctor {
@@ -1867,71 +1841,7 @@ void BSTEventSource_ShowingLongSubtitleEvent::BSTEventSource_ShowingLongSubtitle
 }   // namespace ns_BSTEventSource_ShowingLongSubtitleEvent_dtor
 
 // @f4 0x140a1eb00  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Item {
-    uint8_t data[0x38];
-};
-
-struct Page {
-    Item cBuffer[48];
-    Page* pNext;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        pHead = next;
-    }
-
-    ~BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48();
-};
-
-// Drains remaining 56-byte items and releases active and free-list pages.
-// src: reasoned name
-BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48::~BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48() {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[48]) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        Page* next = pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-        pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::~BSTObjectArena();
 
 // @f4 0x140a1ec80  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_dtor {
@@ -2116,13 +2026,6 @@ void HUDCompassBase_dtor(HUDCompassBase* object)
 
 // @f4 0x140a1f140
 namespace ns_BSTEventSink_ShowingLongSubtitleEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (BSTEventSink<ShowingLongSubtitleEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class BSTEventSink
@@ -2138,9 +2041,7 @@ void* BSTEventSink<ShowingLongSubtitleEvent>::BSTEventSink_ShowingLongSubtitleEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2148,12 +2049,6 @@ void* BSTEventSink<ShowingLongSubtitleEvent>::BSTEventSink_ShowingLongSubtitleEv
 
 // @f4 0x140a1f190
 namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2196,10 +2091,7 @@ BSTValueEventSink<ShowingLongSubtitleEvent>* BSTValueEventSink_ShowingLongSubtit
 {
     sink->BSTValueEventSink<ShowingLongSubtitleEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2209,12 +2101,6 @@ BSTValueEventSink<ShowingLongSubtitleEvent>* BSTValueEventSink_ShowingLongSubtit
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingLongSubtitleEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent;
@@ -2238,11 +2124,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2253,10 +2135,6 @@ namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_scalar_deleting
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ShowingLongSubtitleEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfShowingLongSubtitleEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfShowingLongSubtitleEvent(void* object, uint32_t flags) {
@@ -2264,10 +2142,7 @@ void* DeleteEventSourceOfShowingLongSubtitleEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2286,11 +2161,6 @@ struct std_unique_ptr_HUDCompassDirectionMarker {
     HUDCompassDirectionMarker* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_HUDCompassDirectionMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassDirectionMarker(std_unique_ptr_HUDCompassDirectionMarker* holder, uint32_t flags)
@@ -2299,10 +2169,7 @@ std_unique_ptr_HUDCompassDirectionMarker* std_unique_ptr_scalar_deleting_dtor_HU
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -2321,11 +2188,6 @@ struct std_unique_ptr_HUDCompassMarker {
     HUDCompassMarker* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_HUDCompassMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassMarker(std_unique_ptr_HUDCompassMarker* holder, uint32_t flags)
@@ -2334,10 +2196,7 @@ std_unique_ptr_HUDCompassMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassM
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -2345,22 +2204,14 @@ std_unique_ptr_HUDCompassMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassM
 
 // @f4 0x140a1f3e0
 namespace ns_HUDCompass_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDCompass_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDCompass_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDCompass_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2368,22 +2219,14 @@ void* HUDCompass_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140a1f440
 namespace ns_HUDCompassBase_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDCompassBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDCompassBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDCompassBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2391,22 +2234,15 @@ void* HUDCompassBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140a1f4a0
 struct Node;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void HUDCompassBase_dtor(Node* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 Node* PowerArmorHUDCompass_scalar_deleting_dtor(Node* node, uint32_t deletionFlags)
 {
     HUDCompassBase_dtor(node);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager::Instance().Deallocate(node, false);
     }
     return node;
 }
@@ -2519,112 +2355,10 @@ uint32_t BSTArray_AddUninitialized_HUDCompassMarker(PointerArray* array)
 }   // namespace ns_BSTArray_AddUninitialized_HUDCompassMarker
 
 // @f4 0x140a1f830  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Begin {
-struct Page
-{
-    uint8_t unknown000[0xa80];
-    void* pNext;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator
-{
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator(void* first, void* second) : pCurrPos(first), pCurrPage(second) {}
-
-    void* pCurrPos;
-    void* pCurrPage;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48
-{
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-};
-
-BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Begin(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* file, BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator* range)
-{
-    void* end = file->pCurrHeadPos;
-    void* position = file->pCurrAddPos;
-
-    *range = end == position
-        ? BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator(
-            file->pCurr
-                ? (position >= (void*)&file->pCurr->pNext
-                    ? (file->pCurr->pNext ? file->pCurr->pNext : position)
-                    : position)
-                : position,
-            0)
-        : BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator(file->pHead ? end : 0, file->pHead);
-
-    return range;
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Begin
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Iterator BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Begin() const;
 
 // @f4 0x140a1f8a0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Begin {
-struct Page
-{
-    void* firstEntry;
-};
-
-struct PagePool
-{
-    std::aligned_storage<0xa80, 8>::type cBuffer;
-    Page endPage;
-};
-
-struct EntryIterator
-{
-    void* entry;
-    void* owner;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48
-{
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    PagePool* pCurr;
-    Page* pAvail;
-    Page* pCurrAddPos;
-    Page* pCurrHeadPos;
-
-    EntryIterator BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Begin() const;
-};
-
-EntryIterator BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48::BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Begin() const
-{
-    Page* endEntry = pCurrHeadPos;
-    Page* beginEntry = pCurrAddPos;
-    EntryIterator empty;
-    EntryIterator nonempty;
-    const EntryIterator* selected;
-    if (endEntry == beginEntry)
-    {
-        void* entry = beginEntry;
-        if (pCurr && beginEntry >= &pCurr->endPage)
-        {
-            void* firstEntry = pCurr->endPage.firstEntry;
-            if (firstEntry)
-                entry = firstEntry;
-        }
-
-        empty.entry = entry;
-        empty.owner = 0;
-        selected = &empty;
-    }
-    else
-    {
-        nonempty.owner = pHead;
-        nonempty.entry = nonempty.owner ? endEntry : 0;
-        selected = &nonempty;
-    }
-    return *selected;
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Begin
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Iterator BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Begin() const;
 
 // @f4 0x140a1f910  bscore/BSTArray.inl:1188
 template<class T0> class BSTValueRequestEvent;
@@ -2705,91 +2439,7 @@ void BSTArray_Clear_HUDCompassMarker(OwnedItemArray* array, bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_HUDCompassMarker
 
 // @f4 0x140a1fad0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Clear {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* arena, void* page);
-
-// BSTObjectArena<T>::Clear  // src: modding community
-class BSTObjectArena {
-public:
-    struct Elem {
-        uint8_t data[56];
-    };
-
-    struct Page {
-        Elem cBuffer[48];
-        Page* pNext;
-    };
-
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Elem* pCurrAddPos;
-    Elem* pCurrHeadPos;
-    uint32_t Size;
-
-    void Clear(bool freePages);
-};
-
-void BSTObjectArena::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        ++pCurrHeadPos;
-        Page* h = pHead;
-        if (pCurrHeadPos >= h->cBuffer + 48) {
-            Page* nextPage = h->pNext;
-            if (h == pCurr) {
-                pCurrAddPos = nullptr;
-                pCurrHeadPos = nullptr;
-                ppTail = &pHead;
-                pCurr = nullptr;
-            } else {
-                pCurrHeadPos = nextPage->cBuffer;
-            }
-            if (abFreeMemory) {
-                BSTObjectArenaScrapAlloc_Deallocate(this, h);
-            } else {
-                h->pNext = pAvail;
-                pAvail = pHead;
-            }
-            pHead = nextPage;
-        }
-        --Size;
-    }
-
-    while (pHead != nullptr) {
-        Page* nextPage = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = nullptr;
-            pCurrHeadPos = nullptr;
-            ppTail = &pHead;
-            pCurr = nullptr;
-        } else {
-            pCurrHeadPos = nextPage->cBuffer;
-        }
-        if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
-        } else {
-            pHead->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = nextPage;
-    }
-
-    pCurr = nullptr;
-    pCurrAddPos = nullptr;
-    pCurrHeadPos = nullptr;
-    ppTail = &pHead;
-
-    if (abFreeMemory) {
-        while (pAvail != nullptr) {
-            Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Clear
+template void BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Clear(bool);
 
 // @f4 0x140a1fc20  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_ClearFront {
@@ -3513,208 +3163,19 @@ class HUDCompassMarker;
 template void BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a20b20  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_RemoveHeadPage {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
-
-struct Page {
-    uint8_t cBuffer[0xa80];
-    Page* pNext;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// src: reasoned name
-void PopFrontPage(BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48* queue, bool abFreeMemory) {
-    Page* cur = queue->pHead;
-    Page* next = cur->pNext;
-    if (cur == queue->pCurr) {
-        queue->ppTail = &queue->pHead;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    } else {
-        queue->pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
-    } else {
-        cur->pNext = queue->pAvail;
-        queue->pAvail = queue->pHead;
-    }
-    queue->pHead = next;
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_RemoveHeadPage
+template void BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::RemoveHeadPage(bool);
 
 // @f4 0x140a20bb0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve {
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48;
-
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48* pool, unsigned int size);
-
-struct Block
-{
-    unsigned char data[0xa80];
-    Block* next;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48
-{
-    unsigned char pad_0[0x10];
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    unsigned char* pCurrAddPos;
-    Block* pCurrHeadPos;
-    unsigned int Size;
-};
-
-// src: reasoned name
-void* PoolAlloc(BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48* pool)
-{
-    Block* block = pool->pCurr;
-    if (block == 0 || pool->pCurrAddPos == block->data + 0xa80)
-    {
-        Block* fresh = pool->pAvail;
-        if (fresh != 0)
-        {
-            pool->pAvail = fresh->next;
-        }
-        else
-        {
-            fresh = (Block*)BSTObjectArenaScrapAlloc_Allocate(pool, 0xa88);
-        }
-        if (fresh != 0)
-        {
-            Block** link = &fresh->next;
-            *link = 0;
-            Block** oldTail = pool->ppTail;
-            *oldTail = fresh;
-            pool->ppTail = link;
-        }
-        pool->pCurr = fresh;
-        pool->pCurrAddPos = fresh->data;
-        if (pool->pCurrHeadPos == 0)
-        {
-            pool->pCurrHeadPos = fresh;
-        }
-    }
-    unsigned char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 0x38;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve
+template void* BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Reserve();
 
 // @f4 0x140a20c40  bscore/bstevent.h:166
 template void BSTEventSource<ShowingLongSubtitleEvent>::UnregisterSink(BSTEventSink<ShowingLongSubtitleEvent>*);
 
 // @f4 0x140a20ec0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_begin {
-struct Page
-{
-    uint8_t unknown000[0xa80];
-    void* pNext;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator
-{
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator(void* first, void* second) : pCurrPos(first), pCurrPage(second) {}
-
-    void* pCurrPos;
-    void* pCurrPage;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48
-{
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-};
-
-BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_begin(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* file, BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator* range)
-{
-    void* end = file->pCurrHeadPos;
-    void* position = file->pCurrAddPos;
-
-    *range = end == position
-        ? BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator(
-            file->pCurr
-                ? (position >= (void*)&file->pCurr->pNext
-                    ? (file->pCurr->pNext ? file->pCurr->pNext : position)
-                    : position)
-                : position,
-            0)
-        : BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Iterator(file->pHead ? end : 0, file->pHead);
-
-    return range;
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_begin
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Iterator BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::begin() const;
 
 // @f4 0x140a20f30  bscore/BSTObjectArena.h:555
-// src: reasoned name. A block of a chunked queue: 0xa80 bytes of items, then the link to the next block.
-struct QueueBlockA80 {
-    char cBuffer[0xa80];    // 000
-    QueueBlockA80* pNext;  // a80
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePositionA80 {
-    QueuePositionA80(char* item, QueueBlockA80* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    QueueBlockA80* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0xa80-byte blocks.
-struct ChunkedQueueA80 {
-    void* unk00;           // 00
-    QueueBlockA80* first;  // 08
-    void* unk10;           // 10
-    QueueBlockA80* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueueA80Reader : public ChunkedQueueA80 {
-public:
-    QueuePositionA80 BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePositionA80 ChunkedQueueA80Reader::BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_begin()
-{
-    return writePosition == readPosition ? QueuePositionA80(ReadStart(), 0)
-                                         : QueuePositionA80(first ? writePosition : 0, first);
-}
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Iterator BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::begin() const;
 
 // @f4 0x142a787e0  game/interface/hud/HUDCompass.cpp:32
 namespace ns_init_HUDCompassBase_CompassViewAngle_SC {

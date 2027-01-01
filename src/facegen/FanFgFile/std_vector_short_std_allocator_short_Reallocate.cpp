@@ -1,37 +1,17 @@
 #define _HAS_EXCEPTIONS 0
 #include "f4_common.h"
 #include <new>
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    // The engine heap lives in a static buffer that is constructed on first use.
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
+#include "MemoryManager.h"
 
 // The game routes the global operators to its own heap.
 inline void* __cdecl operator new(size_t aSize)
 {
-    return MemoryManager::GetSingleton().Allocate(aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 inline void __cdecl operator delete(void* apMemory)
 {
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 #include <vector>

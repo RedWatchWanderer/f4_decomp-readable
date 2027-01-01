@@ -469,37 +469,37 @@ uint8_t* BSFixedString_operator_assign(uint8_t*, uint8_t*);
 
 void BSScript_NF_util_NativeFunctionBase_InitParamNames(layout::NF_util_NativeFunctionBase* self, uint32_t auiParamCount)
 {
-    if ((auiParamCount >= 1)) {
+    if (auiParamCount >= 1) {
         BSFixedString_operator_assign((uint8_t*)self->kDescTable.pEntries, sNativeParam1NameC);
     }
-    if ((auiParamCount >= 2)) {
+    if (auiParamCount >= 2) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x10), sNativeParam2NameC);
     }
-    if ((auiParamCount >= 3)) {
+    if (auiParamCount >= 3) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x20), sNativeParam3NameC);
     }
-    if ((auiParamCount >= 4)) {
+    if (auiParamCount >= 4) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x30), sNativeParam4NameC);
     }
-    if ((auiParamCount >= 5)) {
+    if (auiParamCount >= 5) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x40), sNativeParam5NameC);
     }
-    if ((auiParamCount >= 6)) {
+    if (auiParamCount >= 6) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x50), sNativeParam6NameC);
     }
-    if ((auiParamCount >= 7)) {
+    if (auiParamCount >= 7) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x60), sNativeParam7NameC);
     }
-    if ((auiParamCount >= 8)) {
+    if (auiParamCount >= 8) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x70), sNativeParam8NameC);
     }
-    if ((auiParamCount >= 9)) {
+    if (auiParamCount >= 9) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) - 0xffffffffffffff80ull), sNativeParam9NameC);
     }
-    if ((auiParamCount >= 0xa)) {
+    if (auiParamCount >= 0xa) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x90), sNativeParam10NameC);
     }
-    if ((auiParamCount >= 0xb)) {
+    if (auiParamCount >= 0xb) {
         BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0xa0), sNativeParam11NameC);
         return;
     } else {
@@ -573,18 +573,11 @@ NativeFunctionBase::~NativeFunctionBase()
 
 // @f4 0x14270dd00
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IFunction_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_IFunction_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -614,12 +607,8 @@ struct NativeFunctionBase
     void* sDocString; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSScript_IFunction_vftable[];
 extern unsigned char BSScript_NF_util_NativeFunctionBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSScript_Internal_VDescTable_dtor(void*);
 
@@ -634,11 +623,7 @@ void* BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor(NativeFunctionBas
     apArg1->m0 = BSScript_IFunction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

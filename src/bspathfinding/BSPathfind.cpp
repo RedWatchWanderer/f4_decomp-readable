@@ -98,10 +98,10 @@ void* BSScrapNavmeshInfoPath_ctor(BSScrapNavmeshInfoPath* apArg1)
     sub->m8 = 0;
     sub->m10 = 0;
     BSTArrayBase_ctor(&sub->m18);
-    int value2 = apArg1->Infos_uiAllocSize;
+    int allocSize = apArg1->Infos_uiAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    BSTArrayBase_SetAllocSize(&apArg1->m18, &tmp, value2, 0 + 0x20, 8);
+    BSTArrayBase_SetAllocSize(&apArg1->m18, &tmp, allocSize, 0 + 0x20, 8);
     int value3 = sub->m10;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = sub;
@@ -234,8 +234,7 @@ BSPathing* BSPathing_ctor(BSPathing* apArg1)
     }
     apArg1->m0 = BSPathing_vftable;
     {
-      Object2* sub;
-      sub = (Object2*)hoist0;
+      Object2* sub = (Object2*)hoist0;
       sub->m8 = 0x43340000;
       sub->m0 = FindTriangleForLocationFilterCheckDeltaZ_vftable;
       sub->mc = 0x42800000;
@@ -522,7 +521,6 @@ unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* 
 
 // @f4 0x14248f360  bspathfinding/BSPathfind.cpp:1471
 namespace ns_BSPathing_GetNavmeshNormalForLocation {
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 };
@@ -537,7 +535,7 @@ public:
         T* p = pPtr;
         if (p && _InterlockedDecrement((long*)((uint8_t*)p + 8)) == 0)
         {
-            delete (BSNavmesh *)p;
+            delete p;
         }
     }
 
@@ -666,15 +664,15 @@ int BSPathing_CheckSphere(const BSPathing* apThis, BSPathingLocation& arLocation
 {
     StackObj30 checkSphereVisitor;
     float value = arLocation.Location_x;
-    float value2 = arLocation.Location_y;
+    float locationY = arLocation.Location_y;
     checkSphereVisitor.m0 = CheckSphereVisitor_vftable;
     checkSphereVisitor.Center_x = value;
-    float value3 = arLocation.Location_z;
-    checkSphereVisitor.Center_y = value2;
+    float locationZ = arLocation.Location_z;
+    checkSphereVisitor.Center_y = locationY;
     checkSphereVisitor.bSphereFits = 1;
-    checkSphereVisitor.Center_z = value3;
+    checkSphereVisitor.Center_z = locationZ;
     checkSphereVisitor.fRadius = afRadius;
-    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, value2, afRadius, aucActorTraversalFlags, &checkSphereVisitor);
+    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, locationY, afRadius, aucActorTraversalFlags, &checkSphereVisitor);
     return checkSphereVisitor.bSphereFits;
 }
 }   // namespace ns_BSPathing_CheckSphere
@@ -945,10 +943,8 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
             Object3* value7 = (Object3*)ExpiredNavmeshArray_pBuffer;
             if (sub->m10 != 0)
             {
-                void* value2 = ExpiredNavmeshArray_pBuffer;
-                int value3 = sub->m10;
-                Object3* cur = (Object3*)value2;
-                unsigned __int64 cur2 = (unsigned int)value3;
+                Object3* cur = (Object3*)ExpiredNavmeshArray_pBuffer;
+                unsigned __int64 cur2 = (unsigned int)sub->m10;
                 do
                 {
                     if (cur->m0 != 0)
@@ -960,7 +956,7 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
                         }
                     }
                     cur = (Object3*)((uint8_t*)cur + 0x8);
-                    cur2 = cur2 - 1;
+                    --cur2;
                 } while ((cur2) != 0);
                 value7 = cur;
             }
@@ -1048,8 +1044,7 @@ uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t self, uint64_t arReques
 {
     *reinterpret_cast<uint64_t*>(self + 0x8) = arRequest;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrianglePathWaterAndLedgeSplitter_vftable);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
-    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = value3;
+    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
     GenerateNodeForArcParameters_ctor((self + 0x14));
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
@@ -1094,14 +1089,11 @@ extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 void ExpiredNavmeshesReadLock_Lock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = self->bLocked;
-    if (value1 != 0) {
+    if (self->bLocked != 0) {
         return;
     }
-    const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-    BSReadWriteLock_LockForRead((value2 + 0x30));
+    BSReadWriteLock_LockForRead((BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 0x30));
     self->bLocked = 1;
-    return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Lock
 
@@ -1113,14 +1105,11 @@ extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 void ExpiredNavmeshesReadLock_Unlock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = self->bLocked;
-    if (value1 == 0) {
+    if (self->bLocked == 0) {
         return;
     }
-    const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-    BSPathing_UnlockExpiredNavMeshesForRead(value2);
+    BSPathing_UnlockExpiredNavMeshesForRead(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS);
     self->bLocked = 0;
-    return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Unlock
 
@@ -3501,8 +3490,7 @@ void BSTArrayBase_SetAllocSize(void*, void*, int, int, int);
 SortIntersectingEdgesFunctor* SortIntersectingEdgesFunctor::SortIntersectingEdgesFunctor_ctor(void* arCenter, float afRadius, float afHeightBelow, float afHeightAbove, BSScrapArray_BSFastNavmeshEdgeLocation* arOutEdges)
 {
     StackObj30 tmp;
-    void* allocatorVtable;
-    allocatorVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    void* allocatorVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     auto t1 = (uint8_t*)this;
     Object2* sub = (Object2*)(t1 + 8);
     this->m0 = (SortIntersectingEdgesFunctor_vftable);
@@ -4461,14 +4449,6 @@ namespace ns_BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -4482,11 +4462,7 @@ EventSink* EventSink::BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_dele
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -4504,14 +4480,10 @@ struct BSPathing
     unsigned char m18; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char FindTriangleForLocationFilter_vftable[];
 extern unsigned char BSPathing_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void* BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSPathing_scalar_deleting_dtor(BSPathing* apArg1, int apArg2)
 {
@@ -4521,11 +4493,7 @@ void* BSPathing_scalar_deleting_dtor(BSPathing* apArg1, int apArg2)
     BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4533,11 +4501,6 @@ void* BSPathing_scalar_deleting_dtor(BSPathing* apArg1, int apArg2)
 
 // @f4 0x14249a5c0
 namespace ns_CheckSphereVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AUEdgeFoundVisitor@BSPathing@@)
 class BSPathing {
 public:
@@ -4559,10 +4522,7 @@ void* ScalarDeletingDestructor(CheckSphereVisitor* object, unsigned int flags)
 {
     object->CheckSphereVisitor::~CheckSphereVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4571,18 +4531,11 @@ void* ScalarDeletingDestructor(CheckSphereVisitor* object, unsigned int flags)
 // @f4 0x14249a610
 namespace ns_BSPathing_EdgeFoundVisitor_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSPathing_EdgeFoundVisitor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSPathing_EdgeFoundVisitor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4597,18 +4550,11 @@ void* BSPathing_EdgeFoundVisitor_scalar_deleting_dtor(void** self, uint32_t flag
 // @f4 0x14249a660
 namespace ns_FindClosestOpenEdgeFunctor_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSPathing_EdgeFoundVisitor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* FindClosestOpenEdgeFunctor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4622,12 +4568,6 @@ void* FindClosestOpenEdgeFunctor_scalar_deleting_dtor(void** self, uint32_t flag
 
 // @f4 0x14249a6b0
 namespace ns_FindTriangleForLocationTraversableFilter_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (FindTriangleForLocationFilter, vtable slot 0 is its scalar deleting destructor)
 class FindTriangleForLocationFilter
 {
@@ -4641,9 +4581,7 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationTraversableFilter_sc
 {
 	this->FindTriangleForLocationFilter::~FindTriangleForLocationFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -4651,12 +4589,6 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationTraversableFilter_sc
 
 // @f4 0x14249a700
 namespace ns_FindTriangleForLocationWaterFilter_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (FindTriangleForLocationFilter, vtable slot 0 is its scalar deleting destructor)
 class FindTriangleForLocationFilter
 {
@@ -4670,9 +4602,7 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationWaterFilter_scalar_d
 {
 	this->FindTriangleForLocationFilter::~FindTriangleForLocationFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -4680,10 +4610,6 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationWaterFilter_scalar_d
 
 // @f4 0x14249a750
 namespace ns_IPathSmootherRayCast_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IPathSmootherRayCast_dtor(void*, int);
 
 void* IPathSmootherRayCast_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4691,11 +4617,7 @@ void* IPathSmootherRayCast_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathSmootherRayCast_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4703,13 +4625,6 @@ void* IPathSmootherRayCast_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14249a7b0
 namespace ns_ITrianglePathSplitter_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ITrianglePathSplitter, vtable slot 0 is its scalar deleting destructor)
 class ITrianglePathSplitter
 {
@@ -4723,9 +4638,7 @@ void* ITrianglePathSplitter::ITrianglePathSplitter_scalar_deleting_dtor(unsigned
 {
 	this->ITrianglePathSplitter::~ITrianglePathSplitter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -4744,10 +4657,6 @@ namespace ns_PathSmootherRayCastBuildNodesForLargeZDelta_scalar_deleting_dtor {
 // Deallocate (reinitialising the allocation fence first if needed).
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];        // cbuffer
-    extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
-    void MemoryManager_UpdateInitState(char*, unsigned int*);   // MemoryManager::UpdateInitState
-    void MemoryManager_Deallocate(char*, void*, bool);     // MemoryManager::Deallocate
     void BSTArrayBase_dtor(void*);                  // BSTArrayBase::~BSTArrayBase
     void BSScrapArrayAllocator_Deallocate(void*);                  // BSScrapArrayAllocator::Deallocate
     void IPathSmootherRayCast_dtor(void*);                  // IPathSmootherRayCast::~IPathSmootherRayCast
@@ -4787,9 +4696,7 @@ void* PathSmootherRayCastBuildNodesForLargeZDelta_scalar_deleting_destructor(Obj
     BSTArrayBase_dtor(pSize);
     IPathSmootherRayCast_dtor(obj);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, false);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
     return obj;
 }
@@ -4797,10 +4704,6 @@ void* PathSmootherRayCastBuildNodesForLargeZDelta_scalar_deleting_destructor(Obj
 
 // @f4 0x14249a920
 namespace ns_TrianglePathSegment_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void TrianglePathSegment_dtor(void*, int);
 
 void* TrianglePathSegment_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4808,11 +4711,7 @@ void* TrianglePathSegment_scalar_deleting_dtor(void* apArg1, int apArg2)
     TrianglePathSegment_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4820,10 +4719,6 @@ void* TrianglePathSegment_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14249a980
 namespace ns_TrianglePathWaterAndLedgeSplitter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void TrianglePathWaterAndLedgeSplitter_dtor(void*, int);
 
 void* TrianglePathWaterAndLedgeSplitter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4831,11 +4726,7 @@ void* TrianglePathWaterAndLedgeSplitter_scalar_deleting_dtor(void* apArg1, int a
     TrianglePathWaterAndLedgeSplitter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4914,14 +4805,13 @@ inline uint32_t acc_0x10_0(uint8_t *r) { return *(uint32_t *)(r + 0x10); }
 
 uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
-    uint32_t iindex;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     m_s18.f1 = self;
-    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
-    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != (uint64_t *)0x0)) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x18,(uint8_t *)&m_s18.f0, acc_0x10_0(self),0x30);
+    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != nullptr)) {
         *v2 = *(uint64_t *)aValue;
         *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);
         *(uint32_t *)(v2 + 2) = *(uint32_t *)(aValue + 0x10);

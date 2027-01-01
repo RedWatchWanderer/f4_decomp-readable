@@ -26,25 +26,6 @@ struct TlsScopeGuard {
     ~TlsScopeGuard() { etMemContextS = saved; }
 };
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMemoryManager, unsigned int* apInitState);
-public:
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    static MemoryManager* GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager* MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class TESForm {
 public:
     static TESForm* GetFormByNumericID(unsigned int aFormID);
@@ -140,7 +121,7 @@ void BGSImpactDataSet::CreateDefaultImpactDataSet()
     TlsScopeGuard guard(0x62);
     BGSImpactDataSet_pDefaultImpactDataSet = dynamic_cast<BGSImpactDataSet*>(TESForm::GetFormByNumericID(0x276));
     if (!BGSImpactDataSet_pDefaultImpactDataSet) {
-        void* pMem = MemoryManager::GetSingleton()->Allocate(sizeof(BGSImpactDataSet), 0, false);
+        void* pMem = MemoryManager::Instance().Allocate(sizeof(BGSImpactDataSet), 0, false);
         BGSImpactDataSet_pDefaultImpactDataSet = pMem ? new (pMem) BGSImpactDataSet() : 0;
         BGSImpactDataSet_pDefaultImpactDataSet->SetFormID(0x276, true);
         BGSImpactDataSet_pDefaultImpactDataSet->SetFormEditorID("DefaultImpactDataSet");
@@ -591,11 +572,6 @@ template void ConcreteFormFactory<BGSImpactDataSet, 104>::ConcreteObjectFormFact
 
 // @f4 0x1404af410  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*);
 extern void TESForm_InitializeData(TESForm*);
@@ -650,9 +626,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1404af410
 TESForm* ConcreteFormFactory<BGSImpactDataSet, 104>::Create() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSImpactDataSet), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSImpactDataSet), 0, false);
     return new (storage) BGSImpactDataSet;
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_Create

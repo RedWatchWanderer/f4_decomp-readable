@@ -273,14 +273,13 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x38);
-    if (value1 == 0) {
+    const uint8_t buffersAllocated = *reinterpret_cast<const uint8_t*>(self + 0x38);
+    if (buffersAllocated == 0) {
         return;
     }
     const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     reinterpret_cast<MemoryHeap*>(value2)->Free(value3);
-    return;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor
 

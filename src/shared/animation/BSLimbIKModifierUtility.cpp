@@ -9,6 +9,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "types/bhkWorld.h"
+#include "MemoryManager.h"
 
 // @f4 0x14081c330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLimbIKModifierUtility_lambda_3917b636_operator_call {
@@ -213,12 +214,6 @@ float BSLimbIKModifierUtility_GetConversionScaleImpl()
 
 // @f4 0x14081c580  shared/animation/BSLimbIKModifierUtility.cpp:113
 namespace ns_BSLimbIKModifierUtility_ConstructPickCacheImpl {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Stand-in for the cast-info base; its constructor is BSLimbIKModifierCastInfo_ctor.
 class CastInfoBase_BSLimbIKModifierCastInfo_ctor
 {
@@ -228,9 +223,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 };
@@ -380,15 +373,10 @@ bool BSLimbIKModifierUtility_lambda_654da1c9_helper_func_cdecl(void* const& aHan
 
 // @f4 0x14081cbc0
 namespace ns_BSLimbIKModifierUtility_scalar_deleting_dtor {
-struct MemoryManager;
 class BSLimbIKModifierUtility;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern BSLimbIKModifierUtility* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility; // the shared utility instance
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, int32_t alignment) throw();
 void BSILimbIKModifierSingleton_dtor(BSLimbIKModifierUtility* utility) throw();
 
 class BSLimbIKModifierUtility
@@ -405,11 +393,7 @@ public:
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Scalar deleting destructor: tears the utility down and frees it when bit 0 of the flags is set.

@@ -3070,7 +3070,7 @@ Scaleform::ResourceFormatter::ValueType::ValueType(unsigned __int64 rc, Scalefor
     : IsString(false)
 {
     RC_Provider = (void*)&provider;
-    Resource.unk00 = (uint64_t)rc;
+    Resource.unk00 = rc;
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_uint64_ResouceProvider
 
@@ -5570,32 +5570,24 @@ Scaleform_StringDataPtr* Scaleform_BoolFormatter_GetResult(Scaleform_BoolFormatt
 
 // @f4 0x1421b8630  Scaleform/kernel/SF_MsgFormat.cpp:1360
 namespace ns_Scaleform_DoubleFormatter_GetResult {
-
 int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value1;
-  int64_t value2;
-
-  value2 = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
-  value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  int64_t size = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
+  int64_t valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_DoubleFormatter_GetResult
 
 // @f4 0x1421b8660  Scaleform/kernel/SF_MsgFormat.cpp:934
 namespace ns_Scaleform_LongFormatter_GetResult {
-
 int64_t * Scaleform_LongFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value1;
-  int64_t value2;
-
-  value2 = ((Scaleform::LongFormatter *)argument1)->GetSize();
-  value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  int64_t size = ((Scaleform::LongFormatter *)argument1)->GetSize();
+  int64_t valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_LongFormatter_GetResult
@@ -8255,7 +8247,6 @@ void NumericBase::ULong2String(char* buff, unsigned long value, bool separator, 
 
 // @f4 0x1421ba550  Scaleform/kernel/SF_MsgFormat.cpp:495
 namespace ns_Scaleform_NumericBase_ULongLong2String {
-
 struct Flags0 {
     unsigned int Precision : 5;
     unsigned int Width : 5;
@@ -8317,8 +8308,8 @@ void NumericBase::ULongLong2String(char* buff, uint64_t value, bool separator, u
             this->ValueStr = p;
             *p = this->b5.SeparatorChar;
         }
-        this->ValueStr = this->ValueStr - 1;
-        group = group - 1;
+        --this->ValueStr;
+        --group;
         *(this->ValueStr) = digits[(uint8_t)rem];
         val = q;
     } while (val != 0);
@@ -8370,14 +8361,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -8540,7 +8529,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -8590,7 +8578,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

@@ -738,7 +738,6 @@ void NiExtraData_CreateObject();
 void CreateNS_NiExtraData_Create(void)
 {
     NiExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141b970b0
@@ -746,10 +745,6 @@ namespace ns_NiExtraData_scalar_deleting_dtor {
 extern "C" void* NiExtraData_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct NiExtraData {
@@ -765,10 +760,7 @@ extern "C" NiExtraData* NiExtraData_scalar_deleting_dtor(NiExtraData* self, uint
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

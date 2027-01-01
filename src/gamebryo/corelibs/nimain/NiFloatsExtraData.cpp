@@ -108,7 +108,6 @@ void NiExtraData_LinkObject();
 void NiFloatsExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd17f0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:142
@@ -117,7 +116,6 @@ void NiExtraData_RegisterStreamables();
 void NiFloatsExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd1800  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:147
@@ -250,7 +248,7 @@ NiFloatsExtraData* NiFloatsExtraData_ctor_uint(NiFloatsExtraData* apThis, unsign
 	NiExtraData_ctor();
 	apThis->m_pfValue = 0;
 	apThis->pVtable = NiFloatsExtraData_vftable;
-	NiFloatsExtraData_SetArray(apThis, (unsigned int)uiSize, pfValue);
+	NiFloatsExtraData_SetArray(apThis, uiSize, pfValue);
 	return apThis;
 }
 }   // namespace ns_NiFloatsExtraData_ctor_uint
@@ -334,7 +332,6 @@ void NiFloatsExtraData_CreateObject();
 void CreateNS_NiFloatsExtraData_Create(void)
 {
     NiFloatsExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141bd1ba0  gamebryo/corelibs/nimain/NiFloatsExtraData.inl:18
@@ -351,8 +348,7 @@ extern unsigned char NiFloatsExtraData_vftable[];
 uint64_t NiFloatsExtraData_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x20));
     *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
     return NiExtraData_dtor(self);
 }
@@ -368,11 +364,7 @@ struct NiFloatsExtraData
     void* m_pfValue; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFloatsExtraData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiExtraData_dtor(void*);
 
@@ -384,11 +376,7 @@ void* NiFloatsExtraData_scalar_deleting_dtor(NiFloatsExtraData* apArg1, int apAr
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

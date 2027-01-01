@@ -1,22 +1,13 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "MemoryManager.h"
 typedef uint64_t vfunc_t(...);
 
-class MemoryManager;
 void ** AssignStringHandle(void **, char const *);
 namespace InterfaceStrings { ::BSFixedString const & QHUDMenu(); }
 void GenerateHUDMessage_uint(uint8_t *a1,uint8_t a2,char *a3,uint32_t a4);
-class MemoryManager {
-    friend void ::GenerateHUDMessage_uint(uint8_t *a1,uint8_t a2,char *a3,uint32_t a4);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) uint32_t etMemContextS;
 void UIMessageQueue_AddMessage_HUDData(uint8_t *, uint8_t *, uint32_t, uint8_t *);
@@ -42,10 +33,7 @@ void GenerateHUDMessage_uint(uint8_t *arType,uint8_t abFlag,char *apString,uint3
     v5 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue != (uint8_t *)0x0;
     MemoryContextScope ctx0(0x42);
     if (v5) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x50, 0, false)));
         if (this_00 != (uint8_t *)0x0) {
             v2 = (uint64_t *)HUDData_ctor(this_00);
         }

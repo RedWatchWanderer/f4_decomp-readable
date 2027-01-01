@@ -217,14 +217,14 @@ BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThi
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSInterpValueModifier_vftable;
 	apThis->m_source = mod->m_source;
 	apThis->m_target = mod->m_target;
 	apThis->m_result = mod->m_result;
 	apThis->m_gain = mod->m_gain;
 	unsigned int u682 = mod->m_timeStep;
-	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_userData |= 2;
 	apThis->m_timeStep = u682;
 	return apThis;
 }

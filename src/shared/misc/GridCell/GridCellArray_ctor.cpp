@@ -3,16 +3,12 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x1401d2b20
 
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* memoryManager, uint32_t* initState);
-void* MemoryManager_Allocate(void* memoryManager, size_t size, uint32_t alignment, bool aligned);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void SettingHandlerMap_SettingUpdated(const Setting& setting);
@@ -25,9 +21,7 @@ static const GameHeap gameHeap = GameHeap();
 
 inline void* operator new[](size_t size, GameHeap)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline void operator delete[](void*, GameHeap)

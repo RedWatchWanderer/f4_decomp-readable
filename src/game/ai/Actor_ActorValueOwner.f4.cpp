@@ -270,8 +270,8 @@ extern "C" bool BShkbAnimationGraph_SetVariableImpl_float(void* graph, void* nam
 void BSAnimationGraphManager::TargetFunc(float** arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
-        void* graph = spGraphA.Data()[i];
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize; ++uigraph) {
+        void* graph = spGraphA.Data()[uigraph];
         if (graph) {
             BShkbAnimationGraph_SetVariableImpl_float(graph, &FixedStrings_strReloadSpeedMult, **arFunctor);
         }

@@ -37,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -60,7 +61,6 @@ void NiExtraData_RegisterStreamables();
 void BSPackedCombinedGeomDataExtra_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_RegisterStreamables
 
@@ -566,13 +566,11 @@ void NiExtraData_RegisterStreamables();
 void BSPackedCombinedSharedGeomDataExtra_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_RegisterStreamables
 
 // @f4 0x142846220  bsshader/BSPackedCombinedGeomDataExtra.cpp:1641
 namespace ns_BSPackedCombinedSharedGeomDataExtra_SaveBinary {
-
 void NiExtraData_SaveBinary();
 void BSTScatterTableBase_ForEachImpl_lambda_113c176a(void*, void*);
 
@@ -580,37 +578,34 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStre
 {
     struct Inner { void* a; void* b; };
     struct Outer { void* a; Inner* p; };
-    int64_t* pl1;
-    int64_t l2;
-    int count;
     Inner inner;
     Outer outer;
 
     NiExtraData_SaveBinary();
-    pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x90), 8));
-    pl1[1] = pl1[1] + l2;
+    int64_t* pl1 = *(int64_t**)(arStream + 0x3a0);
+    int64_t l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x90), 8));
+    pl1[1] += l2;
     pl1 = *(int64_t**)(0x3a0 + arStream);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x98), 4));
-    pl1[1] = pl1[1] + l2;
+    pl1[1] += l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x9c), 4));
-    pl1[1] = pl1[1] + l2;
+    pl1[1] += l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa0), 4));
-    pl1[1] = pl1[1] + l2;
+    pl1[1] += l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa4), 4));
-    pl1[1] = pl1[1] + l2;
-    count = *(int32_t *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
+    pl1[1] += l2;
+    int count = *(int32_t *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(&count, 4));
-    pl1[1] = pl1[1] + l2;
+    pl1[1] += l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     uint32_t n = ((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
-    void* buf = *(void* *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
+    void* buf = *&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(buf, n * 8));
-    pl1[1] = pl1[1] + l2;
+    pl1[1] += l2;
     inner.a = (void*)self;
     inner.b = (void*)arStream;
     outer.a = (void*)self;
@@ -914,13 +909,12 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshO
         node->pNodes[0] = 0;
       }
       BSTBTreePolicy_Node *old = index.root;
-      int split;
       BSTBTreePolicy_EntryAccum result;
       BSTBTreePolicy_PreviousValueInvokedDetect count;
       result.Entry.pKey = 0;
       result.Entry.usValue = 0;
       result.pNode = 0;
-      split = 0;
+      int split = 0;
       count.rHandler = &base;
       count.uiUniqueKey = 1;
       added =
@@ -1356,7 +1350,6 @@ void BSPackedCombinedGeomDataExtra_CreateObject();
 void CreateNS_BSPackedCombinedGeomDataExtra_Create(void)
 {
     BSPackedCombinedGeomDataExtra_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSPackedCombinedGeomDataExtra_Create
 
@@ -1508,7 +1501,6 @@ void BSPackedCombinedSharedGeomDataExtra_CreateObject();
 void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
 {
     BSPackedCombinedSharedGeomDataExtra_CreateObject();
-    return;
 }
 
 // @f4 0x1428476f0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1687
@@ -1700,17 +1692,11 @@ uint8_t BSStaticTriShapeDB_Builder_AddShape_BSGraphics(int64_t a1, int64_t* a2, 
 
 bool BSPackedCombinedGeomDataExtra_lambda_992ea5f0_operator_call(int64_t* self, uint64_t apShape, int64_t aShapeDataIndex)
 {
-    int64_t shapeData;
-    uint8_t accepted;
-    uint64_t* context;
-    uint32_t shapeSum;
-    uint64_t extra;
-
-    shapeData = *(int64_t *)(*self + 0x78) + (0xffffffff & aShapeDataIndex) * 0x28;
-    context = (uint64_t *)self[1];
-    shapeSum = *(int *)(shapeData + 0x10) + *(int *)(shapeData + 0xcu) + *(int32_t *)(8 + shapeData);
-    extra = *(uint64_t *)(*(uint64_t *)((uint8_t*)context + 0x10) + 0xb0) + (int64_t)*(unsigned int *)context[3u] * 8;
-    accepted = BSStaticTriShapeDB_Builder_AddShape_BSGraphics(*context, (int64_t *)(apShape), *(uint32_t *)(shapeData + 0x20), shapeSum * 3, extra);
+    int64_t shapeData = *(int64_t *)(*self + 0x78) + (0xffffffff & aShapeDataIndex) * 0x28;
+    uint64_t* context = (uint64_t *)self[1];
+    uint32_t shapeSum = *(int *)(shapeData + 0x10) + *(int *)(shapeData + 0xcu) + *(int32_t *)(8 + shapeData);
+    uint64_t extra = *(uint64_t *)(*(uint64_t *)((uint8_t*)context + 0x10) + 0xb0) + (int64_t)*(unsigned int *)context[3u] * 8;
+    uint8_t accepted = BSStaticTriShapeDB_Builder_AddShape_BSGraphics(*context, (int64_t *)(apShape), *(uint32_t *)(shapeData + 0x20), shapeSum * 3, extra);
     *(uint8_t *)context[1] = accepted;
     *(int *)context[3] = *(int32_t *)context[3] + 1;
     return *(char *)context[1] != '\0';
@@ -1762,10 +1748,10 @@ BSTArray_bool_BSScrapArrayAllocator* BSTArray_bool_BSScrapArrayAllocator_ctor_BS
 	BSTArrayBase_ctor(&apThis->k18);
 	kLocalm18.p8 = apThis;
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-	unsigned char initialReserve = BSTArrayBase_InitialReserve(&apThis->k18, &kLocalm18, (unsigned int)aiReserveSize, 1);
-	if ((unsigned char)initialReserve)
+	unsigned char initialReserve = BSTArrayBase_InitialReserve(&apThis->k18, &kLocalm18, aiReserveSize, 1);
+	if (initialReserve)
 	{
-	BSTArray_bool_BSScrapArrayAllocator_AddN(apThis, &aP0, (unsigned int)aiInitialSize);
+	BSTArray_bool_BSScrapArrayAllocator_AddN(apThis, &aP0, aiInitialSize);
 	}
 	return apThis;
 }
@@ -1789,9 +1775,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x142847d30  bscore/BSCRC32.h:107
@@ -3090,40 +3076,8 @@ namespace BSGraphics { class TriShape; }
 template BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142849460  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_Builder {
-struct Page
-{
-    unsigned char cBuffer[0x2000];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x2000 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position* BSTObjectArena_Begin_Builder(Position* result) const;
-
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position* BSTObjectArena::BSTObjectArena_Begin_Builder(Position* result) const
-{
-    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_Begin_Builder
+namespace ns_BSTObjectArena_Begin_Builder { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template BSTObjectArena<ns_BSTObjectArena_Begin_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Iterator BSTObjectArena<ns_BSTObjectArena_Begin_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Begin() const;
 
 // @f4 0x142849550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_GeomData {
@@ -3245,40 +3199,8 @@ namespace BSGraphics { class TriShape; }
 template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::SetAtImpl(BSGraphics::TriShape* const&, const unsigned int&);
 
 // @f4 0x14284a2e0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB {
-struct Page
-{
-    unsigned char cBuffer[0x2000];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x2000 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position* BSTObjectArena_begin_BSStaticTriShapeDB(Position* result) const;
-
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position* BSTObjectArena::BSTObjectArena_begin_BSStaticTriShapeDB(Position* result) const
-{
-    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB
+namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template BSTObjectArena<ns_BSTObjectArena_begin_BSStaticTriShapeDB::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Iterator BSTObjectArena<ns_BSTObjectArena_begin_BSStaticTriShapeDB::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::begin() const;
 
 // @f4 0x142b4bf50  bsshader/BSPackedCombinedGeomDataExtra.cpp:37
 namespace ns_init_BSPackedCombinedGeomDataExtra_TagS {

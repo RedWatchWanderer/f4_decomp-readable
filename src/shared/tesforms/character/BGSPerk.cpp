@@ -872,14 +872,6 @@ struct TESCondition {
     ~TESCondition();
 };
 
-class MemoryManager {
-    friend class BGSEntryPointPerkEntry;
-public:
-    void Deallocate(void* block, bool release);
-protected:
-    static void UpdateInitState(char* context, unsigned int* state);
-};
-
 struct BGSEntryPointFunctionData {
     virtual ~BGSEntryPointFunctionData();
 };
@@ -887,9 +879,6 @@ struct BGSEntryPointFunctionData {
 struct EntryPointPerkEntryData {
     unsigned char bytes[8];
 };
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class BGSPerk;
 class BGSEntryPointPerkEntry {
@@ -913,10 +902,7 @@ void BGSEntryPointPerkEntry::ClearData()
         while (--count >= 0)
             (--item)->~TESCondition();
 
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 
     if (pFunctionData)
@@ -1659,17 +1645,17 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void BGSPerk_InitItemImpl(BGSPerk* apThis)
 {
     int tmp;
-    if ((((uint8_t)(apThis->iFormFlags >> 3) & 1)) == 0)
+    if (((uint8_t)(apThis->iFormFlags >> 3) & 1) == 0)
     {
         TESCondition_InitItem(&apThis->m60, apThis);
-        void* value2;
+        void* perkEntriesBuffer;
         if (apThis->PerkEntries_iSize == 0)
         {
-            value2 = 0;
+            perkEntriesBuffer = 0;
         }
         else
         {
-            value2 = apThis->PerkEntries_pBuffer;
+            perkEntriesBuffer = apThis->PerkEntries_pBuffer;
         }
         void* value4;
         if (apThis->PerkEntries_iSize == 0)
@@ -1680,10 +1666,10 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
         {
             value4 = (uint8_t*)apThis->PerkEntries_pBuffer + ((unsigned __int64)(unsigned int)apThis->PerkEntries_iSize) * 8;
         }
-        Object2* value7 = (Object2*)value2;
-        if (value2 != value4)
+        Object2* value7 = (Object2*)perkEntriesBuffer;
+        if (perkEntriesBuffer != value4)
         {
-            Object2* cur = (Object2*)value2;
+            Object2* cur = (Object2*)perkEntriesBuffer;
             do
             {
                 if (cur->m0 != 0)
@@ -1697,8 +1683,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
         tmp = apThis->m80;
         if (apThis->m80 != 0)
         {
-            void* result3 = TESForm_GetFile(apThis, -1);
-            TESForm_AddCompileIndex(&tmp, result3);
+            TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apThis, -1));
             void* result5 = TESForm_GetFormByNumericID(tmp);
             void* result6 = RTDynamicCast(result5, 0, TESForm_RTTI_Type_Descriptor, BGSPerk_RTTI_Type_Descriptor, 0);
             (*(void**)&apThis->m80) = result6;
@@ -1706,8 +1691,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
         tmp = apThis->m88;
         if (apThis->m88 != 0)
         {
-            void* result7 = TESForm_GetFile(apThis, -1);
-            TESForm_AddCompileIndex(&tmp, result7);
+            TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apThis, -1));
             void* result9 = TESForm_GetFormByNumericID(tmp);
             void* result10 = RTDynamicCast(result9, 0, TESForm_RTTI_Type_Descriptor, BGSSoundDescriptorForm_RTTI_Type_Descriptor, 0);
             (*(void**)&apThis->m88) = result10;
@@ -2211,14 +2195,13 @@ char BGSPerk_GetIsPlayable(int64_t) __asm__("?BGSPerk_GetIsPlayable@ns_BGSPerk_G
 F4_RESULT BGSPerk_GetIsPlayable(int64_t self)
 
 {
-  char value1;
   uint64_t *value2;
 
-  value1 = *(char *)&((fields::BGSPerk *)self)->Data_bPlayable;
+  char value1 = *(char *)&((fields::BGSPerk *)self)->Data_bPlayable;
   if (value1 != '\0') {
     value2 = *(uint64_t * *)&((fields::BGSPerk *)self)->PerkConditions_pHead;
     do {
-      if (value2 == (uint64_t *)0x0) {
+      if (value2 == nullptr) {
         F4_RETURN(value1);
       }
       if (*(short *)(value2 + 3) == 0x46) {
@@ -2580,10 +2563,10 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 // @f4 0x140571740  shared/tesforms/character/BGSPerk.cpp:121
 uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
 {
-    if (!(apPerkRankData == 0)) {
+    if (apPerkRankData != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
-        if (!(value2 != value1)) {
+        if (value2 == value1) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apPerkRankData;
             return BSContainer::Stop;
         }
@@ -2647,14 +2630,13 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(ApplyPerksVisitor* arg1, PerkRa
     if (apPerkRankData == 0) {
         return BSContainer::Continue;
     }
-    BGSPerk* value1 = apPerkRankData->pPerk;
-    if (value1 == 0) {
+    BGSPerk* perk = apPerkRankData->pPerk;
+    if (perk == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value2 = apPerkRankData->cCurrentRank;
-    Actor* value3 = arg1->pOwner;
-    const uint64_t value4 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueApplyPerk(value4, value3, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
+    const uint8_t currentRank = apPerkRankData->cCurrentRank;
+    const uint64_t taskQueueInterface = TaskQueueInterface_pInstance;
+    TaskQueueInterface_QueueApplyPerk(taskQueueInterface, arg1->pOwner, perk, 0, static_cast<uint8_t>(static_cast<uint32_t>(currentRank)));
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSPerk_ApplyPerksVisitor_operator_call
@@ -4340,20 +4322,11 @@ struct StringArrayHeader
     uint32_t reserved;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void TESCondition_dtor(TESCondition* string);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 inline void FreeStringStorage(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 void* TESCondition::TESCondition_vector_deleting_dtor(uint32_t flags)
@@ -4388,10 +4361,6 @@ namespace ns_ConcreteFormFactory_BGSPerk_95_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSPerk_95_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfBGSPerk; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfBGSPerk(void* object, uint32_t flags) {
@@ -4399,10 +4368,7 @@ void* DeleteConcreteFormFactoryOfBGSPerk(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(95);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4416,12 +4382,8 @@ namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_scalar_deleting_dtor {
 extern "C" {
     void IFormFactory_UnregisterFormFactory(unsigned char a);
     void IFormFactory_dtor(void* self);
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char ConcreteFormFactory_BGSPerk_95_vftable;
 
 struct ConcreteFormFactoryBase {
@@ -4434,9 +4396,7 @@ ConcreteFormFactoryBase* ConcreteObjectFormFactory_BGSPerk_95_39_0_scalar_deleti
     IFormFactory_UnregisterFormFactory(0x5f);
     IFormFactory_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -4444,13 +4404,7 @@ ConcreteFormFactoryBase* ConcreteObjectFormFactory_BGSPerk_95_39_0_scalar_deleti
 
 // @f4 0x140573170
 namespace ns_BGSAbilityPerkEntry_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSPerkEntry_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSAbilityPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4459,12 +4413,7 @@ void* BGSAbilityPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4478,11 +4427,7 @@ namespace ns_BGSEntryPointPerkEntry_scalar_deleting_dtor {
 extern "C" {
     extern char BGSEntryPointPerkEntry_vftable[];
     extern char BGSPerkEntry_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void BGSEntryPointPerkEntry_ClearData(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct BGSEntryPointPerkEntry_scalar_deleting_dtor {
@@ -4497,22 +4442,14 @@ BGSEntryPointPerkEntry_scalar_deleting_dtor::BGSEntryPointPerkEntry_scalar_delet
     BGSEntryPointPerkEntry_ClearData(this);
     vptr = BGSPerkEntry_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_BGSEntryPointPerkEntry_scalar_deleting_dtor
 
 // @f4 0x140573230
 namespace ns_BGSPerk_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSPerk_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSPerk_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4520,9 +4457,7 @@ void* BGSPerk_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSPerk_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4530,13 +4465,7 @@ void* BGSPerk_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140573290
 namespace ns_BGSPerkEntry_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSPerkEntry_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4545,12 +4474,7 @@ void* BGSPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4559,13 +4483,7 @@ void* BGSPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
 // @f4 0x1405732e0
 namespace ns_BGSQuestPerkEntry_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSPerkEntry_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSQuestPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4574,12 +4492,7 @@ void* BGSQuestPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4587,13 +4500,7 @@ void* BGSQuestPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 }   // namespace ns_BGSQuestPerkEntry_scalar_deleting_dtor
 
 // @f4 0x140573330
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* MainStatusHandler_scalar_deleting_dtor_BGSPerk(PolymorphicObject* object, uint32_t flags)
@@ -4602,12 +4509,7 @@ void* MainStatusHandler_scalar_deleting_dtor_BGSPerk(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4726,27 +4628,6 @@ void ExtraInstanceDataArrayScrap::ConstructDefaultItems(uint32_t aiStartIndex, u
 
 // @f4 0x140573630  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSPerk_95_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // BGSPerk: a form class (0x98 bytes).
 class BGSPerk {
 public:
@@ -4764,7 +4645,7 @@ public:
 // Allocates and constructs a new BGSPerk.
 TESForm* BGSPerkFormFactory::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x98, 0, false);  // sizeof(BGSPerk)
+    void* memory = MemoryManager::Instance().Allocate(0x98, 0, false);  // sizeof(BGSPerk)
     if (memory) {
         return static_cast<BGSPerk*>(memory)->BGSPerk_ctor();
     }

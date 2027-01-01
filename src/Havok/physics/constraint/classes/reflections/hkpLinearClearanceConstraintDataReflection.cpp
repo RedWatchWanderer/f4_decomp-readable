@@ -27,12 +27,11 @@ extern void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag
 
 void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *p,uint32_t finishing)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpLinearClearanceConstraintData_vftable);
     hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag((uint64_t)(p + 4), (uint64_t)(finishing));
   }
-  return;
 }
 
 // @f4 0x141df24e0  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:168

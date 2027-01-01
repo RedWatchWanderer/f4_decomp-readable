@@ -386,32 +386,26 @@ extern void BSFixedStringCS_operator_assign(uint64_t, uint64_t);
 
 void TESResponse_Copy(int64_t self,int64_t apCopy)
 {
-  uint8_t stopOnSceneEnd;
-  uint16_t indexForTypedKeyword;
-  uint32_t value3;
-  uint64_t value4;
-
   memcpy_s((void *)(self + 0x10), (size_t)(4), (const void *)(apCopy + 0x10), (size_t)(4));
   BSFixedStringCS_operator_assign((uint64_t)(self), (uint64_t)(apCopy));
-  value4 = TESResponse_GetSpeakerIdle((uint64_t)(apCopy));
-  TESResponse_SetSpeakerIdle((uint64_t)(self), (uint64_t)(value4));
+  uint64_t value4 = TESResponse_GetSpeakerIdle((uint64_t)(apCopy));
+  TESResponse_SetSpeakerIdle((uint64_t)(self), value4);
   value4 = TESResponse_GetListenerIdle((uint64_t)(apCopy));
-  TESResponse_SetListenerIdle((uint64_t)(self), (uint64_t)(value4));
+  TESResponse_SetListenerIdle((uint64_t)(self), value4);
   ((fields::TESResponse *)self)->Data_uiPercent = ((fields::TESResponse *)apCopy)->Data_uiPercent;
   value4 = TESResponse_GetCameraPath((uint64_t)(apCopy));
-  TESResponse_SetCameraPath((uint64_t)(self), (uint64_t)(value4));
-  value3 = (uint32_t)TESResponse_GetCameraTargetAlias((uint64_t)(apCopy));
+  TESResponse_SetCameraPath((uint64_t)(self), value4);
+  uint32_t value3 = (uint32_t)TESResponse_GetCameraTargetAlias((uint64_t)(apCopy));
   TESResponse_SetCameraTargetAlias((uint64_t)(self), (uint64_t)(value3));
   value3 = (uint32_t)TESResponse_GetCameraLocationAlias((uint64_t)(apCopy));
   TESResponse_SetCameraLocationAlias((uint64_t)(self), (uint64_t)(value3));
-  stopOnSceneEnd = (uint8_t)TESResponse_GetStopOnSceneEnd((uint64_t)(apCopy));
+  uint8_t stopOnSceneEnd = (uint8_t)TESResponse_GetStopOnSceneEnd((uint64_t)(apCopy));
   TESResponse_SetStopOnSceneEnd((uint64_t)(self), (uint64_t)(stopOnSceneEnd));
   value4 = TESResponse_GetVoiceSound((uint64_t)(apCopy));
-  TESResponse_SetVoiceSound((uint64_t)(self), (uint64_t)(value4));
+  TESResponse_SetVoiceSound((uint64_t)(self), value4);
   value4 = BGSKeyword_GetTypedKeywordByIndex((uint64_t)(0xf), (uint64_t)(((fields::TESResponse *)apCopy)->FaceArchetype_KeywordIndex));
-  indexForTypedKeyword = (uint16_t)BGSKeyword_GetIndexForTypedKeyword((uint64_t)(value4), (uint64_t)(0xf));
+  uint16_t indexForTypedKeyword = (uint16_t)BGSKeyword_GetIndexForTypedKeyword(value4, (uint64_t)(0xf));
   ((fields::TESResponse *)self)->FaceArchetype_KeywordIndex = indexForTypedKeyword;
-  return;
 }
 }   // namespace ns_TESResponse_Copy
 
@@ -633,7 +627,6 @@ void BGSLocalizedStringIL_LoadChunk();
 void TESResponse_LoadResponseText(void)
 {
     BGSLocalizedStringIL_LoadChunk();
-    return;
 }
 
 // @f4 0x140612150  shared/tesforms/character/TESResponse.cpp:611
@@ -804,7 +797,6 @@ void BGSLocalizedStringIL_QString();
 void TESResponse_GetResponseText(void)
 {
     BGSLocalizedStringIL_QString();
-    return;
 }
 
 // @f4 0x1406123b0  shared/tesforms/character/TESResponse.cpp:396

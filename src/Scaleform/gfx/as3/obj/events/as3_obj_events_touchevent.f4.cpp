@@ -3631,7 +3631,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ErrorEvent_dtor {
 // src: PC_PDB_2019 0x142218f20
 
 namespace Scaleform { namespace GFx { namespace AS3 {
-
 template <unsigned Size>
 class RefCountBaseGC;
 
@@ -3727,14 +3726,12 @@ ErrorEvent::~ErrorEvent()
             ITraits = (RefCountBaseGC<328>*)((uintptr_t)pobj - 1);
         else if (pobj->RefCount & 0x3fffff)
         {
-            pobj->RefCount = pobj->RefCount - 1;
+            --pobj->RefCount;
             pobj->ReleaseInternal();
         }
     }
 }
-
 }}
-
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ErrorEvent_dtor
 

@@ -933,7 +933,7 @@ int         Semaphore::operator -= (int count)
 {
     ValueMutex.DoLock();
     if ((Value - count) >= 0)
-        Value = Value - count;
+        Value -= count;
     else
         Value = 0;
     ValueWaitCondition.NotifyAll();
@@ -3891,7 +3891,7 @@ namespace Scaleform
         ValueMutex.DoLock();
 
         if ((Value - count) >= 0)
-            Value = Value - count;
+            Value -= count;
         else
             Value = 0;
 

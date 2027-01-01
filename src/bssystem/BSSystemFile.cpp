@@ -37,7 +37,6 @@ void BSSystemFile_DoClose();
 void BSSystemFile_dtor(void)
 {
     BSSystemFile_DoClose();
-    return;
 }
 
 // @f4 0x141b46fb0  bssystem/BSSystemFile.cpp:97
@@ -145,11 +144,6 @@ void BSSystemFileAsyncFunctor_operator_call(BSSystemFileAsyncFunctor*)
 
 // @f4 0x141b472f0
 namespace ns_BSSystemFileAsyncFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSSystemFileAsyncFunctor@@)
 class BSSystemFileAsyncFunctor {
 public:
@@ -162,10 +156,7 @@ void* ScalarDeletingDestructor(BSSystemFileAsyncFunctor* object, unsigned int fl
 {
     object->BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -217,8 +208,8 @@ void BSSystemFile::WriteAsync(unsigned __int64 apvBuffer, unsigned __int64 auiBy
 {
 	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(this, apvBuffer, auiBytes, auiPos, arFunctor);
 	unsigned __int64 v0 = doWriteAsync;
-	uiFlags = uiFlags & 0x80000000;
-	uiFlags = uiFlags | (unsigned int)v0;
+	uiFlags &= 0x80000000;
+	uiFlags |= (unsigned int)v0;
 }
 
 // @f4 0x142aee050  bssystem/BSSystemFile.cpp:15

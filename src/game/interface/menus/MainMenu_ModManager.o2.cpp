@@ -12,6 +12,7 @@
 #include "shared/BSSystemFile.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140b74050  game/interface/menus/MainMenu_ModManager.cpp:3669
 namespace ns_ModManager_FixModDependencies {
@@ -233,33 +234,30 @@ void TESFile_SetChecked(uint8_t*, bool);
 uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(lambda_62b8d407* self, uint64_t arFilename)
 {
     uint64_t l18[2];
-    uint64_t t0;
-    uint8_t* string;
-    uint8_t* listFile;
     bool checkMastersPresent;
     bool checked;
     BSTArray_TESFile_ptr* t5;
     uint32_t t6;
     uint32_t addUninitialized;
-    t0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    string = BSFixedString_QString((uint8_t*)arFilename);
-    listFile = TESDataHandler_GetListFile((uint8_t*)t0, string);
-    if (((uint64_t)listFile != (uint64_t)0)) {
+    uint64_t t0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    uint8_t* string = BSFixedString_QString((uint8_t*)arFilename);
+    uint8_t* listFile = TESDataHandler_GetListFile((uint8_t*)t0, string);
+    if ((uint64_t)listFile != (uint64_t)0) {
         checkMastersPresent = TESFile_CheckMastersPresent(listFile);
-        if (((uint8_t)checkMastersPresent == (uint8_t)0x0)) {
+        if ((uint8_t)checkMastersPresent == (uint8_t)0x0) {
             checked = TESFile_GetChecked(listFile);
-            if (((uint8_t)checked != (uint8_t)0x0)) {
+            if ((uint8_t)checked != (uint8_t)0x0) {
                 TESFile_SetChecked(listFile, false);
             }
         }
         t5 = self->modfileA;
         t6 = t5->iAllocSize;
-        *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t5);
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t5) + (uint64_t)0x10), ((uint8_t*)l18), t6, 8);
-        if ((addUninitialized != 0xffffffffu)) {
-            if (((reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
+        if (addUninitialized != 0xffffffffu) {
+            if ((reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
+                *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
                 return BSContainer::Continue;
             } else {
                 return BSContainer::Continue;
@@ -283,38 +281,13 @@ void ModManager_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(ModManager_strEnteredText, apEnteredText, 0);
 	unsigned __int64 v0 = set;
-	ModManager_QueuedActions = ModManager_QueuedActions | 8;
+	ModManager_QueuedActions |= 8;
 }
 }   // namespace ns_ModManager_VirtualKeyboardDone
 
 // @f4 0x140b748c0  game/interface/menus/MainMenu_ModManager.cpp:4255
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_ConfirmCloseManager {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -478,8 +451,8 @@ namespace ModManager {
     // Closes the menu when the user answers yes.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
     class CloseModManager_ConfirmCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         CloseModManager_ConfirmCallback() : uiRefCount(0) {}
         int uiRefCount;
     };

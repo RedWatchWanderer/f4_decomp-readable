@@ -278,11 +278,6 @@ CombatInventoryItem* CombatInventoryItem::DisarmEffect_ctor()
 
 // @f4 0x140c5af50
 namespace ns_DisarmEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DisarmEffect;
 
 void ActiveEffect_dtor(DisarmEffect* object);  // DisarmEffect's destructor
@@ -293,10 +288,7 @@ void* ScalarDeletingDestructor(DisarmEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -318,18 +310,17 @@ unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckT
 
 unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (ptargetActor)
 	{
 	unsigned char canBeDisarmed = Actor_CanBeDisarmed(ptargetActor);
-	if ((unsigned char)canBeDisarmed)
+	if (canBeDisarmed)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}
@@ -468,15 +459,13 @@ void DisarmEffect_Update(DisarmEffect* apArg1, float apArg2)
     uint32_t local;
     if (ptargetActor)
     {
-        uint64_t flags;
-        flags = ptargetActor->m134;
+        uint64_t flags = ptargetActor->m134;
         if (((uint8_t)(flags >> 9) & 1) != 0)
         {
             uint64_t actorHandle;
             local = apArg1->hCaster;
             void* taskQueue = TaskQueueInterface_pInstance;
-            void* handle;
-            handle = Actor_GetActorHandle(ptargetActor, &actorHandle);
+            void* handle = Actor_GetActorHandle(ptargetActor, &actorHandle);
             TaskQueueInterface_QueueActorDisarm(taskQueue, handle, &local);
             ActiveEffect_Dispel(apArg1, 0);
         }

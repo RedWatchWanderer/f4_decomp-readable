@@ -264,7 +264,6 @@ int BGSTerminal_MenuItem_GetResultType(const BGSTerminal::MenuItem* holder)
 
 // @f4 0x140307100  shared/tesforms/objects/BGSTerminal.cpp:690
 namespace ns_BGSTerminal_MenuItem_ClearExistingResult {
-struct MemoryManager;
 struct TESTexture
 {
     virtual ~TESTexture();
@@ -275,11 +274,6 @@ struct TextPayload
     uintptr_t pData;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 void BSFixedStringCS_dtor(TextPayload* payload);
 
 struct MenuItem
@@ -307,9 +301,7 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
         if (text)
         {
             BSFixedStringCS_dtor(text);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, text, false);
+            MemoryManager::Instance().Deallocate(text, false);
         }
         unSelectionResult.text = 0;
         return;
@@ -361,10 +353,6 @@ namespace ns_BGSTerminal_MenuItem_LoadDisplayResultString {
 // Creates the object's 8-byte helper (+0x10), initialises it from the argument (BGSLocalizedString_LoadChunk) and updates the
 // flag bits at +0x22 (bit 3 set; bit 2 and the 2-bit field at 4 cleared). Real name unknown.
 
-extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
 struct BGSTerminal;
 BGSTerminal* BGSLocalizedString_ctor(BGSTerminal* helper);   // Helper()
 
@@ -372,9 +360,7 @@ struct BGSTerminal
 {
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void BGSLocalizedString_LoadChunk(void* source);
 
@@ -512,7 +498,6 @@ void TESFurniture_InitializeData();
 void BGSTerminal_InitializeData(void)
 {
     TESFurniture_InitializeData();
-    return;
 }
 }   // namespace ns_BGSTerminal_InitializeData
 
@@ -820,7 +805,7 @@ public:
 
     void DecRef()
     {
-        if ((_InterlockedDecrement((long*)&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1078,7 +1063,6 @@ void TESObjectACTI_LoadGame();
 void BGSTerminal_LoadGame(void)
 {
     TESObjectACTI_LoadGame();
-    return;
 }
 
 // @f4 0x140308620  shared/tesforms/objects/BGSTerminal.cpp:602
@@ -1087,7 +1071,6 @@ void TESForm_Revert();
 void BGSTerminal_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x140308630  game/ai/AIProcess.h:1380
@@ -1184,7 +1167,7 @@ uint64_t BGSTerminal_lambda_9ea1470d_operator_call(lambda_9ea1470d* self,MenuIte
   }
 finish:
   TESCondition_InitItem((uint64_t)(&arItem->Conditions),(uint64_t)(self->__this));
-  *(int *)self->iindex = *(int *)self->iindex + 1;
+  ++*(int *)self->iindex;
   return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_9ea1470d_operator_call
@@ -1609,18 +1592,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BGSTerminal_BodyTextItem* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1628,7 +1610,6 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BGSTe
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor
 
@@ -1778,10 +1759,6 @@ BGSNote* TESForm_DefaultFormIDResolver_BGSNote_operator_call(Context* context, c
 // @f4 0x140309110
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSTerminal_55_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1803,10 +1780,7 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteFormFactory_BGSTerminal_55_scalar_
 {
     object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1816,10 +1790,6 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteFormFactory_BGSTerminal_55_scalar_
 // @f4 0x140309180
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1841,10 +1811,7 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteObjectFormFactory_BGSTerminal_55_1
 {
     object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1853,13 +1820,7 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteObjectFormFactory_BGSTerminal_55_1
 
 // @f4 0x1403091f0
 namespace ns_BGSLocalizedString_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFixedStringCS_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSLocalizedString_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1867,9 +1828,7 @@ void* BGSLocalizedString_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFixedStringCS_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1878,10 +1837,6 @@ void* BGSLocalizedString_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x140309250
 namespace ns_BGSTerminal_scalar_deleting_dtor {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 struct BGSTerminal
 {
@@ -1895,9 +1850,7 @@ BGSTerminal* BGSTerminal::BGSTerminal_scalar_deleting_dtor(uint32_t flags)
     BGSTerminal_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1905,10 +1858,6 @@ BGSTerminal* BGSTerminal::BGSTerminal_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x1403092b0
 namespace ns_BGSTerminal_BodyTextItem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void TESCondition_dtor(void*, int);
 void BSFixedStringCS_dtor(void*);
 
@@ -1918,11 +1867,7 @@ void* BGSTerminal_BodyTextItem_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1930,10 +1875,6 @@ void* BGSTerminal_BodyTextItem_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140309320
 namespace ns_BGSTerminal_MenuItem_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct BGSLocalizedString
 {
 	char data[0x10];
@@ -1958,9 +1899,7 @@ MenuItem* BGSTerminal_MenuItem_scalar_deleting_dtor(MenuItem* apThis, unsigned i
 	BSFixedStringCS_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -2097,18 +2036,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_BodyTextItem* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2116,7 +2054,6 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BGST
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear
 
@@ -2132,10 +2069,9 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_MenuItem* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -2144,8 +2080,8 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTermi
         TESCondition_dtor((uint64_t)(value1 + 0x18));
         BSFixedStringCS_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x28;
-        value2 = value2 - 1;
+        value1 += 0x28;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2153,7 +2089,6 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTermi
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear
 
@@ -2251,14 +2186,9 @@ void BSTArray_ConstructDefaultItems_BGSTerminal(BSTArray_BGSTerminal_MenuItem* s
 
 // @f4 0x140309730  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSTerminal_55_Create {
-class MemoryManager;
 class BGSTerminal;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSTerminal* BGSTerminal_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2275,12 +2205,9 @@ public:
 BGSTerminal* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x1e0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BGSTerminal_ctor(storage);
     }

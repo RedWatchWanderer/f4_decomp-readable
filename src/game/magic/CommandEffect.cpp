@@ -319,13 +319,10 @@ void* Actor_InitCommandedActor(void*, void*, void*);
 
 void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    void* spcommanded;
-    void* spcaster;
-    int tmp3;
-    spcommanded = 0;
+    void* spcommanded = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m98, &spcommanded);
-    tmp3 = apThis->hCaster_iBits;
-    spcaster = 0;
+    int tmp3 = apThis->hCaster_iBits;
+    void* spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &spcaster);
     void* value7 = spcommanded;
     Object2* value8 = (Object2*)spcaster;
@@ -454,10 +451,6 @@ bool CommandEffect_lambda_ee3b429f_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x140c58890
 namespace ns_CommandEffect_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct CommandEffect
 {
 	void** pVtable;
@@ -473,9 +466,7 @@ CommandEffect* CommandEffect_scalar_deleting_dtor(CommandEffect* apThis, unsigne
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

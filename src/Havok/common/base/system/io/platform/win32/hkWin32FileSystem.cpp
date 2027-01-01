@@ -275,8 +275,8 @@ uint64_t * Win32Impl_ctor(uint64_t *self,uint64_t fs,uint64_t top,uint64_t wildc
   self[2] = fs;
   *(uint32_t *)(self + 1) = 0xffff0001;
   *self = reinterpret_cast<uint64_t>(Win32Impl_vftable);
-  hkStringPtr_ctor_char((uint64_t)(self + 3), (uint64_t)(top));
-  hkStringPtr_ctor_char((uint64_t)(self + 4), (uint64_t)(wildcard));
+  hkStringPtr_ctor_char((uint64_t)(self + 3), top);
+  hkStringPtr_ctor_char((uint64_t)(self + 4), wildcard);
   self[5] = 0;
   return self;
 }

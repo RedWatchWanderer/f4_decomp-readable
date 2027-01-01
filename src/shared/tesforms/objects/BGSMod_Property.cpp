@@ -173,7 +173,6 @@ unsigned int BGSMod_Property_Mod_GetPairForm(const unsigned int* value)
 
 // @f4 0x1402fbf80  shared/tesforms/objects/BGSMod_Property.cpp:237
 namespace ns_BGSMod_Property_Mod_Save {
-
 class TESFileArray;
 class TESForm : public BaseFormComponent
 {
@@ -276,7 +275,7 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
     const uint32_t low = Data.words.low;
     const unsigned int target = property.uiTarget;
     const unsigned int operation = property.eOp;
-    arStream << static_cast<unsigned int>(property.eType) << operation << target << low << high;
+    arStream << property.eType << operation << target << low << high;
     arStream << step;
 
     if (pform) {

@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x142924b50
 struct Bounds {
@@ -363,15 +364,12 @@ extern uint64_t BSFixedString_QString(uint64_t);
 
 void BSSystemMonitor_CreateThreads(int64_t self)
 {
-  uint64_t string;
-
-  string = BSFixedString_QString((uint64_t)(SocketThreadNameC));
-  BSThread_Initialize((uint64_t)(self + 0x18), (uint64_t)(0x10000), (uint64_t)(string));
-  BSThread_SetThreadPriority((uint64_t)(self + 0x18), (uint32_t)(0xffffffff));
+  uint64_t string = BSFixedString_QString((uint64_t)(SocketThreadNameC));
+  BSThread_Initialize((uint64_t)(self + 0x18), (uint64_t)(0x10000), string);
+  BSThread_SetThreadPriority((uint64_t)(self + 0x18), 0xffffffff);
   string = BSFixedString_QString((uint64_t)(MemOpsThreadNameC));
-  BSThread_Initialize((uint64_t)(self + 0x98), (uint64_t)(0x10000), (uint64_t)(string));
-  BSThread_SetThreadPriority((uint64_t)(self + 0x98), (uint32_t)(0xffffffff));
-  return;
+  BSThread_Initialize((uint64_t)(self + 0x98), (uint64_t)(0x10000), string);
+  BSThread_SetThreadPriority((uint64_t)(self + 0x98), 0xffffffff);
 }
 }   // namespace ns_BSSystemMonitor_CreateThreads
 
@@ -615,7 +613,7 @@ public:
 uint32_t BSSystemMonitor_lambda_1e10ab1c_operator_call(uint64_t self, uint64_t apGeometry)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->IsTriShape();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint16_t value3 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x164);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint64_t*>(value4 + 0x110) = (*reinterpret_cast<const uint64_t*>(value4 + 0x110) + static_cast<uint64_t>(static_cast<uint32_t>(value3)));
@@ -1881,10 +1879,6 @@ int SendModelInfoFunctor::operator()(const BSResource_ID& arId, const BSResource
 
 // @f4 0x142929100
 namespace ns_BSSystemMonitor_MemOpsThread_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSThread_dtor(void*, int);
 
 void* BSSystemMonitor_MemOpsThread_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1892,11 +1886,7 @@ void* BSSystemMonitor_MemOpsThread_scalar_deleting_dtor(void* apArg1, int apArg2
     BSThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1904,10 +1894,6 @@ void* BSSystemMonitor_MemOpsThread_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142929160
 namespace ns_BSSystemMonitor_SocketThread_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSThread_dtor(void*, int);
 
 void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1915,11 +1901,7 @@ void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2
     BSThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -176,7 +176,7 @@ void* MovementHandlerAgentDirectControl_GetAgentType()
 {
     if ((S2_MovementHandlerAgentDirectControl & 1) == 0)
     {
-        S2_MovementHandlerAgentDirectControl = S2_MovementHandlerAgentDirectControl | 1;
+        S2_MovementHandlerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectControl, "Direct Control");
         atexit_atonexit(atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString);
     }
@@ -196,7 +196,7 @@ void* MovementHandlerAgentDirectControl_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentDirectControl & 1) == 0)
     {
-        S2_MovementHandlerAgentDirectControl = S2_MovementHandlerAgentDirectControl | 1;
+        S2_MovementHandlerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectControl, "Direct Control");
         atexit_atonexit(atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString);
     }
@@ -561,10 +561,10 @@ extern "C" void RampValueAndDecrementTimer_float(float* arValue, float* arTarget
         float bval = *arTargetValue;
         float aval = *arValue;
         float t = (bval - aval) * afDeltaTime;
-        t = t / cval;
-        t = t + aval;
+        t /= cval;
+        t += aval;
         *arValue = t;
-        *afTimer = *afTimer - afDeltaTime;
+        *afTimer -= afDeltaTime;
         return;
     }
     if (cval > 0.0f) {
@@ -734,11 +734,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectContro
 
 // @f4 0x140f38980
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -789,10 +784,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentDirectCon
 {
     object->AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -800,11 +792,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentDirectCon
 
 // @f4 0x140f389d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -846,10 +833,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -857,11 +841,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 
 // @f4 0x140f38a20
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -921,10 +900,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -932,11 +908,6 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 
 // @f4 0x140f38a70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementHandlerAgentDirectControl;
@@ -965,10 +936,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentDirectContr
 {
     object->BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -988,12 +956,8 @@ struct MovementHandlerAgentDirectControl
     IMovementControllerRegisterInterface* pRegisterInterface; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementHandlerAgentDirectControl_vftable_MovementAgent[];
 extern unsigned char MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, MovementHandlerAgentDirectControl*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* MovementHandlerAgent_dtor(MovementHandlerAgentDirectControl*, int);
 
 MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_scalar_deleting_dtor(MovementHandlerAgentDirectControl* apArg1, int apArg2)
@@ -1007,25 +971,16 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_scalar_dele
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_scalar_deleting_dtor
 
 // @f4 0x140f38b80  bssystem/bstcreatefactory.h:110
-class MemoryManager;
 class MovementHandlerAgentDirectControl;
 class MovementAgent;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_ctor(void* storage);
 
 template <class Derived, class Base>
@@ -1042,12 +997,9 @@ public:
 MovementHandlerAgentDirectControl* BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x78;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return MovementHandlerAgentDirectControl_ctor(storage);
     }
@@ -1056,11 +1008,6 @@ MovementHandlerAgentDirectControl* BSTDerivedCreator<MovementHandlerAgentDirectC
 
 // @f4 0x140f38bd0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementHandlerAgentDirectControl;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;

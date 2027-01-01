@@ -1159,7 +1159,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     unsigned int v1009;
     __int64 v1010;
     unsigned char v1011;
-    __int64 v1025;
+    __int64 favoritedComponentsTable;
     unsigned int v1026;
     __int64 v1027;
     int v_lh0;
@@ -1210,105 +1210,105 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     __int64 t6;
     __int64 t36;
     __int64 t37;
-    v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)((__int64)(self) + (__int64)392);
-    v1008 = (__int64)((__int64)&v_lh0);
-    v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (__int64)((__int64)(apComponent));
-    v1011 = (unsigned char)((unsigned char)0);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1008), (__int64)((__int64)(apComponent)), (int)((int)(v1009)));
-    v1025 = (__int64)(*(__int64*)((char*)(v1007) + 32));
-    if (v1025 != (__int64)0) {
+    v1006 = self;
+    v1007 = self + (__int64)392;
+    v1008 = (__int64)&v_lh0;
+    v1009 = (unsigned int)0;
+    v1010 = apComponent;
+    v1011 = (unsigned char)0;
+    BSCRC32_GenerateCRC_uint64(v1008, apComponent, (int)(v1009));
+    favoritedComponentsTable = *(__int64*)((char*)(v1007) + 32);
+    if (favoritedComponentsTable != (__int64)0) {
         v1026 = (unsigned int)(*(int*)((char*)(v1007) + 4));
         v1027 = (unsigned int)(v_lh0);
-        v1028 = (unsigned int)(v1026 - (unsigned int)1);
-        v1029 = (__int64)(v1028 & v1027);
-        t5 = (__int64)(v1029 << (int)1);
-        v1030 = (__int64)(v1029 + t5);
-        t6 = (__int64)(v1030 << (int)3);
-        v1031 = (__int64)(v1025 + t6);
-        if (v1031 != (__int64)0 && (__int64)*(__int64*)((char*)(v1031) + 16) != (__int64)0) {
+        v1028 = v1026 - (unsigned int)1;
+        v1029 = v1028 & v1027;
+        t5 = v1029 << 1;
+        v1030 = v1029 + t5;
+        t6 = v1030 << 3;
+        v1031 = favoritedComponentsTable + t6;
+        if (v1031 != (__int64)0 && *(__int64*)((char*)(v1031) + 16) != (__int64)0) {
             do {
-                if ((__int64)*(__int64*)((char*)(v1031)) == v1010) goto LType;
-                v1031 = (__int64)(*(__int64*)((char*)(v1031) + 16));
-            } while (v1031 != (__int64)0 && v1031 != (__int64)*(__int64*)((char*)(v1007) + 16));
+                if (*(__int64*)((char*)(v1031)) == v1010) goto LType;
+                v1031 = *(__int64*)((char*)(v1031) + 16);
+            } while (v1031 != (__int64)0 && v1031 != *(__int64*)((char*)(v1007) + 16));
         }
     }
-    v1032 = (__int64)((__int64)&v_lh3);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (__int64)(v1010);
-    v_lh2 = (int)((int)1);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1032), (__int64)(v1034), (int)((int)(v1033)));
+    v1032 = (__int64)&v_lh3;
+    v1033 = (unsigned int)0;
+    v1034 = v1010;
+    v_lh2 = 1;
+    BSCRC32_GenerateCRC_uint64(v1032, v1034, (int)(v1033));
     v1048 = (unsigned int)(v_lh3);
-    v1049 = (__int64)(*(__int64*)((char*)(v1007) + 32));
-    v1050 = (__int64)((__int64)&v_lh0);
-    v1051 = (__int64)((__int64)&apComponent);
-    v1052 = (__int64)((__int64)&v_lh2);
-    v1053 = (unsigned int)(v1048);
-    v1054 = (__int64)(v1007);
-    favoritesMenu = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1054), (__int64)(v1049), (int)((int)(v1053)), (__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
+    v1049 = *(__int64*)((char*)(v1007) + 32);
+    v1050 = (__int64)&v_lh0;
+    v1051 = (__int64)&apComponent;
+    v1052 = (__int64)&v_lh2;
+    v1053 = v1048;
+    v1054 = v1007;
+    favoritesMenu = BSTScatterTableKernel_SetAt_FavoritesMenu(v1054, v1049, (int)(v1053), v1051, v1052, v1050);
     if (favoritesMenu == (unsigned char)0) {
         do {
-            v1068 = (__int64)(v1007);
-            BSTScatterTableBase_Rehash_FavoritesMenu((__int64)(v1068));
-            v1082 = (__int64)(*(__int64*)((char*)(v1007) + 32));
-            v1083 = (__int64)((__int64)&v_lh0);
-            v1084 = (__int64)((__int64)&v_lh2);
-            v1085 = (__int64)((__int64)&apComponent);
-            v1086 = (unsigned int)(v1048);
-            v1087 = (__int64)(v1007);
-            favoritesMenu2 = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1087), (__int64)(v1082), (int)((int)(v1086)), (__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
+            v1068 = v1007;
+            BSTScatterTableBase_Rehash_FavoritesMenu(v1068);
+            v1082 = *(__int64*)((char*)(v1007) + 32);
+            v1083 = (__int64)&v_lh0;
+            v1084 = (__int64)&v_lh2;
+            v1085 = (__int64)&apComponent;
+            v1086 = v1048;
+            v1087 = v1007;
+            favoritesMenu2 = BSTScatterTableKernel_SetAt_FavoritesMenu(v1087, v1082, (int)(v1086), v1085, v1084, v1083);
         } while (favoritesMenu2 == (unsigned char)0);
     }
-    v1011 = (unsigned char)((unsigned char)1);
+    v1011 = (unsigned char)1;
     LCopy:;
-    v1101 = (__int64)(v1006 + (__int64)56);
-    v1102 = (__int64)((__int64)&favChange);
-    *(__int64*)((char*)((__int64)&favChange)) = (__int64)(v1010);
-    *(unsigned char*)((char*)((__int64)&favChange) + 8) = (unsigned char)(v1011);
-    BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_Notify((__int64)(v1101), (__int64)(v1102));
+    v1101 = v1006 + (__int64)56;
+    v1102 = (__int64)&favChange;
+    *(__int64*)((char*)((__int64)&favChange)) = v1010;
+    *(unsigned char*)((char*)((__int64)&favChange) + 8) = v1011;
+    BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_Notify(v1101, v1102);
     return;
     LType:;
-    v1121 = (__int64)((__int64)&apComponent);
-    v1122 = (unsigned int)((unsigned int)0);
-    v1123 = (__int64)(v1010);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1121), (__int64)(v1123), (int)((int)(v1122)));
-    v1137 = (__int64)(*(__int64*)((char*)(v1007) + 32));
+    v1121 = (__int64)&apComponent;
+    v1122 = (unsigned int)0;
+    v1123 = v1010;
+    BSCRC32_GenerateCRC_uint64(v1121, v1123, (int)(v1122));
+    v1137 = *(__int64*)((char*)(v1007) + 32);
     if (v1137 == (__int64)0) goto LCopy;
     v1138 = (unsigned int)(*(int*)((char*)(v1007) + 4));
     v1139 = (unsigned int)((int)(apComponent));
-    v1140 = (unsigned int)(v1138 - (unsigned int)1);
-    v1141 = (__int64)(v1140 & v1139);
-    t36 = (__int64)(v1141 << (int)1);
-    v1142 = (__int64)(v1141 + t36);
-    t37 = (__int64)(v1142 << (int)3);
-    v1143 = (__int64)(v1137 + t37);
-    if ((__int64)*(__int64*)((char*)(v1137) + (v1142)*8 + 16) == (__int64)0) goto LCopy;
-    v1144 = (unsigned int)((unsigned int)0);
+    v1140 = v1138 - (unsigned int)1;
+    v1141 = v1140 & v1139;
+    t36 = v1141 << 1;
+    v1142 = v1141 + t36;
+    t37 = v1142 << 3;
+    v1143 = v1137 + t37;
+    if (*(__int64*)((char*)(v1137) + (v1142)*8 + 16) == (__int64)0) goto LCopy;
+    v1144 = (unsigned int)0;
     L141270605:;
-    if ((__int64)*(__int64*)((char*)(v1143)) != v1010) {
-        v1144 = (__int64)(v1143);
-        v1143 = (__int64)(*(__int64*)((char*)(v1143) + 16));
-        if (v1143 != (__int64)*(__int64*)((char*)(v1007) + 16)) goto L141270605;
+    if (*(__int64*)((char*)(v1143)) != v1010) {
+        v1144 = v1143;
+        v1143 = *(__int64*)((char*)(v1143) + 16);
+        if (v1143 != *(__int64*)((char*)(v1007) + 16)) goto L141270605;
         goto LCopy;
     }
-    v1145 = (__int64)(*(__int64*)((char*)(v1143) + 16));
-    v1146 = (__int64)(*(__int64*)((char*)(v1007) + 16));
+    v1145 = *(__int64*)((char*)(v1143) + 16);
+    v1146 = *(__int64*)((char*)(v1007) + 16);
     if (v1145 == v1146) {
         if (v1144 != (__int64)0) {
-            *(__int64*)((char*)(v1144) + 16) = (__int64)(v1146);
+            *(__int64*)((char*)(v1144) + 16) = v1146;
         }
-        *(__int64*)((char*)(v1143) + 16) = (__int64)((__int64)0);
-        *(int*)((char*)(v1007) + 8) += (int)1;
+        *(__int64*)((char*)(v1143) + 16) = (__int64)0;
+        *(int*)((char*)(v1007) + 8) += 1;
         goto LCopy;
     }
-    v1147 = (unsigned int)((int)24);
-    v1148 = (__int64)(v1145);
-    *(__int64*)((char*)(v1143) + 16) = (__int64)((__int64)0);
-    v1149 = (unsigned int)(v1147);
-    ((void (*)(__int64, int, __int64, int))((__int64)(*(__int64*)imp_memcpy_s)))((__int64)(v1143), (int)((int)(v1149)), (__int64)(v1148), (int)((int)(v1147)));
-    *(__int64*)((char*)(v1145) + 16) = (__int64)((__int64)0);
-    *(int*)((char*)(v1007) + 8) += (int)1;
+    v1147 = (unsigned int)(24);
+    v1148 = v1145;
+    *(__int64*)((char*)(v1143) + 16) = (__int64)0;
+    v1149 = v1147;
+    ((void (*)(__int64, int, __int64, int))(*(__int64*)imp_memcpy_s))(v1143, (int)(v1149), v1148, (int)(v1147));
+    *(__int64*)((char*)(v1145) + 16) = (__int64)0;
+    *(int*)((char*)(v1007) + 8) += 1;
     goto LCopy;
 }
 }   // namespace ns_FavoritesManager_ToggleComponentFavorite
@@ -2175,8 +2175,8 @@ bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
         atexit_atonexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
     }
     char* value6 = UserEvents_QPrimaryAttack_PrimaryAttackStr;
-    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
-    bool value8 = value7 == value6;
+    char* userEvent = *reinterpret_cast<char**>((apEvent + 0x28));
+    bool value8 = userEvent == value6;
     return value8;
 }
 }   // namespace ns_FavoritesMenu_CanHandleWhenDisabled
@@ -4682,7 +4682,7 @@ void* UserEvents_QQuickkey10()
 {
     if ((UserEvents_QQuickkey10_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey10_local_static_guard = UserEvents_QQuickkey10_local_static_guard | 1;
+        UserEvents_QQuickkey10_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey10_Quickkey10Str, "Quickkey10");
         atexit_atonexit(atexit_UserEvents_QQuickkey10_Quickkey10Str);
     }
@@ -4702,7 +4702,7 @@ void* UserEvents_QQuickkey11()
 {
     if ((UserEvents_QQuickkey11_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey11_local_static_guard = UserEvents_QQuickkey11_local_static_guard | 1;
+        UserEvents_QQuickkey11_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey11_Quickkey11Str, "Quickkey11");
         atexit_atonexit(atexit_UserEvents_QQuickkey11_Quickkey11Str);
     }
@@ -4750,7 +4750,7 @@ void* UserEvents_QQuickkey1()
 {
     if ((UserEvents_QQuickkey1_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey1_local_static_guard = UserEvents_QQuickkey1_local_static_guard | 1;
+        UserEvents_QQuickkey1_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey1_Quickkey1Str, "Quickkey1");
         atexit_atonexit(atexit_UserEvents_QQuickkey1_Quickkey1Str);
     }
@@ -4770,7 +4770,7 @@ void* UserEvents_QQuickkey2()
 {
     if ((UserEvents_QQuickkey2_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey2_local_static_guard = UserEvents_QQuickkey2_local_static_guard | 1;
+        UserEvents_QQuickkey2_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey2_Quickkey2Str, "Quickkey2");
         atexit_atonexit(atexit_UserEvents_QQuickkey2_Quickkey2Str);
     }
@@ -4790,7 +4790,7 @@ void* UserEvents_QQuickkey3()
 {
     if ((UserEvents_QQuickkey3_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey3_local_static_guard = UserEvents_QQuickkey3_local_static_guard | 1;
+        UserEvents_QQuickkey3_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey3_Quickkey3Str, "Quickkey3");
         atexit_atonexit(atexit_UserEvents_QQuickkey3_Quickkey3Str);
     }
@@ -4810,7 +4810,7 @@ void* UserEvents_QQuickkey4()
 {
     if ((UserEvents_QQuickkey4_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey4_local_static_guard = UserEvents_QQuickkey4_local_static_guard | 1;
+        UserEvents_QQuickkey4_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey4_Quickkey4Str, "Quickkey4");
         atexit_atonexit(atexit_UserEvents_QQuickkey4_Quickkey4Str);
     }
@@ -4852,7 +4852,7 @@ void* UserEvents_QQuickkey6()
 {
     if ((UserEvents_QQuickkey6_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey6_local_static_guard = UserEvents_QQuickkey6_local_static_guard | 1;
+        UserEvents_QQuickkey6_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey6_Quickkey6Str, "Quickkey6");
         atexit_atonexit(atexit_UserEvents_QQuickkey6_Quickkey6Str);
     }
@@ -4872,7 +4872,7 @@ void* UserEvents_QQuickkey7()
 {
     if ((UserEvents_QQuickkey7_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey7_local_static_guard = UserEvents_QQuickkey7_local_static_guard | 1;
+        UserEvents_QQuickkey7_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey7_Quickkey7Str, "Quickkey7");
         atexit_atonexit(atexit_UserEvents_QQuickkey7_Quickkey7Str);
     }
@@ -4913,7 +4913,7 @@ void* UserEvents_QQuickkey9()
 {
     if ((UserEvents_QQuickkey9_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkey9_local_static_guard = UserEvents_QQuickkey9_local_static_guard | 1;
+        UserEvents_QQuickkey9_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkey9_Quickkey9Str, "Quickkey9");
         atexit_atonexit(atexit_UserEvents_QQuickkey9_Quickkey9Str);
     }
@@ -4933,7 +4933,7 @@ void* UserEvents_QQuickkeyDown()
 {
     if ((UserEvents_QQuickkeyDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeyDown_local_static_guard = UserEvents_QQuickkeyDown_local_static_guard | 1;
+        UserEvents_QQuickkeyDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeyDown_QuickkeyDownStr, "QuickkeyDown");
         atexit_atonexit(atexit_UserEvents_QQuickkeyDown_QuickkeyDownStr);
     }
@@ -4975,7 +4975,7 @@ void* UserEvents_QQuickkeyRight()
 {
     if ((UserEvents_QQuickkeyRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeyRight_local_static_guard = UserEvents_QQuickkeyRight_local_static_guard | 1;
+        UserEvents_QQuickkeyRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeyRight_QuickkeyRightStr, "QuickkeyRight");
         atexit_atonexit(atexit_UserEvents_QQuickkeyRight_QuickkeyRightStr);
     }
@@ -4995,7 +4995,7 @@ void* UserEvents_QQuickkeyUp()
 {
     if ((UserEvents_QQuickkeyUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeyUp_local_static_guard = UserEvents_QQuickkeyUp_local_static_guard | 1;
+        UserEvents_QQuickkeyUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeyUp_QuickkeyUpStr, "QuickkeyUp");
         atexit_atonexit(atexit_UserEvents_QQuickkeyUp_QuickkeyUpStr);
     }
@@ -5015,7 +5015,7 @@ void* UserEvents_QQuickkeys()
 {
     if ((UserEvents_QQuickkeys_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickkeys_local_static_guard = UserEvents_QQuickkeys_local_static_guard | 1;
+        UserEvents_QQuickkeys_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickkeys_QuickkeysStr, "Quickkeys");
         atexit_atonexit(atexit_UserEvents_QQuickkeys_QuickkeysStr);
     }

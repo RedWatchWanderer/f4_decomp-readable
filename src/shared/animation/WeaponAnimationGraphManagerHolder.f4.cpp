@@ -90,7 +90,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex) {
+                || (aspObject->m_uiRefCount >> 11) != uiIndex) {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
             }
@@ -99,7 +99,6 @@ public:
         }
         return aspObject != 0;
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;

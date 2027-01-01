@@ -372,25 +372,25 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, TESForm* apForm)
         __int64 sixth;
     } saveFormBuffer;
     __int64 value3;
-    unsigned int value4;
+    unsigned int formType;
     unsigned int value5;
     __int64 value6;
     unsigned int value7;
-    __int64 value2 = (__int64)((TESForm *)apForm)->IsReference();
-    if (value2 != 0) {
+    __int64 pref = (__int64)(apForm)->IsReference();
+    if (pref != 0) {
         BGSSaveFormBuffer_ctor((__int64)&saveFormBuffer);
         value3 = *(__int64*)pSaveLoadManager;
-        value4 = apForm->cFormType;
+        formType = apForm->cFormType;
         value5 = apForm->iFormID;
-        BGSSaveFormBuffer_SetHeader((__int64)&saveFormBuffer, value5, 4, value4, BGSSaveLoadManager_GetMinorVersion(value3));
+        BGSSaveFormBuffer_SetHeader((__int64)&saveFormBuffer, value5, 4, formType, BGSSaveLoadManager_GetMinorVersion(value3));
         value6 = (__int64)&saveFormBuffer;
         saveFormBuffer.sixth = reinterpret_cast<__int64>(apForm);
-        TESObjectREFR_SaveHavokData(value2, value6);
+        TESObjectREFR_SaveHavokData(pref, value6);
         BGSLoadGameSubBuffer_CopyBuffer(value, (__int64)&saveFormBuffer);
         BGSSaveGameBuffer_dtor((__int64)&saveFormBuffer);
     } else {
         value7 = apForm->iFormID;
-        SaveGameWarning_char((__int64)"Form '%s' %08X passed to BGSLoadGameSubBuffer::SaveHavokData() is not a reference", (__int64)((TESForm *)apForm)->GetFormEditorID(), value7);
+        SaveGameWarning_char((__int64)"Form '%s' %08X passed to BGSLoadGameSubBuffer::SaveHavokData() is not a reference", (__int64)(apForm)->GetFormEditorID(), value7);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveHavokData
@@ -589,48 +589,45 @@ void BSTScatterTableBase_dtor_BGSLoadGameSubBuffer(uint8_t *);
 void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
 {
     struct { uint8_t *v; } w_v1;
-    uint8_t *v2;
-    int64_t v3;
     int v4;
     int64_t *v5;
 
-    v2 = self + 0x14;
-    v3 = 3;
+    uint8_t *v2 = self + 0x14;
+    int64_t v3 = 3;
     do {
         if (*(int64_t *)(v2 + 0x14) != 0) {
-            v4 = *(int *)(v2 + -8);
+            v4 = *(int *)(v2 - 8);
             if (v4 != 0) {
                 v5 = (int64_t *)(*(int64_t *)(v2 + 0x14) + 0x10);
                 do {
-                    v4 = v4 + -1;
+                    --v4;
                     if (*v5 != 0) {
                         w_v1.v = (uint8_t *)v5[-1];
                         if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                         }
-                        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
+                        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
                         *v5 = 0;
                     }
-                    v5 = v5 + 3;
+                    v5 += 3;
                 } while (v4 != 0);
             }
         }
         else {
-            *(uint32_t *)(v2 + -8) = 0;
+            *(uint32_t *)(v2 - 8) = 0;
         }
-        *(uint32_t *)(v2 + -4) = *(uint32_t *)(v2 + -8);
-        *(uint32_t *)v2 = *(uint32_t *)(v2 + -8);
-        v3 = v3 + -1;
-        v2 = v2 + 0x30;
+        *(uint32_t *)(v2 - 4) = *(uint32_t *)(v2 - 8);
+        *(uint32_t *)v2 = *(uint32_t *)(v2 - 8);
+        --v3;
+        v2 += 0x30;
     } while (v3 != 0);
     v4 = 2;
     v2 = self + 0x98;
     do {
-        v2 = v2 + -0x30;
+        v2 -= 0x30;
         BSTScatterTableBase_dtor_BGSLoadGameSubBuffer (v2);
-        v4 = v4 + -1;
+        --v4;
     } while (v4 >= 0);
-    return;
 }
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_dtor
 
@@ -1376,8 +1373,7 @@ void BGSSaveGameBuffer_SaveDataToBuffer(layout::BGSSaveGameBuffer*, void*, void*
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(layout::BGSSaveGameBuffer* self, void* apData, void* aiSize, bool abDirectSave)
 {
-    uint32_t value1 = self->iBufferPosition;
-    BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, value1, abDirectSave);
+    BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, self->iBufferPosition, abDirectSave);
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer
 

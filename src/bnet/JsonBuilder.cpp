@@ -437,7 +437,7 @@ extern "C" void bnet_impl_JsonBuilder_ArrayEnd(Cls* self)
             p = reinterpret_cast<uint8_t*>(p) - 8;
             self->p1028 = p;
         }
-        self->count1038 = self->count1038 - 1;
+        --self->count1038;
     }
 }
 }   // namespace ns_bnet_impl_JsonBuilder_ArrayEnd
@@ -739,7 +739,7 @@ extern "C" void bnet_impl_JsonBuilder_ObjectEnd(Cls* self)
             p = reinterpret_cast<uint8_t*>(p) - 8;
             self->p1028 = p;
         }
-        self->count1038 = self->count1038 - 1;
+        --self->count1038;
     }
 }
 }   // namespace ns_bnet_impl_JsonBuilder_ObjectEnd

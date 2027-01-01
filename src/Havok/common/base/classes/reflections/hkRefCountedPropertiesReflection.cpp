@@ -83,7 +83,6 @@ void hkRefCountedProperties_dtor();
 void cleanupLoadedObjecthkRefCountedProperties(void)
 {
     hkRefCountedProperties_dtor();
-    return;
 }
 
 // @f4 0x1417b9e60  Havok/common/base/types/properties/hkRefCountedProperties.h:58

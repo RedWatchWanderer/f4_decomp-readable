@@ -540,9 +540,8 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH(Object* apThis, u
 	info->Node = 0;
 	info->UsableSize = 0;
 	unsigned __int64 k182 = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
-	unsigned __int64 v0 = k182;
 	info->Page = page;
-	info->UsableSize = v0;
+	info->UsableSize = k182;
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH
 
@@ -571,11 +570,10 @@ void memcpy_2(void*, void*, uint64_t);
 
 void* AllocEngineMH::ReallocGeneral(void* page, void* oldPtr, uint64_t newSize, PageInfoMH* newInfo, bool globalLocked)
 {
-    void* item;
     uint64_t count;
     uint64_t index;
 
-    item = Scaleform_HeapMH_AllocEngineMH_Alloc_2(this, newSize, newInfo, globalLocked);
+    void* item = Scaleform_HeapMH_AllocEngineMH_Alloc_2(this, newSize, newInfo, globalLocked);
     if (item != NULL)
     {
         count = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(unknown018, page, oldPtr);

@@ -2891,11 +2891,9 @@ CheckResult Proxy::DeleteProperty(const Multiname &prop_name) {
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_ExecuteEvent {
 namespace Scaleform {
 namespace GFx {
-
 class ASString { public: void* pNode; };
 
 namespace AS3 {
-
 template <int N>
 class RefCountBaseGC
 {
@@ -2909,7 +2907,6 @@ public:
 class VM;
 
 namespace Instances {
-
 namespace fl {
 class Object;
 }
@@ -2928,7 +2925,7 @@ public:
                 pObject = (T*)((uintptr_t)p - 1);
             else if (p->RefCount & 0x3FFFFF)
             {
-                p->RefCount = p->RefCount - 1;
+                --p->RefCount;
                 p->ReleaseInternal();
             }
         }
@@ -2942,7 +2939,6 @@ class VM { public: char pad[0x2d0]; Builtins* pBuiltins; };
 struct Traits { char pad[0x80]; VM* pVM; };
 
 namespace Instances {
-
 namespace fl {
 class Object : public RefCountBaseGC<328>
 {
@@ -2953,7 +2949,6 @@ public:
 }
 
 namespace fl_events {
-
 class Event : public fl::Object { public: char pad3[0x50 - 0x30]; };
 
 class TimerEvent : public Event
@@ -2969,11 +2964,9 @@ public:
 protected:
     bool DispatchSingleEvent(Event* e, bool capture);
 };
-
 }
 
 namespace fl_utils {
-
 struct IntervalTimer { char pad[0x50]; int CurrentCount; };
 
 class Timer : public fl_events::EventDispatcher
@@ -3003,7 +2996,6 @@ void Timer::ExecuteEvent()
         DispatchSingleEvent(efe2.pObject, false);
     }
 }
-
 }
 }
 }
@@ -6174,7 +6166,7 @@ namespace Abc { class TraitInfo; }
 class SlotInfo
 {
 public:
-    SInt32 GetValueInd() const { return static_cast<SInt32>(ValueInd); }
+    SInt32 GetValueInd() const { return ValueInd; }
 
 private:
     SInt32 ReadOnly : 2;
@@ -7242,7 +7234,7 @@ namespace Abc { class TraitInfo; }
 class SlotInfo
 {
 public:
-    SInt32 GetValueInd() const { return static_cast<SInt32>(ValueInd); }
+    SInt32 GetValueInd() const { return ValueInd; }
 
 private:
     SInt32 ReadOnly : 2;
@@ -8291,7 +8283,7 @@ namespace Abc { class TraitInfo; }
 class SlotInfo
 {
 public:
-    SInt32 GetValueInd() const { return static_cast<SInt32>(ValueInd); }
+    SInt32 GetValueInd() const { return ValueInd; }
 
 private:
     SInt32 ReadOnly : 2;

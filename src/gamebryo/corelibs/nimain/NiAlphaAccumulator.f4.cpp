@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stddef.h>
+#include "MemoryManager.h"
 
 // @f4 0x141bcf770  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:47
 // src: checked FO4 clone template; target RTTI identifies NiAlphaAccumulator. Field defaults, base constructor/copy bindings and TLS category recovered independently.

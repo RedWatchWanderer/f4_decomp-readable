@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c73f40  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:61
 namespace ns_NiPSysInitialRotAngleCtlr_CreateClone {
@@ -11,7 +12,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
 extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags) throw();
 extern const void* const NiPSysInitialRotAngleCtlr_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
@@ -37,9 +37,7 @@ public:
     }
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     NiPSysInitialRotAngleCtlr()
     {
@@ -68,7 +66,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysInitialRotAngleCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c74030  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:81
@@ -77,7 +74,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysInitialRotAngleCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c74040  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:86
@@ -86,7 +82,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysInitialRotAngleCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c74050  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:91
@@ -95,7 +90,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysInitialRotAngleCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c74060  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:96
@@ -104,7 +98,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysInitialRotAngleCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c74120  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:25
@@ -250,7 +243,6 @@ void NiPSysInitialRotAngleCtlr_CreateObject();
 void CreateNS_NiPSysInitialRotAngleCtlr_Create(void)
 {
     NiPSysInitialRotAngleCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c74250
@@ -259,13 +251,11 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysInitialRotAngleCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c74260
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
@@ -274,11 +264,7 @@ void* NiPSysInitialRotAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -165,7 +165,6 @@ extern "C" {
 }
 
 namespace bnet {
-
 class BdkMemoryLogT;
 
 enum LoggerSeverity {
@@ -178,7 +177,6 @@ public:
     template <class T>
     static void Log(LoggerSeverity severity, char const* format, ...);
 };
-
 } // namespace bnet
 
 struct LocalFixedString {
@@ -201,7 +199,7 @@ void bnet_impl_detail_FixedString_Append_char_512_0_uint64(LocalFixedString* sel
     } else {
         if (!count)
             return;
-        if (bnet_Logger_s_logFct && (int)bnet_Logger_s_minSeverity <= 4 && (int)bnet_Logger_s_maxDetail >= 0)
+        if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
             bnet::Logger::Log<bnet::BdkMemoryLogT>(
                 bnet::LoggerSeverity_Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                 "Appending FixedString with nullptr");

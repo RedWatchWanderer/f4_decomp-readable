@@ -61,8 +61,8 @@ void bnet_impl_detail_FixedString_ctor_4000_0();
 Object* bnet_Url_ctor(Object* apThis, Arg1* apArg1)
 {
 	bnet_impl_detail_FixedString_ctor_4000_0();
-	apThis->ufc0 = (unsigned char)apArg1->ufc0;
-	apThis->ufc1 = (unsigned char)apArg1->ufc1;
+	apThis->ufc0 = apArg1->ufc0;
+	apThis->ufc1 = apArg1->ufc1;
 	return apThis;
 }
 }   // namespace ns_bnet_Url_ctor
@@ -280,11 +280,11 @@ uint64_t bnet_impl_detail_FixedString_Append_char_4000_0(uint64_t, uint64_t);
 uint8_t bnet_Url_AppendKey(uint64_t arg1, uint64_t arg2)
 {
     uint8_t result;
-    if (!(arg2 == 0)) {
+    if (arg2 != 0) {
         const uint8_t value211 = *reinterpret_cast<const uint8_t*>(arg2);
-        if (!(value211 == 0)) {
+        if (value211 != 0) {
             const uint8_t value261 = *reinterpret_cast<const uint8_t*>(arg1 + 0xfc0);
-            if (!(value261 != 0)) {
+            if (value261 == 0) {
                 const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
                 *reinterpret_cast<uint8_t*>(arg1 + 0xfc0) = 1;
                 if (!(value351 <= 0)) {
@@ -368,8 +368,7 @@ extern int8_t bnet_Url_AppendKey(void);
 void bnet_Url_AppendQuery_QueryArray(uint64_t url, uint64_t key, uint64_t* query) {
     if (bnet_Url_AppendKey()) {
         uint64_t length = query[3];
-        uint64_t value;
-        value = query[0];
+        uint64_t value = query[0];
         if (query[0x2] != query[0]) {
             value = query[0];
         } else {

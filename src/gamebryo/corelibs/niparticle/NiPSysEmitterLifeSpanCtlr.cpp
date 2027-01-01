@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c70d90  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:61
 namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone {
@@ -14,13 +15,9 @@ namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterLifeSpanCtlr_vftable;  // NiPSysEmitterLifeSpanCtlr vtable
 
 
@@ -40,9 +37,7 @@ struct NiPSysEmitterLifeSpanCtlr
 NiObject* NiPSysEmitterLifeSpanCtlr_CreateClone(NiPSysEmitterLifeSpanCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterLifeSpanCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterLifeSpanCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysEmitterLifeSpanCtlr), 0, false);
 	NiPSysEmitterLifeSpanCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -62,7 +57,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysEmitterLifeSpanCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c70e80  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:81
@@ -71,7 +65,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysEmitterLifeSpanCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c70e90  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:86
@@ -80,7 +73,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysEmitterLifeSpanCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c70ea0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:91
@@ -89,7 +81,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysEmitterLifeSpanCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c70eb0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:96
@@ -98,7 +89,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysEmitterLifeSpanCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c70f70  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:25
@@ -261,7 +251,6 @@ void NiPSysEmitterLifeSpanCtlr_CreateObject();
 void CreateNS_NiPSysEmitterLifeSpanCtlr_Create(void)
 {
     NiPSysEmitterLifeSpanCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c710a0
@@ -270,14 +259,9 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysEmitterLifeSpanCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c710b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysEmitterLifeSpanCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -285,11 +269,7 @@ void* NiPSysEmitterLifeSpanCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

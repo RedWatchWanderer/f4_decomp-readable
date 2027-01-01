@@ -607,14 +607,13 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x68);
         outputValue1 = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             const uint64_t callResult331 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult331);
-            const uint32_t value511 = outputValue1;
-            const uint64_t callResult551 = TESForm_GetFormByNumericID(value511);
+            const uint64_t callResult551 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult871 = RTDynamicCast(callResult551, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(self + 0x68) = callResult871;
         }
@@ -764,7 +763,6 @@ void TESObject_ClearRequesterHandle();
 void TESSound_UnClone3D(void)
 {
     TESObject_ClearRequesterHandle();
-    return;
 }
 
 // @f4 0x140559f90  bsmain/BSQueuedResourceCollection.h:216
@@ -1026,11 +1024,6 @@ ConcreteFormFactory<TESSound, 18>::~ConcreteFormFactory()
 
 // @f4 0x14055a440
 namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESSound (form type 0x12).
 struct TESSoundFormFactory {
     const void* vtable;
@@ -1047,9 +1040,7 @@ TESSoundFormFactory* ConcreteObjectFormFactory_TESSound_ScalarDeletingDestructor
     IFormFactory_UnregisterFormFactory(0x12);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1057,13 +1048,6 @@ TESSoundFormFactory* ConcreteObjectFormFactory_TESSound_ScalarDeletingDestructor
 
 // @f4 0x14055a4b0
 namespace ns_TESSound_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESBoundAnimObject_dtor(void* object);
 
@@ -1080,9 +1064,7 @@ void* TESSound::TESSound_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESSound::~TESSound();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1103,19 +1085,12 @@ struct Result1
 	unsigned char u78;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESSound_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESBoundAnimObject_ctor(Result1*);
 
 Result1* ConcreteFormFactory_TESSound_18_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x80, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x80, 0, false));
 	if (r1)
 	{
 	TESBoundAnimObject_ctor(r1);

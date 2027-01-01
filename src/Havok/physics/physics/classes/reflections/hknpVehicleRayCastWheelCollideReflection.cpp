@@ -25,7 +25,7 @@ extern uint8_t hknpVehicleRayCastWheelCollide_vftable[];
 
 void finishLoadedObjecthknpVehicleRayCastWheelCollide(uint64_t *p,int finishing)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     *p = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
     if (finishing != 0) {
       *(uint8_t *)((int64_t)p + 0x11) = 0;
@@ -35,7 +35,6 @@ void finishLoadedObjecthknpVehicleRayCastWheelCollide(uint64_t *p,int finishing)
       *(uint8_t *)((int64_t)p + 0x11) = 1;
     }
   }
-  return;
 }
 
 // @f4 0x141e09fc0  Havok/physics/physics/classes/reflections/hknpVehicleRayCastWheelCollideReflection.cpp:69

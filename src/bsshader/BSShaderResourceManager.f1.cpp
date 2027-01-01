@@ -20,6 +20,6 @@ extern "C" unsigned int Umbra_RuntimeTomeGenerator_outputExternalPortals_helper(
     r |= ((int)(0xfffeu - (e[8] >> 16)) >> 31) & 8;
     r |= ((int)(0xfffeu - (unsigned short)e[7]) >> 31) & 2;
     r |= ((int)(0xfffeu - (unsigned short)e[8]) >> 31) & 0x20;
-    r |= ((int)((unsigned short)e[6] - 1) >> 31) & 4;
+    r |= (((unsigned short)e[6] - 1) >> 31) & 4;
     return r;
 }

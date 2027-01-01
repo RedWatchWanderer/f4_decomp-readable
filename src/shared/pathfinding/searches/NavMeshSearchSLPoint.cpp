@@ -8,6 +8,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
+#include "MemoryManager.h"
 
 // @f4 0x14078d3c0  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:36
 namespace ns_NavMeshSearchSLPoint_ctor {
@@ -22,12 +23,12 @@ uint64_t NavMeshSearchSLPoint_ctor(uint64_t self, uint64_t arRequest, uint64_t a
     *reinterpret_cast<uint64_t*>(self + 0x1e8) = arBadNodeArray;
     *reinterpret_cast<uint64_t*>(self + 0x1f0) = arHighLevelSolution;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NavMeshSearchSLPoint_vftable);
-    const float value6 = *reinterpret_cast<const float*>(arRequest + 0x178);
+    const float minDistance = *reinterpret_cast<const float*>(arRequest + 0x178);
     const float value7 = *reinterpret_cast<const float*>(arRequest + 0x8c);
-    *reinterpret_cast<float*>(self + 0x1f8) = (value6 + value7);
-    const float value9 = *reinterpret_cast<const float*>(arRequest + 0x17c);
+    *reinterpret_cast<float*>(self + 0x1f8) = (minDistance + value7);
+    const float maxDistance = *reinterpret_cast<const float*>(arRequest + 0x17c);
     const float value10 = *reinterpret_cast<const float*>(arRequest + 0x8c);
-    *reinterpret_cast<float*>(self + 0x1fc) = (value9 + value10);
+    *reinterpret_cast<float*>(self + 0x1fc) = (maxDistance + value10);
     return self;
 }
 }   // namespace ns_NavMeshSearchSLPoint_ctor
@@ -113,7 +114,7 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
     if (ref) {
         if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
             typedef void (__fastcall* ReleaseFn)(BSPathingLockData*, int);
-            (reinterpret_cast<ReleaseFn*>(ref->vftable))[0](ref, 1);
+            reinterpret_cast<ReleaseFn*>(ref->vftable)[0](ref, 1);
         }
     }
     BSTArray_dtor_BSNavmesh_256(filters.navmeshes);
@@ -124,13 +125,6 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
 
 // @f4 0x14078e500
 namespace ns_NavMeshSearchSLPoint_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSNavmeshSearch_dtor(void* object);
 
@@ -147,9 +141,7 @@ void* NavMeshSearchSLPoint::NavMeshSearchSLPoint_scalar_deleting_dtor(unsigned i
 {
 	this->NavMeshSearchSLPoint::~NavMeshSearchSLPoint();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

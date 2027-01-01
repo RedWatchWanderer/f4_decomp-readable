@@ -13,12 +13,10 @@ extern _PVFV* onexitend;   // __onexitend (encoded)
 // src: reasoned name unknown; kept as the placeholder (the CRT's __atonexitinit: sets up the atexit table)
 int atonexitinit()
 {
-    _PVFV* onexitbegin;
-
     if (onexitbegin_2 != 0)
         return 0;
 
-    onexitbegin = (_PVFV*)_calloc_crt(32, sizeof(_PVFV));
+    _PVFV* onexitbegin = (_PVFV*)_calloc_crt(32, sizeof(_PVFV));
     onexitend = onexitbegin_2 = (_PVFV*)EncodePointer(onexitbegin);
 
     if (onexitbegin == 0)

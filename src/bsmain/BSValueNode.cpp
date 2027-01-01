@@ -22,12 +22,6 @@
 
 // @f4 0x141cadff0  bsmain/BSValueNode.cpp:76
 namespace ns_BSValueNode_CreateClone {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class NiCloningProcess;
 
 class BSValueNodeBase_BSNiNode_ctor
@@ -60,9 +54,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
 
     void v1(); void v2(); void v3(); void v4(); void v5(); void v6(); void v7(); void v8(); void v9();
@@ -226,7 +218,6 @@ void NiNode_LinkObject();
 void BSValueNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cae1c0  bsmain/BSValueNode.cpp:138
@@ -328,10 +319,6 @@ bool BSValueNode::IsEqual(NiObject* apObject) {
 
 // @f4 0x141cae2c0  bsmain/BSValueNode.cpp:184
 namespace ns_BSValueNode_CreateObject {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
 class NiCloningProcess;
 
 class BSValueNodeBase_BSNiNode_ctor
@@ -364,9 +351,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
 
     void v1(); void v2(); void v3(); void v4(); void v5(); void v6(); void v7(); void v8(); void v9();
@@ -563,7 +548,7 @@ inline bool IsValueCharacter(char c)
 // Reads the value suffix of the node's name into +0x144 and reports whether there was one.
 bool BSValueNode_ParseNameForValue(ValueNodeView* node)
 {
-    bool found = false;
+    bool bres = false;
     const char* pValue = BSFixedString_QString(&node->m_kName);
     unsigned int length = (unsigned int)strlen(pValue);
     unsigned int uicurrPos = 1;
@@ -572,10 +557,10 @@ bool BSValueNode_ParseNameForValue(ValueNodeView* node)
     }
     pValue += length - uicurrPos + 1;
     if (*pValue) {
-        found = true;
+        bres = true;
     }
     node->iValue = atoi(pValue);
-    return found;
+    return bres;
 }
 
 // @f4 0x141cae4e0  bsmain/BSValueNode.cpp:279
@@ -764,7 +749,6 @@ void BSValueNode_CreateObject();
 void CreateNS_BSValueNode_Create(void)
 {
     BSValueNode_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSValueNode_Create
 
@@ -1027,12 +1011,6 @@ void BSValueNode_dtor(BSValueNode* apThis)
 
 // @f4 0x141caea40
 namespace ns_BSValueNode_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class NiObject
 {
 public:
@@ -1069,9 +1047,7 @@ class BSValueNode : public Base_BSNiNode_dtor
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, true);
+        MemoryManager::Instance().Deallocate(memory, true);
     }
 
     void* BSValueNode_scalar_deleting_dtor(uint32_t flags);

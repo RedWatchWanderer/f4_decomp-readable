@@ -311,7 +311,6 @@ class IEntryDB;
 
 class IEntryDB
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -328,7 +327,7 @@ void BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(void*, unsigned int,
 void IEntryDB::MergePrioritiesFromTo(unsigned int auiFrom, unsigned int auiTo)
 {
 	V4();
-	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&k8, (unsigned int)auiFrom, (unsigned int)auiTo);
+	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&k8, auiFrom, auiTo);
 }
 }   // namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo
 
@@ -818,7 +817,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1110,7 +1109,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1170,7 +1169,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1273,7 +1272,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1379,7 +1378,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1409,12 +1408,12 @@ struct EntryDBBaseUtil
 TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
 {
     BSSafeSleep sleeper;
-    bool bDone = false;
+    bool bdone = false;
     TryFailAction eresult = TFA_NONE;
     unsigned int oldCtrl = apEntry->Ctrl.value & 0x7FFFFFFFu;
     unsigned int witness = oldCtrl;
     unsigned int state = oldCtrl & 0x70000000u;
-    while (!bDone)
+    while (!bdone)
     {
         if (oldCtrl == 0x30000000u)
         {
@@ -1422,14 +1421,14 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
             if (witness == oldCtrl)
             {
                 eresult = TFA_RELEASE;
-                bDone = true;
+                bdone = true;
             }
         }
         else if (state == 0 || state == 0x10000000u || state == 0x20000000u)
         {
             witness = apEntry->Ctrl.CompareExchange(oldCtrl, (oldCtrl & 0x7FFFFFFu) | 0x50000000u);
-            bDone = (witness == oldCtrl);
-            if (!bDone)
+            bdone = (witness == oldCtrl);
+            if (!bdone)
             {
                 sleeper.DoSleep();
             }
@@ -1437,7 +1436,7 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
         else if (state == 0x30000000u || state == 0x40000000u || state == 0x50000000u)
         {
             if (state != 0x60000000u)
-                bDone = true;
+                bdone = true;
         }
         oldCtrl = witness & 0x7FFFFFFFu;
         state = witness & 0x70000000u;
@@ -1812,11 +1811,6 @@ void BSResource_EntryBucketQueue_LooseProcessAbsolute(TaskQueue* queues, uint32_
 
 // @f4 0x141b6ea30
 namespace ns_BSResource_IEntryDB_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIEntryDB@BSResource@@)
 namespace BSResource {
     class IEntryDB {
@@ -1831,10 +1825,7 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB* object, unsigned int flags)
 {
     object->BSResource::IEntryDB::~IEntryDB();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1842,11 +1833,6 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB* object, unsigned int flags)
 
 // @f4 0x141b6ea80
 namespace ns_BSResource_IEntryDB_PostFlushNotify_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVPostFlushNotify@IEntryDB@BSResource@@)
 namespace BSResource {
     class IEntryDB {
@@ -1864,10 +1850,7 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB::PostFlushNotify* object, un
 {
     object->BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

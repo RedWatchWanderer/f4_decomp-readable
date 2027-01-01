@@ -56,43 +56,40 @@ void NiAVObject_CopyMembers(uint8_t*, uint8_t*, uint8_t*);
 void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 {
     uint8_t* v0;
-    uint64_t t0;
     uint8_t* createSharedClone;
     uint64_t t2;
     int32_t interlockedDecrement;
-    uint64_t t4;
     uint64_t t5;
     uint8_t* createSharedClone2;
-    float t7;
     NiAVObject_CopyMembers(self, pkDest, kCloning);
-    *(uint64_t *)&((fields::BSGeometry *)pkDest)->uiVertexDesc = *(uint64_t *)&((fields::BSGeometry *)self)->uiVertexDesc;
-    t0 = *(uint64_t*)(self + 0x138);
-    if ((t0 != (uint64_t)0)) {
+    *&((fields::BSGeometry *)pkDest)->uiVertexDesc = *&((fields::BSGeometry *)self)->uiVertexDesc;
+    uint64_t t0 = *(uint64_t*)(self + 0x138);
+    if (t0 != (uint64_t)0) {
         createSharedClone = NiObject_CreateSharedClone((uint8_t*)t0, kCloning);
         t2 = *(uint64_t*)(pkDest + 0x138);
-        if ((t2 != (uint64_t)createSharedClone)) {
-            if (((uint64_t)createSharedClone != (uint64_t)0)) {
+        if (t2 != (uint64_t)createSharedClone) {
+            if ((uint64_t)createSharedClone != (uint64_t)0) {
                 _InterlockedIncrement((long*)(createSharedClone + 0x8));
                 v0 = createSharedClone;
             } else {
                 v0 = 0;
             }
             *(uint64_t*)(pkDest + 0x138) = (uint64_t)v0;
-            if ((t2 != (uint64_t)0)) {
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-                if ((interlockedDecrement == 0)) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+            if (t2 != (uint64_t)0) {
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
+                if (interlockedDecrement == 0) {
+                    ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
                 }
             }
         }
     }
-    t4 = *(uint64_t*)(self + 0x130);
-    if ((t4 != (uint64_t)0)) {
+    uint64_t t4 = *(uint64_t*)(self + 0x130);
+    if (t4 != (uint64_t)0) {
         t5 = *(uint64_t*)(pkDest);
         createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
+        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
     }
-    t7 = *(float *)&((fields::BSGeometry *)self)->kModelBound_m_iRadiusAsInt;
+    float t7 = *(float *)&((fields::BSGeometry *)self)->kModelBound_m_iRadiusAsInt;
     *(uint32_t *)&((fields::BSGeometry *)pkDest)->kModelBound_m_kCenter_x = *(uint32_t *)&((fields::BSGeometry *)self)->kModelBound_m_kCenter_x;
     *(uint32_t *)&((fields::BSGeometry *)pkDest)->kModelBound_m_kCenter_y = *(uint32_t *)&((fields::BSGeometry *)self)->kModelBound_m_kCenter_y;
     *(uint32_t *)&((fields::BSGeometry *)pkDest)->kModelBound_m_kCenter_z = *(uint32_t *)&((fields::BSGeometry *)self)->kModelBound_m_kCenter_z;
@@ -419,8 +416,8 @@ void BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
 {
     NiAVObject_SaveBinary();
     NiBound_SaveBinary(reinterpret_cast<uint64_t>(&self->kModelBound), kStream);
-    layout::BSSkin_Instance* value4 = self->spSkinInstance.m_pObject;
-    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value4));
+    layout::BSSkin_Instance* skinInstance = self->spSkinInstance.m_pObject;
+    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(skinInstance));
     NiProperty* value7 = self->spProperties[1].m_pObject;
     reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
     NiProperty* value10 = self->spProperties[0].m_pObject;
@@ -832,7 +829,6 @@ struct BSGeometry
 
 class NiProperty
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -882,7 +878,6 @@ public:
 
 class Type2_130
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -932,7 +927,7 @@ public:
 
 void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 UpdateData)
 {
-	if (((unsigned char)(apThis->m_uFlags >> 0x2e) & 1))
+	if ((unsigned char)(apThis->m_uFlags >> 0x2e) & 1)
 	{
 	NiProperty* p1382 = apThis->p138;
 	if (p1382)
@@ -1262,7 +1257,6 @@ void BSGeometry_UpdateWorldData(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(value2 + 0x30) = (*reinterpret_cast<const uint64_t*>(value2 + 0x30) | 0x8000000000ULL);
-    return;
 }
 
 // @f4 0x141bb1490  gamebryo/corelibs/nimain/BSGeometry.cpp:513
@@ -1431,28 +1425,26 @@ struct Vol_138_uint64_t
 
 uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t auiVertexDesc)
 {
-    uint64_t t0;
-    uint64_t t2;
     NiAVObject_ctor((uint8_t*)self);
-    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSGeometry_vftable;
-    *(float*)((uint8_t*)(uint8_t*)self + 0x120) = NiPoint3_ZERO;
-    *(float*)((uint8_t*)(uint8_t*)self + 0x124) = NiPoint3_ZERO_y;
-    ((float*)((uint8_t*)(uint8_t*)self + 0x128))[0] = NiPoint3_ZERO_z;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x12c) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
-    ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self) = (uint64_t)BSGeometry_vftable;
+    *(float*)((uint8_t*)self + 0x120) = NiPoint3_ZERO;
+    *(float*)((uint8_t*)self + 0x124) = NiPoint3_ZERO_y;
+    ((float*)((uint8_t*)self + 0x128))[0] = NiPoint3_ZERO_z;
+    *(uint32_t*)((uint8_t*)self + 0x12c) = 0;
+    *(uint64_t*)((uint8_t*)self + 0x130) = (uint64_t)0;
+    ((Vol_138_uint64_t*)((uint8_t*)self))->f = (uint64_t)0;
     ((BSGeometry*)self)->spSkinInstance = (uint64_t)0;
     ((BSGeometry*)self)->pRendererData = apRendererData;
     ((BSGeometry*)self)->uiVertexDesc = auiVertexDesc;
     (&((BSGeometry*)self)->Registered)[0] = (uint8_t)0x0;
-    t0 = ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f;
-    if ((t0 != (uint64_t)0)) {
-        ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
+    uint64_t t0 = ((Vol_138_uint64_t*)((uint8_t*)self))->f;
+    if (t0 != (uint64_t)0) {
+        ((Vol_138_uint64_t*)((uint8_t*)self))->f = (uint64_t)0;
         ((NiRefObject *)t0)->DecRefCount();
     }
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130);
-    if ((t2 != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
+    uint64_t t2 = *(uint64_t*)((uint8_t*)self + 0x130);
+    if (t2 != (uint64_t)0) {
+        *(uint64_t*)((uint8_t*)self + 0x130) = (uint64_t)0;
         ((NiRefObject *)t2)->DecRefCount();
     }
     return self;
@@ -1732,10 +1724,6 @@ void NiStreamSaveBinary<uint64_t>(NiStream& kStream, uint64_t& value)
 }   // namespace ns_NiStreamSaveBinary_unsigned_int64
 
 // @f4 0x141bb1830
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGeometry_dtor(void*, int);
 
 void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1743,11 +1731,7 @@ void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGeometry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1861,7 +1845,7 @@ void BSShaderProperty_SetFlagNoRenderPassClear(BSShaderProperty* object, uint32_
 // @f4 0x141bb1960  gamebryo/corelibs/nimain/NiAVObject.inl:199
 void NiAVObject_SetHasPropController(layout::NiAVObject* self, uint64_t abCtrlr)
 {
-    if (!(static_cast<uint8_t>(abCtrlr) == 0)) {
+    if (static_cast<uint8_t>(abCtrlr) != 0) {
         self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x400000000000ULL);
         return;
     }

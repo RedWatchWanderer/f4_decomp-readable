@@ -242,20 +242,19 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
     if (static_cast<uint8_t>(callResult1) == 0) {
         return MissileProjectile_dtor(self);
     }
-    const uint64_t value11 = pSaveLoadGame;
-    if (value11 == 0) {
+    const uint64_t saveLoadGame = pSaveLoadGame;
+    if (saveLoadGame == 0) {
         const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
         const uint64_t value13 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
         const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value13, value12);
         return MissileProjectile_dtor(self);
     }
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(value11 + 0x360);
+    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(saveLoadGame + 0x360);
     if ((static_cast<uint8_t>((value12 >> 1)) & 1) != 0) {
         return MissileProjectile_dtor(self);
     }
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
     const uint64_t value14 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-    const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, value13);
+    const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, *reinterpret_cast<const uint64_t*>(self + 0x2c0));
     return MissileProjectile_dtor(self);
 }
 }   // namespace ns_ArrowProjectile_dtor
@@ -1104,11 +1103,6 @@ ArrowProjectile::ArrowProjectile()
 
 // @f4 0x140fa2cc0
 namespace ns_ArrowProjectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ArrowProjectile;
 
 void ArrowProjectile_dtor(ArrowProjectile* object);  // ArrowProjectile's destructor
@@ -1119,10 +1113,7 @@ void* ScalarDeletingDestructor(ArrowProjectile* object, unsigned int flags)
 {
     ArrowProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

@@ -371,17 +371,10 @@ extern void BSTEventSource_BGSAppPausedEvent_UnregisterSink(void *self, void *pS
 extern HUDModeType const &HUDMode_QSleepWaitMode();
 extern void SendHUDMessage_PopHudMode(HUDModeType const &arHUDMode);
 extern unsigned BSInputEnableLayer_DecRef(BSInputEnableLayer *self);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 class BSInputEnableLayer {
 public:
   static void operator delete(void *ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
   }
 };
 struct InputLayerPtr {
@@ -865,26 +858,10 @@ public:
     static void SendUIPtrMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, void* data);
 };
 
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern PlayerCharacter* pPlayer;
 extern __declspec(thread) unsigned int etMemContextS;
-
-inline MemoryManager& MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 class ScopedMemoryContext {
 public:
@@ -901,7 +878,7 @@ struct SleepWaitRequest {
     bool Sleeping;
 
     SleepWaitRequest(const BSPointerHandle<TESObjectREFR>& ref, bool sleep) : hFurnitureRef(ref), Sleeping(sleep) {}
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 static_assert(sizeof(SleepWaitRequest) == 8, "Sleep/wait message payload layout");
 

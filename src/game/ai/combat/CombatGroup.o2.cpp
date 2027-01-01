@@ -28,6 +28,9 @@
 #include "shared/BSTTuple.h"
 #include "BSPointerHandle.h"
 #include "BSTSet.h"
+#include "BSTObjectArena.h"
+#include "shared/BSTTuple3.h"
+#include "MemoryManager.h"
 
 // @f4 0x14103b530  game/ai/combat/CombatBlackboard.h:59
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor(void* object);
@@ -256,26 +259,18 @@ template void BSTArray<ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_MoveItems:
 template void BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::NoOpFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&);
 
 // @f4 0x14103bd00  bscore/BSTObjectArena.h:66
-// BSTObjectArena_PageEnd_BSTTuple3: returns address 0x600 into self.
-// src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* BSTObjectArena_PageEnd_BSTTuple3(void* apPage) { return (char*)apPage + 0x600; }
+template const char* BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::PageEnd(const BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Page*);
 
 // @f4 0x14103bd10  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_Actor(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
+class CombatMember;
+template const char* BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x14103bd20  bscore/BSTObjectArena.h:68
-// BSTObjectArena_PageEndT_BSTTuple3: returns address 0x600 into self.
-// src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* BSTObjectArena_PageEndT_BSTTuple3(void* apPage) { return (char*)apPage + 0x600; }
+template const BSTTuple3<unsigned int, unsigned int, float>* BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::PageEndT(const BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Page*);
 
 // @f4 0x14103bd30  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_Actor(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
+class CombatMember;
+template const BSTTuple<Actor*, CombatMember*>* BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x14103c0a0  bscore/BSTScatterTable.h:916
 template void BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableBase::Rehash();
@@ -343,186 +338,18 @@ void BSTArray_CombatTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uint3
 }
 
 // @f4 0x14103c360  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple3 {
-struct Block {
-    uint64_t raw[0x600 / 8];
-    Block* next;
-};
-
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    Block* pHead;
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    uint64_t pCurrAddPos;
-    Block* pCurrHeadPos;
-
-    void BSTObjectArenaScrapAlloc_Deallocate(Block* blk);
-    void BSTObjectArena_RemoveHeadPage_BSTTuple3(bool freeBlock);
-};
-
-// src: reasoned name (pop head block from queue and free or recycle)
-void BSTObjectArena::BSTObjectArena_RemoveHeadPage_BSTTuple3(bool abFreeMemory) {
-    Block* blk = pHead;
-    Block* next = blk->next;
-    if (blk == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(blk);
-        pHead = next;
-        return;
-    }
-    blk->next = pAvail;
-    pAvail = pHead;
-    pHead = next;
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple3
+template void BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::RemoveHeadPage(bool);
 
 // @f4 0x14103c3e0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_CombatMember {
-struct Node
-{
-    uint8_t unknown000[0x200];
-    Node* unknown200;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    Node* pHead;
-    Node** ppTail;
-    Node* pCurr;
-    Node* pAvail;
-    void* pCurrAddPos;
-    Node* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_CombatMember(BSTObjectArena* object, bool abFreeMemory)
-{
-    Node* node = object->pHead;
-    Node* next = node->unknown200;
-    if (node == object->pCurr)
-    {
-        object->ppTail = &object->pHead;
-        object->pCurrAddPos = NULL;
-        object->pCurrHeadPos = NULL;
-        object->pCurr = NULL;
-    }
-    else
-    {
-        object->pCurrHeadPos = next;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->pHead = next;
-    }
-    else
-    {
-        node->unknown200 = object->pAvail;
-        Node* previousHead = object->pHead;
-        object->pHead = next;
-        object->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_CombatMember
+class CombatMember;
+template void BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14103c460  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSTTuple3 {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x600];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_Reserve_BSTTuple3(BSTObjectArena* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x600) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x608);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0xc;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSTTuple3
+template void* BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Reserve();
 
 // @f4 0x14103c4f0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_CombatMember {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x200];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_Reserve_CombatMember(BSTObjectArena* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x200) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x10;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_CombatMember
+class CombatMember;
+template void* BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x14103c580  game/ai/combat/CombatBlackboard.inl:479
 
@@ -1041,76 +868,11 @@ bool CombatStrengthActorData::UpdateCombatStrength(const BSScrapArray<CombatStre
 }   // namespace ns_CombatStrengthActorData_UpdateCombatStrength
 
 // @f4 0x14103d260  bscore/BSTObjectArena.h:555
-// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BSTObjectArena_BSTTuple3_unsigned_int_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x600) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x600);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
+template BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Iterator BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::begin() const;
 
 // @f4 0x14103d2d0  bscore/BSTObjectArena.h:555
-// Returns a pair of pointers taken from the object's cursor fields.
-struct CursorPair {
-    void* first;
-    void* second;
-
-    CursorPair() {}
-    CursorPair(void* firstValue, void* secondValue) : first(firstValue), second(secondValue) {}
-};
-
-struct CursorRange {
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-
-    CursorPair BSTObjectArena_begin_Actor();
-};
-
-inline CursorPair CursorBeginPair(CursorRange* range) {
-    void* cursor = range->pCurrAddPos;
-    if (range->pCurr != nullptr) {
-        void* limit = static_cast<char*>(range->pCurr) + 0x200;
-        if (cursor >= limit) {
-            void* link = *static_cast<void**>(limit);
-            if (link != nullptr) {
-                cursor = link;
-            }
-        }
-    }
-    return CursorPair(cursor, nullptr);
-}
-
-inline CursorPair CursorLinkPair(CursorRange* range) {
-    void* first = range->pHead != nullptr ? range->pCurrHeadPos : nullptr;
-    return CursorPair(first, range->pHead);
-}
-
-CursorPair CursorRange::BSTObjectArena_begin_Actor() {
-    return pCurrHeadPos == pCurrAddPos ? CursorBeginPair(this) : CursorLinkPair(this);
-}
+class CombatMember;
+template BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142ab8d00  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

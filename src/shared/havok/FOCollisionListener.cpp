@@ -188,9 +188,7 @@ void FOCollisionListener_dtor(FOCollisionListener* apThis)
 {
 	apThis->pVtable = FOCollisionListener_vftable;
 	unsigned __int64 clearDamageImpacts = FOCollisionListener_ClearDamageImpacts();
-	unsigned __int64 v0 = clearDamageImpacts;
 	unsigned __int64 k102 = BSTArray_dtor_FOCollisionListener(&apThis->k10);
-	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
 }
 }   // namespace ns_FOCollisionListener_dtor
@@ -367,7 +365,7 @@ void FOCollisionListener::DealObjectDamage() throw()
                 TESObjectREFRPtr refr(found);
                 refr.p->SetActorCause(it->spCause);
                 TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(refr.p, it->fDamage, 0, false);
-                if (((uint8_t)(refr.p->flags >> 23) & 1)) {
+                if ((uint8_t)(refr.p->flags >> 23) & 1) {
                     if (it->spCause && it->spCause->hActor == hPlayer)
                         pPlayer->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, refr.p);
                 }
@@ -731,31 +729,29 @@ uint64_t ActorCause_DecRefCount(uint64_t);
 
 void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value1 == 0) {
+    const uint64_t oldCause = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (oldCause == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         if (value2 == 0) {
             return;
         }
-        const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue3 != 0) {
             return;
         }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
         reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
         return;
     }
-    ActorCause_DecRefCount(value1);
+    ActorCause_DecRefCount(oldCause);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (value3 == 0) {
         return;
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
     reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
-    return;
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
@@ -915,9 +911,8 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m10 != 0)
@@ -934,7 +929,7 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x18);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }
@@ -993,14 +988,10 @@ struct FOCollisionListener
     unsigned char m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char FOCollisionListener_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;
 void* FOCollisionListener_ClearDamageImpacts(FOCollisionListener*, int);
 void* BSTArray_dtor_FOCollisionListener(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int apArg2)
 {
@@ -1010,11 +1001,7 @@ void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int 
     BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1029,11 +1016,6 @@ struct bhkNPCollisionObject
     long m_uiRefCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* address, bool aligned);
 void ActorCause_DecRefCount(void* data);
 
 struct ObjectDamageImpactData
@@ -1058,11 +1040,7 @@ ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamage
     }
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1199,15 +1177,15 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
 uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x10);
+    const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
+    if (contactSolverType == 1) {
+        const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
+        const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x10);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
+    const uint64_t manifoldIndex = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(manifoldIndex);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm);
     return value5;
@@ -1221,15 +1199,15 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
 uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x14);
+    const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
+    if (contactSolverType == 1) {
+        const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
+        const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x14);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
+    const uint64_t manifoldIndex = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(manifoldIndex);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm + 0x4);
     return value5;

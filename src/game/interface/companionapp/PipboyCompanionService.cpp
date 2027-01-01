@@ -255,11 +255,11 @@ void PipboyCompanionService_dtor(PipboyCompanionService* apArg1)
     BSByteBuffer_dtor(apArg1->SerializationBuffer);
     if (apArg1->spLocalMapTexture != 0)
     {
-        NiTexture* value5 = apArg1->spLocalMapTexture;
+        NiTexture* oldLocalMapTexture = apArg1->spLocalMapTexture;
         long count0 = _InterlockedDecrement((long*)&apArg1->spLocalMapTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value5->DeleteThis();
+            oldLocalMapTexture->DeleteThis();
         }
     }
     apArg1->m1a0 = BSTEventSink_LocalMapPostRendered_Event_vftable;
@@ -366,38 +366,26 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     uint64_t settingsObject[5];
     uint8_t* v0;
     uint8_t* v1;
-    uint8_t* string;
-    uint8_t* versionNumber;
-    uint8_t* jsoncpp;
-    uint8_t* jsoncpp2;
-    uint64_t t4;
-    uint8_t* string2;
-    uint8_t* jsoncpp3;
-    uint8_t* jsoncpp4;
-    uint8_t* r8;
-    uint64_t t9;
-    uint64_t r10;
     uint64_t t11;
-    uint64_t t12;
     uint64_t t13;
     Json_Value_ctor_ValueType(((uint8_t*)settingsObject), Json::nullValue);
-    string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
-    versionNumber = BGSVersion_GetVersionNumber();
-    jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
-    jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string);
+    uint8_t* string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
+    uint8_t* versionNumber = BGSVersion_GetVersionNumber();
+    uint8_t* jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
+    uint8_t* jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string);
     Json_Value_operator_assign(jsoncpp2, jsoncpp);
-    t4 = sLanguage_uValue_str;
-    string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
-    jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
-    jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string2);
+    uint64_t t4 = sLanguage_uValue_str;
+    uint8_t* string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
+    uint8_t* jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
+    uint8_t* jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string2);
     Json_Value_operator_assign(jsoncpp4, jsoncpp3);
-    r8 = Json_FastWriter_ctor(((uint8_t*)l60));
-    t9 = *(uint64_t*)(r8);
-    r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
+    uint8_t* r8 = Json_FastWriter_ctor(((uint8_t*)l60));
+    uint64_t t9 = *(uint64_t*)(r8);
+    uint64_t r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
     std_basic_string_operator_assign_PipboyCompanionService((self + 0x20), (uint8_t*)r10);
-    if ((*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10)) {
-        t11 = *(uint64_t*)(l88);
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10) {
+        t11 = *l88;
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t11, false);
@@ -405,14 +393,14 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     } else {
         v0 = jsoncpp3;
     }
-    t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
+    uint64_t t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
     *(uint64_t*)((uint8_t*)l88 + 0x18) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l88 + 0x10) = (uint64_t)0;
     *(uint8_t*)(l88) = (uint8_t)0x0;
-    *(uint64_t*)(l60) = (uint64_t)Json_FastWriter_vftable;
-    if ((t12 >= (uint64_t)0x10)) {
+    *l60 = (uint64_t)Json_FastWriter_vftable;
+    if (t12 >= (uint64_t)0x10) {
         t13 = *(uint64_t*)((uint8_t*)l60 + 0x8);
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t13, false);
@@ -422,7 +410,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     }
     *(uint64_t*)((uint8_t*)l60 + 0x20) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l60 + 0x18) = (uint64_t)0;
-    *(uint8_t*)((uint8_t*)l60 + 0x8) = (uint8_t)0x0;
+    *((uint8_t*)l60 + 0x8) = (uint8_t)0x0;
     Json_Writer_dtor(((uint8_t*)l60));
     Json_Value_dtor(((uint8_t*)settingsObject));
 }
@@ -767,10 +755,6 @@ BSCompanionService<PipboyCompanionService>::~BSCompanionService()
 
 // @f4 0x1409fe560  sdk/jsoncpp/include/json/Json.h:1765
 namespace ns_Json_FastWriter_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 extern const void* Json_FastWriter_vftable[];
 
 struct FastWriter;
@@ -791,9 +775,7 @@ struct std_basic_string_char
         if (_Myres >= 16)
         {
             char* memory = _Bx.pointer;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+            MemoryManager::Instance().Deallocate(memory, false);
         }
         _Myres = 15;
         _Mysize = 0;
@@ -847,7 +829,7 @@ std_basic_string_char* std_basic_string_operator_assign_PipboyCompanionService(s
         {
             void* buffer = object->data;
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
         }
 
@@ -927,22 +909,14 @@ template CompanionServiceDeletion<PipboyCompanionService>::CompanionServiceDelet
 
 // @f4 0x1409fe6b0
 namespace ns_BSCompanionService_PipboyCompanionService_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSCompanionService_PipboyCompanionService_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSCompanionService_PipboyCompanionService_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSCompanionService_PipboyCompanionService_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -951,18 +925,11 @@ void* BSCompanionService_PipboyCompanionService_scalar_deleting_dtor(void* apArg
 // @f4 0x1409fe710
 namespace ns_BSTEventSink_LocalMapPostRendered_Event_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_LocalMapPostRendered_Event_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_LocalMapPostRendered_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -977,18 +944,11 @@ void* BSTEventSink_LocalMapPostRendered_Event_scalar_deleting_dtor(void** self, 
 // @f4 0x1409fe760
 namespace ns_BSTEventSink_LocalMapRendered_Event_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_LocalMapRendered_Event_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_LocalMapRendered_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1003,18 +963,11 @@ void* BSTEventSink_LocalMapRendered_Event_scalar_deleting_dtor(void** self, uint
 // @f4 0x1409fe7b0
 namespace ns_BSTEventSink_OnCompanionDisconnected_Event_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_OnCompanionDisconnected_Event_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_OnCompanionDisconnected_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1028,22 +981,14 @@ void* BSTEventSink_OnCompanionDisconnected_Event_scalar_deleting_dtor(void** sel
 
 // @f4 0x1409fe800
 namespace ns_Json_FastWriter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void Json_FastWriter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Json_FastWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     Json_FastWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1051,22 +996,14 @@ void* Json_FastWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1409fe860
 namespace ns_PipboyCompanionService_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCompanionService_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PipboyCompanionService_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCompanionService_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

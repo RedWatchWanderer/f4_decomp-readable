@@ -516,7 +516,6 @@ void hknpProjectileGun_fireGun(int64_t *self)
                      ((Callback0V)(*(uint64_t *)(*self + 0x50)))();
     return;
   }
-  return;
 }
 
 // @f4 0x141f8cc90  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:283
@@ -525,7 +524,6 @@ void hknpProjectileGun_clearProjectiles();
 void hknpProjectileGun_reset(void)
 {
     hknpProjectileGun_clearProjectiles();
-    return;
 }
 
 // @f4 0x141f8cca0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:262

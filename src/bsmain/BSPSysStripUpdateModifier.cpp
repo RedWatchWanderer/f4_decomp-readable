@@ -77,7 +77,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysStripUpdateModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cfd6d0  bsmain/BSPSysStripUpdateModifier.cpp:121
@@ -86,7 +85,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysStripUpdateModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfd6e0  bsmain/BSPSysStripUpdateModifier.cpp:126
@@ -277,18 +275,10 @@ void BSPSysStripUpdateModifier_CreateObject();
 void CreateNS_BSPSysStripUpdateModifier_Create(void)
 {
     BSPSysStripUpdateModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141cfd9b0
 namespace ns_BSPSysStripUpdateModifier_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiPSysModifier_dtor(void* object);
 
@@ -305,9 +295,7 @@ void* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_scalar_deleting_dtor(
 {
 	this->BSPSysStripUpdateModifier::~BSPSysStripUpdateModifier();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

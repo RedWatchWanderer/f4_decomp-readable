@@ -145,13 +145,13 @@ void ButtonHintData::ReadValues()
 	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&ButtonText, memberString);
 	unsigned __int64 v0 = r1;
 	unsigned char memberBool = BSGFxObject_GetMemberBool(this, "ButtonDisabled");
-	bButtonDisabled = (unsigned char)memberBool;
+	bButtonDisabled = memberBool;
 	unsigned __int64 v1 = memberBool;
 	unsigned char memberBool2 = BSGFxObject_GetMemberBool(this, "SecondaryButtonDisabled");
-	bSecondaryButtonDisabled = (unsigned char)memberBool2;
+	bSecondaryButtonDisabled = memberBool2;
 	unsigned __int64 v2 = memberBool2;
 	unsigned char memberBool3 = BSGFxObject_GetMemberBool(this, "ButtonVisible");
-	bButtonVisible = (unsigned char)memberBool3;
+	bButtonVisible = memberBool3;
 	unsigned __int64 v3 = memberBool3;
 	unsigned char memberBool4 = BSGFxObject_GetMemberBool(this, "ButtonFlashing");
 	unsigned __int64 v4 = memberBool4;
@@ -172,36 +172,22 @@ uint8_t BSGFxObject_GetMemberBool(char*, const char*);
 char* ButtonHintData_ctor(char* self)
 {
     BSGFxObject_ctor_Scaleform_Value();
-    char* result2 = BSGFxObject_GetMemberString(self, "PCKey");
-    BSFixedStringCS_ctor_char((self + 0x38), result2);
-    char* result4 = BSGFxObject_GetMemberString(self, "ButtonText");
-    BSFixedStringCS_ctor_char((self + 0x40), result4);
-    char* result6 = BSGFxObject_GetMemberString(self, "XenonButton");
-    BSFixedStringCS_ctor_char((self + 0x48), result6);
-    char* result8 = BSGFxObject_GetMemberString(self, "PSNButton");
-    BSFixedStringCS_ctor_char((self + 0x50), result8);
-    char* result10 = BSGFxObject_GetMemberString(self, "SecondaryPCKey");
-    BSFixedStringCS_ctor_char((self + 0x58), result10);
-    char* result12 = BSGFxObject_GetMemberString(self, "SecondaryXenonButton");
-    BSFixedStringCS_ctor_char((self + 0x60), result12);
-    char* result14 = BSGFxObject_GetMemberString(self, "SecondaryPSNButton");
-    BSFixedStringCS_ctor_char((self + 0x68), result14);
-    uint32_t result16 = BSGFxObject_GetMemberUInt(self, "Justification");
-    *reinterpret_cast<uint32_t*>((self + 0x70)) = result16;
+    BSFixedStringCS_ctor_char((self + 0x38), BSGFxObject_GetMemberString(self, "PCKey"));
+    BSFixedStringCS_ctor_char((self + 0x40), BSGFxObject_GetMemberString(self, "ButtonText"));
+    BSFixedStringCS_ctor_char((self + 0x48), BSGFxObject_GetMemberString(self, "XenonButton"));
+    BSFixedStringCS_ctor_char((self + 0x50), BSGFxObject_GetMemberString(self, "PSNButton"));
+    BSFixedStringCS_ctor_char((self + 0x58), BSGFxObject_GetMemberString(self, "SecondaryPCKey"));
+    BSFixedStringCS_ctor_char((self + 0x60), BSGFxObject_GetMemberString(self, "SecondaryXenonButton"));
+    BSFixedStringCS_ctor_char((self + 0x68), BSGFxObject_GetMemberString(self, "SecondaryPSNButton"));
+    *reinterpret_cast<uint32_t*>((self + 0x70)) = BSGFxObject_GetMemberUInt(self, "Justification");
     BSFixedStringCS_ctor((self + 0x78));
     BSFixedStringCS_ctor((self + 0x80));
-    char* result19 = BSGFxObject_GetMemberString(self, "DynamicMovieClipName");
-    BSFixedStringCS_ctor_char((self + 0x88), result19);
-    uint8_t result21 = BSGFxObject_GetMemberBool(self, "hasSecondaryButton");
-    *((self + 0x90)) = result21;
-    uint8_t result22 = BSGFxObject_GetMemberBool(self, "ButtonDisabled");
-    *((self + 0x91)) = result22;
-    uint8_t result23 = BSGFxObject_GetMemberBool(self, "SecondaryButtonDisabled");
-    *((self + 0x92)) = result23;
-    uint8_t result24 = BSGFxObject_GetMemberBool(self, "ButtonVisible");
-    *((self + 0x93)) = result24;
-    uint8_t result25 = BSGFxObject_GetMemberBool(self, "ButtonFlashing");
-    *((self + 0x94)) = result25;
+    BSFixedStringCS_ctor_char((self + 0x88), BSGFxObject_GetMemberString(self, "DynamicMovieClipName"));
+    *((self + 0x90)) = BSGFxObject_GetMemberBool(self, "hasSecondaryButton");
+    *((self + 0x91)) = BSGFxObject_GetMemberBool(self, "ButtonDisabled");
+    *((self + 0x92)) = BSGFxObject_GetMemberBool(self, "SecondaryButtonDisabled");
+    *((self + 0x93)) = BSGFxObject_GetMemberBool(self, "ButtonVisible");
+    *((self + 0x94)) = BSGFxObject_GetMemberBool(self, "ButtonFlashing");
     return self;
 }
 }   // namespace ns_ButtonHintData_ctor
@@ -273,7 +259,6 @@ void BSGFxObject_SetMemberString(ButtonHintData*, void*, unsigned __int64);
 void ButtonHintData::SetButtonText()
 {
 	unsigned __int64 k402 = BSFixedStringCS_operator_assign(&k40);
-	unsigned __int64 v0 = k402;
 	unsigned __int64 k403 = BSFixedStringCS_QString(&k40);
 	BSGFxObject_SetMemberString(this, "ButtonText", k403);
 }
@@ -804,7 +789,6 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     const uint64_t value33 = localState1.value3;
     const uint64_t value13 = localState1.value1;
     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value13, reinterpret_cast<uintptr_t>(&localState1), value33);
-    return;
 }
 
 // @f4 0x140b05ed0  game/interface/menus/ButtonBarMenu.cpp:102

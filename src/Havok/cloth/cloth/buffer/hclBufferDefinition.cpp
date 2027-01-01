@@ -121,10 +121,9 @@ hkBool* hclBufferDefinition_checkBufferValidity(hclBufferDefinition* apArg1, hkB
     {
         apArg2->m_bool = (uint8_t)zero;
     }
-    unsigned int value6 = apArg1->m_numTriangles;
-    if (value6 != 0)
+    if (apArg1->m_numTriangles != 0)
     {
-        if (buffer->m_triangles_m_numElements != value6)
+        if (buffer->m_triangles_m_numElements != apArg1->m_numTriangles)
         {
             apArg2->m_bool = (uint8_t)zero;
         }
@@ -171,8 +170,7 @@ struct Object
 
 unsigned char buffersOverlap(Object* bufferA, hclVectorBuffer* bufferB)
 {
-	unsigned __int64 v0 = (unsigned __int64)bufferB->m_stride + bufferB->m_bufferStart;
-	if (bufferA->m_bufferStart >= (v0))
+	if (bufferA->m_bufferStart >= ((unsigned __int64)bufferB->m_stride + bufferB->m_bufferStart))
 	{
 	return 0;
 	}
@@ -214,7 +212,7 @@ struct hkBool
 
 hkBool* hclBufferUsage_areTrianglesRead(hclBufferUsage* apThis, hkBool* apArg1)
 {
-	apArg1->m_bool = (unsigned char)apThis->m_trianglesRead;
+	apArg1->m_bool = apThis->m_trianglesRead;
 	return apArg1;
 }
 }   // namespace ns_hclBufferUsage_areTrianglesRead

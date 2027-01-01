@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiIntegersExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141bc43c0  gamebryo/corelibs/nimain/NiIntegersExtraData.cpp:86
 // src: checked FO4 clone template; target RTTI identifies NiIntegersExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.

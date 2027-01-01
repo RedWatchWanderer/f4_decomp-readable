@@ -201,24 +201,24 @@ void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* planesRemapTableOut)
     remapTable.m_data = 0;
     remapTable.m_size = 0;
     remapTable.m_capacityAndFlags = 0x80000000;
-    hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &weldedPlanes, (planesRemapTableOut != 0 ? (void*)(planesRemapTableOut) : (void*)(&remapTable)));
+    hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &weldedPlanes, (planesRemapTableOut != 0 ? planesRemapTableOut : (void*)(&remapTable)));
     hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&m20, &weldedPlanes);
     hkcdPlanarGeometryPredicates_OrientationCacheBase_12* value8 = m_cache;
     if (value8 != 0)
     {
-        int value4 = value8->m_data_m_capacityAndFlags;
+        int capacityAndFlags = value8->m_data_m_capacityAndFlags;
         (&value8->m_data_m_size)[0] = 0;
-        if (value4 >= 0)
+        if (capacityAndFlags >= 0)
         {
             hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
             void* data = value8->m_data_m_data;
-            int bytes = (value4 & 0x3fffffff) * 0x10;
+            int bytes = (capacityAndFlags & 0x3fffffff) * 0x10;
             allocator->bufFree(data, bytes);
         }
         (&value8->m_data_m_data)[0] = 0;
         (&value8->m_data_m_capacityAndFlags)[0] = 0x80000000;
-        Object4* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->blockFree(value8, 0x30);
+        Object4* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value8, 0x30);
         (&m_cache)[0] = 0;
     }
     int remapCount = remapTable.m_capacityAndFlags;
@@ -1133,11 +1133,11 @@ void hkcdPlanarGeometryPlanesCollection::clearCaches()
     if (m_cache != 0)
     {
         hkcdPlanarGeometryPredicates_OrientationCacheBase_12* value = m_cache;
-        int value2 = m_cache->m_data_m_capacityAndFlags;
+        int capacityAndFlags = m_cache->m_data_m_capacityAndFlags;
         m_cache->m_data_m_size = 0;
-        if (value2 >= 0)
+        if (capacityAndFlags >= 0)
         {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m_data_m_data, (value2 & 0x3fffffff) * 0x10);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m_data_m_data, (capacityAndFlags & 0x3fffffff) * 0x10);
         }
         value->m_data_m_data = 0;
         value->m_data_m_capacityAndFlags = 0x80000000;

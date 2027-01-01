@@ -72,7 +72,6 @@ void NiTriBasedGeom_CopyMembers();
 void NiTriShape_CopyMembers(void)
 {
     NiTriBasedGeom_CopyMembers();
-    return;
 }
 }   // namespace ns_NiTriShape_CopyMembers
 
@@ -82,7 +81,6 @@ void NiTriBasedGeom_LoadBinary();
 void NiTriShape_LoadBinary(void)
 {
     NiTriBasedGeom_LoadBinary();
-    return;
 }
 
 // @f4 0x141bc9d90  gamebryo/corelibs/nimain/NiTriShape.cpp:146
@@ -91,7 +89,6 @@ void NiTriBasedGeom_LinkObject();
 void NiTriShape_LinkObject(void)
 {
     NiTriBasedGeom_LinkObject();
-    return;
 }
 
 // @f4 0x141bc9da0  gamebryo/corelibs/nimain/NiTriShape.cpp:151
@@ -100,7 +97,6 @@ void NiTriBasedGeom_RegisterStreamables();
 void NiTriShape_RegisterStreamables(void)
 {
     NiTriBasedGeom_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc9db0  gamebryo/corelibs/nimain/NiTriShape.cpp:156
@@ -109,7 +105,6 @@ void NiTriBasedGeom_SaveBinary();
 void NiTriShape_SaveBinary(void)
 {
     NiTriBasedGeom_SaveBinary();
-    return;
 }
 
 // @f4 0x141bc9dc0  gamebryo/corelibs/nimain/NiTriShape.cpp:161
@@ -118,7 +113,6 @@ void NiTriBasedGeom_IsEqual();
 void NiTriShape_IsEqual(void)
 {
     NiTriBasedGeom_IsEqual();
-    return;
 }
 
 // @f4 0x141bc9dd0  gamebryo/corelibs/nimain/NiTriShape.cpp:138
@@ -163,21 +157,14 @@ struct Ptr {
     void* p;
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int8_t NiTriShape_vftable[];
 
-void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_NiColorA_NiPoint2(void*, uint16_t, Ptr, Ptr, Ptr, Ptr, uint32_t, int32_t, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_NiColorA_NiPoint2(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* data = MemoryManager_Instance_cbuffer.Allocate(0x90, 0, false);
+    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (0 != data)
     {
         data = NiTriShapeData_ctor_NiColorA_NiPoint2(data, usVertices, pkVertex, pkNormal, pkColor, pkTexture, eNBTMethod, usTriangles, pusTriList);
@@ -196,21 +183,14 @@ struct Ptr {
     void* p;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiTriShape_vftable[];
 
 void* NiTriShapeData_ctor_NiPoint2_DataFlags(void*, uint16_t, Ptr, Ptr, void*, uint32_t, int, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
-void MemoryManager_UpdateInitState(void*, void*) throw();
 
 void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, void* pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* data = MemoryManager_Instance_cbuffer.Allocate(0x90, 0, false);
+    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (data)
     {
         data = NiTriShapeData_ctor_NiPoint2_DataFlags(data, usVertices, pkVertex, pkNormal, pkTexture, eNBTMethod, usTriangles, pusTriList);
@@ -228,21 +208,14 @@ struct Ptr {
     void* p;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiTriShape_vftable[];
 
-void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_ushort_NiPoint2(void*, uint16_t, Ptr, Ptr, uint32_t, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_ushort_NiPoint2(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkTexture, uint16_t usTriangles, void* pusTriList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* data = MemoryManager_Instance_cbuffer.Allocate(0x90, 0, false);
+    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (data)
     {
         data = NiTriShapeData_ctor_ushort_NiPoint2(data, usVertices, pkVertex, pkTexture, usTriangles, pusTriList);
@@ -260,21 +233,14 @@ struct Ptr {
     void* p;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiTriShape_vftable[];
 
-void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_NiColorA_DataFlags(void*, uint16_t, Ptr, Ptr, void*, uint32_t, int, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_NiColorA_DataFlags(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, void* pkColor, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* data = MemoryManager_Instance_cbuffer.Allocate(0x90, 0, false);
+    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (data)
     {
         data = NiTriShapeData_ctor_NiColorA_DataFlags(data, usVertices, pkVertex, pkNormal, pkColor, eNBTMethod, usTriangles, pusTriList);
@@ -292,21 +258,14 @@ struct Ptr {
     void* p;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiTriShape_vftable[];
 
-void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_ushort_NiColorA(void*, uint16_t, Ptr, Ptr, uint32_t, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_ushort_NiColorA(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, uint16_t usTriangles, void* pusTriList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* data = MemoryManager_Instance_cbuffer.Allocate(0x90, 0, false);
+    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (data)
     {
         data = NiTriShapeData_ctor_ushort_NiColorA(data, usVertices, pkVertex, pkColor, usTriangles, pusTriList);
@@ -319,12 +278,6 @@ void* NiTriShape_ctor_ushort_NiColorA(NiTriShape* self, uint16_t usVertices, Ptr
 
 // @f4 0x141bca390  gamebryo/corelibs/nimain/NiTriShape.cpp:95
 namespace ns_NiTriShape_ctor_ushort_NiGeometryData {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-
 class NiGeometryData {
 public:
     template <class T>
@@ -362,10 +315,7 @@ public:
 NiTriShape::NiTriShape(uint16_t usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
                        uint16_t usTriangles, uint16_t* pusTriList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
     NiTriShapeData* data = memory ? NiTriShapeData_ctor_ushort_NiGeometryData(memory, usVertices, pkVertex, usTriangles, pusTriList) : 0;
 
     NiTriBasedGeom_ctor_NiTriBasedGeomData(this, data);
@@ -413,7 +363,6 @@ void NiTriBasedGeom_CopyMembers();
 void NiTriShape_CopyTo(void)
 {
     NiTriBasedGeom_CopyMembers();
-    return;
 }
 
 // @f4 0x141bca4a0  gamebryo/corelibs/nimain/NiTriShape.cpp:104
@@ -442,20 +391,13 @@ CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor()
 namespace ns_NiTriShape_scalar_deleting_dtor {
 extern const void* const NiTriShape_vftable[];
 void NiTriBasedGeom_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTriShape; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteNiTriShape(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiTriShape_vftable;
     NiTriBasedGeom_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

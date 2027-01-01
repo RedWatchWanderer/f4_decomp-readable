@@ -350,27 +350,16 @@ namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap {
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
 
 uint64_t Scaleform_MemoryHeapPT_GetAllocHeap(uint64_t self,uint64_t thisPtr)
-
 {
-
   return *(uint64_t *)
-
           (*(int64_t *)
-
             (*(int64_t *)
-
               (*(int64_t *)
-
                 (*(int64_t *)
-
                   (*(int64_t *)(Scaleform_HeapPT_GlobalPageTable + 8 + (thisPtr >> 0x34) * 0x10) +
-
                   (uint64_t)((uint32_t)(thisPtr >> 0x28) & 0xfff) * 0x10) +
-
                 (uint64_t)((uint32_t)(thisPtr >> 0x1c) & 0xfff) * 0x10) +
-
               (thisPtr >> 0x14 & 0xff) * 0x10) + (thisPtr >> 0xc & 0xff) * 8) + 0x28);
-
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap
 
@@ -859,13 +848,11 @@ extern void Scaleform_HeapPT_HeapRoot_ctor(uint64_t, uint64_t);
 
 bool Scaleform_SysAllocPaged_initHeapEngine(uint64_t self,uint64_t heapDesc)
 {
-  int64_t createRootHeapPT;
-
   if ((Scaleform_HeapPT_GlobalPageTable == 0) && (Scaleform_HeapPT_GlobalRoot == 0)) {
     Scaleform_HeapPT_PageTable_Init();
-    Scaleform_HeapPT_HeapRoot_ctor((uint64_t)(RootMem), (uint64_t)(self));
+    Scaleform_HeapPT_HeapRoot_ctor((uint64_t)(RootMem), self);
   }
-  createRootHeapPT = Scaleform_MemoryHeap_CreateRootHeapPT((uint64_t)(heapDesc));
+  int64_t createRootHeapPT = Scaleform_MemoryHeap_CreateRootHeapPT(heapDesc);
   return createRootHeapPT != 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_initHeapEngine

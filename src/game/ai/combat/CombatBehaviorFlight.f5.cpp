@@ -29,6 +29,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/CombatPath.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x14114f0c0  game/ai/combat/CombatBehaviorFlight.cpp:251
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -428,31 +429,6 @@ __forceinline void BSTArray<BSPathingGoal, BSScrapArrayAllocator>::DestroyItems(
     }
 }
 
-// src: PC_PDB_2019 MemoryManager  (bsmain/memorymanager.h)
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apuiInitState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
 {
@@ -787,7 +763,7 @@ void CombatBehaviorHover::Enter()
         spPath = CombatPathUtilities::CreateHoverPath(attacker, destinationArray, 5);
         spPath->Start();
 
-        void* const pStorage = MemoryManager::GetSingleton().Allocate(
+        void* const pStorage = MemoryManager::Instance().Allocate(
             sizeof(CombatTrackTargetAimController), 0, false);
 
         CombatTrackTargetAimController* pAimController;

@@ -678,7 +678,6 @@ public:
                         const char* apMessage, const Callback<void, HttpResponseInfo>& arCallback);
 
     unsigned char m_body[0x23627];
-
 };
 }  // namespace bnet_EventLog_CollectErrorRequest_ctor
 using bnet_EventLog_CollectErrorRequest_ctor::CollectErrorRequest;
@@ -710,7 +709,7 @@ bnet::AsyncOperationProxy bnet::EventLog::DoCollectErrorData(char* apMessage, co
     bnet_impl_StringUtil_CodePointLength_char(productPath);
 
     return ((bnet::Network*)bnet_g_bnet)->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(
-        new ((void*)((void* (*)(size_t))bnet_impl_Memory_s_allocator)(0x23628))
+        new (((void* (*)(size_t))bnet_impl_Memory_s_allocator)(0x23628))
             bnet::CollectErrorRequest(globalInfo, productId, productPath, apMessage, arCallback)));
 }
 }   // namespace ns_bnet_EventLog_DoCollectErrorData

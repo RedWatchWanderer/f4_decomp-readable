@@ -80,9 +80,9 @@ void BSResource_RegisterArchiveMemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveMemoryCacheList
@@ -96,9 +96,9 @@ void BSResource_RegisterArchive2MemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchive2MemoryCacheList
@@ -112,9 +112,9 @@ void BSResource_RegisterArchiveRetainFileNameList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_31941621((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_31941621(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveRetainFileNameList
@@ -558,19 +558,12 @@ ReaderStream* BSResource_Archive2_ReaderStream_ctor(ReaderStream* stream, const 
 namespace ns_BSResource_Archive2_ReaderStream_DoClone {
 // BSResource::Archive2::ReaderStream::DoClone  // src: PDB 1.10.155
 
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* cbuffer, uint32_t size, uint32_t alignment, bool alignmentRequired);
-void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
 void* BSResource_Archive2_ReaderStream_ctor(void* dst, void* src);
 void BSTSmartPointer_operator_assign_BGSLocalizedString(void* result, void* stream);
 
 void BSResource_Archive2_ReaderStream_DoClone(void* self, void* arspResult)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* clone = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void* clone = MemoryManager::Instance().Allocate(0x40, 0, false);
     if (clone != nullptr)
         clone = BSResource_Archive2_ReaderStream_ctor(clone, self);
     BSTSmartPointer_operator_assign_BGSLocalizedString(arspResult, clone);
@@ -1066,28 +1059,27 @@ void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
 {
   uint64_t value1;
 
-  inflateEnd_2((uint64_t)(*(uint64_t *)(self + 0x18)));
+  inflateEnd_2(*(uint64_t *)(self + 0x18));
   if ((*(uint32_t *)(self + 0x3c) >> 10 & 1) != 0) {
-    BSResource_ReadBuffer_Deallocate((uint64_t)(*(uint64_t *)(self + 0x18)));
+    BSResource_ReadBuffer_Deallocate(*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   if ((*(uint32_t *)(self + 0x3c) >> 0xb & 1) != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(value1),(uint64_t)(*(uint64_t *)(self + 0x18)));
+    value1 = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(value1,*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   value1 = *(uint64_t *)(self + 0x18);
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+  MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),value1,(uint64_t)(0));
   *(uint64_t *)(self + 0x18) = 0;
-  return;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext
 
@@ -2007,42 +1999,23 @@ unsigned int BSResource::SDirectory2::QSize(Cursor& arCursor)
 
 // @f4 0x141b72590  bsresource/BSResourceArchive2.cpp:1296
 namespace ns_BSResource_Archive2_scrapAlloc {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Allocate(void*, uint32_t, uint32_t);
 
 void BSResource_Archive2_scrapAlloc(void*, uint32_t aItemCount, uint32_t aItemSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), aItemCount * aItemSize, 8);
+    ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), aItemCount * aItemSize, 8);
 }
 }   // namespace ns_BSResource_Archive2_scrapAlloc
 
 // @f4 0x141b725f0  bsresource/BSResourceArchive2.cpp:1302
 namespace ns_BSResource_Archive2_scrapFree {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSResource_Archive2_scrapFree(ScrapAllocator*, void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apPtr);
 }
 }   // namespace ns_BSResource_Archive2_scrapFree
@@ -3291,20 +3264,14 @@ void* BSTObjectArena_ctor_Archive2(void* apArg1)
 
 // @f4 0x141b73e00  bscore/BSTSmallIndexScatterTable.h:207
 namespace ns_BSTSmallIndexScatterTable_ctor {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern char BSTSmallIndexScatterTableUtil_uiInvalidTableA;      // shared empty bucket storage
 
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(void* data, uint32_t count);
 uint32_t RoundUpToPowerOfTwo(uint32_t v);
 
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline uint32_t Capacity(uint32_t n)
@@ -4625,15 +4592,13 @@ Manager::~Manager()
         void* value12 = sub2->m0;
         if (sub2->m10 != 0)
         {
-            int value7 = sub2->m10;
-            void* value8 = sub2->m0;
-            void* cur = value8;
-            unsigned __int64 cur2 = (unsigned int)value7;
+            void* cur = sub2->m0;
+            unsigned __int64 cur2 = (unsigned int)sub2->m10;
             do
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -4687,7 +4652,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* s
             expected = old;
             next = old - 0x1000;
         }
-        while ((old = _InterlockedCompareExchange((long*)&object->uiFlags, next, old)) != expected);
+        while ((old = _InterlockedCompareExchange(&object->uiFlags, next, old)) != expected);
 
         if ((next & 0xfffff000) == 0)
             delete (BSResource::Stream *)object;
@@ -4910,10 +4875,6 @@ struct BSResource_SDirectory2_Cursor
 	BSFixedString E_StringName;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, BSResource_SDirectory2_Cursor* apThing)
 {
 	if (apThing)
@@ -4923,11 +4884,7 @@ unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, BSR
 	apThing->k160.~BSFixedString();
 	}
 	apThing->E_StringName.~BSFixedString();
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
+	MemoryManager::Instance().Deallocate(apThing, false);
 	}
 	return BSContainer::Continue;
 }
@@ -4935,11 +4892,6 @@ unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, BSR
 
 // @f4 0x141b76010
 namespace ns_BSTEventSink_BSThreadEvent_ThreadEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSThreadEvent {
     struct ThreadEvent;
 }
@@ -4959,10 +4911,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSThreadEvent::ThreadEvent>* object,
 {
     object->BSTEventSink<BSThreadEvent::ThreadEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4970,11 +4919,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSThreadEvent::ThreadEvent>* object,
 
 // @f4 0x141b76060
 namespace ns_BSResource_Archive2_AsyncReaderStream_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSResource {
     namespace Archive2 {
         class AsyncReaderStream;
@@ -4989,10 +4933,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::AsyncReaderStream* object, 
 {
     BSResource_Archive2_AsyncReaderStream_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5000,11 +4941,6 @@ void* ScalarDeletingDestructor(BSResource::Archive2::AsyncReaderStream* object, 
 
 // @f4 0x141b760c0
 namespace ns_BSResource_AsyncStream_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVStreamBase@BSResource@@)
 namespace BSResource {
     class StreamBase {
@@ -5027,10 +4963,7 @@ void* ScalarDeletingDestructor(BSResource::AsyncStream* object, unsigned int fla
 {
     object->BSResource::AsyncStream::~AsyncStream();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5050,10 +4983,6 @@ struct Cursor
     void* E_StringName; // +0x168
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Cursor*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 Cursor* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Cursor* apArg1, int apArg2)
@@ -5065,11 +4994,7 @@ Cursor* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Cursor* apArg1, int a
     BSFixedString_dtor(&apArg1->E_StringName);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5089,10 +5014,6 @@ struct Entry
     void* StringName; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Entry*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 Entry* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Entry* apArg1, int apArg2)
@@ -5104,11 +5025,7 @@ Entry* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Entry* apArg1, int a
     BSFixedString_dtor(&apArg1->StringName);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5116,11 +5033,6 @@ Entry* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Entry* apArg1, int a
 
 // @f4 0x141b76200
 namespace ns_BSResource_Archive2_Index_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSResource {
     namespace Archive2 {
         class Index;
@@ -5135,10 +5047,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::Index* object, unsigned int
 {
     BSResource_Archive2_Index_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5146,10 +5055,6 @@ void* ScalarDeletingDestructor(BSResource::Archive2::Index* object, unsigned int
 
 // @f4 0x141b76260
 namespace ns_BSResource_Archive2_Index_Loose_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSResource_Archive2_Index_Loose_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5157,11 +5062,7 @@ void* BSResource_Archive2_Index_Loose_scalar_deleting_dtor(void* apArg1, int apA
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5179,24 +5080,13 @@ void* BSResource_Archive2_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_Archive2_Manager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141b76320
 namespace ns_BSResource_Archive2_Manager_MemoryCacheLocation_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSResource_MemoryFileLocation_dtor(void* object);
 
@@ -5219,9 +5109,7 @@ namespace BSResource
 			{
 				this->MemoryCacheLocation::~MemoryCacheLocation();
 				if (flags & 1) {
-					if (MemoryManager_Instance_uiinitFence != 2)
-						MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-					MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+					MemoryManager::Instance().Deallocate(this, false);
 				}
 				return this;
 			}
@@ -5232,11 +5120,6 @@ namespace BSResource
 
 // @f4 0x141b76380
 namespace ns_BSResource_Archive2_ReaderStream_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSResource {
     namespace Archive2 {
         class ReaderStream;
@@ -5251,10 +5134,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::ReaderStream* object, unsig
 {
     BSResource_Archive2_ReaderStream_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5262,10 +5142,6 @@ void* ScalarDeletingDestructor(BSResource::Archive2::ReaderStream* object, unsig
 
 // @f4 0x141b763e0
 namespace ns_BSResource_Archive2_ReaderStream_StandardContext_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void inflateEnd_2(void*, int);
 
 void* BSResource_Archive2_ReaderStream_StandardContext_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5273,11 +5149,7 @@ void* BSResource_Archive2_ReaderStream_StandardContext_scalar_deleting_dtor(void
     inflateEnd_2(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5285,11 +5157,6 @@ void* BSResource_Archive2_ReaderStream_StandardContext_scalar_deleting_dtor(void
 
 // @f4 0x141b76440
 namespace ns_BSResource_Stream_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVStreamBase@BSResource@@)
 namespace BSResource {
     class StreamBase {
@@ -5312,10 +5179,7 @@ void* ScalarDeletingDestructor(BSResource::Stream* object, unsigned int flags)
 {
     object->BSResource::Stream::~Stream();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5323,11 +5187,6 @@ void* ScalarDeletingDestructor(BSResource::Stream* object, unsigned int flags)
 
 // @f4 0x141b76490
 namespace ns_BSResource_StreamBase_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVStreamBase@BSResource@@)
 namespace BSResource {
     class StreamBase {
@@ -5342,10 +5201,7 @@ void* ScalarDeletingDestructor(BSResource::StreamBase* object, unsigned int flag
 {
     object->BSResource::StreamBase::~StreamBase();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5353,11 +5209,6 @@ void* ScalarDeletingDestructor(BSResource::StreamBase* object, unsigned int flag
 
 // @f4 0x141b764e0
 namespace ns_BSResource_SDirectory2_ThreadCursor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSResource {
     namespace SDirectory2 {
         class ThreadCursor;
@@ -5372,10 +5223,7 @@ void* ScalarDeletingDestructor(BSResource::SDirectory2::ThreadCursor* object, un
 {
     BSResource_SDirectory2_ThreadCursor_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6059,11 +5907,11 @@ uint64_t BSTObjectArena_RemoveHeadPage_Archive2(BSTObjectArena*, uint32_t);
 
 void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0xe);
-    if (!(value2 != 0)) {
-        const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x18);
-        const uint64_t callResult2 = BSFixedString_dtor(value1 + 0x20);
+    const uint64_t oldCurrHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(oldCurrHeadPos + 0xe);
+    if (value2 == 0) {
+        const uint64_t callResult1 = BSFixedString_dtor(oldCurrHeadPos + 0x18);
+        const uint64_t callResult2 = BSFixedString_dtor(oldCurrHeadPos + 0x20);
         Page* value5 = self->pHead;
         self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
         const uint64_t value7 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
@@ -6075,7 +5923,7 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
         self->Size = (self->Size - 1);
         return;
     }
-    const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x20);
+    const uint64_t callResult1 = BSFixedString_dtor(oldCurrHeadPos + 0x20);
     Page* value4 = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
@@ -6085,7 +5933,6 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_Archive2
 
@@ -6102,9 +5949,8 @@ public:
 
 uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, uint64_t arpResult, uint64_t abWritable, uint64_t apTraverser)
 {
-    uint64_t pdummy;
-    pdummy = 0;
-    if (!(apPath == 0)) {
+    uint64_t pdummy = 0;
+    if (apPath != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<Location*>(self)->DoCreateAsyncStream(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
@@ -6367,7 +6213,7 @@ struct BSBTreeFile_BPTree
 bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
-    uint32_t depth = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].node != root.node)
     {
         arCursor.PageA[0].node = root.node;
@@ -6376,29 +6222,29 @@ bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTr
 
     do
     {
-        const uint32_t level = depth;
+        const uint32_t level = uidepth;
         ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey(branch, arKey);
-            ++depth;
+            ++uidepth;
             arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.PageA[depth].cached != child)
+            if (arCursor.PageA[uidepth].cached != child)
             {
-                arCursor.PageA[depth].node = child;
-                arCursor.PageA[depth].cached = child;
+                arCursor.PageA[uidepth].node = child;
+                arCursor.PageA[uidepth].cached = child;
             }
         }
         else
         {
             bresult = BSBTreeFile_PGFSEDL_Search_Archive2(node, arKey, &arCursor.uiPosA[level]);
-            ++depth;
+            ++uidepth;
         }
-    } while (depth < uiDepth);
+    } while (uidepth < uiDepth);
 
-    arCursor.uiDepth = depth;
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2
@@ -6576,7 +6422,7 @@ void BSBTreeFile_BPTree_CursorInsertAt_Archive2(unsigned __int64, CursorWithEntr
 
 void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* arCursor, unsigned __int64 arEntry, bool abKeyFound)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)((unsigned char)abKeyFound));
+	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)abKeyFound);
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorInsertAt
 
@@ -7148,13 +6994,9 @@ struct ContextWord {
     int32_t value;
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
 // Per-thread allocation context word at .tls 0x146a8c000 + 0x9c0.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
 extern "C" void* BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(void* memory, AsyncReaderStream* self);
 extern "C" void BSTSmartPointer_operator_assign_BSXAudio2DataSrc(Target* target, void* object);
 
@@ -7167,10 +7009,7 @@ void BSResource_Archive2_AsyncReaderStream_DoClone(AsyncReaderStream* self, Targ
     saved.value = etMemContextS;
     etMemContextS = 9;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* object = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x38, 0, false);
+    void* object = MemoryManager::Instance().Allocate(0x38, 0, false);
     if (object != NULL)
         object = BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(object, self);
 
@@ -8228,10 +8067,10 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft(Vec3* apNode, uint32_t a
     if (auiCount == 0)
         return;
     uint32_t bytes12 = auiCount * sizeof(Vec3);
-    uint32_t bytes8 = auiCount * sizeof(uint64_t);
+    uint32_t uipageIndexMoveSize = auiCount * sizeof(uint64_t);
     memmove_s(apNode + auiDest, bytes12, apNode + auiStart, bytes12);
     uint64_t* second = (uint64_t*)apNode;
-    memmove_s(second + ((uint64_t)auiDest + 0x133), bytes8, second + ((uint64_t)auiStart + 0x133), bytes8);
+    memmove_s(second + ((uint64_t)auiDest + 0x133), uipageIndexMoveSize, second + ((uint64_t)auiStart + 0x133), uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft
 
@@ -8272,10 +8111,10 @@ void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveRight(InteriorNode* apNo
     unsigned int start = auiStart;
     unsigned int dest = auiDest;
     unsigned int keyBytes = auiCount * sizeof(BSResource::ID);
-    unsigned int indexBytes = auiCount * sizeof(uint64_t);
+    unsigned int uipageIndexMoveSize = auiCount * sizeof(uint64_t);
 
     ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->KeyA + dest, keyBytes, apNode->KeyA + start, keyBytes);
-    ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)((uint8_t*)apNode + 2456 + dest * sizeof(uint64_t), indexBytes, (uint8_t*)apNode + 2456 + start * sizeof(uint64_t), indexBytes);
+    ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)((uint8_t*)apNode + 2456 + dest * sizeof(uint64_t), uipageIndexMoveSize, (uint8_t*)apNode + 2456 + start * sizeof(uint64_t), uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight
 
@@ -8607,9 +8446,8 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int
 
 uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
+    uint64_t    outputValue1 = 0;
     const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
@@ -8868,11 +8706,11 @@ namespace BSBTreeFile
     unsigned int PageBasics<Key, PAGE_SIZE>::QPosForKey(const InteriorNode* apNode, const Key& arKey)
     {
         const InteriorPage* pPage = (const InteriorPage*)apNode;
-        unsigned int uiLow = 0;
+        unsigned int uileft = 0;
         unsigned int uiright = pPage->uiCount;
-        while (uiLow < uiright)
+        while (uileft < uiright)
         {
-            unsigned int uiindex = (uiLow + uiright) >> 1;
+            unsigned int uiindex = (uileft + uiright) >> 1;
             const Key& rKey = apNode->KeyA[uiindex];
             if (arKey == rKey)
             {
@@ -8882,7 +8720,7 @@ namespace BSBTreeFile
             if (arKey < rKey)
                 uiright = uiindex;
             else
-                uiLow = uiindex + 1;
+                uileft = uiindex + 1;
         }
         return uiright;
     }
@@ -9144,14 +8982,14 @@ struct KeyedTable {
 // Binary-searches the table; stores the insertion index and returns whether key exists.
 bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* aruiPos) {
     uint32_t uiactive = count & 0x7fffffff;
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright) {
-        uint32_t uiindex = (uiright + low) >> 1;
+    while (uileft < uiright) {
+        uint32_t uiindex = (uiright + uileft) >> 1;
         if (!KeyGreater(arKey, entries[uiindex].NameID)) {
             uiright = uiindex;
         } else {
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         }
     }
     *aruiPos = uiright;
@@ -9712,36 +9550,16 @@ uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* res
 
 // @f4 0x141b7ccb0  bscore/newoverloads.h:169
 namespace ns_simpleFree {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void simpleFree(void*, void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+    MemoryManager::Instance().Deallocate(apPtr, false);
 }
 }   // namespace ns_simpleFree
 
 // @f4 0x141b7ccf0  bscore/newoverloads.h:159
 namespace ns_simpleMalloc {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_Allocate(void*, uint32_t, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void simpleMalloc(void*, uint32_t auiNumItems, uint32_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiNumItems * auiSize, 0, 0);
+    MemoryManager::Instance().Allocate(auiNumItems * auiSize, 0, false);
 }
 }   // namespace ns_simpleMalloc

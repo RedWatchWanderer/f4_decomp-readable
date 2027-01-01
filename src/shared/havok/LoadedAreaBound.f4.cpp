@@ -74,15 +74,9 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
-
 static inline void* AllocateFromManager(unsigned __int64 size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class bhkWorld;
@@ -756,7 +750,7 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
             hkVector4f lo = constrainedSystemAabb.m_min;
             hkVector4f hi = constrainedSystemAabb.m_max;
             bool systemHasStaticObject = false;
-            for (hkInt32 i = 0; i < constrainedBodyIdA.getSize() && systemHasStaticObject == false; ++i) {
+            for (hkInt32 i = 0; i < constrainedBodyIdA.getSize() && !systemHasStaticObject; ++i) {
                 hkAabb aabb;
                 pWorld->getBodyAabb(constrainedBodyIdA[i], aabb);
                 lo.m_quad = _mm_min_ps(lo.m_quad, aabb.m_min.m_quad);

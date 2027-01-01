@@ -1,23 +1,14 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSLocation;
-class MemoryManager;
 enum UI_MESSAGE_TYPE {};
 namespace InterfaceStrings { ::BSFixedString const & QLoadingMenu(); }
 void SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & arAction, ::BGSLocation * apLocation, bool abInterior);
-class MemoryManager {
-    friend void ::SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & arAction, ::BGSLocation * apLocation, bool abInterior);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t LoadingMenuData_vftable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) uint32_t etMemContextS;
 void UIMessageQueue_AddMessage_LoadingMenuData(uint8_t *, uint8_t *, uint32_t, uint8_t *);
@@ -48,10 +39,7 @@ void SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & ar
     v4 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue != (uint8_t *)0x0;
     MemoryContextScope ctx0(0x42);
     if (v4) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x30, 0, false)));
         if (this_00 != (uint8_t *)0x0) {
             UIMessage_ctor(this_00);
             *(uint8_t ***)this_00 = (uint8_t **)(&LoadingMenuData_vftable);

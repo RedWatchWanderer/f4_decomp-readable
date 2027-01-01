@@ -216,18 +216,11 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 }   // namespace ns_BSGraphics_Renderer_CreateTextureStreamData
 
 // @f4 0x141d359f0  bsgraphics/BSGraphicsRenderer_Common.cpp:61
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatile long* apData)
 {
     if (_InterlockedDecrement(apData) == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, const_cast<long*>(apData), 0);
+        MemoryManager::Instance().Deallocate(const_cast<long*>(apData), false);
     }
 }
 
@@ -235,13 +228,9 @@ extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatil
 uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
-
-  bool bresult;
-
-  bresult = false;
+  bool bresult = false;
 
   switch(auiFormat) {
-
   case 0x1d:
 
   case 0x48:
@@ -257,11 +246,9 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
   case 99:
 
     bresult = true;
-
   }
 
   return bresult;
-
 }
 
 // @f4 0x142af6f30  bsgraphics/BSGraphicsRenderer_Common.cpp:25

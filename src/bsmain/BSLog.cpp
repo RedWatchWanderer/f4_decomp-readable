@@ -31,7 +31,6 @@ extern void (*imp_localtime64_s)(void);
 void localtime_s(void)
 {
     imp_localtime64_s();
-    return;
 }
 
 // @f4 0x141cf37e0  VC/time.inl:132
@@ -40,14 +39,10 @@ extern void (*imp_time64)(void);
 void time_BSLog(void)
 {
     imp_time64();
-    return;
 }
 
 // @f4 0x141cf38f0  bsmain/BSLog.cpp:317
 namespace ns_BSLog_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
 struct BSSystemFile { unsigned int state; void* hFile; void BSSystemFile_dtor(); };
 struct Registry { void LogWriteThread_RemoveLog(void*); };
 Registry* BSTSingletonImplicit_LogWriteThread_QInstance();
@@ -68,8 +63,7 @@ void BSLog::BSLog_dtor() {
     if (pBuffer) BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_RemoveLog(this);
     BSLog_WriteEntry("Log closed\n", true);
     void* p = pBuffer;
-    if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
     pBuffer = 0;
     pWritePos = 0;
     pReadPos = 0;
@@ -432,12 +426,10 @@ extern void BSThread_dtor(uint64_t);
 
 void LogWriteThread_dtor(uint64_t *self)
 {
-  char value1;
-
   *(uint8_t *)(self + 0xb) = 0;
   *self = reinterpret_cast<uint64_t>(LogWriteThread_vftable);
   SetEvent((void *)(self[10]));
-  value1 = *(char *)((int64_t)self + 0x59);
+  char value1 = *(char *)((int64_t)self + 0x59);
   while (value1 != '\0') {
     Sleep((uint32_t)(0x14));
     value1 = *(char *)((int64_t)self + 0x59);
@@ -454,7 +446,6 @@ void LogWriteThread_dtor(uint64_t *self)
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xd));
   CloseHandle((void *)(self[10]));
   BSThread_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_LogWriteThread_dtor
 
@@ -719,15 +710,11 @@ int BSSystemFile_DoWrite(BSSystemFile*, __int64, __int64, __int64);
 
 int WriteToFile_BSSystemFile_char(BSSystemFile* akFile, __int64 pBuffer, int auiBufferLength)
 {
-    __int64 scurBufferPos;
-    unsigned __int64 uiremainingSize;
-    unsigned __int64 uibytesWritten;
-    bool bsuccess;
     unsigned int doWrite;
-    scurBufferPos = pBuffer;
-    uiremainingSize = (unsigned int)auiBufferLength;
-    uibytesWritten = 0;
-    bsuccess = true;
+    __int64 scurBufferPos = pBuffer;
+    unsigned __int64 uiremainingSize = (unsigned int)auiBufferLength;
+    unsigned __int64 uibytesWritten = 0;
+    bool bsuccess = true;
     if (auiBufferLength != (unsigned int)0) {
         again:
         if (bsuccess) {
@@ -806,10 +793,6 @@ template BSTArray<BSLog*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141cf4e80
 namespace ns_LogWriteThread_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void LogWriteThread_dtor(void*, int);
 
 void* LogWriteThread_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -817,11 +800,7 @@ void* LogWriteThread_scalar_deleting_dtor(void* apArg1, int apArg2)
     LogWriteThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

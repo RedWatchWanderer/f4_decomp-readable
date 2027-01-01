@@ -554,17 +554,14 @@ struct CachedValue
 
 void CachedValues_SetCachedPermanentActorValue(int64_t self,int64_t arInfo,float afValue)
 {
-  uint32_t value1;
-  CachedValue* slot;
   uint8_t* flag;
 
-  value1 = *(uint32_t *)(arInfo + 0x180);
-  if ((int)value1 < 0) return;
-  slot = *(CachedValue * *)&((fields::CachedValues *)self)->pPermanentActorValueCache_pBuffer + value1;
+  uint32_t iindex = *(uint32_t *)(arInfo + 0x180);
+  if ((int)iindex < 0) return;
+  CachedValue* slot = *(CachedValue * *)&((fields::CachedValues *)self)->pPermanentActorValueCache_pBuffer + iindex;
   flag = &slot->flag;
   slot->value = afValue;
   *flag = 0;
-  return;
 }
 }   // namespace ns_CachedValues_SetCachedPermanentActorValue
 

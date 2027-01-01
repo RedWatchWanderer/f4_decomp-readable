@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiStringExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141ba9df0  gamebryo/corelibs/nimain/NiStringExtraData.cpp:36
 // src: checked FO4 clone template; target RTTI identifies NiStringExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.

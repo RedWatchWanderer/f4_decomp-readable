@@ -204,16 +204,16 @@ void CombatBehaviorContextMagic_dtor(CombatBehaviorContextMagic* apArg1)
     }
     if (apArg1->spCaster != 0)
     {
-        CombatMagicCaster* value3 = apArg1->spCaster;
+        CombatMagicCaster* oldCaster = apArg1->spCaster;
         if (_InterlockedDecrement((long*)&apArg1->spCaster->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldCaster->DeleteThis();
         }
     }
     CombatStaticBlackboardMemberArray* result3 = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
     if (result3->MemberArray_iSize != 0)
     {
-        for (unsigned int cur = 0; cur < result3->MemberArray_iSize; cur = cur + 1)
+        for (unsigned int cur = 0; cur < result3->MemberArray_iSize; ++cur)
         {
             CombatStaticBlackboardMemberBase* sub = ((CombatStaticBlackboardMemberBase**)result3->MemberArray_pBuffer)[cur];
             sub->DestroyObject((uint8_t*)apArg1 + sub->uiOffset);
@@ -232,15 +232,14 @@ void CombatBehaviorContextMagic_StopCast(uint64_t *self)
 
 {
   uint32_t *destination1;
-  MagicCaster_InterruptCast((uint64_t)(*self),(uint64_t)(0));
-  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))((uint64_t)(self[2]), (uint64_t)(*(uint64_t *)
+  MagicCaster_InterruptCast(*self,(uint64_t)(0));
+  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))(self[2], *(uint64_t *)
               (*(int64_t *)
-                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68)));
+                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68));
   if (self[3] != 0) {
     destination1 = (uint32_t *)(self[3] + 0x34);
-    *destination1 = *destination1 & 0xfffffebf;
+    *destination1 &= 0xfffffebf;
   }
-  return;
 }
 }   // namespace ns_CombatBehaviorContextMagic_StopCast
 
@@ -252,9 +251,9 @@ extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 uint64_t CombatBehaviorContextMagic_GetTarget(int64_t argument1,uint64_t argument2)
 
 {
-  (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(argument1 + 0x10) + 0x50)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)
+  (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(argument1 + 0x10) + 0x50)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), argument2, *(uint64_t *)
               (*(int64_t *)
-                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68)));
+                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68));
   return argument2;
 }
 }   // namespace ns_CombatBehaviorContextMagic_GetTarget
@@ -2139,12 +2138,8 @@ struct CombatBehaviorTreeNode {
     FixedString Name;
 };
 
-extern Allocator MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorContextMagic;
 
-void MemoryManager_UpdateInitState(Allocator* allocator, int* guard);
-void* MemoryManager_Allocate(Allocator* allocator, size_t size, uint32_t alignment, bool flag);
 void CombatBehaviorTreeNode_ctor(Node* node);
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void BSFixedString_operator_assign_2(FixedString* target, FixedString* source);
@@ -2155,9 +2150,7 @@ void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 // Builds a node, registers the name on the owner and hands the node to the result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Node* memory = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false));
+    Node* memory = static_cast<Node*>(MemoryManager::Instance().Allocate(0x38, 0, false));
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
@@ -2209,7 +2202,6 @@ void CombatBehaviorTree_AddNode(TreeBuilder* builder, const char* name, CombatBe
 // CombatBehaviorTree::AddValueNodeT<unsigned int,enum MagicSystem::CastingType> // src: PDB 1.10.155
 TreeBuilder* CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingType(TreeBuilder* result, const char* apName, uint32_t* arValue, const unsigned char* apNode)
 {
-    CombatBehaviorTreeNode* node;
     char pname[272];
 
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2217,7 +2209,7 @@ TreeBuilder* CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingTy
     }
 
     void* pAlloc = MemoryManager_Allocate((void*)&MemoryManager_Instance_cbuffer, 0x38, 0, false);
-    node = (CombatBehaviorTreeNode*)pAlloc;
+    CombatBehaviorTreeNode* node = (CombatBehaviorTreeNode*)pAlloc;
 
     if (pAlloc != nullptr) {
         CombatBehaviorTreeNode_ctor(node);
@@ -2677,11 +2669,6 @@ CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorPrepar
 // @f4 0x141161f30  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextMagic {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // The condition a node tests: a function and its target.  src: reasoned name
 struct NodeExpression {
     void* function;
@@ -2716,9 +2703,7 @@ struct ConditionalNode : NodeBase {
 // Creates a conditional node for the expression.
 ConditionalNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextMagic(const NodeExpression* arCondition, bool abFail)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ConditionalNode), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(ConditionalNode), 0, false);
     return memory ? new (memory) ConditionalNode(*arCondition, abFail) : nullptr;
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextMagic
@@ -2731,21 +2716,14 @@ struct Node {
     uint64_t field_28;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextMagic;
 
-extern void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool flag);
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
 extern void CombatBehaviorTreeNode_ctor(Node* node);
 
 // Allocates and constructs a node holding a copy of the source value.
 Node* CombatBehaviorTree_CreateContext_CombatBehaviorContextMagic(uint64_t* arData1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Node* node = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
+    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x30, 0, false));
     if (node != 0) {
         CombatBehaviorTreeNode_ctor(node);
         node->vtable = &CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextMagic;
@@ -2758,11 +2736,6 @@ Node* CombatBehaviorTree_CreateContext_CombatBehaviorContextMagic(uint64_t* arDa
 
 // @f4 0x141162080  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2773,9 +2746,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2813,11 +2784,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorCast
 
 // @f4 0x141162170  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastImmediateSpell {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2828,9 +2794,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2879,14 +2843,14 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint8_t* CombatBehaviorTree_CreateObject_CombatBehaviorCastImmediateSpell_bool(uint8_t* arData1)
 {
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x30), 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    if ((uint64_t)allocate != (uint64_t)0) {
         CombatBehaviorTreeNode_ctor(allocate);
         *(uint64_t*)(allocate) = (uint64_t)CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastImmediateSpell;
-        *(uint8_t*)(allocate + 0x28) = (uint8_t)*(uint8_t*)(arData1);
+        *(allocate + 0x28) = *arData1;
         return allocate;
     } else {
         return allocate;
@@ -2896,11 +2860,6 @@ uint8_t* CombatBehaviorTree_CreateObject_CombatBehaviorCastImmediateSpell_bool(u
 
 // @f4 0x141162260  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorPrepareDualCast {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2911,9 +2870,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -3161,7 +3118,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextMagic;
 	apThis->Condition_Value_Function = arCondition->u0;
 	apThis->Condition_Value_Data1 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextMagic
@@ -3226,7 +3183,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_ctor_CombatBehavior
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastConcentrationSpell;
-	apThis->u28 = (unsigned char)arData1->u0;
+	apThis->u28 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorCastConcentrationSpell
@@ -3255,7 +3212,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_CombatBehaviorCastI
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastImmediateSpell;
-	apThis->u28 = (unsigned char)arData1->u0;
+	apThis->u28 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorCastImmediateSpell_bool_ctor
@@ -3668,11 +3625,6 @@ ObjectPointer& ObjectPointer::NiPointer_CombatMagicCaster_operator_assign(RefCou
 
 // @f4 0x141162e00
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextMagic {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorContextMagic;
 
 template <class T> class CombatBehaviorExpression;
@@ -3691,10 +3643,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3702,11 +3651,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 
 // @f4 0x141162e60
 namespace ns_CombatBehaviorTreeCreateContextNode1_scalar_deleting_dtor_CombatBehaviorContextMagic {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorContextMagic;
 
 class CombatBehaviorEquipContext;
@@ -3729,10 +3673,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode1<CombatBehavi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3740,11 +3681,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode1<CombatBehavi
 
 // @f4 0x141162ec0
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextMagic {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorContextMagic;
 
 template <class T> class CombatBehaviorTreeCreateContextNode;
@@ -3757,10 +3693,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode<CombatBehavio
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3768,11 +3701,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode<CombatBehavio
 
 // @f4 0x141162f20
 namespace ns_CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorCastConcentrationSpell {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCastConcentrationSpell;
 
 template <class T0, class T1> class CombatBehaviorTreeNodeObject1;
@@ -3785,10 +3713,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorCastC
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3796,11 +3721,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorCastC
 
 // @f4 0x141162f80
 namespace ns_CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorCastImmediateSpell {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCastImmediateSpell;
 
 template <class T0, class T1> class CombatBehaviorTreeNodeObject1;
@@ -3813,10 +3733,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorCastI
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3824,11 +3741,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorCastI
 
 // @f4 0x141162fe0
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorCastConcentrationSpell {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCastConcentrationSpell;
 
 template <class T> class CombatBehaviorTreeNodeObject;
@@ -3841,10 +3753,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCastCo
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3852,11 +3761,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCastCo
 
 // @f4 0x141163040
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorCastImmediateSpell {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCastImmediateSpell;
 
 template <class T> class CombatBehaviorTreeNodeObject;
@@ -3869,10 +3773,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCastIm
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3880,11 +3781,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCastIm
 
 // @f4 0x1411630a0
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorPrepareDualCast {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorPrepareDualCast;
 
 template <class T> class CombatBehaviorTreeNodeObject;
@@ -3897,10 +3793,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorPrepar
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3909,23 +3802,15 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorPrepar
 // @f4 0x141163100
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorCastConcentrationSpell {
 struct BehaviorObject;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void CombatBehaviorTreeNode_dtor(BehaviorObject* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BehaviorObject* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorCastConcentrationSpell(BehaviorObject* object, uint32_t flags)
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3933,11 +3818,6 @@ BehaviorObject* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBeha
 
 // @f4 0x141163160
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorCastImmediateSpell {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCastImmediateSpell;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -3950,10 +3830,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCa
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3961,11 +3838,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCa
 
 // @f4 0x1411631c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorPrepareDualCast {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorPrepareDualCast;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -3978,10 +3850,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPr
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3989,22 +3858,14 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPr
 
 // @f4 0x141163220
 namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextMagic {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextMagic(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4012,22 +3873,14 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextMag
 
 // @f4 0x141163280
 namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_MagicSystem_CastingType {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_MagicSystem_CastingType(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4035,22 +3888,14 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_MagicSystem_CastingType(
 
 // @f4 0x1411632e0
 namespace ns_CombatBehaviorContextMagic_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorContextMagic_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorContextMagic_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatBehaviorContextMagic_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4142,11 +3987,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastConcentrationSpell_Abort
 
 // @f4 0x1411633f0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Abort {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCastImmediateSpell;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -4168,11 +4008,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediate
 
 // @f4 0x141163420  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_Abort {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorPrepareDualCast;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -5092,7 +4927,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextMagic(
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic);
     }
@@ -5112,7 +4947,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCastConcentrat
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell);
     }
@@ -5132,7 +4967,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCastImmediateS
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell);
     }
@@ -5151,7 +4986,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorPrepareDualCas
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast);
     }
@@ -5209,7 +5044,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextMagic()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextMagic |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic);
     }
@@ -5229,7 +5064,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorCastConcentrationSp
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastConcentrationSpell |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell);
     }
@@ -5249,7 +5084,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorCastImmediateSpell(
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCastImmediateSpell |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell);
     }
@@ -5269,7 +5104,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast);
     }
@@ -5358,7 +5193,6 @@ void CombatStaticBlackboard_LoadGame_CombatBehaviorContextMagic();
 void CombatBehaviorContext_CombatBehaviorContextMagic_LoadGame(void)
 {
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextMagic();
-    return;
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextMagic_LoadGame
 
@@ -5733,19 +5567,18 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell(uint64_t self, layout::CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    const uint32_t value151 = apThread->uiStackPosition;
-    const uint64_t value241 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    AITimer_SaveGame((static_cast<uint64_t>(value151) + value241), reinterpret_cast<uint64_t>(apSaveGameBuffer));
-    const uint8_t value381 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(value151) + value241) + 0x8);
-    const uint32_t value421 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value471 = apSaveGameBuffer->iBufferSize;
-    if (!((value421 + 1) <= value471)) {
-        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (value421 + 1));
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    AITimer_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer), reinterpret_cast<uint64_t>(apSaveGameBuffer));
+    const uint8_t value381 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(stackPosition) + stackBuffer) + 0x8);
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 1) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (bufferPosition + 1));
     }
-    const uint32_t value621 = apSaveGameBuffer->iBufferPosition;
-    const uint64_t value651 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value621) + value651) = static_cast<uint8_t>(static_cast<uint32_t>(value381));
-    apSaveGameBuffer->iBufferPosition = (value421 + 1);
+    const uint32_t oldBufferPosition = apSaveGameBuffer->iBufferPosition;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = static_cast<uint8_t>(static_cast<uint32_t>(value381));
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 1);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell
 

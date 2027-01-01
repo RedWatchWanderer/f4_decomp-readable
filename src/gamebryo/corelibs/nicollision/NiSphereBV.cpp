@@ -20,27 +20,6 @@ namespace ns_NiSphereBV_CreateFromStream {
 // NiSphereBV::CreateFromStream: stream factory for sphere bounding volumes; builds a unit sphere at the origin and
 // lets it load itself from the stream.
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state (uiinitFence)
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-
-
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // src: PC_PDB_2019 (Gamebryo NiSphere)
@@ -57,7 +36,7 @@ class NiBoundingVolume {
 public:
     static void* operator new(unsigned __int64 uiSize)
     {
-        return MemoryManager::GetSingleton().Allocate(uiSize, 0, false);
+        return MemoryManager::Instance().Allocate(uiSize, 0, false);
     }
     static void operator delete(void*) {}
 
@@ -180,9 +159,6 @@ struct SphereBV {
 NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & kStream)
 {
     uint8_t * a1 = (uint8_t *)&kStream;
-    int64_t *v1;
-    int64_t v2;
-    SphereBV *v3;
     float fRadius;
     uint64_t fExtent0;
     uint64_t fExtent1;
@@ -193,31 +169,31 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     ((NiPoint3 *)(kCenter))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(kAxis0))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(kAxis1))->LoadBinary(*(NiStream *)(a1));
-    v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent0, 4));
-    v1[1] = v1[1] + v2;
+    int64_t *v1 = *(int64_t **)(a1 + 0x398);
+    int64_t v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent0, 4));
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent1, 4));
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fRadius, 4));
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    v3 = (SphereBV *)((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
-    if (v3) {
+    SphereBV *memory = (SphereBV *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    if (memory) {
         float r = fRadius;
-        v3->vt = &NiSphereBV_vftable;
-        v3->c[0] = NiPoint3_ZERO;
-        v3->c[1] = NiPoint3_ZERO_y;
-        v3->c[2] = NiPoint3_ZERO_z;
-        v3->r = 0;
-        v3->c[0] = kCenter[0];
-        v3->c[1] = kCenter[1];
-        v3->c[2] = kCenter[2];
-        v3->r = r;
-        return (NiBoundingVolume *)(v3);
+        memory->vt = &NiSphereBV_vftable;
+        memory->c[0] = NiPoint3_ZERO;
+        memory->c[1] = NiPoint3_ZERO_y;
+        memory->c[2] = NiPoint3_ZERO_z;
+        memory->r = 0;
+        memory->c[0] = kCenter[0];
+        memory->c[1] = kCenter[1];
+        memory->c[2] = kCenter[2];
+        memory->r = r;
+        return (NiBoundingVolume *)(memory);
     }
     return (NiBoundingVolume *)(0);
 }
@@ -315,14 +291,6 @@ void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* kABV
 // @f4 0x141bf0ba0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:386
 namespace ns_NiSphereBV_Clone {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-
-
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // src: modding community (Gamebryo NiSphere: center and radius)
@@ -339,10 +307,7 @@ public:
     // src: modding community (NiMemObject::operator new: the engine heap, null when it fails)
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     NiSphereBV() {}
@@ -424,18 +389,18 @@ bool NiSphereBV::SphereSphereTestIntersect(float fTime, const NiBoundingVolume& 
     const NiSphereBV& firstSphere = static_cast<const NiSphereBV&>(kABV0);
     const NiSphereBV& secondSphere = static_cast<const NiSphereBV&>(kABV1);
     const NiPoint3 kDeltaV = kV1 - kV0;
-    const float speedSquared = kDeltaV.SqrLength();
+    const float fA = kDeltaV.SqrLength();
     const NiPoint3 kDeltaC = secondSphere.center - firstSphere.center;
     const float fC = kDeltaC.SqrLength();
-    const float radiusSum = firstSphere.radius + secondSphere.radius;
-    const float fRadiusSumSqr = radiusSum * radiusSum;
-    if (speedSquared > 0.0f) {
+    const float fRadiusSum = firstSphere.radius + secondSphere.radius;
+    const float fRadiusSumSqr = fRadiusSum * fRadiusSum;
+    if (fA > 0.0f) {
         const float fB = kDeltaC.Dot(kDeltaV);
         if (!(fB > 0.0f)) {
-            const float scaledTime = speedSquared * fTime;
+            const float scaledTime = fA * fTime;
             if (!(-scaledTime > fB)) {
-                return fC * speedSquared - fB * fB <=
-                    fRadiusSumSqr * speedSquared;
+                return fC * fA - fB * fB <=
+                    fRadiusSumSqr * fA;
             }
             return (fB * 2.0f + scaledTime) * fTime + fC <= fRadiusSumSqr;
         }
@@ -446,12 +411,6 @@ bool NiSphereBV::SphereSphereTestIntersect(float fTime, const NiBoundingVolume& 
 
 // @f4 0x141bf1d50
 namespace ns_NiSphereBV_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
 class NiBoundingVolume
 {
@@ -465,9 +424,7 @@ void* NiBoundingVolume::NiSphereBV_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -477,12 +434,7 @@ void* NiBoundingVolume::NiSphereBV_scalar_deleting_dtor(unsigned int flags)
 namespace ns_NiSphereBV_Create {
 extern const void* const NiSphereBV_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern float NiPoint3_ZERO[3];
-
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* initState);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct NiSphere {
     float m_kCenter[3];
@@ -498,10 +450,8 @@ public:
 // src: PC_PDB_2019 0x141bf1da0
 NiBoundingVolume* NiSphereBV::Create() const
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     NiSphereBV* sphereBV = static_cast<NiSphereBV*>(
-        MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        MemoryManager::Instance().Allocate(0x18, 0, false));
     if (sphereBV) {
         *reinterpret_cast<const void* const**>(sphereBV) = NiSphereBV_vftable;
         sphereBV->m_kSphere.m_kCenter[0] = NiPoint3_ZERO[0];

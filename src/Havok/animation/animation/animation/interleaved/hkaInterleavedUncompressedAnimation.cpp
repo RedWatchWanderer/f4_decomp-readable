@@ -475,14 +475,12 @@ int hkaInterleavedUncompressedAnimation_getNumOriginalFrames(void* self) {
 // @f4 0x141fa1cb0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:184
 int hkaInterleavedUncompressedAnimation_getNumDataChunks(int64_t self)
 {
-  int index;
-
-  index = 1;
+  int index = 1;
   if (0 < ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks) {
     index = 2;
   }
   if (0 < ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks) {
-    index = index + 1;
+    ++index;
   }
   return index;
 }

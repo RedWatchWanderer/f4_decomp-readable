@@ -273,7 +273,7 @@ void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast
     if (this->GetCasterStatsObject()) {
         this->PrepareCastingSounds(apSpell);
         this->PlayReleaseSound(apSpell);
-        if (((MagicItem*)apSpell)->GetDelivery() == 2 && ((MagicItem*)apSpell)->GetCastingType() == 2)
+        if (apSpell->GetDelivery() == 2 && apSpell->GetCastingType() == 2)
         {
             NonActorMagicCaster::Manager* manager = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
             manager->Add(this->GetCasterStatsObject());
@@ -365,9 +365,8 @@ struct vc0 {
 
 void NonActorMagicCaster_GetCasterObjectReference(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->GetCasterStatsObject();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->GetCasterStatsObject();
 }
 
 // @f4 0x140c77520  game/magic/NonActorMagicCaster.cpp:205

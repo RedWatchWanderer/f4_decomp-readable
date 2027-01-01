@@ -645,18 +645,18 @@ uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *apPerk
 {
   char value1;
   uint8_t value2;
-  uint64_t value3;
+  uint64_t functionData;
   uint8_t params [112];
 
-  if (apPerkEntry != (int64_t *)0x0) {
+  if (apPerkEntry != nullptr) {
     ConditionCheckParams_ctor_TESCondition((uint64_t)(params));
     reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->SetConditionParams(*reinterpret_cast<ConditionCheckParams*>(params), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)));
     value1 = (char)(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->CheckConditionFilters(*(uint8_t *)(argument1 + 0x28), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)), *reinterpret_cast<ConditionCheckParams*>(params)));
     if (value1 != '\0') {
-      value3 = reinterpret_cast<uint64_t>(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunctionData());
-      value2 = (uint8_t)(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunction());
-      BGSEntryPointFunction_ExecuteFunction((uint64_t)(value2),(uint64_t)(*(uint64_t *)(argument1 + 8)),(uint64_t)(*(uint32_t *)(argument1 + 0x10)),(uint64_t)(
-                    *(uint8_t *)(argument1 + 0x29)),(uint64_t)(*(uint64_t *)(argument1 + 0x20)),(uint64_t)(value3));
+      functionData = reinterpret_cast<uint64_t>(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunctionData());
+      value2 = reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunction();
+      BGSEntryPointFunction_ExecuteFunction((uint64_t)(value2),*(uint64_t *)(argument1 + 8),(uint64_t)(*(uint32_t *)(argument1 + 0x10)),(uint64_t)(
+                    *(uint8_t *)(argument1 + 0x29)),*(uint64_t *)(argument1 + 0x20),functionData);
     }
   }
   return BSContainer::Continue;

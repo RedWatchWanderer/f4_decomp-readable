@@ -23,28 +23,6 @@
 
 // @f4 0x140017bb0  shared/ai/BGSProcedureRange.cpp:1597
 namespace ns_BGSProcedureRangeExecState_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // A reference count kept in the object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BSIntrusiveRefCounted {
 public:
@@ -104,16 +82,16 @@ public:
     MovementParameters() : speedRun(-1.0f), speedSprint(-1.0f), speedSneak(-1.0f),
                            rotateWalk(-1.0f), rotateRun(-1.0f), rotateSprint(-1.0f) {}
     virtual ~MovementParameters();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     uint32_t padC;
     DefaultFloat speedWalk;
     float speedRun, speedSprint, speedSneak, rotateWalk, rotateRun, rotateSprint;
 };
 // An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     SmallArray messages;     // +08
     BSReadWriteLock lock;    // +30
 };
@@ -404,25 +382,6 @@ namespace ns_BGSRangeFormationsSingleton_AddFollower {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -597,7 +556,7 @@ void BGSRangeFormationsSingleton::AddFollower(ActorHandle ahFollower, ActorHandl
     RangeLeaderInfo* pinfo = 0;
     LeaderInfoMap.GetAt(ahLeader, pinfo);
     if (!pinfo) {
-        void* memory = MemoryManager::GetSingleton().Allocate(sizeof(RangeLeaderInfo), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(RangeLeaderInfo), 0, false);
         pinfo = memory ? new (memory) RangeLeaderInfo : 0;
         LeaderInfoMap.SetAt(ahLeader, pinfo);
     }
@@ -607,10 +566,6 @@ void BGSRangeFormationsSingleton::AddFollower(ActorHandle ahFollower, ActorHandl
 
 // @f4 0x140022920  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -639,9 +594,7 @@ class BGSProcedureBase
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void operator delete(void* memory);
 

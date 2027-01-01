@@ -10,10 +10,6 @@
 
 // @f4 0x140cac870  game/misc/ChargenUtils.cpp:100
 namespace ns_BGSChargenUtils_ClearMetadata {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
 extern int BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(void *, void *);
@@ -55,9 +51,7 @@ public:
     BSTArrayHeapAllocator_dtor(this);
   }
   static void operator delete(void *mem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
   }
 };
 struct Entry {

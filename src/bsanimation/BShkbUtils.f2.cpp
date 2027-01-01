@@ -309,9 +309,9 @@ float GetTimeUntilEvent(const hkbBehaviorGraph& arBehaviorGraph)
         switch (pclip->m_mode)
         {
         case hkbClipGenerator::MODE_LOOPING: {
-            float direct = (fnextEventTime - flocalTime) / fspeed;
-            float wrapped = ((fduration - flocalTime) + ffirstEventTime) / fspeed;
-            delay = direct < wrapped ? direct : wrapped;
+            float ftimeToNext = (fnextEventTime - flocalTime) / fspeed;
+            float fwrappedTimeToFirst = ((fduration - flocalTime) + ffirstEventTime) / fspeed;
+            delay = ftimeToNext < fwrappedTimeToFirst ? ftimeToNext : fwrappedTimeToFirst;
             if (delay < best)
                 best = delay;
             break;

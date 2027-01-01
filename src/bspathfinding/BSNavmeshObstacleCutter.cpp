@@ -192,7 +192,7 @@ bool BSNavmeshObstacleCutter::ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstac
     }
     unsigned short first = static_cast<unsigned short>(arUndoData.iFirstAddedTriangleIndex);
     unsigned short count = static_cast<unsigned short>(arUndoData.iAddedTriangleCount);
-    count = count + first;
+    count += first;
     unsigned short last = count - 1;
     arNavmesh.RemovePrecutsForTriangleRange(first, last);
     arNavmesh.ClearPortalSwapsForTriangleRange(first, last);
@@ -2978,11 +2978,11 @@ void* BSNavmeshObstacleUndoData_dtor(BSNavmeshObstacleUndoData* apArg1)
     BSTArrayHeapAllocator_dtor(&apArg1->DisabledTrianglesA_pBuffer);
     if (apArg1->spObstacle != 0)
     {
-        BSNavmeshObstacleData* value16 = apArg1->spObstacle;
+        BSNavmeshObstacleData* oldObstacle = apArg1->spObstacle;
         long count0 = _InterlockedDecrement((long*)&apArg1->spObstacle->m_uiRefCount);
         if (count0 == 0)
         {
-            value16->DeleteThis();
+            oldObstacle->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;

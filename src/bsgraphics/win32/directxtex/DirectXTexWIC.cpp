@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <new>
 #include "shared/ScopedObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141d3ce10  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:590
 namespace ns_DirectX_GetMetadataFromWICMemory {
@@ -1570,21 +1571,6 @@ struct IWICBitmapFrameEncode {
   virtual long Commit() = 0;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager& GetSingleton()
-  {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-  }
-  void* Allocate(unsigned long long size, unsigned int align, bool aligned);
-  void Deallocate(void* p, bool aligned);
-protected:
-  static void UpdateInitState(char* mm, unsigned int* state);
-};
-
 namespace DirectX {
 typedef __m128 XMVECTOR;
 
@@ -1638,7 +1624,7 @@ inline int GetWICDither(unsigned long flags)  // src: reasoned
 class ScopedByteArray {  // src: reasoned
 public:
   explicit ScopedByteArray(uint8_t* p) : _pointer(p) {}
-  ~ScopedByteArray() { MemoryManager::GetSingleton().Deallocate(_pointer, false); }
+  ~ScopedByteArray() { MemoryManager::Instance().Deallocate(_pointer, false); }
   uint8_t* get() const { return _pointer; }
   bool operator!() const { return _pointer == 0; }
 private:
@@ -1797,9 +1783,8 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     if (!pWIC)
         return 0x80004002;
 
-    int32_t hr;
     ScopedObject_IWICBitmapEncoder encoder;
-    hr = pWIC->CreateEncoder(guidContainerFormat, 0, &encoder._pointer);
+    int32_t hr = pWIC->CreateEncoder(guidContainerFormat, 0, &encoder._pointer);
     if (failed(hr))
         return hr;
 

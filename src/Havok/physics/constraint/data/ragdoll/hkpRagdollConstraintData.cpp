@@ -833,13 +833,9 @@ struct State
 
 uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, uint32_t* counter, float value)
 {
-    float low;
-    float high;
-    float current;
-
-    high = 1.0f;
-    low = 0.0f;
-    current = value;
+    float high = 1.0f;
+    float low = 0.0f;
+    float current = value;
 
     *counter = 0;
 

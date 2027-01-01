@@ -427,10 +427,10 @@ void Store::ProcessBatchDeallocate(BatchDeallocateOperation &arBatch) {
     BSTObjectArena<StoreBlock *, 32>::Iterator it = arBatch.HandleArena.begin();
     BSTObjectArena<StoreBlock *, 32>::Iterator end = arBatch.HandleArena.end();
     IMemoryTracker *pTrack = arBatch.pTrack;
-    bool bTrack = arBatch.bTrack;
+    bool btrack = arBatch.bTrack;
     CurrentThread = GetCurrentThreadId();
     for (; it != end; ++it)
-      DeallocateBlock(pTrack, bTrack, *it);
+      DeallocateBlock(pTrack, btrack, *it);
     CurrentThread = 0;
     _InterlockedDecrement(&CompactingStore_uiWantFree);
   }

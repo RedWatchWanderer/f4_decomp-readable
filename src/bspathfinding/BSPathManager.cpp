@@ -327,14 +327,10 @@ uint8_t* InitializeFields8And10And19And0(uint8_t* fields) {
 
 // @f4 0x1424a49e0  bspathfinding/BSPathManager.cpp:1768
 namespace ns_BSPathManager_Release {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct ScopedMemoryContext
 {
@@ -352,9 +348,7 @@ public:
 
     static void operator delete(void* memory) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     char pad00[0x60];
@@ -511,7 +505,7 @@ void BSPathManager::GetRayCastPathToNavMesh(unsigned __int64 aspRequest, unsigne
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPathToNavmesh(pImpl, aspRequest, aEdges, aGoalLocation, aRetPath, (unsigned char)((unsigned char)abStart));
+	PathManagerImpl_GetRayCastPathToNavmesh(pImpl, aspRequest, aEdges, aGoalLocation, aRetPath, (unsigned char)abStart);
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPathToNavMesh
@@ -1470,32 +1464,24 @@ extern unsigned char PathingTaskData_ProcessPhysicsPathingTask_address[];
 uint32_t BSPathManager_lambda_86052b62_operator_call(lambda_86052b62* self, uint64_t arg2, BSTSmartPointer_PathingTaskData* aspTaskData)
 {
     PathingTaskData* value1 = aspTaskData->pPtr;
-    const uint8_t value2 = value1->bWaitingForRayCasts;
-    if (value2 != 0) {
-        const uint64_t value3 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3);
+    if (value1->bWaitingForRayCasts != 0) {
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self->jobsSubmitted);
         value1->bFirstOfJobBatch = static_cast<uint8_t>(value4 == 0);
-        const uint64_t value6 = reinterpret_cast<uint64_t>(self->apPhysicsPathingJobList);
         const uint64_t value7 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self->apPhysicsPathingJobList);
         const uint64_t callResult1 = BSJobs_JobList_AddJob(value8, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value7, 0);
-        const uint64_t value10 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-        *reinterpret_cast<uint32_t*>(value10) = (*reinterpret_cast<const uint32_t*>(value10) + 1);
+        *reinterpret_cast<uint32_t*>(self->jobsSubmitted) = (*reinterpret_cast<const uint32_t*>(self->jobsSubmitted) + 1);
         return BSContainer::Continue;
     }
-    const uint8_t value3 = value1->bWaitingForHavokPath;
-    if (value3 == 0) {
+    if (value1->bWaitingForHavokPath == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value4 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self->jobsSubmitted);
     value1->bFirstOfJobBatch = static_cast<uint8_t>(value5 == 0);
-    const uint64_t value7 = reinterpret_cast<uint64_t>(self->apPhysicsPathingJobList);
     const uint64_t value8 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self->apPhysicsPathingJobList);
     const uint64_t callResult1 = BSJobs_JobList_AddJob(value9, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value8, 0);
-    const uint64_t value11 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-    *reinterpret_cast<uint32_t*>(value11) = (*reinterpret_cast<const uint32_t*>(value11) + 1);
+    *reinterpret_cast<uint32_t*>(self->jobsSubmitted) = (*reinterpret_cast<const uint32_t*>(self->jobsSubmitted) + 1);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSPathManager_lambda_86052b62_operator_call
@@ -1577,21 +1563,16 @@ uint64_t PathManagerServer_AttachTask(uint64_t, BSTSmartPointer_PathingTaskData*
 
 uint32_t BSPathManager_lambda_0e022c9f_operator_call(lambda_0e022c9f* self, uint64_t arg2, BSTSmartPointer_PathingTaskData* aspTaskData)
 {
-    PathingTaskData* value1 = aspTaskData->pPtr;
-    const uint8_t value2 = value1->bWaitingForRayCasts;
-    if (value2 != 0) {
+    if (aspTaskData->pPtr->bWaitingForRayCasts != 0) {
         return 1;
     }
-    const uint8_t value3 = value1->bWaitingForHavokPath;
-    if (value3 != 0) {
+    if (aspTaskData->pPtr->bWaitingForHavokPath != 0) {
         return 1;
     }
-    const uint8_t value4 = value1->bAttachFailed;
-    if (value4 == 0) {
+    if (aspTaskData->pPtr->bAttachFailed == 0) {
         return 1;
     }
-    PathManagerImpl* value5 = self->__this;
-    PathManagerServer_AttachTask(reinterpret_cast<uint64_t>(value5), aspTaskData);
+    PathManagerServer_AttachTask(reinterpret_cast<uint64_t>(self->__this), aspTaskData);
     return 1;
 }
 }   // namespace ns_BSPathManager_lambda_0e022c9f_operator_call
@@ -1614,9 +1595,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1424a87d0  bscore/BSTScatterTable.h:606
@@ -1882,26 +1863,7 @@ bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::CopyTo<BSPathingNode, BSScr
 
 // @f4 0x1424a8c40  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0e022c9f {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2111,26 +2073,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_51e1baeb(BSTScatterTableBase const* 
 
 // @f4 0x1424a8e10  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_86052b62 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2341,11 +2284,6 @@ namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData {
 // src: reasoned name (hash map clear)
 
 void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* object);
-void MemoryManager_Deallocate(void*, void*, bool);
-void MemoryManager_UpdateInitState(void*, int*);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct BSTScatterTableEntry {
     void* Key;                 // 0x00
@@ -2380,10 +2318,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, false);
+            MemoryManager::Instance().Deallocate(released, false);
             map->count = 0;
             map->buckets = 0;
         }
@@ -2403,11 +2338,6 @@ namespace ns_BSTScatterTableBase_KillTable_ClearDataMapFunctor {
 
 void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* object);
 void ClearDataMapFunctor_operator_call(void* owner, void* key, void** value);
-void MemoryManager_Deallocate(void*, void*, bool);
-void MemoryManager_UpdateInitState(void*, int*);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct BSTScatterTableEntry {
     void* Key;                 // 0x00
@@ -2440,10 +2370,7 @@ void BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunc
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, false);
+            MemoryManager::Instance().Deallocate(released, false);
             map->count = 0;
             map->buckets = 0;
         }
@@ -2458,9 +2385,6 @@ void BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunc
 // @f4 0x1424a9180  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSPathManager {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
 void PathingTaskData_dtor(RefObj* obj);
 }
 
@@ -2477,10 +2401,7 @@ struct BSTSmartPointer_PathingTaskData {
             pPtr = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 PathingTaskData_dtor(old);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
         return *this;
@@ -2897,17 +2818,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(BSTArray_PathManagerMessage* self)
 
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*value1));
-        value1 = value1 + 2;
-        value2 = value2 - 1;
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(*value1);
+        value1 += 2;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2915,7 +2835,6 @@ void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(BSTArray_PathManager
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor
 
@@ -2930,27 +2849,26 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
 
 {
-  uint64_t value1;
-  int64_t value2;
+  uint64_t oldTable;
   int value3;
 
-  value2 = *(int64_t *)(self + 0x20);
+  int64_t value2 = *(int64_t *)(self + 0x20);
   if (value2 != 0) {
     value3 = *(int *)(self + 4);
     while (value3 != 0) {
-      value3 = value3 + -1;
+      --value3;
       if (*(int64_t *)(value2 + 0x10) != 0) {
         BSTScatterTableKernel_NoOpFunctor_PathingTaskData((uint64_t)(value2),(uint64_t)(value2 + 8));
         *(uint64_t *)(value2 + 0x10) = 0;
-        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*(uint64_t *)(value2 + 8)));
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(*(uint64_t *)(value2 + 8));
       }
-      value2 = value2 + 0x18;
+      value2 += 0x18;
     }
-    value1 = *(uint64_t *)(self + 0x20);
+    oldTable = *(uint64_t *)(self + 0x20);
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),oldTable,(uint64_t)(0));
     *(uint64_t *)(self + 4) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0xc) = 0;
@@ -2958,18 +2876,13 @@ void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
   }
   *(uint64_t *)(self + 4) = 0;
   *(uint32_t *)(self + 0xc) = 0;
-  return;
 }
 
 // @f4 0x1424a9d70  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void PathingTaskData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -2984,10 +2897,7 @@ void BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor(RefCo
 
     PathingTaskData_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor
 
@@ -3059,12 +2969,7 @@ struct BSTSmartPointer_PathingTaskData
     PathingTaskData* pPtr;
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 void PathingTaskData_dtor(PathingTaskData* apTaskData);
-void MemoryManager_UpdateInitState(void* apBuffer, unsigned int* apInitState);
-void MemoryManager_Deallocate(void* apBuffer, void* apMemory, bool abUnk);
 
 // BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>::operator=  // src: PDB 1.10.155
 BSTSmartPointer_PathingTaskData* BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(BSTSmartPointer_PathingTaskData* self, const BSTSmartPointer_PathingTaskData* aRhs)
@@ -3079,9 +2984,7 @@ BSTSmartPointer_PathingTaskData* BSTSmartPointer_operator_assign_PathingTaskData
         if (pOld != NULL && _InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
         {
             PathingTaskData_dtor(pOld);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pOld, false);
+            MemoryManager::Instance().Deallocate(pOld, false);
         }
     }
     return self;
@@ -3098,10 +3001,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2(void** self, long* rhs) {

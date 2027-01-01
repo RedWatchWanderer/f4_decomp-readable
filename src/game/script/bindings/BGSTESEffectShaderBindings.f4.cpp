@@ -18,6 +18,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "BSScript_IVirtualMachine.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413e9230  game/script/bindings/BGSTESEffectShaderBindings.cpp:76
 namespace ns_GameScript_BindTESEffectShaderToScript {
@@ -49,27 +50,20 @@ public:
 };
 void GameScript_BindTESEffectShaderToScript(uint8_t *apVM)
 {
-    uint8_t *self;
-    uint64_t v2;
-    uint8_t *this_00;
-    uint64_t v3;
-    bool v5;
-
-    v5 = MemoryManager_Instance_uiinitFence != 2;
+    bool v5 = MemoryManager_Instance_uiinitFence != 2;
     MemoryContextScope ctx0(0x17);
     if (v5) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
-    v3 = 0;
-    v2 = v3;
-    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != (uint8_t *)0x0 ? BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor (self,"Play","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Play),apVM) : v2));
+    uint8_t *self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
+    uint64_t v3 = 0;
+    uint64_t v2 = v3;
+    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != nullptr ? BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor (self,"Play","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Play),apVM) : v2));
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
-    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(this_00 != (uint8_t *)0x0 ? BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_ctor (this_00,"Stop","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Stop),apVM) : v3));
-    return;
+    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
+    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(this_00 != nullptr ? BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_ctor (this_00,"Stop","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Stop),apVM) : v3));
 }
 }   // namespace ns_GameScript_BindTESEffectShaderToScript
 

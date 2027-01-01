@@ -27,17 +27,17 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
     uint8_t *v4;
     uint64_t home_8;
 
-    if (((self[0x10] != (uint8_t)0x0) && (self[0x11] == (uint8_t)0x0)) && (apNode != (uint8_t *)0x0)) {
+    if (((self[0x10] != (uint8_t)0x0) && (self[0x11] == (uint8_t)0x0)) && (apNode != nullptr)) {
         v3 = NiObjectNET_GetOrCreateExtraData_lambda_13df97d2(apNode,&BSXFlags_TagS,(uint8_t *)(&home_8));
-        *(uint32_t *)(v3 + 0x18) = *(uint32_t *)(v3 + 0x18) | 0x400;
+        *(uint32_t *)(v3 + 0x18) |= 0x400;
         v4 = NiObject_Clone(name_of(*(uint8_t **)self));
         spParticlesRoot_m_pObject2 = *(uint8_t * *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject;
         if (spParticlesRoot_m_pObject2 != v4) {
-            if (v4 != (uint8_t *)0x0) {
+            if (v4 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v4 + 8));
             }
             *(uint8_t * *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject = v4;
-            if (spParticlesRoot_m_pObject2 != (uint8_t *)0x0) {
+            if (spParticlesRoot_m_pObject2 != nullptr) {
                 v4 = spParticlesRoot_m_pObject2 + 8;
                 if (_InterlockedDecrement((long *)&*v4) == 0) {
                     (*(void (**)(uint8_t *))(*(int64_t *)spParticlesRoot_m_pObject2 + 8))(spParticlesRoot_m_pObject2);
@@ -60,5 +60,4 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
         *(float *)(*(int64_t *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject + 0x6c) = fabsf(1.0f / ((fields::NiNode *)apNode)->m_kLocal_m_fScale);
         self[0x11] = (uint8_t)0x1;
     }
-    return;
 }

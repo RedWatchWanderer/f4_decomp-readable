@@ -1365,7 +1365,7 @@ bool TelekinesisEffect::CreateSpring()
     bool bResult = false;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTargetRef, spref);
-    if ((GetCasterActor() && MagicUtilities::IsValidTelekinesisRef(spref)))
+    if (GetCasterActor() && MagicUtilities::IsValidTelekinesisRef(spref))
     {
         NiAVObject* pav = spref->Get3D();
         bhkNPCollisionObject* pcol = pav ? bhkUtilFunctions::FindFirstCollisionObject(pav) : 0;

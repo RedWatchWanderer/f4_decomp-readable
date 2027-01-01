@@ -146,7 +146,7 @@ BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_ctor(BSReverseSpineTwis
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSReverseSpineTwistModifier_vftable;
 	BSSpringState_ctor(&apThis->kd0);
 	apThis->m_parentOfBone0ToCOMIndices_m_data = 0;

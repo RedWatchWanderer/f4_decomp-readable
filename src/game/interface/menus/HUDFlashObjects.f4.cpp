@@ -15,6 +15,7 @@
 #include "types/HUDComponentBase.h"
 #include "types/BSFixedStringCS.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "MemoryManager.h"
 
 // @f4 0x140b34630  game/interface/menus/HUDFlashObjects.cpp:32
 #pragma push_macro("SF_INLINE")
@@ -818,31 +819,6 @@ FlashExplosiveIndicators::SingleExplosiveIndicator::SingleExplosiveIndicator(BSG
 
 // @f4 0x140b35e50  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_FlashDirectionalHitIndicators {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -937,8 +913,8 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 class BSGFxObject : public GFxValue {
 public:
     // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -1100,26 +1076,6 @@ namespace ns_UsesBSGFXFunctionHandler_AddFunction_FlashHitIndicator {
 // UsesBSGFXFunctionHandler::AddFunction<FlashHitIndicator>: wraps a member function of the owner as a named Flash
 // callback and keeps it in the handler's function list.
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 namespace Scaleform
 {
     namespace GFx
@@ -1155,7 +1111,7 @@ public:
     virtual ~BSGFxFunctionBase();
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params& arParams) = 0;
 
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     char unk08[0x20 - 0x08];

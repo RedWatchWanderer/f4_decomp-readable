@@ -31,9 +31,7 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
 void BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor(int64_t *self)
 {
-  int64_t value1;
-
-  value1 = *self;
+  int64_t value1 = *self;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
@@ -41,7 +39,6 @@ void BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor(int64_t *self)
     MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
     *self = 0;
   }
-  return;
 }
 
 // @f4 0x1422e7870  bssystem/BSStreamParser.inl:47

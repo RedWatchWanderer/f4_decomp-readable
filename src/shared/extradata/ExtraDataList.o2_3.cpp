@@ -25,6 +25,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "BSTSet.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400b5a30  bscore/BSTScatterTable.h:370
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -190,7 +191,6 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
   ((fields::BSExtraData *)self)->usFlags = abTF != '\0'
     ? (((fields::BSExtraData *)self)->usFlags | ausFlags)
     : (((fields::BSExtraData *)self)->usFlags & ~ausFlags);
-  return;
 }
 
 // @f4 0x1400b5e60  shared/extradata/MapMarkerData.h:172
@@ -244,7 +244,7 @@ void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char abVal)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 4, (unsigned char)abVal);
+	TESForm_SetInGameFormFlags(auiArg0, 4, abVal);
 }
 
 // @f4 0x1400b5eb0  shared/extradata/ExtraDataObjects.h:1157
@@ -1159,58 +1159,7 @@ void* ExtraDataList::ExtraDataList_UnlinkExtra( uint8_t acType )
 }   // namespace ns_ExtraDataList_UnlinkExtra
 
 // @f4 0x1400b6ca0  bscore/BSTObjectArena.h:555
-struct IteratorOwner;
-
-struct EntryBlock
-{
-    void* cBuffer[32];
-    void* pNext;
-};
-
-struct EntryIterator
-{
-    void* entry;
-    IteratorOwner* owner;
-
-    explicit EntryIterator(void* position) : entry(position), owner(0) {}
-    EntryIterator(void* position, IteratorOwner* source)
-        : entry(source ? position : 0), owner(source) {}
-};
-
-struct IteratorOwner
-{
-    void* virtualFunctions;
-    IteratorOwner* nextOwner;
-    void* allocationContext;
-    EntryBlock* block;
-    void* blockCursor;
-    void* current;
-    void* limit;
-
-    EntryIterator BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin();
-};
-
-inline void* ResolvePosition(EntryBlock* block, void* position)
-{
-    if (block && position >= &block->pNext)
-    {
-        void* continuation = block->pNext;
-        if (continuation)
-        {
-            position = continuation;
-        }
-    }
-    return position;
-}
-
-EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin()
-{
-    void* end = limit;
-    void* position = current;
-    return end == position
-        ? EntryIterator(ResolvePosition(block, position))
-        : EntryIterator(end, nextOwner);
-}
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1400b6fb0  bscore/newoverloads.inl:22
 void* ourMemcpy(void* apDest, const void* apSrc, size_t aCount)
@@ -1517,10 +1466,7 @@ void BSFixedStringCS_dtor(void *object);
 void atexit_BSFixedStringCS_QEmptyString_empty() { BSFixedStringCS_dtor(&BSFixedStringCS_QEmptyString_empty); }
 
 // @f4 0x142b54440
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 struct Shared {
     long uiRefCount;  // 00
 };
@@ -1533,9 +1479,6 @@ void atexit_ExtraDataList_GetBiped_spanim()
     Shared* object = spanim_ExtraDataList;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         BipedAnim_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }

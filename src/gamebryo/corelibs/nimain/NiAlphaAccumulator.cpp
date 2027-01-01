@@ -30,9 +30,9 @@ void NiBackToFrontAccumulator_CopyMembers();
 void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBackToFrontAccumulator_CopyMembers();
-	apArg1->m_bObserveNoSortHint = (unsigned char)apThis->u50;
+	apArg1->m_bObserveNoSortHint = apThis->u50;
 	unsigned char u512 = apThis->u51;
-	apArg1->m_bSortByClosestPoint = (unsigned char)u512;
+	apArg1->m_bSortByClosestPoint = u512;
 }
 
 // @f4 0x141bcf8a0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:65
@@ -41,7 +41,6 @@ void NiBackToFrontAccumulator_LoadBinary();
 void NiAlphaAccumulator_LoadBinary(void)
 {
     NiBackToFrontAccumulator_LoadBinary();
-    return;
 }
 
 // @f4 0x141bcf8b0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:70
@@ -50,7 +49,6 @@ void NiBackToFrontAccumulator_LinkObject();
 void NiAlphaAccumulator_LinkObject(void)
 {
     NiBackToFrontAccumulator_LinkObject();
-    return;
 }
 
 // @f4 0x141bcf8c0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:75
@@ -59,7 +57,6 @@ void NiBackToFrontAccumulator_RegisterStreamables();
 void NiAlphaAccumulator_RegisterStreamables(void)
 {
     NiBackToFrontAccumulator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bcf8d0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:80
@@ -68,7 +65,6 @@ void NiBackToFrontAccumulator_SaveBinary();
 void NiAlphaAccumulator_SaveBinary(void)
 {
     NiBackToFrontAccumulator_SaveBinary();
-    return;
 }
 
 // @f4 0x141bcf8e0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:85
@@ -93,12 +89,8 @@ struct NiAlphaAccumulator {
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const AlphaAccumulatorDispatch NiAlphaAccumulator_vftable;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiBackToFrontAccumulator_ctor(NiAlphaAccumulator* accumulator);
 
 struct AllocationContext {
@@ -131,10 +123,8 @@ NiAlphaAccumulator* NiAlphaAccumulator_CreateObject()
 {
     AllocationContext allocation;
     allocation.Enter(0x3b);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiAlphaAccumulator), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiAlphaAccumulator), 0, false);
     NiAlphaAccumulator* result = memory ? CreateAccumulator(memory) : 0;
     allocation.Leave();
     return result;
@@ -202,17 +192,10 @@ void NiAlphaAccumulator_CreateObject();
 void CreateNS_NiAlphaAccumulator_Create(void)
 {
     NiAlphaAccumulator_CreateObject();
-    return;
 }
 
 // @f4 0x141bcfa50
 namespace ns_NiAlphaAccumulator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiBackToFrontAccumulator_dtor(void* object);
 
@@ -229,9 +212,7 @@ void* NiAlphaAccumulator::NiAlphaAccumulator_scalar_deleting_dtor(unsigned int f
 {
 	this->NiAlphaAccumulator::~NiAlphaAccumulator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

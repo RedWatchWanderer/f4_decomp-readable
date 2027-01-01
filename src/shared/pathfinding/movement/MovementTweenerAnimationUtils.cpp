@@ -144,9 +144,9 @@ void MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(uns
 
 void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int64 arObjectToCheckC, unsigned int aIdleFormIDC, unsigned __int64 arDynamicAnimationFilenameC, unsigned __int64 arClipDataC, Arg4* arOutMovementData, unsigned char abRequireTweenability)
 {
-	arOutMovementData->IdleFormID = (unsigned int)aIdleFormIDC;
+	arOutMovementData->IdleFormID = aIdleFormIDC;
 	BSFixedString_operator_assign(&arOutMovementData->DynamicAnimationFilename, arDynamicAnimationFilenameC);
-	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(arObjectToCheckC, arClipDataC, arOutMovementData, (unsigned char)abRequireTweenability);
+	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(arObjectToCheckC, arClipDataC, arOutMovementData, abRequireTweenability);
 }
 
 // @f4 0x140286020  shared/pathfinding/movement/MovementTweenerAnimationUtils.cpp:93

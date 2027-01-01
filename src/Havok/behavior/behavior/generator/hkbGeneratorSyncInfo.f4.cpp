@@ -52,7 +52,7 @@ void hkbGeneratorSyncInfo::findNextSyncPoint(hkReal startTime, const int *syncPo
       if (ids.indexOf(m_syncPoints[i].m_id) != -1) {
         syncPointOut = m_syncPoints[index];
         hkReal &outTime = syncPointOut.m_time;
-        outTime = outTime + m_duration;
+        outTime += m_duration;
         return;
       }
     }

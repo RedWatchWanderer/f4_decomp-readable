@@ -13,11 +13,7 @@ namespace ns_NiBackToFrontAccumulator_CreateClone {
 class NiCloningProcess;
 
 extern __declspec(thread) uint32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern const void* NiBackToFrontAccumulator_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // src: RTTI
 class NiBackToFrontAccumulator
@@ -58,9 +54,7 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x3B;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     NiBackToFrontAccumulator* clone = memory ? static_cast<NiBackToFrontAccumulator*>(memory)->Construct() : 0;
     NiAccumulator_CopyMembers(clone, kCloning);
     etMemContextS = saved.value;
@@ -74,7 +68,6 @@ void NiAccumulator_CopyMembers();
 void NiBackToFrontAccumulator_CopyMembers(void)
 {
     NiAccumulator_CopyMembers();
-    return;
 }
 
 // @f4 0x141bda810  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:168
@@ -83,7 +76,6 @@ void NiAccumulator_LoadBinary();
 void NiBackToFrontAccumulator_LoadBinary(void)
 {
     NiAccumulator_LoadBinary();
-    return;
 }
 
 // @f4 0x141bda820  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:173
@@ -92,7 +84,6 @@ void NiAccumulator_LinkObject();
 void NiBackToFrontAccumulator_LinkObject(void)
 {
     NiAccumulator_LinkObject();
-    return;
 }
 
 // @f4 0x141bda830  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:178
@@ -101,7 +92,6 @@ void NiAccumulator_RegisterStreamables();
 void NiBackToFrontAccumulator_RegisterStreamables(void)
 {
     NiAccumulator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bda840  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:183
@@ -110,7 +100,6 @@ void NiAccumulator_SaveBinary();
 void NiBackToFrontAccumulator_SaveBinary(void)
 {
     NiAccumulator_SaveBinary();
-    return;
 }
 
 // @f4 0x141bda850  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:188
@@ -380,10 +369,7 @@ void* ScalarDeletingDestructor(NiBackToFrontAccumulator* object, unsigned int fl
 {
     NiBackToFrontAccumulator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

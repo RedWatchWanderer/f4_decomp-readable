@@ -10,6 +10,7 @@
 #include "types/BSReloadShaderI.h"
 #include "types/BSShaderManager.h"
 #include "types/BSComputeShader.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428dccb0  bsshader/BSComputeShader.cpp:22
 namespace ns_BSComputeShader_ctor {
@@ -213,7 +214,6 @@ extern void BSTScatterTableBase_Rehash_ComputeShader(ShaderTable *);
 
 inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
                          unsigned hash) {
-
   ShaderSlot *entries = table.entries;
   if (!entries)
     return false;
@@ -242,7 +242,7 @@ inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
     if (!probe->next)
       freeSlot = probe;
   } while (!freeSlot);
-  table.available = static_cast<unsigned>(remaining - 1);
+  table.available = remaining - 1;
   ShaderSlot *home = entries + (size_t(table.capacity - 1) & bucket->value->uiID);
   if (bucket == home) {
     freeSlot->set(record, bucket->next);
@@ -259,7 +259,6 @@ inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
 }
 
 unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
-
   if (input->spStream.bValid) {
     unsigned version = 0, uinumhs = 0, uinumds = 0, uinumps = 0, uinumcs = 0;
     BSIOStreamTraits_Read(&input->spStream, &version, sizeof(version));
@@ -368,14 +367,10 @@ struct BSComputeShader
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BSComputeShader_vftable_NiRefObject[];
 extern unsigned char BSComputeShader_vftable_BSReloadShaderI[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShaderManager_UnregisterShaderLoader(void*, int);
 void* BSTScatterTableBase_dtor_ComputeShader(void*);
 
@@ -392,11 +387,7 @@ void* BSComputeShader_scalar_deleting_dtor(BSComputeShader* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

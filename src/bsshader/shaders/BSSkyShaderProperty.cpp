@@ -10,12 +10,6 @@
 
 // @f4 0x14287beb0  bsshader/shaders/BSSkyShaderProperty.cpp:150
 namespace ns_BSSkyShaderProperty_CreateClone {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiCloningProcess;
 
 // src: RTTI (.?AVBSSkyShaderProperty@@); the fields this function copies
@@ -29,10 +23,7 @@ void BSSkyShaderProperty_CopyMembers(BSSkyShaderProperty* object, BSSkyShaderPro
 // src: RTTI (slot 26 of BSSkyShaderProperty's vtable) and Gamebryo (CreateClone): a new BSSkyShaderProperty on the engine heap (0xb0 bytes) with the base members copied.
 BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSSkyShaderProperty* pprop = memory ? BSSkyShaderProperty_ctor(memory) : 0;
     BSSkyShaderProperty_CopyMembers(object, pprop, arCloneData);
     return pprop;
@@ -72,8 +63,8 @@ void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
                 }
             }
         }
-        cursor = cursor + 8;
-        count = count - 1;
+        cursor += 8;
+        --count;
     } while (count != 0);
     *(int *)&((fields::BSSkyShaderProperty *)pDest)->fBlendValue = (unsigned int)*(int *)&((fields::BSSkyShaderProperty *)obj)->fBlendValue;
     unsigned int result = ((fields::BSSkyShaderProperty *)obj)->SkyObjectType;
@@ -143,7 +134,6 @@ void BSShaderProperty_LinkObject();
 void BSSkyShaderProperty_LinkObject(void)
 {
     BSShaderProperty_LinkObject();
-    return;
 }
 
 // @f4 0x14287c0a0  bsshader/shaders/BSSkyShaderProperty.cpp:44
@@ -152,7 +142,6 @@ void BSShaderProperty_RegisterStreamables();
 void BSSkyShaderProperty_RegisterStreamables(void)
 {
     BSShaderProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x14287c0b0  bsshader/shaders/BSSkyShaderProperty.cpp:49
@@ -190,7 +179,6 @@ void BSShaderProperty_IsEqual();
 void BSSkyShaderProperty_IsEqual(void)
 {
     BSShaderProperty_IsEqual();
-    return;
 }
 
 // @f4 0x14287c120  bsshader/shaders/BSSkyShaderProperty.cpp:19
@@ -388,7 +376,7 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
             }
         }
         cur = (Object2*)((uint8_t*)cur + 0x8);
-        count = count - 1;
+        --count;
     } while (count != 0);
     BSFixedString* cur2 = (BSFixedString*)((uint8_t*)apArg1 + 0x98);
     BSFixedString_dtor(cur2);
@@ -406,7 +394,7 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
             }
         }
         cur2 = value2;
-        count2 = count2 - 1;
+        --count2;
     } while (count2 >= 0);
     BSShaderProperty_dtor(apArg1);
 }
@@ -453,13 +441,11 @@ void BSSkyShaderProperty_CreateObject();
 void CreateNS_BSSkyShaderProperty_Create(void)
 {
     BSSkyShaderProperty_CreateObject();
-    return;
 }
 
 // @f4 0x14287c690
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSkyShaderProperty_dtor(void*, int);
 
@@ -468,11 +454,7 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSkyShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -168,9 +168,9 @@ void hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnima
     {
         value = apArg1->m_intData_m_data;
     }
-    int value2 = apArg1->m_intData_m_size;
+    int intDataSize = apArg1->m_intData_m_size;
     apArg4->m20 = value;
-    apArg4->m28 = value2 + value2;
+    apArg4->m28 = intDataSize + intDataSize;
     void* value3 = 0;
     if (apArg1->m_floatData_m_size != 0)
     {

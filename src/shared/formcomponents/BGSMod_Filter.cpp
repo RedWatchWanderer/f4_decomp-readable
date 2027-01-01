@@ -48,17 +48,6 @@ bool BGSMod_Filter_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x14004ecf0  shared/formcomponents/BGSMod_Filter.cpp:38
 namespace ns_BGSMod_Filter_Data_CreateAndLoad {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // A buffer prefixed with its size.
 struct Data {
     explicit Data(uint32_t size) : uiLen(size) {}
@@ -77,7 +66,7 @@ void TESFile_GetChunkData_char(TESFile* source, void* data);
 // Allocates a size-prefixed copy buffer for the source and fills it.
 Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* apFile) {
     uint32_t uisize = apFile->m_actualChunkSize;
-    void* memory = GetMemoryManager().Allocate(static_cast<size_t>(uisize) + 4, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(static_cast<size_t>(uisize) + 4, 0, false);
     Data* buffer = memory ? new (memory) Data(uisize) : 0;
     TESFile_GetChunkData_char(apFile, buffer->data);
     return buffer;
@@ -142,8 +131,8 @@ BSTStaticPrimitiveArray_char* CreateSizedBuffer(uint32_t auiSize, const void* ap
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize + sizeof(uint32_t), 0, false);
-    BSTStaticPrimitiveArray_char* parray = new (memory) BSTStaticPrimitiveArray_char(auiSize);
+    void* pc = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize + sizeof(uint32_t), 0, false);
+    BSTStaticPrimitiveArray_char* parray = new (pc) BSTStaticPrimitiveArray_char(auiSize);
     if (apSource)
         memcpy_s(parray->BufferA, parray->uiLen, apSource, parray->uiLen);
     return parray;
@@ -361,9 +350,9 @@ struct BGSMod_Filter_Compiler_2048 {
 };
 
 bool BGSMod_Filter_Compiler_2048_Push_int(BGSMod_Filter_Compiler_2048* self, uint32_t aiValue) {
-    bool ok = true;
-    if ((uint32_t)(aiValue + 0xffff) > 0x1fffe)
-        ok = false;
+    bool bres = true;
+    if ((aiValue + 0xffff) > 0x1fffe)
+        bres = false;
     if (self->uiLength < 0x800) {
         *(uint16_t*)(self->pBuffer + self->uiLength) = 1;
         self->uiLength += 2;
@@ -372,7 +361,7 @@ bool BGSMod_Filter_Compiler_2048_Push_int(BGSMod_Filter_Compiler_2048* self, uin
         *(uint16_t*)(self->pBuffer + self->uiLength) = (uint16_t)aiValue;
         self->uiLength += 2;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_int
 
@@ -426,11 +415,11 @@ struct BGSMod_Filter_Compiler_2048
 
 bool BGSMod_Filter_Compiler_2048_Push_char(BGSMod_Filter_Compiler_2048* buffer, const char* apValue)
 {
-    bool fitsLength = true;
+    bool bres = true;
     buffer->WriteWord(2);
     const uint32_t uilen = (static_cast<uint32_t>(strlen(apValue)) + 2) & ~1u;
     if (uilen > UINT16_MAX)
-        fitsLength = false;
+        bres = false;
 
     buffer->WriteWord(static_cast<uint16_t>(uilen));
     char* destination = buffer->Reserve(uilen);
@@ -438,7 +427,7 @@ bool BGSMod_Filter_Compiler_2048_Push_char(BGSMod_Filter_Compiler_2048* buffer, 
         return false;
 
     strcpy_s(destination, uilen, apValue);
-    return fitsLength;
+    return bres;
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_char
 

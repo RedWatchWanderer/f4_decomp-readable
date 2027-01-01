@@ -137,19 +137,19 @@ uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* apBuffer, 
     const uint8_t* p = *cursor;
     uint32_t esizeType = *p >> 6;
     p += 2;
-    uint32_t rawSize = 0;
-    p += LoadGameSizeFromBuffer_char_uint(p, &rawSize, esizeType);
-    uint32_t packedSize = 0;
-    p += LoadGameSizeFromBuffer_char_uint(p, &packedSize, esizeType);
-    uint32_t uicopySize = packedSize ? packedSize : rawSize;
+    uint32_t uidataSize = 0;
+    p += LoadGameSizeFromBuffer_char_uint(p, &uidataSize, esizeType);
+    uint32_t uiuncompressedSize = 0;
+    p += LoadGameSizeFromBuffer_char_uint(p, &uiuncompressedSize, esizeType);
+    uint32_t uicopySize = uiuncompressedSize ? uiuncompressedSize : uidataSize;
     if (auiSize < uicopySize)
         uicopySize = auiSize;
-    if (packedSize == 0)
+    if (uiuncompressedSize == 0)
     {
         memcpy(apBuffer, p, uicopySize);
         return uicopySize;
     }
-    BGSSaveLoadUtilities_DecompressBuffer(p, rawSize, apBuffer, uicopySize, true);
+    BGSSaveLoadUtilities_DecompressBuffer(p, uidataSize, apBuffer, uicopySize, true);
     return uicopySize;
 }
 
@@ -159,16 +159,15 @@ void LoadGameSizeFromBuffer_char_uint(char*, uint32_t*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 {
-    uint32_t out1;
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 == 0) {
+    char* buffer = *reinterpret_cast<char**>(self);
+    if (buffer == 0) {
         return 0;
     }
-    uint8_t value2 = *value1;
+    uint8_t value2 = *buffer;
     uint32_t esizeType = value2 >> 6;
-    out1 = 0x0;
-    LoadGameSizeFromBuffer_char_uint((value1 + 0x2), &out1, esizeType);
-    uint32_t value5 = out1;
+    uint32_t uidataSize = 0x0;
+    LoadGameSizeFromBuffer_char_uint((buffer + 0x2), &uidataSize, esizeType);
+    uint32_t value5 = uidataSize;
     return value5;
 }
 
@@ -194,13 +193,13 @@ int32_t BGSUnloadedFormBuffer::GetUncompressedSize()
     uint32_t esizeType = *pData >> 6;
     uint8_t* pBase = pData + 2;
 
-    int32_t iFirst = 0;
-    uint32_t uiSize = (uint32_t)LoadGameSizeFromBuffer_char_uint(pBase, &iFirst, esizeType);
+    int32_t uidataSize = 0;
+    uint32_t uiSize = (uint32_t)LoadGameSizeFromBuffer_char_uint(pBase, &uidataSize, esizeType);
 
-    int32_t iSecond = 0;
-    LoadGameSizeFromBuffer_char_uint(pBase + uiSize, &iSecond, esizeType);
+    int32_t uiuncompressedSize = 0;
+    LoadGameSizeFromBuffer_char_uint(pBase + uiSize, &uiuncompressedSize, esizeType);
 
-    return iSecond != 0 ? iSecond : iFirst;
+    return uiuncompressedSize != 0 ? uiuncompressedSize : uidataSize;
 }
 
 // @f4 0x140d0b070  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:168
@@ -208,10 +207,9 @@ uint64_t GetSizeTypeSize(uint32_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1);
-    const uint64_t value3 = GetSizeTypeSize((static_cast<uint32_t>(value2) >> 6), arg2, arg3, arg4);
-    return (static_cast<uint64_t>((static_cast<uint32_t>(value3) + static_cast<uint32_t>(value3))) + 9);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
+    const uint64_t sizeTypeSize = GetSizeTypeSize((static_cast<uint32_t>(value2) >> 6), arg2, arg3, arg4);
+    return (static_cast<uint64_t>((static_cast<uint32_t>(sizeTypeSize) + static_cast<uint32_t>(sizeTypeSize))) + 9);
 }
 
 // @f4 0x140d0b0b0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:312
@@ -241,8 +239,8 @@ void BGSSaveFormBuffer::GetFormType()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t value2 = *value1;
+    char* buffer = *reinterpret_cast<char**>(self);
+    uint8_t value2 = *buffer;
     uint32_t value3 = value2 >> 6;
     return value3;
 }

@@ -19,7 +19,6 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM();
 void HandleManager::KillSDM(void)
 {
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM();
-    return;
 }
 
 

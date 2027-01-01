@@ -393,7 +393,6 @@ void hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(int64_t self,int elementIn
   *(uint32_t *)(buffer + 1) = *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_vertexStride;
   *(uint64_t *)((int64_t)buffer + 0xc) = *(uint64_t *)(self + 0x10 + (int64_t)elementIndex * 8)
   ;
-  return;
 }
 
 // @f4 0x141f5dec0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer.cpp:274
@@ -462,16 +461,12 @@ extern uint64_t hkMemoryMeshVertexBuffer_calculateElementOffsets(uint64_t, uint6
 
 void hkMemoryMeshVertexBuffer_setVertexFormat(int64_t self,uint64_t format)
 {
-  uint32_t calculateElementOffsets;
-  int calculateSharingType;
-
   hkVertexFormat_operator_assign((uint64_t)(self + 0x10));
   *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_numVertices = 0;
-  calculateElementOffsets = (uint32_t)hkMemoryMeshVertexBuffer_calculateElementOffsets((uint64_t)(format), (uint64_t)(self + 0x114));
+  uint32_t calculateElementOffsets = (uint32_t)hkMemoryMeshVertexBuffer_calculateElementOffsets(format, (uint64_t)(self + 0x114));
   *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_vertexStride = calculateElementOffsets;
-  calculateSharingType = (int)hkVertexFormat_calculateSharingType((uint64_t)(format));
+  int calculateSharingType = (int)hkVertexFormat_calculateSharingType(format);
   *(bool *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_isSharable_m_bool = calculateSharingType == 0;
-  return;
 }
 
 // @f4 0x141f5dfc0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer.cpp:139

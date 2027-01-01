@@ -274,7 +274,7 @@ void* MovementTweenerAgentFixedDelta_GetAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }
@@ -293,7 +293,7 @@ void* MovementTweenerAgentFixedDelta_QClassAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }
@@ -692,12 +692,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementTweenerAgentFixedDelta, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -705,10 +699,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementTweenerAgentFixedDelta_S
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -716,13 +707,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementTweenerAgentFixedDelta_S
 
 // @f4 0x1424f9070
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementTweenerAgentFixedDelta {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -738,9 +722,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -748,13 +730,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x1424f90c0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementTweenerAgentFixedDelta {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -770,9 +745,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -788,12 +761,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -801,22 +768,13 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementTweenerAgentFixedDelta_Mov
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1424f9160
 namespace ns_IMovementQueryTweenerState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -833,9 +791,7 @@ void* IMovementQueryTweenerState::IMovementQueryTweenerState_scalar_deleting_dto
 {
 	this->IMovementQueryTweenerState::~IMovementQueryTweenerState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -843,12 +799,6 @@ void* IMovementQueryTweenerState::IMovementQueryTweenerState_scalar_deleting_dto
 
 // @f4 0x1424f91c0
 namespace ns_IMovementSetCorrectionData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -865,9 +815,7 @@ void* IMovementSetCorrectionData::IMovementSetCorrectionData_scalar_deleting_dto
 {
 	this->IMovementSetCorrectionData::~IMovementSetCorrectionData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -875,10 +823,6 @@ void* IMovementSetCorrectionData::IMovementSetCorrectionData_scalar_deleting_dto
 
 // @f4 0x1424f9220
 namespace ns_MovementTweenerAgentFixedDelta_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementTweenerAgentFixedDelta_dtor(void*, int);
 
 void* MovementTweenerAgentFixedDelta_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -886,11 +830,7 @@ void* MovementTweenerAgentFixedDelta_scalar_deleting_dtor(void* apArg1, int apAr
     MovementTweenerAgentFixedDelta_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -898,28 +838,19 @@ void* MovementTweenerAgentFixedDelta_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1424f9280  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Create {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementTweenerAgentFixedDelta;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementTweenerAgentFixedDelta_ctor(void* memory);  // MovementTweenerAgentFixedDelta's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementTweenerAgentFixedDelta on the
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
     if (memory) {
         return MovementTweenerAgentFixedDelta_ctor(memory);
     }

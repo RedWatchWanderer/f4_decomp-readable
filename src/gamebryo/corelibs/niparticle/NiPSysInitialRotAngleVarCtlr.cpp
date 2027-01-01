@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c742f0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:62
 namespace ns_NiPSysInitialRotAngleVarCtlr_CreateClone {
@@ -13,13 +14,9 @@ namespace ns_NiPSysInitialRotAngleVarCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysInitialRotAngleVarCtlr_vftable;  // NiPSysInitialRotAngleVarCtlr vtable
 
 
@@ -39,9 +36,7 @@ struct NiPSysInitialRotAngleVarCtlr
 NiObject* NiPSysInitialRotAngleVarCtlr_CreateClone(NiPSysInitialRotAngleVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysInitialRotAngleVarCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysInitialRotAngleVarCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysInitialRotAngleVarCtlr), 0, false);
 	NiPSysInitialRotAngleVarCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -61,7 +56,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysInitialRotAngleVarCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c743e0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:82
@@ -70,7 +64,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysInitialRotAngleVarCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c743f0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:87
@@ -79,7 +72,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysInitialRotAngleVarCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c74400  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:92
@@ -88,7 +80,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysInitialRotAngleVarCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c74410  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:97
@@ -97,7 +88,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysInitialRotAngleVarCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c744d0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:25
@@ -244,7 +234,6 @@ void NiPSysInitialRotAngleVarCtlr_CreateObject();
 void CreateNS_NiPSysInitialRotAngleVarCtlr_Create(void)
 {
     NiPSysInitialRotAngleVarCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c74600
@@ -253,14 +242,9 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysInitialRotAngleVarCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c74610
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysInitialRotAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -268,11 +252,7 @@ void* NiPSysInitialRotAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

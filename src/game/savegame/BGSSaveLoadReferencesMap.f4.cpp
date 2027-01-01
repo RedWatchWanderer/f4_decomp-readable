@@ -258,7 +258,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-
 template <class K, class V, class KVStorage, class HashPolicy, class Allocator, int Size>
 struct BSTScatterTableTraits
 {
@@ -269,7 +268,6 @@ class BSTScatterTableBase
 {
 protected:
     ~BSTScatterTableBase();
-
 public:
     unsigned char m_data[40];               // +0x00
 };
@@ -288,29 +286,23 @@ public:
 };
 
 class BGSCellNumericIDArrayMap;
-
-
 typedef BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<unsigned int>,
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage> >,
     8> UIntUIntTraits;
-
 typedef BSTScatterTableTraits<unsigned int, BGSCellNumericIDArrayMap*, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<unsigned int>,
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCellNumericIDArrayMap*, BSTScatterTableDefaultKVStorage> >,
     8> UIntCellTraits;
-
 typedef BSTScatterTableTraits<unsigned int, BSTArray<unsigned int, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<unsigned int>,
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned int, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage> >,
     8> UIntArrayTraits;
-
 class BGSCellNumericIDArrayMap
 {
 public:
     void Clear();                           // 0x140cfc910
     ~BGSCellNumericIDArrayMap() { Clear(); }
-
     unsigned __int64 m_uiPad;               // +0x00
     BSTScatterTable<UIntArrayTraits> m_table; // +0x08
 };
@@ -320,7 +312,6 @@ class BGSSaveLoadReferencesMap
 public:
     void Clear();                           // 0x140cfcd50
     ~BGSSaveLoadReferencesMap();
-
     BSTHashMap<UIntUIntTraits> MovedReferencesMap;              // +0x00
     BGSCellNumericIDArrayMap InteriorReferencesMap;             // +0x30
     BSTHashMap<UIntCellTraits> WorldspaceReferencesMap;         // +0x60

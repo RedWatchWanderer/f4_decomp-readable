@@ -127,7 +127,7 @@ extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 uint8_t hkbScriptGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
   if (*(int64_t *)&((fields::hkbScriptGenerator *)self)->m_child_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a child generator."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must specify a child generator."));
     return 0;
   }
   return 1;
@@ -141,15 +141,12 @@ extern void hkbScriptGenerator_ctor_2(uint64_t, uint64_t);
 
 void hkbScriptGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd0);
   if (value1 == 0) {
     return;
   }
-  hkbScriptGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbScriptGenerator_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbScriptGenerator_cloneNode
 
@@ -222,25 +219,24 @@ void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, const hkbContext&
     {
         value = context.m_character->m_behaviorGraph;
     }
-    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_child));
+    Object4* result = hkbBehaviorGraph_getNodeClone(value, apArg1->m_child);
     void* value8 = result->m78;
     if (apArg1->m_syncInfo == 0)
     {
         void* value3 = result->m78;
-        Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result3 = result2->m58->blockAlloc(0xa8);
-        void* value7 = result3;
-        if (result3 != 0)
+        Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        void* memory = memoryRouter->m58->blockAlloc(0xa8);
+        void* value7 = memory;
+        if (memory != 0)
         {
-            void* result4 = hkbGeneratorSyncInfo_ctor(result3);
-            value7 = result4;
+            value7 = hkbGeneratorSyncInfo_ctor(memory);
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;
     }
-    hkbGeneratorSyncInfo* value9 = apArg1->m_syncInfo;
+    hkbGeneratorSyncInfo* syncInfo = apArg1->m_syncInfo;
     hkString_memCpy(apArg1->m_syncInfo, value8, 0xa8);
-    value9->m_isMirrored = 0;
+    syncInfo->m_isMirrored = 0;
 }
 }   // namespace ns_hkbScriptGenerator_updateSync
 

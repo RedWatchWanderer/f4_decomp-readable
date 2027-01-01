@@ -91,7 +91,7 @@ bool NiCollisionTraversals_FindIntersections(const Vector* kOrigin,const Vector*
  if(pnode)return NiCollisionTraversals_FindIntersectionsNode(kOrigin,kDir,kPick,pkRoot);
  if(pkRoot->IsGeometry())return NiCollisionTraversals_FindIntersectionsTriBasedGeom(kOrigin,kDir,kPick,pkRoot);
  if(NiCollisionTraversals_sbPickParticles){if(pkRoot->IsKindOf(&NiParticles_ms_RTTI)){Vector delta=pkRoot->m_kWorld_m_Translate-*kOrigin;if(kDir->Dot(delta)<0.0f)return false;
- Entry* pkRecord=kPick->list.NiPick_Results_AddNew(pkRoot);float length=(float)sqrt(delta.Dot(delta));pkRecord->m_fDistance=length;
+ Entry* pkRecord=kPick->list.NiPick_Results_AddNew(pkRoot);float length=sqrt(delta.Dot(delta));pkRecord->m_fDistance=length;
  if(kPick->m_eIntersectType==1)pkRecord->m_intersect=*kOrigin+*kDir*length;
  }}
  return false;

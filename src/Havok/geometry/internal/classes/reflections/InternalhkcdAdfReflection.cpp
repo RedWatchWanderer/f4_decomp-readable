@@ -17,7 +17,6 @@ void hkcdAdf_dtor();
 void cleanupLoadedObjecthkcdAdf(void)
 {
     hkcdAdf_dtor();
-    return;
 }
 
 // @f4 0x141dea2a0  Havok/geometry/internal/datastructures/adf/hkcdAdf.h:83

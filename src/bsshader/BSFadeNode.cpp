@@ -35,12 +35,6 @@
 
 // @f4 0x1427d0380  bsshader/BSFadeNode.cpp:375
 namespace ns_BSFadeNode_CreateClone {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiCloningProcess;
 
 // src: RTTI (.?AVBSFadeNode@@); the fields this function copies
@@ -64,10 +58,7 @@ inline void ClearFadeNodeFlags(uint64_t& flags, uint64_t bits) throw() { flags &
 // src: RTTI (slot 26 of BSFadeNode's vtable) and Gamebryo (CreateClone): a new BSFadeNode on the engine heap (0x1c0 bytes, 16-byte aligned) with the base members, the +0x198/+0x19C/+0x11C fields copied and flag bits 15, 37 and 49 cleared, then 14 and 29 set.
 BSFadeNode* CreateClone(BSFadeNode* object, NiCloningProcess& arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1c0, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x1c0, 0x10, true);
     BSFadeNode* pNode = memory ? BSFadeNode_ctor(memory) : 0;
     NiNode_CopyMembers(object, pNode, arCloneData);
     ClearFadeNodeFlags(pNode->m_uFlags, 0x0002002000008000ull);
@@ -626,14 +617,14 @@ void BSFadeNode_KillSDM()
     void* value7 = BSFadeNode_pFadeNodeAnimName;
     if (BSFadeNode_pFadeNodeAnimName != 0)
     {
-        void* value3 = BSFadeNode_pFadeNodeAnimName;
+        void* oldFadeNodeAnimName = BSFadeNode_pFadeNodeAnimName;
         BSFixedString_dtor(BSFadeNode_pFadeNodeAnimName);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
-        value7 = value3;
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldFadeNodeAnimName, 0);
+        value7 = oldFadeNodeAnimName;
     }
     BSFadeNode_pFadeNodeAnimName = 0;
     if (BSFadeNode_spNullFadeNode != 0)
@@ -961,30 +952,29 @@ void BSFadeNode_ClearGeomArray(uint8_t* self)
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
-    uint64_t t0;
     uint64_t t1;
     int32_t interlockedDecrement;
-    t0 = *(uint64_t *)&((fields::BSFadeNode *)self)->kGeomArray_pBuffer;
-    if ((t0 != (uint64_t)0)) {
-        if ((((fields::BSFadeNode *)self)->kGeomArray_iSize != 0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::BSFadeNode *)self)->kGeomArray_pBuffer;
+    if (t0 != (uint64_t)0) {
+        if (((fields::BSFadeNode *)self)->kGeomArray_iSize != 0) {
             v0 = (t0 + (uint64_t)0x10);
             v1 = (uint64_t)((fields::BSFadeNode *)self)->kGeomArray_iSize;
             do {
-                t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v0);
-                if ((t1 != (uint64_t)0)) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                    if ((interlockedDecrement == 0)) {
-                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
+                t1 = *(uint64_t*)((uint8_t*)v0);
+                if (t1 != (uint64_t)0) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t1 + 0x8));
+                    if (interlockedDecrement == 0) {
+                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))(t1);
                     }
                 }
                 v0 = (v0 + (uint64_t)0x20);
                 v1 = (v1 - (uint64_t)1);
-            } while ((v1 != (uint64_t)0));
+            } while (v1 != (uint64_t)0);
             v2 = v0;
         } else {
             v2 = t0;
         }
-        *(uint16_t*)((uint8_t*)(self + 0x178) + 2) = (uint16_t)0x0; *(uint16_t*)(self + 0x178) = (uint16_t)0x0;
+        *(uint16_t*)((self + 0x178) + 2) = (uint16_t)0x0; *(uint16_t*)(self + 0x178) = (uint16_t)0x0;
         return;
     } else {
         ((fields::BSFadeNode *)self)->kGeomArray_iSize = 0;
@@ -1427,10 +1417,6 @@ void BSShaderPropertyLightData_dtor(BSShaderPropertyLightData* object)
 
 // @f4 0x1427d2f20
 namespace ns_BSFadeNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFadeNode_dtor(void*, int);
 
 void* BSFadeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1438,11 +1424,7 @@ void* BSFadeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFadeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1450,9 +1432,6 @@ void* BSFadeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427d2f80
 namespace ns_BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1477,9 +1456,7 @@ FlattenedGeometryData* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(Fla
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1530,10 +1507,10 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->kBound_m_kCenter_x;

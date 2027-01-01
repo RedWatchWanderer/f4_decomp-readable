@@ -14,6 +14,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140785810  shared/pathfinding/searches/NavMeshSearchFitSphere.cpp:32
 namespace ns_NavMeshSearchFitSphere_ctor {
@@ -203,7 +204,6 @@ void AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(uint64_t 
     localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x20);
-    return;
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator
 
@@ -1641,42 +1641,25 @@ void BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void__ptr_3::BSTSmallArray
 
 // @f4 0x140787a40
 namespace ns_AStarNode_BSFastNavmeshTriLocation_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* AStarNode_BSFastNavmeshTriLocation_void_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_AStarNode_BSFastNavmeshTriLocation_void_scalar_deleting_dtor
 
 // @f4 0x140787a90
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AStarSearch_BSFastNavmeshTriLocation_void_3_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1684,20 +1667,13 @@ void* AStarSearch_BSFastNavmeshTriLocation_void_3_scalar_deleting_dtor(void* apA
 // @f4 0x140787af0
 namespace ns_NavMeshSearchFitSphere_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NavMeshSearchFitSphere_vftable[];
 void BSTArray_dtor_BSTSmartPointer_BSNavmesh(void* ptr);
 void AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NavMeshSearchFitSphere_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -9,6 +9,7 @@
 #include "types/TESRegionObject.h"
 #include "layout/TESRegionObject.h"
 #include "layout/TESRegionObject_REGION_OBJECT_DATA.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402944a0  shared/regions/TESRegionObject.cpp:778
 namespace ns_TESRegionObject_ConvertOldToNew {
@@ -123,7 +124,7 @@ uint64_t TESRegionObject_ConstrainData();
 uint8_t TESRegionObject_SetMinimumZ(layout::TESRegionObject* self, float afMinimumZ)
 {
     const float value41 = self->Data.fMinimumZ;
-    if (!(afMinimumZ == value41)) {
+    if (afMinimumZ != value41) {
         const float value101 = self->Data.fMaximumZ;
         if (!(afMinimumZ > value101)) {
             self->Data.fMinimumZ = afMinimumZ;
@@ -143,7 +144,7 @@ uint64_t TESRegionObject_ConstrainData();
 uint8_t TESRegionObject_SetMaximumZ(layout::TESRegionObject* self, float afMaximumZ)
 {
     const float value41 = self->Data.fMaximumZ;
-    if (!(afMaximumZ == value41)) {
+    if (afMaximumZ != value41) {
         const float value101 = self->Data.fMinimumZ;
         if (!(afMaximumZ < value101)) {
             self->Data.fMaximumZ = afMaximumZ;
@@ -208,7 +209,6 @@ float TESRegionObject::GetDimension(bool abX, bool abY) const
 
 // @f4 0x1402951e0  shared/regions/TESRegionObject.cpp:545
 namespace ns_TESRegionObject_Copy {
-struct MemoryManager;
 struct TESForm;
 struct TESRegionObject;
 struct BSSimpleList_TESRegionObject_ptr {
@@ -219,10 +219,6 @@ struct TESRegionObjectList {
   void *methods;
   BSSimpleList_TESRegionObject_ptr head;
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
 extern TESRegionObject *TESRegionObject_ctor_TESForm(void *, TESRegionObject *, TESForm *,
                                       unsigned short);
 extern void TESRegionObject_ConstrainData(TESRegionObject *);
@@ -270,10 +266,8 @@ TESRegionObject *TESRegionObject::Copy(
                                bool abCopyChildren,
                                TESRegionObject *apCopyInto) {
   if (!apCopyInto) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESRegionObject), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(TESRegionObject), 0, false);
     apCopyInto = storage ? TESRegionObject_ctor_TESForm(storage, pParent, pForm,
                                    Data_sGenerateNearRadius)
                    : 0;

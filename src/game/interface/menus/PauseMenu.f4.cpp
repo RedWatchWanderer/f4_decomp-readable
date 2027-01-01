@@ -1229,7 +1229,7 @@ void PauseMenu_OnBackOutFromLoadGame(PauseMenu* self, bool aToMainState)
     SendUIMessage_StartLoadingScreenFade(false, fLoadGameFadeSecs_uValue_str, (void*)0, 0.0f);
     const uint32_t& flags = *(uint32_t *)&((fields::PauseMenu *)self)->MenuObj_Type;
     void* obj30 = *(void**)((uint8_t*)self + 0x30);
-    void* movie = *(void* *)&((fields::PauseMenu *)self)->MenuObj_pObjectInterface;
+    void* movie = *&((fields::PauseMenu *)self)->MenuObj_pObjectInterface;
     if (aToMainState)
         Scaleform_GFx_Value_ObjectInterface_Invoke(movie, obj30, (void*)0, "ReturnToMainState", (void*)0, 0,
                       (uint8_t)((flags & 0x8f) == 0xa));
@@ -1299,15 +1299,9 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage
 
 // @f4 0x140b80bd0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_BSUIMessageData {
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-
 static inline void* HeapAllocate(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class UIMessageBase_UIMessage_ctor {

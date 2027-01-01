@@ -8,6 +8,7 @@
 #include <new>
 #include "types/BSLODMultiIndexTriShape.h"
 #include "types/BSMeshLODTriShape.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428dd2a0  bsshader/BSLODMultiIndexTriShape.cpp:34
 namespace ns_BSLODMultiIndexTriShape_CopyMembers {
@@ -147,7 +148,7 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int aLodLevel, int auiMat
         i = value3;
         value8 = value3;
         if ((int)uiactiveindex >= 2) {
-            value9 = uiactiveindex + -2;
+            value9 = uiactiveindex - 2;
             value10 = (__int64)(unsigned int)auiMaterial + 126;
             value11 = value9 >> 1;
             cursor = obj + (value10 << 2);
@@ -217,22 +218,15 @@ unsigned int BSLODMultiIndexTriShape::GetNumPrimitivesAtLodMode(unsigned int aui
 
 // @f4 0x1428dd700
 struct AlignedResource;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSMultiIndexTriShape_dtor(AlignedResource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 AlignedResource* BSLODMultiIndexTriShape_scalar_deleting_dtor(AlignedResource* resource, uint32_t flags)
 {
     BSMultiIndexTriShape_dtor(resource);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, true);
+        MemoryManager::Instance().Deallocate(resource, true);
     }
     return resource;
 }

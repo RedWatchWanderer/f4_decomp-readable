@@ -558,11 +558,10 @@ extern void *ScrapHeap_Allocate(void *heap, unsigned __int64 size, unsigned alig
 // Allocates aiCount objects of 64 bytes each from the calling thread's scrap heap.
 void *BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13(void *self, unsigned __int64 aiCount, const void *formal) {
   unsigned __int64 uiallocSizeC = aiCount << 6;
-  void *threadScrapHeap;
 
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+  void *threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
   return ScrapHeap_Allocate(threadScrapHeap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13

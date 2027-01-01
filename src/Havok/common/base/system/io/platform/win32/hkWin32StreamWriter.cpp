@@ -70,21 +70,21 @@ public:
 void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
 {
     hkUtf8_WideFromUtf8 tmp;
-    Object* result = (Object*)(hkUtf8_WideFromUtf8_ctor(&tmp, fname));
-    void* result2 = CreateFileW(result->m0, 0x40000000, 0 + 1, 0, dwCreationDisposition, 0x80, 0);
+    Object* result = hkUtf8_WideFromUtf8_ctor(&tmp, fname);
+    void* file = CreateFileW(result->m0, 0x40000000, 0 + 1, 0, dwCreationDisposition, 0x80, 0);
     tmp.m_wide_m_size = 0;
     if (tmp.m_wide_m_capacityAndFlags >= 0)
     {
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(tmp.m_wide_m_data, (tmp.m_wide_m_capacityAndFlags & 0x3fffffff) + (tmp.m_wide_m_capacityAndFlags & 0x3fffffff));
     }
-    if ((unsigned __int64)result2 != -1)
+    if ((unsigned __int64)file != -1)
     {
-        Object3* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result5 = result4->m58->blockAlloc(0x18);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        void* memory = memoryRouter->m58->blockAlloc(0x18);
         void* value7 = 0;
-        if (result5 != 0)
+        if (memory != 0)
         {
-            void* result6 = hkWin32StreamWriter_ctor(result5, result2);
+            void* result6 = hkWin32StreamWriter_ctor(memory, file);
             value7 = result6;
         }
         return value7;

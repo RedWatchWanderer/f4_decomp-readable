@@ -1836,27 +1836,6 @@ namespace ns_BSCullingGroup_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x142858f20
 // BSShader/DrawWorld.cpp: BSCullingGroup::`scalar deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSCuller;
 class BSCompoundFrustum;
 class NiCamera;
@@ -1918,7 +1897,7 @@ void* BSCullingGroup_scalar_deleting_dtor(BSCullingGroup* pGroup, unsigned int u
 {
     pGroup->~BSCullingGroup();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pGroup, true);
+        MemoryManager::Instance().Deallocate(pGroup, true);
     return pGroup;
 }
 }   // namespace ns_BSCullingGroup_scalar_deleting_dtor

@@ -98,18 +98,12 @@ char* SummonCreatureEffect_ctor(char* self)
     *reinterpret_cast<char**>((self + 0xB8)) = 0;
     *reinterpret_cast<uint16_t*>((self + 0xC0)) = static_cast<uint16_t>(0);
     *((self + 0xC2)) = static_cast<uint8_t>(0);
-    float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((self + 0x98)) = value2;
-    float value3 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((self + 0x9C)) = value3;
-    float value4 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((self + 0xA0)) = value4;
-    float value5 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((self + 0xA4)) = value5;
-    float value6 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((self + 0xA8)) = value6;
-    float value7 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((self + 0xAC)) = value7;
+    *reinterpret_cast<float*>((self + 0x98)) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((self + 0x9C)) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((self + 0xA0)) = NiPoint3_ZERO_z;
+    *reinterpret_cast<float*>((self + 0xA4)) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((self + 0xA8)) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((self + 0xAC)) = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_SummonCreatureEffect_ctor
@@ -157,13 +151,13 @@ void ActiveEffect_ClearTargetImpl(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SummonCreatureEffect_ClearTargetImpl(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xB8));
-    if (value1 != 0) {
-        *reinterpret_cast<char**>((value1 + 0x30)) = 0;
+    char* summonVisual = *reinterpret_cast<char**>((self + 0xB8));
+    if (summonVisual != 0) {
+        *reinterpret_cast<char**>((summonVisual + 0x30)) = 0;
     }
-    char* value2 = *reinterpret_cast<char**>((self + 0x58));
-    if (value2 != 0) {
-        reinterpret_cast<MagicTarget*>(value2)->InvalidateCommandedActorEffect(reinterpret_cast<ActiveEffect*>(self));
+    char* target = *reinterpret_cast<char**>((self + 0x58));
+    if (target != 0) {
+        reinterpret_cast<MagicTarget*>(target)->InvalidateCommandedActorEffect(reinterpret_cast<ActiveEffect*>(self));
     }
     ActiveEffect_ClearTargetImpl(self);
 }
@@ -275,7 +269,7 @@ void AIProcess_FadeAndDelete(__int64, __int64);
 void SummonCreatureEffect_Finish(__int64 self)
 {
     __int64 v1004;
-    __int64 v1005;
+    __int64 target;
     __int64 targetAsActor;
     __int64 v1019;
     unsigned int v1020;
@@ -286,7 +280,7 @@ void SummonCreatureEffect_Finish(__int64 self)
     unsigned int processLevel;
     unsigned int v1054;
     __int64 v1055;
-    unsigned char v1060;
+    unsigned char isDead;
     float v1069;
     unsigned char v1070;
     unsigned int v1071;
@@ -305,19 +299,19 @@ void SummonCreatureEffect_Finish(__int64 self)
     unsigned int v1163;
     __int64 v1164;
     __int64 v1165;
-    __int64 v1178;
+    __int64 summonVisual;
     __int64 v1194;
     unsigned char t7;
     __int64 t37;
     unsigned int t39;
     int count;
-    v1004 = (__int64)((__int64)(self));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 88));
-    if (v1005 != (__int64)0) {
-        targetAsActor = (__int64)MagicTarget_GetTargetAsActor((__int64)(v1005));
-        v1019 = (__int64)(targetAsActor);
+    v1004 = self;
+    target = *(__int64*)((char*)(self) + 88);
+    if (target != (__int64)0) {
+        targetAsActor = MagicTarget_GetTargetAsActor(target);
+        v1019 = targetAsActor;
     } else {
-        v1019 = (unsigned int)((unsigned int)0);
+        v1019 = (unsigned int)0;
     }
     v1020 = (unsigned int)(*(int*)((char*)(v1004) + 176));
     {
@@ -325,69 +319,69 @@ void SummonCreatureEffect_Finish(__int64 self)
         __int64 spsummonedCreature;
         __int64 v1021;
         __int64 v1022;
-        v1021 = (__int64)((__int64)&spsummonedCreature);
-        v1022 = (__int64)((__int64)&v_lh0);
+        v1021 = (__int64)&spsummonedCreature;
+        v1022 = (__int64)&v_lh0;
         v_lh0 = (int)(v1020);
-        spsummonedCreature = (__int64)((__int64)0);
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((__int64)(v1022), (__int64)(v1021));
-        v1036 = (__int64)(spsummonedCreature);
+        spsummonedCreature = (__int64)0;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(v1022, v1021);
+        v1036 = spsummonedCreature;
     }
     if (v1036 != (__int64)0) {
         if (v1019 != (__int64)0) {
             v1037 = (unsigned int)(*(int*)((char*)(v1036) + 16));
-            v1038 = (unsigned int)(v1037 >> (unsigned char)5);
+            v1038 = v1037 >> (unsigned char)5;
             t7 = (unsigned char)((unsigned char)(v1038) & (unsigned char)1);
             if (t7 == (unsigned char)0) {
-                if ((__int64)*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
-                    v1039 = (__int64)(v1036);
-                    processLevel = (int)Actor_GetProcessLevel((__int64)(v1039));
+                if (*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
+                    v1039 = v1036;
+                    processLevel = Actor_GetProcessLevel(v1039);
                     if (processLevel == (unsigned int)0) {
-                        v1054 = (unsigned int)((unsigned int)0);
-                        v1055 = (__int64)(v1036);
-                        v1060 = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(v1054)));
-                        if (v1060 == (unsigned char)0) {
-                            v1069 = (float)((float)0);
-                            v1070 = (unsigned char)((unsigned char)1);
-                            v1071 = (unsigned int)((unsigned int)0);
-                            v1072 = (__int64)(v1036);
-                            Actor_Kill((__int64)(v1072), (int)((int)(v1071)), (float)(v1069), (unsigned char)(v1070), (unsigned char)(v1060));
+                        v1054 = (unsigned int)0;
+                        v1055 = v1036;
+                        isDead = (unsigned char)((Actor *)v1055)->IsDead((int)(v1054));
+                        if (isDead == (unsigned char)0) {
+                            v1069 = (float)0;
+                            v1070 = (unsigned char)1;
+                            v1071 = (unsigned int)0;
+                            v1072 = v1036;
+                            Actor_Kill(v1072, (int)(v1071), v1069, v1070, isDead);
                         }
-                        v1086 = (__int64)(*(__int64*)((char*)(v1036) + 768));
-                        v1087 = (__int64)(v1036);
-                        AIProcess_FadeAndDelete((__int64)(v1086), (__int64)(v1087));
-                        v1101 = (__int64)(v1004);
-                        v1102 = (__int64)(v1036);
-                        Actor_CleanupCommandedActor((__int64)(v1102), (__int64)(v1101));
+                        v1086 = *(__int64*)((char*)(v1036) + 768);
+                        v1087 = v1036;
+                        AIProcess_FadeAndDelete(v1086, v1087);
+                        v1101 = v1004;
+                        v1102 = v1036;
+                        Actor_CleanupCommandedActor(v1102, v1101);
                         goto LocalL;
                     }
                 }
-                v1116 = (__int64)(v1004);
-                v1117 = (__int64)(v1036);
-                Actor_CleanupCommandedActor((__int64)(v1117), (__int64)(v1116));
-                v1132 = (unsigned char)((unsigned char)1);
-                v1133 = (__int64)(v1036);
-                ((Actor *)v1133)->SetDelete((unsigned char)(v1132));
-                v1147 = (__int64)((__int64)(*(__int64*)TaskQueueInterface_pInstance));
-                v1148 = (__int64)(v1036);
-                TaskQueueInterface_QueueSet3DNull((__int64)(v1147), (__int64)(v1148));
+                v1116 = v1004;
+                v1117 = v1036;
+                Actor_CleanupCommandedActor(v1117, v1116);
+                v1132 = (unsigned char)1;
+                v1133 = v1036;
+                ((Actor *)v1133)->SetDelete(v1132);
+                v1147 = *(__int64*)TaskQueueInterface_pInstance;
+                v1148 = v1036;
+                TaskQueueInterface_QueueSet3DNull(v1147, v1148);
             }
             LocalL:;
-            v1162 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager));
-            v1163 = (unsigned int)((unsigned int)0);
-            v1164 = (__int64)(v1019);
-            v1165 = (__int64)(v1036);
-            BGSDynamicPersistenceManager_DemoteReference((__int64)(v1162), (__int64)(v1165), (__int64)(v1164), (int)((int)(v1163)));
+            v1162 = *(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
+            v1163 = (unsigned int)0;
+            v1164 = v1019;
+            v1165 = v1036;
+            BGSDynamicPersistenceManager_DemoteReference(v1162, v1165, v1164, (int)(v1163));
         }
     }
-    v1178 = (__int64)(*(__int64*)((char*)(v1004) + 184));
-    if (v1178 != (__int64)0) {
-        ((ReferenceEffect*)(v1178))->Detach();
+    summonVisual = *(__int64*)((char*)(v1004) + 184);
+    if (summonVisual != (__int64)0) {
+        ((ReferenceEffect*)(summonVisual))->Detach();
     }
     if (v1036 != (__int64)0) {
-        v1194 = (__int64)(v1036 + (__int64)32);
-        t37 = (__int64)((__int64)&*(int*)((char*)(v1194) + 8));
+        v1194 = v1036 + (__int64)32;
+        t37 = (__int64)&*(int*)((char*)(v1194) + 8);
         count = _InterlockedDecrement((long*)(t37));
-        t39 = (unsigned int)((unsigned int)(count) & (unsigned int)1023);
+        t39 = (unsigned int)(count) & (unsigned int)1023;
         if (t39 == (unsigned int)0) {
             ((void (*)(__int64))(*(void***)v1194)[1])(v1194);
         }
@@ -485,7 +479,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -714,14 +708,9 @@ void* ProcessLists_AddTempEffect(void*, void*);
 
 void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Actor* spsummonedCreature;
-    int tmp2;
     int tmp3;
     Object6* value18;
-    void* result;
     Object4* result2;
-    int value5;
-    void* result3;
     void* result4;
     void* result5;
     void* value9;
@@ -729,30 +718,28 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     void* result7;
     void* value14;
     void* result8;
-    NiRefObject* sub;
-    long result9;
     void* result10;
-    result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
-    Object4* value4;
+    void* result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
+    Object4* pownerActor;
     if (apThis->pTarget != 0)
     {
         result2 = MagicTarget_GetTargetAsActor(apThis->pTarget);
-        value4 = result2;
+        pownerActor = result2;
     }
     else
     {
-        value4 = 0;
+        pownerActor = 0;
     }
-    tmp2 = apThis->hSummonedCreature_iBits;
-    value5 = apThis->hSummonedCreature_iBits;
-    spsummonedCreature = 0;
-    result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spsummonedCreature);
+    int tmp2 = apThis->hSummonedCreature_iBits;
+    int value5 = apThis->hSummonedCreature_iBits;
+    Actor* spsummonedCreature = 0;
+    void* result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spsummonedCreature);
     void* value17;
     if (apThis->spSummonVisual_m_pObject != 0)
     {
         result4 = apThis->spSummonVisual_m_pObject->FinishLoadGame(apLoadGameBuffer);
         result5 = ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->spSummonVisual_m_pObject);
-        if (value4 != 0)
+        if (pownerActor != 0)
         {
             apThis->bSummonVisualPlaced = 0;
         }
@@ -766,7 +753,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
             goto L_ed;
         }
         Object5* value12;
-        if (value4 != 0 && (value4->m_uiRefCount & 0x3ff) == 0)
+        if (pownerActor != 0 && (pownerActor->m_uiRefCount & 0x3ff) == 0)
         {
             tmp3 = BSUntypedPointerHandle_21_5_hNull;
             value12 = (Object5*)spsummonedCreature;
@@ -774,7 +761,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
         else
         {
             value9 = spsummonedCreature;
-            result6 = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, value4);
+            result6 = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, pownerActor);
             value12 = (Object5*)value9;
         }
         result7 = AIProcess_SetCommandingActor(value12->m300, &tmp3, value12, apThis);
@@ -787,14 +774,14 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
             return;
         }
         value14 = spsummonedCreature;
-        result8 = Actor_InitCommandedActor(spsummonedCreature, value4, apThis);
+        result8 = Actor_InitCommandedActor(spsummonedCreature, pownerActor, apThis);
         value17 = value14;
     }
     value18 = (Object6*)value17;
     L_ed: ;
-    sub = (NiRefObject*)&value18->m20;
-    result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-    if (((result9 - 1) & 0x3ff) == 0)
+    NiRefObject* sub = (NiRefObject*)&value18->m20;
+    long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+    if (((oldRefCount - 1) & 0x3ff) == 0)
     {
         result10 = sub->DeleteThis();
     }
@@ -1043,18 +1030,18 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
     }
     if (apThis->spCloneTask_m_pObject != 0)
     {
-        BGSArtObjectCloneTask* value9 = apThis->spCloneTask_m_pObject;
+        BGSArtObjectCloneTask* cloneTask = apThis->spCloneTask_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spCloneTask_m_pObject->iRefCount) == 0)
         {
-            value9->vf0(1);
+            cloneTask->vf0(1);
         }
     }
     if (apThis->spArtObject3D_m_pObject != 0)
     {
-        NiAVObject* value11 = apThis->spArtObject3D_m_pObject;
+        NiAVObject* oldArtObject3D = apThis->spArtObject3D_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spArtObject3D_m_pObject->m_uiRefCount) == 0)
         {
-            value11->DeleteThis();
+            oldArtObject3D->DeleteThis();
         }
     }
     apThis->m60 = BSTEventSink_BSAnimationGraphEvent_vftable;
@@ -1089,7 +1076,7 @@ public:
 uint8_t SummonPlacementEffect_Init(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         const float callResult1 = reinterpret_cast<ReferenceEffectController*>(value1)->GetElapsedTime();
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
@@ -1098,7 +1085,7 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->GetEffectPersists();
         *reinterpret_cast<uint8_t*>(self + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-        if (!(value9 == 0)) {
+        if (value9 != 0) {
             BGSArtObjectCloneTask_Create(self + 0x90, value9);
             SummonPlacementEffect_CheckArtReady(self);
             return 1;
@@ -1106,7 +1093,7 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
         return 0;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         const uint64_t callResult1 = BGSArtObjectCloneTask_Create(self + 0x90, value2);
         const uint64_t callResult2 = SummonPlacementEffect_CheckArtReady(self);
         return 1;
@@ -1438,8 +1425,6 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140c86d80  game/magic/SummonCreatureEffect.cpp:334
 namespace ns_SummonPlacementEffect_LoadGame {
-
-
 class TESForm {
 public:
     virtual ~TESForm() throw();
@@ -1545,8 +1530,8 @@ class EntryDB {
 public:
     void ReleaseEntry(BSModelDB::EntryType* entry) throw() {
         if (EntryDBBaseUtil::ReleaseEntryAction(entry)) {
-            uint64_t s = static_cast<uint32_t>(queueIndex + 0x1ffu);
-            queues[static_cast<size_t>(s) & 0x1ffu].Push(entry);
+            uint64_t s = queueIndex + 0x1ffu;
+            queues[s & 0x1ffu].Push(entry);
         }
     }
 
@@ -1670,10 +1655,8 @@ struct LocalBuffer
     unsigned char data[0x50];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSLoadFormBuffer_vftable[];
 extern unsigned char AnimationStreamLoadGame_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 
 void ReferenceEffect_FinishLoadGame(void*, void*, void*, void*);
 void* BGSLoadFormData_ctor(void*);
@@ -1684,8 +1667,6 @@ unsigned char IAnimationGraphManagerHolder_LoadAnimationGraphManager(void*, void
 void* TESObjectREFR_LoadControllerManager(void*, void*, float);
 void* AnimationStreamLoadGame_dtor(void*);
 void* NiControllerManager_GetNiControllerManager(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* apLoadGameBuffer, void* apArg1, void* apArg2)
 {
@@ -1724,11 +1705,7 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
 
     BGSLoadGameSubBuffer* sub = (BGSLoadGameSubBuffer*)((uint8_t*)apThis + 0x88);
     void* buffer = sub->Buffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, buffer, 0);
+    MemoryManager::Instance().Deallocate(buffer, false);
     sub->Buffer = 0;
 }
 }   // namespace ns_SummonPlacementEffect_FinishLoadGame
@@ -1767,26 +1744,24 @@ struct SoundHandle {
 
 uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t *a2)
 {
-    int64_t *v1;
     int64_t v2;
-    uint32_t v3;
-    uint8_t *v4;
+    uint32_t length;
     uint8_t *instance;
     char *v6;
     float fdistance;
 
-    v1 = *(int64_t **)(self + -0x30);
-    if (v1 != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*v1 + 8)))(v1,arEventC + 8);
+    int64_t *v1 = *(int64_t **)(self - 0x30);
+    if (v1 != nullptr) {
+        (**(vfunc_t **)(*v1 + 8))(v1,arEventC + 8);
     }
     if (*(int64_t *)(arEventC + 8) == FixedStrings_strEndAnim) {
-        *(uint64_t *)(self + -0x30) = 0;
+        *(uint64_t *)(self - 0x30) = 0;
         self[0x38] = (uint8_t)0x1;
     }
-    v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
+    uint8_t *v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
     if (*(int64_t *)v4 == *(int64_t *)(arEventC + 8)) {
-        v3 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength();
-        if (v3 != 0) {
+        length = ((BSFixedString *)(arEventC + 0x10))->QLength();
+        if (length != 0) {
             v2 = *(int64_t *)(self + 0x20);
             if (v2 != 0) {
                 instance = (uint8_t *)BSAudioManager_QInstance();
@@ -1796,7 +1771,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
                 fdistance = 0.0f;
             }
             SoundHandle handle;
-            v6 = ((char *)(((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QString()));
+            v6 = ((char *)(((BSFixedString *)(arEventC + 0x10))->QString()));
             instance = (uint8_t *)BSAudioManager_QInstance();
             ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v6), fdistance, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
             ((BSSoundHandle *)((uint8_t *)&handle))->SetObjectToFollow((NiAVObject *)(*(uint8_t **)(self + 0x20)));
@@ -2287,13 +2262,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -2302,11 +2273,7 @@ void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Ob
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2314,11 +2281,6 @@ void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Ob
 
 // @f4 0x140c87a90
 namespace ns_BSPathing_CheckLineOfSightFilter_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AUCheckLineOfSightFilter@BSPathing@@)
 class BSPathing {
 public:
@@ -2334,10 +2296,7 @@ void* ScalarDeletingDestructor(BSPathing::CheckLineOfSightFilter* object, unsign
 {
     object->BSPathing::CheckLineOfSightFilter::~CheckLineOfSightFilter();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2345,11 +2304,6 @@ void* ScalarDeletingDestructor(BSPathing::CheckLineOfSightFilter* object, unsign
 
 // @f4 0x140c87ae0
 namespace ns_CheckLineOfSightFilterMisc_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AUCheckLineOfSightFilter@BSPathing@@)
 class BSPathing {
 public:
@@ -2371,10 +2325,7 @@ void* ScalarDeletingDestructor(CheckLineOfSightFilterMisc* object, unsigned int 
 {
     object->CheckLineOfSightFilterMisc::~CheckLineOfSightFilterMisc();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2382,12 +2333,6 @@ void* ScalarDeletingDestructor(CheckLineOfSightFilterMisc* object, unsigned int 
 
 // @f4 0x140c87b30
 namespace ns_SummonCreatureEffect_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class SummonPlacementEffect
 {
 public:
@@ -2423,9 +2368,7 @@ class SummonCreatureEffect : public Base_ActiveEffect_dtor
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~SummonCreatureEffect() throw();
@@ -2451,11 +2394,6 @@ void* SummonCreatureEffect::SummonCreatureEffect_scalar_deleting_dtor(uint32_t f
 
 // @f4 0x140c87bb0
 namespace ns_SummonPlacementEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class SummonPlacementEffect;
 
 void SummonPlacementEffect_dtor(SummonPlacementEffect* object);  // SummonPlacementEffect's destructor
@@ -2466,10 +2404,7 @@ void* ScalarDeletingDestructor(SummonPlacementEffect* object, unsigned int flags
 {
     SummonPlacementEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2505,7 +2440,6 @@ uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEff
 }
 
 // @f4 0x140c87cb0  shared/tempeffects/BSTempEffect.h:104
-class MemoryManager;
 class SummonPlacementEffect;
 enum class TEMP_EFFECT_TYPE : int;
 
@@ -2529,12 +2463,9 @@ public:
 SummonPlacementEffect* ConcreteTempEffectFactory<SummonPlacementEffect, static_cast<TEMP_EFFECT_TYPE>(11)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0xa0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return SummonPlacementEffect_ctor_SummonCreatureEffect(storage);
     }

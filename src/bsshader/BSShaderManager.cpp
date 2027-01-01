@@ -163,14 +163,14 @@ void BSShaderManager::Free(bool apArg1)
         void* value10 = ImageSpaceManager_pInstance;
         if (ImageSpaceManager_pInstance != 0)
         {
-            void* value6 = ImageSpaceManager_pInstance;
+            void* imageSpaceManager = ImageSpaceManager_pInstance;
             ImageSpaceManager_dtor(ImageSpaceManager_pInstance);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value6, 0);
-            value10 = value6;
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, imageSpaceManager, 0);
+            value10 = imageSpaceManager;
         }
         ImageSpaceManager_pInstance = 0;
         int i = 0;
@@ -195,7 +195,7 @@ void BSShaderManager::Free(bool apArg1)
             }
             auto t1 = (uint8_t*)cur;
             cur = (Object3*)(t1 + 0x8);
-            i = i + 1;
+            ++i;
         } while ((i) < 0xd);
         BSShaderManager_bInitialized = 0;
         BSShaderManager_pCurrentShaderAccumulator = 0;
@@ -541,20 +541,20 @@ public:
 
 void BSShaderManager_State_dtor(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x1b8);
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue251 != 0)) {
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+    const uint64_t oldClipVolumeGeom = *reinterpret_cast<const uint64_t*>(self + 0x1b8);
+    if (oldClipVolumeGeom != 0) {
+        const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldClipVolumeGeom)->value));
+        if (atomicValue251 == 0) {
+            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(oldClipVolumeGeom);
+            reinterpret_cast<NiRefObject*>(oldClipVolumeGeom)->DeleteThis();
         }
     }
-    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value371 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
-        if (!(atomicValue461 != 0)) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value371);
-            reinterpret_cast<DispatchInterface_37*>(value371)->DeleteThis();
+    const uint64_t oldPipboyFXTexture = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (oldPipboyFXTexture != 0) {
+        const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPipboyFXTexture)->value));
+        if (atomicValue461 == 0) {
+            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(oldPipboyFXTexture);
+            reinterpret_cast<DispatchInterface_37*>(oldPipboyFXTexture)->DeleteThis();
         }
     }
 }
@@ -1055,26 +1055,23 @@ extern void BSMeshCombinerComputeShader_ReloadShaders(void);
 void BSShaderManager_ReloadShaders_bool(bool abClear)
 {
   int64_t *value1;
-  int64_t *value2;
-  int64_t value3;
 
   BSSystemFileStreamer_UncacheAll((uint8_t)(1));
-  value2 = (int64_t *)BSShaderManager_pspShader;
-  value3 = 0xd;
+  int64_t *value2 = (int64_t *)BSShaderManager_pspShader;
+  int64_t value3 = 0xd;
   do {
     value1 = (int64_t *)*value2;
-    if (value1 != (int64_t *)0x0) {
+    if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(abClear));
     }
-    value2 = value2 + 1;
-    value3 = value3 + -1;
+    ++value2;
+    --value3;
   } while (value3 != 0);
   ImageSpaceManager_ReloadShaders((uint64_t)(ImageSpaceManager_pInstance));
   BSDFDecals_Compute_ReloadShaders();
   BSDismemberCompute_ReloadShaders();
   BSSkinnedDecalCompute_ReloadShaders();
   BSMeshCombinerComputeShader_ReloadShaders();
-  return;
 }
 }   // namespace ns_BSShaderManager_ReloadShaders_bool
 
@@ -1685,23 +1682,23 @@ int DoAddToInstanceMap_operator_call(DoAddToInstanceMap* visitor, TraversalNode*
 int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVObject, DoAddToInstanceMap* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoAddToInstanceMap_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoAddToInstanceMap_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap
 
@@ -2993,9 +2990,8 @@ void atexit_BSShaderManager_InstanceGroups()
         if (BSShaderManager_InstanceGroups_iSize != 0)
         {
             void* value = BSShaderManager_InstanceGroups;
-            int value2 = BSShaderManager_InstanceGroups_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)BSShaderManager_InstanceGroups_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -3008,7 +3004,7 @@ void atexit_BSShaderManager_InstanceGroups()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

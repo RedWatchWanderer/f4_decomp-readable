@@ -341,18 +341,6 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // The part of a BSTSmallArray allocator shared by every buffer size.  src: PDB (class name, Deallocate)
 class BSTSmallArrayHeapAllocatorCore
 {
@@ -439,8 +427,8 @@ public:
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
 public:
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> > kMessages;   // +0x08
     InitializedSpinLock kLock;                                                    // +0x30

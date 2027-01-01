@@ -214,7 +214,6 @@ void BSTriShape_LinkObject();
 void BSDynamicTriShape_LinkObject(void)
 {
     BSTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x141bc3130  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:326
@@ -223,7 +222,6 @@ void BSTriShape_RegisterStreamables();
 void BSDynamicTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc3140  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:331
@@ -876,7 +874,6 @@ RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(Re
 // @f4 0x141bc3fb0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSDynamicTriShape_dtor(void*, int);
 
@@ -885,11 +882,7 @@ void* BSDynamicTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSDynamicTriShape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -960,12 +953,11 @@ void Holder::BSDynamicTriShape_SetSegmentData(RefObject* apNewSegments)
 namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream {
 namespace DirectX {
 namespace PackedVector {
-
 static inline uint16_t XMConvertFloatToHalf(float Value) {
     uint32_t Result;
     uint32_t IValue = reinterpret_cast<const uint32_t*>(&Value)[0];
     uint32_t Sign = (IValue & 0x80000000U) >> 16U;
-    IValue = IValue & 0x7FFFFFFFU;
+    IValue &= 0x7FFFFFFFU;
 
     if (IValue > 0x47FFEFFFU) {
         Result = 0x7FFFU;
@@ -995,7 +987,6 @@ uint16_t* XMConvertFloatToHalfStream(uint16_t* pOutputStream, size_t OutputStrid
 
     return pOutputStream;
 }
-
 } // namespace PackedVector
 } // namespace DirectX
 }   // namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream

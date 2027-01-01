@@ -74,27 +74,8 @@ extern "C" void NiTexture_dtor(NiTexture* self)
 
 // @f4 0x141ba5050  gamebryo/corelibs/nimain/NiTexture.cpp:145
 namespace ns_NiTexture_CreateStreaming {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 extern __declspec(thread) bool NiTextureThreadData_AllowDegrade;       // the thread allows texture degrading
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
-};
 
 // sets the thread's memory context for its lifetime
 class MemoryContextScope
@@ -111,7 +92,7 @@ public:
 class NiObject
 {
 public:
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     virtual ~NiObject();
@@ -377,36 +358,36 @@ extern "C" {
 // src: PC_PDB_2019 0x141ba5350
 const char* NiTexture_GetFormatString(const void* tex) {
     unsigned int eformat = IRendererResourceManager_pInstance->GetTextureFormat(tex);
-    unsigned int idx;
+    unsigned int uiindex;
     switch (eformat) {
     case 28:
-        idx = 6;
+        uiindex = 6;
         break;
     case 71:
     case 72:
-        idx = 1;
+        uiindex = 1;
         break;
     case 74:
     case 75:
-        idx = 2;
+        uiindex = 2;
         break;
     case 77:
     case 78:
-        idx = 3;
+        uiindex = 3;
         break;
     case 83:
     case 84:
-        idx = 4;
+        uiindex = 4;
         break;
     case 87:
     case 91:
-        idx = 5;
+        uiindex = 5;
         break;
     default:
-        idx = 0;
+        uiindex = 0;
         break;
     }
-    return ppixelFormatNamesA[idx];
+    return ppixelFormatNamesA[uiindex];
 }
 
 // @f4 0x141ba54a0  gamebryo/corelibs/nimain/NiTexture.cpp:334
@@ -595,11 +576,6 @@ NiTexture::NiTexture()
 
 // @f4 0x141ba56c0
 namespace ns_NiTexture_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiTexture;
 
 void NiTexture_dtor(NiTexture* object);  // NiTexture's destructor
@@ -610,10 +586,7 @@ void* ScalarDeletingDestructor(NiTexture* object, unsigned int flags)
 {
     NiTexture_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -630,7 +603,7 @@ void NiTexture_AddTextureToList(layout::NiTexture* self)
     const uint64_t value221 = NiTexture_ms_pkHead;
     NiTexture_ms_pkHead = (value221 == 0) ? reinterpret_cast<uint64_t>(self) : value221;
     const uint64_t value451 = NiTexture_ms_pkTail;
-    if (!(value451 == 0)) {
+    if (value451 != 0) {
         *reinterpret_cast<uint64_t*>(value451 + 0x28) = reinterpret_cast<uint64_t>(self);
         const uint64_t value611 = NiTexture_ms_pkTail;
         self->m_pkPrev = reinterpret_cast<NiTexture*>(reinterpret_cast<layout::NiTexture*>(value611));
@@ -676,22 +649,22 @@ void NiTexture::RemoveTextureFromList()
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
     const uint64_t value221 = NiTexture_ms_pkHead;
-    if (!(value221 != reinterpret_cast<uintptr_t>(this))) {
+    if (value221 == reinterpret_cast<uintptr_t>(this)) {
         const uint64_t value311 = m_pkNext;
         NiTexture_ms_pkHead = value311;
     }
     const uint64_t value421 = NiTexture_ms_pkTail;
-    if (!(value421 != reinterpret_cast<uintptr_t>(this))) {
+    if (value421 == reinterpret_cast<uintptr_t>(this)) {
         const uint64_t value511 = m_pkPrev;
         NiTexture_ms_pkTail = value511;
     }
     const uint64_t value621 = m_pkPrev;
-    if (!(value621 == 0)) {
+    if (value621 != 0) {
         const uint64_t value711 = m_pkNext;
         *reinterpret_cast<uint64_t*>(value621 + 0x28) = value711;
     }
     const uint64_t value791 = m_pkNext;
-    if (!(value791 == 0)) {
+    if (value791 != 0) {
         const uint64_t value881 = m_pkPrev;
         *reinterpret_cast<uint64_t*>(value791 + 0x20) = value881;
     }

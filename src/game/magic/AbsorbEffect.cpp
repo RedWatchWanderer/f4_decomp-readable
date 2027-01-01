@@ -187,24 +187,19 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void AbsorbEffect::ModifyOnStart()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t v3;
     struct { int64_t v; } w_v4;
-    float v5;
-    uint32_t home_8;
-    int64_t spcaster;
 
     ((ValueModifierEffect *)(self))->ValueModifierEffect::ModifyOnStart();
-    home_8 = *(uint32_t *)(self + 0x38);
-    spcaster = 0;
+    uint32_t home_8 = *(uint32_t *)(self + 0x38);
+    int64_t spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((uint8_t *)&home_8, (uint8_t *)&spcaster);
-    v3 = *(int64_t *)self;
-    v5 = ((ActiveEffect *)(self))->GetMagnitude();
+    int64_t v3 = *(int64_t *)self;
+    float magnitude = ((ActiveEffect *)(self))->GetMagnitude();
     w_v4.v = spcaster;
-    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-v5,0);
+    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-magnitude,0);
     if (w_v4.v != 0) {
         DecRefCount((uint8_t *)(w_v4.v + 0x20));
     }
-    return;
 }
 }   // namespace ns_AbsorbEffect_ModifyOnStart
 
@@ -368,11 +363,6 @@ bool AbsorbEffect_lambda_5bf39951_helper_func_cdecl(ManagedObject* const& aHandl
 
 // @f4 0x140c4cf00
 namespace ns_AbsorbEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class AbsorbEffect;
 
 void ActiveEffect_dtor(AbsorbEffect* object);  // AbsorbEffect's destructor
@@ -383,10 +373,7 @@ void* ScalarDeletingDestructor(AbsorbEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

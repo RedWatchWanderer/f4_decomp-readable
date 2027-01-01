@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
 
 // @f4 0x140b14ba0  game/interface/menus/ExamineConfirmMenu.cpp:37
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -1573,11 +1574,6 @@ void InstantiateVtable() {
 template void InstantiateVtable<ExamineConfirmMenu>();
 
 // @f4 0x140b16f50
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu(OwnedObject* object, uint32_t flags)
 {
@@ -1585,9 +1581,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu(OwnedObject* 
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1677,10 +1671,6 @@ namespace ns_ExamineConfirmMenu_InitData_scalar_deleting_dtor {
 extern "C" void* ExamineConfirmMenu_InitData_vftable;
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct InitData {
     void* vtable;
@@ -1694,10 +1684,7 @@ extern "C" InitData* ExamineConfirmMenu_InitData_scalar_deleting_dtor(InitData* 
     BSFixedStringCS_dtor(&self->ButtonLabel);
     BSFixedString_dtor(&self->ConfirmQuestion);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1719,11 +1706,7 @@ struct InitDataBuild
     int ConsumedItemsA_iSize; // +0x38
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ExamineConfirmMenu_InitData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, InitDataBuild*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1744,11 +1727,7 @@ InitDataBuild* ExamineConfirmMenu_InitDataBuild_scalar_deleting_dtor(InitDataBui
     BSFixedString_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1768,12 +1747,8 @@ struct InitDataRepairFailure
     unsigned char m30; // +0x30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ExamineConfirmMenu_InitData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_dtor_ExamineConfirmMenu(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 
@@ -1785,11 +1760,7 @@ void* ExamineConfirmMenu_InitDataRepairFailure_scalar_deleting_dtor(InitDataRepa
     BSFixedString_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1797,22 +1768,14 @@ void* ExamineConfirmMenu_InitDataRepairFailure_scalar_deleting_dtor(InitDataRepa
 
 // @f4 0x140b171c0
 namespace ns_ExamineConfirmMenu_InitDataScrap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ExamineConfirmMenu_InitDataScrap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ExamineConfirmMenu_InitDataScrap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ExamineConfirmMenu_InitDataScrap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1842,7 +1805,7 @@ void* UserEvents_QAccept()
 {
     if ((UserEvents_QAccept_local_static_guard & 1) == 0)
     {
-        UserEvents_QAccept_local_static_guard = UserEvents_QAccept_local_static_guard | 1;
+        UserEvents_QAccept_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QAccept_AcceptStr, "Accept");
         atexit_atonexit(atexit_UserEvents_QAccept_AcceptStr);
     }
@@ -1862,7 +1825,7 @@ void* UserEvents_QLeftStick()
 {
     if ((UserEvents_QLeftStick_local_static_guard & 1) == 0)
     {
-        UserEvents_QLeftStick_local_static_guard = UserEvents_QLeftStick_local_static_guard | 1;
+        UserEvents_QLeftStick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QLeftStick_LeftStickStr, "LeftStick");
         atexit_atonexit(atexit_UserEvents_QLeftStick_LeftStickStr);
     }

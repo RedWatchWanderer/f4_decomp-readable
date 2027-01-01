@@ -17,7 +17,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
 extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags) throw();
 extern const void* const BSLightingShaderPropertyColorController_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
@@ -42,9 +41,7 @@ public: // members
     }
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     BSLightingShaderPropertyColorController()
     {
@@ -122,7 +119,6 @@ void NiPoint3InterpController_LinkObject();
 void BSLightingShaderPropertyColorController_LinkObject(void)
 {
     NiPoint3InterpController_LinkObject();
-    return;
 }
 
 // @f4 0x1428c5620  bsshader/BSLightingShaderPropertyColorController.cpp:67
@@ -131,7 +127,6 @@ void NiPoint3InterpController_RegisterStreamables();
 void BSLightingShaderPropertyColorController_RegisterStreamables(void)
 {
     NiPoint3InterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c5630  bsshader/BSLightingShaderPropertyColorController.cpp:78
@@ -451,7 +446,6 @@ void BSLightingShaderPropertyColorController_CreateObject();
 void CreateNS_BSLightingShaderPropertyColorController_Create(void)
 {
     BSLightingShaderPropertyColorController_CreateObject();
-    return;
 }
 
 // @f4 0x1428c5930  bsmain/BSQueuedResourceCollection.h:216
@@ -548,14 +542,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void NiTimeController_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSLightingShaderPropertyColorController_scalar_deleting_dtor(void** self, uint32_t flags) {

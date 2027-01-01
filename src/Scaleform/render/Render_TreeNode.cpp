@@ -60,7 +60,7 @@ void* Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(Object4*, void*);
 
 void Context::CreateEntry(Scaleform_Render_ContextImpl_NonlocalCloneArg* source)
 {
-    Object4* result = (Object4*)(pHeap->Alloc(0xa0, 0));
+    Object4* result = pHeap->Alloc(0xa0, 0);
     {
         void* tmp;
         if (result != 0)
@@ -96,8 +96,7 @@ void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
 void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeContainer_NonlocalCloneArg(Object2* apArg1, Scaleform_Render_ContextImpl_NonlocalCloneArg* src)
 {
-    void* tmp;
-    tmp = src->pC;
+    void* tmp = src->pC;
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(apArg1, &tmp);
     apArg1->m0 = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeContainer_TreeNode;
     return apArg1;
@@ -120,12 +119,12 @@ struct Vol_0_uint64_t
 uint64_t Scaleform_Render_Matrix3x4Ref_float_ctor(uint64_t self)
 {
     memset_2((self + (uint64_t)0x10), 0, (0 + 0x30));
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x10) = 0x3f800000;
-    ((uint32_t*)((uint8_t*)(uint8_t*)self + 0x24))[0] = 0x3f800000;
-    ((uint32_t*)((uint8_t*)(uint8_t*)self + 0x38))[0] = 0x3f800000;
-    ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x8) = 1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)Scaleform_Render_Matrix3x4Ref_float_vftable;
+    *(uint32_t*)((uint8_t*)self + 0x10) = 0x3f800000;
+    ((uint32_t*)((uint8_t*)self + 0x24))[0] = 0x3f800000;
+    ((uint32_t*)((uint8_t*)self + 0x38))[0] = 0x3f800000;
+    ((Vol_0_uint64_t*)((uint8_t*)self))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    *(uint32_t*)((uint8_t*)self + 0x8) = 1;
+    *(uint64_t*)((uint8_t*)self) = (uint64_t)Scaleform_Render_Matrix3x4Ref_float_vftable;
     return self;
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4Ref_float_ctor
@@ -148,13 +147,13 @@ struct Vol_0_uint64_t
 uint64_t Scaleform_Render_Matrix4x4Ref_float_ctor(uint64_t self)
 {
     memset_2((self + (uint64_t)0x10), 0, (0 + 0x40));
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x10) = 0x3f800000;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x24) = 0x3f800000;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x38) = 0x3f800000;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x4c) = 0x3f800000;
-    ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((uint32_t*)((uint8_t*)(uint8_t*)self + 0x8))[0] = 1;
-    ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)Scaleform_Render_Matrix4x4Ref_float_vftable;
+    *(uint32_t*)((uint8_t*)self + 0x10) = 0x3f800000;
+    *(uint32_t*)((uint8_t*)self + 0x24) = 0x3f800000;
+    *(uint32_t*)((uint8_t*)self + 0x38) = 0x3f800000;
+    *(uint32_t*)((uint8_t*)self + 0x4c) = 0x3f800000;
+    ((Vol_0_uint64_t*)((uint8_t*)self))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((uint32_t*)((uint8_t*)self + 0x8))[0] = 1;
+    ((Vol_0_uint64_t*)((uint8_t*)self))->f = (uint64_t)Scaleform_Render_Matrix4x4Ref_float_vftable;
     return self;
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4Ref_float_ctor
@@ -205,9 +204,9 @@ struct Vol_0_uint32_t
 
 uint64_t Scaleform_Render_UserDataState_Data_ctor(uint64_t self)
 {
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x8))->f = 1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_Render_UserDataState_Data_vftable;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol_0_uint32_t*)((uint8_t*)(self + (uint64_t)0x10) - 0x8))->f = 1;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_Render_UserDataState_Data_vftable;
     Scaleform_StringLH_ctor_SF_String((uint8_t*)(self + (uint64_t)0x10));
     ((Scaleform::Render::UserDataState::Data*)self)->RendererFloat = 0;
     ((Scaleform::Render::UserDataState::Data*)self)->BatchingDisabled = (uint8_t)0x0;
@@ -239,8 +238,7 @@ void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
 void* Scaleform_Render_TreeContainer_NodeData_ctor_NonlocalCloneArg(NodeData* apArg1, Scaleform_Render_ContextImpl_NonlocalCloneArg* src)
 {
-    void* tmp;
-    tmp = src->pC;
+    void* tmp = src->pC;
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(apArg1, &tmp);
     apArg1->m0 = Scaleform_Render_TreeContainer_NodeData_vftable;
     apArg1->m98 = 0;
@@ -550,7 +548,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_Render_Matrix3x4Ref_float_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccaa0
@@ -559,7 +556,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_Render_Matrix4x4Ref_float_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccab0  Scaleform/kernel/SF_RefCount.h:422
@@ -648,7 +644,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_Render_RectRef_float_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccb10
@@ -657,7 +652,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBase_Scaleform_Render_UserDataState_Data_2_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccb20
@@ -666,7 +660,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBase_Scaleform_Render_Scale9GridRect_71_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccb30
@@ -675,7 +668,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBase_Scaleform_Render_Matrix3x4_float_2_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccb40
@@ -684,7 +676,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBase_Scaleform_Render_Matrix4x4_float_2_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccb50
@@ -693,7 +684,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBase_Scaleform_Render_Rect_float_2_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x1421ccb60
@@ -767,8 +757,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_71_operator_new(void* sz, void* adr)
 {
-    int tmp;
-    tmp = 0x47;
+    int tmp = 0x47;
     Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_71_operator_new
@@ -800,8 +789,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new(void* sz, void* adr)
 {
-    int tmp;
-    tmp = 2;
+    int tmp = 2;
     Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new
@@ -833,8 +821,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new(void* sz, void* adr)
 {
-    int tmp;
-    tmp = 0x47;
+    int tmp = 0x47;
     Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new
@@ -1390,12 +1377,9 @@ extern void Scaleform_Render_StateBag_RemoveState(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_ClearProjectionMatrix3D(uint64_t self)
 {
-  layout::ContextImpl_EntryData* writableData;
-
-  writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x100000));
+  layout::ContextImpl_EntryData* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(self, (uint64_t)(0x100000));
   Scaleform_Render_StateBag_RemoveState((uint64_t)(reinterpret_cast<int64_t>(writableData) + 0x40), (uint64_t)(6));
-  writableData->Flags = writableData->Flags & 0xefff;
-  return;
+  writableData->Flags &= 0xefff;
 }
 
 // @f4 0x1421cd480  Scaleform/render/Render_TreeNode.cpp:350
@@ -1404,12 +1388,9 @@ extern void Scaleform_Render_StateBag_RemoveState(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_ClearViewMatrix3D(uint64_t self)
 {
-  layout::ContextImpl_EntryData* writableData;
-
-  writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x80000));
+  layout::ContextImpl_EntryData* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(self, (uint64_t)(0x80000));
   Scaleform_Render_StateBag_RemoveState((uint64_t)(reinterpret_cast<int64_t>(writableData) + 0x40), (uint64_t)(5));
-  writableData->Flags = writableData->Flags & 0xf7ff;
-  return;
+  writableData->Flags &= 0xf7ff;
 }
 
 // @f4 0x1421cd4b0  Scaleform/render/Render_TreeNode.cpp:211
@@ -1419,16 +1400,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 int64_t Scaleform_Render_TreeNode_Clone(uint64_t self,uint64_t context)
 {
-  int64_t *value1;
-  int64_t value2;
-
-  value1 = *(int64_t **)
+  int64_t *value1 = *(int64_t **)
             (*(int64_t *)((self & 0xfffffffffffff000) + 0x20) + 0x28 +
-            ((int64_t)((self - (self & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) *
+            ((int64_t)((self - (self & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) *
             8);
-  value2 = ((Callback2R)(*(uint64_t *)(*value1 + 0x40)))((uint64_t)(value1), (uint64_t)(context));
+  int64_t value2 = ((Callback2R)(*(uint64_t *)(*value1 + 0x40)))((uint64_t)(value1), context);
   if (value2 != 0) {
-    ((Callback3V)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(value2), (uint64_t)(context));
+    ((Callback3V)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(value2), context);
   }
   return value2;
 }
@@ -1691,7 +1669,7 @@ bool Scaleform_Render_TreeNode_NodeData_CloneInit(NodeData* states, void* node, 
             {
                 found = true;
             }
-            i = i + 1;
+            ++i;
         } while (i < count);
         if (found)
         {
@@ -2397,9 +2375,8 @@ void Scaleform_Render_TreeNode_GetState(uint64_t self,uint32_t state)
 {
   Scaleform_Render_StateBag_GetState((uint64_t)(*(int64_t *)
                  (*(int64_t *)((self & 0xfffffffffffff000) + 0x20) + 0x28 +
-                 ((int64_t)((self - (self & 0xfffffffffffff000)) + -0x38) / 0x38 &
+                 ((int64_t)((self - (self & 0xfffffffffffff000)) - 0x38) / 0x38 &
                  0xffffffffU) * 8) + 0x40), (uint64_t)(state));
-  return;
 }
 
 // @f4 0x1421ce150  Scaleform/render/Render_StateBag.h:79
@@ -2730,7 +2707,6 @@ public:
 extern IMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 
 class TreeNode;
@@ -2843,7 +2819,7 @@ bool TreeNodeArray::Insert(UPInt index, TreeNode* node)
     }
 
     ArrayData* data = getArrayData();
-    if (((data->Size + 1) <= getCapacity()))
+    if ((data->Size + 1) <= getCapacity())
     {
         for (UPInt j = data->Size; j > index; j--)
             data->pNodes[j] = data->pNodes[j - 1];
@@ -2870,7 +2846,6 @@ bool TreeNodeArray::Insert(UPInt index, TreeNode* node)
 
     return true;
 }
-
 }}
 }   // namespace ns_Scaleform_Render_TreeNodeArray_Insert
 
@@ -3714,13 +3689,12 @@ void Scaleform_Render_TreeNode_SetEdgeAAMode(uint64_t self,uint32_t edgeAA)
   if ((*(uint16_t *)
         (*(int64_t *)
           (*(int64_t *)((self & 0xfffffffffffff000) + 0x20) + 0x28 +
-          ((int64_t)((self - (self & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
+          ((int64_t)((self - (self & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8)
         + 10) & 0xc) != edgeAA) {
-    writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x20));
-    writableData->Flags = writableData->Flags & 0xfff3;
-    writableData->Flags = writableData->Flags | (uint16_t)edgeAA;
+    writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(self, (uint64_t)(0x20));
+    writableData->Flags &= 0xfff3;
+    writableData->Flags |= (uint16_t)edgeAA;
   }
-  return;
 }
 
 // @f4 0x1421cf000  Scaleform/render/Render_TreeNode.cpp:385
@@ -3773,10 +3747,10 @@ void* Scaleform_Render_StateBag_SetStateVoid(void*, void*, void*);
 
 void Scaleform_Render_TreeNode_SetMaskNode(Scaleform_Render_TreeNode* apArg1, TreeNode* node)
 {
-    Scaleform_Render_ContextImpl_EntryData* result = (Scaleform_Render_ContextImpl_EntryData*)(Scaleform_Render_ContextImpl_Entry_getWritableData(apArg1, 0x40000));
+    Scaleform_Render_ContextImpl_EntryData* result = Scaleform_Render_ContextImpl_Entry_getWritableData(apArg1, 0x40000);
     if (node != 0)
     {
-        Scaleform_Render_ContextImpl_EntryData* result2 = (Scaleform_Render_ContextImpl_EntryData*)(Scaleform_Render_ContextImpl_Entry_getWritableData(node, 0x80));
+        Scaleform_Render_ContextImpl_EntryData* result2 = Scaleform_Render_ContextImpl_Entry_getWritableData(node, 0x80);
         node->pParent = apArg1;
         result2->Flags |= 0x20;
         Scaleform_Render_StateBag_SetStateVoid(&result2->m40, Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl, apArg1);
@@ -3785,10 +3759,10 @@ void Scaleform_Render_TreeNode_SetMaskNode(Scaleform_Render_TreeNode* apArg1, Tr
     }
     else
     {
-        Object3* result5 = (Object3*)(Scaleform_Render_StateBag_GetState(&result->m40, Scaleform::Render::State_MaskNode));
+        Object3* result5 = Scaleform_Render_StateBag_GetState(&result->m40, Scaleform::Render::State_MaskNode);
         if (result5 != 0)
         {
-            Scaleform_Render_ContextImpl_EntryData* result6 = (Scaleform_Render_ContextImpl_EntryData*)(Scaleform_Render_ContextImpl_Entry_getWritableData(result5->m8, 0x80));
+            Scaleform_Render_ContextImpl_EntryData* result6 = Scaleform_Render_ContextImpl_Entry_getWritableData(result5->m8, 0x80);
             result5->m8->pParent = 0;
             result6->Flags &= 0xffdf;
             Scaleform_Render_StateBag_RemoveState(&result6->m40, Scaleform::Render::State_Internal_MaskOwner);
@@ -4109,7 +4083,7 @@ void* Scaleform_Render_StateBag_SetStateVoid(void*, void*, void*);
 // src: PC_PDB_2019 0x1421cf380
 void TreeNode::SetOrigScale9Parent(void* origParent)
 {
-    Scaleform_Render_ContextImpl_EntryData* result = (Scaleform_Render_ContextImpl_EntryData*)(Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x10000));
+    Scaleform_Render_ContextImpl_EntryData* result = Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x10000);
     if (origParent != 0)
     {
         Scaleform_Render_StateBag_SetStateVoid(&result->m40, Scaleform_Render_OrigScale9ParentState_InterfaceImpl, origParent);
@@ -4693,15 +4667,12 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_TreeNodeArray_allocByCapacity(uint64_t self,unsigned __int64 capacity,uint64_t size)
 {
-  uint32_t *value1;
-
-  value1 = (uint32_t *)
-           ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(capacity * 8 + 0x10), nullptr);
-  if (value1 != (uint32_t *)0x0) {
+  uint32_t *value1 = (uint32_t *)
+           ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, capacity * 8 + 0x10, nullptr);
+  if (value1 != nullptr) {
     *value1 = 1;
     *(uint64_t *)(value1 + 2) = size;
   }
-  return;
 }
 }   // namespace ns_Scaleform_Render_TreeNodeArray_allocByCapacity
 
@@ -4713,12 +4684,11 @@ void Scaleform_Render_TreeNode_appendAncestorMatrices(int64_t self,uint64_t m)
   uint64_t value1;
 
   for (value1 = *(uint64_t *)(self + 0x20); value1 != 0; value1 = *(uint64_t *)(value1 + 0x20)) {
-    Scaleform_Render_Matrix2x4_float_Append((uint64_t)(m), (uint64_t)(*(int64_t *)
+    Scaleform_Render_Matrix2x4_float_Append(m, (uint64_t)(*(int64_t *)
                            (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-                           ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 &
+                           ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) - 0x38) / 0x38 &
                            0xffffffffU) * 8) + 0x10));
   }
-  return;
 }
 
 // @f4 0x1421cfd30  Scaleform/render/Render_TreeNode.cpp:41
@@ -5018,13 +4988,11 @@ extern void Scaleform_Render_StateBag_SetStateVoid(uint64_t, uint64_t, uint64_t)
 
 uint8_t Scaleform_Render_TreeNode_setThisAsMaskOwner(uint64_t self,layout::TreeNode_NodeData* thisData,TreeNode* node)
 {
-  layout::ContextImpl_EntryData* writableData;
-
-  writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(node), (uint64_t)(0x80));
+  layout::ContextImpl_EntryData* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(node), (uint64_t)(0x80));
   node->pParent = reinterpret_cast<Entry*>(self);
-  writableData->Flags = writableData->Flags | 0x20;
-  Scaleform_Render_StateBag_SetStateVoid((uint64_t)(reinterpret_cast<int64_t>(writableData) + 0x40), (uint64_t)(Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl), (uint64_t)(self));
-  thisData->Flags = thisData->Flags | 0x10;
+  writableData->Flags |= 0x20;
+  Scaleform_Render_StateBag_SetStateVoid((uint64_t)(reinterpret_cast<int64_t>(writableData) + 0x40), (uint64_t)(Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl), self);
+  thisData->Flags |= 0x10;
   return 1;
 }
 }   // namespace ns_Scaleform_Render_TreeNode_setThisAsMaskOwner

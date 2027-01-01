@@ -328,7 +328,6 @@ void Iterate_RightLeft(HeapBlockFreeHead*);
 void HeapBlockFreeHead_GetPredecessor(HeapBlockFreeHead* apNode)
 {
     Iterate_RightLeft(apNode);
-    return;
 }
 
 // @f4 0x141b1fa60  bscore/HeapBlocks.cpp:870
@@ -337,7 +336,6 @@ void Iterate_LeftRight();
 void HeapBlockFreeHead_GetSuccessor(void)
 {
     Iterate_LeftRight();
-    return;
 }
 
 // @f4 0x141b1fa70  bscore/HeapBlocks.cpp:478

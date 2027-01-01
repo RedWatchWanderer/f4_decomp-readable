@@ -22,9 +22,7 @@ namespace f4m_141b68b80 {
 // zlib 1.2.7 crc32.c: GF(2) matrix helpers for crc32_combine.
 static unsigned long gf2_matrix_times(unsigned long* mat, unsigned long vec)
 {
-    unsigned long sum;
-
-    sum = 0;
+    unsigned long sum = 0;
     while (vec) {
         if (vec & 1)
             sum ^= *mat;
@@ -49,9 +47,7 @@ namespace f4m_141b68bc0 {
 // src: zlib 1.2.7 crc32.c, gf2_matrix_times (GF(2) matrix times vector, for crc32_combine)
 unsigned long gf2_matrix_times(unsigned long* mat, unsigned long vec)
 {
-    unsigned long sum;
-
-    sum = 0;
+    unsigned long sum = 0;
     while (vec) {
         if (vec & 1)
             sum ^= *mat;
@@ -93,9 +89,7 @@ void zcfree(void* opaque, void* ptr)
 // src: zlib 1.2.7 zutil.c, zlibCompileFlags (type sizes packed two bits each)
 unsigned long zlibCompileFlags()
 {
-    unsigned long flags;
-
-    flags = 0;
+    unsigned long flags = 0;
     switch ((int)(sizeof(unsigned int))) {
     case 2: break;
     case 4: flags += 1; break;
@@ -1098,7 +1092,6 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens, unsigne
     unsigned root;
     unsigned curr;
     unsigned drop;
-    int left;
     unsigned used;
     unsigned huff;
     unsigned incr;
@@ -1139,7 +1132,7 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens, unsigne
         if (count[min] != 0) break;
     if (root < min) root = min;
 
-    left = 1;
+    int left = 1;
     for (len = 1; len <= MAXBITS; len++) {
         left <<= 1;
         left -= count[len];
@@ -1188,7 +1181,6 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens, unsigne
         return 1;
 
     for (;;) {
-
         here.bits = (unsigned char)(len - drop);
         if ((int)(work[sym]) < end) {
             here.op = (unsigned char)0;
@@ -1228,14 +1220,13 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens, unsigne
         }
 
         if (len > root && (huff & mask) != low) {
-
             if (drop == 0)
                 drop = root;
 
             next += min;
 
             curr = len - drop;
-            left = (int)(1 << curr);
+            left = 1 << curr;
             while (curr + drop < max) {
                 left -= count[curr + drop];
                 if (left <= 0) break;
@@ -2680,7 +2671,6 @@ void ZLIB_INTERNAL inflate_fast(z_streamp strm, unsigned start)
                                  257 + (end - out) : 257 - (out - end));
     state->hold = hold;
     state->bits = bits;
-    return;
 }
 
 #endif
@@ -2885,12 +2875,10 @@ extern "C" __declspec(dllimport) int __cdecl tolower(int);
 extern char HashFileExtensionStrings[6][10];
 void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* apExtension, BSHash& arHash)
 {
-    const unsigned char* p;
-    unsigned int icrc;
     unsigned int c;
     arHash.cFirst = (unsigned char)tolower(apString[0]);
     arHash.iCRC = 0;
-    icrc = 0;
+    unsigned int icrc = 0;
     if (!arHash.cFirst)
     {
         arHash.cLength = 0;
@@ -2898,29 +2886,29 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
         arHash.cLast = 0;
         return;
     }
-    p = apString + 1;
-    if (p[0] && p[1])
+    const unsigned char* cp = apString + 1;
+    if (cp[0] && cp[1])
     {
         unsigned int ilen = 3;
-        const unsigned char* cp2 = p + 2;
+        const unsigned char* cp2 = cp + 2;
         while (*cp2)
         {
-            c = tolower(*p);
+            c = tolower(*cp);
             icrc = c + (icrc << 6) + (icrc << 16) - icrc;
             ++ilen;
-            ++p;
+            ++cp;
             ++cp2;
         }
         arHash.cLength = (unsigned char)ilen;
         arHash.iCRC = icrc;
-        arHash.cLast2 = (unsigned char)tolower(p[0]);
-        arHash.cLast = (unsigned char)tolower(p[1]);
+        arHash.cLast2 = (unsigned char)tolower(cp[0]);
+        arHash.cLast = (unsigned char)tolower(cp[1]);
     }
     else
     {
-        if (p[0])
+        if (cp[0])
         {
-            arHash.cLast = (unsigned char)tolower(p[0]);
+            arHash.cLast = (unsigned char)tolower(cp[0]);
             arHash.cLength = 2;
         }
         else
@@ -2933,18 +2921,18 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
     if (apExtension)
     {
         char extA[16];
-        char* dest6 = extA;
-        p = apExtension;
+        char* cpe = extA;
+        cp = apExtension;
         icrc = 0;
-        while (*p)
+        while (*cp)
         {
-            c = tolower(*p);
-            *dest6 = (char)c;
-            ++dest6;
+            c = tolower(*cp);
+            *cpe = (char)c;
+            ++cpe;
             icrc = c + (icrc << 6) + (icrc << 16) - icrc;
-            ++p;
+            ++cp;
         }
-        *dest6 = 0;
+        *cpe = 0;
         arHash.iCRC += icrc;
         unsigned int code7 = *(unsigned int*)extA;
         for (unsigned int i = 0; i < 6; ++i)
@@ -2952,9 +2940,9 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
             unsigned int test3 = *(unsigned int*)HashFileExtensionStrings[i];
             if (test3 == code7)
             {
-                arHash.cFirst = arHash.cFirst + (unsigned char)((i << 5) & 0x80);
-                arHash.cLast = arHash.cLast + (unsigned char)((i << 6) & 0x80);
-                arHash.cLast2 = arHash.cLast2 + (unsigned char)((i << 7) & 0x80);
+                arHash.cFirst += (unsigned char)((i << 5) & 0x80);
+                arHash.cLast += (unsigned char)((i << 6) & 0x80);
+                arHash.cLast2 += (unsigned char)((i << 7) & 0x80);
                 break;
             }
         }
@@ -3057,13 +3045,13 @@ uint64_t BSsprintf_char_uint64(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t,
 
 void BSHash_MakeHashString(BSHash* self, uint64_t apString)
 {
-    if (!(apString == 0)) {
-        const uint8_t value101 = self->cLast;
-        const uint32_t value141 = self->iCRC;
+    if (apString != 0) {
+        const uint8_t last = self->cLast;
+        const uint32_t crc = self->iCRC;
         const uint8_t value171 = self->cLast2;
-        const uint8_t value221 = self->cLength;
+        const uint8_t length = self->cLength;
         const uint8_t value271 = self->cFirst;
-        BSsprintf_char_uint64(apString, 0x20, reinterpret_cast<uintptr_t>("%c%02X%c%c%08X"), static_cast<uint32_t>(value271), static_cast<uint32_t>(value221), static_cast<uint32_t>(value171), static_cast<uint32_t>(value101), value141);
+        BSsprintf_char_uint64(apString, 0x20, reinterpret_cast<uintptr_t>("%c%02X%c%c%08X"), static_cast<uint32_t>(value271), static_cast<uint32_t>(length), static_cast<uint32_t>(value171), static_cast<uint32_t>(last), crc);
     }
 }
 

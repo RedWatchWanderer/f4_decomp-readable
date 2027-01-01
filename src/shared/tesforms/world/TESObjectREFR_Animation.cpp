@@ -114,7 +114,7 @@ unsigned char TESObjectREFR_PopulateGraphProjectsToLoad(TESObjectREFR* apThis, u
 	if (ap3D)
 	{
 	unsigned char animationGraphPath = TESObjectREFR_GetAnimationGraphPath(apThis, ap3D, &strpath);
-	if ((unsigned char)animationGraphPath)
+	if (animationGraphPath)
 	{
 	BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(arProjectFilenameA, &strpath);
 	return 1;
@@ -140,7 +140,6 @@ struct BSAnimationUpdateData
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -307,7 +306,7 @@ unsigned char TESObjectREFR_GetHasMandatoryAnimUpdate();
 BSAnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(BSAnimationUpdateData& arUpdateData)
 {
 	unsigned char hasMandatoryAnimUpdate = TESObjectREFR_GetHasMandatoryAnimUpdate();
-	arUpdateData.bForceUpdate = (unsigned char)hasMandatoryAnimUpdate;
+	arUpdateData.bForceUpdate = hasMandatoryAnimUpdate;
 	ModifyAnimationUpdateData(&arUpdateData);
 	return &arUpdateData;
 }
@@ -995,12 +994,6 @@ bool TESObjectREFR_PopulateGraphNodesToTarget(char* thisSubobject, NodeArray* ar
 
 // @f4 0x1404310f0  shared/tesforms/world/TESObjectREFR_Animation.cpp:760
 namespace ns_TESObjectREFR_ConstructAnimationGraph {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
 struct BShkbAnimationGraph
 {
     virtual ~BShkbAnimationGraph() throw();
@@ -1011,9 +1004,7 @@ BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, void* source, int ar
 
 bool TESObjectREFR_ConstructAnimationGraph(char* self, BShkbAnimationGraph** aspAnimGraph)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x3d0, 0x10, true);
     BShkbAnimationGraph* obj = memory ? BShkbAnimationGraph_ctor(memory, self - 0x48, 0) : 0;
     BShkbAnimationGraph* old = *aspAnimGraph;
     if (obj != old)
@@ -1039,45 +1030,25 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007(uint64_t, uin
 void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(uint64_t, uint64_t);
 
 void TESObjectREFR_PostChangeAnimationManager(int64_t self,layout::BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr,layout::BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
-
 {
-
-  uint64_t value1;
-
+  uint64_t synchronizedAnimationManager;
   uint64_t handle;
-
   int64_t lStackX_10;
 
   if (arspNewAnimGraphMgr->pPtr == 0) {
-
-    BGSFootIkRaycastInterfaceDB_ReleaseFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(arspOldAnimGraphMgr));
-
-    value1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-
-    handle = TESObjectREFR_GetHandle((uint64_t)(self + -0x48),(uint64_t)(&lStackX_10));
-
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference((uint64_t)(value1),(uint64_t)(handle));
-
+    BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB,(uint64_t)(arspOldAnimGraphMgr));
+    synchronizedAnimationManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+    handle = TESObjectREFR_GetHandle((uint64_t)(self - 0x48),(uint64_t)(&lStackX_10));
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(synchronizedAnimationManager,handle);
     if (arspOldAnimGraphMgr->pPtr != 0) {
-
-      lStackX_10 = self + -0x48;
-
+      lStackX_10 = self - 0x48;
       BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007((uint64_t)(arspOldAnimGraphMgr->pPtr),(uint64_t)(&lStackX_10));
-
       return;
-
     }
-
   }
-
   else {
-
-    BGSFootIkRaycastInterfaceDB_RegisterFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(self + -0x48));
-
+    BGSFootIkRaycastInterfaceDB_RegisterFootIKData(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB,(uint64_t)(self - 0x48));
   }
-
-  return;
-
 }
 }   // namespace ns_TESObjectREFR_PostChangeAnimationManager
 
@@ -1335,39 +1306,22 @@ bool TESObjectREFR::ShouldSaveAnimationOnUnloading()
 void GetAnimationSaveDetails(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint8_t TESObjectREFR_ShouldSaveAnimationOnSaving(TESObjectREFR* self)
-
 {
-
   char acStackX_10 [8];
-
   char acStackX_18 [8];
-
   char acStackX_20 [8];
-
   acStackX_10[0] = '\0';
-
   acStackX_18[0] = '\0';
-
   acStackX_20[0] = '\0';
-
   GetAnimationSaveDetails((uint64_t)(self),(uint64_t)(acStackX_10),(uint64_t)(acStackX_18),(uint64_t)(acStackX_20));
-
   if (((acStackX_10[0] == '\0') ||
-
-      ((acStackX_18[0] != '\0' &&
-
-       ((self->pParentCell == 0 ||
-
-        (static_cast<char>(self->pParentCell->cCellState) != '\b')))))) && (acStackX_20[0] == '\0'))
-
+      (acStackX_18[0] != '\0' &&
+       (self->pParentCell == 0 ||
+        (static_cast<char>(self->pParentCell->cCellState) != '\b')))) && (acStackX_20[0] == '\0'))
   {
-
     return static_cast<uint8_t>(0);
-
   }
-
   return static_cast<uint8_t>(1);
-
 }
 
 // @f4 0x1404315c0  shared/tesforms/world/TESObjectREFR_Animation.cpp:955
@@ -1704,10 +1658,8 @@ typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(lambda_12e39f4b* self,int64_t *apBone)
 
 {
-
   if ((*apBone != 0) && (*apBone != reinterpret_cast<int64_t>(self->spchild->m_pObject))) {
-
-    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self->arNodeToTest + 0x1f8)))((uint64_t)(self->arNodeToTest), (uint64_t)(*(uint32_t *)self->ichild))
+    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self->arNodeToTest + 0x1f8)))((uint64_t)(self->arNodeToTest), (uint64_t)(*self->ichild))
 
     ;
 
@@ -1718,11 +1670,9 @@ uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(lambda_12e39f4b* 
     *(uint8_t *)self->bwarn = 1;
 
     return 0;
-
   }
 
   return 1;
-
 }
 }   // namespace ns_TESObjectREFR_Animation_lambda_12e39f4b_operator_call
 
@@ -1751,7 +1701,7 @@ extern "C" uint32_t TESObjectREFR_Animation_lambda_d895dbed_operator_call(lambda
     visitor.bIsInactive = 1;
     BShkbAnimationGraph_VisitGraph(arhkbAnimationGraph, &visitor);
     uint8_t* p = reinterpret_cast<uint8_t*>(self->bisInactive);
-    *p = *p & visitor.bIsInactive;
+    *p &= visitor.bIsInactive;
     uint32_t result = *reinterpret_cast<uint8_t*>(self->bisInactive) != 0 ? 1U : 0U;
     BSAnimGraphVisit_BShkbVisitor_dtor(&visitor);
     return result;
@@ -2351,9 +2301,7 @@ struct Object7
 int BSTArray_NiAVObject_ptr::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_12e39f4b(Object3* functor)
 {
     int ret_p2;
-    int value3;
     Object2* cur;
-    void* value5;
     void* value;
     if (this->iSize == 0)
     {
@@ -2374,7 +2322,6 @@ int BSTArray_NiAVObject_ptr::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_l
     }
     if (value != value2)
     {
-        value3 = this->iSize;
         cur = (Object2*)value;
         do
         {
@@ -2389,7 +2336,6 @@ int BSTArray_NiAVObject_ptr::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_l
     L_54: ;
     functor->arNodeToTest->DetachChildAt(functor->ichild->m0);
     functor->arNodeToTest->AttachChild(functor->spchild->m_pObject, 0);
-    value5 = functor->bwarn;
     (&functor->bwarn->m0)[0] = 1;
     ret_p2 = 0;
     exit_p2:
@@ -2449,7 +2395,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_d895dbed(BSAnimationGr
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2473,12 +2419,12 @@ bool UpdateAnimationBIPObjectVisitor_operator_call(void* dest, uint32_t* index, 
 
 void BipedAnim::ForEachBipedObject(void* visitor)
 {
-    bool ok = true;
+    bool bcontinue = true;
     for (uint32_t i = 0; i < 0x2c; ++i) {
-        if (!ok)
+        if (!bcontinue)
             break;
         uint32_t index = i;
-        ok = UpdateAnimationBIPObjectVisitor_operator_call(visitor, &index, &object[i]);
+        bcontinue = UpdateAnimationBIPObjectVisitor_operator_call(visitor, &index, &object[i]);
     }
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor
@@ -2713,19 +2659,18 @@ public:
 
 uint8_t LoadBipedObjectsFunctor_operator_call(LoadBipedObjectsFunctor* arg1, uint64_t arg2, layout::BIPOBJECT* arObjectToLoad)
 {
-    uint64_t outputValue1;
-    WeaponAnimationGraphManagerHolder* value91 = arObjectToLoad->spObjectGraphManager.pPtr;
-    outputValue1 = 0;
-    if (!(value91 == 0)) {
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value91);
-        reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
+    WeaponAnimationGraphManagerHolder* objectGraphManager = arObjectToLoad->spObjectGraphManager.pPtr;
+    uint64_t outputValue1 = 0;
+    if (objectGraphManager != 0) {
+        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(objectGraphManager);
+        reinterpret_cast<IAnimationGraphManagerHolder*>(objectGraphManager)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
-    AnimationStreamLoadGame* value381 = arg1->rLoadGameStream;
-    const uint64_t callResult461 = IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(value381), reinterpret_cast<uintptr_t>(&outputValue1));
+    AnimationStreamLoadGame* loadGameStream = arg1->rLoadGameStream;
+    const uint64_t callResult461 = IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(loadGameStream), reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value511 = outputValue1;
-    if (!(value511 == 0)) {
-        const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu)));
-        if (!((atomicValue641 - 1) != 0)) {
+    if (value511 != 0) {
+        const uint32_t atomicValue641 = reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu));
+        if ((atomicValue641 - 1) == 0) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value511);
             delete reinterpret_cast<BSAnimationGraphManager*>(value511);
         }
@@ -2755,19 +2700,18 @@ public:
 
 uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uint64_t arg2, layout::BIPOBJECT* arObjectToSave)
 {
-    uint64_t outputValue1;
-    WeaponAnimationGraphManagerHolder* value91 = arObjectToSave->spObjectGraphManager.pPtr;
-    outputValue1 = 0;
-    if (!(value91 == 0)) {
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value91);
-        reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
+    WeaponAnimationGraphManagerHolder* objectGraphManager = arObjectToSave->spObjectGraphManager.pPtr;
+    uint64_t outputValue1 = 0;
+    if (objectGraphManager != 0) {
+        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(objectGraphManager);
+        reinterpret_cast<IAnimationGraphManagerHolder*>(objectGraphManager)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
-    AnimationStreamSaveGame* value381 = arg1->rSaveGameStream;
-    const uint64_t callResult491 = IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(value381), reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    AnimationStreamSaveGame* saveGameStream = arg1->rSaveGameStream;
+    const uint64_t callResult491 = IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(saveGameStream), reinterpret_cast<uintptr_t>(&outputValue1), 1);
     const uint64_t value541 = outputValue1;
-    if (!(value541 == 0)) {
-        const uint32_t atomicValue671 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu)));
-        if (!((atomicValue671 - 1) != 0)) {
+    if (value541 != 0) {
+        const uint32_t atomicValue671 = reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu));
+        if ((atomicValue671 - 1) == 0) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value541);
             delete reinterpret_cast<BSAnimationGraphManager*>(value541);
         }
@@ -2778,13 +2722,7 @@ uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uin
 
 // @f4 0x1404332d0
 namespace ns_AnimationStreamLoadGame_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void AnimationStreamLoadGame_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2792,9 +2730,7 @@ void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamLoadGame_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2802,13 +2738,7 @@ void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140433330
 namespace ns_AnimationStreamSaveGame_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void AnimationStreamSaveGame_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2816,9 +2746,7 @@ void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamSaveGame_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2827,13 +2755,8 @@ void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x140433390
 namespace ns_BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor {
 struct BShkbVisitor;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* visitor, uint32_t deletionFlags)
 {
@@ -2841,11 +2764,7 @@ BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* v
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, visitor, false);
+        MemoryManager::Instance().Deallocate(visitor, false);
     }
     return visitor;
 }
@@ -2853,13 +2772,7 @@ BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* v
 
 // @f4 0x1404333f0
 namespace ns_IAnimationStreamRead_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IAnimationStreamRead_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2868,12 +2781,7 @@ void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2881,13 +2789,7 @@ void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint3
 }   // namespace ns_IAnimationStreamRead_scalar_deleting_dtor
 
 // @f4 0x140433440
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IAnimationStreamWrite_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2896,12 +2798,7 @@ void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2910,13 +2807,8 @@ void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint
 // @f4 0x140433490
 namespace ns_InactiveGraphCheckVisitor_scalar_deleting_dtor {
 struct BShkbVisitor;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_dtor(BShkbVisitor* visitor, uint32_t deletionFlags)
 {
@@ -2924,11 +2816,7 @@ BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_dtor(BShkbVisitor* visit
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, visitor, false);
+        MemoryManager::Instance().Deallocate(visitor, false);
     }
     return visitor;
 }

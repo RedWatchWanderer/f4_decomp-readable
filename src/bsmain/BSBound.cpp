@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "types/NiStream.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cd76e0  bsmain/BSBound.cpp:39
 namespace ns_BSBound_CreateClone {
@@ -100,7 +101,6 @@ void NiExtraData_LinkObject();
 void BSBound_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cd7790  bsmain/BSBound.cpp:87
@@ -143,25 +143,24 @@ void* BSBound_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
-    void* value5;
-    if (result2 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+    void* pb;
+    if (memory != 0)
     {
-        void* result3 = BSBound_ctor(result2);
-        value5 = result3;
+        pb = BSBound_ctor(memory);
     }
     else
     {
-        value5 = 0;
+        pb = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
-    return value5;
+    NiExtraData_SetName(pb, BSFixedString_QEmptyString_empty);
+    return pb;
 }
 }   // namespace ns_BSBound_CreateObject
 
@@ -232,7 +231,6 @@ void BSBound_CreateObject();
 void CreateNS_BSBound_Create(void)
 {
     BSBound_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSBound_Create
 
@@ -281,10 +279,6 @@ BSBound* BSBound_ctor(BSBound* self)
 
 // @f4 0x141cd7a40
 namespace ns_BSBound_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_dtor(void*, int);
 
 void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -292,11 +286,7 @@ void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

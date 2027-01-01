@@ -61,10 +61,10 @@ ScatterTableEntry* ScatterTableHeader::GetFreeEntry(ScatterTableEntry* apTable)
     ScatterTableEntry* presult = 0;
     if (uiFree)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             ScatterTableEntry* pentry = &apTable[uiLastFree];
             if (!pentry->next)
                 presult = pentry;
@@ -90,9 +90,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_VirtualMachine(HashTable
     BSTScatterTableEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -118,9 +118,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_AttachedScript(HashTable
     BSTScatterTableEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -145,11 +145,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(HashTable* table, Has
     HashEntry* presult = 0;
     if (freeCount)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = apTable + index;
@@ -399,7 +399,6 @@ void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop();
 void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Pop(void)
 {
     BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop();
-    return;
 }
 
 // @f4 0x142767ff0  bscore/bstlocklessqueue.h:354
@@ -517,7 +516,6 @@ void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush();
 void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Push(void)
 {
     BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Push
 
@@ -815,7 +813,7 @@ void* Stack::QOwningTasklet() { return pOwningTasklet; }
 // @f4 0x142768490  bssystem/bstpointerandflags.h:46
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t BSTPointerAndFlags_QPtr(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffe;
+    return fields[0] & 0xfffffffffffffffe;
 }
 
 // @f4 0x1427684a0  bscore/bstsmallsharedarray.h:228
@@ -4201,11 +4199,11 @@ struct SuspendedStack {
 extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush(BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128* self, SuspendedStack* aMessage)
 {
     void* rcx = static_cast<uint8_t*>(self->pLLQueue) + 0x1200;
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(rcx);
-    void* rdx = rax;
-    bool bresult = (rax != nullptr);
+    void* pmessage = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(rcx);
+    void* rdx = pmessage;
+    bool bresult = (pmessage != nullptr);
     if (bresult) {
-        if (rax != nullptr) {
+        if (pmessage != nullptr) {
             Stack* a = aMessage->pStack;
             *reinterpret_cast<Stack**>(rdx) = a;
             Stack* a2 = aMessage->pStack;

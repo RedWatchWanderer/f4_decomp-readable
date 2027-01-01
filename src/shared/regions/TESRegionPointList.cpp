@@ -83,24 +83,6 @@ S* TESRegionPointList_ctor(S* self, uint8_t abOwnsPointMemory)
 
 // @f4 0x140297040  shared/regions/TESRegionPointList.cpp:63
 namespace ns_TESRegionPointList_dtor {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);  // one-time singleton setup
-	void Deallocate(void* a_block, bool a_aligned);
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern int32_t MemoryManager_Instance_uiinitFence;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // src: reasoned - tears down the owner: clears it, frees the buffer at +0x10, then finishes the base teardown.
 struct TESRegionPointList
 {
@@ -118,7 +100,7 @@ void TESRegionPointList::TESRegionPointList_dtor()
 	TESRegionPointList_Clear();
 	void* block = pLastScaleResult;
 	if (block)
-		MemoryManager::GetSingleton().Deallocate(block, false);
+		MemoryManager::Instance().Deallocate(block, false);
 	BSSimpleList_TESRegionPoint_dtor();
 }
 }   // namespace ns_TESRegionPointList_dtor
@@ -163,10 +145,6 @@ BSSimpleList<TESRegionPoint*>*next=m_pkNext;if(next||m_item){BSSimpleList<TESReg
 // @f4 0x1402977f0  shared/regions/TESRegionPointList.cpp:336
 namespace ns_TESRegionPointList_Clear {
 extern "C" void BSSimpleList_TESRegionPoint_RemoveAll(void* self, void* a, void* b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct TESRegionPointList {
     void* m_item;
@@ -195,19 +173,13 @@ extern "C" void TESRegionPointList_Clear(TESRegionPointList* self)
                 self->m_item = rax2;
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8) = nullptr;
                 BSSimpleList_TESRegionPoint_RemoveAll(rdi, nullptr, nullptr);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+                MemoryManager::Instance().Deallocate(rdi, false);
             } else {
                 self->m_item = nullptr;
             }
             --self->iCount;
             if (pdelete != nullptr && self->bOwnsPointMemory != 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pdelete, false);
+                MemoryManager::Instance().Deallocate(pdelete, false);
             }
         } while (self->iCount > 0);
     }
@@ -257,9 +229,9 @@ struct TESRegionPointList {
 
 float TESRegionPointList::GetMinX()
 {
-    float m = FLT_MAX;
+    float fCurMinX = FLT_MAX;
     float b = Minimums_y;
-    if (!(b >= m))
+    if (!(b >= fCurMinX))
         return b;
     TESRegionPointList* pcurrent = this;
     while (pcurrent) {
@@ -267,11 +239,11 @@ float TESRegionPointList::GetMinX()
         if (!n)
             break;
         float v = n->Point_x;
-        if (!(v >= m))
-            m = v;
+        if (!(v >= fCurMinX))
+            fCurMinX = v;
         pcurrent = pcurrent->m_pkNext;
     }
-    return m;
+    return fCurMinX;
 }
 }   // namespace ns_TESRegionPointList_GetMinX
 
@@ -280,19 +252,19 @@ namespace ns_TESRegionPointList_GetMaxX {
 // src: reasoned cached maximum over an optional chain of scalar entries.
 float GetMaximumLinkedScalar(const void *owner) {
   const uint8_t *pcurrent = static_cast<const uint8_t *>(owner);
-  float maximum = -FLT_MAX;
+  float fCurMaxX = -FLT_MAX;
   float cached = *reinterpret_cast<const float *>(pcurrent + 0x24);
-  if (cached > maximum)
+  if (cached > fCurMaxX)
     return cached;
   while (pcurrent) {
     const float *value = *reinterpret_cast<const float *const *>(pcurrent);
     if (!value)
       break;
-    if (*value > maximum)
-      maximum = *value;
+    if (*value > fCurMaxX)
+      fCurMaxX = *value;
     pcurrent = *reinterpret_cast<const uint8_t *const *>(pcurrent + 8);
   }
-  return maximum;
+  return fCurMaxX;
 }
 }   // namespace ns_TESRegionPointList_GetMaxX
 
@@ -314,9 +286,9 @@ struct TESRegionPointList {
 
 float TESRegionPointList::GetMinY()
 {
-    float m = FLT_MAX;
+    float fCurMinY = FLT_MAX;
     float b = bound;
-    if (!(b >= m))
+    if (!(b >= fCurMinY))
         return b;
     TESRegionPointList* pcurrent = this;
     while (pcurrent) {
@@ -324,11 +296,11 @@ float TESRegionPointList::GetMinY()
         if (!n)
             break;
         float v = n->y;
-        if (!(v >= m))
-            m = v;
+        if (!(v >= fCurMinY))
+            fCurMinY = v;
         pcurrent = pcurrent->next;
     }
-    return m;
+    return fCurMinY;
 }
 }   // namespace ns_TESRegionPointList_GetMinY
 
@@ -352,9 +324,9 @@ struct TESRegionPointList
 
 float TESRegionPointList::GetMaxY()
 {
-    float best = -FLT_MAX;
+    float fCurMaxY = -FLT_MAX;
     float value = unknown028;
-    if (value > best)
+    if (value > fCurMaxY)
         return value;
     TESRegionPointList* pcurrent = this;
     do
@@ -363,20 +335,17 @@ float TESRegionPointList::GetMaxY()
         if (!node)
             break;
         float item = node->Point_y;
-        if (item > best)
-            best = item;
+        if (item > fCurMaxY)
+            fCurMaxY = item;
         pcurrent = pcurrent->unknown008;
     } while (pcurrent);
-    return best;
+    return fCurMaxY;
 }
 }   // namespace ns_TESRegionPointList_GetMaxY
 
 // @f4 0x140297f70  shared/regions/TESRegionPointList.cpp:650
 namespace ns_TESRegionPointList_Copy {
 // TESRegionPointList::Copy  // src: PDB 1.10.155
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 struct TESRegionPoint;
 
@@ -396,18 +365,13 @@ struct TESRegionPointList
 
 TESRegionPoint* TESRegionPoint_Copy(TESRegionPoint* apPoint, void* apUnused);
 char TESRegionPointList_Add(TESRegionPointList* apList, TESRegionPoint* apPoint, float afMaxDelta);
-void* MemoryManager_Allocate(void* apBuffer, int aSize, int aAlign, bool aZero);
-void MemoryManager_Deallocate(void* apBuffer, void* apPtr, bool aZero);
-void MemoryManager_UpdateInitState(void* apBuffer, void* apFence);
 
 TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* apCopyInto)
 {
     TESRegionPointList* destination = apCopyInto;
     if (apCopyInto == nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        TESRegionPointList* allocated = (TESRegionPointList*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+        TESRegionPointList* allocated = (TESRegionPointList*)MemoryManager::Instance().Allocate(0x38, 0, false);
         if (allocated != nullptr)
         {
             destination = allocated;
@@ -435,9 +399,7 @@ TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* apCopyInto)
             TESRegionPoint* ppointCopy = TESRegionPoint_Copy(pcurrent->m_item, nullptr);
             if (!TESRegionPointList_Add(destination, ppointCopy, 0.0f))
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ppointCopy, false);
+                MemoryManager::Instance().Deallocate(ppointCopy, false);
             }
         }
         else
@@ -794,11 +756,6 @@ void* TESRegionPointList_ScaleResult_ctor(void* apThis)
 
 // @f4 0x140298c60  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESRegionPoint_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESRegionPoint_dtor(ListNode* list)
 {
@@ -808,9 +765,7 @@ void BSSimpleList_TESRegionPoint_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionPoint_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -820,10 +775,6 @@ void BSSimpleList_TESRegionPoint_dtor(ListNode* list)
 
 // @f4 0x140298d00
 namespace ns_BSSimpleList_TESRegionPoint_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_TESRegionPoint_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -838,10 +789,7 @@ Cls* Cls::BSSimpleList_TESRegionPoint_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESRegionPoint_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -849,12 +797,6 @@ Cls* Cls::BSSimpleList_TESRegionPoint_scalar_deleting_dtor(int flags)
 
 // @f4 0x140298d60  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESRegionPoint_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -871,10 +813,7 @@ void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** item, Valu
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -967,11 +906,6 @@ void BSSimpleList_TESRegionPoint_Remove(BSSimpleList_TESRegionPoint_ptr* list, v
 
 // @f4 0x140298fc0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESRegionPoint_RemoveAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSSimpleList_TESRegionPoint_ptr
 {
     void* m_item;
@@ -996,9 +930,7 @@ void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList_TESRegionPoint_ptr* head
             if (node)
             {
                 BSSimpleList_TESRegionPoint_RemoveAll(node, 0, 0);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+                MemoryManager::Instance().Deallocate(node, false);
             }
         }
         head->m_pkNext = pkSave;
@@ -1027,11 +959,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_TESRegionPoint_ptr* node, void* context);
 
 void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList_TESRegionPoint_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -1049,9 +976,7 @@ void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback apDeall
         else
         {
             BSSimpleList_TESRegionPoint_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else

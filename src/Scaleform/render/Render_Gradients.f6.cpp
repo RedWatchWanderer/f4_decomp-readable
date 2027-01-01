@@ -491,7 +491,7 @@ bool GradientImage::Decode(ImageData* pdest, CopyScanlineFunc copyScanline, void
                 {
                     y = j - center + 0.5f;
                     x = i - center + 0.5f;
-                    ratio = (int)floorf((float)sqrt(x * x + y * y) * 256 / radius + 0.5f);
+                    ratio = (int)floorf(sqrt(x * x + y * y) * 256 / radius + 0.5f);
                     if (ratio > 255) ratio = 255;
                     ramp.WriteRGBA(ratio, src + i*4);
                 }

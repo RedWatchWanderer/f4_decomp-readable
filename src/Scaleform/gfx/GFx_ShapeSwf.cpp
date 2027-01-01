@@ -25,18 +25,15 @@ extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t
 void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
 {
   int64_t value1;
-  int64_t value2;
-  int64_t value3;
 
-  value2 = 4;
-  value3 = 0x1505;
+  int64_t value2 = 4;
+  int64_t value3 = 0x1505;
   do {
-    value1 = value2 + -1;
-    value2 = value2 + -1;
+    value1 = value2 - 1;
+    --value2;
     value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + key);
   } while (value2 != 0);
-  Scaleform_HashSetBase_add_uint_HashsetCachedEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(key), (uint64_t)(value3));
-  return;
+  Scaleform_HashSetBase_add_uint_HashsetCachedEntry(self, self, (uint64_t)(key), (uint64_t)(value3));
 }
 
 // @f4 0x1423186d0  Scaleform/kernel/sf_hash.h:283
@@ -74,11 +71,11 @@ uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
 uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, FillStyleType* source)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         const uint32_t value211 = source->Color;
         *reinterpret_cast<uint32_t*>(p) = value211;
         layout::Render_ComplexFill* value251 = source->pFill.pObject;
-        if (!(value251 == 0)) {
+        if (value251 != 0) {
             Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(value251));
         }
         layout::Render_ComplexFill* value391 = source->pFill.pObject;
@@ -276,14 +273,13 @@ struct Vol142318bc0_8_uint32_t
 
 uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* self, uint8_t* o)
 {
-    uint8_t t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol142318bc0_8_uint32_t*)(self))->f = 1;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ShapeDataBase_vftable;
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(o + 0x10);
-    t0 = *(uint8_t*)(o + 0x18);
+    uint8_t t0 = *(o + 0x18);
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
-    ((Scaleform::GFx::ConstShapeWithStyles*)self)->Flags = (uint8_t)t0;
+    ((Scaleform::GFx::ConstShapeWithStyles*)self)->Flags = t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ConstShapeWithStyles_vftable;
     ((uint64_t*)(self + 0x30))[0] = (uint64_t)0;
     *(uint64_t*)(self + 0x38) = (uint64_t)0;
@@ -686,7 +682,6 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
 void Scaleform_Array_dtor_StrokeStyleType(void)
 {
     Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
-    return;
 }
 
 // @f4 0x142319760
@@ -695,7 +690,6 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_259();
 void Scaleform_ArrayBase_dtor_FillStyleType_259(void)
 {
     Scaleform_ArrayDataBase_dtor_FillStyleType_259();
-    return;
 }
 
 // @f4 0x142319770
@@ -704,7 +698,6 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
 void Scaleform_ArrayBase_dtor_StrokeStyleType(void)
 {
     Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
-    return;
 }
 
 // @f4 0x142319780
@@ -713,7 +706,6 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_259();
 void Scaleform_ArrayData_dtor_FillStyleType_259(void)
 {
     Scaleform_ArrayDataBase_dtor_FillStyleType_259();
-    return;
 }
 
 // @f4 0x142319790
@@ -722,7 +714,6 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
 void Scaleform_ArrayData_dtor_StrokeStyleType_259(void)
 {
     Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
-    return;
 }
 
 // @f4 0x1423197a0  Scaleform/kernel/sf_array.h:94
@@ -943,9 +934,9 @@ extern unsigned char Scaleform_GFx_Resource_vftable[];
 uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(ShapeBaseCharacterDef* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_ShapeBaseCharacterDef_vftable);
-    layout::Render_ShapeMeshProvider* value191 = self->pShapeMeshProvider.pObject;
-    if (!(value191 == 0)) {
-        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(value191) + 16)->Release();
+    layout::Render_ShapeMeshProvider* shapeMeshProvider = self->pShapeMeshProvider.pObject;
+    if (shapeMeshProvider != 0) {
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(shapeMeshProvider) + 16)->Release();
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
@@ -1193,10 +1184,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
-    uint32_t outputValue1;
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
-    outputValue1 = 0x103;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
+    uint32_t outputValue1 = 0x103;
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_259_Alloc
@@ -1246,16 +1236,13 @@ uint64_t Scaleform_Render_ShapeMeshProvider_ctor(uint8_t *, uint8_t *, uint8_t *
 uint8_t * Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles(uint8_t *self,uint8_t *a1, uint8_t *resourceBinding)
 {
     struct { uint8_t *v; } w_v1;
-    uint8_t *this_00;
-    uint64_t v2;
-    uint32_t home_8;
 
     w_v1.v = (uint8_t *)(*(::Scaleform::GFx::ShapeDataBase **)(self + 0x28))->Clone();
     (*(void (**)(uint8_t *, uint8_t *))(*(int64_t *)w_v1.v + 0x88))(w_v1.v,resourceBinding);
-    home_8 = 2;
-    this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint8_t *, uint64_t, uint32_t *))(*Scaleform_Memory_pGlobalHeap + 0x70))(Scaleform_Memory_pGlobalHeap,self,0x90,&home_8);
-    v2 = 0;
-    *(uint64_t *)a1 = (this_00 != (uint8_t *)0x0 ? Scaleform_Render_ShapeMeshProvider_ctor(this_00,w_v1.v,(uint8_t *)0x0) : v2);
+    uint32_t home_8 = 2;
+    uint8_t *this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint8_t *, uint64_t, uint32_t *))(*Scaleform_Memory_pGlobalHeap + 0x70))(Scaleform_Memory_pGlobalHeap,self,0x90,&home_8);
+    uint64_t v2 = 0;
+    *(uint64_t *)a1 = (this_00 != nullptr ? Scaleform_Render_ShapeMeshProvider_ctor(this_00,w_v1.v,(uint8_t *)0x0) : v2);
     ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
     return a1;
 }
@@ -1366,8 +1353,7 @@ extern unsigned char Scaleform_GFx_ConstShapeNoStyles_vftable[];
 
 ShapeDataBase* ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_Clone()
 {
-    int tmp;
-    tmp = 0x47;
+    int tmp = 0x47;
     ShapeDataBase* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x20, &tmp);
     if (0 != result)
     {
@@ -1409,11 +1395,10 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t self)
 {
-    uint32_t outputValue1;
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
-    outputValue1 = 0x47;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->AllocAutoHeap(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
-    if (!(callResult1 == 0)) {
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
+    uint32_t outputValue1 = 0x47;
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->AllocAutoHeap(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
+    if (callResult1 != 0) {
         const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, self);
         return callResult2;
     }
@@ -1439,7 +1424,6 @@ void Scaleform_GFx_StrokeStyleSwfReader_ConvertSwfLineStyles();
 void Scaleform_GFx_ConvertSwfLineStyles(void)
 {
     Scaleform_GFx_StrokeStyleSwfReader_ConvertSwfLineStyles();
-    return;
 }
 
 // @f4 0x14231a370  Scaleform/gfx/GFx_ShapeSwf.cpp:302
@@ -1788,11 +1772,9 @@ struct ComplexFill
 
 unsigned char FillStyleSwfReader::HasTextureFill()
 {
-	ComplexFill* v0 = FillStyle->pFill;
-	FillStyleType* v1 = FillStyle;
-	if (v0)
+	if (FillStyle->pFill)
 	{
-	if (v0->pImage || v0->BindIndex != 0xffffffff)
+	if (FillStyle->pFill->pImage || FillStyle->pFill->BindIndex != 0xffffffff)
 	{
 	return 1;
 	}
@@ -1830,7 +1812,6 @@ struct ComplexFill
 unsigned char StrokeStyleSwfReader::HasTextureFill()
 {
 	ComplexFill* p182 = StrokeStyle->pFill;
-	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
 	if (p182->pImage || p182->BindIndex != 0xffffffff)
@@ -1929,7 +1910,6 @@ struct ComplexFill
 unsigned char StrokeStyleSwfReader::NeedsResolving()
 {
 	ComplexFill* p182 = StrokeStyle->pFill;
-	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
 	if (p182->BindIndex != 0xffffffff)
@@ -2018,9 +1998,9 @@ unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Lo
 	reader.StrokeStyles_Data_Data = 0;
 	reader.StrokeStyles_Data_Size = 0;
 	reader.StrokeStyles_Data_Policy = 0;
-	reader.pAllocator = (unsigned __int64)u302;
-	unsigned char read = Scaleform_GFx_ShapeSwfReader_Read(&reader, p, tagType, lenInBytes, (unsigned char)((unsigned char)withStyle));
-	unsigned int v2 = (unsigned char)read;
+	reader.pAllocator = u302;
+	unsigned char read = Scaleform_GFx_ShapeSwfReader_Read(&reader, p, tagType, lenInBytes, (unsigned char)withStyle);
+	unsigned int v2 = read;
 	Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(&reader.StrokeStyles_Data_Data);
 	Scaleform_ArrayDataBase_dtor_FillStyleType_259(&reader.FillStyles_Data_Data);
 	return (unsigned char)v2;
@@ -4293,14 +4273,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -4370,7 +4348,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 // FixedSizeHash<unsigned int>::operator() was folded into FixedSizeHash<ShapeMeshProvider*>::operator() (0x1421f55a0).
@@ -4417,7 +4394,7 @@ void HashSetUInt::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

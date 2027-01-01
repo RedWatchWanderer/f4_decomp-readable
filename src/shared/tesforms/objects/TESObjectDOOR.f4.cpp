@@ -2552,7 +2552,7 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
         float scale = apRequester ? apRequester->GetScale() : 1.0f;
         NiTimeController* controller = ((NiObjectNET*)arsp3d.getPtr())->GetController(&BSPlayerDistanceCheckController_ms_RTTI);
 
-        if ((*(uint8_t*)((uint8_t*)this + 0x130) & 2) != 0 &&
+        if ((*((uint8_t*)this + 0x130) & 2) != 0 &&
             (!apRequester || !apRequester->GetFlagBit23()))
         {
             if (!controller)
@@ -2980,18 +2980,6 @@ struct BSAutoWriteLock
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
@@ -3018,7 +3006,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = GetMemoryManager().Allocate(0x20, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);

@@ -376,7 +376,7 @@ Snapshot* Scaleform_Render_ContextImpl_Snapshot_ctor(Snapshot* apArg1, void* pco
     Object5* sub4 = (Object5*)&apArg1->m90;
     sub4->m0 = (Object8*)&apArg1->m90;
     sub4->m8 = sub4;
-    Object7* result = (Object7*)(pheap->Alloc(0 + 0x38, 0));
+    Object7* result = pheap->Alloc(0 + 0x38, 0);
     Object7* value6;
     if (result != 0)
     {
@@ -525,8 +525,7 @@ void Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor(uint64_t *self)
   if (self[3] == 0) {
     return;
   }
-  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify((uint64_t)(self[3]), (uint64_t)(self));
-  return;
+  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify(self[3], (uint64_t)(self));
 }
 
 // @f4 0x14213e710
@@ -874,7 +873,7 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
                 }
 
                 node->unk28 = zero;
-                node->unk20 = reinterpret_cast<Element*>(static_cast<uintptr_t>(zero));
+                node->unk20 = reinterpret_cast<Element*>(zero);
                 node->unk30 = zero;
                 (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(node);
             } while (head->unk08 != head);
@@ -2111,7 +2110,6 @@ void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t self,int
   *(uint64_t *)(context + 0xa8) = 0xffffffffffffffff;
   *(uint64_t *)(context + 0x88) = 0;
   *(uint8_t *)(context + 0x91) = 0;
-  return;
 }
 
 // @f4 0x14213f610  Scaleform/render/Render_Context.cpp:839
@@ -2123,7 +2121,6 @@ void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(int64_t sel
       ) {
     *(uint8_t *)(*(int64_t *)(value1 + 0x10) + 0x91) = 0;
   }
-  return;
 }
 
 // @f4 0x14213f640  Scaleform/render/Render_Context.h:521
@@ -3946,7 +3943,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SE
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 
 class Lock {
@@ -3971,11 +3967,11 @@ template<class T> struct ListNode {
 template<class T, class B = T> class List {
 public:
     ListNode<B> Root;
-    T* GetFirst() const { return (T*)Root.pNext; }
+    T* GetFirst() const { return Root.pNext; }
     T* GetNext(const T* p) const { return p->pNext; }
     bool IsNull(const T* p) const { return (p == (const T*)&Root); }
     bool IsEmpty() const { return Root.pNext == (const T*)&Root; }
-    T* GetLast() const { return (T*)Root.pPrev; }
+    T* GetLast() const { return Root.pPrev; }
     void Clear() { Root.pNext = Root.pPrev = (T*)&Root; }
     void PushListToFront(List<T, B>& src)
     {
@@ -4035,7 +4031,6 @@ public:
 
 namespace Render {
 namespace ContextImpl {
-
 class Context;
 class Entry;
 class EntryData;
@@ -4043,13 +4038,11 @@ struct SnapshotPage;
 struct EntryPage;
 class Snapshot;
 class RenderNotify;
-
 }}}
 
 extern Scaleform::GlobalHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform { namespace Render { namespace ContextImpl {
-
 class EntryData {
 public:
     virtual ~EntryData();
@@ -4277,7 +4270,6 @@ void Snapshot::Merge(Snapshot* pold)
     DestroyedNodes.PushListToFront(pold->DestroyedNodes);
     Heaps.PushListToFront(pold->Heaps);
 }
-
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_Merge
 
@@ -4501,14 +4493,14 @@ void RenderNotify::ReleaseAllContextData()
     Object2* sub = (Object2*)&m8;
     if (sub->m8 != sub)
     {
-        void* value2;
+        void* context;
         ContextLock* value3;
         do
         {
-            value2 = m10->m10;
+            context = m10->m10;
             value3 = m10->m10->m70;
             EnterCriticalSection(&m10->m10->m70->m10);
-            Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(value2);
+            Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(context);
             LeaveCriticalSection(&value3->m10);
         } while (sub->m8 != sub);
     }
@@ -4705,7 +4697,6 @@ void Scaleform_ListNode_RemoveNode_RenderNotify(int64_t *self)
   *(int64_t *)self[1] = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142140cf0  Scaleform/kernel/sf_list.h:49
@@ -4715,7 +4706,6 @@ void Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode(in
   *(int64_t *)self[1] = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142140d20  Scaleform/kernel/sf_list.h:49
@@ -4725,7 +4715,6 @@ void Scaleform_ListNode_RemoveNode_RTHandle(int64_t *self)
   *(int64_t *)(self[1] + 0x10) = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142140d50  Scaleform/kernel/sf_list.h:49
@@ -4735,7 +4724,6 @@ void Scaleform_ListNode_RemoveNode_Snapshot(int64_t *self)
   *(int64_t *)self[1] = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142140d80  Scaleform/kernel/sf_list.h:49
@@ -4745,7 +4733,6 @@ void Scaleform_ListNode_RemoveNode_Entry(int64_t *self)
   *(int64_t *)self[1] = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142140db0  Scaleform/kernel/sf_list.h:49
@@ -4755,7 +4742,6 @@ void Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode(int
   *(int64_t *)self[1] = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142140de0  Scaleform/kernel/sf_list.h:49
@@ -4765,7 +4751,6 @@ void Scaleform_ListNode_RemoveNode_ContextCaptureNotify(int64_t *self)
   *(int64_t *)(self[1] + 8) = *self;
   *self = -1;
   self[1] = -1;
-  return;
 }
 
 // @f4 0x142140ea0  Scaleform/render/Render_Context.cpp:1435
@@ -4806,17 +4791,12 @@ struct EntryRef { EntryPage* pPage; unsigned int Index; };   // the members used
 
 void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(EntryRef* self,uint64_t arg)
 {
-  uint64_t *value1;
-  uint32_t value2;
-  SnapshotPage* value3;
-
-  value2 = self->Index;
-  value3 = self->pPage->pSnapshotPage;
+  uint32_t value2 = self->Index;
+  SnapshotPage* value3 = self->pPage->pSnapshotPage;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(&value3->pData) + (uint64_t)value2 * 8);
+  *value1 &= 1;
   value1 = (uint64_t *)(reinterpret_cast<int64_t>(&value3->pData) + (uint64_t)value2 * 8);
-  *value1 = *value1 & 1;
-  value1 = (uint64_t *)(reinterpret_cast<int64_t>(&value3->pData) + (uint64_t)value2 * 8);
-  *value1 = *value1 | arg;
-  return;
+  *value1 |= arg;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit
 
@@ -4926,7 +4906,6 @@ namespace ns_Scaleform_Render_ContextImpl_Context_Shutdown {
 #define WIN32_LEAN_AND_MEAN
 
 namespace Scaleform {
-
 // src: PC_PDB_2019 for type names. Field names describe their inferred roles.
 class MemoryHeap;
 class AcquireInterface {
@@ -5014,7 +4993,6 @@ private:
 };
 
 namespace Render {
-
 // src: PC_PDB_2019 ThreadCommand and ThreadCommandQueue names.
 class ThreadCommand {
 public:
@@ -5029,7 +5007,6 @@ public:
 };
 
 namespace ContextImpl {
-
 // src: PC_PDB_2019 type names. The supporting field names are inferred from their roles.
 class Context;
 class Snapshot;
@@ -5179,7 +5156,7 @@ void Context::Shutdown(bool waitFlag) {
             ShutdownRequested = true;
             if (waitFlag) {
                 if (pRenderer != nullptr) {
-                    if (MultiThreadedUse != false)
+                    if (MultiThreadedUse)
                         wait = true;
                     else
                         shutdownRendering_NoLock();
@@ -5215,7 +5192,6 @@ void Context::Shutdown(bool waitFlag) {
         Scaleform_Event_dtor(waitEvent);
     }
 }
-
 } // namespace ContextImpl
 } // namespace Render
 } // namespace Scaleform
@@ -5230,13 +5206,10 @@ extern void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(uint64
 
 void Scaleform_Render_ContextImpl_Context_ShutdownRendering(int64_t self)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)(self + 0x70);
-  EnterCriticalSection((void *)(value1 + 0x10));
+  int64_t captureLock = *(int64_t *)(self + 0x70);
+  EnterCriticalSection((void *)(captureLock + 0x10));
   Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock((uint64_t)(self));
-                     LeaveCriticalSection((void *)(value1 + 0x10));
-  return;
+                     LeaveCriticalSection((void *)(captureLock + 0x10));
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_ShutdownRendering
 
@@ -5326,7 +5299,7 @@ namespace Scaleform
     class List
     {
     public:
-        T* GetFirst() const { return (T*)Root.pNext; }
+        T* GetFirst() const { return Root.pNext; }
         bool IsNull(const T* p) const { return p == (const T*)&Root; }
 
         ListNode<B> Root;
@@ -5602,7 +5575,7 @@ Entry* Context::createEntryHelper(EntryData* pdata)
     {
         return 0;
     }
-    Entry* result = (Entry*)(Scaleform_Render_ContextImpl_EntryTable_AllocEntry(&m10, pdata));
+    Entry* result = Scaleform_Render_ContextImpl_EntryTable_AllocEntry(&m10, pdata);
     if (!result)
     {
         pdata->Destroy();
@@ -5614,13 +5587,11 @@ Entry* Context::createEntryHelper(EntryData* pdata)
     result->m8 = 1;
     result->pRenderer = 0;
     result->pParent = 0;
-    Object5* sub;
-    sub = (Object5*)&result->m28;
+    Object5* sub = (Object5*)&result->m28;
     sub->m8 = 0;
     Object6* sub2 = (Object6*)(0xfffffffffffff000 & ((unsigned __int64)result));
     sub->m0 = 0;
-    Object8* value7;
-    value7 = (Object8*)&sub2->m18->m40;
+    Object8* value7 = (Object8*)&sub2->m18->m40;
     sub->m0 = sub2->m18->m40;
     sub->m8 = value7;
     value7->m0->m8 = sub;
@@ -6013,13 +5984,11 @@ extern uint64_t Scaleform_Render_ContextImpl_Snapshot_AddChangeItem(uint64_t, ui
 uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(int64_t *self,uint32_t changeBits)
 {
   uint32_t *value1;
-  int64_t value2;
   uint64_t value3;
   int64_t value4;
-  uint64_t value5;
 
-  value5 = (uint64_t)self & 0xfffffffffffff000;
-  value2 = *(int64_t *)(value5 + 0x20) +
+  uint64_t value5 = (uint64_t)self & 0xfffffffffffff000;
+  int64_t value2 = *(int64_t *)(value5 + 0x20) +
           ((int64_t)((int64_t)self + (-0x38 - value5)) / 0x38 & 0xffffffffU) * 8;
   if (*self == 0) {
     value4 = *(int64_t *)(value5 + 0x18);
@@ -6030,7 +5999,7 @@ uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(int64_t *self,uint32
   }
   else {
     value1 = (uint32_t *)(*self + 8);
-    *value1 = *value1 | changeBits;
+    *value1 |= changeBits;
   }
   return *(uint64_t *)(value2 + 0x28);
 }
@@ -6613,8 +6582,7 @@ void Context::shutdownRendering_NoLock()
                     value9 = (Object5*)cur->m10;
                     if (cur->m10 != 0)
                     {
-                        void* value5 = &cur->m10->m50;
-                        Object5* cur2 = (Object5*)value5;
+                        Object5* cur2 = (Object5*)&cur->m10->m50;
                         __int64 cur3 = 0x48;
                         do
                         {
@@ -6623,7 +6591,7 @@ void Context::shutdownRendering_NoLock()
                                 pRenderer->EntryFlush((uint8_t*)cur2 - 0x18);
                             }
                             cur2 = (Object5*)((uint8_t*)cur2 + 0x38);
-                            cur3 = cur3 - 1;
+                            --cur3;
                         } while ((cur3) != 0);
                         value9 = cur2;
                     }

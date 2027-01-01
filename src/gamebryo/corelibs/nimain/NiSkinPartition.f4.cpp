@@ -47,23 +47,6 @@ public:
     void NiObject_LoadBinary(NiStream&);
     unsigned int refCount;
 };
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t, unsigned int, bool);
-    ScrapHeap* GetThreadScrapHeap();
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 class GeometryDataLoader;
 struct GeometryDataLoaderVTable
@@ -83,7 +66,7 @@ public:
     class Partition
     {
     public:
-        static void* operator new[](size_t size) throw() { return MemoryManager::GetSingleton()->Allocate(size, 0, false); }
+        static void* operator new[](size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
         BSGraphics::TriShape* pRendererData;
         unsigned __int64 uiVertexDesc;
         void* buffers[8];
@@ -128,7 +111,7 @@ void NiSkinPartition::LoadBinary(NiStream& kStream)
             kStream.m_pkIstr->Read(uivertexStride);
             kStream.m_pkIstr->Read(uivertexDesc);
             uiVertexCount = uivertexDataSize / uivertexStride;
-            void* buffer = MemoryManager::GetSingleton()->GetThreadScrapHeap()->Allocate(2 * uivertexDataSize, 8);
+            void* buffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(2 * uivertexDataSize, 8);
             kStream.m_pkIstr->ReadBytes(buffer, uivertexDataSize);
             pvb = IRendererResourceManager_pInstance->table->Acquire(IRendererResourceManager_pInstance, uivertexDataSize, buffer, uivertexStride, uivertexDesc);
             if (uivertexDataSize)
@@ -138,7 +121,7 @@ void NiSkinPartition::LoadBinary(NiStream& kStream)
             }
             else
             {
-                MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(buffer);
+                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(buffer);
             }
         }
         for (unsigned int i = 0; i < m_uiPartitions; ++i)
@@ -151,27 +134,7 @@ void NiSkinPartition::LoadBinary(NiStream& kStream)
 
 // @f4 0x141bcab50  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2471
 namespace ns_NiSkinPartition_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -210,7 +173,7 @@ public:
 NiObject* NiSkinPartition::CreateObject()
 {
     MemoryContextScope context(0x3D);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(NiSkinPartition), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiSkinPartition), 0, false);
     if (memory) {
         return new (memory) NiSkinPartition;
     }
@@ -220,7 +183,6 @@ NiObject* NiSkinPartition::CreateObject()
 
 // @f4 0x141bcad50  gamebryo/corelibs/nimain/NiSkinPartition.cpp:816
 namespace ns_NiSkinPartition_Partition_LoadBinary {
-
 class NiStream {
 public:
     char streamHeader[8];
@@ -373,7 +335,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         unsigned short* pusIndices = static_cast<unsigned short*>(
             ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)),
-                          (int)(m_usTriangles * 3) * sizeof(unsigned short), 8));
+                          (m_usTriangles * 3) * sizeof(unsigned short), 8));
         unsigned uiNumTriIndices = m_usTriangles * 3;
         kStream.Read(pusIndices, uiNumTriIndices * sizeof(unsigned short));
         pRendererData = IRendererResourceManager_pInstance->methods->createGeometry(IRendererResourceManager_pInstance, apVB, uiVertexDesc, pusIndices,

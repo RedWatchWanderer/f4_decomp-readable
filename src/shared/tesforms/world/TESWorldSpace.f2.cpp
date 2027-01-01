@@ -160,7 +160,7 @@ void TESWorldSpace::GetMaximumCellCoord(int32_t* arOutCellX, int32_t* arOutCellY
     float fraction = value - (float)truncated;
     float whole = (float)truncated;
     if (fraction < 0.0f)
-        whole = whole - one;
+        whole -= one;
     *arOutCellX = (int32_t)whole >> 12;
 
     value = MaximumCoords_y;
@@ -168,7 +168,7 @@ void TESWorldSpace::GetMaximumCellCoord(int32_t* arOutCellX, int32_t* arOutCellY
     fraction = value - (float)truncated;
     whole = (float)truncated;
     if (fraction < 0.0f)
-        whole = whole - one;
+        whole -= one;
     *arOutCellY = (int32_t)whole >> 12;
 }
 }   // namespace ns_TESWorldSpace_GetMaximumCellCoord

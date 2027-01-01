@@ -522,7 +522,7 @@ public:
     ~BSTOptional() { Reset(); }
     void Reset() { if (hasValue) { value().~T(); hasValue=false; } }
     bool operator==(const T& x) const { return hasValue && value()==x; }
-    bool operator!=(const T& x) const { return !(*this==x); }
+    bool operator!=(const T& x) const { return *this!=x; }
     void operator=(const T& x) {
         if (hasValue) value()=x;
         else { ::new (&AlignedBuffer) T(x); hasValue=true; }
@@ -1191,26 +1191,6 @@ namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor 
 // src: PC_PDB_2019 0x140a86960
 // Game/Interface/HUD/HUDQuestNotifications.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedStringCS
 {
 public:
@@ -1322,7 +1302,7 @@ void* BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor(BSTValu
 {
     p->BSTValueEventSink<HUDNotificationDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor
@@ -1331,26 +1311,6 @@ void* BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor(BSTValu
 namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140a86a10
 // Game/Interface/HUD/HUDQuestNotifications.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class BSFixedStringCS
 {
@@ -1466,7 +1426,7 @@ void* BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValueEv
 {
     p->BSTValueEventSink<HUDObjectiveDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor

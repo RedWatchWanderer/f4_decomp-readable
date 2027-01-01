@@ -20,30 +20,29 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSDFCompositeShaderEnvmapAccumulator_Kill()
 {
-	unsigned __int64 v0 = BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-	if (v0)
+	if (BSDFCompositeShaderEnvmapAccumulator_pTextureArray)
 	{
-	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, v0);
+	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, BSDFCompositeShaderEnvmapAccumulator_pTextureArray);
 	BSDFCompositeShaderEnvmapAccumulator_pTextureArray = 0;
 	}
-	unsigned __int64 v1 = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
-	if (v1)
+	unsigned __int64 oldSliceInfo = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
+	if (oldSliceInfo)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldSliceInfo, false);
 	BSDFCompositeShaderEnvmapAccumulator_sliceInfo = 0;
 	}
-	unsigned __int64 v2 = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
-	if (v2)
+	unsigned __int64 oldClaimedSliceInfo = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
+	if (oldClaimedSliceInfo)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v2, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldClaimedSliceInfo, false);
 	BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = 0;
 	}
 	unsigned __int64 v3 = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
@@ -92,7 +91,7 @@ public:
 unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
 {
     unsigned int maxNumberOfCubemapsPerFrameC = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
-    unsigned int uiOldestFrame = 0xffffffff;
+    unsigned int bestAge = 0xffffffff;
     bool bfound = false;
     unsigned int bestIndex = 0xff;
 
@@ -106,11 +105,11 @@ unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
                 bfound = true;
                 bestIndex = i;
             }
-        } else if (BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame < uiOldestFrame) {
+        } else if (BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame < bestAge) {
             if (_InterlockedIncrement(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[i]) == 1) {
                 if (bestIndex < maxNumberOfCubemapsPerFrameC)
                     _InterlockedExchange(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[bestIndex], 0);
-                uiOldestFrame = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame;
+                bestAge = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame;
                 bestIndex = i;
             }
         }

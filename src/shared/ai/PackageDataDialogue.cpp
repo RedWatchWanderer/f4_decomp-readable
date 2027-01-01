@@ -197,12 +197,11 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
             void* value7 = 0;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                void* result5 = PackageLocation_ctor(result4);
-                value7 = result5;
+                value7 = PackageLocation_ctor(memory);
             }
             apArg1->pTargetLocation = (PackageLocation*)value7;
             PackageLocation_Copy(value7, pcopy->pTargetLocation, 0);
@@ -228,9 +227,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t itempint;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    itempint = value61;
+    uint32_t itempint = value61;
     const uint64_t callResult251 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&itempint), callResult251);
     const uint32_t value431 = itempint;
@@ -345,12 +343,6 @@ void TESDialoguePackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140722d70
 namespace ns_TESDialoguePackageData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-
 class TESPackageData
 {
 public:
@@ -376,9 +368,7 @@ TESDialoguePackageData* TESDialoguePackageData::TESDialoguePackageData_scalar_de
     this->TESDialoguePackageData::~TESDialoguePackageData();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;

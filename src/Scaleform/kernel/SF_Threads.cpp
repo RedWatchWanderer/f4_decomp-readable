@@ -1491,8 +1491,7 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_Event_CanAcquire(int64_t self)
 {
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + -0x18) + 8)))((uint64_t)(self + -0x18));
-  return;
+                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(self - 0x18) + 8)))((uint64_t)(self - 0x18));
 }
 
 // @f4 0x14203d430  Scaleform/kernel/SF_Threads.cpp:824
@@ -1581,24 +1580,22 @@ void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Thre
 // @f4 0x14203d490  Scaleform/kernel/sf_allocator.h:326
 void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads_2(uint64_t *p,uint64_t *source)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     *p = *source;
     p[1] = source[1];
   }
-  return;
 }
 
 // @f4 0x14203d4b0  Scaleform/kernel/sf_allocator.h:338
 void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray(uint64_t *p,int64_t count)
 {
-  for (; count != 0; count = count + -1) {
-    if (p != (uint64_t *)0x0) {
+  for (; count != 0; --count) {
+    if (p != nullptr) {
       *p = 0;
       p[1] = 0;
     }
-    p = p + 2;
+    p += 2;
   }
-  return;
 }
 
 // @f4 0x14203d4d0  Scaleform/kernel/sf_allocator.h:352
@@ -1757,7 +1754,7 @@ void* Scaleform_Waitable_GetAcquireInterface()
 {
     if ((S1_SF_Threads & 1) == 0)
     {
-        S1_SF_Threads = S1_SF_Threads | 1;
+        S1_SF_Threads |= 1;
         di_SF_Threads = Scaleform_DefaultAcquireInterface_vftable;
         atexit_atonexit(atexit_Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface_di);
     }
@@ -1858,7 +1855,7 @@ void* Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface()
 {
     if ((S1_SF_Threads & 1) == 0)
     {
-        S1_SF_Threads = S1_SF_Threads | 1;
+        S1_SF_Threads |= 1;
         di_SF_Threads = Scaleform_DefaultAcquireInterface_vftable;
         atexit_atonexit(atexit_Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface_di);
     }

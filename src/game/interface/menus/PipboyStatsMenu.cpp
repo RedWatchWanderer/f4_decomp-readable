@@ -311,10 +311,6 @@ struct BSStringT_char_1 {
     uint16_t sLen, sMaxLen;
     BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*,uint32_t*);
-void MemoryManager_Deallocate(MemoryManager*,void*,bool);
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*,const char*,uint32_t);
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(Scaleform_GFx_Value_ObjectInterface*, void*, const char*, Scaleform_GFx_Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_RemoveElements(Scaleform_GFx_Value_ObjectInterface*, void*, uint32_t, int32_t);
@@ -337,8 +333,7 @@ inline char* TakeText(BSStringT_char_1& text) {
 }
 inline void FreeText(char* data) {
     if (data) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 struct AllocationContext {
@@ -507,16 +502,13 @@ void PipboyStatsMenu_UseRadaway()
         char* f8;
     };
     Local60 out1;
-    char* value1 = RadAwayObject_pForm;
-    BGSObjectInstance_ctor_TESForm(&out1, value1, 0);
-    char* value3 = pPlayer;
-    char* value4 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-    ActorEquipManager_EquipObject(value4, value3, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
+    BGSObjectInstance_ctor_TESForm(&out1, RadAwayObject_pForm, 0);
+    char* actorEquipManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
+    ActorEquipManager_EquipObject(actorEquipManager, pPlayer, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
     char* value6 = out1.f8;
     if (value6 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value6 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value8 = *reinterpret_cast<char**>(value6);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value6))[0](value6, 1);
         }
     }
@@ -762,11 +754,6 @@ bool PipboyStatsMenu_lambda_e94d7415_helper_func_cdecl(ManagedObject* const& aHa
 
 // @f4 0x140b9fe00
 namespace ns_PipboyStatsMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -796,10 +783,7 @@ void* ScalarDeletingDestructor(PipboyStatsMenu* object, unsigned int flags)
 {
     object->PipboyStatsMenu::~PipboyStatsMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

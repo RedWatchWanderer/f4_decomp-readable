@@ -68,7 +68,7 @@ void GenerateCurveHelper_BSTArrayHeapAllocator(unsigned __int64, unsigned int, B
 
 void BSBezierCurve::GenerateCurve(unsigned __int64 aPointsA, unsigned int auiNumSamples)
 {
-	GenerateCurveHelper_BSTArrayHeapAllocator(aPointsA, (unsigned int)auiNumSamples, this, &k18, this);
+	GenerateCurveHelper_BSTArrayHeapAllocator(aPointsA, auiNumSamples, this, &k18, this);
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSTArray
 
@@ -87,7 +87,7 @@ void GenerateCurveHelper_BSScrapArrayAllocator(unsigned __int64, unsigned int, B
 
 void BSBezierCurve::GenerateCurve(unsigned __int64 aPointsA, unsigned int auiNumSamples)
 {
-	GenerateCurveHelper_BSScrapArrayAllocator(aPointsA, (unsigned int)auiNumSamples, this, &k18, this);
+	GenerateCurveHelper_BSScrapArrayAllocator(aPointsA, auiNumSamples, this, &k18, this);
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSScrapArray
 

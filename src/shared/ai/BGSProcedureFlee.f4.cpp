@@ -588,12 +588,12 @@ public:
             if ((arEntry.uiFlags & (1 << 26)) == 0 || (arEntry.uiFlags & 0x3e00000) != uiAge || arSmartPointer->QHandleEntryIndex() != uiIndex)
             {
                 arHandle = 0;
-                arSmartPointer = (T*)0;
+                arSmartPointer = nullptr;
             }
         }
         else
         {
-            arSmartPointer = (T*)0;
+            arSmartPointer = nullptr;
         }
         return arSmartPointer != 0;
     }
@@ -692,11 +692,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeE
 
 // @f4 0x1406d6240  shared/ai/BGSProcedureFlee.cpp:765
 namespace ns_BGSProcedureFleeExecState_CreateAvoidNodeArray {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence);
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
 extern void BSTArrayBase_ctor(BSTArrayBase* self);
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -712,9 +708,7 @@ extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, const AvoidFunctor& ar
 
 struct BSPathingAvoidNodeArray {
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPathingAvoidNodeArray), 0, false);
+        return MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
     }
     BSPathingAvoidNodeArray() {
         BSTArrayHeapAllocator_ctor(&allocator);
@@ -1093,10 +1087,6 @@ template void BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>::C
 
 // @f4 0x1406d8430  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureFlee_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1125,9 +1115,7 @@ class BGSProcedureBase
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void operator delete(void* memory);
 

@@ -859,7 +859,7 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apEntries, u
     if (!pEntry->pNext)
         return false;
     entry_type* pPrev = 0;
-    while (!(pEntry->kKey == akKey))
+    while (pEntry->kKey != akKey)
     {
         pPrev = pEntry;
         pEntry = pEntry->pNext;
@@ -1890,11 +1890,6 @@ bool GameScript::QuestCallbackMgr::SaveGame(BSStorage &arkStorage) const {
 // @f4 0x14134ae70  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:871
 namespace ns_GameScript_QuestCallbackMgr_DropAllRunningData {
 extern __declspec(thread) unsigned etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(void *);
 extern void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts(unsigned const &, void *);
 extern void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts(unsigned const &, void *);
@@ -1961,10 +1956,7 @@ void QuestCallbackMgr::DropAllRunningData() {
         entry->pNext = 0;
         if (scripts && !_InterlockedDecrement(&scripts->refs)) {
           BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(scripts->callbacks);
-          if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-          MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                        scripts, false);
+          MemoryManager::Instance().Deallocate(scripts, false);
         }
       }
     } else {
@@ -1991,10 +1983,7 @@ void QuestCallbackMgr::DropAllRunningData() {
         entry->pNext = 0;
         if (scripts && !_InterlockedDecrement(&scripts->refs)) {
           BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(scripts->callbacks);
-          if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-          MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                        scripts, false);
+          MemoryManager::Instance().Deallocate(scripts, false);
         }
       }
     } else {

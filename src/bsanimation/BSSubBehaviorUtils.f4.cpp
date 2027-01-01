@@ -7,6 +7,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "BSFixedString.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1414afc10  bsanimation/BSSubBehaviorUtils.cpp:21
 namespace ns_BSSubBehaviorUtils_JoinAnimationPaths {
@@ -20,48 +21,6 @@ public:
   const char *QString() const;
 };
 
-
-template <class T, class Alloc, unsigned N>
-class BSTObjectArena : public Alloc {
-public:
-  struct Page {
-    T cBuffer[N];
-    Page *pNext;
-  };
-  struct iterator {
-    T *cur;
-    Page *page;
-    iterator() {}
-    iterator(T *c, Page *p) : cur(c), page(p) {}
-    bool operator!=(const iterator &o) const { return cur != o.cur; }
-    T &operator*() const { return *cur; }
-    void operator++() {
-      ++cur;
-      if (cur >= page->cBuffer + N) {
-        page = page->pNext;
-        if (page)
-          cur = page->cBuffer;
-      }
-    }
-  };
-  Page *pHead, **ppTail, *pCurr, *pAvail;
-  T *pCurrAddPos, *pCurrHeadPos;
-  unsigned Size;
-  T *EndCursor() const {
-    T *e = pCurrAddPos;
-    if (pCurr && e >= pCurr->cBuffer + N) {
-      Page *n = pCurr->pNext;
-      if (n)
-        e = n->cBuffer;
-    }
-    return e;
-  }
-  iterator end() const { return iterator(EndCursor(), 0); }
-  iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
-                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-};
 
 template <class T, int N, class Policy> class BSStringT {
   T pMemberString[N];
@@ -88,7 +47,7 @@ bool JoinAnimationPaths(
         &arAnimationPathA,
     BSFixedString &arJoinedPath) {
   bool success = false;
-  if (arAnimationPathA.Size) {
+  if (arAnimationPathA.QSize()) {
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> joinedPathName;
     auto it = arAnimationPathA.begin(), end = arAnimationPathA.end();
     joinedPathName.Set((*it).QString(), 0);
@@ -177,19 +136,6 @@ public:
     uint16_t sMaxLen;
 };
 
-
-template <class T, class Alloc, int PageSize>
-class BSTObjectArena : public Alloc {
-public:
-    struct Page;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
 
 namespace BSCRC32 {
     enum ForceCaseMode {

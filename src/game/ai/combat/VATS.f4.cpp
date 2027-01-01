@@ -903,11 +903,6 @@ unsigned int VATS::GetQueuedTargetCountUnique() const
 namespace ns_VATS_ProcessAttack {
 #define VPAD8(n) virtual void n##0() throw(); virtual void n##1() throw(); virtual void n##2() throw(); virtual void n##3() throw(); virtual void n##4() throw(); virtual void n##5() throw(); virtual void n##6() throw(); virtual void n##7() throw();
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
-extern void* MemoryManager_Allocate(MemoryManager*, unsigned __int64, unsigned, bool) throw();
-
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject() throw();
@@ -1087,9 +1082,7 @@ public:
     char pad[0xe];
     VATSCommand() throw();
     static __forceinline void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -4475,32 +4468,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
     return spref;
 }
 
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-public:
-    // src: reasoned name (the heap, set up on first use)
-    static MemoryManager& GetHeap();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
-
-inline MemoryManager& MemoryManager::GetHeap()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: the count at 00)
 class BSIntrusiveRefCounted
 {
@@ -4574,7 +4541,7 @@ public:
     VATSCommand();
 
     // Commands are allocated from the game heap.
-    void* operator new(size_t aSize) { return MemoryManager::GetHeap().Allocate(aSize, 0, false); }
+    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     void operator delete(void* apMemory);
 
     ActionPoints::Action eAction;             // 04
@@ -5390,7 +5357,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
+        (spSmartPointerOut.pObject->m_uiRefCount >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -5636,7 +5603,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         }
         else

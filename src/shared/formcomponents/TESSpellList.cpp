@@ -712,8 +712,7 @@ extern void * TESShout_RTTI_Type_Descriptor; // TESShout RTTI Type Descriptor
 // Load a TESShout form ID from the save buffer and dynamic-cast the result // src: PDB 1.10.155
 int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESShout(void *thisPtr, TESShout **arpForm) // src: PDB 1.10.155
 {
-    uint32_t iformID;
-    iformID = 0;
+    uint32_t iformID = 0;
     int8_t bresult = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
     TESForm *formByNumericID = TESForm_GetFormByNumericID(iformID);
     *arpForm = RTDynamicCast(formByNumericID, 0, (void *)&TESForm_RTTI_Type_Descriptor, (void *)&TESShout_RTTI_Type_Descriptor, 0);

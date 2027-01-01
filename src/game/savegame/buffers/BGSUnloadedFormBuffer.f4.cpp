@@ -6,8 +6,6 @@
 // @f4 0x140d0abd0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:177
 namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer {
 extern __declspec(thread) unsigned int etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class MemoryContext {
 public:
@@ -19,21 +17,6 @@ public:
 
 private:
     unsigned int previous;
-};
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* initFence);
 };
 
 enum SIZE_TYPE : unsigned int {};
@@ -98,7 +81,7 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
     }
 
     char* allocation = Buffer;
-    MemoryManager::GetSingleton()->Deallocate(allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
     Buffer = 0;
 }
 }   // namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer

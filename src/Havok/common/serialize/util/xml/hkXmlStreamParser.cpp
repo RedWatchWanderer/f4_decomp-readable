@@ -1201,32 +1201,29 @@ extern void hkXmlStreamParser_getValue(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void dumpAttributes(int64_t argument1,uint64_t argument2)
 {
-  uint64_t value1;
   uint64_t value2;
   int64_t index2;
-  int index;
   uint8_t buffer8 [8];
   uint64_t frame28[2];
 
-  value1 = hkXmlStreamParser_getBlockName((uint64_t)(argument1), (uint64_t)(frame28));
-  operator_shl((uint64_t)(argument2), (uint64_t)(value1));
-  index = 0;
+  uint64_t value1 = hkXmlStreamParser_getBlockName((uint64_t)(argument1), (uint64_t)(frame28));
+  operator_shl(argument2, value1);
+  int index = 0;
   if (0 < *(int *)(argument1 + 0x30)) {
     index2 = 0;
     do {
       value1 = *(uint64_t *)(index2 + *(int64_t *)(argument1 + 0x28));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)(" "));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(value1));
-      hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)("="));
+      value2 = hkOstream_operator_shl_char_2(argument2, (uint64_t)(" "));
+      value2 = hkOstream_operator_shl_char_2(value2, value1);
+      hkOstream_operator_shl_char_2(value2, (uint64_t)("="));
       frame28[0] = 0;
       frame28[1] = 0;
-      hkXmlStreamParser_getValue((uint64_t)(argument1), (uint64_t)(buffer8), (uint64_t)(value1), (uint64_t)(frame28));
-      operator_shl((uint64_t)(argument2), (uint64_t)(frame28));
-      index = index + 1;
-      index2 = index2 + 8;
+      hkXmlStreamParser_getValue((uint64_t)(argument1), (uint64_t)(buffer8), value1, (uint64_t)(frame28));
+      operator_shl(argument2, (uint64_t)(frame28));
+      ++index;
+      index2 += 8;
     } while (index < *(int *)(argument1 + 0x30));
   }
-  return;
 }
 
 // @f4 0x141943000  Havok/common/serialize/util/xml/hkXmlStreamParser.h:21

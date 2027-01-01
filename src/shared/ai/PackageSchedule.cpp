@@ -56,11 +56,11 @@ struct PackageSchedule
 
 PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, PACK_SCHED_DATA* apPSData)
 {
-	apThis->PSData_eMonth = (unsigned char)apPSData->eMonth;
-	apThis->PSData_eDayOfWeek = (unsigned char)apPSData->eDayOfWeek;
-	apThis->PSData_cDate = (unsigned char)apPSData->cDate;
-	apThis->PSData_cHour = (unsigned char)apPSData->cHour;
-	apThis->PSData_cMin = (unsigned char)apPSData->cMin;
+	apThis->PSData_eMonth = apPSData->eMonth;
+	apThis->PSData_eDayOfWeek = apPSData->eDayOfWeek;
+	apThis->PSData_cDate = apPSData->cDate;
+	apThis->PSData_cHour = apPSData->cHour;
+	apThis->PSData_cMin = apPSData->cMin;
 	apThis->PSData_iDuration = apPSData->iDuration;
 	return apThis;
 }
@@ -90,19 +90,19 @@ float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_St
 // @f4 0x140728f30  shared/ai/PackageSchedule.cpp:126
 void PackageSchedule_Copy(PackageSchedule* self, PackageSchedule* apCopy)
 {
-    if (!(apCopy == 0)) {
-        const uint8_t value1 = apCopy->PSData.eDayOfWeek;
-        self->PSData.eDayOfWeek = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-        const uint8_t value3 = apCopy->PSData.eMonth;
-        self->PSData.eMonth = static_cast<uint8_t>(static_cast<uint32_t>(value3));
-        const uint8_t value5 = apCopy->PSData.cDate;
-        self->PSData.cDate = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-        const uint8_t value7 = apCopy->PSData.cHour;
-        self->PSData.cHour = static_cast<uint8_t>(static_cast<uint32_t>(value7));
+    if (apCopy != 0) {
+        const uint8_t dayOfWeek = apCopy->PSData.eDayOfWeek;
+        self->PSData.eDayOfWeek = static_cast<uint8_t>(static_cast<uint32_t>(dayOfWeek));
+        const uint8_t month = apCopy->PSData.eMonth;
+        self->PSData.eMonth = static_cast<uint8_t>(static_cast<uint32_t>(month));
+        const uint8_t date = apCopy->PSData.cDate;
+        self->PSData.cDate = static_cast<uint8_t>(static_cast<uint32_t>(date));
+        const uint8_t hour = apCopy->PSData.cHour;
+        self->PSData.cHour = static_cast<uint8_t>(static_cast<uint32_t>(hour));
         const uint8_t value9 = apCopy->PSData.cMin;
         self->PSData.cMin = static_cast<uint8_t>(static_cast<uint32_t>(value9));
-        const uint32_t value11 = apCopy->PSData.iDuration;
-        self->PSData.iDuration = value11;
+        const uint32_t duration = apCopy->PSData.iDuration;
+        self->PSData.iDuration = duration;
     }
 }
 
@@ -140,9 +140,9 @@ extern unsigned char DayOfWeekNames[];
 
 uint64_t PackageSchedule_GetDayOfWeekName(PackageSchedule* self)
 {
-    const uint8_t value1 = self->PSData.eDayOfWeek;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(value1)) > 10)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DayOfWeekNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
+    const uint8_t dayOfWeek = self->PSData.eDayOfWeek;
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(dayOfWeek)) > 10)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DayOfWeekNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(dayOfWeek))))) * 8));
         return value2;
     }
     return reinterpret_cast<uintptr_t>("Any");
@@ -153,9 +153,9 @@ extern unsigned char MonthNames[];
 
 uint64_t PackageSchedule_GetMonthName(PackageSchedule* self)
 {
-    const uint8_t value1 = self->PSData.eMonth;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint64_t>(static_cast<uint32_t>(value1)) - 0x1)) > 15)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(MonthNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
+    const uint8_t month = self->PSData.eMonth;
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint64_t>(static_cast<uint32_t>(month)) - 0x1)) > 15)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(MonthNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(month))))) * 8));
         return value2;
     }
     return reinterpret_cast<uintptr_t>("Any");

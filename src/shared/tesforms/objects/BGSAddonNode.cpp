@@ -234,7 +234,7 @@ void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 arR
 	BSXFlags* v0 = pbsx;
 	if (v0)
 	{
-	if (((unsigned char)(v0->m_iValue >> 4) & 1))
+	if ((unsigned char)(v0->m_iValue >> 4) & 1)
 	{
 	unsigned int v1 = v0->m_iValue >> 4;
 	BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(arRootNode, AddOnNodeAddingVisitor);
@@ -298,20 +298,13 @@ void BGSAddonNodeSoundHandleExtra_dtor(void** apThis)
 
 // @f4 0x1402e1a30  shared/tesforms/objects/BGSAddonNode.cpp:455
 namespace ns_BGSAddonNodeSoundHandleExtra_InitSDM {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BGSAddonNodeSoundHandleExtra_pTag;
 
-void* MemoryManager_Allocate(void*, uint32_t, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, const char*);
 
 void BGSAddonNodeSoundHandleExtra_InitSDM()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 8, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(8, 0, false);
     if (result != 0) {
         BGSAddonNodeSoundHandleExtra_pTag = BSFixedString_ctor_char(result, "ASH");
         return;
@@ -322,13 +315,9 @@ void BGSAddonNodeSoundHandleExtra_InitSDM()
 
 // @f4 0x1402e1aa0  shared/tesforms/objects/BGSAddonNode.cpp:464
 namespace ns_BGSAddonNodeSoundHandleExtra_KillSDM {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class BSFixedString;
 extern BSFixedString* BGSAddonNodeSoundHandleExtra_pTag;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void BGSAddonNodeSoundHandleExtra_KillSDM()
@@ -336,10 +325,7 @@ void BGSAddonNodeSoundHandleExtra_KillSDM()
     void* value = BGSAddonNodeSoundHandleExtra_pTag;
     if (value != 0) {
         BSFixedString_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
     BGSAddonNodeSoundHandleExtra_pTag = 0;
 }
@@ -554,34 +540,34 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
     int v_w_rax;
     __int64 t17;
     int t19;
-    v1002 = (__int64)((__int64)(arNodeExtra));
-    v1003 = (__int64)((__int64)(arNodeExtra) + (__int64)24);
-    BSSoundHandle_Stop((__int64)(v1003));
-    v1017 = (__int64)((__int64)AddonLoopLock);
-    v1018 = (unsigned int)((unsigned int)0);
-    BSSpinLock_Lock((__int64)(v1017), (int)((int)(v1018)));
-    v1032 = (__int64)((__int64)&v_lh2);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (__int64)(v1002);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1032), (__int64)(v1034), (int)((int)(v1033)));
+    v1002 = arNodeExtra;
+    v1003 = arNodeExtra + (__int64)24;
+    BSSoundHandle_Stop(v1003);
+    v1017 = (__int64)AddonLoopLock;
+    v1018 = (unsigned int)0;
+    BSSpinLock_Lock(v1017, (int)(v1018));
+    v1032 = (__int64)&v_lh2;
+    v1033 = (unsigned int)0;
+    v1034 = v1002;
+    BSCRC32_GenerateCRC_uint64(v1032, v1034, (int)(v1033));
     v1048 = (unsigned int)(v_lh2);
-    v1049 = (__int64)((__int64)(*(__int64*)AddonLoopingSoundMap_pTable));
-    v1050 = (__int64)((__int64)&v_lh1);
-    v1051 = (__int64)((__int64)&arNodeExtra);
-    v1052 = (__int64)((__int64)AddonLoopingSoundMap_at_8);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra((__int64)(v1052), (__int64)(v1049), (int)((int)(v1048)), (__int64)(v1051), (__int64)(v1050));
-    v1066 = (unsigned int)((int)(*(int*)AddonLoopLock_uiLockCount));
-    v1067 = (unsigned int)(v1066 + (unsigned int)(-1));
+    v1049 = *(__int64*)AddonLoopingSoundMap_pTable;
+    v1050 = (__int64)&v_lh1;
+    v1051 = (__int64)&arNodeExtra;
+    v1052 = (__int64)AddonLoopingSoundMap_at_8;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra(v1052, v1049, (int)(v1048), v1051, v1050);
+    v1066 = (unsigned int)(*(int*)AddonLoopLock_uiLockCount);
+    v1067 = v1066 + (unsigned int)(-1);
     if (v1067 == (unsigned int)0) {
         *(int*)AddonLoopLock = (int)(v1067);
         _mm_mfence();
-        t13 = (__int64)((__int64)AddonLoopLock_uiLockCount);
+        t13 = (__int64)AddonLoopLock_uiLockCount;
         v_w_rax = (int)_InterlockedCompareExchange((long*)(t13), (long)((int)(v1067)), (long)((int)(v1066)));
-        (int)((int)(v1066)); return;
+        (int)(v1066); return;
     }
-    t17 = (__int64)((__int64)AddonLoopLock_uiLockCount);
+    t17 = (__int64)AddonLoopLock_uiLockCount;
     t19 = (int)_InterlockedDecrement((long*)(t17));
-    (int)((int)(v1066));
+    (int)(v1066);
 }
 
 // @f4 0x1402e23e0  shared/tesforms/objects/BGSAddonNode.cpp:360
@@ -717,12 +703,12 @@ uint64_t BSSoundHandle_Stop(uint64_t);
 
 uint32_t BGSAddonNode_lambda_d0d89476_helper_func_cdecl(uint64_t apEntry)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
-    if (value1 == 0) {
+    const uint8_t oldActive = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
+    if (oldActive == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
-    BSSoundHandle_Stop((value2 + 0x18));
+    const uint64_t owningExtra = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
+    BSSoundHandle_Stop((owningExtra + 0x18));
     *reinterpret_cast<uint8_t*>(apEntry + 0x24) = 0;
     return BSContainer::Continue;
 }
@@ -1220,26 +1206,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0abae05c(const LoopingSoundTable* ap
 
 // @f4 0x1402e2b30  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1402,39 +1369,38 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     int64_t *v3;
     uint8_t *v4;
     unsigned int uisize;
-    int64_t v6;
 
-    v6 = *(int64_t *)(self + 0x20);
+    int64_t v6 = *(int64_t *)(self + 0x20);
     if (v6 != 0) {
         uisize = *(int *)(self + 4);
         while (uisize != 0) {
-            uisize = uisize + -1;
+            --uisize;
             if (*(int64_t *)(v6 + 0x10) != 0) {
                 ((void (*)(int64_t, int64_t))(aFunctor))(v6,v6 + 8);
                 v2 = *(int **)(v6 + 8);
                 *(uint64_t *)(v6 + 0x10) = 0;
-                if (v2 != (int *)0x0) {
+                if (v2 != nullptr) {
                     if (_InterlockedDecrement((long *)&*v2) == 0) {
                         v3 = *(int64_t **)(v2 + 2);
-                        if (v3 != (int64_t *)0x0) {
+                        if (v3 != nullptr) {
                             v1 = v3 + 1;
                             decref_21(v1, v3);
                         }
                         if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                         }
-                        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v2)), false);
+                        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v2)), false);
                     }
                 }
             }
-            v6 = v6 + 0x18;
+            v6 += 0x18;
         }
         if (abFreeMemory != '\0') {
             v4 = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -1444,7 +1410,6 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra
 
@@ -1486,12 +1451,6 @@ struct AddonLoopingSoundEntry {
     NiAVObject* spRoot;
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
-}
-
 struct SmartPtr {
     AddonLoopingSoundEntry* pPtr;
 
@@ -1508,10 +1467,7 @@ struct SmartPtr {
                 if (in && _InterlockedDecrement(&in->m_uiRefCount) == 0) {
                     in->DeleteThis();
                 }
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
         return *this;
@@ -1967,11 +1923,6 @@ void AllocatorArray::BSTArray_dtor_BGSAddonNodeSoundHandleExtra()
 
 // @f4 0x1402e3690
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSAddonNodeSoundHandleExtra {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct Cls {
     uint8_t unk00[8];
     void* Value;
@@ -2004,20 +1955,12 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSAddonNodeSoundHandleExtr
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rcx);
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager::Instance().Deallocate(rbx, false);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1402e3700  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct Cls {
     uint8_t unk00[8];
     void* Value;
@@ -2048,10 +1991,7 @@ extern "C" void BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra(Cls* self
                     reinterpret_cast<void(*)(void*)>(vtbl[1])(inner);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
 }
@@ -2067,11 +2007,6 @@ void BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra()
 
 // @f4 0x1402e3790  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_AddonLoopingSoundEntry {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct RefCounted {
     volatile long uiRefCount;
     uint8_t unk04[4];
@@ -2094,10 +2029,7 @@ extern "C" void BSTSmartPointer_dtor_AddonLoopingSoundEntry(RefCounted** self)
                     reinterpret_cast<void(*)(Inner*)>(inner->vtable[1])(inner);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
 }
@@ -2162,10 +2094,6 @@ RefPtr* BSTSmartPointer_operator_assign_AddonLoopingSoundEntry(RefPtr* self, Ref
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAddonNodeSoundHandleExtra {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -2173,9 +2101,7 @@ Obj* BSTScatterTableEntry_scalar_deleting_dtor_BGSAddonNodeSoundHandleExtra(Obj*
 {
     BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2184,10 +2110,6 @@ Obj* BSTScatterTableEntry_scalar_deleting_dtor_BGSAddonNodeSoundHandleExtra(Obj*
 // @f4 0x1402e3a00
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2209,10 +2131,7 @@ ConcreteFormFactory<BGSAddonNode, 97>* ConcreteFormFactory_BGSAddonNode_97_scala
 {
     object->ConcreteFormFactory<BGSAddonNode, 97>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2222,10 +2141,6 @@ ConcreteFormFactory<BGSAddonNode, 97>* ConcreteFormFactory_BGSAddonNode_97_scala
 // @f4 0x1402e3a70
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2247,10 +2162,7 @@ ConcreteFormFactory<BGSAddonNode, 97>* ConcreteObjectFormFactory_BGSAddonNode_97
 {
     object->ConcreteFormFactory<BGSAddonNode, 97>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2261,11 +2173,6 @@ ConcreteFormFactory<BGSAddonNode, 97>* ConcreteObjectFormFactory_BGSAddonNode_97
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_AddonLoopingSoundEntry_scalar_deleting_dtor {
 struct AddonLoopingSoundEntry { char pad00[0x8]; layout::NiPointer_NiAVObject spRoot; };   // the members used here
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
@@ -2284,10 +2191,7 @@ void* AddonLoopingSoundEntry_scalar_deleting_dtor(AddonLoopingSoundEntry* object
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2305,16 +2209,12 @@ struct BGSAddonNode
     void* m68; // +0x68
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSAddonNode_vftable_TESBoundObject[];
 extern unsigned char BGSAddonNode_vftable_BGSModelMaterialSwap[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void* BGSModelMaterialSwap_dtor(void*);
 void* TESDataHandler_RemoveAddonNode(void*, void*);
 void* TESBoundObject_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSAddonNode_scalar_deleting_dtor(BGSAddonNode* apArg1, int apArg2)
 {
@@ -2328,11 +2228,7 @@ void* BGSAddonNode_scalar_deleting_dtor(BGSAddonNode* apArg1, int apArg2)
     TESBoundObject_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2343,10 +2239,6 @@ namespace ns_BGSAddonNodeSoundHandleExtra_scalar_deleting_dtor {
 void KillAddonLoopingSound(void* object);
 extern const void* const BGSAddonNodeSoundHandleExtra_vftable[];
 void NiExtraData_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BGSAddonNodeSoundHandleExtra; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBGSAddonNodeSoundHandleExtra(void* object, uint32_t flags) {
@@ -2354,10 +2246,7 @@ void* DeleteBGSAddonNodeSoundHandleExtra(void* object, uint32_t flags) {
     KillAddonLoopingSound(object);
     NiExtraData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2455,26 +2344,6 @@ uint32_t BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArray
 
 // @f4 0x1402e3dc0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAddonNodeSoundHandleExtra {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BGSAddonNodeSoundHandleExtra*, BSTSmartPointer<`anonymous_namespace'::AddonLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -2491,7 +2360,7 @@ struct BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopi
 // Allocates the entry block for count entries.
 void* BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSAddonNodeSoundHandleExtra(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAddonNodeSoundHandleExtra
 
@@ -2549,14 +2418,9 @@ void NiCamera::BSTArray_Clear_BGSAddonNodeSoundHandleExtra(bool abFreeMemory)
 
 // @f4 0x1402e3ee0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_Create {
-class MemoryManager;
 class BGSAddonNode;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSAddonNode* BGSAddonNode_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2572,12 +2436,9 @@ public:
 BGSAddonNode* ConcreteFormFactory<BGSAddonNode, static_cast<ENUM_FORM_ID>(97)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xc8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSAddonNode_ctor(storage);
     }
@@ -2586,20 +2447,10 @@ BGSAddonNode* ConcreteFormFactory<BGSAddonNode, static_cast<ENUM_FORM_ID>(97)>::
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_Create
 
 // @f4 0x1402e3f30  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 // @f4 0x1402e3fd0  bscore/BSTScatterTable.h:301
@@ -2705,9 +2556,9 @@ BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSound
 {
     BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2933,30 +2784,16 @@ bool BSTScatterTableBase_QContainsKeyImpl_BGSAddonNodeSoundHandleExtra(ScatterTa
 // @f4 0x1402e43f0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: reasoned
 struct SecondaryFormPairMapTag;
@@ -3001,9 +2838,7 @@ void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(Entry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
     capacity = uinewsize;
@@ -3031,7 +2866,7 @@ void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra
@@ -3057,10 +2892,6 @@ public:
 	volatile long m_uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopingSoundEntry* apPtr)
 {
 	if (apPtr)
@@ -3075,11 +2906,7 @@ void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopin
 	v0->DeleteThis();
 	}
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
+	MemoryManager::Instance().Deallocate(apPtr, false);
 	}
 	}
 }

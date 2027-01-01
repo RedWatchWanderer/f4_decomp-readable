@@ -136,6 +136,7 @@ public:
     T* pCurrAddPos;       // 0x28
     T* pCurrHeadPos;      // 0x30
     uint32_t Size;        // 0x38
+    ~BSTObjectArena();
 };
 
 // src: reasoned. The allocator holds the roots in a contiguous buffer.
@@ -168,7 +169,6 @@ namespace BehaviorNameRemappingSingleton
 bool GetRemappedBehaviorName(BSFixedString& arName);  // src: PC_PDB_2019 0x14002af10
 }
 void BSFixedString_dtor(BSFixedString* apName);
-void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>* apIdentifiers);
 
 bool AIProcess_GetLoadedButToBeReplacedRootData(const AIProcess* apProcess, BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>& arBehaviorRootA)
 {
@@ -223,7 +223,6 @@ bool AIProcess_GetLoadedButToBeReplacedRootData(const AIProcess* apProcess, BSTO
             BSFixedString_dtor(&idleRootName);
         }
 
-        BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_dtor(&identifiersToSaveDataFor);
     }
 
     return bLoadedButToBeReplaced;

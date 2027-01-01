@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x141bb7450  gamebryo/corelibs/nimain/NiTPointerAllocator.cpp:46
 namespace ns_BSPointerAllocator_Allocate {
@@ -14,8 +15,7 @@ extern uint64_t pAlloc;
 
 uint64_t BSPointerAllocator_Allocate(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = pAlloc;
-    const uint64_t presult = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(value1, arg2, arg3, arg4);
+    const uint64_t presult = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(pAlloc, arg2, arg3, arg4);
     *reinterpret_cast<uint64_t*>(presult) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(presult + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(presult + 0x10) = static_cast<uint64_t>(0);
@@ -70,8 +70,7 @@ extern uint64_t pAlloc;
 
 void BSPointerAllocator_SDMShutdown(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = pAlloc;
-    reinterpret_cast<DispatchSlots141bb7510*>(value1)->Invoke(0, arg3, arg4);
+    reinterpret_cast<DispatchSlots141bb7510*>(pAlloc)->Invoke(0, arg3, arg4);
     pAlloc = 0;
 }
 }   // namespace ns_BSPointerAllocator_SDMShutdown
@@ -126,7 +125,6 @@ LockingUserPool_141bb7540* LockingUserPool_141bb7540::BSSmallBlockAllocatorUtil_
 // @f4 0x141bb7590
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
 
@@ -135,11 +133,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerA
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

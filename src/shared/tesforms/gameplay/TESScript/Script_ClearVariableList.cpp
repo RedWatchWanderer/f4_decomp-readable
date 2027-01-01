@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x1404e53f0
 // Shared/TESForms/Gameplay/TESScript.cpp
@@ -10,17 +11,11 @@ extern "C"
 {
     bool BSSimpleList_ScriptVariable_IsEmpty(BSSimpleList<ScriptVariable*>* apList);
     void BSSimpleList_ScriptVariable_RemoveAll(BSSimpleList<ScriptVariable*>* apNode, void* apFunctor, void* apArg);
-    void MemoryManager_Deallocate(char* apBuffer, void* apBlock, bool abUnknown);
-    void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitState);
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
 }
 
 inline void FreeMemory(void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 struct ScriptVariable

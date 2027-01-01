@@ -1774,10 +1774,8 @@ void PlayerCharacter::ClearLastOneHandItems()
         Object4* value10 = (Object4*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = &sub->m0->m8;
-            int value3 = sub->m10;
-            Object4* cur = (Object4*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object4* cur = (Object4*)&sub->m0->m8;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m18 != 0)
@@ -1798,7 +1796,7 @@ void PlayerCharacter::ClearLastOneHandItems()
                     }
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value10 = cur;
         }
@@ -3141,10 +3139,10 @@ unsigned char CombatGroup_IsTarget(CombatGroup*, unsigned __int64);
 unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(PlayerEvaluateCombatFunctor* apThis, CombatGroup* apCombatGroup)
 {
 	unsigned char target = CombatGroup_IsTarget(apCombatGroup, pPlayer);
-	if ((unsigned char)target)
+	if (target)
 	{
 	unsigned int u302 = apCombatGroup->MemberArray_iSize;
-	apThis->uiTotalCombatantCount = apThis->uiTotalCombatantCount + u302;
+	apThis->uiTotalCombatantCount += u302;
 	return apCombatGroup->uiSearchCount <= 0;
 	}
 	return 0;

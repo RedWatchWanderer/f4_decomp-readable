@@ -441,8 +441,7 @@ class Transformer {
             minimum = _mm_min_ps(minimum, volume.sum(product));
         }
         }
-        return static_cast<bool>(
-            _mm_movemask_ps(_mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) == 0);
+        return _mm_movemask_ps(_mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) == 0;
     }
 };
 static_assert(sizeof(Transformer) == 0x590, "Transformer stride");

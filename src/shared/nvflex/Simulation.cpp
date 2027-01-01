@@ -21,6 +21,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
 #include "NiPoint4.h"
+#include "MemoryManager.h"
 
 // @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -480,7 +481,6 @@ void NVFlex_Simulation_updateInstances();
 void NVFlex_Simulation_finalize(void)
 {
     NVFlex_Simulation_updateInstances();
-    return;
 }
 
 // @f4 0x14026d0e0  shared/nvflex/simulation.cpp:478
@@ -1957,18 +1957,18 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
     arg1->sleepCounter = value681;
     const uint32_t value741 = *reinterpret_cast<uint32_t*>(&arg2->lifetime);
     *reinterpret_cast<uint32_t*>(&arg1->lifetime) = value741;
-    NiAVObject* value801 = arg1->node.m_pObject;
+    NiAVObject* oldNode = arg1->node.m_pObject;
     NiAVObject* value841 = arg2->node.m_pObject;
-    if (!(value801 == value841)) {
-        if (!(value841 == 0)) {
+    if (oldNode != value841) {
+        if (value841 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value841)->value);
         }
         arg1->node.m_pObject = value841;
-        if (!(value801 == 0)) {
-            const uint32_t atomicValue1111 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value801)->value));
-            if (!(atomicValue1111 != 0)) {
-                const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(value801);
-                reinterpret_cast<DispatchInterface_78*>(value801)->DeleteThis();
+        if (oldNode != 0) {
+            const uint32_t atomicValue1111 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNode)->value));
+            if (atomicValue1111 == 0) {
+                const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(oldNode);
+                reinterpret_cast<DispatchInterface_78*>(oldNode)->DeleteThis();
             }
         }
     }
@@ -1980,13 +1980,7 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
 
 // @f4 0x14026f8e0
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* object, uint32_t flags)
@@ -1995,12 +1989,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2011,11 +2000,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NVFlex_Simulation_Instance_scalar_deleting_dtor {
 struct Instance { char pad00[0x30]; layout::NiPointer_NiAVObject node; };   // the members used here
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
@@ -2034,10 +2018,7 @@ void* NVFlex_Simulation_Instance_scalar_deleting_dtor(Instance* object, unsigned
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2146,10 +2127,10 @@ uint64_t BSTArray_ConstructItems_Simulation(uint64_t, uint32_t, uint32_t, uint64
 
 uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(iindex == 0xffffffffu)) {
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, allocSize, static_cast<uint32_t>(0x40));
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_Simulation(self, iindex, 1, aValue);
     }
     return iindex;
@@ -2198,10 +2179,10 @@ uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value1, 0x2c);
+    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), allocSize, 0x2c);
     return callResult1;
 }
 

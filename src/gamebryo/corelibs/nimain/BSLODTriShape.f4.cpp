@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141bd87f0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:29
 // src: checked FO4 clone template; target RTTI identifies BSLODTriShape. Field defaults, base constructor/copy bindings and TLS category recovered independently.

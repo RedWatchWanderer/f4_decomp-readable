@@ -667,10 +667,10 @@ extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
 void HUDMenuUtils_InitializeMarkerDistances()
 {
     int a = iMapMarkerFadeStartDistance_uValue_str;
-    a = a * a;
+    a *= a;
     HUDMarkerData_fMarkerRevealDistSqr = (float)a;
     int b = iMapMarkerFullAlphaDistance_uValue_str;
-    b = b * b;
+    b *= b;
     HUDMarkerData_fMarkerFullAlphaDistanceSqr = (float)b;
 }
 }   // namespace ns_HUDMenuUtils_InitializeMarkerDistances
@@ -1184,18 +1184,11 @@ struct Object
 	unsigned __int64 _Myptr;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 HUDData_ctor(unsigned __int64);
 
 Object* UIMessageDataFactory_CreateT_HUDData(Object* apThis)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
 	if (r1)
 	{
 	unsigned __int64 r2 = HUDData_ctor(r1);
@@ -1549,12 +1542,8 @@ struct HUDData
     void* FixedStringData; // +0x30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IUIMessageData_vftable[];
 extern unsigned char HUDData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 void* UIMessage_dtor(void*);
@@ -1569,11 +1558,7 @@ void* HUDData_scalar_deleting_dtor(HUDData* apArg1, int apArg2)
     UIMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1582,11 +1567,7 @@ void* HUDData_scalar_deleting_dtor(HUDData* apArg1, int apArg2)
 // @f4 0x140ae3f20
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void UIMessage_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* IUIMessageData_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
 {
@@ -1595,10 +1576,7 @@ extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
     *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     return p;
 }

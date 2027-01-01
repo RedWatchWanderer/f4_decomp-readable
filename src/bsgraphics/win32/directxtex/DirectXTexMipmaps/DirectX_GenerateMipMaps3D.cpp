@@ -1,29 +1,10 @@
 #include "f4_common.h"
-
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
+#include "MemoryManager.h"
 
 // The game's global operator delete frees through the MemoryManager.
 inline void __cdecl operator delete(void* apMemory)
 {
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 // src: VS2012 <vector>, reduced to what this function uses (the game's build calls _Orphan_all through msvcp).

@@ -442,10 +442,10 @@ struct Actor_GetCombatStyle_Result {
 };
 
 float CombatAIFormulas_CalcFallbackChance(float apActor, float b, float c, float d) {
-    Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
+    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackChanceMax_uValue_str;
     float factor_unknown = fCombatFallbackChanceMin_uValue_str;
-    float val_from_rax = result->unk80;
+    float val_from_rax = pcombatStyle->unk80;
 
     return CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
 }
@@ -517,10 +517,10 @@ struct Actor_GetCombatStyle_Result {
 };
 
 float CombatAIFormulas_CalcFallbackWaitTime(float apActor, float b, float c, float d) {
-    Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
+    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackWaitTimeMax_uValue_str;
     float factor_unknown = fCombatFallbackWaitTimeMin_uValue_str;
-    float val_from_rax = result->unk80;
+    float val_from_rax = pcombatStyle->unk80;
 
     return CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
 }
@@ -736,8 +736,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fFlipThrowProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fFlipThrowProbability;
 }
 
 // @f4 0x14123c660  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:271
@@ -749,8 +748,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fSprintChargeProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fSprintChargeProbability;
 }
 
 
@@ -763,8 +761,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fSideswipeProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fSideswipeProbability;
 }
 
 
@@ -777,8 +774,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas::CalcDisengageProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fDisengageProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fDisengageProbability;
 }
 
 
@@ -789,8 +785,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    uint32_t v2 = combatStyle->CloseRangeData.iThrowMaxTargets;
-    return v2;
+    return combatStyle->CloseRangeData.iThrowMaxTargets;
 }
 
 // @f4 0x14123c6e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:305

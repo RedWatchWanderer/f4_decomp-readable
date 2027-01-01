@@ -4,9 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1407cb3a0  shared/distantterrain/BGSTerrainVisibilityData.cpp:76
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 class BSBitFieldHeapAllocator {
 public:
     unsigned* allocation;
@@ -18,8 +15,7 @@ template<class Allocator> class BSBitField : public Allocator {
     unsigned uiArraySize;
 public:
     static void* operator new(size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     explicit BSBitField(unsigned bits) : heap(0), uiArraySize((bits + 31) / 32) {
         if (uiArraySize > 1) {

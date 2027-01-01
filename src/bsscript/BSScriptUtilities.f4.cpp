@@ -562,26 +562,6 @@ bool ReadableTypeTable::BuildTypeIndexArrayRecursive(const BSFixedString& asType
 
 // @f4 0x14270ffd0  bsscript/BSScriptUtilities.cpp:886
 namespace ns_BSScript_Internal_WritableTypeTable_GetStructMap {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)
-
-
-class MemoryManager
-{
-public:
-	__forceinline static MemoryManager& GetSingleton()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return MemoryManager_Instance_cbuffer;
-	}
-	ScrapHeap* GetThreadScrapHeap();
-
-protected:
-	static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 namespace BSScript
 {
@@ -602,7 +582,7 @@ public:
 
 	__forceinline static void* operator new(size_t auiSize)
 	{
-		ScrapHeap* pHeap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+		ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
 		ScrapHeap** pBlock = (ScrapHeap**)pHeap->Allocate(auiSize + 8, 8);
 		if (pBlock)
 		{

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c6fac0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:84
 namespace ns_NiPSysEmitterCtlrData_LoadBinary {
@@ -78,7 +79,6 @@ void NiObject_LinkObject();
 void NiPSysEmitterCtlrData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c6fc50  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:141
@@ -87,7 +87,6 @@ void NiObject_RegisterStreamables();
 void NiPSysEmitterCtlrData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6fc60  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:146
@@ -298,12 +297,11 @@ void NiPSysEmitterCtlrData_CreateObject();
 void CreateNS_NiPSysEmitterCtlrData_Create(void)
 {
     NiPSysEmitterCtlrData_CreateObject();
-    return;
 }
 
 // @f4 0x141c700b0
 namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiPSysEmitterCtlrData_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes[];struct NiPSysEmitterCtlrData{void* vtable;void* field08;void* field10;void* m_pkBirthRateKeys;int m_eBirthRateKeyType;unsigned field24;void* field28;void* m_pkEmitterActiveKeys;int m_eEmitterActiveKeyType;unsigned field3c;NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned);};NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned flags){vtable=NiPSysEmitterCtlrData_vftable;if(m_pkBirthRateKeys)NiAnimationKey_ms_deletes[m_eBirthRateKeyType](m_pkBirthRateKeys);if(m_pkEmitterActiveKeys)(NiAnimationKey_ms_deletes+30)[m_eEmitterActiveKeyType](m_pkEmitterActiveKeys);vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern void* NiPSysEmitterCtlrData_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes[];struct NiPSysEmitterCtlrData{void* vtable;void* field08;void* field10;void* m_pkBirthRateKeys;int m_eBirthRateKeyType;unsigned field24;void* field28;void* m_pkEmitterActiveKeys;int m_eEmitterActiveKeyType;unsigned field3c;NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned);};NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned flags){vtable=NiPSysEmitterCtlrData_vftable;if(m_pkBirthRateKeys)NiAnimationKey_ms_deletes[m_eBirthRateKeyType](m_pkBirthRateKeys);if(m_pkEmitterActiveKeys)(NiAnimationKey_ms_deletes+30)[m_eEmitterActiveKeyType](m_pkEmitterActiveKeys);vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor
 
 // @f4 0x141c70160  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.h:37
@@ -416,8 +414,8 @@ void NiPSysEmitterCtlrData::ReplaceEmitterActiveKeys(NiBoolKey * pkKeys, unsigne
     if (*(int64_t *)(self + 0x30) != 0) {
         (*(void (**)(int64_t))(&NiAnimationKey_ms_deletes + (int64_t)*(int *)(self + 0x38) * 8))(*(int64_t *)(self + 0x30));
     }
-    if (!((a1 == (uint8_t *)0x0) || (uiNumKeys == 0))) {
-        w_NVar1.v = *(uint8_t *)(&NiAnimationKey_ms_keysizes_30 + (int)a3);
+    if (!((a1 == nullptr) || (uiNumKeys == 0))) {
+        w_NVar1.v = *(&NiAnimationKey_ms_keysizes_30 + (int)a3);
         *(uint32_t *)(self + 0x28) = uiNumKeys;
         *(uint8_t **)(self + 0x30) = a1;
         *(uint32_t *)(self + 0x38) = a3;
@@ -428,7 +426,6 @@ void NiPSysEmitterCtlrData::ReplaceEmitterActiveKeys(NiBoolKey * pkKeys, unsigne
         *(uint64_t *)(self + 0x30) = 0;
     }
     self[0x3c] = w_NVar1.v;
-    return;
 }
 }   // namespace ns_NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys
 

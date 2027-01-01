@@ -105,9 +105,9 @@ void NiProperty_CopyMembers();
 void NiAlphaProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->m_uFlags = (unsigned short)m_uFlags;
+	pkDest->m_uFlags = m_uFlags;
 	unsigned char u2a2 = m_ucAlphaTestRef;
-	pkDest->m_ucAlphaTestRef = (unsigned char)u2a2;
+	pkDest->m_ucAlphaTestRef = u2a2;
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers
 
@@ -165,7 +165,6 @@ void NiProperty_LinkObject();
 void NiAlphaProperty_LinkObject(void)
 {
     NiProperty_LinkObject();
-    return;
 }
 
 // @f4 0x141bab100  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:65
@@ -174,7 +173,6 @@ void NiProperty_RegisterStreamables();
 void NiAlphaProperty_RegisterStreamables(void)
 {
     NiProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bab110  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:70
@@ -272,11 +270,7 @@ namespace ns_NiAlphaProperty_CreateObject {
 extern "C" __declspec(thread) int32_t etMemContextS;
 
 // Memory-manager state and the block it hands out.  src: reasoned name
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool flags);
 extern "C" void NiObjectNET_ctor(void* object);
 
 // The vtable of the object that is created.  src: RTTI (NiAlphaProperty)
@@ -304,10 +298,7 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
     guard.m_saved = etMemContextS;
     etMemContextS = 0x3b;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (property)
     {
         NiObjectNET_ctor(property);
@@ -347,37 +338,35 @@ void NiAlphaProperty_SDMInit()
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* v2;
-    uint8_t* allocate;
-    uint64_t t1;
     int32_t interlockedDecrement;
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x30), 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x30), 0, false);
+    if ((uint64_t)allocate != (uint64_t)0) {
         NiObjectNET_ctor(allocate);
         *(uint64_t*)(allocate) = (uint64_t)NiAlphaProperty_vftable;
         *(uint16_t*)(allocate + 0x28) = (uint16_t)0xec;
-        ((uint8_t*)(allocate + 0x2a))[0] = (uint8_t)0x0;
+        (allocate + 0x2a)[0] = (uint8_t)0x0;
         v0 = allocate;
         v1 = (uint8_t*)0xec;
     } else {
         v0 = 0;
         v1 = 0;
     }
-    t1 = NiAlphaProperty_ms_spDefault;
-    if ((t1 != (uint64_t)v0)) {
-        if (((uint64_t)v0 != (uint64_t)0)) {
+    uint64_t t1 = NiAlphaProperty_ms_spDefault;
+    if (t1 != (uint64_t)v0) {
+        if ((uint64_t)v0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(v0 + 0x8));
             v2 = v0;
         } else {
             v2 = 0;
         }
         NiAlphaProperty_ms_spDefault = (uint64_t)v2;
-        if ((t1 != (uint64_t)0)) {
+        if (t1 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement(&((NiAlphaProperty*)t1)->m_uiRefCount);
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+            if (interlockedDecrement == 0) {
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))();
                 return;
             } else {
                 return;
@@ -419,7 +408,6 @@ void NiAlphaProperty_CreateObject();
 void CreateNS_NiAlphaProperty_Create(void)
 {
     NiAlphaProperty_CreateObject();
-    return;
 }
 
 // @f4 0x141bab3e0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

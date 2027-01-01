@@ -16,7 +16,6 @@ void NiSingleInterpController_CopyMembers();
 void NiPoint3InterpController_CopyMembers(void)
 {
     NiSingleInterpController_CopyMembers();
-    return;
 }
 
 // @f4 0x141c56150  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:89
@@ -25,7 +24,6 @@ void NiSingleInterpController_LoadBinary();
 void NiPoint3InterpController_LoadBinary(void)
 {
     NiSingleInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c56160  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:94
@@ -34,7 +32,6 @@ void NiSingleInterpController_LinkObject();
 void NiPoint3InterpController_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c56170  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:99
@@ -43,7 +40,6 @@ void NiSingleInterpController_RegisterStreamables();
 void NiPoint3InterpController_RegisterStreamables(void)
 {
     NiSingleInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c56180  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:104
@@ -52,7 +48,6 @@ void NiSingleInterpController_SaveBinary();
 void NiPoint3InterpController_SaveBinary(void)
 {
     NiSingleInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c56190  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:109
@@ -61,29 +56,17 @@ void NiSingleInterpController_IsEqual();
 void NiPoint3InterpController_IsEqual(void)
 {
     NiSingleInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c561a0  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:32
 namespace ns_NiPoint3InterpController_CreatePoseInterpolator {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class NiInterpolator {
 public:
     NiInterpolator* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3 position);
 };
 
 __forceinline NiInterpolator* NewPositionedObject(const NiPoint3& position) {
-    void* memory = GetMemoryManager()->Allocate(0x38, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
     return memory ? static_cast<NiInterpolator*>(memory)->NiPoint3Interpolator_ctor_NiPoint3(position) : 0;
 }
 
@@ -319,18 +302,12 @@ void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* pkInt
 // @f4 0x141c562e0  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:58
 namespace ns_NiPoint3InterpController_CreateBlendInterpolator {
 class NiPoint3InterpController;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
 
 struct NiBlendInterpolator
 {
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     char data[0x58];
 };
@@ -436,11 +413,6 @@ bool Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
 
 // @f4 0x141c56390
 namespace ns_NiPoint3InterpController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiInterpController;
 
 void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
@@ -478,10 +450,7 @@ void* ScalarDeletingDestructor(NiPoint3InterpController* object, unsigned int fl
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

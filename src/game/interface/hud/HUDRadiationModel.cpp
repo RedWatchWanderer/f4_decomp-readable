@@ -124,18 +124,18 @@ bool PlayerRadiationDamageData::IsRadsEffect()
     if (spEffect != 0)
     {
         EffectSetting* reffectSetting = ActiveEffect_QEffectSetting(spEffect);
-        void* value2 = reffectSetting->data_pPrimaryAV;
+        void* primaryAV = reffectSetting->data_pPrimaryAV;
         ActorValue* result2 = BSTSingletonImplicit_ActorValue_QInstance();
-        void* value6 = value2;
-        if (result2->pRADS != value2)
+        void* value6 = primaryAV;
+        if (result2->pRADS != primaryAV)
         {
-            void* value4 = reffectSetting->data_pSecondaryAV;
+            void* secondaryAV = reffectSetting->data_pSecondaryAV;
             ActorValue* result3 = BSTSingletonImplicit_ActorValue_QInstance();
-            if (result3->pRADS != value4)
+            if (result3->pRADS != secondaryAV)
             {
                 return false;
             }
-            value6 = value4;
+            value6 = secondaryAV;
         }
         return true;
     }
@@ -1077,7 +1077,7 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         }
         value8 = value7;
     }
-    float value11 = value6;
+    float result = value6;
     void* value12 = value8;
     if (value8->AlignedBuffer != 0)
     {
@@ -1092,10 +1092,10 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
             }
             value10 = value9;
         }
-        value11 = value6 + value10->m0;
+        result = value6 + value10->m0;
         value12 = value10;
     }
-    return value11;
+    return result;
 }
 }   // namespace ns_HUDRadiationModel_lambda_caf07508_operator_call
 
@@ -1118,13 +1118,13 @@ struct Cls_arg2_inner {
 
 extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, PlayerRadiationDamageData* arData, uint8_t* abRemove)
 {
-    float xmm0 = PlayerRadiationDamageData_GetDamageAmount(arData);
+    float damageAmount = PlayerRadiationDamageData_GetDamageAmount(arData);
     Cls_arg2_inner* inner = static_cast<Cls_arg2_inner*>(arData->spEffect);
     uint32_t edx = inner->flags;
     edx >>= 0xf;
     uint8_t dl = static_cast<uint8_t>(~edx);
     int eax;
-    if ((dl & 1) != 0 && xmm0 > 0.0f) {
+    if ((dl & 1) != 0 && damageAmount > 0.0f) {
         eax = 0;
     } else {
         eax = 1;
@@ -1132,7 +1132,7 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Player
     *abRemove = static_cast<uint8_t>(eax);
     if (static_cast<uint8_t>(eax) == 0) {
         float* rcx = static_cast<float*>(self->environmentalDamage);
-        *rcx = *rcx + xmm0;
+        *rcx += damageAmount;
     }
     return BSContainer::Continue;
 }
@@ -2165,7 +2165,6 @@ void QuickSort_float_BSTSmallArrayHeapAllocator_104(int64_t arArray, Tag)
       ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arArray, (uint64_t)&functor, pivot + 1, (uint32_t)last);
     }
   }
-  return;
 }
 }   // namespace ns_QuickSort_float_BSTSmallArrayHeapAllocator_104
 
@@ -3359,18 +3358,11 @@ LazyValue_f32_4_ptr8* BSTCachedCalculation_lambda_a6bc90c3_operator_call(LazyVal
 // @f4 0x140aae190
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_104 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_104(void** self, uint32_t flags) {
@@ -3387,14 +3379,6 @@ namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllo
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -3408,11 +3392,7 @@ EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArra
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3421,18 +3401,11 @@ EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArra
 // @f4 0x140aae230
 namespace ns_BSTEventSink_scalar_deleting_dtor_CurrentRadiationSourceCount {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadiationSourceCount(void** self, uint32_t flags) {
@@ -3446,18 +3419,11 @@ void* BSTEventSink_scalar_deleting_dtor_CurrentRadiationSourceCount(void** self,
 
 // @f4 0x140aae280
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadsDisplayMagnitude(void** self, uint32_t flags) {
@@ -3471,18 +3437,11 @@ void* BSTEventSink_scalar_deleting_dtor_CurrentRadsDisplayMagnitude(void** self,
 // @f4 0x140aae2d0
 namespace ns_BSTEventSink_scalar_deleting_dtor_CurrentRadsPercentOfLethal {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadsPercentOfLethal(void** self, uint32_t flags) {
@@ -3496,22 +3455,14 @@ void* BSTEventSink_scalar_deleting_dtor_CurrentRadsPercentOfLethal(void** self, 
 
 // @f4 0x140aae320
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_CurrentRadiationSourceCount_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_CurrentRadiationSourceCount_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_CurrentRadiationSourceCount_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3519,22 +3470,14 @@ void* BSTValueEventSource_CurrentRadiationSourceCount_scalar_deleting_dtor(void*
 
 // @f4 0x140aae380
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_CurrentRadsDisplayMagnitude_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_CurrentRadsDisplayMagnitude_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_CurrentRadsDisplayMagnitude_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3542,22 +3485,14 @@ void* BSTValueEventSource_CurrentRadsDisplayMagnitude_scalar_deleting_dtor(void*
 
 // @f4 0x140aae3e0
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_CurrentRadsPercentOfLethal_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_CurrentRadsPercentOfLethal_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_CurrentRadsPercentOfLethal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3568,10 +3503,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_CurrentRadiationSou
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_CurrentRadiationSourceCount_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfCurrentRadiationSourceCount; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfCurrentRadiationSourceCount(void* object, uint32_t flags) {
@@ -3579,10 +3510,7 @@ void* DeleteEventSourceOfCurrentRadiationSourceCount(void* object, uint32_t flag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3593,10 +3521,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEven
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventCurrentRadiationSourceCount; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadiationSourceCount(void* object, uint32_t flags) {
@@ -3604,10 +3528,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadiationSourceC
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3615,22 +3536,14 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadiationSourceC
 
 // @f4 0x140aae520
 namespace ns_HUDRadiationModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDRadiationModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDRadiationModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDRadiationModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3873,7 +3786,6 @@ extern void (*imp_strtod)(void);
 void BSstrtod(void)
 {
     imp_strtod();
-    return;
 }
 }   // namespace ns_BSstrtod
 
@@ -4282,7 +4194,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_104_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_104_Deallocate
 

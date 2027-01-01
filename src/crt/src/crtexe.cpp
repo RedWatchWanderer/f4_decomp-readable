@@ -52,14 +52,11 @@ int __cdecl matherr(void* pexcept);   // _matherr
 
 static int check_managed_app()
 {
-    IMAGE_DOS_HEADER* pDOSHeader;
-    IMAGE_NT_HEADERS64* pPEHeader;
-
-    pDOSHeader = &__ImageBase;
+    IMAGE_DOS_HEADER* pDOSHeader = &__ImageBase;
     if (pDOSHeader->e_magic != 0x5A4D)
         return 0;
 
-    pPEHeader = (IMAGE_NT_HEADERS64*)((uint8_t*)pDOSHeader + pDOSHeader->e_lfanew);
+    IMAGE_NT_HEADERS64* pPEHeader = (IMAGE_NT_HEADERS64*)((uint8_t*)pDOSHeader + pDOSHeader->e_lfanew);
     if (pPEHeader->Signature != 0x00004550)
         return 0;
 
@@ -144,9 +141,8 @@ int tmainCRTStartup()
 {
     unsigned char* lpszCommandLine;
     int inDoubleQuote = 0;
-    unsigned short showWindowMode;
 
-    showWindowMode = __crtGetShowWindowMode();
+    unsigned short showWindowMode = __crtGetShowWindowMode();
 
     __try
     {

@@ -637,13 +637,13 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
     if (!ptestcell) {
         return 0;
     }
-    TESLandTexture* pTex = ptestcell->GetLand()->GetMainTexture(aCoord);
-    if (pTex) {
-        poptData->pGetLandTexLastTex = pTex;
+    TESLandTexture* prettex = ptestcell->GetLand()->GetMainTexture(aCoord);
+    if (prettex) {
+        poptData->pGetLandTexLastTex = prettex;
         poptData->iGetLandTexLastX = ishiftedx;
         poptData->iGetLandTexLastY = ishiftedy;
     }
-    return pTex;
+    return prettex;
 }
 }   // namespace ns_TES_GetLandTexture
 
@@ -2400,528 +2400,284 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 // @f4 0x140107970  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-
 public:
-
     NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
-
     NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
-
     operator __m128() const { return _mm_load_ps(&x); }
-
     NiPoint3A operator-(const NiPoint3A& other) const {
-
         return _mm_sub_ps(*this, other);
-
     }
-
     float SqrLength() const {
-
         __m128 sum = _mm_mul_ps(*this, *this);
-
         __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
-
         sum = _mm_add_ss(sum, yz);
-
         yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
-
         sum = _mm_add_ss(sum, yz);
-
         return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
-
     }
-
 };
 
 static inline float SqrXYLength(const NiPoint3& point) {
-
     return point.x * point.x + point.y * point.y;
-
 }
 
-
-
 struct BSActiveGraphIfInactiveEvent;
-
-
 namespace BGSInventoryListEvent { struct Event; }
-
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-
-
-
-
-
-
 struct OBJ_REFR {
-
     NiPoint3A Angle, Location;
-
     TESBoundObject* pObjectReference;
-
 };
 
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
-
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
-
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
-
     public IKeywordFormBase, public ActorValueOwner,
-
     public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
-
 public:
-
     TESObjectCELL* pParentCell;
-
     OBJ_REFR data;
-
 };
 
 template<class T> class NiPointer { public: T* m_pObject; };
-
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-
 namespace {
-
 struct FindClosestReference;
-
 template<class T> struct FilterReferencesForAllKeywordsOfSet;
-
 typedef FilterReferencesForAllKeywordsOfSet<FindClosestReference> KeywordFilter;
-
 }
 
 class TES {
-
 public:
-
     template<class T> struct FilterRefsByRadius {
-
         const T& rFunc;
-
         const NiPoint3& rCenter;
-
         float fRadius, fRadiusSqr;
-
         bool bOriginOnly, bXYOnly;
-
         BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
-
     };
-
 };
 
 extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
-
 extern BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call(const KeywordFilter*, NiPointer<TESObjectREFR>&);
 
 // src: PC_PDB_2019 0x140107970
-
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
-
 {
-
     BSContainer::ForEachResult result = BSContainer::Continue;
-
     float fdistSqr = FLT_MAX;
 
     if (apRef)
-
         fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
-
                            : (apRef->data.Location - rCenter).SqrLength();
-
     if (bOriginOnly) {
-
         if (fdistSqr <= fRadiusSqr) {
-
             NiPointer<TESObjectREFR> spref = { apRef };
-
             if (apRef) apRef->IncRefCount();
-
             result = FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call(&rFunc, spref);
-
             if (apRef) apRef->DecRefCount();
-
         }
-
     } else if (apRef) {
-
         float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
-
         radius *= radius;
-
         if (fdistSqr <= radius) {
-
             NiPointer<TESObjectREFR> spref = { apRef };
-
             if (apRef) apRef->IncRefCount();
-
             result = FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call(&rFunc, spref);
-
             if (apRef) apRef->DecRefCount();
-
         }
-
     }
-
     return result;
-
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference
 
 // @f4 0x140107da0  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-
 public:
-
     NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
-
     NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
-
     operator __m128() const { return _mm_load_ps(&x); }
-
     NiPoint3A operator-(const NiPoint3A& other) const {
-
         return _mm_sub_ps(*this, other);
-
     }
-
     float SqrLength() const {
-
         __m128 sum = _mm_mul_ps(*this, *this);
-
         __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
-
         sum = _mm_add_ss(sum, yz);
-
         yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
-
         sum = _mm_add_ss(sum, yz);
-
         return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
-
     }
-
 };
 
 static inline float SqrXYLength(const NiPoint3& point) {
-
     return point.x * point.x + point.y * point.y;
-
 }
 
-
-
 struct BSActiveGraphIfInactiveEvent;
-
-
 namespace BGSInventoryListEvent { struct Event; }
-
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-
-
-
-
-
-
 struct OBJ_REFR {
-
     NiPoint3A Angle, Location;
-
     TESBoundObject* pObjectReference;
-
 };
 
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
-
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
-
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
-
     public IKeywordFormBase, public ActorValueOwner,
-
     public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
-
 public:
-
     TESObjectCELL* pParentCell;
-
     OBJ_REFR data;
-
 };
 
 template<class T> class NiPointer { public: T* m_pObject; };
-
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-
 namespace {
-
 struct FindClosestReference;
-
 template<class T> struct FilterReferencesOfAnyBaseObjectOfSet;
-
 typedef FilterReferencesOfAnyBaseObjectOfSet<FindClosestReference> KeywordFilter;
-
 }
 
 class TES {
-
 public:
-
     template<class T> struct FilterRefsByRadius {
-
         const T& rFunc;
-
         const NiPoint3& rCenter;
-
         float fRadius, fRadiusSqr;
-
         bool bOriginOnly, bXYOnly;
-
         BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
-
     };
-
 };
 
 extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
-
 extern BSContainer::ForEachResult FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference_operator_call(const KeywordFilter*, NiPointer<TESObjectREFR>&);
 
 // src: PC_PDB_2019 0x140107da0
-
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
-
 {
-
     BSContainer::ForEachResult result = BSContainer::Continue;
-
     float fdistSqr = FLT_MAX;
 
     if (apRef)
-
         fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
-
                            : (apRef->data.Location - rCenter).SqrLength();
-
     if (bOriginOnly) {
-
         if (fdistSqr <= fRadiusSqr) {
-
             NiPointer<TESObjectREFR> spref = { apRef };
-
             if (apRef) apRef->IncRefCount();
-
             result = FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference_operator_call(&rFunc, spref);
-
             if (apRef) apRef->DecRefCount();
-
         }
-
     } else if (apRef) {
-
         float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
-
         radius *= radius;
-
         if (fdistSqr <= radius) {
-
             NiPointer<TESObjectREFR> spref = { apRef };
-
             if (apRef) apRef->IncRefCount();
-
             result = FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference_operator_call(&rFunc, spref);
-
             if (apRef) apRef->DecRefCount();
-
         }
-
     }
-
     return result;
-
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
 
 // @f4 0x140107f50  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-
 public:
-
     NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
-
     NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
-
     operator __m128() const { return _mm_load_ps(&x); }
-
     NiPoint3A operator-(const NiPoint3A& other) const {
-
         return _mm_sub_ps(*this, other);
-
     }
-
     float SqrLength() const {
-
         __m128 sum = _mm_mul_ps(*this, *this);
-
         __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
-
         sum = _mm_add_ss(sum, yz);
-
         yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
-
         sum = _mm_add_ss(sum, yz);
-
         return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
-
     }
-
 };
 
 static inline float SqrXYLength(const NiPoint3& point) {
-
     return point.x * point.x + point.y * point.y;
-
 }
-
-
 
 struct BSActiveGraphIfInactiveEvent;
 
-
 namespace BGSInventoryListEvent { struct Event; }
-
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-
-
-
-
-
 struct OBJ_REFR {
-
     NiPoint3A Angle, Location;
-
     TESBoundObject* pObjectReference;
-
 };
 
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
-
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
-
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
-
     public IKeywordFormBase, public ActorValueOwner,
-
     public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
-
 public:
-
     TESObjectCELL* pParentCell;
-
     OBJ_REFR data;
-
 };
 
 template<class T> class NiPointer { public: T* m_pObject; };
-
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-
 namespace {
-
 struct CollectReferences;
-
 template<class T> struct FilterReferencesOfBaseObject;
-
 typedef FilterReferencesOfBaseObject<CollectReferences> KeywordFilter;
-
 }
 
 class TES {
-
 public:
-
     template<class T> struct FilterRefsByRadius {
-
         const T& rFunc;
-
         const NiPoint3& rCenter;
-
         float fRadius, fRadiusSqr;
-
         bool bOriginOnly, bXYOnly;
-
         BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
-
     };
-
 };
 
 extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
-
 extern BSContainer::ForEachResult FilterReferencesOfBaseObject_CollectReferences_operator_call(const KeywordFilter*, NiPointer<TESObjectREFR>);
 
 // src: PC_PDB_2019 0x140107f50
-
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
-
 {
-
     BSContainer::ForEachResult eres = BSContainer::Continue;
-
     float fdistSqr = FLT_MAX;
 
     if (apRef)
-
         fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
-
                            : (apRef->data.Location - rCenter).SqrLength();
-
     if (bOriginOnly) {
-
         if (fdistSqr <= fRadiusSqr) {
-
             NiPointer<TESObjectREFR> spref = { apRef };
-
             if (apRef) apRef->IncRefCount();
-
             eres = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
-
             if (apRef) apRef->DecRefCount();
-
         }
-
     } else if (apRef) {
-
         float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
-
         radius *= radius;
-
         if (fdistSqr <= radius) {
-
             NiPointer<TESObjectREFR> spref = { apRef };
-
             if (apRef) apRef->IncRefCount();
-
             eres = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
-
             if (apRef) apRef->DecRefCount();
-
         }
-
     }
-
     return eres;
-
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences
 
@@ -3045,10 +2801,10 @@ float NiPoint3::UnitizeGetLength()
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f)
     {
-        float scale = 1.0f / length;
-        x *= scale;
-        y *= scale;
-        z *= scale;
+        float fRecip = 1.0f / length;
+        x *= fRecip;
+        y *= fRecip;
+        z *= fRecip;
         return length;
     }
     x = 0.0f;

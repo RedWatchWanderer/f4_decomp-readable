@@ -14,7 +14,7 @@ extern unsigned char hclCollidable_vftable[];
 
 void finishLoadedObjecthclCollidable(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hclCollidable_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }

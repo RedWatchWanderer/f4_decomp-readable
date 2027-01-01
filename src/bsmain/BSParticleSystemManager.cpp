@@ -201,9 +201,8 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -213,7 +212,6 @@ uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -317,9 +315,8 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -329,7 +326,6 @@ uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -471,9 +467,8 @@ public:
 
 uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -483,7 +478,6 @@ uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChi
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -1224,22 +1218,20 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
     __int64 ptr;
     __int64 value4;
     __int64 ptr2;
-    __int64 value5;
     __int64 ptr3;
     int interlockedDecrement;
     BSReadWriteLock_LockForRead((__int64)ParticleSystemManagerLock);
-    unsigned int kChildren_m_usMaxSize = *(unsigned short *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
+    unsigned int kChildren_m_usMaxSize = *&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
     __int64 value3 = 0;
-    if ((unsigned int)(__int64)(unsigned int)value < kChildren_m_usMaxSize) {
-        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)(unsigned int)value * 8);
+    if ((unsigned int)(__int64)value < kChildren_m_usMaxSize) {
+        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)value * 8);
     }
     BSReadWriteLock_UnlockRead((__int64)ParticleSystemManagerLock);
     if (value3 != 0) {
         ptr = *(__int64*)obj;
         value4 = (__int64)&ptr2;
-        value5 = value3;
         ptr2 = 0;
-        reinterpret_cast<BSParticleSystemManager*>(obj)->DetachChild(reinterpret_cast<NiAVObject *>(value5), *reinterpret_cast<NiPointer<NiAVObject>*>(value4));
+        reinterpret_cast<BSParticleSystemManager*>(obj)->DetachChild(reinterpret_cast<NiAVObject *>(value3), *reinterpret_cast<NiPointer<NiAVObject>*>(value4));
         ptr3 = ptr2;
         if (ptr3 != 0) {
             interlockedDecrement = _InterlockedDecrement((long*)(ptr3 + 8));
@@ -1314,14 +1306,12 @@ struct BSParticleSystemManager
 
 unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
 {
-    unsigned int uichildIndex;
-    unsigned int uichildCount;
     void** child;
 
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
-    uichildIndex = 0;
-    uichildCount = m_kChildren_m_usSize;
+    unsigned int uichildIndex = 0;
+    unsigned int uichildCount = m_kChildren_m_usSize;
     if (uichildCount != 0)
     {
         child = m_kChildren_m_pBase;
@@ -1803,12 +1793,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSParticleSystemManager_QueuedMPS_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -1816,9 +1801,7 @@ void ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(ElementL
     for (Element* element : *arArray) {
         if (element) {
             BSParticleSystemManager_QueuedMPS_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -1834,18 +1817,6 @@ namespace ns_BSTArray_ForEach_BSParticleSystemManager {
 // BSTArray_ForEach_BSParticleSystemManager: destroys every item an array points to with BSParticleSystemManager_QueuedMPS_dtor and returns its memory to the heap;
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class Item;
 
@@ -1868,7 +1839,7 @@ uint32_t BSTArray_ForEach_BSParticleSystemManager(ItemArray* items)
         if (item)
         {
             BSParticleSystemManager_QueuedMPS_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -2036,10 +2007,6 @@ void BSParticleSystemManager_QueuedMPSPtrArray::BSTArray_BSParticleSystemManager
 }   // namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141cd7150  bscore/bstarrayalg.h:114
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParticleSystemManager_QueuedMPS_dtor(void*, void*);
 
 int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* apArg1, void* apArg2)
@@ -2047,11 +2014,7 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
     if (apArg2 != 0)
     {
         BSParticleSystemManager_QueuedMPS_dtor(apArg2, apArg2);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+        MemoryManager::Instance().Deallocate(apArg2, false);
     }
     return BSContainer::Continue;
 }
@@ -2157,11 +2120,7 @@ struct Object2
     int m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSParticleSystemManager_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSParticleSystemManager*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
 void* BSTArrayHeapAllocator_dtor(Object2*);
@@ -2183,11 +2142,7 @@ BSParticleSystemManager* BSParticleSystemManager_scalar_deleting_dtor(BSParticle
     NiNode_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -2195,10 +2150,6 @@ BSParticleSystemManager* BSParticleSystemManager_scalar_deleting_dtor(BSParticle
 
 // @f4 0x141cd7310
 namespace ns_BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParticleSystemManager_QueuedMPS_dtor(void*, int);
 
 void* BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2206,11 +2157,7 @@ void* BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor(void* apArg1, int a
     BSParticleSystemManager_QueuedMPS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2416,9 +2363,8 @@ public:
 
 uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem(uint64_t self, uint64_t apMasterParticleSystem)
 {
-    uint64_t spAVObject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spAVObject = 0;
+    uint64_t spAVObject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, apMasterParticleSystem, reinterpret_cast<uintptr_t>(&spAVObject));
     const uint64_t value271 = spAVObject;
     if (value271 == 0) {
@@ -2428,7 +2374,6 @@ uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSyst
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }

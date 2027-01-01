@@ -23,6 +23,7 @@
 #include "layout/TESObjectTREE.h"
 #include "BSTArray.inl"
 #include "NiMatrix3.h"
+#include "MemoryManager.h"
 
 // @f4 0x140346fb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -110,8 +111,6 @@ layout::TESObjectTREE* TESObjectTREE_ctor(layout::TESObjectTREE* self)
 namespace ns_TESObjectTREE_dtor {
 extern "C" void TESForm_ClearData(void* self);
 extern "C" void BaseTreeData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BGSModelMaterialSwap_dtor(void* self);
 extern "C" void TESBoundObject_dtor(void* self);
@@ -120,8 +119,6 @@ extern "C" void* TESObjectTREE_vftable_BGSModelMaterialSwap;
 extern "C" void* TESObjectTREE_vftable_TESFullName;
 extern "C" void* TESObjectTREE_vftable_TESProduceForm;
 extern "C" void* BaseFormComponent_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 class BaseTreeData;
 struct TESObjectTREE {
@@ -143,10 +140,7 @@ extern "C" void TESObjectTREE_dtor(TESObjectTREE* self)
     void* rdi = self->pBaseData;
     if (rdi != nullptr) {
         BaseTreeData_dtor(rdi);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+        MemoryManager::Instance().Deallocate(rdi, false);
     }
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xb8) = &BaseFormComponent_vftable;
     BSFixedStringCS_dtor(reinterpret_cast<uint8_t*>(self) + 0xb0);
@@ -549,10 +543,9 @@ unsigned char TESProduceForm_HandleActivate(void*, unsigned __int64, unsigned __
 unsigned char TESObjectTREE_Activate(TESObjectTREE* apThis, unsigned __int64 apItemActivated, unsigned __int64 apActionRef)
 {
 	unsigned int r0 = apThis->ka8.GetFullNameLength();
-	if ((unsigned int)r0)
+	if (r0)
 	{
 	return TESProduceForm_HandleActivate(&apThis->kb8, apItemActivated, apActionRef);
-
 	}
 	return 0;
 }
@@ -893,10 +886,6 @@ void BaseTreeData::BaseTreeData_dtor()
 // @f4 0x140347c80
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -918,10 +907,7 @@ ConcreteFormFactory<TESObjectTREE, 40>* ConcreteFormFactory_TESObjectTREE_40_sca
 {
     object->ConcreteFormFactory<TESObjectTREE, 40>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -931,10 +917,6 @@ ConcreteFormFactory<TESObjectTREE, 40>* ConcreteFormFactory_TESObjectTREE_40_sca
 // @f4 0x140347cf0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -956,10 +938,7 @@ ConcreteFormFactory<TESObjectTREE, 40>* ConcreteObjectFormFactory_TESObjectTREE_
 {
     object->ConcreteFormFactory<TESObjectTREE, 40>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -967,13 +946,8 @@ ConcreteFormFactory<TESObjectTREE, 40>* ConcreteObjectFormFactory_TESObjectTREE_
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x140347d60
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BaseTreeData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BaseTreeData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -981,22 +955,14 @@ void* BaseTreeData_scalar_deleting_dtor(void* object, uint32_t flags)
     BaseTreeData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140347dc0
 namespace ns_TESObjectTREE_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectTREE_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectTREE_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1004,9 +970,7 @@ void* TESObjectTREE_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectTREE_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1030,14 +994,9 @@ template void BSTArray<ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Clear::NiMatr
 
 // @f4 0x140347e80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_Create {
-class MemoryManager;
 class TESObjectTREE;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectTREE* TESObjectTREE_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1054,12 +1013,9 @@ public:
 TESObjectTREE* ConcreteFormFactory<TESObjectTREE, static_cast<ENUM_FORM_ID>(40)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x118;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectTREE_ctor(storage);
     }

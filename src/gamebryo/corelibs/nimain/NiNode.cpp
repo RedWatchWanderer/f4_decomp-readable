@@ -48,6 +48,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiCamera.h"
 #include "types/NiCullingProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b984c0  gamebryo/corelibs/nimain/NiNode.cpp:845
 namespace ns_NiNode_CopyMembers {
@@ -655,19 +656,19 @@ public:
 void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    if (!(pkChild == 0)) {
+    if (pkChild != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value);
         NiAVObject_AttachParent(pkChild, self);
         outputValue1 = pkChild;
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value);
         NiTArray_InsertAt(self + 0x120, i, reinterpret_cast<uintptr_t>(&outputValue1));
         const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
-        if (!(atomicValue721 != 0)) {
+        if (atomicValue721 == 0) {
             const uint64_t value781 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<NiRefObject*>(pkChild)->DeleteThis();
         }
         const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
-        if (!(atomicValue871 != 0)) {
+        if (atomicValue871 == 0) {
             const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<DispatchInterface141b98ae0_63*>(pkChild)->DeleteThis();
         }
@@ -690,9 +691,8 @@ public:
 
 uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98b60_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -702,7 +702,6 @@ uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -837,9 +836,8 @@ public:
 
 uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98cb0_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -849,7 +847,6 @@ uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -973,9 +970,8 @@ public:
 
 uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98ea0_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -985,7 +981,6 @@ uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -1072,7 +1067,7 @@ void NiNode::NiNode_SetAt_NiPointer(unsigned int i, NiAVObject* pkChild, NiPoint
             ((NiTArray*)&m_kChildren)->SetAtGrow(i, &value2);
             DecRef(pkChild);
         }
-        aspAVObject = (NiAVObject*)0;
+        aspAVObject = nullptr;
     } else {
         NiAVObject* ptr2 = m_kChildren.m_pBase[i];
         if (ptr2 != 0) {
@@ -2708,19 +2703,12 @@ NiTObjectArray_NiPointer_NiAVObject* NiTObjectArray_NiPointer_NiAVObject::NiTObj
 // @f4 0x141b99f60
 namespace ns_NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint32_t flags) {
@@ -2735,19 +2723,12 @@ void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint
 
 // @f4 0x141b99fd0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2761,26 +2742,6 @@ void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint
 
 // @f4 0x141b9a040
 namespace ns_NiNode_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned);
-void  MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // src: RTTI
 
 // src: RTTI
@@ -2832,7 +2793,7 @@ void* NiNodeLayout::NiNode_scalar_deleting_dtor(uint32_t flags)
     NiAVObject_dtor();
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, true);
+        MemoryManager::Instance().Deallocate(this, true);
     }
     return this;
 }

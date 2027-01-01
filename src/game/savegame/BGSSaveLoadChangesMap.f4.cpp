@@ -43,12 +43,6 @@ struct BGSSaveLoadChangesMap {
     void RemoveAllChanges();
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* p);
-}
-
 void BGSSaveLoadChangesMap::RemoveAllChanges() {
     AutoWriteLock guard(&RWLock);
     BSTScatterTableEntry_unsigned_int_BGSFormChanges* it = pTable;
@@ -58,10 +52,7 @@ void BGSSaveLoadChangesMap::RemoveAllChanges() {
             --n;
             if (it->pNext) {
                 void* p = it->Value_UnloadedFormBuffer;
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(p, false);
+                MemoryManager::Instance().Deallocate(p, false);
                 it->Value_UnloadedFormBuffer = 0;
                 it->pNext = 0;
             }
@@ -244,7 +235,7 @@ uint32_t* BGSSaveLoadChangesMap_GetChangeFlags(BGSSaveLoadChangesMap* table, uin
     ReadGuard guard(&table->RWLock);
     BGSFormChanges changes;
     if (Find(table, aiFormID, &changes))
-        *out = (uint32_t)changes.iChangeFlags;
+        *out = changes.iChangeFlags;
     else
         *out = 0;
     return out;
@@ -667,19 +658,6 @@ namespace ns_BGSSaveLoadChangesMap_RemoveChanges {
 // BGSSaveLoadChangesMap::RemoveChanges
 // src: New Vegas twin BGSSaveLoadChangesMap::RemoveChanges (fnv_decomp fallout/misc/saveload/bgssaveloadchangesmap.cpp), CC0
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
@@ -690,7 +668,7 @@ class BGSFormChanges
 {
 public:
 	BGSFormChanges() : iChangeFlags(0), pBuffer(0) {}
-	static void Free(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+	static void Free(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 	void ReleaseBuffer()
 	{
 		Free(pBuffer);

@@ -467,13 +467,9 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkBufferedStreamReader_Buffer_dtor(Buffer* self)
 {
-  uint64_t value1;
-  int64_t value2;
-
-  value1 = reinterpret_cast<uint64_t>(self->begin);
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
-  return;
+  uint64_t value1 = reinterpret_cast<uint64_t>(self->begin);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), value1);
 }
 }   // namespace ns_hkBufferedStreamReader_Buffer_dtor
 
@@ -501,7 +497,7 @@ struct Object2
 int refillBuffer(hkStreamReader* apArg1, void* buf, int nbytes)
 {
     __int64 tmp;
-    Object2* result = (Object2*)(apArg1->isOk(&tmp, nbytes));
+    Object2* result = apArg1->isOk(&tmp, nbytes);
     if (result->m0 == 0)
     {
         return 0;
@@ -516,12 +512,12 @@ int refillBuffer(hkStreamReader* apArg1, void* buf, int nbytes)
         do
         {
             result2 = apArg1->read((uint8_t*)buf + (__int64)cur2, cur);
-            if ((int)result2 <= 0)
+            if (result2 <= 0)
             {
                 return cur2;
             }
-            cur = cur - result2;
-            cur2 = cur2 + result2;
+            cur -= result2;
+            cur2 += result2;
         } while ((cur) != 0);
         value5 = cur;
         value6 = cur2;
@@ -569,11 +565,8 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_char(uint64_t ptr)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_char
 

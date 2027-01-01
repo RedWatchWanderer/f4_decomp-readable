@@ -47,40 +47,38 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint64_t t0;
     uint8_t* createSharedClone;
     uint64_t t2;
     int32_t interlockedDecrement;
-    uint64_t t4;
     uint64_t t5;
     uint8_t* createSharedClone2;
     ((NiGeometry *)pkDest)->SetModelData((NiGeometryData *)(*(uint64_t *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject));
     NiAVObject_CopyMembers(self, pkDest, kCloning);
-    t0 = *(uint64_t*)(self + 0x128);
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(self + 0x128);
+    if (t0 != (uint64_t)0) {
         createSharedClone = NiObject_CreateSharedClone((uint8_t*)t0, kCloning);
         t2 = *(uint64_t*)(pkDest + 0x128);
-        if ((t2 != (uint64_t)createSharedClone)) {
-            if (((uint64_t)createSharedClone != (uint64_t)0)) {
+        if (t2 != (uint64_t)createSharedClone) {
+            if ((uint64_t)createSharedClone != (uint64_t)0) {
                 _InterlockedIncrement((long*)(createSharedClone + 0x8));
                 v0 = createSharedClone;
             } else {
                 v0 = 0;
             }
             *(uint64_t*)(pkDest + 0x128) = (uint64_t)v0;
-            if ((t2 != (uint64_t)0)) {
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-                if ((interlockedDecrement == 0)) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+            if (t2 != (uint64_t)0) {
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
+                if (interlockedDecrement == 0) {
+                    ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
                 }
             }
         }
     }
-    t4 = *(uint64_t*)(self + 0x120);
-    if ((t4 != (uint64_t)0)) {
+    uint64_t t4 = *(uint64_t*)(self + 0x120);
+    if (t4 != (uint64_t)0) {
         t5 = *(uint64_t*)(pkDest);
         createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
+        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
         v1 = (uint8_t*)t5;
     } else {
         v1 = self;
@@ -102,26 +100,20 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
 {
     uint8_t m_uiActiveMaterial_notused[4];
     uint64_t kName[1];
-    uint8_t bDefaultMaterialDirtyFlag;
-    uint32_t uiNumMaterials;
     uint8_t uiMaterialExtraData[4];
     uint64_t v0;
     NiBinaryStream* v1;
     uint32_t i;
     NiBinaryStream* v3;
     uint32_t v4;
-    NiBinaryStream* t0;
-    uint64_t r2;
     NiBinaryStream* t4;
-    NiBinaryStream* t7;
-    NiBinaryStream* t10;
     NiAVObject_LoadBinary(self, kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    t0 = kStream->m_pkIstr;
-    uiNumMaterials = 0;
-    r2 = t0->Read(&uiNumMaterials, 4);
-    if ((uiNumMaterials > 0)) {
+    NiBinaryStream* t0 = kStream->m_pkIstr;
+    uint32_t uiNumMaterials = 0;
+    uint64_t r2 = t0->Read(&uiNumMaterials, 4);
+    if (uiNumMaterials > 0) {
         v0 = r2;
         v1 = t0;
         i = 0;
@@ -133,17 +125,17 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
             BSFixedString_dtor(((uint8_t*)kName));
             v1 = t4;
             i = (i + 1);
-        } while ((i < uiNumMaterials));
+        } while (i < uiNumMaterials);
         v3 = v1;
         v4 = i;
     } else {
         v3 = t0;
         v4 = 0;
     }
-    t7 = kStream->m_pkIstr;
+    NiBinaryStream* t7 = kStream->m_pkIstr;
     t7->Read(reinterpret_cast<void*>(m_uiActiveMaterial_notused), 4);
-    t10 = kStream->m_pkIstr;
-    bDefaultMaterialDirtyFlag = (uint8_t)0x0;
+    NiBinaryStream* t10 = kStream->m_pkIstr;
+    uint8_t bDefaultMaterialDirtyFlag = (uint8_t)0x0;
     t10->Read(&bDefaultMaterialDirtyFlag, 1);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
@@ -214,9 +206,9 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* kStream)
         NiGeometryData* value4 = apArg1->m_spModelData;
         if (result2 != 0)
         {
-            void* value3 = apArg1->m_spModelData;
+            void* modelData = apArg1->m_spModelData;
             _InterlockedIncrement((long*)&result2->m_uiRefCount);
-            value4 = (NiGeometryData*)value3;
+            value4 = (NiGeometryData*)modelData;
         }
         apArg1->m_spModelData = (NiGeometryData*)result2;
         if (value4 != 0)
@@ -234,9 +226,9 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* kStream)
         NiSkinInstance* value8 = apArg1->m_spSkinInstance;
         if (result4 != 0)
         {
-            void* value7 = apArg1->m_spSkinInstance;
+            void* skinInstance = apArg1->m_spSkinInstance;
             _InterlockedIncrement((long*)&result4->m_uiRefCount);
-            value8 = (NiSkinInstance*)value7;
+            value8 = (NiSkinInstance*)skinInstance;
         }
         apArg1->m_spSkinInstance = (NiSkinInstance*)result4;
         if (value8 != 0)
@@ -747,7 +739,6 @@ struct NiGeometry
 
 class NiProperty
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -797,7 +788,6 @@ public:
 
 class Type2_120
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -847,7 +837,7 @@ public:
 
 void NiGeometry::UpdatePropertyControllers(unsigned __int64 UpdateData)
 {
-	if (((unsigned char)(m_uFlags >> 0x2e) & 1))
+	if ((unsigned char)(m_uFlags >> 0x2e) & 1)
 	{
 	NiProperty* p1282 = p128;
 	if (p1282)
@@ -1525,19 +1515,13 @@ void NiGeometry::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelective
 namespace ns_NiGeometry_CreateWorldNormals {
 // src: PC_PDB_2019 0x141bc85e0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
-uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
 void NiMatrix3_TransformVectors(uint8_t*, uint16_t, uint8_t*, uint8_t*);
 
 struct Point3Slot {
     float x, y, z;
     static void* operator new[](size_t sz)
     {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -1668,18 +1652,8 @@ bool FindEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_N
 
 // @f4 0x141bc89a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiGeometry {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSTScatterTableBase_KillTable_NiGeometry(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
@@ -1834,10 +1808,6 @@ struct BSTScatterTableBase   // the members used here
 
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_NiGeometry(void* entry, void* val);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void BSTScatterTableBase_dtor_NiGeometry(BSTScatterTableBase* self)
@@ -1854,10 +1824,7 @@ void BSTScatterTableBase_dtor_NiGeometry(BSTScatterTableBase* self)
             entries += 24;
         }
         void* buf = self->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
+        MemoryManager::Instance().Deallocate(buf, false);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -1946,12 +1913,6 @@ NiPointer_NiSkinInstance* NiPointer_NiSkinInstance_operator_assign(NiPointer_NiS
 
 // @f4 0x141bc90b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiGeometry {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist
 {
     void* dispatch;
@@ -1966,11 +1927,7 @@ BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* BSTScatterTableEntry_un
     pNext = 0;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1978,10 +1935,6 @@ BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* BSTScatterTableEntry_un
 
 // @f4 0x141bc9100
 namespace ns_NiGeometry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiGeometry_dtor(void*, int);
 
 void* NiGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1989,11 +1942,7 @@ void* NiGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiGeometry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -2003,36 +1952,18 @@ void* NiGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry {
 class ArrayAllocator;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry
 
 // @f4 0x141bc9280  bscore/BSTScatterTable.h:1666
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_NiGeometry(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 // @f4 0x141bc9370  bscore/BSTScatterTable.h:301
@@ -2158,9 +2089,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -2439,12 +2370,6 @@ namespace ns_BSTScatterTableBase_Rehash_NiGeometry {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
 struct BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist
@@ -2474,9 +2399,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
     BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* entries = (BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist), 0, false);
+    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* entries = (BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2505,9 +2428,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiGeometry

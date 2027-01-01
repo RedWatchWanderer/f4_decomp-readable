@@ -487,42 +487,41 @@ void CombatBehaviorThread_dtor(uint8_t *);
 void CombatBehaviorController::Abort()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v1;
-    uint64_t v2;
+    uint8_t *newCurrentThread;
+    uint64_t oldCurrentThread;
     bool v3;
 
     if (*(int64_t *)(self + 0x60) != 0) {
         if (*(int64_t *)(*(int64_t *)(self + 0x60) + 0x138) != 0) {
-            BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add((uint8_t *)(self + 0x48),(uint8_t **)(self + 0x60));
+            BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add(self + 0x48,(uint8_t **)(self + 0x60));
             ((CombatBehaviorThread *)(*(uint8_t **)(self + 0x60)))->Abort();
             while (*(int *)(self + 0x58) != 0) {
-                v1 = *(uint8_t **)(*(int64_t *)(self + 0x48) + (uint64_t)(*(int *)(self + 0x58) - 1U) * 8);
+                newCurrentThread = *(uint8_t **)(*(int64_t *)(self + 0x48) + (uint64_t)(*(int *)(self + 0x58) - 1U) * 8);
                 *(uint32_t *)(self + 0x58) = *(int *)(self + 0x58) - 1U;
-                v3 = ((CombatBehaviorThread *)(v1))->StartUpdate();
+                v3 = ((CombatBehaviorThread *)(newCurrentThread))->StartUpdate();
                 if (v3) {
-                    v2 = CombatBehaviorController_pCurrentThread;
-                    CombatBehaviorController_pCurrentThread = (uint64_t)(v1);
+                    oldCurrentThread = CombatBehaviorController_pCurrentThread;
+                    CombatBehaviorController_pCurrentThread = (uint64_t)(newCurrentThread);
                     do {
-                        v3 = ((CombatBehaviorThread *)(v1))->Update();
+                        v3 = ((CombatBehaviorThread *)(newCurrentThread))->Update();
                     } while (!v3);
-                    if (*(int64_t *)(v1 + 0x138) == 0) {
-                        ((CombatBehaviorController *)(self))->RemoveThread((CombatBehaviorThread *)(v1));
+                    if (*(int64_t *)(newCurrentThread + 0x138) == 0) {
+                        ((CombatBehaviorController *)(self))->RemoveThread((CombatBehaviorThread *)(newCurrentThread));
                     }
-                    CombatBehaviorController_pCurrentThread = v2;
+                    CombatBehaviorController_pCurrentThread = oldCurrentThread;
                 }
             }
         }
-        v1 = *(uint8_t **)(self + 0x60);
-        if (v1 != (uint8_t *)0x0) {
-            CombatBehaviorThread_dtor(v1);
+        newCurrentThread = *(uint8_t **)(self + 0x60);
+        if (newCurrentThread != nullptr) {
+            CombatBehaviorThread_dtor(newCurrentThread);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(newCurrentThread), false);
         }
         *(uint64_t *)(self + 0x60) = 0;
     }
-    return;
 }
 }   // namespace ns_CombatBehaviorController_Abort
 

@@ -53,11 +53,8 @@ struct Arg1
 };
 
 extern unsigned int BSSocketError_NONE;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int BSSocketError_INACTIVEDISABLED;
 void BSListenSocket_Accept(void*, void*, void*);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned int BSCompanionDirectConnection_ctor(unsigned __int64, unsigned __int64);
 void BSListenSocket_Renew(void*);
 
@@ -67,23 +64,19 @@ unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis,
 	Local10 kLocal10;
 	kLocal10.u0 = 0xffffffffffffffff;
 	BSListenSocket_Accept(&apThis->k8, &error, &kLocal10);
-	unsigned int v0 = error.PlatformCode;
+	unsigned int platformCode = error.PlatformCode;
 	apArg1->u0 = 0;
-	if (BSSocketError_NONE == v0)
+	if (BSSocketError_NONE == platformCode)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x108, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x108, 0, false);
 	if (!r2)
 	{
 	return 0;
 	}
 	unsigned int r3 = BSCompanionDirectConnection_ctor(r2, kLocal10.u0);
-	return (unsigned int)r3;
+	return r3;
 	}
-	if (BSSocketError_INACTIVEDISABLED == v0)
+	if (BSSocketError_INACTIVEDISABLED == platformCode)
 	{
 	BSListenSocket_Renew(&apThis->k8);
 	apArg1->u0 = 1;
@@ -104,12 +97,8 @@ struct BSCompanionDirectListener
     void* ListenSocket_Name; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSCompanionDirectListener_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSCompanionIListener_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSSocket_Disconnect(void*, int);
 void* BSSocket_Close(void*);
@@ -123,11 +112,7 @@ void* BSCompanionDirectListener_scalar_deleting_dtor(BSCompanionDirectListener* 
     BSCompanionIListener_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

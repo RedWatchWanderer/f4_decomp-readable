@@ -286,7 +286,6 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
 {
     NiRect_float PipboyRenderArea;
     NiRect_float PipboyRenderAreaPowerArmor;
-    void* tmp5;
     GameMenuBase_ctor(apThis);
     apThis->m0 = PipboyMenu_vftable_SWFToCodeFunctionHandler;
     apThis->m10 = PipboyMenu_vftable_BSInputEventUser;
@@ -318,13 +317,12 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&apThis->pFilterHolder__Myptr, &apThis->m20);
     {
       __declspec(align(8)) Object3* sub2 = (Object3*)&apThis->m70;
-      unsigned int value20 = apThis->ShaderFXObjectsA_iAllocSize;
+      unsigned int allocSize = apThis->ShaderFXObjectsA_iAllocSize;
       StackObj60 tmp;
-      void* value21;
-      value21 = apThis->pFilterHolder__Myptr;
+      void* value21 = apThis->pFilterHolder__Myptr;
       (&tmp.m0)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
       tmp.m8 = sub2;
-      uint32_t result18 = BSTArrayBase_AddUninitialized(&sub2->m10, &tmp, value20, 8);
+      uint32_t result18 = BSTArrayBase_AddUninitialized(&sub2->m10, &tmp, allocSize, 8);
       void** p = (void**)sub2->m0 + result18;
       if (p != 0)
       {
@@ -349,9 +347,8 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &PipboyRenderArea, &PipboyRenderAreaPowerArmor);
     PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, PipboyDataManager::PLAYER_INFO);
     apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer) && PlayerCharacter_GetDifficultyLevel(pPlayer) != 6;
-    uint32_t tmp4;
-    tmp4 = 0;
-    tmp5 = &tmp4;
+    uint32_t tmp4 = 0;
+    void* tmp5 = &tmp4;
     BSTArray_ForEach_lambda_08aa2a5f(&pPlayer->m738, &tmp5);
     return apThis;
 }
@@ -479,8 +476,7 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
-    void* result13 = HUDMode_QPipboy();
-    SendHUDMessage_PopHudMode(result13);
+    SendHUDMessage_PopHudMode(HUDMode_QPipboy());
     PipboyMenu_RemoveAllDataListeners(apThis);
     if (BSTSingletonSDMBase_pinstanceS_PipboyManager != 0)
     {
@@ -497,7 +493,7 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
     apThis->m130 = BSTEventSink_PipboyValueChangedEvent_vftable;
     apThis->m110 = BSTEventSink_PipboyValueChangedEvent_vftable;
     Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->mf0;
-    if ((((uint8_t)(sub->Type >> 6) & 1)) != 0)
+    if (((uint8_t)(sub->Type >> 6) & 1) != 0)
     {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->pObjectInterface, sub, sub->mValue);
         sub->pObjectInterface = 0;
@@ -1212,36 +1208,28 @@ extern uint32_t UserEvents_QPipboy_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool PipboyMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
-    uint32_t value1 = UserEvents_QCancel_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QCancel_local_static_guard = value2;
+    if ((UserEvents_QCancel_local_static_guard & 1) == 0) {
+        UserEvents_QCancel_local_static_guard = UserEvents_QCancel_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
-    char* value6 = UserEvents_QCancel_CancelStr;
     char* value7 = *reinterpret_cast<char**>(arEventName);
-    if (value7 != value6) {
-        uint32_t value8 = UserEvents_QPipboy_local_static_guard;
-        if ((value8 & 1) == 0) {
-            uint32_t value9 = value8 | 1;
-            UserEvents_QPipboy_local_static_guard = value9;
+    if (value7 != UserEvents_QCancel_CancelStr) {
+        if ((UserEvents_QPipboy_local_static_guard & 1) == 0) {
+            UserEvents_QPipboy_local_static_guard = UserEvents_QPipboy_local_static_guard | 1;
             BSFixedString_ctor_char(&UserEvents_QPipboy_PipboyStr, "Pipboy");
             atexit_atonexit(atexit_UserEvents_QPipboy_PipboyStr);
         }
-        char* value13 = UserEvents_QPipboy_PipboyStr;
         char* value14 = *reinterpret_cast<char**>(arEventName);
-        if (value14 != value13) {
+        if (value14 != UserEvents_QPipboy_PipboyStr) {
             return false;
         }
         char* value15 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        char* result16 = InterfaceStrings_QPipboyMenu();
-        UIMessageQueue_AddMessage(value15, result16, UIMT_HIDE);
+        UIMessageQueue_AddMessage(value15, InterfaceStrings_QPipboyMenu(), UIMT_HIDE);
         return true;
     }
     char* value18 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    char* result19 = InterfaceStrings_QPipboyMenu();
-    UIMessageQueue_AddMessage(value18, result19, UIMT_HIDE);
+    UIMessageQueue_AddMessage(value18, InterfaceStrings_QPipboyMenu(), UIMT_HIDE);
     return true;
 }
 
@@ -1380,51 +1368,42 @@ extern uint32_t UserEvents_QQuickStats_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyMenu_UpdateStoredPipboyPage(char* arEventName)
 {
-    uint32_t value1 = UserEvents_QQuickStats_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QQuickStats_local_static_guard = value2;
+    if ((UserEvents_QQuickStats_local_static_guard & 1) == 0) {
+        UserEvents_QQuickStats_local_static_guard = UserEvents_QQuickStats_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QQuickStats_QuickStatsStr, "QuickStats");
         atexit_atonexit(atexit_UserEvents_QQuickStats_QuickStatsStr);
     }
-    char* value6 = UserEvents_QQuickStats_QuickStatsStr;
     char* value7 = *reinterpret_cast<char**>(arEventName);
-    if (value7 == value6) {
+    if (value7 == UserEvents_QQuickStats_QuickStatsStr) {
         CurrPage = 0;
         return;
     }
-    uint32_t value8 = UserEvents_QQuickInventory_local_static_guard;
-    if ((value8 & 1) == 0) {
-        uint32_t value9 = value8 | 1;
-        UserEvents_QQuickInventory_local_static_guard = value9;
+    if ((UserEvents_QQuickInventory_local_static_guard & 1) == 0) {
+        UserEvents_QQuickInventory_local_static_guard = UserEvents_QQuickInventory_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QQuickInventory_QuickInventoryStr, "QuickInventory");
         atexit_atonexit(atexit_UserEvents_QQuickInventory_QuickInventoryStr);
     }
-    char* value13 = UserEvents_QQuickInventory_QuickInventoryStr;
     char* value14 = *reinterpret_cast<char**>(arEventName);
-    if (value14 == value13) {
+    if (value14 == UserEvents_QQuickInventory_QuickInventoryStr) {
         CurrPage = 1;
         return;
     }
-    char* result15 = UserEvents_QQuickData();
-    char* value16 = *reinterpret_cast<char**>(result15);
+    char* value16 = *reinterpret_cast<char**>(UserEvents_QQuickData());
     char* value17 = *reinterpret_cast<char**>(arEventName);
     if (value17 == value16) {
         CurrPage = 2;
         return;
     }
-    char* result18 = UserEvents_QQuickMap(value16);
-    char* value19 = *reinterpret_cast<char**>(result18);
+    char* value19 = *reinterpret_cast<char**>(UserEvents_QQuickMap(value16));
     char* value20 = *reinterpret_cast<char**>(arEventName);
     if (value20 == value19) {
         CurrPage = 3;
         return;
     }
-    char* result21 = UserEvents_QQuickRadio(value19);
-    uint32_t value22 = CurrPage;
-    char* value23 = *reinterpret_cast<char**>(result21);
+    char* quickRadioString = UserEvents_QQuickRadio(value19);
+    char* value23 = *reinterpret_cast<char**>(quickRadioString);
     char* value24 = *reinterpret_cast<char**>(arEventName);
-    uint32_t value25 = value24 == value23 ? 4 : value22;
+    uint32_t value25 = value24 == value23 ? 4 : CurrPage;
     CurrPage = value25;
 }
 }   // namespace ns_PipboyMenu_UpdateStoredPipboyPage
@@ -1535,33 +1514,21 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const ch
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyMenu_UpdatePipboyData(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x110));
     reinterpret_cast<PipboyStatsMenu*>(self + 0x110)->UpdateData();
-    char* value3 = *reinterpret_cast<char**>((self + 0x130));
     reinterpret_cast<PipboySpecialMenu*>(self + 0x130)->UpdateData();
-    char* value5 = *reinterpret_cast<char**>((self + 0x148));
     reinterpret_cast<PipboyPerksMenu*>(self + 0x148)->UpdateData();
-    char* value7 = *reinterpret_cast<char**>((self + 0x160));
     reinterpret_cast<PipboyInventoryMenu*>(self + 0x160)->UpdateData();
-    char* value9 = *reinterpret_cast<char**>((self + 0x178));
     reinterpret_cast<PipboyQuestMenu*>(self + 0x178)->UpdateData();
-    char* value11 = *reinterpret_cast<char**>((self + 0x190));
     reinterpret_cast<PipboyWorkshopMenu*>(self + 0x190)->UpdateData();
-    char* value13 = *reinterpret_cast<char**>((self + 0x1A8));
     reinterpret_cast<PipboyLogMenu*>(self + 0x1A8)->UpdateData();
-    char* value15 = *reinterpret_cast<char**>((self + 0x1C0));
     reinterpret_cast<PipboyMapMenu*>(self + 0x1C0)->UpdateData();
-    char* value17 = *reinterpret_cast<char**>((self + 0x220));
     reinterpret_cast<PipboyRadioMenu*>(self + 0x220)->UpdateData();
-    char* value19 = *reinterpret_cast<char**>((self + 0x240));
     reinterpret_cast<PipboyPlayerInfoMenu*>(self + 0x240)->UpdateData();
     PipboyMenu_RefreshCursor(self);
     uint32_t value22 = *reinterpret_cast<uint32_t*>((self + 0x28));
     char* value23 = *reinterpret_cast<char**>((self + 0x30));
-    char* value24 = *reinterpret_cast<char**>((self + 0x20));
-    uint32_t value25 = value22 & 0x8f;
-    bool value26 = value25 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value24, value23, 0, "InvalidateData", 0, 0, value26);
+    char* objectInterface = *reinterpret_cast<char**>((self + 0x20));
+    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value23, 0, "InvalidateData", 0, 0, (value22 & 0x8f) == 0xA);
 }
 }   // namespace ns_PipboyMenu_UpdatePipboyData
 
@@ -2177,8 +2144,8 @@ void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
 {
     *((self + 0x25A)) = abShow;
     PipboyMenu_RefreshCursor(self);
-    char* value2 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-    PipboyManager_TriggerScreenEffect(value2, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
+    char* pipboyManager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
+    PipboyManager_TriggerScreenEffect(pipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
 }
 
 // @f4 0x140b960f0  game/interface/menus/PipboyMenu.cpp:153
@@ -2367,8 +2334,7 @@ void* TravelMarkerStateChange_NotifyOfChange(void*, void*, int, int);
 
 int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
 {
-    void* spref;
-    spref = 0;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(aMapMarker, &spref);
     void* value8 = spref;
     if (spref != 0)
@@ -2380,8 +2346,8 @@ int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
             TravelMarkerStateChange_NotifyOfChange(aMapMarker, pdata, apArg1->aMarkerID->m0, 0);
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

@@ -425,14 +425,11 @@ uint64_t BSFixedStringCS_QString(uint64_t);
 void BGSAssociationType_GetAssociationLabel(int64_t self,int aeMember,int aeSex)
 
 {
-  char *ptext;
-
-  ptext = (char *)BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeSex + ((int64_t)aeMember + 2) * 2) *
+  char *ptext = (char *)BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeSex + ((int64_t)aeMember + 2) * 2) *
                                                  8));
-  if (((ptext == (char *)0x0) || (*ptext == '\0')) && (aeSex == 1)) {
+  if (((ptext == nullptr) || (*ptext == '\0')) && (aeSex == 1)) {
     BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeMember + 2) * 0x10));
   }
-  return;
 }
 
 // @f4 0x14055b4e0  shared/formcomponents/TESForm.h:206
@@ -487,11 +484,6 @@ ConcreteFormFactory<BGSAssociationType, 127>::~ConcreteFormFactory()
 
 // @f4 0x14055b5b0
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 class BGSAssociationType;
 class IFormFactory;
 void IFormFactory_dtor(IFormFactory* factory) throw();
@@ -527,9 +519,7 @@ AssociationTypeFactory* AssociationTypeFactory::ConcreteFormFactory_BGSAssociati
     this->ConcreteFormFactory<BGSAssociationType, 0x7f>::~ConcreteFormFactory();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;
@@ -538,11 +528,6 @@ AssociationTypeFactory* AssociationTypeFactory::ConcreteFormFactory_BGSAssociati
 
 // @f4 0x14055b620
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSAssociationType {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSAssociationType (form type 0x7f).
 struct BGSAssociationTypeFormFactory {
     const void* vtable;
@@ -559,9 +544,7 @@ BGSAssociationTypeFormFactory* ConcreteObjectFormFactory_BGSAssociationType_Scal
     IFormFactory_UnregisterFormFactory(0x7f);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -569,8 +552,6 @@ BGSAssociationTypeFormFactory* ConcreteObjectFormFactory_BGSAssociationType_Scal
 
 // @f4 0x14055b690
 namespace ns_BGSAssociationType_scalar_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char BGSAssociationType_vftable[];
 
 
@@ -586,8 +567,6 @@ struct BGSAssociationType
 void TESForm_ClearData(BGSAssociationType* object);
 void BSFixedStringCS_dtor(BSFixedStringCS* sub);
 void TESForm_dtor(BGSAssociationType* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* object, int flags)
 {
@@ -605,10 +584,7 @@ BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* 
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -616,14 +592,9 @@ BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* 
 }   // namespace ns_BGSAssociationType_scalar_deleting_dtor
 
 // @f4 0x14055b730  shared/formcomponents/TESForm.h:210
-class MemoryManager;
 class BGSAssociationType;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSAssociationType* BGSAssociationType_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -640,12 +611,9 @@ public:
 BGSAssociationType* ConcreteFormFactory<BGSAssociationType, static_cast<ENUM_FORM_ID>(127)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x48;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BGSAssociationType_ctor(storage);
     }

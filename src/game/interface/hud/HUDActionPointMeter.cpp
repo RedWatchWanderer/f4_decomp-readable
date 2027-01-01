@@ -95,12 +95,12 @@ void HUDActionPointMeter_dtor(uint64_t *self)
   self[10] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable_BSTEventSink);
   self[0x81] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable);
   if (BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent != 0) {
-    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10), (uint64_t)(self + 0x81));
+    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10, (uint64_t)(self + 0x81));
   }
   BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x85));
   self[0x82] = reinterpret_cast<uint64_t>(BSTValueEventSink_ShowingWideSubtitleEvent_vftable);
   if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent != 0) {
-    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10), (uint64_t)(self + 0x82));
+    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10, (uint64_t)(self + 0x82));
   }
   if (*(char *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue != '\0') {
     *(uint8_t *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue = 0;
@@ -112,7 +112,6 @@ void HUDActionPointMeter_dtor(uint64_t *self)
   BSFixedString_dtor((uint64_t)(self + 0x7c));
   BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x66));
   HUDMeterBase_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_HUDActionPointMeter_dtor
 
@@ -1190,17 +1189,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(BSTArray_HUDModeType* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 8;
-        value2 = value2 - 1;
+        value1 += 8;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1208,7 +1206,6 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(BSTArray_HUDModeType* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor
 
@@ -1535,15 +1532,13 @@ void HUDComponentBase_dtor(HUDComponentBase* apArg1)
         void* value6 = sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -1618,17 +1613,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void HUDModes_dtor(HUDModes* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->ValidHUDModesA.pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->ValidHUDModesA.pBuffer);
   if (value1 != 0) {
     if (self->ValidHUDModesA.iSize != 0) {
       value2 = (uint64_t)self->ValidHUDModesA.iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 8;
-        value2 = value2 - 1;
+        value1 += 8;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1636,7 +1630,6 @@ void HUDModes_dtor(HUDModes* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_HUDModes_dtor
 
@@ -1644,16 +1637,11 @@ void HUDModes_dtor(HUDModes* self)
 namespace ns_BSTEventSink_MeleeAttackJustReleasedEvent_scalar_deleting_dtor {
 struct MeleeAttackJustReleasedEvent;
 template <class Event> struct BSTEventSink { virtual ~BSTEventSink() {} };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 BSTEventSink<MeleeAttackJustReleasedEvent>* BSTEventSink_MeleeAttackJustReleasedEvent_scalar_deleting_dtor(BSTEventSink<MeleeAttackJustReleasedEvent>* sink, unsigned int flags)
 {
     sink->BSTEventSink<MeleeAttackJustReleasedEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -1661,13 +1649,6 @@ BSTEventSink<MeleeAttackJustReleasedEvent>* BSTEventSink_MeleeAttackJustReleased
 
 // @f4 0x140a05290
 namespace ns_BSTEventSink_ShowingWideSubtitleEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (BSTEventSink<ShowingWideSubtitleEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class BSTEventSink
@@ -1683,9 +1664,7 @@ void* BSTEventSink<ShowingWideSubtitleEvent>::BSTEventSink_ShowingWideSubtitleEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1693,12 +1672,6 @@ void* BSTEventSink<ShowingWideSubtitleEvent>::BSTEventSink_ShowingWideSubtitleEv
 
 // @f4 0x140a052e0
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -1741,10 +1714,7 @@ BSTValueEventSink<ShowingWideSubtitleEvent>* BSTValueEventSink_ShowingWideSubtit
 {
     sink->BSTValueEventSink<ShowingWideSubtitleEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -1755,10 +1725,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_MeleeAttackJustRele
 extern void* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_MeleeAttackJustReleasedEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfMeleeAttackJustReleasedEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfMeleeAttackJustReleasedEvent(void* object, uint32_t flags) {
@@ -1766,10 +1732,7 @@ void* DeleteEventSourceOfMeleeAttackJustReleasedEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1780,10 +1743,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingWideSubtitle
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventShowingWideSubtitleEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingWideSubtitleEvent(void* object, uint32_t flags) {
@@ -1791,10 +1750,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingWideSubtitleEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1805,10 +1761,6 @@ namespace ns_BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_scalar_deleting
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ShowingWideSubtitleEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfShowingWideSubtitleEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfShowingWideSubtitleEvent(void* object, uint32_t flags) {
@@ -1816,10 +1768,7 @@ void* DeleteEventSourceOfShowingWideSubtitleEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1827,32 +1776,20 @@ void* DeleteEventSourceOfShowingWideSubtitleEvent(void* object, uint32_t flags) 
 
 // @f4 0x140a054c0
 namespace ns_HUDActionPointMeter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDActionPointMeter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDActionPointMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDActionPointMeter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_HUDActionPointMeter_scalar_deleting_dtor
 
 // @f4 0x140a05520
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* HUDModeType_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1860,11 +1797,7 @@ void* HUDModeType_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

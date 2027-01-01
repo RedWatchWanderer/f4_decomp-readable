@@ -60,11 +60,6 @@ template<class T> struct BSTArray {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
 struct BGSDecalGroup {
     bool bPermanentGroup;
     bool bManualSaveLoad;
@@ -73,9 +68,7 @@ struct BGSDecalGroup {
 
     BGSDecalGroup() : bPermanentGroup(true), bManualSaveLoad(true) {}
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -620,7 +613,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->uiRefCount) >> 11) != uiIndex)
+                || (aspObject->uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         }
         else

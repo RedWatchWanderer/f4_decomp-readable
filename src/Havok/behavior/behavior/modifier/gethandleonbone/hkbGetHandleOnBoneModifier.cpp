@@ -383,13 +383,12 @@ extern uint64_t hkbVariableBindingSet_findBindingByMemberPath(uint64_t, uint64_t
 
 uint8_t hkbGetHandleOnBoneModifier_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  int64_t value1;
   int64_t findBindingByMemberPath;
   bool value3;
   bool value4;
-  uint8_t value5;
+  uint8_t result;
 
-  value1 = *(int64_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_variableBindingSet_m_pntr;
+  int64_t value1 = *(int64_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_variableBindingSet_m_pntr;
   if (((fields::hkbGetHandleOnBoneModifier *)self)->m_ragdollBoneIndex < 0) {
     if (value1 != 0) {
       findBindingByMemberPath = hkbVariableBindingSet_findBindingByMemberPath((uint64_t)(value1), (uint64_t)("ragdollBoneIndex"));
@@ -413,13 +412,13 @@ done:
     value4 = true;
   }
   if ((value3) && (value4)) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("The animation and the ragdoll bone cannot both be set."));
-    value5 = 0;
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("The animation and the ragdoll bone cannot both be set."));
+    result = 0;
   }
   else {
-    value5 = 1;
+    result = 1;
   }
-  return value5;
+  return result;
 }
 
 // @f4 0x141ede000  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:165
@@ -430,15 +429,12 @@ extern void hkbGetHandleOnBoneModifier_ctor(uint64_t, uint64_t);
 
 void hkbGetHandleOnBoneModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
-  hkbGetHandleOnBoneModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbGetHandleOnBoneModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_cloneNode
 

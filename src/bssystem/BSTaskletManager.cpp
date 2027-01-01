@@ -163,15 +163,15 @@ public:
 void BSTaskletManager_DestroyTaskGroup(uint64_t self, BSTaskletGroup* aGroup, uint8_t abPoll)
 {
     BSTaskletGroupData* value181 = aGroup->pData;
-    if (!(value181 == 0)) {
+    if (value181 != 0) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(value181);
         reinterpret_cast<DispatchInterface_24*>(value181)->Cancel();
-        BSTaskletGroupData* value391 = aGroup->pData;
-        if (!(value391 == 0)) {
-            const uint8_t value471 = value391->bComplete;
-            if (!(value471 != 0)) {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value391);
-                reinterpret_cast<DispatchInterface_3c*>(value391)->WaitForCompletion(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
+        BSTaskletGroupData* oldGroup = aGroup->pData;
+        if (oldGroup != 0) {
+            const uint8_t value471 = oldGroup->bComplete;
+            if (value471 == 0) {
+                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(oldGroup);
+                reinterpret_cast<DispatchInterface_3c*>(oldGroup)->WaitForCompletion(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
             }
         }
         const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self);
@@ -464,11 +464,6 @@ void BSTaskletData_OnComplete(BSTaskletData* object)
 
 // @f4 0x141b6cab0
 namespace ns_BSTasklet_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTasklet@@)
 class BSTasklet {
 public:
@@ -481,10 +476,7 @@ void* ScalarDeletingDestructor(BSTasklet* object, unsigned int flags)
 {
     object->BSTasklet::~BSTasklet();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -492,11 +484,6 @@ void* ScalarDeletingDestructor(BSTasklet* object, unsigned int flags)
 
 // @f4 0x141b6cb00
 namespace ns_BSTaskletData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTaskletData@@)
 class BSTaskletData {
 public:
@@ -509,10 +496,7 @@ void* ScalarDeletingDestructor(BSTaskletData* object, unsigned int flags)
 {
     object->BSTaskletData::~BSTaskletData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -520,11 +504,6 @@ void* ScalarDeletingDestructor(BSTaskletData* object, unsigned int flags)
 
 // @f4 0x141b6cb50
 namespace ns_BSTaskletGroupData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTaskletGroupData@@)
 class BSTaskletGroupData {
 public:
@@ -537,10 +516,7 @@ void* ScalarDeletingDestructor(BSTaskletGroupData* object, unsigned int flags)
 {
     object->BSTaskletGroupData::~BSTaskletGroupData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -548,11 +524,6 @@ void* ScalarDeletingDestructor(BSTaskletGroupData* object, unsigned int flags)
 
 // @f4 0x141b6cba0
 namespace ns_BSTaskletManagerCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTaskletManagerCallback@@)
 class BSTaskletManagerCallback {
 public:
@@ -565,10 +536,7 @@ void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int fl
 {
     object->BSTaskletManagerCallback::~BSTaskletManagerCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

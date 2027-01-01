@@ -58,10 +58,10 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
         while (bOk) {
             if (uicurrIndex + sizeof(RiffChunkHeader) >= auiBufferSize)
                 break;
-            RiffChunkHeader* pHeader = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uicurrIndex);
+            RiffChunkHeader* pcurHdr = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uicurrIndex);
             uicurrIndex += sizeof(RiffChunkHeader);
-            bOk = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
-            uicurrIndex += pHeader->dwDataSize;
+            bOk = ParseChunk_RiffChunkHeader_uchar(*pcurHdr, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
+            uicurrIndex += pcurHdr->dwDataSize;
         }
     }
     aruiBytesParsed = uicurrIndex;
@@ -305,12 +305,12 @@ bool ParseChunk(RiffChunkHeader& arChunkHdr, uint8_t* apBuffer, uint32_t auiBufS
             Unknown_Array<uint32_t>& rCuePoints = arResults.CuePointsA;
             rCuePoints.SetAllocSize(uiCount);
             uint32_t uiPrevious = 0;
-            bool bAscending = true;
+            bool bcontinue = true;
             const Unknown_CuePoint* pPoint = pCues->Points;
-            for (uint32_t ui = 0; bAscending && ui < pCues->dwCuePoints; ++ui, ++pPoint) {
+            for (uint32_t ui = 0; bcontinue && ui < pCues->dwCuePoints; ++ui, ++pPoint) {
                 uint32_t uiOffset = pPoint->dwSampleOffset;
-                bAscending = uiOffset > uiPrevious;
-                if (bAscending) {
+                bcontinue = uiOffset > uiPrevious;
+                if (bcontinue) {
                     Unknown_Functor functor;
                     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     functor.allocator = &rCuePoints.allocator;

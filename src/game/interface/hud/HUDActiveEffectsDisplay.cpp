@@ -1614,12 +1614,6 @@ void Scaleform_GFx_MemberValueSet_dtor(MemberValueSet* array)
 
 // @f4 0x140a087d0
 namespace ns_BSTEventSink_PlayerActiveEffectIconsEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct PlayerActiveEffectIconsEvent;
 
 // src: RTTI (BSTEventSink<PlayerActiveEffectIconsEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1637,9 +1631,7 @@ void* BSTEventSink<PlayerActiveEffectIconsEvent>::BSTEventSink_PlayerActiveEffec
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1647,12 +1639,6 @@ void* BSTEventSink<PlayerActiveEffectIconsEvent>::BSTEventSink_PlayerActiveEffec
 
 // @f4 0x140a08820
 namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -1702,10 +1688,7 @@ BSTValueEventSink<PlayerActiveEffectIconsEvent>* BSTValueEventSink_PlayerActiveE
 {
     sink->BSTValueEventSink<PlayerActiveEffectIconsEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -1716,10 +1699,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerActiveEffectI
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_PlayerActiveEffectIconsEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfPlayerActiveEffectIconsEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfPlayerActiveEffectIconsEvent(void* object, uint32_t flags) {
@@ -1727,10 +1706,7 @@ void* DeleteEventSourceOfPlayerActiveEffectIconsEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1740,12 +1716,6 @@ void* DeleteEventSourceOfPlayerActiveEffectIconsEvent(void* object, uint32_t fla
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
@@ -1769,11 +1739,7 @@ EventSource140a08920* EventSource140a08920::BSTGlobalEvent_EventSource_scalar_de
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1792,11 +1758,6 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     BSGFxShaderFXTarget* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_BSGFxShaderFXTarget* std_unique_ptr_scalar_deleting_dtor_BSGFxShaderFXTarget(std_unique_ptr_BSGFxShaderFXTarget* holder, uint32_t flags)
@@ -1805,10 +1766,7 @@ std_unique_ptr_BSGFxShaderFXTarget* std_unique_ptr_scalar_deleting_dtor_BSGFxSha
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -1816,22 +1774,14 @@ std_unique_ptr_BSGFxShaderFXTarget* std_unique_ptr_scalar_deleting_dtor_BSGFxSha
 
 // @f4 0x140a08a00
 namespace ns_HUDActiveEffectsDisplay_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDActiveEffectsDisplay_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDActiveEffectsDisplay_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDActiveEffectsDisplay_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1881,10 +1831,6 @@ public:
 } // namespace Scaleform
 
 extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" void MemoryManager_Deallocate(char* mgr, void* p, bool aligned);
-extern "C" void MemoryManager_UpdateInitState(char* mgr, unsigned int* state);
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // src: PC_PDB_2019 0x140a08a60
 void* Scaleform_GFx_MemberValue_scalar_deleting_dtor(void* pthis, unsigned int flags)
@@ -1910,9 +1856,7 @@ void* Scaleform_GFx_MemberValue_scalar_deleting_dtor(void* pthis, unsigned int f
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pthis, false);
+        MemoryManager::Instance().Deallocate(pthis, false);
     }
     return pthis;
 }

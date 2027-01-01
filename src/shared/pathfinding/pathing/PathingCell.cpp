@@ -284,7 +284,7 @@ uint64_t PathingCell_GetWorldSpace(PathingCell* self)
     const uint32_t value1 = self->Info.WorldSpaceID;
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_Pathing;
     TESForm* pform = Pathing_GetFormByNumericID(value2, value1);
-    if (!(pform == 0)) {
+    if (pform != 0) {
         const uint8_t value4 = pform->cFormType;
         return (value4 == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
     }
@@ -485,10 +485,9 @@ TESObjectCELL* PathingCell_GetCell();
 unsigned char PathingCell_QAttached()
 {
 	TESObjectCELL* pcell = PathingCell_GetCell();
-	TESObjectCELL* v0 = pcell;
-	if (v0)
+	if (pcell)
 	{
-	if (v0->cCellState == 8)
+	if (pcell->cCellState == 8)
 	{
 	return 1;
 	}
@@ -1262,9 +1261,9 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTabl
     BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

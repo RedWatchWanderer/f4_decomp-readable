@@ -16,6 +16,7 @@
 #include "types/NiUpdateData.h"
 #include "types/NiFloatData.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c44060  gamebryo/corelibs/nianimation/NiRollController.cpp:49
 namespace ns_NiRollController_CreateClone {
@@ -128,7 +129,6 @@ void NiFloatController_LoadBinary();
 void NiRollController_LoadBinary(void)
 {
     NiFloatController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c44160  gamebryo/corelibs/nianimation/NiRollController.cpp:69
@@ -137,7 +137,6 @@ void NiFloatController_LinkObject();
 void NiRollController_LinkObject(void)
 {
     NiFloatController_LinkObject();
-    return;
 }
 
 // @f4 0x141c44170  gamebryo/corelibs/nianimation/NiRollController.cpp:74
@@ -146,7 +145,6 @@ void NiFloatController_RegisterStreamables();
 void NiRollController_RegisterStreamables(void)
 {
     NiFloatController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c44180  gamebryo/corelibs/nianimation/NiRollController.cpp:79
@@ -155,7 +153,6 @@ void NiFloatController_SaveBinary();
 void NiRollController_SaveBinary(void)
 {
     NiFloatController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c44190  gamebryo/corelibs/nianimation/NiRollController.cpp:84
@@ -164,7 +161,6 @@ void NiFloatController_IsEqual();
 void NiRollController_IsEqual(void)
 {
     NiFloatController_IsEqual();
-    return;
 }
 
 // @f4 0x141c441a0  gamebryo/corelibs/nianimation/NiRollController.cpp:61
@@ -344,7 +340,6 @@ void NiRollController_CreateObject();
 void CreateNS_NiRollController_Create(void)
 {
     NiRollController_CreateObject();
-    return;
 }
 
 // @f4 0x141c44420  gamebryo/corelibs/nianimation/NiFloatController.inl:19
@@ -411,7 +406,6 @@ NiRollController* NiRollController_ctor(NiRollController* controller, NiFloatDat
 // @f4 0x141c444d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiFloatController_dtor(void*, int);
 
@@ -420,11 +414,7 @@ void* NiFloatController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiFloatController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -432,7 +422,6 @@ void* NiFloatController_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141c44530
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiFloatController_dtor(void*, int);
 
@@ -441,11 +430,7 @@ void* NiRollController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiFloatController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -1,4 +1,6 @@
 // Functions of shared/fileio/ModelLoader in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -78,6 +80,7 @@
 #include "layout/NiPointer_NiNode.h"
 #include "types/QueuedReference.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 namespace Scaleform { class SysAllocBase; }
 
@@ -207,7 +210,7 @@ void BSTArrayBase_ctor(uint64_t);
 uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 
 {
-  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(self),(uint64_t)(aePriority),(uint64_t)(0),(uint8_t)(1));
+  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(self),aePriority,(uint64_t)(0),(uint8_t)(1));
   *self = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
   self[0xc] = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
   *(uint32_t *)(self + 0x11) = 0x80000000;
@@ -386,11 +389,11 @@ void QueuedReference_dtor(__int64 self)
     unsigned int v1093;
     unsigned int interlockedDecrement2;
     __int64 v1096;
-    __int64 v1110;
+    __int64 attachDistant3DTask;
     unsigned int v1111;
     __int64 v1112;
     unsigned int v1113;
-    __int64 v1127;
+    __int64 oldCloned3D;
     __int64 v1128;
     __int64 v1142;
     __int64 t13;
@@ -401,87 +404,87 @@ void QueuedReference_dtor(__int64 self)
     int t28;
     __int64 t33;
     int t35;
-    v1006 = (__int64)((__int64)QueuedReference_vftable_QueuedFile);
-    v1007 = (__int64)((__int64)(self));
-    v1008 = (__int64)((__int64)&spref);
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1006);
-    v1009 = (__int64)((__int64)QueuedReference_vftable_BSResource);
-    v1010 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(v1009);
-    v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 776));
-    v1012 = (__int64)((__int64)&v_lh0);
+    v1006 = (__int64)QueuedReference_vftable_QueuedFile;
+    v1007 = self;
+    v1008 = (__int64)&spref;
+    *(__int64*)((char*)(self)) = v1006;
+    v1009 = (__int64)QueuedReference_vftable_BSResource;
+    v1010 = (unsigned int)0;
+    *(__int64*)((char*)(self) + 96) = v1009;
+    v1011 = (unsigned int)(*(int*)((char*)(self) + 776));
+    v1012 = (__int64)&v_lh0;
     v_lh0 = (int)(v1011);
-    spref = (__int64)(v1010);
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1012), (__int64)(v1008));
-    v1026 = (__int64)(spref);
-    v1027 = (unsigned int)((int)(-1));
+    spref = v1010;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1012, v1008);
+    v1026 = spref;
+    v1027 = (unsigned int)(-1);
     if (v1026 != (__int64)0) {
-        if ((__int64)*(__int64*)((char*)(v1026) + 240) == v1010) {
-            v1028 = (__int64)(v1026 + (__int64)72);
-            hasAnimationGraphManager = (unsigned char)IAnimationGraphManagerHolder_HasAnimationGraphManager((__int64)(v1028));
+        if (*(__int64*)((char*)(v1026) + 240) == v1010) {
+            v1028 = v1026 + (__int64)72;
+            hasAnimationGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(v1028);
             if (hasAnimationGraphManager != (unsigned char)0) {
-                v1042 = (__int64)(v1007 + (__int64)216);
-                v1043 = (unsigned int)((unsigned int)(v1010) + (unsigned int)2);
-                v1044 = (__int64)((__int64)&spref);
-                v1045 = (__int64)((__int64)&animloaderTask);
-                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint((__int64)(v1045), (__int64)(v1044), (__int64)(v1042), (int)((int)(v1043)), (int)((int)3));
-                v1059 = (__int64)(*(__int64*)((char*)((__int64)&animloaderTask) + 792));
+                v1042 = v1007 + (__int64)216;
+                v1043 = (unsigned int)(v1010) + (unsigned int)2;
+                v1044 = (__int64)&spref;
+                v1045 = (__int64)&animloaderTask;
+                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(v1045, v1044, v1042, (int)(v1043), 3);
+                v1059 = *(__int64*)((char*)((__int64)&animloaderTask) + 792);
                 if (v1059 != (__int64)0) {
-                    v1060 = (__int64)(v1059 + (__int64)32);
-                    v1061 = (unsigned int)(v1027);
-                    t13 = (__int64)((__int64)&*(int*)((char*)(v1060) + 8));
+                    v1060 = v1059 + (__int64)32;
+                    v1061 = v1027;
+                    t13 = (__int64)&*(int*)((char*)(v1060) + 8);
                     interlockedDecrement = (int)_InterlockedDecrement((long*)(t13));
-                    t15 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
+                    t15 = interlockedDecrement & (unsigned int)1023;
                     if (t15 == (unsigned int)0) {
-                        v1064 = (__int64)(*(__int64*)((char*)(v1060)));
+                        v1064 = *(__int64*)((char*)(v1060));
                         ((NiRefObject*)(v1060))->DeleteThis();
                     }
                 }
-                v1078 = (__int64)((__int64)&animloaderTask);
-                IAnimationGraphManagerLoadingTask_dtor((__int64)(v1078));
+                v1078 = (__int64)&animloaderTask;
+                IAnimationGraphManagerLoadingTask_dtor(v1078);
             }
-            v1026 = (__int64)(spref);
+            v1026 = spref;
         }
         if (v1026 != (__int64)0) {
-            v1092 = (__int64)(v1026 + (__int64)32);
-            v1093 = (unsigned int)(v1027);
-            t20 = (__int64)((__int64)&*(int*)((char*)(v1092) + 8));
+            v1092 = v1026 + (__int64)32;
+            v1093 = v1027;
+            t20 = (__int64)&*(int*)((char*)(v1092) + 8);
             interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t20));
-            t22 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
+            t22 = interlockedDecrement2 & (unsigned int)1023;
             if (t22 == (unsigned int)0) {
-                v1096 = (__int64)(*(__int64*)((char*)(v1092)));
+                v1096 = *(__int64*)((char*)(v1092));
                 ((vc1*)(v1092))->DeleteThis();
             }
         }
     }
-    v1110 = (__int64)(*(__int64*)((char*)(v1007) + 792));
-    v1111 = (unsigned int)((int)1);
-    if (v1110 != (__int64)0) {
-        t26 = (__int64)((__int64)&*(int*)((char*)(v1110) + 48));
+    attachDistant3DTask = *(__int64*)((char*)(v1007) + 792);
+    v1111 = (unsigned int)(1);
+    if (attachDistant3DTask != (__int64)0) {
+        t26 = (__int64)&*(int*)((char*)(attachDistant3DTask) + 48);
         t28 = (int)_InterlockedDecrement((long*)(t26));
-        if (t28 == (int)0) {
-            v1112 = (__int64)(*(__int64*)((char*)(v1110)));
-            v1113 = (unsigned int)(v1111);
-            ((IOTask*)(v1110))->s0((int)((int)(v1113)));
+        if (t28 == 0) {
+            v1112 = *(__int64*)((char*)(attachDistant3DTask));
+            v1113 = v1111;
+            ((IOTask*)(attachDistant3DTask))->s0((int)(v1113));
         }
     }
-    v1127 = (__int64)(*(__int64*)((char*)(v1007) + 784));
-    if (v1127 != (__int64)0) {
-        t33 = (__int64)((__int64)&*(int*)((char*)(v1127) + 8));
+    oldCloned3D = *(__int64*)((char*)(v1007) + 784);
+    if (oldCloned3D != (__int64)0) {
+        t33 = (__int64)&*(int*)((char*)(oldCloned3D) + 8);
         t35 = (int)_InterlockedDecrement((long*)(t33));
-        if (t35 == (int)0) {
-            v1128 = (__int64)(*(__int64*)((char*)(v1127)));
-            ((vc3*)(v1127))->DeleteThis();
+        if (t35 == 0) {
+            v1128 = *(__int64*)((char*)(oldCloned3D));
+            ((vc3*)(oldCloned3D))->DeleteThis();
         }
     }
-    v1142 = (__int64)(v1007 + (__int64)1040);
+    v1142 = v1007 + (__int64)1040;
     do {
-        v1142 = (__int64)(v1142 + (__int64)(-280));
-        if ((__int64)*(__int64*)((char*)(v1142)) != v1010) {
-            *(__int64*)((char*)(v1142)) = (__int64)(v1010);
+        v1142 = v1142 + (__int64)(-280);
+        if (*(__int64*)((char*)(v1142)) != v1010) {
+            *(__int64*)((char*)(v1142)) = v1010;
         }
-        v1111 = (unsigned int)(v1111 - (unsigned int)1);
-    } while ((int)(v1111) >= (int)0);
+        v1111 = v1111 - (unsigned int)1;
+    } while ((int)(v1111) >= 0);
     }
     *(__int64*)((char*)(self)) = (__int64)TESModelDB_TESQueuedHandles_vftable_QueuedFile;
     *(__int64*)((char*)(self) + 96) = (__int64)TESModelDB_TESQueuedHandles_vftable_BSResource;
@@ -900,15 +903,12 @@ void* TESObjectREFR_Set3DVerySimple(void*, void*);
 
 void QueuedReference_DoOnCanceled(QueuedReference* apThis)
 {
-    void* spref;
-    int tmp2;
-    int tmp3;
     if (apThis->spAttachDistant3DTask_m_pObject != 0)
     {
         apThis->spAttachDistant3DTask_m_pObject->eState = BS_TASK_STATE_CANCELED;
     }
-    tmp2 = apThis->hRef_iBits;
-    spref = 0;
+    int tmp2 = apThis->hRef_iBits;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &spref);
     Object6* value16 = (Object6*)spref;
     if (spref != 0)
@@ -948,7 +948,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
         }
         value16 = (Object6*)value10;
     }
-    tmp3 = apThis->hRef_iBits;
+    int tmp3 = apThis->hRef_iBits;
     ModelLoader_RemoveReferenceFromMap(BSTSingletonSDMBase_pinstanceS_ModelLoader, &tmp3);
     if (value16 != 0)
     {
@@ -1039,7 +1039,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -1256,7 +1256,7 @@ void QueuedModel_ctor(QueuedAnimationObject*, unsigned int);
 
 QueuedAnimationObject* QueuedAnimationObject_ctor(QueuedAnimationObject* apThis, unsigned __int64 apModel, unsigned int aePriority)
 {
-	QueuedModel_ctor(apThis, (unsigned int)aePriority);
+	QueuedModel_ctor(apThis, aePriority);
 	apThis->pModel = apModel;
 	apThis->pVtable = QueuedAnimationObject_vftable_QueuedFile;
 	apThis->pVtable60 = QueuedAnimationObject_vftable_BSResource;
@@ -1503,7 +1503,7 @@ void BackgroundProcessThread::Pause()
     if (saved != imp_GetCurrentThreadId())
     {
         BSTaskThread_SignalTask(this);
-        imp_WaitForSingleObjectEx(*(void* *)&((fields::BackgroundProcessThread *)this)->PauseEvent_hEvent, -1, 0);
+        imp_WaitForSingleObjectEx(*&((fields::BackgroundProcessThread *)this)->PauseEvent_hEvent, -1, 0);
     }
 }
 }   // namespace ns_BackgroundProcessThread_Pause
@@ -1614,7 +1614,6 @@ void IOManager_ProcessQueue_dtor(uint8_t *);
 void ModelLoader_dtor(uint8_t *self)
 {
     struct { uint32_t v; } w_v1;
-    uint64_t *v2;
 
     w_v1.v = etMemContextS;
     etMemContextS = 0x56;
@@ -1622,16 +1621,15 @@ void ModelLoader_dtor(uint8_t *self)
     if (uiLoaderShutdown == 0) {
         ((ModelLoader *)(self))->Shutdown();
     }
-    v2 = *(uint64_t * *)&((fields::ModelLoader *)self)->pBackgroundProcessThread;
-    if (v2 != (uint64_t *)0x0) {
-        (*(void (**)(uint64_t *, uint64_t))*v2)(v2,1);
+    uint64_t *backgroundProcessThread = *(uint64_t * *)&((fields::ModelLoader *)self)->pBackgroundProcessThread;
+    if (backgroundProcessThread != nullptr) {
+        (*(void (**)(uint64_t *, uint64_t))*backgroundProcessThread)(backgroundProcessThread,1);
     }
     etMemContextS = w_v1.v;
-    IOManager_ProcessQueue_dtor((uint8_t *)(self + 0x80));
-    BSTScatterTableBase_dtor_QueuedReference ((uint8_t *)(self + 0x40));
-    BSTScatterTableBase_dtor_QueuedReference ((uint8_t *)(self + 0x10));
+    IOManager_ProcessQueue_dtor(self + 0x80);
+    BSTScatterTableBase_dtor_QueuedReference (self + 0x40);
+    BSTScatterTableBase_dtor_QueuedReference (self + 0x10);
     BSTSingletonSDMBase_pinstanceS_ModelLoader = 0;
-    return;
 }
 }   // namespace ns_ModelLoader_dtor
 
@@ -1826,15 +1824,14 @@ uint64_t BSTaskThread_SignalTask(uint64_t);
 
 void ModelLoader_ResumeBackgroundProcessing(ModelLoader* self)
 {
-    layout::BackgroundProcessThread* value1 = self->pBackgroundProcessThread;
-    const uint32_t value2 = value1->m_ThreadID;
+    layout::BackgroundProcessThread* backgroundProcessThread = self->pBackgroundProcessThread;
+    const uint32_t threadID = backgroundProcessThread->m_ThreadID;
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    if (value2 == callResult1) {
+    if (threadID == callResult1) {
         return;
     }
-    BSTaskThread_SignalTask(reinterpret_cast<uint64_t>(value1));
-    const uint64_t value5 = reinterpret_cast<uint64_t>(value1->PauseEvent.hEvent);
-    SetEvent(reinterpret_cast<void*>(value5));
+    BSTaskThread_SignalTask(reinterpret_cast<uint64_t>(backgroundProcessThread));
+    SetEvent(reinterpret_cast<void*>(backgroundProcessThread->PauseEvent.hEvent));
 }
 }   // namespace ns_ModelLoader_ResumeBackgroundProcessing
 
@@ -1876,8 +1873,7 @@ bool ModelLoader::UpdateAttachDistant3DQueue()
     IOManager_ProcessQueue_Pop(AttachDistant3DTaskQueue, taskSlot);
     if (*taskSlot != 0)
     {
-        void* value2 = *taskSlot;
-        IOTask* cur = (IOTask*)value2;
+        IOTask* cur = (IOTask*)*taskSlot;
         do
         {
             cur->PostProcess();
@@ -2306,14 +2302,14 @@ uint64_t ModelLoader_LoadAddons(uint64_t, uint64_t);
 
 void ModelLoader_LoadAddonNodes(uint64_t self, TESObjectREFR* apRef, uint64_t apNode)
 {
-    if (!(apNode == 0)) {
-        if (!(apRef == 0)) {
+    if (apNode != 0) {
+        if (apRef != 0) {
             const uint32_t value261 = apRef->iFormFlags;
-            if (!((static_cast<uint8_t>((value261 >> 7)) & 1) != 0)) {
+            if ((static_cast<uint8_t>((value261 >> 7)) & 1) == 0) {
                 BSXFlags* pbsx = BSXFlags_Find(apNode);
-                if (!(pbsx == 0)) {
+                if (pbsx != 0) {
                     const uint32_t value491 = pbsx->m_iValue;
-                    if (!((static_cast<uint8_t>((value491 >> 4)) & 1) == 0)) {
+                    if ((static_cast<uint8_t>((value491 >> 4)) & 1) != 0) {
                         ModelLoader_LoadAddons(self, apNode);
                     }
                 }
@@ -2441,9 +2437,8 @@ extern unsigned char QueuedActor_vftable_BSResource[];
 
 uint64_t QueuedActor_ctor(uint64_t self, uint64_t ahRef)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     QueuedReference_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_QueuedFile);
     *reinterpret_cast<uint64_t*>(self + 0x60) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_BSResource);
@@ -4173,10 +4168,6 @@ TreeNode* BSTIntrusiveRBTree_Iterate_NiTexture(TreeNode* apNode)
 
 // @f4 0x1400e77d0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_QueuedReference {
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
-
 class QueuedReference
 {
 public:
@@ -4228,9 +4219,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_QueuedReference(Visit_BS
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* memory = pTable;
-			if (MemoryManager_Instance_uiinitFence != 2)
-				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-			MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+			MemoryManager::Instance().Deallocate(memory, false);
 			uiSize = 0;
 			pTable = 0;
 		}
@@ -6489,35 +6478,7 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ctor(void* apArg
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ctor
 
 // @f4 0x1400e9740  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ctor
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::BSTObjectArena();
 
 // @f4 0x1400e9a50  shared/facegen/BSFaceGenDB.h:59
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_ctor_ModelLoader {
@@ -6766,13 +6727,13 @@ void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         QueuedFile_QueueMe(value191);
     }
     const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value331 == 0)) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
-        if (!(atomicValue421 != 0)) {
+    if (value331 != 0) {
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1;
+        if (atomicValue421 == 0) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
@@ -6898,12 +6859,7 @@ struct HashMap
     BSTScatterTableEntry* buckets;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_QueuedReference(uint32_t* key, QueuedReference** value);
-void MemoryManager_UpdateInitState(void* global, int* flag);
-void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
 void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
 {
@@ -6921,9 +6877,7 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
             ++entry;
         }
         entry = map->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -6939,12 +6893,8 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
 // @f4 0x1400ea5a0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_CoordData {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSFaceGenDB_FG_CoordData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -6959,10 +6909,7 @@ void BSTSmartPointer_dtor_BSFaceGenDB(RefCountedBlock** slot)
 
     BSFaceGenDB_FG_CoordData_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_CoordData
 
@@ -6970,11 +6917,7 @@ void BSTSmartPointer_dtor_BSFaceGenDB(RefCountedBlock** slot)
 namespace ns_BSTSmartPointer_dtor_TRI {
 extern "C" {
 void BSFaceGenDB_TRI_TriData_dtor(long* object);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* object, bool aligned);
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 // src: reasoned name from the reference count decrement and heap release.
@@ -6983,10 +6926,7 @@ void ReleaseReference(long** reference)
     long* object = *reference;
     if (object && _InterlockedDecrement(object) == 0) {
         BSFaceGenDB_TRI_TriData_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_dtor_TRI
@@ -7022,8 +6962,6 @@ void Object::BSResource_Entry_dtor_BGSCombinedCellGeometryDB()
 // @f4 0x1400ea6d0  bsresource/bsresourceentry.h:148
 namespace ns_BSResource_Entry_dtor_CoordData {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Ref-counted block; its count word sits first and the rest is owned by the
 // release helper of this unit.
@@ -7046,8 +6984,6 @@ struct BSResource_Entry
 };
 
 void BSFaceGenDB_FG_CoordData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 void BSResource_EntryBase_dtor(void* object);
 
 // Drops the held block, then runs the second half of the release.
@@ -7059,10 +6995,7 @@ void BSResource_Entry_dtor_CoordData(BSResource_Entry* holder)
         {
             BSFaceGenDB_FG_CoordData_dtor(object);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -7074,8 +7007,6 @@ void BSResource_Entry_dtor_CoordData(BSResource_Entry* holder)
 // @f4 0x1400ea740  bsresource/bsresourceentry.h:148
 namespace ns_BSResource_Entry_dtor_TRI {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Ref-counted block; its count word sits first and the rest is owned by the
 // release helper of this unit.
@@ -7098,8 +7029,6 @@ struct BSResource_Entry
 };
 
 void BSFaceGenDB_TRI_TriData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 void BSResource_EntryBase_dtor(void* object);
 
 // Drops the held block, then runs the second half of the release.
@@ -7111,10 +7040,7 @@ void BSResource_Entry_dtor_TRI(BSResource_Entry* holder)
         {
             BSFaceGenDB_TRI_TriData_dtor(object);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -7505,15 +7431,15 @@ public:
 
 uint64_t QueuedCharacter_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x328);
-    if (value1 == 0) {
+    const uint64_t queuedHead = *reinterpret_cast<const uint64_t*>(self + 0x328);
+    if (queuedHead == 0) {
         return QueuedReference_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(queuedHead + 0x30)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return QueuedReference_dtor(self);
     }
-    delete reinterpret_cast<IOTask*>(value1);
+    delete reinterpret_cast<IOTask*>(queuedHead);
     return QueuedReference_dtor(self);
 }
 }   // namespace ns_QueuedCharacter_dtor
@@ -7650,36 +7576,17 @@ void AnimationSystemUtils_QueuedReferenceAnimationTask_dtor(QueuedReferenceAnima
 
 // @f4 0x1400eae20  bsmain/IOManager.h:89
 namespace ns_BSTaskThread_operator_new {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
 void* BSTaskThread_operator_new(uint64_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 64, true);
+    return MemoryManager::Instance().Allocate(blocksize, 64, true);
 }
 }   // namespace ns_BSTaskThread_operator_new
 
 // @f4 0x1400eae70  bsmain/IOManager.h:89
 namespace ns_BSTaskThread_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTaskThread_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_BSTaskThread_operator_delete
 
@@ -7949,10 +7856,10 @@ void BSFixedString_operator_assign();
 
 BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, BSFaceGenDB_TRI_DBTraits_ArgsType* aRhs)
 {
-	apThis->bHair = (unsigned char)aRhs->bHair;
+	apThis->bHair = aRhs->bHair;
 	apThis->uiBaseVertexCount = aRhs->uiBaseVertexCount;
-	apThis->bOverrideBaseVertexCount = (unsigned char)aRhs->bOverrideBaseVertexCount;
-	apThis->bHasWrinkleData = (unsigned char)aRhs->bHasWrinkleData;
+	apThis->bOverrideBaseVertexCount = aRhs->bOverrideBaseVertexCount;
+	apThis->bHasWrinkleData = aRhs->bHasWrinkleData;
 	BSFixedString_operator_assign();
 	return apThis;
 }
@@ -7997,11 +7904,11 @@ void BSFixedString_operator_assign(void*, void*);
 BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB(BSResource_EntryDBTraits_CArgs* apThis, Arg1* arRhs)
 {
 	apThis->UserArgs_uiLoadLevel = arRhs->UserArgs_uiLoadLevel;
-	apThis->UserArgs_bIsCubeMap = (unsigned char)arRhs->UserArgs_bIsCubeMap;
-	apThis->UserArgs_bReplicateCubeMap = (unsigned char)arRhs->UserArgs_bReplicateCubeMap;
-	apThis->UserArgs_bIsDDX = (unsigned char)arRhs->UserArgs_bIsDDX;
-	apThis->UserArgs_bIsSRGB = (unsigned char)arRhs->UserArgs_bIsSRGB;
-	apThis->UserArgs_AllowDegrade = (unsigned char)arRhs->UserArgs_AllowDegrade;
+	apThis->UserArgs_bIsCubeMap = arRhs->UserArgs_bIsCubeMap;
+	apThis->UserArgs_bReplicateCubeMap = arRhs->UserArgs_bReplicateCubeMap;
+	apThis->UserArgs_bIsDDX = arRhs->UserArgs_bIsDDX;
+	apThis->UserArgs_bIsSRGB = arRhs->UserArgs_bIsSRGB;
+	apThis->UserArgs_AllowDegrade = arRhs->UserArgs_AllowDegrade;
 	BSFixedString_operator_assign(&apThis->NameText, &arRhs->NameText);
 	return apThis;
 }
@@ -8112,11 +8019,6 @@ public:
 	volatile long iRefCount;  // 30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // The constructor of the object created here (0xd0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
 IOTask* BSTextureDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
@@ -8136,9 +8038,7 @@ struct LazyObjectOwnereb450
 NiPointer<IOTask>& LazyObjectOwnereb450::BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow()
 {
 	if (!m_object.m_object) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
+		void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
 		IOTask* object = memory ? BSTextureDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -8195,11 +8095,6 @@ public:
 	volatile long iRefCount;  // 30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // The constructor of the object created here (0xe0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
 IOTask* BShkbHkxDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
@@ -8219,9 +8114,7 @@ struct LazyObjectOwnereb500
 NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_arrow()
 {
 	if (!m_object.m_object) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xe0, 0, false);
+		void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
 		IOTask* object = memory ? BShkbHkxDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -8288,16 +8181,16 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(BSAutoQueuedReso
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0));
+        Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0);
         Object2* value5;
-        if (result2 != 0)
+        if (memory != 0)
         {
-            BSTextureDB_QueuedHandles_ctor(result2, apArg1->ePriority, apArg1->pParent);
-            result2->md0 = 0;
-            result2->m0 = BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile;
-            result2->md8 = 0;
-            result2->m60 = BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource;
-            value5 = result2;
+            BSTextureDB_QueuedHandles_ctor(memory, apArg1->ePriority, apArg1->pParent);
+            memory->md0 = 0;
+            memory->m0 = BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile;
+            memory->md8 = 0;
+            memory->m60 = BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource;
+            value5 = memory;
         }
         else
         {
@@ -8329,10 +8222,6 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(BSAutoQueuedReso
 
 // @f4 0x1400eb710  bsmain/BSQueuedResourceCollection.h:300
 namespace ns_BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 class IOTask
 {
 public:
@@ -8379,9 +8268,7 @@ IOTask* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles::BSAutoQueuedRes
 {
     if (!spCollection.pPtr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Instance_cbuffer.Allocate(0xe0, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
         spCollection = memory ? static_cast<IOTask*>(memory)->BShkbHkxDB_QueuedHandles_ctor(ePriority, pParent) : 0;
     }
     return spCollection.pPtr;
@@ -8495,11 +8382,7 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_QueuedRe
 
 // @f4 0x1400ebbe0
 namespace ns_Scaleform_AcquireInterface_vector_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* Scaleform_AcquireInterface_vftable;
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(void*,void*,bool);
 
 void* Scaleform_AcquireInterface_vector_deleting_dtor(void* object, uint8_t flags)
 {
@@ -8519,9 +8402,7 @@ void* Scaleform_AcquireInterface_vector_deleting_dtor(void* object, uint8_t flag
         }
         if (flags & 1)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (char*)object - 8, 0);
+            MemoryManager::Instance().Deallocate((char*)object - 8, false);
         }
         return (char*)object - 8;
     }
@@ -8530,9 +8411,7 @@ void* Scaleform_AcquireInterface_vector_deleting_dtor(void* object, uint8_t flag
         *(void**)object = &Scaleform_AcquireInterface_vftable;
         if (flags & 1)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
         return object;
     }
@@ -8626,7 +8505,7 @@ void Scaleform_System_default_ctor_closure()
     Scaleform_MemoryHeap_HeapDesc tmp;
     if ((Scaleform_SysAllocBase_SingletonSupport_local_static_guard & 1) == 0)
     {
-        Scaleform_SysAllocBase_SingletonSupport_local_static_guard = Scaleform_SysAllocBase_SingletonSupport_local_static_guard | 1;
+        Scaleform_SysAllocBase_SingletonSupport_local_static_guard |= 1;
     }
     Scaleform_SysAllocBase_SingletonSupport_Container = Scaleform_SysAllocMalloc_vftable;
     Container_Initialized = 1;
@@ -8702,10 +8581,6 @@ template Scaleform::Thread* CreateThreads<Scaleform::Thread>(size_t);
 // @f4 0x1400ebfb0
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_QueuedHandles {
 extern "C" void* BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
@@ -8723,13 +8598,6 @@ struct BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles {
     void* DeletingDtor(uint32_t flags);
 };
 
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // Original: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>::scalar deleting destructor. src: reasoned name
@@ -8744,7 +8612,7 @@ void* BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles::DeletingDtor(uin
         delete block;
     }
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemMgr(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -8753,10 +8621,6 @@ void* BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles::DeletingDtor(uin
 // @f4 0x1400ec040
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_BShkbHkxDB {
 extern "C" void* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
@@ -8774,13 +8638,6 @@ struct BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles {
     void* DeletingDtor(uint32_t flags);
 };
 
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // Original: BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>::scalar deleting destructor. src: reasoned name
@@ -8795,7 +8652,7 @@ void* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles::DeletingDtor(uint
         delete block;
     }
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemMgr(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -8804,10 +8661,6 @@ void* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles::DeletingDtor(uint
 // @f4 0x1400ec0d0
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_QueuedHandlesWithCallback {
 extern "C" void* BSAutoQueuedResourceCollection_vftable_BSTextureDB[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
@@ -8825,13 +8678,6 @@ struct BSAutoQueuedResourceCollection {
     void* DeletingDtor(uint32_t flags);
 };
 
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // Original: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandlesWithCallback>::scalar deleting destructor. src: reasoned name
@@ -8846,7 +8692,7 @@ void* BSAutoQueuedResourceCollection::DeletingDtor(uint32_t flags)
         delete block;
     }
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemMgr(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -8872,11 +8718,6 @@ struct QueuedReference
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference(BSTScatterTableEntry* apArg1, int apArg2)
 {
     apArg1->pNext = 0;
@@ -8890,11 +8731,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference(BSTScatterTableE
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -8902,20 +8739,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference(BSTScatterTableE
 
 // @f4 0x1400ec1e0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_Data {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSResource_EntryBase_dtor(void* object);
 
 void* BSResource_Entry_scalar_deleting_dtor_Data(void* object, unsigned int flags)
 {
     BSResource_EntryBase_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8923,10 +8753,6 @@ void* BSResource_Entry_scalar_deleting_dtor_Data(void* object, unsigned int flag
 
 // @f4 0x1400ec240
 namespace ns_BSResource_Entry_scalar_deleting_dtor_ModelDB {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct StorageType
 {
 	char data[0x8];
@@ -8946,9 +8772,7 @@ BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_ModelDB(BSResource_Entry
 	BSResource_EntryBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -8971,11 +8795,7 @@ struct CoordData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSFaceGenDB_FG_CoordData_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_EntryBase_dtor(BSResource_Entry*);
 
 BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_CoordData(BSResource_Entry* apArg1, int apArg2)
@@ -8987,22 +8807,14 @@ BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_CoordData(BSResource_Ent
         if (_InterlockedDecrement((long*)&apArg1->Data->uiRefCount) == 0)
         {
             BSFaceGenDB_FG_CoordData_dtor(value, apArg2);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
         value5 = value;
     }
     BSResource_EntryBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9025,11 +8837,7 @@ struct TriData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSFaceGenDB_TRI_TriData_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_EntryBase_dtor(BSResource_Entry*);
 
 BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_TRI(BSResource_Entry* apArg1, int apArg2)
@@ -9041,22 +8849,14 @@ BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_TRI(BSResource_Entry* ap
         if (_InterlockedDecrement((long*)&apArg1->Data->uiRefCount) == 0)
         {
             BSFaceGenDB_TRI_TriData_dtor(value, apArg2);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
         value5 = value;
     }
     BSResource_EntryBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9064,12 +8864,6 @@ BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_TRI(BSResource_Entry* ap
 
 // @f4 0x1400ec410
 namespace ns_BSResource_Entry_scalar_deleting_dtor_NiNode {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
 class NiNode
 {
 public:
@@ -9100,9 +8894,7 @@ BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_NiNode(BSResource_Entry*
     BSResource_EntryBase_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9113,15 +8905,10 @@ namespace ns_Scaleform_SysAllocBase_SingletonSupport_scalar_deleting_dtor {
 // The event sink's virtual table.
 extern const void* const Scaleform_SysAllocBase_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 struct TriggerEnterEventSink
 {
     const void* const* vtable; // 0x00
 };
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(void*,void*,bool);
 
 void* Scaleform_SysAllocBase_SingletonSupport_scalar_deleting_dtor(TriggerEnterEventSink* sink, uint32_t flags)
 {
@@ -9129,9 +8916,7 @@ void* Scaleform_SysAllocBase_SingletonSupport_scalar_deleting_dtor(TriggerEnterE
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -9140,18 +8925,10 @@ void* Scaleform_SysAllocBase_SingletonSupport_scalar_deleting_dtor(TriggerEnterE
 // @f4 0x1400ec4d0
 namespace ns_AttachDistant3DTask_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Reference-counted scene object (NiRefObject: count at 0x08, slot 1 deletes it).
@@ -9206,22 +8983,14 @@ AttachDistant3DTask* AttachDistant3DTask::AttachDistant3DTask_scalar_deleting_dt
 
 // @f4 0x1400ec550
 namespace ns_BackgroundProcessThread_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BackgroundProcessThread_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BackgroundProcessThread_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BackgroundProcessThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -9229,10 +8998,6 @@ void* BackgroundProcessThread_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1400ec5b0
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSTextureDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSTextureDB(void* apArg1, int apArg2)
@@ -9240,11 +9005,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSTextureDB(void* apAr
     BSFixedString_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9275,7 +9036,7 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_d
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
     return object;
@@ -9284,12 +9045,6 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_d
 
 // @f4 0x1400ec680
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_TRI {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // BSFixedString destructor.
 void BSFixedString_dtor(FixedString* string);
 
@@ -9311,11 +9066,7 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs::BSResource_Entry
     BSFixedString_dtor(this);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9356,11 +9107,6 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* CancelRefData_scalar_deleting_dtor(CancelRefData* apArg1, int apArg2)
 {
     if (apArg1->spTask != 0)
@@ -9385,11 +9131,7 @@ void* CancelRefData_scalar_deleting_dtor(CancelRefData* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9397,20 +9139,13 @@ void* CancelRefData_scalar_deleting_dtor(CancelRefData* apArg1, int apArg2)
 
 // @f4 0x1400ec790
 namespace ns_BSFaceGenDB_FG_CoordData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSFaceGenDB_FG_CoordData_dtor(void* object);
 
 void* BSFaceGenDB_FG_CoordData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BSFaceGenDB_FG_CoordData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9431,14 +9166,10 @@ struct Registry {
 };
 
 extern Registry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 extern "C" void BSFixedString_dtor(void* apString);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* apObject);
 extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apBucket, void* apObject);
-extern "C" void MemoryManager_UpdateInitState(uint64_t* apBuffer, int* apFence);
-extern "C" void MemoryManager_Deallocate(uint64_t* apBuffer, void* apObject, bool abFlag);
 
 struct BSQueuedResourceCollection_HandleEntry {
     void* Handle;
@@ -9462,9 +9193,7 @@ void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleE
     }
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;
@@ -9478,20 +9207,13 @@ public:
     void* QueuedActor_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void QueuedReference_dtor(void* object);
 
 void* QueuedActor::QueuedActor_scalar_deleting_dtor(unsigned int flags)
 {
     QueuedReference_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9499,11 +9221,6 @@ void* QueuedActor::QueuedActor_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1400ec900
 namespace ns_QueuedAnimationObject_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // TESModelDB_TESQueuedHandles (src: RTTI)
 struct TESModelDB_TESQueuedHandles {
     const void* const* vtable;
@@ -9524,9 +9241,7 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
     object->vtablePostFlushNotify = TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9551,11 +9266,7 @@ struct QueuedHead
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* QueuedReference_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* QueuedCharacter_scalar_deleting_dtor(QueuedCharacter* apArg1, int apArg2)
 {
@@ -9570,11 +9281,7 @@ void* QueuedCharacter_scalar_deleting_dtor(QueuedCharacter* apArg1, int apArg2)
     QueuedReference_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9582,20 +9289,13 @@ void* QueuedCharacter_scalar_deleting_dtor(QueuedCharacter* apArg1, int apArg2)
 
 // @f4 0x1400ec9f0
 namespace ns_BSTextureDB_QueuedHandlesWithCallback_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSTextureDB_QueuedHandles_dtor(void* object);
 
 void* BSTextureDB_QueuedHandlesWithCallback_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BSTextureDB_QueuedHandles_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9608,20 +9308,13 @@ public:
     void* QueuedHead_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSFaceGenPendingHeadData_dtor(void* object);
 
 void* QueuedHead::QueuedHead_scalar_deleting_dtor(unsigned int flags)
 {
     BSFaceGenPendingHeadData_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9629,11 +9322,6 @@ void* QueuedHead::QueuedHead_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1400ecab0
 namespace ns_QueuedModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // TESModelDB_TESQueuedHandles (src: RTTI)
 struct TESModelDB_TESQueuedHandles {
     const void* const* vtable;
@@ -9654,9 +9342,7 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
     object->vtablePostFlushNotify = TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9664,24 +9350,16 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
 
 // @f4 0x1400ecb20
 namespace ns_QueuedPlayer_scalar_deleting_dtor {
-struct MemoryManager;
 struct ResourceObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void QueuedPlayer_dtor(ResourceObject* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 ResourceObject* QueuedPlayer_scalar_deleting_dtor(ResourceObject* object, uint32_t deleteFlags)
 {
     QueuedPlayer_dtor(object);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9694,20 +9372,13 @@ public:
     void* QueuedReference_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void QueuedReference_dtor(void* object);
 
 void* QueuedReference::QueuedReference_scalar_deleting_dtor(unsigned int flags)
 {
     QueuedReference_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9720,20 +9391,13 @@ public:
     void* QueuedTree_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void QueuedReference_dtor(void* object);
 
 void* QueuedTree::QueuedTree_scalar_deleting_dtor(unsigned int flags)
 {
     QueuedReference_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9748,22 +9412,14 @@ struct SysAlloc
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Scaleform_SysAlloc_scalar_deleting_dtor(SysAlloc* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9778,22 +9434,14 @@ struct SysAllocBase
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Scaleform_SysAllocBase_scalar_deleting_dtor(SysAllocBase* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9808,22 +9456,14 @@ struct SysAllocMalloc
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Scaleform_SysAllocMalloc_scalar_deleting_dtor(SysAllocMalloc* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9831,22 +9471,14 @@ void* Scaleform_SysAllocMalloc_scalar_deleting_dtor(SysAllocMalloc* apArg1, unsi
 
 // @f4 0x1400ecd30
 namespace ns_BSFaceGenDB_TRI_TriData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSFaceGenDB_TRI_TriData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSFaceGenDB_TRI_TriData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSFaceGenDB_TRI_TriData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9877,10 +9509,8 @@ extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
 Entry_StorageType* BSResource_Streamer_AcquireEntry_ModelDB(int64_t self,StreamRequest* apReq,int64_t arArgs)
 {
-  Entry_StorageType* presult;
-
-  presult = apReq->pEntry;
-  self = (((((reinterpret_cast<int64_t>(apReq) - self) + -0x10000) >> 6) & 0xffffffffU) + 0x3820) * 0x20 + self;
+  Entry_StorageType* presult = apReq->pEntry;
+  self = (((((reinterpret_cast<int64_t>(apReq) - self) - 0x10000) >> 6) & 0xffffffffU) + 0x3820) * 0x20 + self;
   BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
   BSFixedString_operator_assign((uint64_t)(arArgs + 0x18), (uint64_t)(self + 0x18));
   apReq->pEntry = nullptr;
@@ -9894,10 +9524,8 @@ extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
 uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t self,int64_t apReq,int64_t arArgs)
 {
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(apReq + 0x38);
-  self = self + (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
+  uint64_t oldEntry = *(uint64_t *)(apReq + 0x38);
+  self += (((((apReq - self) - 0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
   *(uint8_t *)(arArgs + 0xc) = *(uint8_t *)(self + 0xc);
   *(uint32_t *)(arArgs + 8) = *(uint32_t *)(self + 8);
   *(uint8_t *)(arArgs + 0xd) = *(uint8_t *)(self + 0xd);
@@ -9905,7 +9533,7 @@ uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t self,int64_t apReq,int64_t
   BSFixedString_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
   BSFixedString_operator_assign((uint64_t)(arArgs + 0x10), (uint64_t)(self + 0x10));
   *(uint64_t *)(apReq + 0x38) = 0;
-  return value1;
+  return oldEntry;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_TRI
 
@@ -10335,26 +9963,6 @@ void ModelLoader::AddBackgroundProcessTask()
 
 // @f4 0x1400ed330  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_char_AddHead {
-// src: PC_PDB_2019 (MemoryManager, reduced)
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-
-    static char MemoryManager_Instance_cbuffer;            // the singleton's storage (cbuffer)
-    static unsigned int MemoryManager_Instance_uiinitFence;    // its init fence (uiinitFence)
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 typedef BSSimpleList<const char*> StringList;
 
 // A list node built by new BSSimpleList<const char*>(item): the shared template has no constructor yet.
@@ -10380,7 +9988,7 @@ void BSSimpleList_char_AddHead(StringList* apList, const char* const& item, Stri
         apList->m_item = item;
     } else {
         StringList* pkTmp = apAllocateFn ? apAllocateFn(apList->m_item, apArg)
-                                       : new (MemoryManager::GetSingleton().Allocate(sizeof(StringList), 0, false)) StringListNode(apList->m_item);
+                                       : new (MemoryManager::Instance().Allocate(sizeof(StringList), 0, false)) StringListNode(apList->m_item);
         pkTmp->m_pkNext = apList->m_pkNext;
         apList->m_pkNext = pkTmp;
         apList->m_item = item;
@@ -10400,17 +10008,6 @@ namespace Scaleform
 // The process-wide memory manager. It keeps its state in a static buffer and a
 // one-time initialisation fence, and records each request's size and alignment
 // in a single byte each.
-class MemoryManager
-{
-    friend class Scaleform::SysAllocMalloc;
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-public:
-    void* Allocate(unsigned __int64 size, unsigned int align, bool irremovable);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 namespace Scaleform
 {
@@ -10422,35 +10019,13 @@ namespace Scaleform
 
     void* SysAllocMalloc::Alloc(unsigned __int64 size, unsigned __int64 align)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate((unsigned char)size, (unsigned char)align, true);
+        return MemoryManager::Instance().Allocate((unsigned char)size, (unsigned char)align, true);
     }
 }
 }   // namespace ns_Scaleform_SysAllocMalloc_Alloc
 
 // @f4 0x1400ed430  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_QueuedReference {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, NiPointer<QueuedReference>>: one slot of the hash table.
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry {
     uint32_t key;
@@ -10467,7 +10042,7 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedRefer
 // Allocates the entry block for count entries.
 void* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntryAllocator::BSTScatterTableHeapAllocator_Allocate_QueuedReference(uint32_t auiCount)
 {
-    return GetMemoryManager().Allocate(auiCount * sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_QueuedReference
 
@@ -10509,41 +10084,7 @@ Position* PagedBuffer::BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Begin
 
 // @f4 0x1400ed580  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin {
-struct Page
-{
-    unsigned char cBuffer[0x30];
-    Page* pNext;
-};
-
-class BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x30 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin(Position* result) const;
-
-    uint8_t unknown000[0x8];
-    void* pHead;
-    uint8_t unknown010[0x8];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin(Position* result) const
-{
-    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Begin() const;
 
 // @f4 0x1400ed670  bsresource/BSResourceEntryDB.h:615
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSTextureDB {
@@ -10740,82 +10281,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Clear
 
 // @f4 0x1400ed9a0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear {
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page
-{
-    BSFixedString_dtor_* Items() { return (BSFixedString_dtor_*)cBuffer; }
-
-    uint64_t cBuffer[6];              // 0x00
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pNext;          // 0x30
-};
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6
-{
-    void* pScrapHeap;                                // 0x00
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pHead;                      // 0x08
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page** ppTail;                 // 0x10
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pCurr;                      // 0x18
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pAvail;                  // 0x20
-    BSFixedString_dtor_* pCurrAddPos;      // 0x28
-    BSFixedString_dtor_* pCurrHeadPos;       // 0x30
-    uint32_t Size;                             // 0x38
-
-    void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* block);
-
-    void PopBlock(bool freeBlock)
-    {
-        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* next = pHead->pNext;
-        if (pHead == pCurr)
-        {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        }
-        else
-            pCurrHeadPos = next->Items();
-        if (freeBlock)
-            BSTObjectArenaScrapAlloc_Deallocate(pHead);
-        else
-        {
-            pHead->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(bool freeBlocks);
-};
-
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(bool abFreeMemory)
-{
-    while (Size)
-    {
-        pCurrHeadPos->~BSFixedString_dtor_();
-        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* block = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= (BSFixedString_dtor_*)&block->pNext)
-            PopBlock(abFreeMemory);
-        --Size;
-    }
-    while (pHead)
-        PopBlock(abFreeMemory);
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    if (abFreeMemory)
-    {
-        while (pAvail)
-        {
-            BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear
+template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Clear(bool);
 
 // @f4 0x1400edb70  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront {
@@ -10889,12 +10355,12 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
     if (value4->m8 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value4->m8->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result2) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
-        value8 = result2;
+        value8 = refCount;
     }
     Object6* value9 = abFreeMemory->pHead;
     (*(__int64*)&abFreeMemory->pCurrHeadPos) += 0x18;
@@ -10907,32 +10373,7 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront
 
 // @f4 0x1400edc10  bscore/BSTObjectArena.h:346
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront {
-// BSFixedString_dtor is a one-instruction thunk to BSStringPool_Entry_Release in the executable.
-extern "C" void BSFixedString_dtor(void* item);
-extern "C" void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage(void* self, bool flag);
-
-// A fixed-size window of eight-byte entries with a move-on helper.
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
-    uint64_t pScrapHeap;   // 0x00
-    uint8_t* pHead;    // 0x08
-    uint64_t ppTail;   // 0x10
-    uint64_t pCurr;   // 0x18
-    uint64_t pAvail;   // 0x20
-    uint64_t pCurrAddPos;   // 0x28
-    uint8_t* pCurrHeadPos;  // 0x30
-    uint32_t Size;   // 0x38
-};
-
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6* self, bool abFreeMemory)
-{
-    BSFixedString_dtor(self->pCurrHeadPos);
-    self->pCurrHeadPos += 8;
-    if (self->pCurrHeadPos >= self->pHead + 0x30)
-        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage(self, abFreeMemory);
-    --self->Size;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront
+template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::ClearFront(bool);
 
 // @f4 0x1400ee160  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage>*) const;
@@ -10940,12 +10381,8 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<
 // @f4 0x1400ee1a0  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_Data {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void BSResource_REntryCache_Destroy_Data(void* unused, void* apEntry)
@@ -10955,10 +10392,7 @@ void BSResource_REntryCache_Destroy_Data(void* unused, void* apEntry)
 
     BSResource_EntryBase_dtor(apEntry);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
+    MemoryManager::Instance().Deallocate(apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_Data
 
@@ -10966,12 +10400,6 @@ void BSResource_REntryCache_Destroy_Data(void* unused, void* apEntry)
 namespace ns_BSResource_REntryCache_Destroy_ModelDB {
 // BSResource_REntryCache_Destroy_ModelDB: deleter for pooled entries. Destroys the entry's data member, then the entry
 // itself, and returns the block to the pool.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 struct StorageType
 {
@@ -10997,10 +10425,7 @@ void PooledEntryDeleter::BSResource_REntryCache_Destroy_ModelDB(BSResource_Entry
     if (apEntry) {
         BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(&apEntry->data);
         BSResource_EntryBase_dtor(apEntry);
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, 0);
+        MemoryManager::Instance().Deallocate(apEntry, false);
     }
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_ModelDB
@@ -11025,10 +10450,7 @@ public:
 	volatile long m_uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSResource_EntryBase_dtor(BSResource_Entry*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSResource_REntryCache_Destroy_NiNode(void*, BSResource_Entry* apEntry)
 {
@@ -11043,11 +10465,7 @@ void BSResource_REntryCache_Destroy_NiNode(void*, BSResource_Entry* apEntry)
 	}
 	}
 	BSResource_EntryBase_dtor(apEntry);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(apEntry, false);
+	MemoryManager::Instance().Deallocate(apEntry, false);
 	}
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_NiNode
@@ -11240,27 +10658,7 @@ uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t 
 }
 
 // @f4 0x1400ee560  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End {
-uint64_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t pcurrPos = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-        return arg2;
-    }
-    if (pcurrPos < (value1 + 0x30)) {
-        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-        return arg2;
-    }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0x30));
-    *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : pcurrPos;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-    return arg2;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::End() const;
 
 // @f4 0x1400ee590  bscore/BSTScatterTable.h:1354
 namespace ns_BSTScatterTableBase_EndImpl_ModelLoader {
@@ -11313,8 +10711,7 @@ uint64_t BSResource_EntryBucketQueue_Process_lambda_73303f84(uint64_t, uint64_t)
 
 void BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB(uint64_t self)
 {
-    uint64_t outputValue1;
-    outputValue1 = self;
+    uint64_t outputValue1 = self;
     BSResource_EntryBucketQueue_Process_lambda_73303f84((self + 0x88600), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB
@@ -11555,7 +10952,6 @@ void Scaleform_SysAllocMalloc_Free(uint64_t self,int64_t ptr)
     }
     MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(ptr), (uint8_t)(1));
   }
-  return;
 }
 }   // namespace ns_Scaleform_SysAllocMalloc_Free
 
@@ -11604,7 +11000,7 @@ BGSModelMaterialSwap* TESObjectWEAP::Get1stPersonModel() { return p1stPersonMode
     struct BSFaceGenNiNode { char m_pad[1];
     BSFaceGenNiNode* GetAnimationData();
 };
-BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return (BSFaceGenNiNode*)(this + 0x170); }
+BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return this + 0x170; }
 
 // @f4 0x1400eeac0  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator {
@@ -11774,9 +11170,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_Q
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -12494,50 +11890,20 @@ void BSTScatterTableKernel_NoOpFunctor_QueuedReference()
 // @f4 0x1400eff10  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd
 
 // @f4 0x1400eff20  bscore/BSTObjectArena.h:66
-struct OffsetObjectB
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* pNext;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEnd(OffsetObjectB* apPage)
-{
-    return &apPage->pNext;
-}
+template const char* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::PageEnd(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Page*);
 
 // @f4 0x1400eff30  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT
 
 // @f4 0x1400eff40  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT {
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* pNext;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* apPage)
-{
-    return &apPage->pNext;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT
+template const BSFixedString* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::PageEndT(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Page*);
 
 // @f4 0x1400eff50  bsresource/bsresourceentryqueue.h:71
 namespace ns_BSResource_EntryQueue_Pop_NiNode {
@@ -12941,12 +12307,12 @@ extern uint64_t tes;
 void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
 {
     TESObjectREFR* value1 = self->pRef;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = TESObjectREFR_Get3D(value1);
-        if (!(callResult1 != 0)) {
-            const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
+        if (callResult1 == 0) {
+            const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
             TESObjectREFR* value4 = self->pRef;
-            TESObjectREFR_Set3DSimple(value4, value3, 1);
+            TESObjectREFR_Set3DSimple(value4, oldNode, 1);
             const uint64_t value6 = reinterpret_cast<uint64_t>(self->pRef);
             const uint64_t value7 = tes;
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6 + 0xb8);
@@ -12955,13 +12321,13 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
             TESObjectREFR_SetHasTemp3D(value10, 1);
             return;
         }
-        const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
-        if (!(value3 == 0)) {
+        const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
+        if (oldNode != 0) {
             self->spNode.m_pObject = nullptr;
-            const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue5 != 0)) {
-                const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
-                reinterpret_cast<DispatchInterface_83*>(value3)->DeleteThis();
+            const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(oldNode + 0x8)->fetch_sub(1) - 1;
+            if (atomicValue5 == 0) {
+                const uint64_t value6 = *reinterpret_cast<const uint64_t*>(oldNode);
+                reinterpret_cast<DispatchInterface_83*>(oldNode)->DeleteThis();
                 return;
             }
             return;
@@ -12969,17 +12335,16 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
         return;
     }
     NiNode* value2 = self->spNode.m_pObject;
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         self->spNode.m_pObject = nullptr;
-        const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1);
-        if (!(atomicValue4 != 0)) {
+        const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1;
+        if (atomicValue4 == 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
             reinterpret_cast<DispatchInterface_83*>(value2)->DeleteThis();
             return;
         }
         return;
     }
-    return;
 }
 
 // @f4 0x1400f0440  bsresource/bsresourceentryqueue.h:47
@@ -13323,11 +12688,6 @@ void* Scaleform_SysAllocMalloc_Realloc(SysAllocMalloc* self, void* oldPtr, unsig
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_QueuedReference {
-extern unsigned char MemoryManager_Instance_cbuffer_address[];
-extern uint32_t MemoryManager_Instance_uiinitFence_address;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_ModelLoader_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -13347,10 +12707,7 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence_address != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer_address, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -13370,10 +12727,7 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
                 BSTScatterTableKernel_SetAt_ModelLoader_2(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence_address != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_QueuedReference
@@ -13382,56 +12736,36 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
 
 // @f4 0x1400f1250  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenDB_FG_CoordData_Release {
-class MemoryManager;
-
 struct BSFaceGenDB_FG_CoordData {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer_address;
-extern uint32_t MemoryManager_Instance_uiinitFence_address;
-
 void BSFaceGenDB_FG_CoordData_dtor(BSFaceGenDB_FG_CoordData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(BSFaceGenDB_FG_CoordData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenDB_FG_CoordData_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence_address != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer_address, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenDB_FG_CoordData_Release
 
 // @f4 0x1400f12a0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenDB_TRI_TriData_Release {
-class MemoryManager;
-
 struct BSFaceGenDB_TRI_TriData {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer_address;
-extern uint32_t MemoryManager_Instance_uiinitFence_address;
-
 void BSFaceGenDB_TRI_TriData_dtor(BSFaceGenDB_TRI_TriData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(BSFaceGenDB_TRI_TriData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenDB_TRI_TriData_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence_address != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer_address, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenDB_TRI_TriData_Release
@@ -13439,8 +12773,6 @@ void ReleaseReferencedResourceStorage(BSFaceGenDB_TRI_TriData* apPtr)
 // @f4 0x1400f12f0  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_BSTextureDB {
 class NiTexture;
-
-
 namespace BSTextureDB
 {
     struct DBTraits
@@ -13459,7 +12791,6 @@ namespace BSResource
 
     template <class Traits>
     class EntryDB;
-
     template <class Traits, class DB>
     struct EntryDBTraits
     {
@@ -13482,7 +12813,6 @@ namespace BSResource
     {
     public:
         void Push(E* apEntry);
-
         E* pHead;       // 0x00
         E** ppTail;     // 0x08
         uint64_t unk10; // 0x10
@@ -13499,7 +12829,6 @@ namespace BSResource
             const unsigned int* pPrevious = &previous;
             Buckets[*pPrevious & (N - 1)].Push(apEntry);
         }
-
         EntryQueue<E> Buckets[N];   // 0x000
         unsigned int uiCurrentBucket;  // N * 0x18
     };
@@ -13507,7 +12836,6 @@ namespace BSResource
     struct EntryDBBaseUtil
     {
         static bool ReleaseEntryAction(EntryBase* apEntry);
-
         uint64_t unk00;   // 0x00
         uint64_t unk08;   // 0x08
     };
@@ -13516,7 +12844,6 @@ namespace BSResource
     struct EntryDBBase : public EntryDBBaseUtil, public BSTextureDB::DBTraits
     {
         typedef Entry<NiPointer<NiTexture>, typename Traits::CArgs> EntryType;
-
         void Release(EntryType* apEntry);
 
         // The release queue lives at +0x22600, after the entry cache and the streamer.
@@ -13752,13 +13079,9 @@ void ReleaseHandle(EntryNode* apEntry) {
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_Data {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_Data;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool __fastcall BGSCombinedCellGeometryDB_DBTraits_IsReleasable(void* entry, void* data);
 void __fastcall BGSCombinedCellGeometryDB_DBTraits_Destroy(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 void __fastcall BSResource_EntryQueue_Push_Data(void* queue, void* entry);
 }
 
@@ -13840,10 +13163,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         BGSCombinedCellGeometryDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_Data(&ReleaseQueue_Buckets[(auiStep - 1) & 0x7f], apEntry);
@@ -13855,15 +13175,11 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
 
 // @f4 0x1400f1720  bsresource/BSResourceEntryDB.h:588
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSModelDB {
-extern int MemoryManager_Instance_uiinitFence_address;
-extern unsigned char MemoryManager_Instance_cbuffer_address[];
 extern unsigned char BSResource_REntryCache_deadbeef_NiNode[];
 
 bool BSModelDB_DBTraits_IsReleasable(void*, void*);
 void BSModelDB_DBTraits_Destroy(void*);
 void BSResource_EntryBase_dtor(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSResource_EntryQueue_Push_NiNode(void*, void*);
 
 struct Queue
@@ -13929,7 +13245,7 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, BSResource
                 uint32_t mask = size - 1;
                 BSResource_Entry** table = apDB->ECache_ppTable;
                 result = 3;
-                int remaining = (int)((uint32_t)(apDB->ECache_TableSize));
+                int remaining = (int)(apDB->ECache_TableSize);
                 do
                 {
                     BSResource_Entry* p = table[idx];
@@ -13965,9 +13281,7 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, BSResource
                         node->DeleteThis();
                 }
                 BSResource_EntryBase_dtor(apEntry);
-                if (MemoryManager_Instance_uiinitFence_address != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, apEntry, 0);
+                MemoryManager::Instance().Deallocate(apEntry, false);
             }
             return;
         }
@@ -14079,14 +13393,10 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_ModelDB {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_ModelDB;
-extern uint8_t MemoryManager_Instance_cbuffer_address[];
-extern uint32_t MemoryManager_Instance_uiinitFence_address;
 bool __fastcall BGSCombinedCellGeometryDB_ModelDB_DBTraits_IsReleasable(void* entry, void* data);
 void __fastcall BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy(void* data);
 void __fastcall BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 void __fastcall BSResource_EntryQueue_Push_ModelDB(void* queue, void* entry);
 }
 
@@ -14169,10 +13479,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         if (apEntry) {
             BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(apEntry->Data_spNode);
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence_address != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_ModelDB(&ReleaseQueue_Buckets[(auiStep - 1) & 3], apEntry);
@@ -15257,46 +14564,7 @@ void BlockQueue::BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Remov
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage
 
 // @f4 0x1400f2a90  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
-
-struct Page {
-    uint8_t cBuffer[0x30];
-    Page* pNext;
-};
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// src: reasoned name
-void PopFrontPage(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6* queue, bool abFreeMemory) {
-    Page* cur = queue->pHead;
-    Page* next = cur->pNext;
-    if (cur == queue->pCurr) {
-        queue->ppTail = &queue->pHead;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    } else {
-        queue->pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
-    } else {
-        cur->pNext = queue->pAvail;
-        queue->pAvail = queue->pHead;
-    }
-    queue->pHead = next;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage
+template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::RemoveHeadPage(bool);
 
 // @f4 0x1400f2b00  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_QueuedReference {
@@ -15634,49 +14902,7 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(Queue* q
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve
 
 // @f4 0x1400f3000  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(void* heap, size_t size);
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
-    void* pScrapHeap;
-    uint64_t pHead;
-    uint8_t** ppTail;
-    uint8_t* pCurr;
-    uint8_t* pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-    int32_t Size;
-
-    uint8_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve();
-};
-
-uint8_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve()
-{
-    if (!pCurr || pCurrAddPos == pCurr + 0x30) {
-        uint8_t* block = pAvail;
-        if (block) {
-            pAvail = *(uint8_t**)(block + 0x30);
-        } else {
-            block = (uint8_t*)BSTObjectArenaScrapAlloc_Allocate(this, 0x38);
-        }
-        if (block) {
-            uint8_t** link = (uint8_t**)(block + 0x30);
-            *link = 0;
-            *ppTail = block;
-            ppTail = link;
-        }
-        pCurr = block;
-        pCurrAddPos = block;
-        if (!pCurrHeadPos) {
-            pCurrHeadPos = block;
-        }
-    }
-    uint8_t* presult = pCurrAddPos;
-    ++Size;
-    pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve
+template void* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Reserve();
 
 // @f4 0x1400f3080  bscore/BSPrecisionTimer.h:43
 struct BSPrecisionTimer;
@@ -15694,10 +14920,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 void BSPrecisionTimer::Reset(float afTargetTime)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	iStartTime = v0;
+	iStartTime = timer;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afTargetTime);
-	float v2 = BSPrecisionTimer_fFrequencyMS * afTargetTime;
 	iTargetTime = v1;
 }
 
@@ -16078,7 +15302,7 @@ PooledEntry* BSResource_Streamer::BSResource_Streamer_TableFind_BGSCombinedCellG
 	uint32_t active = TableActive;
 	uint32_t index = (uint32_t)(apEntry >> 4) & 0x1FFF;
 	PooledEntry* preq = 0;
-	for (uint32_t tries = 0x2000; active != 0 && tries != 0; --tries) {
+	for (uint32_t count = 0x2000; active != 0 && count != 0; --count) {
 		PooledEntry* entry = pTableA[index];
 		if (!entry) {
 			active = 0;
@@ -16533,31 +15757,7 @@ uint64_t* BuildChunkIteratorAtBoundaryC00(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x1400f3fd0  bscore/BSTObjectArena.h:555
-// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x30) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x30);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::begin() const;
 
 // @f4 0x1400f40b0  Scaleform/src/kernel/sf_sysalloc.h:42
 namespace ns_Scaleform_SysAllocBase_initHeapEngine {
@@ -16597,21 +15797,12 @@ void ourMemalign(unsigned int aAlignment, void* aSize)
 
 // @f4 0x1400f4110  bscore/newoverloads.h:205
 namespace ns_ourMemalignFree {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
 void ourMemalignFree(void* apPtr)
 {
     if (apPtr == nullptr)
         return;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, true);
+    MemoryManager::Instance().Deallocate(apPtr, true);
 }
 }   // namespace ns_ourMemalignFree
 
@@ -16678,7 +15869,6 @@ extern void (*imp_strrchr)(void);
 void strrchr(void)
 {
     imp_strrchr();
-    return;
 }
 }   // namespace ns_strrchr
 

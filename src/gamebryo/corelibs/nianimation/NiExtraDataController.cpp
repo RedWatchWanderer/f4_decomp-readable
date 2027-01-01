@@ -107,7 +107,6 @@ void NiSingleInterpController_LinkObject();
 void NiExtraDataController_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c54f90  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:142
@@ -245,10 +244,10 @@ struct NiExtraDataController {
 void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
 {
     const uint64_t value181 = typed1->m_spExtraData;
-    if (!(value181 == 0)) {
+    if (value181 != 0) {
         typed1->m_spExtraData = 0;
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
-        if (!(atomicValue381 != 0)) {
+        if (atomicValue381 == 0) {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value181);
             reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
         }
@@ -263,7 +262,7 @@ void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkT
         if (value791 == callResult741) {
             return;
         } else {
-            if (!(callResult741 == 0)) {
+            if (callResult741 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult741)->value);
             }
             typed1->m_spExtraData = callResult741;
@@ -718,11 +717,7 @@ struct NiInterpolator
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiExtraDataController_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* NiTimeController_dtor(void*);
 
@@ -741,20 +736,16 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
     BSFixedString_dtor(&apArg1->m50);
     if (apArg1->m_spInterpolator != 0)
     {
-        NiInterpolator* value4 = apArg1->m_spInterpolator;
+        NiInterpolator* oldInterpolator = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldInterpolator->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

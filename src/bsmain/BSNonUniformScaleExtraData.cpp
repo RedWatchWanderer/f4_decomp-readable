@@ -71,7 +71,6 @@ void NiExtraData_LinkObject();
 void BSNonUniformScaleExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cff630  bsmain/BSNonUniformScaleExtraData.cpp:77
@@ -80,7 +79,6 @@ void NiExtraData_RegisterStreamables();
 void BSNonUniformScaleExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cff640  bsmain/BSNonUniformScaleExtraData.cpp:84
@@ -111,7 +109,6 @@ void Owner::BSNonUniformScaleExtraData_SaveBinary(NiStream* arStream)
 
 // @f4 0x141cff710  bsmain/BSNonUniformScaleExtraData.cpp:108
 namespace ns_BSNonUniformScaleExtraData_CreateObject {
-struct MemoryManager;
 struct FixedString;
 struct ScaleExtraData;
 
@@ -122,16 +119,12 @@ struct Scale3
     float z;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const BSNonUniformScaleExtraData_vftable[];
 extern const FixedString BSNonUniformScaleExtraData_TagS;
 extern const Scale3 NiPoint3_UNIT_ALL;
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiExtraData_ctor(ScaleExtraData* extra);
 void NiExtraData_SetName(ScaleExtraData* extra, const FixedString& name);
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -159,12 +152,8 @@ struct ScaleExtraData
 
 ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     ScaleExtraData* storage = static_cast<ScaleExtraData*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ScaleExtraData), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(ScaleExtraData), 0, false));
     ScaleExtraData* extra = storage ? storage->Initialize() : 0;
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
@@ -186,7 +175,6 @@ void BSNonUniformScaleExtraData_CreateObject();
 void CreateNS_BSNonUniformScaleExtraData_Create(void)
 {
     BSNonUniformScaleExtraData_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSNonUniformScaleExtraData_Create
 
@@ -216,10 +204,8 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_ctor(BSNonUniformScaleExt
 	NiExtraData_ctor();
 	apThis->pVtable = BSNonUniformScaleExtraData_vftable;
 	apThis->Scale_x = NiPoint3_UNIT_ALL;
-	float v0 = NiPoint3_UNIT_ALL_y;
-	apThis->Scale_y = v0;
-	float v1 = NiPoint3_UNIT_ALL_z;
-	apThis->Scale_z = v1;
+	apThis->Scale_y = NiPoint3_UNIT_ALL_y;
+	apThis->Scale_z = NiPoint3_UNIT_ALL_z;
 	NiExtraData_SetName(apThis, BSNonUniformScaleExtraData_TagS);
 	return apThis;
 }
@@ -227,13 +213,6 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_ctor(BSNonUniformScaleExt
 
 // @f4 0x141cff890
 namespace ns_BSNonUniformScaleExtraData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
@@ -250,9 +229,7 @@ void* BSNonUniformScaleExtraData::BSNonUniformScaleExtraData_scalar_deleting_dto
 {
 	this->BSNonUniformScaleExtraData::~BSNonUniformScaleExtraData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

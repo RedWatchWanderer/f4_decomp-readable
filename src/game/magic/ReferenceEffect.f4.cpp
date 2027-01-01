@@ -179,9 +179,7 @@ public:
 struct ModelReferenceEffect : ReferenceEffect {
   char modelData[0xd8 - sizeof(ReferenceEffect)];
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
+    return MemoryManager::Instance().Allocate(size,
                          0, false);
   }
   ModelReferenceEffect(ReferenceEffectController &);
@@ -189,9 +187,7 @@ struct ModelReferenceEffect : ReferenceEffect {
 struct ShaderReferenceEffect : ReferenceEffect {
   char shaderData[0x120 - sizeof(ReferenceEffect)];
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
+    return MemoryManager::Instance().Allocate(size,
                          0, false);
   }
   ShaderReferenceEffect(ReferenceEffectController &);
@@ -770,7 +766,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         }
         else
@@ -1006,12 +1002,7 @@ namespace ns_CreateOwnedController {
 #define LocalOwnedController OwnedController
 #define LocalOwnedCameraEffectController OwnedCameraEffectController
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // default value copied into each new controller
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct OwnerRef {
     OwnerRef() : ptr(0), id(0), stamp(BSUntypedPointerHandle_21_5_hNull) // empty
@@ -1031,9 +1022,7 @@ public:
 
     static void* operator new(size_t size) // from the game heap
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) // never reached here
     {

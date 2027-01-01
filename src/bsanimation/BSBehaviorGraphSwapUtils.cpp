@@ -39,14 +39,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
 void BSBehaviorGraphSwapUtils_KillSDM()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
-    if (value1 == 0) {
+    const uint64_t stateMachineDefaultConstruction = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
+    if (stateMachineDefaultConstruction == 0) {
         return;
     }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
+    hkbGenerator_dtor(stateMachineDefaultConstruction + 0x150);
+    hkbStateMachine_dtor(stateMachineDefaultConstruction + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
-    return;
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_KillSDM
 
@@ -493,9 +492,7 @@ unsigned __int64 hkbStateMachine_dtor(void*);
 void StateMachineDefaultConstruction_dtor(StateMachineDefaultConstruction* apThis)
 {
 	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->ReferencePoseGenerator);
-	unsigned __int64 v0 = k1502;
 	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->SwapStateMachineTemplate);
-	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
 }
 }   // namespace ns_StateMachineDefaultConstruction_dtor
@@ -541,7 +538,7 @@ void BehaviorGraphSwapInstanceInitializationFunctor_operator_call(BehaviorGraphS
 void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
-    if (!(value1 != 0x16)) {
+    if (value1 == 0x16) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         *reinterpret_cast<uint64_t*>(arg3 + 0x90) = value2;
         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
@@ -551,11 +548,6 @@ void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, u
 // @f4 0x1416fd200
 namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_scalar_deleting_dtor {
 // Globals bound by address in the shared data map.
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* registry, void* state);
-void MemoryManager_Deallocate(void* registry, void* instance, uint32_t flags);
 
 namespace BShkbUtils {
 
@@ -568,10 +560,7 @@ struct GraphInspectionFunctor {
 
 GraphInspectionFunctor::GraphInspectionFunctor(uint32_t flags) {
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 
@@ -583,11 +572,6 @@ namespace ns_BehaviorGraphSwapSetupFunctor_scalar_deleting_dtor {
 // `anonymous namespace'::BehaviorGraphSwapSetupFunctor::`scalar deleting destructor'  // src: PDB 1.10.155
 
 extern const unsigned char BShkbUtils_GraphInspectionFunctor_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* param1, void* param2);
-extern "C" void MemoryManager_Deallocate(void* param1, void* param2, bool param3);
 
 struct BehaviorGraphSwapSetupFunctor {
   const unsigned char* vftable;
@@ -596,9 +580,7 @@ struct BehaviorGraphSwapSetupFunctor {
 BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_dtor(BehaviorGraphSwapSetupFunctor* thisObj, char deleteFlag) {
   thisObj->vftable = BShkbUtils_GraphInspectionFunctor_vftable;
   if ((deleteFlag & 1) != 0) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisObj, false);
+    MemoryManager::Instance().Deallocate(thisObj, false);
   }
   return thisObj;
 }
@@ -606,11 +588,6 @@ BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_dto
 
 // @f4 0x1416fd2a0
 namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -633,10 +610,7 @@ void* ScalarDeletingDestructor(BShkbUtils::SearchAllStateMachineChildrenFunctor*
 {
     object->BShkbUtils::SearchAllStateMachineChildrenFunctor::~SearchAllStateMachineChildrenFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -654,13 +628,9 @@ struct StateMachineDefaultConstruction
     unsigned char m150; // +0x150
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 void* hkbStateMachine_dtor(void*);
 void* hkbGenerator_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultConstruction* apArg1, int apArg2)
 {
@@ -669,11 +639,7 @@ void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultCo
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -707,9 +673,7 @@ unsigned __int64 hkbStateMachine_dtor(void*);
 void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(StateMachineDefaultConstruction* apPtr)
 {
 	unsigned __int64 k1502 = hkbGenerator_dtor(&apPtr->ReferencePoseGenerator);
-	unsigned __int64 v0 = k1502;
 	unsigned __int64 r1 = hkbStateMachine_dtor(&apPtr->SwapStateMachineTemplate);
-	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy
@@ -751,14 +715,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
 void BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
-    if (value1 == 0) {
+    const uint64_t stateMachineDefaultConstruction = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
+    if (stateMachineDefaultConstruction == 0) {
         return;
     }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
+    hkbGenerator_dtor(stateMachineDefaultConstruction + 0x150);
+    hkbStateMachine_dtor(stateMachineDefaultConstruction + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
-    return;
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction
 
@@ -771,14 +734,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
 void BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
-    if (value1 == 0) {
+    const uint64_t stateMachineDefaultConstruction = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
+    if (stateMachineDefaultConstruction == 0) {
         return;
     }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
+    hkbGenerator_dtor(stateMachineDefaultConstruction + 0x150);
+    hkbStateMachine_dtor(stateMachineDefaultConstruction + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
-    return;
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction
 

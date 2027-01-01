@@ -49,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -691,8 +692,7 @@ unsigned char BSProceduralLightningController_TargetIsRequiredType(const BSProce
 	if (p382)
 	{
 	unsigned __int64 r0 = p382->IsNode();
-	unsigned __int64 v1 = r0;
-	if (v1)
+	if (r0)
 	{
 	return 1;
 	}
@@ -887,11 +887,7 @@ void BSProceduralLightningController_SynchronizePoseInterpolator(BSProceduralLig
 // @f4 0x141cf5f50  bsmain/BSProceduralLightningController.cpp:744
 namespace ns_BSProceduralLightningController_CreateBlendInterpolator {
 class BSProceduralLightningController;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 void* AllocateDefaultAlignedBytes(size_t size);
 
 void* NiBlendFloatInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
@@ -908,9 +904,7 @@ void* BSProceduralLightningController_CreateBlendInterpolator(const BSProcedural
                     return NiBlendFloatInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
             }
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
             if (memory)
                 return NiBlendBoolInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
         }
@@ -1009,8 +1003,8 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
     __int64 v1038;
     unsigned int v1039;
     __int64 v1040;
-    __int64 v1054;
-    unsigned int v1055;
+    __int64 cloneMapTable;
+    unsigned int cloneMapSize;
     __int64 v1056;
     int v_lh0;
     __int64 v1057;
@@ -1018,7 +1012,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
     __int64 v1059;
     __int64 v1060;
     __int64 v1065;
-    __int64 v1066;
+    __int64 target;
     __int64 v1072;
     __int64 v1081;
     __int64 v1082;
@@ -1035,83 +1029,83 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
     int t39;
     __int64 t43;
     int t45;
-    v1005 = (__int64)((__int64)(arCloning));
-    v1006 = (__int64)((__int64)(self));
+    v1005 = arCloning;
+    v1006 = self;
     NiTimeController_ProcessClone();
-    v1020 = (__int64)(v1006 + (__int64)296);
-    v1021 = (unsigned int)((int)9);
+    v1020 = v1006 + (__int64)296;
+    v1021 = (unsigned int)(9);
     do {
-        v1022 = (__int64)(*(__int64*)((char*)(v1020)));
+        v1022 = *(__int64*)((char*)(v1020));
         if (v1022 != (__int64)0) {
             (*(__int64*)((char*)(v1022)));
-            v1024 = (__int64)(v1005);
-            ((vc0*)(v1022))->ProcessClone((__int64)(v1024));
+            v1024 = v1005;
+            ((vc0*)(v1022))->ProcessClone(v1024);
         }
-        v1020 = (__int64)(v1020 + (__int64)8);
-        v1021 = (__int64)(v1021 - (__int64)1);
+        v1020 = v1020 + (__int64)8;
+        v1021 = v1021 - (__int64)1;
     } while (v1021 != (__int64)0);
-    v1038 = (__int64)((__int64)&v_lh0);
-    v1039 = (unsigned int)((unsigned int)0);
-    v1040 = (__int64)(v1006);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1038), (__int64)(v1040), (int)((int)(v1039)));
-    v1054 = (__int64)(*(__int64*)((char*)(v1005) + 40));
-    if (v1054 != (__int64)0) {
-        v1055 = (unsigned int)(*(int*)((char*)(v1005) + 12));
+    v1038 = (__int64)&v_lh0;
+    v1039 = (unsigned int)0;
+    v1040 = v1006;
+    BSCRC32_GenerateCRC_uint64(v1038, v1040, (int)(v1039));
+    cloneMapTable = *(__int64*)((char*)(v1005) + 40);
+    if (cloneMapTable != (__int64)0) {
+        cloneMapSize = (unsigned int)(*(int*)((char*)(v1005) + 12));
         v1056 = (unsigned int)(v_lh0);
-        v1057 = (unsigned int)(v1055 - (unsigned int)1);
-        v1058 = (__int64)(v1057 & v1056);
-        t9 = (__int64)(v1058 << (int)1);
-        v1059 = (__int64)(v1058 + t9);
-        t10 = (__int64)(v1059 << (int)3);
-        v1060 = (__int64)(v1054 + t10);
-        if (v1060 != (__int64)0 && (__int64)*(__int64*)((char*)(v1060) + 16) != v1021) {
-            while ((__int64)*(__int64*)((char*)(v1060)) != v1006) {
-                v1060 = (__int64)(*(__int64*)((char*)(v1060) + 16));
+        v1057 = cloneMapSize - (unsigned int)1;
+        v1058 = v1057 & v1056;
+        t9 = v1058 << 1;
+        v1059 = v1058 + t9;
+        t10 = v1059 << 3;
+        v1060 = cloneMapTable + t10;
+        if (v1060 != (__int64)0 && *(__int64*)((char*)(v1060) + 16) != v1021) {
+            while (*(__int64*)((char*)(v1060)) != v1006) {
+                v1060 = *(__int64*)((char*)(v1060) + 16);
                 if (v1060 == (__int64)0) return;
-                if (v1060 != (__int64)*(__int64*)((char*)(v1005) + 24)) continue;
+                if (v1060 != *(__int64*)((char*)(v1005) + 24)) continue;
                 return;
             }
             if (hold16(v1060).p != (__int64)0) {
-                v1065 = (__int64)(*(__int64*)((char*)(v1060) + 8));
-                if (v1065 != (__int64)0 && (__int64)*(__int64*)((char*)(v1065) + 56) != (__int64)0) {
-                    v1066 = (__int64)(*(__int64*)((char*)(v1006) + 56));
-                    if (v1066 != (__int64)0) {
-                        (*(__int64*)((char*)(v1066)));
-                        v1072 = (__int64)((vc1*)(v1066))->IsNode((__int64)(v1054));
-                        if (v1072 != (__int64)0 && (unsigned short)*(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
-                            v1081 = (__int64)(*(__int64*)((char*)(v1072) + 296));
-                            v1082 = (__int64)(*(__int64*)((char*)(v1081)));
+                v1065 = *(__int64*)((char*)(v1060) + 8);
+                if (v1065 != (__int64)0 && *(__int64*)((char*)(v1065) + 56) != (__int64)0) {
+                    target = *(__int64*)((char*)(v1006) + 56);
+                    if (target != (__int64)0) {
+                        (*(__int64*)((char*)(target)));
+                        v1072 = ((vc1*)(target))->IsNode(cloneMapTable);
+                        if (v1072 != (__int64)0 && *(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
+                            v1081 = *(__int64*)((char*)(v1072) + 296);
+                            v1082 = *(__int64*)((char*)(v1081));
                             if (v1082 != (__int64)0) {
                                 (*(__int64*)((char*)(v1082)));
-                                v1088 = (__int64)((vc2*)(v1082))->IsGeometry();
+                                v1088 = ((vc2*)(v1082))->IsGeometry();
                                 if (v1088 != (__int64)0) {
-                                    v1097 = (__int64)(*(__int64*)((char*)(v1088) + 312));
+                                    v1097 = *(__int64*)((char*)(v1088) + 312);
                                     if (v1097 != (__int64)0) {
-                                        t28 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+                                        t28 = (__int64)&*(int*)((char*)(v1097) + 8);
                                         _InterlockedIncrement((long*)(t28));
                                     }
-                                    v1098 = (__int64)(*(__int64*)((char*)(v1065) + 288));
+                                    v1098 = *(__int64*)((char*)(v1065) + 288);
                                     if (v1098 != v1097) {
                                         if (v1097 != (__int64)0) {
-                                            t33 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+                                            t33 = (__int64)&*(int*)((char*)(v1097) + 8);
                                             _InterlockedIncrement((long*)(t33));
                                         }
-                                        *(__int64*)((char*)(v1065) + 288) = (__int64)(v1097);
+                                        *(__int64*)((char*)(v1065) + 288) = v1097;
                                         if (v1098 != (__int64)0) {
-                                            t37 = (__int64)((__int64)&*(int*)((char*)(v1098) + 8));
+                                            t37 = (__int64)&*(int*)((char*)(v1098) + 8);
                                             t39 = (int)_InterlockedDecrement((long*)(t37));
-                                            if (t39 == (int)0) {
+                                            if (t39 == 0) {
                                                 (*(__int64*)((char*)(v1098)));
                                                 ((vc3*)(v1098))->s1();
                                             }
                                         }
                                     }
                                     if (v1097 != (__int64)0) {
-                                        t43 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+                                        t43 = (__int64)&*(int*)((char*)(v1097) + 8);
                                         t45 = (int)_InterlockedDecrement((long*)(t43));
-                                        if (t45 == (int)0) {
-                                            v1113 = (__int64)(*(__int64*)((char*)(v1097)));
-                                            v1114 = (__int64)(v1097);
+                                        if (t45 == 0) {
+                                            v1113 = *(__int64*)((char*)(v1097));
+                                            v1114 = v1097;
                                             reinterpret_cast<NiProperty*>(v1114)->DeleteThis();
                                         }
                                     }
@@ -1133,7 +1127,6 @@ void NiObject_PostLinkObject();
 void BSProceduralLightningController_PostLinkObject(void)
 {
     NiObject_PostLinkObject();
-    return;
 }
 }   // namespace ns_BSProceduralLightningController_PostLinkObject
 
@@ -1414,9 +1407,8 @@ uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
 void BSProceduralLightningController_SendGeomEvent(uint64_t self)
 {
-    uint64_t geomEvent;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xa0);
-    geomEvent = value1;
+    uint64_t geomEvent = value1;
     BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&geomEvent));
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent
@@ -1479,12 +1471,7 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
 
 // @f4 0x141cf6510  bsmain/BSProceduralLightningController.cpp:447
 namespace ns_BSProceduralLightningController_AddTasklet {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for the created object; its constructor is BSProceduralLightningTasklet_ctor.
 class BSProceduralLightningTasklet
@@ -1495,9 +1482,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -1595,7 +1580,6 @@ void BSProceduralLightningController_CreateObject();
 void CreateNS_BSProceduralLightningController_Create(void)
 {
     BSProceduralLightningController_CreateObject();
-    return;
 }
 
 // @f4 0x141cf6680  bsmain/BSQueuedResourceCollection.h:216
@@ -1674,22 +1658,15 @@ uint64_t BSProceduralLightningTasklet_ctor(uint64_t self, uint64_t arGenParams, 
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSProceduralLightningTasklet_vftable);
     BSProceduralGeometry_Lightning_Instance_ctor(self + 0x20);
     *reinterpret_cast<uint64_t*>(self + 0x90) = static_cast<uint64_t>(0);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arGenParams);
-    *reinterpret_cast<uint32_t*>(self + 0x98) = value5;
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arGenParams + 0x4);
-    *reinterpret_cast<uint16_t*>(self + 0x9c) = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arProcParams);
-    *reinterpret_cast<uint32_t*>(self + 0xa0) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0xa4) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0xa8) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arProcParams + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0xac) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0xb4) = value19;
+    *reinterpret_cast<uint32_t*>(self + 0x98) = *reinterpret_cast<const uint32_t*>(arGenParams);
+    const uint16_t numBranchesVar = *reinterpret_cast<const uint16_t*>(arGenParams + 0x4);
+    *reinterpret_cast<uint16_t*>(self + 0x9c) = static_cast<uint16_t>(static_cast<uint32_t>(numBranchesVar));
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = *reinterpret_cast<const uint32_t*>(arProcParams);
+    *reinterpret_cast<uint32_t*>(self + 0xa4) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0xa8) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0xac) = *reinterpret_cast<const uint32_t*>(arProcParams + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x14);
     const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x18);
     *reinterpret_cast<uint32_t*>(self + 0xbc) = 0;
     *reinterpret_cast<uint32_t*>(self + 0xb8) = value21;
@@ -1909,10 +1886,6 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningContro
 
 // @f4 0x141cf6e60
 namespace ns_BSProceduralLightningController_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSProceduralLightningController_dtor(void*, int);
 
 void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1920,11 +1893,7 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
     BSProceduralLightningController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1932,10 +1901,6 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x141cf6ec0
 namespace ns_BSProceduralLightningTasklet_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSProceduralLightningTasklet_dtor(void*, int);
 
 void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1943,11 +1908,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
     BSProceduralLightningTasklet_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1955,11 +1916,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x141cf6f20
 namespace ns_Jobber_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTaskJobber_dtor(void*, int);
 
 void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1968,11 +1925,7 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTaskJobber_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -165,14 +165,10 @@ uint64_t BSDecomposeVectorModifier_ctor_2(uint64_t self, uint64_t mod)
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(mod + 0x50);
     *reinterpret_cast<uint8_t*>(self + 0x50) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSDecomposeVectorModifier_vftable);
-    const __m128 value6 = _mm_load_ps(reinterpret_cast<const float*>(mod + 0x60));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), value6);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(mod + 0x70);
-    *reinterpret_cast<uint32_t*>(self + 0x70) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(mod + 0x74);
-    *reinterpret_cast<uint32_t*>(self + 0x74) = value10;
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(mod + 0x78);
-    *reinterpret_cast<uint32_t*>(self + 0x78) = value12;
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), _mm_load_ps(reinterpret_cast<const float*>(mod + 0x60)));
+    *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(mod + 0x70);
+    *reinterpret_cast<uint32_t*>(self + 0x74) = *reinterpret_cast<const uint32_t*>(mod + 0x74);
+    *reinterpret_cast<uint32_t*>(self + 0x78) = *reinterpret_cast<const uint32_t*>(mod + 0x78);
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(mod + 0x7c);
     *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) | 2);
     *reinterpret_cast<uint32_t*>(self + 0x7c) = value14;

@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x140164c40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRaceForm_lambda_3917b636_operator_call {
@@ -70,7 +71,7 @@ void TESRaceForm_ClearDataComponent()
 
 // @f4 0x140164d20  shared/formcomponents/TESRaceForm.cpp:65
 // src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
-class TESRaceForm:public BaseFormComponent{public:void* pFormRace;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)pFormRace=other->pFormRace;}
+class TESRaceForm:public BaseFormComponent{public:void* pFormRace;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* pcopy=dynamic_cast<TESRaceForm*>(value);if(pcopy)pFormRace=pcopy->pFormRace;}
 
 // @f4 0x140164d70  shared/formcomponents/TESRaceForm.cpp:115
 namespace ns_TESRaceForm_InitComponent {
@@ -85,8 +86,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void TESRaceForm_InitComponent(uint64_t self, uint64_t apOwner)
 {
     uint32_t itempint;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value101 == 0)) {
+    const uint64_t oldFormRace = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldFormRace != 0) {
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
         itempint = value231;
         const uint64_t callResult361 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
@@ -95,8 +96,8 @@ void TESRaceForm_InitComponent(uint64_t self, uint64_t apOwner)
         const uint64_t callResult581 = TESForm_GetFormByNumericID(value541);
         const uint64_t callResult901 = RTDynamicCast(callResult581, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESRace_RTTI_Type_Descriptor), 0);
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult901;
-        if (!(callResult901 != 0)) {
-            if (!(apOwner == 0)) {
+        if (callResult901 == 0) {
+            if (apOwner != 0) {
                 reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
             }
         }
@@ -252,13 +253,7 @@ bool TESRaceForm_lambda_e98fecad_helper_func_cdecl(ManagedObject* const& object)
 }
 
 // @f4 0x140165120
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BaseFormComponent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRaceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -267,12 +262,7 @@ void* TESRaceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffectParam.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d3130  bsshader/ImageSpaceEffectBlurCS.cpp:42
 namespace ns_ImageSpaceEffectBlurCS_ctor {
@@ -67,14 +68,12 @@ struct Type1_30
 
 class ImageSpaceEffectParam
 {
-
 public:
 	virtual ~ImageSpaceEffectParam();
 };
 
 class Type3_8
 {
-
 public:
 	virtual void V0(unsigned int);
 };
@@ -97,7 +96,7 @@ void ImageSpaceEffectBlurCS_dtor(ImageSpaceEffectBlurCS* apThis)
 	{
 	if (apThis->pEffectParamList_m_pBase->p0)
 	{
-	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
+	apThis->pEffectParamList_m_usESize += 0xffff;
 	}
 	}
 	apThis->pEffectParamList_m_pBase->p0 = 0;
@@ -114,7 +113,7 @@ void ImageSpaceEffectBlurCS_dtor(ImageSpaceEffectBlurCS* apThis)
 	{
 	if (apThis->pEffectParamList_m_pBase->p8)
 	{
-	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
+	apThis->pEffectParamList_m_usESize += 0xffff;
 	}
 	}
 	apThis->pEffectParamList_m_pBase->p8 = 0;
@@ -183,10 +182,6 @@ bool ImageSpaceEffectBlurCS::UpdateParams(ImageSpaceEffectParam* apParam)
 }   // namespace ns_ImageSpaceEffectBlurCS_UpdateParams
 
 // @f4 0x1428d36e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectBlurCS_dtor(void*, int);
 
 void* ImageSpaceEffectBlurCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -194,11 +189,7 @@ void* ImageSpaceEffectBlurCS_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectBlurCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

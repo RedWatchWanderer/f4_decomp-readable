@@ -18,6 +18,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDPerkVaultBoySwfDisplayEvent.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x140a76600  game/interface/hud/HUDPerkVaultBoy.cpp:37
 namespace ns_HUDPerkVaultBoy_dtor {
@@ -962,26 +963,6 @@ namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dt
 // src: PC_PDB_2019 0x140a78af0
 // Game/Interface/HUD/HUDPerkVaultBoy.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedString
 {
 public:
@@ -1101,7 +1082,7 @@ void* BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor(BSTV
 {
     p->BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor

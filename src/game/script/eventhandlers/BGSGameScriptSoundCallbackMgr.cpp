@@ -442,10 +442,8 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
         unsigned __int64 value11 = (unsigned __int64)this;
         if (sub2->m10 != 0)
         {
-            void* value5 = &kScripts_pBuffer->pVM;
-            int value6 = sub2->m10;
-            Object6* cur2 = (Object6*)value5;
-            unsigned __int64 cur3 = (unsigned int)value6;
+            Object6* cur2 = (Object6*)&kScripts_pBuffer->pVM;
+            unsigned __int64 cur3 = (unsigned int)sub2->m10;
             do
             {
                 if (cur2->m0 != 0)
@@ -457,7 +455,7 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
                     }
                 }
                 cur2 = (Object6*)((uint8_t*)cur2 + 0x10);
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value10 = cur2;
             value11 = cur3;
@@ -838,8 +836,7 @@ void BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -912,8 +909,7 @@ void BSTSmartPointer_dtor_SoundMgrInternal(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);

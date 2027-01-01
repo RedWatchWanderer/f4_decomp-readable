@@ -15,6 +15,7 @@
 #include "types/BGSEquipType.h"
 #include "layout/BGSObjectInstance.h"
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
+#include "MemoryManager.h"
 
 // @f4 0x14013f3b0  shared/formcomponents/BGSEquipType.cpp:36
 extern void* BGSEquipType_vftable[];
@@ -257,13 +258,11 @@ extern uint64_t BGSEquipSlot_GetBaseSlotIndex(uint64_t, uint64_t);
 
 uint64_t BGSEquipType_GetEquipSlotIndex(layout::BGSObjectInstance* arObject,int64_t apEquipSlot)
 {
-  int64_t *formAsEquipType;
   int64_t value2;
-  uint64_t value3;
 
-  value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
-  formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
-  if (formAsEquipType != (int64_t *)0x0) {
+  uint64_t value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
+  int64_t *formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
+  if (formAsEquipType != nullptr) {
     value2 = (uint64_t)((BGSEquipType *)formAsEquipType)->GetEquipSlot((const TBO_InstanceData *)value3);
     if ((value2 != 0) && (value2 != apEquipSlot)) {
       value3 = BGSEquipSlot_GetBaseSlotIndex((uint64_t)(value2), (uint64_t)(apEquipSlot));
@@ -326,30 +325,30 @@ namespace TESFormUtils
 // src: PC_PDB_2019 0x14013f770
 short BGSEquipType::GetEquipTypeID(TESForm* apForm)
 {
-    short result = 0;
+    short iequipType = 0;
     BGSEquipType* pequipType = GetFormAsEquipType(apForm);
     if (apForm && pequipType)
     {
         switch (apForm->GetFormType())
         {
         case FORM_ID_WEAP:
-            result = ((TESObjectWEAP*)apForm)->eWeaponType;
+            iequipType = ((TESObjectWEAP*)apForm)->eWeaponType;
             break;
         case FORM_ID_ARMO:
-            result = 25;
+            iequipType = 25;
             break;
         case FORM_ID_LIGH:
-            result = 26;
+            iequipType = 26;
             break;
         default:
             if (TESFormUtils::IsSpellForm(apForm))
             {
-                result = 24;
+                iequipType = 24;
             }
             break;
         }
     }
-    return result;
+    return iequipType;
 }
 }   // namespace ns_BGSEquipType_GetEquipTypeID
 
@@ -530,11 +529,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(BGSEquipSl
 // @f4 0x14013fcd0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_BGSEquipType_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -547,10 +541,7 @@ BaseFormComponent* BGSEquipType_scalar_deleting_dtor(BaseFormComponent* object, 
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

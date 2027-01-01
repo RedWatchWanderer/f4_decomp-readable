@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c746a0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:61
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone {
@@ -14,13 +15,9 @@ class NiCloningProcess;
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysInitialRotSpeedCtlr_vftable;  // NiPSysInitialRotSpeedCtlr vtable
 
 
@@ -40,9 +37,7 @@ struct NiPSysInitialRotSpeedCtlr
 NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysInitialRotSpeedCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysInitialRotSpeedCtlr), 0, false);
 	NiPSysInitialRotSpeedCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -62,7 +57,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysInitialRotSpeedCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c74790  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:81
@@ -71,7 +65,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysInitialRotSpeedCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c747a0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:86
@@ -80,7 +73,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysInitialRotSpeedCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c747b0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:91
@@ -89,7 +81,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysInitialRotSpeedCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c747c0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:96
@@ -122,7 +113,6 @@ extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is i
 
 void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
 void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-void  MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 inline MemoryManager& MemoryManager::GetSingleton()
 {
@@ -325,7 +315,6 @@ void NiPSysInitialRotSpeedCtlr_CreateObject();
 void CreateNS_NiPSysInitialRotSpeedCtlr_Create(void)
 {
     NiPSysInitialRotSpeedCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c749b0
@@ -334,13 +323,11 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysInitialRotSpeedCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c749c0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
@@ -349,11 +336,7 @@ void* NiPSysInitialRotSpeedCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

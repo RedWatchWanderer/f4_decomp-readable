@@ -47,8 +47,6 @@
 
 // @f4 0x140015080  shared/ai/BGSProcedureRange.cpp:689
 namespace ns_BGSProcedureRange_UpdateLeader {
-
-
 class TESFileArray;
 class TESObjectREFR
 {
@@ -117,7 +115,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     arSmartPointer = rEntry.pObject ? T::FromHandleRef(rEntry.pObject) : 0;
     if ((rEntry.uiBits & 0x4000000) != 0 && (rEntry.uiBits & 0x3e00000) == (uiValue & 0x3e00000) &&
-        (static_cast<uint32_t>(arSmartPointer->handleRef.m_uiRefCount) >> 11) == uiIndex)
+        (arSmartPointer->handleRef.m_uiRefCount >> 11) == uiIndex)
     {
         return true;
     }
@@ -952,24 +950,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -1005,7 +985,7 @@ public:
 class RangeFollowerInfo
 {
 public:
-    static void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
+    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     AITimeStamp fExpiration;
     int iGroup;

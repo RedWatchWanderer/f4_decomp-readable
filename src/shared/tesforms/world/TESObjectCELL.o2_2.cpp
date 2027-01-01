@@ -18,98 +18,23 @@
 #include "types/hkGeometry.h"
 #include "types/hkRefCountedProperties.h"
 #include "layout/hkPtrAndInt_hkSlot.h"
+#include "NiPointer.h"
+#include "types/BSTriShape.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1403df160  bscore/BSTObjectArena.h:551
-namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
-struct BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const;
-};
-
-Position BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const
-{
-    unsigned char* where = pCurrAddPos;
-    if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-        where = pCurr->next->data;
-    return Position(where, 0);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end
+template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 // @f4 0x1403df1a0  bscore/BSTObjectArena.h:551
-namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end {
-struct BSTObjectArena_Iterator
-{
-    char* pCurrPos;
-    uint64_t pCurrPage;
-};
-
-struct BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32
-{
-    char pad00[0x18];
-    char* pCurr;                 // 0x18
-    char pad20[0x28 - 0x20];
-    char* pCurrAddPos;             // 0x28
-
-    BSTObjectArena_Iterator* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(BSTObjectArena_Iterator* out);
-};
-
-BSTObjectArena_Iterator* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(BSTObjectArena_Iterator* out)
-{
-    char* result = pCurrAddPos;
-    if (pCurr)
-    {
-        char** slot = (char**)(pCurr + 0x100);
-        if (result >= (char*)slot)
-        {
-            if (*slot)
-                result = *slot;
-        }
-    }
-    out->pCurrPos = result;
-    out->pCurrPage = 0;
-    return out;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end
+template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 // @f4 0x1403df1e0  bscore/BSTObjectArena.h:551
-namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end {
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const;
-};
-
-Position BSTObjectArena::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const
-{
-    unsigned char* where = pCurrAddPos;
-    if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-        where = pCurr->next->data;
-    return Position(where, 0);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
+template BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 // @f4 0x1403df220  bscore/BSTObjectArena.h:551
-// src: PDB 1.10.155 name BSTObjectArena::end; description (ours): builds the current iterator state, following the next chunk when needed.
-uintptr_t* BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_end(const uintptr_t* fields, uintptr_t* result) {
-    const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x200) {
-        const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x200);
-        current = next ? next : current;
-    }
-    result[0] = current;
-    result[1] = 0;
-    return result;
-}
+template BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 64>::end() const;
 
 // @f4 0x1403df260  Havok/common/base/types/hkPtrAndInt.inl:54
 namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt {
@@ -136,7 +61,7 @@ uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->m_pObject; }
 // @f4 0x1403df280  Havok/common/base/types/hkPtrAndInt.inl:36
 // src: PDB 1.10.155 name hkPtrAndInt::getPtr; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t hkPtrAndInt_hkSlot_unsigned_int_getPtr(const layout::hkPtrAndInt_hkSlot* fields) {
-    return static_cast<uint64_t>(fields->m_ptrAndInt) & 0xfffffffffffffffc;
+    return fields->m_ptrAndInt & 0xfffffffffffffffc;
 }
 
 // @f4 0x1403df290  Havok/physics/physics/collide/query/hknpCollisionResult.inl:120
@@ -1351,9 +1276,8 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
         if (CELLJobs_AnimatedRefJobDataA_iSize != 0)
         {
             void* value = CELLJobs_AnimatedRefJobDataA;
-            int value2 = CELLJobs_AnimatedRefJobDataA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)CELLJobs_AnimatedRefJobDataA_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -1366,7 +1290,7 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x18);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -1438,13 +1362,9 @@ struct Node {
     void* unk10;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern Node* checkedcells;
 extern void* checkedcells_m_pkTail;
 extern uint32_t checkedcells_at_10;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
 {
@@ -1454,9 +1374,7 @@ void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
         Node* node = next;
         next = next->next;
         node->unk10 = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
     }
     checkedcells_at_10 = 0;
     checkedcells = 0;

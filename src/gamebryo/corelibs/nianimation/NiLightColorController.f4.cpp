@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141c3c120  gamebryo/corelibs/nianimation/NiLightColorController.cpp:132
 // src: checked FO4 clone template; target RTTI identifies NiLightColorController. Field defaults, base constructor/copy bindings and TLS category recovered independently.

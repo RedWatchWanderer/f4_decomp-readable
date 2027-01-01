@@ -25,14 +25,13 @@ extern void Writer_writeObjectTree(uint64_t, uint64_t, uint64_t);
 
 uint32_t * hkBinaryTagfileWriter_save(uint64_t argument1,uint32_t *argument2,uint64_t obj,int64_t *stream, uint64_t userListener,uint64_t options)
 {
-  char *value1;
   uint8_t buffer10 [8];
   uint8_t writer [192];
 
-  Writer_ctor((uint64_t)(writer), (uint64_t)(stream), (uint64_t)(userListener), (uint64_t)(options));
-  Writer_writeObjectTree((uint64_t)(writer), (uint64_t)(buffer10), (uint64_t)(obj));
+  Writer_ctor((uint64_t)(writer), (uint64_t)(stream), userListener, options);
+  Writer_writeObjectTree((uint64_t)(writer), (uint64_t)(buffer10), obj);
   ((hkStreamWriter *)stream)->flush();
-  value1 = (char *)((Callback2R)(*(uint64_t *)(*stream + 0x20)))((uint64_t)(stream), (uint64_t)(buffer10));
+  char *value1 = (char *)((Callback2R)(*(uint64_t *)(*stream + 0x20)))((uint64_t)(stream), (uint64_t)(buffer10));
   *argument2 = (uint32_t)(*value1 == '\0');
   Writer_dtor((uint64_t)(writer));
   return argument2;
@@ -263,11 +262,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkDataObject_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(8);
 }
 }   // namespace ns_hkDataObject_operator_new
 
@@ -338,13 +334,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkDataObject_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkDataObject_operator_delete
 
@@ -711,16 +706,13 @@ HashSlot* hkArrayBase_Writer_TodoItem_reserve(HashTable* table, HashSlot* slot, 
 
 // @f4 0x1417e9e40  Havok/common/serialize/data/hkDataObject.inl:407
 namespace ns_hkDataArray_Value_asObject {
-
 int64_t * hkDataArray_Value_asObject(hkDataArray_Value* argument1,int64_t *argument2)
 {
-  int64_t value1;
-
-  value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->asObject(static_cast<uint32_t>(argument1->m_index));
+  int64_t value1 = (uint64_t)(argument1->m_impl)->asObject(static_cast<uint32_t>(argument1->m_index));
   *argument2 = value1;
   if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
+    ++*(short *)(value1 + 8);
+    ++*(int *)(value1 + 0xc);
   }
   return argument2;
 }
@@ -728,16 +720,13 @@ int64_t * hkDataArray_Value_asObject(hkDataArray_Value* argument1,int64_t *argum
 
 // @f4 0x1417e9e70  Havok/common/serialize/data/hkDataObject.inl:233
 namespace ns_hkDataObject_Value_asObject {
-
 int64_t * hkDataObject_Value_asObject(hkDataObject_Value* argument1,int64_t *argument2)
 {
-  int64_t value1;
-
-  value1 = (uint64_t)((hkDataObjectImpl *)argument1->m_impl)->asObject((const _hkDataObject_MemberHandle *)argument1->m_handle);
+  int64_t value1 = (uint64_t)(argument1->m_impl)->asObject(argument1->m_handle);
   *argument2 = value1;
   if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
+    ++*(short *)(value1 + 8);
+    ++*(int *)(value1 + 0xc);
   }
   return argument2;
 }
@@ -750,22 +739,19 @@ struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashM
 
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear(hkMapBase_hkDataObject_Handle* self)
 {
-  int value1;
   int64_t index;
-  int64_t value3;
 
-  value1 = self->m_hashMod + 1;
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      value3 = value3 + -1;
-      index = index + 0x18;
+      --value3;
+      index += 0x18;
     } while (value3 != 0);
   }
-  self->m_numElems = self->m_numElems & 0x80000000;
-  return;
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear
 
@@ -1780,8 +1766,6 @@ extern void Writer_writeString(uint64_t, uint64_t);
 
 void Writer_writeHeader(Writer* self)
 {
-  const Options* value1;
-  int index;
   int64_t index2;
 
   hkOArchive_write32((uint64_t)(self), (uint64_t)(0xcab00d1e));
@@ -1791,18 +1775,17 @@ void Writer_writeHeader(Writer* self)
   Writer_writeString((uint64_t)(self), (uint64_t)("hk_2014.1.0-r1"));
   hkOArchive_write16u((uint64_t)(self), (uint64_t)(0x15));
   hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(self->m_options) + 0x10)));
-  value1 = self->m_options;
-  index = 0;
-  if (0 < value1->m_truePredicates.m_size) {
+  const Options* options = self->m_options;
+  int index = 0;
+  if (0 < options->m_truePredicates.m_size) {
     index2 = 0;
     do {
-      hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(value1->m_truePredicates.m_data) + index2)));
-      value1 = self->m_options;
-      index = index + 1;
-      index2 = index2 + 2;
-    } while (index < value1->m_truePredicates.m_size);
+      hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(options->m_truePredicates.m_data) + index2)));
+      options = self->m_options;
+      ++index;
+      index2 += 2;
+    } while (index < options->m_truePredicates.m_size);
   }
-  return;
 }
 }   // namespace ns_Writer_writeHeader
 
@@ -2053,13 +2036,13 @@ void Writer_writeString(uint64_t self, uint64_t s, uint64_t a2)
 {
     uint64_t hkContainerHeapAllocator;
     int32_t strLen;
-    if ((s != (uint64_t)0)) {
+    if (s != (uint64_t)0) {
         hkContainerHeapAllocator = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint8_t*)(self + (uint64_t)0x20), s, (a2 | 0xffffffffffffffffull));
-        if (((uint32_t)hkContainerHeapAllocator == 0xffffffffu)) {
+        if ((uint32_t)hkContainerHeapAllocator == 0xffffffffu) {
             strLen = hkString_strLen((uint8_t*)s);
             Writer_writeInt(self, (int64_t)strLen);
-            hkOArchive_writeRaw((uint8_t*)self, (uint8_t*)s, (int32_t)strLen);
-            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint8_t*)(self + (uint64_t)0x20), s, (uint64_t)(int64_t)(int32_t)(*(uint32_t*)((uint8_t*)(uint8_t*)self + 0x28) + 1));
+            hkOArchive_writeRaw((uint8_t*)self, (uint8_t*)s, strLen);
+            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint8_t*)(self + (uint64_t)0x20), s, (uint64_t)(int64_t)(int32_t)(*(uint32_t*)((uint8_t*)self + 0x28) + 1));
             return;
         } else {
             Writer_writeInt(self, (int64_t)(int32_t)((0 - (uint32_t)hkContainerHeapAllocator)));

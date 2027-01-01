@@ -46,7 +46,7 @@ Object* bnet_HttpConnection_ctor(Object* apThis, Arg1* apArg1)
 	apThis->u0 = apArg1->u0;
 	apThis->u8 = apArg1->u8;
 	unsigned char u102 = apArg1->u10;
-	apThis->u10 = (unsigned char)u102;
+	apThis->u10 = u102;
 	apArg1->u0 = 0;
 	apArg1->u8 = 0;
 	return apThis;

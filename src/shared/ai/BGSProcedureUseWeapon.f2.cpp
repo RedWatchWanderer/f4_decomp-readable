@@ -83,7 +83,7 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
     if (pTarget != nullptr
         && pTarget != this->ractor
         && pTarget != this->spattackTarget->m_pObject
-        && ((unsigned char)((unsigned int)pTarget->iFormFlags >> 0xb) & 1) == 0
+        && ((unsigned char)(pTarget->iFormFlags >> 0xb) & 1) == 0
         && !pTarget->vtable->IsDead(pTarget, false))
     {
         NiPoint3 toDetectedActor = pTarget->data.Location;

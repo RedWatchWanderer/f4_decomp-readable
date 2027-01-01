@@ -308,10 +308,6 @@ void Interface3D::Renderer::MainScreen_AddSpotLight(NiPoint3 aTranslation, NiPoi
 
 // @f4 0x140ae6520  game/interface/Interface3DRenderer.cpp:468
 namespace ns_Interface3D_Renderer_Offscreen_AddLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 struct Unknown_Point {
     Unknown_Point() {}
     Unknown_Point(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
@@ -518,10 +514,7 @@ public:
 // Builds a new item from the arguments and queues it as a kind 2 request.
 void Renderer::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& aTranslation, const Unknown_Point& aDiffuse, const Unknown_Point& aSpecular, float afDimmerVal)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x190, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x190, 0x10, true);
     UnknownCopy* plight = memory ? NiPointLight_ctor(memory) : nullptr;
     Interface3D_Renderer_LightParams params(2);
     plight->unk60 = Unknown_Point(aTranslation.x, aTranslation.y, aTranslation.z);
@@ -677,27 +670,6 @@ void Renderer::Offscreen_SetDirectionalLight(float fXYPlaneAngle, float fZAngle,
 
 // @f4 0x140ae6d60  game/interface/Interface3DRenderer.cpp:1558
 namespace ns_Interface3D_Renderer_Debug_HighlightFirstObjectInOffscreen3D {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 class NiNode;
 
 // src: PC_PDB_2019 (NiAVObject, reduced: the type queries this function uses)
@@ -738,8 +710,8 @@ public:
     VatsEffectTarget(NiAVObject* apObject);
     ~VatsEffectTarget();
 
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     long iRefCount;             // 00
     char unk04[0xa8 - 0x04];
@@ -1733,8 +1705,7 @@ void Renderer::DrawPostFX() {
       ImageSpaceEffectModMenu_bScanlines = true;
       ImageSpaceEffectModMenu_bPulse = true;
     }
-    unsigned int target;
-    target = iCustomRenderTarget;
+    unsigned int target = iCustomRenderTarget;
     if (target == 0xFFFFFFFF) {
       switch (postfx) {
       case ::Interface3D::PE_HUD_GLASS:

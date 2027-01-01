@@ -40,6 +40,7 @@
 #include "layout/BSTArray_UnreachableLocation.h"
 #include "layout/CombatState.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -139,7 +140,6 @@ void CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t callResult2 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (static_cast<uint8_t>(callResult2) < 8) {
         const uint64_t callResult3 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apLoadGameBuffer);
         const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
         if (static_cast<uint8_t>(callResult4) < 8) {
             return;
@@ -301,7 +301,6 @@ void CombatState_dtor(layout::CombatState* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_CombatState_dtor
 
@@ -411,7 +410,7 @@ extern float AITimer_fTimer;
 void CombatState::FiredProjectile(Projectile*)
 {
     float temp = AITimer_fTimer;
-    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = *(int*)&temp;
 }
 }   // namespace ns_CombatState_FiredProjectile
 
@@ -444,7 +443,7 @@ extern float AITimer_fTimer;
 void CombatState::PerformedMeleeAttack()
 {
     float temp = AITimer_fTimer;
-    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = *(int*)&temp;
 }
 }   // namespace ns_CombatState_PerformedMeleeAttack
 
@@ -1349,11 +1348,10 @@ float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 uint8_t CombatState_BoostConfidence(layout::CombatState* self)
 {
-    const uint8_t value91 = self->cCurrentConfidence;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
-        const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
-        const float value231 = 100.0f;
-        if (!(callResult181 >= value231)) {
+    const uint8_t oldCurrentConfidence = self->cCurrentConfidence;
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(oldCurrentConfidence)) >= 4)) {
+        const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(oldCurrentConfidence)));
+        if (!(callResult181 >= 100.0f)) {
             self->cCurrentConfidence = (self->cCurrentConfidence + 1);
             return 1;
         } else {
@@ -1602,14 +1600,13 @@ bool CombatState::CheckShouldFlee()
     Object5* __restrict value5;
     Actor* value6;
     int value7;
-    unsigned char result2;
+    unsigned char isChild;
     float result3;
     float fconfidence;
     float fconfidenceLevel;
     bool bresult;
     NiRefObject* sub2;
-    long result5;
-    void* result6;
+    long oldRefCount;
     if (pCombatController->hTarget != 0)
     {
         tmp = pCombatController->hAttacker;
@@ -1631,8 +1628,8 @@ bool CombatState::CheckShouldFlee()
         spattacker.tmp2.m8 = value6;
         if ((value7 & 0x1e0000) != 0xe0000)
         {
-            result2 = value6->IsChild();
-            if (result2 == 0)
+            isChild = value6->IsChild();
+            if (isChild == 0)
             {
                 auto t1 = pCombatController->pCombatInventory;
                 result3 = CombatInventory_CalculateMaximumDPS(t1, 0);
@@ -1641,7 +1638,7 @@ bool CombatState::CheckShouldFlee()
                     fconfidence = (float)cCurrentConfidence;
                     if ((cCurrentConfidence & 0xfb) != 0)
                     {
-                        fconfidence = fconfidence + fConfidenceModifier;
+                        fconfidence += fConfidenceModifier;
                     }
                     fconfidenceLevel = TESAIForm_GetConfidenceLevel_float(fconfidence);
                     bresult = (fconfidenceLevel > fThreatRatio);
@@ -1654,10 +1651,10 @@ bool CombatState::CheckShouldFlee()
         if (value5 != 0)
         {
             sub2 = (NiRefObject*)&value5->m20;
-            result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-            if (((result5 - 1) & 0x3ff) == 0)
+            oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
-                result6 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
         }
         return bresult;
@@ -1671,11 +1668,7 @@ extern uint32_t HidingBlackboardFlag_uiFlag;
 
 bool CombatState_IsHiding(layout::CombatState* self)
 {
-    CombatController* value1 = self->pCombatController;
-    CombatBlackboard* value2 = value1->pCombatBlackboard;
-    const uint32_t value3 = value2->uiFlags;
-    const uint32_t value4 = HidingBlackboardFlag_uiFlag;
-    return (value4 & value3) > 0;
+    return (HidingBlackboardFlag_uiFlag & self->pCombatController->pCombatBlackboard->uiFlags) > 0;
 }
 
 // @f4 0x14108e730  game/ai/combat/CombatState.cpp:670
@@ -1906,7 +1899,7 @@ extern unsigned char BGSWorldLocation_INVALID[];
 uint64_t CombatState_GetUnreachableTargetLocation()
 {
     const uint64_t punreachableTarget = CombatState_GetUnreachableTarget();
-    if (!(punreachableTarget == 0)) {
+    if (punreachableTarget != 0) {
         return (punreachableTarget + 8);
     }
     return reinterpret_cast<uintptr_t>(BGSWorldLocation_INVALID);
@@ -2239,9 +2232,9 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   unsigned locations = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_UnreachableLocation_BSTArrayHeapAllocator_SetSize(&UnreachableLocations, locations);
   for (unsigned i = 0; i < locations; ++i) {
-    UnreachableLocation &entry = UnreachableLocations[i];
-    entry.Location.LoadGame(apLoadGameBuffer);
-    entry.fTimeStamp.LoadGame(apLoadGameBuffer);
+    UnreachableLocation &unreachableLocation = UnreachableLocations[i];
+    unreachableLocation.Location.LoadGame(apLoadGameBuffer);
+    unreachableLocation.fTimeStamp.LoadGame(apLoadGameBuffer);
   }
   unsigned threats = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetSize(&AnticipatedThreatArray, threats);
@@ -3318,13 +3311,6 @@ RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* sel
 
 // @f4 0x141090fc0
 namespace ns_NiPointer_CombatThreat_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct CombatThreat {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -3345,9 +3331,7 @@ NiPointer_CombatThreat* NiPointer_CombatThreat_scalar_deleting_dtor(NiPointer_Co
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;

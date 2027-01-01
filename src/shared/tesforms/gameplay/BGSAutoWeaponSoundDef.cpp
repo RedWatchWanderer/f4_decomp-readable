@@ -203,13 +203,12 @@ void BGSAutoWeaponSoundDef_InitItem(int64_t self,int64_t apOwner)
   BGSSoundDescriptor_InitItem();
   if (((*(int64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor != 0) &&
       (buffer8[0] = *(int *)(self + 0x18), buffer8[0] != 0)) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
     *(uint64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor = value1;
   }
-  return;
 }
 
 // @f4 0x1402cb810  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:190
@@ -496,51 +495,27 @@ extern "C" bool BGSAutoWeaponSoundDef_DoGetMultiResolves(const BGSAutoWeaponSoun
 namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef {
 struct BSTArray_BGSAutoWeaponSoundDef_RateOfFireData { void* pBuffer; };   // the members used here
 struct RateOfFireData { unsigned int uiFireRate; layout::BSResource_ID FileID; };   // the members used here
-
 void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(BSTArray_BGSAutoWeaponSoundDef_RateOfFireData* self,uint64_t aiStartIndex,uint32_t aiCount,RateOfFireData* aP0)
-
 {
-
-  uint32_t *destination1;
-
   uint32_t *destination2;
-
   uint64_t value3;
-
-  destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer));
+  uint32_t *destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer));
 
   if (aiCount != 0) {
-
     destination2 = destination1 + 3;
-
     value3 = (uint64_t)aiCount;
-
     do {
-
-      if (destination1 != (uint32_t *)0x0) {
-
+      if (destination1 != nullptr) {
         *destination1 = aP0->uiFireRate;
-
         destination2[-2] = aP0->FileID.uiFile;
-
         destination2[-1] = aP0->FileID.uiExt;
-
         *destination2 = aP0->FileID.uiDir;
-
       }
-
-      destination1 = destination1 + 4;
-
-      destination2 = destination2 + 4;
-
-      value3 = value3 - 1;
-
+      destination1 += 4;
+      destination2 += 4;
+      --value3;
     } while (value3 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef
 
@@ -1098,12 +1073,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSAutoWeaponSoundDef, BSTCreateFactoryManager<unsigned int, BGSSoundDescriptor, 8>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1111,10 +1080,7 @@ IBSTCreator<BGSSoundDescriptor>* AutoRegisterCreator_BGSAutoWeaponSoundDef_Scala
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1132,12 +1098,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterFactory<BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>, BSTCreateFactoryManager<unsigned int, BGSSoundDescriptor, 8>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1145,10 +1105,7 @@ IBSTCreator<BGSSoundDescriptor>* AutoRegisterFactory_BSTDerivedCreator_BGSAutoWe
 {
     object->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1166,22 +1123,13 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor> vtable slot 0,
 // the scalar deleting destructor; the derived destructor is empty, so only the IBSTCreator vtable store remains)
 IBSTCreator<BGSSoundDescriptor>* BSTDerivedCreator_BGSAutoWeaponSoundDef_ScalarDeletingDestructor(IBSTCreator<BGSSoundDescriptor>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1189,26 +1137,6 @@ IBSTCreator<BGSSoundDescriptor>* BSTDerivedCreator_BGSAutoWeaponSoundDef_ScalarD
 
 // @f4 0x1402cc580
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundDescriptor {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, IBSTCreator<BGSSoundDescriptor>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -1224,7 +1152,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1242,21 +1170,12 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<BGSSoundDescriptor> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<BGSSoundDescriptor>* IBSTCreator_BGSSoundDescriptor_ScalarDeletingDestructor(IBSTCreator<BGSSoundDescriptor>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1265,10 +1184,7 @@ IBSTCreator<BGSSoundDescriptor>* IBSTCreator_BGSSoundDescriptor_ScalarDeletingDe
 // @f4 0x1402cc620
 namespace ns_BGSAutoWeaponSoundDef_scalar_deleting_dtor {
 extern "C" const void* const BGSAutoWeaponSoundDef_vftable[];
-extern "C" uint64_t MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
 void BGSSoundDescriptor_dtor(void* object);
@@ -1301,9 +1217,7 @@ BGSAutoWeaponSoundDef* BGSAutoWeaponSoundDef_scalar_deleting_dtor(BGSAutoWeaponS
     object->RateDataA.Destroy();
     BGSSoundDescriptor_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1311,13 +1225,7 @@ BGSAutoWeaponSoundDef* BGSAutoWeaponSoundDef_scalar_deleting_dtor(BGSAutoWeaponS
 
 // @f4 0x1402cc6c0
 namespace ns_BGSSoundDescriptor_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSSoundDescriptor_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSSoundDescriptor_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1325,9 +1233,7 @@ void* BGSSoundDescriptor_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSSoundDescriptor_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1335,13 +1241,7 @@ void* BGSSoundDescriptor_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1402cc720
 namespace ns_BSISoundDescriptor_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSISoundDescriptor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSISoundDescriptor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1350,12 +1250,7 @@ void* BSISoundDescriptor_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1364,12 +1259,6 @@ void* BSISoundDescriptor_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
 // @f4 0x1402cc770
 namespace ns_BSISoundDescriptor_Resolution_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSTArrayBase_dtor(uint32_t* count) throw();
 
 struct InlineArrayStorage
@@ -1418,10 +1307,7 @@ Resolution* Resolution::BSISoundDescriptor_Resolution_scalar_deleting_dtor(uint3
     MonitorsA.EntryValues::~EntryValues();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1656,11 +1542,6 @@ void BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator::BSTArray_Cons
 
 // @f4 0x1402ccad0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*) throw();
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 
@@ -1703,10 +1584,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1402ccad0
 BGSSoundDescriptor* BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSAutoWeaponSoundDef), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSAutoWeaponSoundDef), 0, false);
     return new (storage) BGSAutoWeaponSoundDef;
 }
 }   // namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Create
@@ -1824,9 +1702,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

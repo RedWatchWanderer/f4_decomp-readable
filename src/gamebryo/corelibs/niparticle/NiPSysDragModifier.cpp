@@ -14,6 +14,7 @@
 #include "types/NiPSysDragModifier.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c6ef50  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:129
 namespace ns_NiPSysDragModifier_CreateClone {
@@ -35,13 +36,8 @@ struct NiPSysDragModifier
 	float m_fFalloff;             // +0x4C
 };
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 NiPSysDragModifier* NiPSysDragModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysDragModifier_CreateClone
 {
@@ -53,9 +49,7 @@ struct ContextSave_NiPSysDragModifier_CreateClone
 NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysDragModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysDragModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysDragModifier), 0, false);
 	NiPSysDragModifier* pkObject;
 	if (memory)
 		pkObject = NiPSysDragModifier_ctor(memory);
@@ -173,10 +167,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysDragModifier_LinkObject(NiPSysDragModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkDragObj = v1;
+	apThis->m_pkDragObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysDragModifier_LinkObject
 
@@ -186,7 +178,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysDragModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6f180  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:197
@@ -211,8 +202,7 @@ uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 void NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    NiAVObject* value3 = self->m_pkDragObj;
-    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value3));
+    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(self->m_pkDragObj));
     NiPoint3_SaveBinary(reinterpret_cast<uint64_t>(&self->m_kDragAxis), kStream);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
@@ -377,14 +367,9 @@ void NiPSysDragModifier_CreateObject();
 void CreateNS_NiPSysDragModifier_Create(void)
 {
     NiPSysDragModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6fa50
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysDragModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -392,11 +377,7 @@ void* NiPSysDragModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

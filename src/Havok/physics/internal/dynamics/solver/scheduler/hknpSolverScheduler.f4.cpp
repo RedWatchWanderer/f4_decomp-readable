@@ -109,7 +109,7 @@ struct hkTaskGraph
 
 	__forceinline TaskId addTask(hkTask* task, int multiplicity = 1)
 	{
-		TaskId taskId((int)m_tasks.getSize());
+		TaskId taskId(m_tasks.getSize());
 		TaskInfo& taskInfo = m_tasks.expandOne();
 		taskInfo.m_task = task;
 		taskInfo.m_multiplicity = multiplicity;
@@ -343,7 +343,7 @@ struct hknpSolverUtil
 // __forceinline: not in the shipped headers, measured need (without it the function compiles to 2586 B against 3481 B); the signature is the game's own: void return, the last-task array first
 static __forceinline void createTask(hkArray<hkTaskGraph::TaskId, hkContainerHeapAllocator>& lastTaskInCell, hkArray<hknpSolverSchedulerTask, hkContainerHeapAllocator>& tasks, hkLocalArray<hkTaskGraph::Dependency>& dependencies, hknpSolverStepInfo* solverStepInfo, hknpSolverSchedulerTaskData::ProcessType processType, unsigned char gridIndex, unsigned char linkIndex, unsigned char cellA, unsigned char cellB)
 {
-	hkTaskGraph::TaskId taskId((int)tasks.getSize());
+	hkTaskGraph::TaskId taskId(tasks.getSize());
 	::new (&tasks.expandOne()) hknpSolverSchedulerTask(solverStepInfo, processType, gridIndex, linkIndex, cellA, cellB);
 
 	if (lastTaskInCell[cellA].isValid())

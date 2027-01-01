@@ -230,8 +230,8 @@ struct CameraMatrix3 {
 };
 
 extern NiQuaternion NiQuaternion_IDENTITY;  // the identity rotation
-void NiMatrix3_ToEulerAnglesZXY(void* matrix, float* x, float* y, float* z) throw();                 // NiMatrix3::ToEulerAnglesXYZ (Gamebryo name)
-void NiMatrix3_FromEulerAnglesZXY(CameraMatrix3* matrix, float x, float y, float z) throw();           // NiMatrix3::FromEulerAnglesXYZ (Gamebryo name)
+void NiMatrix3_ToEulerAnglesZXY(void* matrix, float* fheading, float* fpitch, float* z) throw();                 // NiMatrix3::ToEulerAnglesXYZ (Gamebryo name)
+void NiMatrix3_FromEulerAnglesZXY(CameraMatrix3* matrix, float fheading, float fpitch, float z) throw();           // NiMatrix3::FromEulerAnglesXYZ (Gamebryo name)
 void NiQuaternion_FromRotation(NiQuaternion* rotation, const CameraMatrix3* matrix) throw();    // NiQuaternion::FromRotation (Gamebryo name)
 
 // src: reasoned layout from this function: the first-person node (its rotation at +0x70)
@@ -254,17 +254,14 @@ struct FirstPersonState {
 void FirstPersonState_GetRotation(FirstPersonState* state, NiQuaternion* arRotation)
 {
     if (state->p1stPersonCameraObj) {
-        float x;
-        float y;
-        float froll;
-        y = 0.0f;
-        froll = 0.0f;
-        x = 0.0f;
-        NiMatrix3_ToEulerAnglesZXY(state->p1stPersonCameraObj->m_kWorld_m_Rotate, &x, &y, &froll);
-        x += state->fSittingRotation;
-        y += state->fSittingPitch;
+        float fpitch = 0.0f;
+        float froll = 0.0f;
+        float fheading = 0.0f;
+        NiMatrix3_ToEulerAnglesZXY(state->p1stPersonCameraObj->m_kWorld_m_Rotate, &fheading, &fpitch, &froll);
+        fheading += state->fSittingRotation;
+        fpitch += state->fSittingPitch;
         CameraMatrix3 matrix;
-        NiMatrix3_FromEulerAnglesZXY(&matrix, x, y, froll);
+        NiMatrix3_FromEulerAnglesZXY(&matrix, fheading, fpitch, froll);
         NiQuaternion_FromRotation(arRotation, &matrix);
     } else {
         *arRotation = NiQuaternion_IDENTITY;
@@ -562,16 +559,16 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
     {
         if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
         {
-            UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+            UserEvents_QTogglePOV_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
             atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
         }
         Object2* result4 = apEvent->QUserEvent();
         if (result4->m0 != UserEvents_QTogglePOV_TogglePOVStr)
         {
-            Object3* result5 = UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
+            Object3* zoomOutString = UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
             Object2* result6 = apEvent->QUserEvent();
-            if (result6->m0 != result5->pData)
+            if (result6->m0 != zoomOutString->pData)
             {
                 return false;
             }

@@ -1,5 +1,6 @@
 // Functions of bsshader/ImageSpaceEffectMotionBlur in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 // @f4 0x142871590  bsshader/ImageSpaceEffectMotionBlur.cpp:17
 namespace ns_ImageSpaceEffectMotionBlur_ctor {
@@ -140,22 +141,12 @@ bool ImageSpaceEffectMotionBlur_IsActive(const ImageSpaceEffectMotionBlur* objec
 
 // @f4 0x142871930
 class ImageSpaceEffectMotionBlur;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 void ImageSpaceEffectMotionBlur_dtor(ImageSpaceEffectMotionBlur* effect);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class ImageSpaceEffectMotionBlur

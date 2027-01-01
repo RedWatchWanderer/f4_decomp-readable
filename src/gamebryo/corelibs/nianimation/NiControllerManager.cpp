@@ -50,12 +50,6 @@ class NiControllerManager;
 // The per-thread scratch flag at TLS offset 0x9c0.  src: reasoned name (TLS family)
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
-// Finishes the manager's one-time initialisation.  src: traced callee
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-
 // Constructs the controller manager in the given storage and returns it.  src: RTTI
 // (the constructor stores ??_7NiControllerManager@@6B@)
 extern "C" void* NiControllerManager_ctor(void* memory);
@@ -76,10 +70,7 @@ void* NiControllerManager_CreateClone(NiControllerManager* self, void* kCloning)
     guard.saved = etMemContextS;
     etMemContextS = 0x74;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0xc8, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xc8, 0, false);
     void* pkObject = memory ? NiControllerManager_ctor(memory) : NULL;
 
     NiControllerManager_CopyMembers(self, pkObject, kCloning);
@@ -216,17 +207,17 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
             if ((((void**)m_kSequenceArray_m_pBase)[ui]) != 0)
             {
                 NiControllerSequence* pkSequence = (NiControllerSequence*)(((void**)m_kSequenceArray_m_pBase)[ui]);
-                void* result2 = pkSequence->CreateClone(kCloning);
+                void* pkNewSequence = pkSequence->CreateClone(kCloning);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
-                    BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+                    BSFixedString_QEmptyString_local_static_guard |= 1;
                     BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                     atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                 }
-                NiControllerManager_AddSequence(pkDest, result2, BSFixedString_QEmptyString_empty, 0);
+                NiControllerManager_AddSequence(pkDest, pkNewSequence, BSFixedString_QEmptyString_empty, 0);
             }
-            ui = ui + 1;
-        } while (((unsigned int)(ui)) < (unsigned int)m_kSequenceArray_m_usSize);
+            ++ui;
+        } while (ui < (unsigned int)m_kSequenceArray_m_usSize);
         value9 = ui;
     }
     if (m_spObjectPalette_m_pObject != 0)
@@ -237,9 +228,9 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
             NiRefObject* value12 = pkDest->m_spObjectPalette;
             if (result6 != 0)
             {
-                void* value11 = pkDest->m_spObjectPalette;
+                void* objectPalette = pkDest->m_spObjectPalette;
                 _InterlockedIncrement((long*)&result6->m8);
-                value12 = (NiRefObject*)value11;
+                value12 = (NiRefObject*)objectPalette;
             }
             pkDest->m_spObjectPalette = (NiRefObject*)result6;
             if (value12 != 0)
@@ -280,17 +271,17 @@ void NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint8_t*>(self + 0xa8) = static_cast<uint8_t>(value601 != 0);
     NiStream_ReadMultipleLinkIDs(kStream);
     const uint64_t callResult821 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
-    if (!(value871 == callResult821)) {
-        if (!(callResult821 == 0)) {
+    const uint64_t oldObjectPalette = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+    if (oldObjectPalette != callResult821) {
+        if (callResult821 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult821)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult821;
-        if (!(value871 == 0)) {
-            const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
-            if (!(atomicValue1201 != 0)) {
-                const uint64_t value1261 = *reinterpret_cast<const uint64_t*>(value871);
-                reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
+        if (oldObjectPalette != 0) {
+            const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldObjectPalette)->value));
+            if (atomicValue1201 == 0) {
+                const uint64_t value1261 = *reinterpret_cast<const uint64_t*>(oldObjectPalette);
+                reinterpret_cast<DispatchInterface_81*>(oldObjectPalette)->DeleteThis();
                 return;
             } else {
                 return;
@@ -339,12 +330,12 @@ void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* kStream)
             pkSequence = NiStream_GetObjectFromLinkID(kStream);
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
             {
-                BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+                BSFixedString_QEmptyString_local_static_guard |= 1;
                 BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             }
             NiControllerManager_AddSequence(apArg1, pkSequence, BSFixedString_QEmptyString_empty, 0);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
         value9 = cur;
     }
@@ -2785,13 +2776,9 @@ bool NiControllerSequence_StartBlend_char(void*, void*, float, void*, int, float
 
 bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object, NiControllerSequence* pkSequence, void* kDestTextKey, float fDuration, int iPriority, NiControllerSequence* pkSequenceToSynchronize)
 {
-    bool flag;
-    void* pkTempSequence;
-    void* element;
-
-    pkTempSequence = NiControllerManager_CreateTempBlendSequence(object, pkSequence, pkSequenceToSynchronize);
-    element = BSFixedString_QString(kDestTextKey);
-    flag = NiControllerSequence_StartBlend_char(pkTempSequence, pkSequence, fDuration, element, iPriority, 1.0, 1.0, NULL);
+    void* pkTempSequence = NiControllerManager_CreateTempBlendSequence(object, pkSequence, pkSequenceToSynchronize);
+    void* element = BSFixedString_QString(kDestTextKey);
+    bool flag = NiControllerSequence_StartBlend_char(pkTempSequence, pkSequence, fDuration, element, iPriority, 1.0, 1.0, NULL);
     return flag;
 }
 }   // namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString
@@ -2804,15 +2791,12 @@ bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float,
 
 bool NiControllerManager::BlendFromPose(NiControllerSequence* pkSequence, float fDestFrame, float fDuration, int iPriority, NiControllerSequence* pkSequenceToSynchronize)
 {
-    bool flag;
-    void* pkTempSequence;
-
     if (pkSequence->m_eState != NiControllerSequence::INACTIVE)
     {
         return false;
     }
-    pkTempSequence = NiControllerManager_CreateTempBlendSequence(this, pkSequence, pkSequenceToSynchronize);
-    flag = NiControllerSequence_StartBlend(pkTempSequence, pkSequence, fDuration, fDestFrame, iPriority, 1.0, 1.0, NULL);
+    void* pkTempSequence = NiControllerManager_CreateTempBlendSequence(this, pkSequence, pkSequenceToSynchronize);
+    bool flag = NiControllerSequence_StartBlend(pkTempSequence, pkSequence, fDuration, fDestFrame, iPriority, 1.0, 1.0, NULL);
     return flag;
 }
 
@@ -2823,12 +2807,9 @@ uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 uint8_t NiControllerManager_StopBlendFromPose(int64_t self,int64_t *kSequenceName)
 
 {
-
-  int64_t *destination1;
-
   uint32_t auStackX_8 [2];
 
-  destination1 = (int64_t *)BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*kSequenceName),(uint64_t)(0));
+  int64_t *destination1 = (int64_t *)BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*kSequenceName),(uint64_t)(0));
 
   if (((*(int64_t *)&((fields::NiControllerManager *)self)->m_kStringMap_pTable != 0) &&
 
@@ -2838,20 +2819,15 @@ uint8_t NiControllerManager_StopBlendFromPose(int64_t self,int64_t *kSequenceNam
 
                 (uint64_t)(*(int *)&((fields::NiControllerManager *)self)->m_kStringMap_uiSize - 1U & auStackX_8[0]) * 0x18),
 
-      destination1 != (int64_t *)0x0)) && (destination1[2] != 0)) {
-
+      destination1 != nullptr)) && (destination1[2] != 0)) {
     do {
-
-      if ((*destination1 == *kSequenceName) || (destination1 = (int64_t *)destination1[2], destination1 == (int64_t *)0x0))
+      if ((*destination1 == *kSequenceName) || (destination1 = (int64_t *)destination1[2], destination1 == nullptr))
 
       break;
-
     } while (destination1 != *(int64_t * *)&((fields::NiControllerManager *)self)->m_kStringMap_pTerminator);
-
   }
 
   return static_cast<uint8_t>((uint64_t)destination1 & 0xffffffffffffff00);
-
 }
 
 // @f4 0x141c0ee20  gamebryo/corelibs/nianimation/NiControllerManager.cpp:704
@@ -3516,11 +3492,6 @@ extern const unsigned char NiTObjectArray_NiPointer_NiControllerSequence_vftable
 // Shared empty-scatter-table sentinel entry. // src: PDB 1.10.155
 extern unsigned char BSTScatterTableKernel_deadbeef_NiControllerSequence[];
 
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager allocation buffer
-extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager init fence
-
-void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);                                 // MemoryManager::UpdateInitState // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* buffer, size_t size, unsigned int align, bool zeroed);   // MemoryManager::Allocate // src: PDB 1.10.155
 void NiTimeController_ctor(void* self);                                                    // NiTimeController::NiTimeController // src: PDB 1.10.155
 
 struct BSAnimNoteListener; // src: PDB 1.10.155
@@ -3616,10 +3587,7 @@ NiControllerManager* __fastcall NiControllerManager_ctor(NiControllerManager* th
     thisObj->m_kTempBlendSeqs.Construct();
     thisObj->m_spObjectPalette = nullptr;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    BSAnimNoteListener* listener = (BSAnimNoteListener*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    BSAnimNoteListener* listener = (BSAnimNoteListener*)MemoryManager::Instance().Allocate(0x18, 0, false);
     if (listener != nullptr)
         thisObj->pListener = BSAnimNoteListener_ctor(listener);
     else
@@ -3701,7 +3669,7 @@ void NiControllerSequence_PopulatePoseSequence(__int64, __int64, int, __int64, u
 
 __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequence, __int64 pkSequenceToSynchronize)
 {
-    unsigned int v1009;
+    unsigned int tempBlendSeqsUsed;
     unsigned int uiArraySize;
     __int64 v1011;
     __int64 v1012;
@@ -3753,7 +3721,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 v1185;
     __int64 v1186;
     __int64 v1200;
-    __int64 v1214;
+    __int64 target;
     __int64 v1215;
     __int64 v1216;
     __int64 v1230;
@@ -3773,140 +3741,140 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 t46;
     int t48;
     unsigned char t51;
-    v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 188));
-    uiArraySize = (unsigned int)(*(int*)((char*)((__int64)(pkSequence)) + 24));
-    v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (__int64)((__int64)(pkSequenceToSynchronize));
-    v1013 = (__int64)((__int64)(pkSequence));
-    v1014 = (__int64)((__int64)(self));
+    tempBlendSeqsUsed = (unsigned int)(*(int*)((char*)(self) + 188));
+    uiArraySize = (unsigned int)(*(int*)((char*)(pkSequence) + 24));
+    v1011 = (unsigned int)0;
+    v1012 = pkSequenceToSynchronize;
+    v1013 = pkSequence;
+    v1014 = self;
     v_lh0.value = (int)((unsigned int)(v1011));
-    v1015 = (unsigned int)((unsigned int)(v1011));
-    ui = (unsigned int)((unsigned int)(v1011));
-    if (v1009 != (unsigned int)0) {
-        v1017 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 176));
+    v1015 = (unsigned int)(v1011);
+    ui = (unsigned int)(v1011);
+    if (tempBlendSeqsUsed != (unsigned int)0) {
+        v1017 = *(__int64*)((char*)(self) + 176);
         LocalL:;
-        v1018 = (__int64)(*(__int64*)((char*)(v1017)));
-        if ((int)*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
-            ui = (unsigned int)(ui + (unsigned int)1);
-            v1017 = (__int64)(v1017 + (__int64)8);
-            if (ui < v1009) goto LocalL;
+        v1018 = *(__int64*)((char*)(v1017));
+        if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
+            ui = ui + (unsigned int)1;
+            v1017 = v1017 + (__int64)8;
+            if (ui < tempBlendSeqsUsed) goto LocalL;
         } else {
-            v1015 = (__int64)(v1018);
+            v1015 = v1018;
         }
     }
-    v1019 = (unsigned char)((unsigned char)0);
+    v1019 = (unsigned char)0;
     if (v1015 == (__int64)0) {
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1020 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-            v1021 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1021), (__int64)(v1020));
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1020 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1021 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1021, v1020);
         }
-        v1035 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        v1036 = (unsigned int)((unsigned int)0);
-        v1037 = (unsigned int)((unsigned int)0);
-        v1038 = (unsigned int)((int)184);
-        allocate = (__int64)MemoryManager_Allocate((__int64)(v1035), (int)((int)(v1038)), (int)((int)(v1037)), (int)((int)(v1036)));
-        v1052 = (unsigned int)((int)1);
-        v1053 = (__int64)(allocate);
+        v1035 = (__int64)MemoryManager_Instance_cbuffer;
+        v1036 = (unsigned int)0;
+        v1037 = (unsigned int)0;
+        v1038 = (unsigned int)(184);
+        allocate = MemoryManager_Allocate(v1035, (int)(v1038), (int)(v1037), (int)(v1036));
+        v1052 = (unsigned int)(1);
+        v1053 = allocate;
         if (allocate != (__int64)0) {
             v1054 = (__int64)(const char*)"__TempBlendSequence__";
-            v1055 = (__int64)((__int64)&v_lh1);
-            v1011 = (unsigned int)(v1052);
-            v1060 = (__int64)BSFixedString_ctor_char((__int64)(v1055), (const char*)v1054);
-            v1069 = (unsigned int)(v1052 + (unsigned int)11);
-            v1070 = (unsigned int)(uiArraySize);
-            v1071 = (__int64)(v1060);
-            v1072 = (__int64)(v1053);
-            bSFixedString = (__int64)NiControllerSequence_ctor_BSFixedString((__int64)(v1072), (__int64)(v1071), (int)((int)(v1070)), (int)((int)(v1069)));
-            v1015 = (__int64)(bSFixedString);
+            v1055 = (__int64)&v_lh1;
+            v1011 = v1052;
+            v1060 = BSFixedString_ctor_char(v1055, (const char*)v1054);
+            v1069 = v1052 + (unsigned int)11;
+            v1070 = uiArraySize;
+            v1071 = v1060;
+            v1072 = v1053;
+            bSFixedString = NiControllerSequence_ctor_BSFixedString(v1072, v1071, (int)(v1070), (int)(v1069));
+            v1015 = bSFixedString;
         } else {
-            v1015 = (__int64)(v1011);
+            v1015 = v1011;
         }
         t21 = (unsigned char)((unsigned char)(v1052) & (unsigned char)(v1011));
         if (t21 != (unsigned char)0) {
-            v1086 = (__int64)((__int64)&v_lh1);
-            BSFixedString_dtor((__int64)(v1086));
+            v1086 = (__int64)&v_lh1;
+            BSFixedString_dtor(v1086);
         }
         if (v1015 != (__int64)0) {
-            t25 = (__int64)((__int64)&*(int*)((char*)(v1015) + 8));
+            t25 = (__int64)&*(int*)((char*)(v1015) + 8);
             t27 = (int)_InterlockedIncrement((long*)(t25));
         }
-        v1100 = (__int64)(v1014 + (__int64)176);
+        v1100 = v1014 + (__int64)176;
         v1101 = (unsigned int)(*(int*)((char*)(v1100) + 8));
-        if ((int)*(int*)((char*)(v1100) + 12) == (int)(v1101)) {
+        if (*(int*)((char*)(v1100) + 12) == (int)(v1101)) {
             if (v1101 != (unsigned int)0) {
-                v1052 = (unsigned int)(v1101 + v1101);
+                v1052 = v1101 + v1101;
             }
-            v1102 = (unsigned int)(v1052);
-            v1103 = (__int64)(v1100);
-            NiTSet_Realloc_NiPointer((__int64)(v1103), (int)((int)(v1102)));
+            v1102 = v1052;
+            v1103 = v1100;
+            NiTSet_Realloc_NiPointer(v1103, (int)(v1102));
         }
         v1117 = (unsigned int)(*(int*)((char*)(v1100) + 12));
-        v1118 = (__int64)(*(__int64*)((char*)(v1100)));
-        t32 = (__int64)(v1117 << (int)3);
-        v1120 = (__int64)(v1118 + t32);
-        v1121 = (unsigned int)((unsigned int)(v1117) + (unsigned int)1);
+        v1118 = *(__int64*)((char*)(v1100));
+        t32 = v1117 << 3;
+        v1120 = v1118 + t32;
+        v1121 = (unsigned int)(v1117) + (unsigned int)1;
         *(int*)((char*)(v1100) + 12) = (int)(v1121);
-        v1122 = (__int64)(*(__int64*)((char*)(v1120)));
+        v1122 = *(__int64*)((char*)(v1120));
         if (v1122 != v1015) {
             if (v1015 != (__int64)0) {
-                t35 = (__int64)((__int64)&*(int*)((char*)(v1015) + 8));
+                t35 = (__int64)&*(int*)((char*)(v1015) + 8);
                 t37 = (int)_InterlockedIncrement((long*)(t35));
             }
-            *(__int64*)((char*)(v1120)) = (__int64)(v1015);
+            *(__int64*)((char*)(v1120)) = v1015;
             if (v1122 != (__int64)0) {
-                t39 = (__int64)((__int64)&*(int*)((char*)(v1122) + 8));
+                t39 = (__int64)&*(int*)((char*)(v1122) + 8);
                 t41 = (int)_InterlockedDecrement((long*)(t39));
-                if (t41 == (int)0) {
-                    v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                    ((NiRefObject*)(v1122))->DeleteThis((__int64)(v1120));
+                if (t41 == 0) {
+                    v1123 = *(__int64*)((char*)(v1122));
+                    ((NiRefObject*)(v1122))->DeleteThis(v1120);
                 }
             }
         }
         if (v1015 != (__int64)0) {
-            t46 = (__int64)((__int64)&*(int*)((char*)(v1015) + 8));
+            t46 = (__int64)&*(int*)((char*)(v1015) + 8);
             t48 = (int)_InterlockedDecrement((long*)(t46));
-            if (t48 == (int)0) {
-                v1137 = (__int64)(*(__int64*)((char*)(v1015)));
-                v1138 = (__int64)(v1015);
-                ((void (*)(__int64))(*(__int64*)((char*)(v1137) + 8)))((__int64)(v1138));
+            if (t48 == 0) {
+                v1137 = *(__int64*)((char*)(v1015));
+                v1138 = v1015;
+                ((void (*)(__int64))(*(__int64*)((char*)(v1137) + 8)))(v1138);
             }
         }
-        v1152 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
+        v1152 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
         t51 = (unsigned char)((unsigned char)(v1152) & (unsigned char)1);
         if (t51 == (unsigned char)0) {
-            v1153 = (unsigned int)(v1152 | (unsigned int)1);
+            v1153 = v1152 | (unsigned int)1;
             v1154 = (__int64)"";
-            v1155 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
+            v1155 = (__int64)BSFixedString_QEmptyString_empty;
             *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1153);
-            BSFixedString_ctor_char((__int64)(v1155), (const char*)v1154);
-            v1169 = (__int64)((__int64)atexit_BSFixedString_QEmptyString_empty);
+            BSFixedString_ctor_char(v1155, (const char*)v1154);
+            v1169 = (__int64)atexit_BSFixedString_QEmptyString_empty;
             atexit((void (*)(void))v1169);
         }
-        v1183 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
-        v1184 = (unsigned int)((unsigned int)0);
-        v1185 = (__int64)(v1015);
-        v1186 = (__int64)(v1014);
-        NiControllerManager_AddSequence((__int64)(v1186), (__int64)(v1185), (__int64)(v1183), (int)((int)(v1184)));
+        v1183 = (__int64)BSFixedString_QEmptyString_empty;
+        v1184 = (unsigned int)0;
+        v1185 = v1015;
+        v1186 = v1014;
+        NiControllerManager_AddSequence(v1186, v1185, v1183, (int)(v1184));
     } else {
-        v1200 = (__int64)(v1015);
-        NiControllerSequence_ClearTargets((__int64)(v1200));
-        if ((__int64)*(__int64*)((char*)(v1015) + 96) == v1011) {
-            *(__int64*)((char*)(v1015) + 96) = (__int64)(v1014);
+        v1200 = v1015;
+        NiControllerSequence_ClearTargets(v1200);
+        if (*(__int64*)((char*)(v1015) + 96) == v1011) {
+            *(__int64*)((char*)(v1015) + 96) = v1014;
         }
-        v1214 = (__int64)(*(__int64*)((char*)(v1014) + 56));
-        v1215 = (__int64)(v1015 + (__int64)136);
-        v1216 = (__int64)(v1214 + (__int64)16);
-        BSFixedString_operator_assign((__int64)(v1215), (__int64)(v1216));
-        v1019 = (unsigned char)((unsigned char)1);
+        target = *(__int64*)((char*)(v1014) + 56);
+        v1215 = v1015 + (__int64)136;
+        v1216 = target + (__int64)16;
+        BSFixedString_operator_assign(v1215, v1216);
+        v1019 = (unsigned char)1;
     }
-    v1230 = (__int64)(v1012);
-    v1231 = (unsigned int)(uiArraySize);
-    v1232 = (__int64)(v1015);
-    v1233 = (__int64)(v1013);
-    NiControllerSequence_PopulatePoseSequence((__int64)(v1233), (__int64)(v1232), (int)((int)(v1231)), (__int64)(v1230), (unsigned char)(v1019));
-    v1247 = (__int64)(v1015);
-    return (__int64)(v1247);
+    v1230 = v1012;
+    v1231 = uiArraySize;
+    v1232 = v1015;
+    v1233 = v1013;
+    NiControllerSequence_PopulatePoseSequence(v1233, v1232, (int)(v1231), v1230, v1019);
+    v1247 = v1015;
+    return v1247;
 }
 }   // namespace ns_NiControllerManager_CreateTempBlendSequence
 
@@ -3917,7 +3885,6 @@ void NiControllerManager_CreateObject();
 void CreateNS_NiControllerManager_Create(void)
 {
     NiControllerManager_CreateObject();
-    return;
 }
 
 // @f4 0x141c0fc00  bscore/BSTScatterTable.h:962
@@ -4059,16 +4026,16 @@ unsigned __int64 NiMalloc_uint64(unsigned __int64);
 
 NiTPrimitiveSet_NiControllerSequence_ptr* NiTPrimitiveSet_NiControllerSequence_ctor(NiTPrimitiveSet_NiControllerSequence_ptr* apThis, unsigned int uiInitialSize)
 {
-	if ((unsigned int)uiInitialSize)
+	if (uiInitialSize)
 	{
-	unsigned __int64 uint = NiMalloc_uint64((unsigned __int64)((unsigned int)uiInitialSize) << 3);
+	unsigned __int64 uint = NiMalloc_uint64((unsigned __int64)(uiInitialSize) << 3);
 	apThis->m_pBase = uint;
 	}
 	else
 	{
 	apThis->m_pBase = 0;
 	}
-	apThis->m_uiAlloced = (unsigned int)uiInitialSize;
+	apThis->m_uiAlloced = uiInitialSize;
 	apThis->m_uiUsed = 0;
 	return apThis;
 }
@@ -4113,9 +4080,9 @@ unsigned __int64 NiTNewInterface_NiPointer_NiControllerSequence_Allocate(unsigne
 
 NiTSet* NiTSet_ctor(NiTSet* apThis, unsigned int uiInitialSize)
 {
-	if ((unsigned int)uiInitialSize)
+	if (uiInitialSize)
 	{
-	unsigned __int64 allocate = NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned int)uiInitialSize);
+	unsigned __int64 allocate = NiTNewInterface_NiPointer_NiControllerSequence_Allocate(uiInitialSize);
 	unsigned __int64 v0 = allocate;
 	apThis->m_pBase = v0;
 	}
@@ -4123,7 +4090,7 @@ NiTSet* NiTSet_ctor(NiTSet* apThis, unsigned int uiInitialSize)
 	{
 	apThis->m_pBase = 0;
 	}
-	apThis->m_uiAlloced = (unsigned int)uiInitialSize;
+	apThis->m_uiAlloced = uiInitialSize;
 	apThis->m_uiUsed = 0;
 	return apThis;
 }
@@ -4191,9 +4158,6 @@ RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2
 namespace ns_NiPointer_NiControllerSequence_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
 struct NiTexture
 {
     void** vtbl;
@@ -4215,9 +4179,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -4252,7 +4214,6 @@ void* NiPointer_NiControllerSequence_vector_deleting_dtor(NiPointer* self, unsig
 // @f4 0x141c10730
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
@@ -4262,20 +4223,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiControllerSequence(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141c10790
 namespace ns_NiTArray_scalar_deleting_dtor_NiControllerSequence {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiControllerSequence;
 
 struct NiTArray {
@@ -4284,8 +4238,6 @@ struct NiTArray {
 };
 
 void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_t flags)
@@ -4295,12 +4247,7 @@ void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -4309,9 +4256,6 @@ void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_
 
 // @f4 0x141c10800
 namespace ns_NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiControllerSequence;
 
 struct NiTObjectArray_NiPointer_NiControllerSequence {
@@ -4320,8 +4264,6 @@ struct NiTObjectArray_NiPointer_NiControllerSequence {
 };
 
 void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObjectArray_NiPointer_NiControllerSequence* self, uint32_t flags)
@@ -4331,12 +4273,7 @@ void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -4345,10 +4282,6 @@ void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObje
 
 // @f4 0x141c10870
 namespace ns_BSAnimNoteListener_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSAnimNoteListener_dtor(void*, int);
 
 void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4356,11 +4289,7 @@ void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNoteListener_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4369,7 +4298,6 @@ void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141c108d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiControllerManager_dtor(void*, int);
 
@@ -4378,11 +4306,7 @@ void* NiControllerManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiControllerManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4433,10 +4357,9 @@ void NiTSet_Add(NiTSet* apArg1, NiPointer_NiControllerSequence* element)
     apArg1->m_uiUsed = t1 + 1;
     if ((void*)value4->m0 != element->m_pObject)
     {
-        NiRefObject* value8;
         void* value7 = (&element->m_pObject)[0];
 
-        value8 = value4->m0;
+        NiRefObject* value8 = value4->m0;
         if (element->m_pObject != 0)
         {
             void* value5 = value4->m0;
@@ -4637,11 +4560,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** items)
 {
@@ -4657,9 +4575,7 @@ void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** ite
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate

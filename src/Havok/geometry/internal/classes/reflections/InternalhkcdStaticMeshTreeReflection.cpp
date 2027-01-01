@@ -129,7 +129,6 @@ void hkcdStaticMeshTreeBase_dtor();
 void cleanupLoadedObjecthkcdStaticMeshTreeBase(void)
 {
     hkcdStaticMeshTreeBase_dtor();
-    return;
 }
 }   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBase
 

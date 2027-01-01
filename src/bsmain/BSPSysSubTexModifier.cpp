@@ -87,7 +87,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysSubTexModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cfdc90  bsmain/BSPSysSubTexModifier.cpp:138
@@ -107,59 +106,29 @@ typedef uint64_t (*StoredCallback7)(uint64_t, uint64_t, uint64_t);
 void NiPSysModifier_SaveBinary();
 
 void BSPSysSubTexModifier_SaveBinary(int64_t self,layout::NiStream* kStream)
-
 {
-
-  layout::NiBinaryStream* value1;
-
-  int64_t value2;
-
   NiPSysModifier_SaveBinary();
-
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x30), (uint64_t)(4));
-
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
-
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x34), (uint64_t)(4));
-
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
-
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x38), (uint64_t)(4));
-
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
-
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x3c), (uint64_t)(4));
-
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
-
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x40), (uint64_t)(4));
-
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
-
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x44), (uint64_t)(4));
-
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
-
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-
-  value2 = (*reinterpret_cast<const StoredCallback7*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x48), (uint64_t)(4));
-
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
-
-  return;
-
+  layout::NiBinaryStream* ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  int64_t value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x30), (uint64_t)(4));
+  ostr->m_uiAbsoluteCurrentPos += value2;
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x34), (uint64_t)(4));
+  ostr->m_uiAbsoluteCurrentPos += value2;
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  value2 = (*reinterpret_cast<const StoredCallback3*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x38), (uint64_t)(4));
+  ostr->m_uiAbsoluteCurrentPos += value2;
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  value2 = (*reinterpret_cast<const StoredCallback4*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x3c), (uint64_t)(4));
+  ostr->m_uiAbsoluteCurrentPos += value2;
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  value2 = (*reinterpret_cast<const StoredCallback5*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x40), (uint64_t)(4));
+  ostr->m_uiAbsoluteCurrentPos += value2;
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  value2 = (*reinterpret_cast<const StoredCallback6*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x44), (uint64_t)(4));
+  ostr->m_uiAbsoluteCurrentPos += value2;
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  value2 = (*reinterpret_cast<const StoredCallback7*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x48), (uint64_t)(4));
+  ostr->m_uiAbsoluteCurrentPos += value2;
 }
 }   // namespace ns_BSPSysSubTexModifier_SaveBinary
 
@@ -277,13 +246,11 @@ void BSPSysSubTexModifier_CreateObject();
 void CreateNS_BSPSysSubTexModifier_Create(void)
 {
     BSPSysSubTexModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141cfe120
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
@@ -292,11 +259,7 @@ void* BSPSysSubTexModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

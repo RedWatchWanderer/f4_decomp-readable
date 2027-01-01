@@ -11,11 +11,6 @@
 
 // @f4 0x140e919a0  game/ai/BSSimpleScaleController.cpp:75
 namespace ns_BSSimpleScaleController_CreateClone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for NiTimeController (src: RTTI); its default constructor is NiTimeController_ctor.
 class NiTimeController_ctor_
 {
@@ -40,9 +35,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void DeleteThis();
@@ -109,8 +102,8 @@ uint64_t BSSimpleScaleController_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSSimpleScaleController_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
-    const uint16_t value381 = *reinterpret_cast<const uint16_t*>(self + 0x10);
-    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7)))) | 1)));
+    const uint16_t flags = *reinterpret_cast<const uint16_t*>(self + 0x10);
+    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7)))) | 1)));
     return self;
 }
 
@@ -159,13 +152,6 @@ bool BSSimpleScaleController_TargetIsRequiredType(const BSSimpleScaleController*
 
 // @f4 0x140e91bb0
 namespace ns_BSSimpleScaleController_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiTimeController_dtor(void* object);
 
@@ -182,9 +168,7 @@ void* BSSimpleScaleController::BSSimpleScaleController_scalar_deleting_dtor(unsi
 {
 	this->BSSimpleScaleController::~BSSimpleScaleController();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -229,13 +213,12 @@ void NiTimeController_SetAnimType(layout::NiTimeController* self, uint64_t eType
 {
     self->m_uFlags.Flags = (self->m_uFlags.Flags & static_cast<uint16_t>(0xfffe));
     self->m_uFlags.Flags = (self->m_uFlags.Flags | static_cast<uint16_t>(eType));
-    const uint16_t value3 = self->m_uFlags.Flags;
-    if (!(static_cast<uint32_t>(eType) != 0)) {
-        self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
+    const uint16_t oldFlags = self->m_uFlags.Flags;
+    if (static_cast<uint32_t>(eType) == 0) {
+        self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) | 8);
         return;
     }
-    self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
-    return;
+    self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) & static_cast<uint16_t>(0xfff7));
 }
 
 // @f4 0x140e91c70  gamebryo/corelibs/nimain/niflags.h:33

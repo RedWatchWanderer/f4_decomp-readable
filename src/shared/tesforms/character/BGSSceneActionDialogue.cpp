@@ -314,11 +314,7 @@ extern "C" {
 extern TrackedSlot* BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
 extern uint64_t BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
 extern uint32_t BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiLastFree;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionDialogue(TrackedSlot* slot, void* allocator);
-void MemoryManager_UpdateInitState(void* destination, void* state);
-void MemoryManager_Deallocate(void* destination, void* source, void* unused);
 }
 
 // Releases every registered buffer slot and resets the tracking globals.
@@ -338,9 +334,7 @@ void BGSSceneActionDialogue_KillSDM()
             } while (remaining != 0);
             slot = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, slot, 0);
+        MemoryManager::Instance().Deallocate(slot, false);
         BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable = 0;
     }
     BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize = 0;
@@ -526,17 +520,16 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 uint64_t BGSSceneActionDialogue_LoadGame(uint64_t self, uint64_t apParentScene, uint64_t apLoadGameBuffer)
 {
-    uint32_t uiinputLayer;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    uiinputLayer = 0xffffffffu;
+    uint32_t uiinputLayer = 0xffffffffu;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&uiinputLayer), 4, 4);
     const uint32_t value4 = uiinputLayer;
     if (value4 == 0xffffffffu) {
         const uint64_t callResult3 = BGSSceneAction_LoadGame(self, apParentScene, apLoadGameBuffer);
         return callResult3;
     }
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-    const uint64_t callResult3 = BSInputEnableManager_GetLayerFromIDAlways(value5, value4, self + 0x68);
+    const uint64_t inputEnableManager = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+    const uint64_t callResult3 = BSInputEnableManager_GetLayerFromIDAlways(inputEnableManager, value4, self + 0x68);
     const uint64_t callResult4 = BGSSceneAction_LoadGame(self, apParentScene, apLoadGameBuffer);
     return callResult4;
 }
@@ -627,18 +620,12 @@ namespace ns_BGSSceneActionDialogue_Revert {
 // its shared block (+0x68: released by BSInputEnableLayer_DecRef, freed to the MemoryManager on the last reference), clears
 // flag 0x4000 (+0x10), then runs the BGSSceneAction version (Revert). Real slot name unknown.
 
-extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
 struct SharedBlock;
 int BSInputEnableLayer_DecRef(SharedBlock* block) throw();   // drops a reference, returns the remaining count
 
 inline void FreeBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // A counted handle to the shared block.
@@ -1042,12 +1029,6 @@ void BSInputEnableManager_AllocateNewLayer_lambda_2633b694(void* a, void* arpNew
 namespace ns_BSTScatterTableBase_KillTable_BGSSceneActionDialogue {
 struct PoolAllocator;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
 void BSTScatterTableBase_KillTable_BGSSceneActionDialogue(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* pentry = owner->entries;
@@ -1063,10 +1044,7 @@ void BSTScatterTableBase_KillTable_BGSSceneActionDialogue(PoolOwner* owner, void
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -1190,10 +1168,6 @@ struct Collection {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionDialogue(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_BGSSceneActionDialogue(Collection* object)
@@ -1208,9 +1182,7 @@ void BSTScatterTableBase_dtor_BGSSceneActionDialogue(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -1245,13 +1217,7 @@ void PinnedArrayAllocatorFunctor::BSInputEnableManager_DebugNameFunctor_lambda_2
 }   // namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_2633b694_operator_call
 
 // @f4 0x14059afb0
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSInputEnableManager_DebugNameFunctor_lambda_2633b694_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_2633b694(PolymorphicObject* object, uint32_t flags)
@@ -1260,12 +1226,7 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_2633b694
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1273,41 +1234,20 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_2633b694
 
 // @f4 0x14059b000  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSceneActionDialogue {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BGSSceneActionDialogue(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSceneActionDialogue
 
 // @f4 0x14059b0a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionDialogue {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionDialogue(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionDialogue
 
@@ -1335,9 +1275,9 @@ BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* BSTScatterTableKernel_G
     BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -1580,30 +1520,16 @@ uint8_t BGSSceneActionDialogue_QUseSubtype(const BGSMovableStatic* object)
 // @f4 0x14059b260  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSSceneActionDialogue {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: reasoned
 struct ActorInventoryMapTag;
@@ -1648,9 +1574,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(Entry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
     capacity = uinewsize;
@@ -1678,7 +1602,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSceneActionDialogue

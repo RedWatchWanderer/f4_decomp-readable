@@ -348,7 +348,6 @@ void PolyphaseFilter::NormalizeCoefficients()
     int error;
     int step;
     float scale;
-    uint32_t half;
     for (phase = 0; phase < 256; phase++) {
         for (;;) {
             taps = Diameter;
@@ -382,7 +381,7 @@ void PolyphaseFilter::NormalizeCoefficients()
             }
         }
     }
-    half = Diameter * 128;
+    uint32_t half = Diameter * 128;
     for (i = 0; i < half; i++)
         WeightArray_Data[half + i] = WeightArray_Data[half - i];
     WeightArray_Data[0] = WeightArray_Data[Diameter * 256 - 1];
@@ -436,9 +435,8 @@ namespace Scaleform
                            const unsigned char* pSrc3, const unsigned char* pSrc4, int xFract, int yFract)
         {
             int total[3] = { ImgSubpixelInitial, ImgSubpixelInitial, ImgSubpixelInitial };
-            int share;
 
-            share = (ImgSubpixelScale - xFract) * (ImgSubpixelScale - yFract);
+            int share = (ImgSubpixelScale - xFract) * (ImgSubpixelScale - yFract);
             total[0] += share * pSrc1[0];
             total[1] += share * pSrc1[1];
             total[2] += share * pSrc1[2];
@@ -490,9 +488,8 @@ namespace Scaleform
                            const unsigned char* pSrc3, const unsigned char* pSrc4, int xFract, int yFract)
         {
             int total[4] = { ImgSubpixelInitial, ImgSubpixelInitial, ImgSubpixelInitial, ImgSubpixelInitial };
-            int share;
 
-            share = (ImgSubpixelScale - xFract) * (ImgSubpixelScale - yFract);
+            int share = (ImgSubpixelScale - xFract) * (ImgSubpixelScale - yFract);
             total[0] += share * pSrc1[0];
             total[1] += share * pSrc1[1];
             total[2] += share * pSrc1[2];

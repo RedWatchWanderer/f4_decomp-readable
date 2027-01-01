@@ -20,7 +20,6 @@ void NiPSysModifierCtlr_CopyMembers();
 void NiPSysModifierFloatCtlr_CopyMembers(void)
 {
     NiPSysModifierCtlr_CopyMembers();
-    return;
 }
 
 // @f4 0x141c7fed0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:119
@@ -56,7 +55,6 @@ void NiPSysModifierCtlr_RegisterStreamables();
 void NiPSysModifierFloatCtlr_RegisterStreamables(void)
 {
     NiPSysModifierCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c7ffd0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:146
@@ -65,7 +63,6 @@ void NiPSysModifierCtlr_SaveBinary();
 void NiPSysModifierFloatCtlr_SaveBinary(void)
 {
     NiPSysModifierCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c7ffe0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:151
@@ -74,7 +71,6 @@ void NiPSysModifierCtlr_IsEqual();
 void NiPSysModifierFloatCtlr_IsEqual(void)
 {
     NiPSysModifierCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c7fff0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:74
@@ -399,21 +395,12 @@ void NiPSysModifierFloatCtlr::SynchronizePoseInterpolator(NiInterpolator* pkInte
 // @f4 0x141c80180  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:65
 namespace ns_NiPSysModifierFloatCtlr_CreateBlendInterpolator {
 class NiPSysModifierFloatCtlr;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
 void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
 void NiPSysModifierFloatCtlr_CreateBlendInterpolator(const NiPSysModifierFloatCtlr* object, uint32_t usIndex, bool bManagerControlled, void* context, float fWeightThreshold, uint8_t ucArraySize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    void* slot = MemoryManager::Instance().Allocate(0x50, 0, false);
     if (slot != NULL)
         NiBlendFloatInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
@@ -470,20 +457,10 @@ void NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_InterpolatorIsCorrectType(
 
 // @f4 0x141c80280
 namespace ns_NiPSysModifierFloatCtlr_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Particle-system modifier float controller (NiPSysModifierFloatCtlr).

@@ -513,8 +513,8 @@ void BGSStoryTeller::Revert(BGSLoadGameBuffer* buffer)
                         BSTArrayBase_dtor((void*)&object->base);
                         BSTArrayHeapAllocator_dtor((void*)&object->allocator);
                         if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
                     }
                     entry->pNext = 0;
                 }
@@ -868,9 +868,9 @@ struct BSTArray_BSTTuple_unsigned_int_unsigned_int
 
 unsigned char BGSStoryTeller::IsQuestWaitingOnStage(const TESQuest& aQuest)
 {
-	unsigned int u142 = aQuest.iFormID;
+	unsigned int uiquestID = aQuest.iFormID;
 	BSTArray_BSTTuple_unsigned_int_unsigned_int* pitemarray;
-	bool r0 = Get(QuestStageWaitMap, u142, pitemarray);
+	bool r0 = Get(QuestStageWaitMap, uiquestID, pitemarray);
 	if (r0)
 	{
 	if (pitemarray)
@@ -1311,7 +1311,6 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
         uint64_t offset = 0;
         do
         {
-            BGSSaveGameBuffer* secondBuffer;
             ItemData* source = itemarray->items;
             uint8_t* values = source->values;
             BGSSaveGameBuffer* buffer = this->apSaveGameBuffer->buffer;
@@ -1321,7 +1320,7 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
                 BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
             *(uint32_t*)(buffer->Buffer + buffer->iBufferPosition) = first;
             buffer->iBufferPosition = newPosition;
-            secondBuffer = this->apSaveGameBuffer->buffer;
+            BGSSaveGameBuffer* secondBuffer = this->apSaveGameBuffer->buffer;
             uint32_t second = *(uint32_t*)(values + offset + 4);
             uint32_t newPosition2 = secondBuffer->iBufferPosition + 4;
             if (newPosition2 > secondBuffer->iBufferSize)
@@ -2643,13 +2642,7 @@ BSContainer::ForEachResult StartUpStartUpQuestsFunctor::operator()(TESForm* apFo
 
 // @f4 0x1407fcd10
 namespace ns_BSTEventSink_TESQuestStageItemDoneEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_TESQuestStageItemDoneEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESQuestStageItemDoneEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2658,12 +2651,7 @@ void* BSTEventSink_TESQuestStageItemDoneEvent_scalar_deleting_dtor(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2672,13 +2660,7 @@ void* BSTEventSink_TESQuestStageItemDoneEvent_scalar_deleting_dtor(PolymorphicOb
 
 // @f4 0x1407fcd60
 namespace ns_BGSStoryTeller_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSStoryTeller_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSStoryTeller_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2686,9 +2668,7 @@ void* BGSStoryTeller_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSStoryTeller_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

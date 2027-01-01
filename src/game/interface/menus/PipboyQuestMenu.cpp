@@ -141,22 +141,22 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
     {
         tmp2 = sfQuestArray.pObjectInterface->pMovieRoot;
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(sfQuestArray.pObjectInterface, sfQuestArray.mValue, 0, -1);
-        Object4* value5 = (Object4*)BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-        PipboyArray* obj = value5->m5a0;
+        Object4* pipboyDataManager = (Object4*)BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+        PipboyArray* obj = pipboyDataManager->m5a0;
         tmp3.pmovie = &tmp2;
         tmp3.sfQuestArray = &sfQuestArray;
         uint32_t value10 = 0;
         if ((PipboyArray_GetSize(obj)) != 0)
         {
             int cur = 0;
-            int result5;
+            int size;
             do
             {
-                auto t1 = (void**)value5->m5a0->Elements_pBuffer;
+                auto t1 = (void**)pipboyDataManager->m5a0->Elements_pBuffer;
                 PipboyQuestMenu_lambda_28924bb7_operator_call(&tmp3, (t1)[(unsigned int)cur]);
-                result5 = PipboyArray_GetSize(value5->m5a0);
+                size = PipboyArray_GetSize(pipboyDataManager->m5a0);
                 cur = 1 + cur;
-            } while (((unsigned int)(cur)) < (unsigned int)result5);
+            } while (((unsigned int)(cur)) < (unsigned int)size);
             value10 = (uint32_t)cur;
             value11 = value10;
         }
@@ -232,11 +232,7 @@ struct Locals
 };
 
 extern Object4* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyQuestData_ForEachQuest_lambda_5156f750(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void* Scaleform_GFx_Value_ObjectInterface_GetMember(void*, void*, const char*, void*, unsigned char);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, void*, const char*, void*, int64_t, uint8_t);
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
@@ -245,20 +241,17 @@ void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int)
 void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Scaleform_GFx_Value* arQuestMenu)
 {
     uint32_t questFlags = arSelectedQuest->Type & 0x8f;
-    if ((uint32_t)(questFlags - 8) <= 3)
+    if ((questFlags - 8) <= 3)
     {
-        uint32_t equestType;
-        uint32_t tempData2;
-        uint32_t tempData3;
         Locals loc;
 
         loc.tempValue = 0;
         loc.tempFlags = 0;
-        equestType = QTYPE_NONE;
+        uint32_t equestType = QTYPE_NONE;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
-        tempData2 = (uint32_t)loc.tempData;
+        uint32_t tempData2 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
-        tempData3 = (uint32_t)loc.tempData;
+        uint32_t tempData3 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "type", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
         equestType = (uint32_t)loc.tempData;
         loc.objectiveData = arObjectiveArray->pObjectInterface->pMovieRoot;
@@ -279,11 +272,7 @@ void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* ar
         void* textValue = loc.oredText;
         if (loc.oredText != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, textValue, 0);
+            MemoryManager::Instance().Deallocate(textValue, false);
             loc.oredText = 0;
         }
         if (((uint8_t)(loc.tempFlags >> 6) & 1) != 0)
@@ -1212,11 +1201,6 @@ char* PipboyPrimitiveValue_BSFixedString_operator_cast_BSFixedString(char* arg0,
 
 // @f4 0x140b9afe0
 namespace ns_PipboyQuestMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -1246,10 +1230,7 @@ void* ScalarDeletingDestructor(PipboyQuestMenu* object, unsigned int flags)
 {
     object->PipboyQuestMenu::~PipboyQuestMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

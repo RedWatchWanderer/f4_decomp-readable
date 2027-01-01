@@ -9,6 +9,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/NiRTTI.h"
 #include "types/NiPSysFieldModifier.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c67a40  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:62
 namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone {
@@ -17,13 +18,9 @@ namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysAirFieldAirFrictionCtlr_vftable;  // NiPSysAirFieldAirFrictionCtlr vtable
 
 
@@ -43,9 +40,7 @@ struct NiPSysAirFieldAirFrictionCtlr
 NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAirFieldAirFrictionCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAirFieldAirFrictionCtlr), 0, false);
 	NiPSysAirFieldAirFrictionCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -65,7 +60,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysAirFieldAirFrictionCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c67b30  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:82
@@ -74,7 +68,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysAirFieldAirFrictionCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c67b40  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:87
@@ -83,7 +76,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c67b50  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:92
@@ -92,7 +84,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c67b60  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:97
@@ -101,7 +92,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c67b70  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:74
@@ -116,7 +106,6 @@ extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is i
 
 void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
 void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-void  MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 inline MemoryManager& MemoryManager::GetSingleton()
 {
@@ -402,7 +391,6 @@ void NiPSysAirFieldAirFrictionCtlr_CreateObject();
 void CreateNS_NiPSysAirFieldAirFrictionCtlr_Create(void)
 {
     NiPSysAirFieldAirFrictionCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c67d70
@@ -411,7 +399,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysAirFieldAirFrictionCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c67d80
@@ -420,13 +407,11 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysModifierFloatCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c67d90
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
@@ -435,11 +420,7 @@ void* NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor(void* apArg1, int apArg
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -31,19 +31,19 @@ NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 a
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
-	NiObject* v0;
+	NiObject* result;
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
 	r1->pVtable = BSDamageStage_vftable;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BSRangeNode_CopyMembers(auiArg0, v0, arCloneData);
-	return v0;
+	BSRangeNode_CopyMembers(auiArg0, result, arCloneData);
+	return result;
 }
 }   // namespace ns_BSDamageStage_CreateClone
 
@@ -53,7 +53,6 @@ void BSRangeNode_LoadBinary();
 void BSDamageStage_LoadBinary(void)
 {
     BSRangeNode_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc0850  bsmain/BSDamageStage.cpp:85
@@ -62,7 +61,6 @@ void BSRangeNode_LinkObject();
 void BSDamageStage_LinkObject(void)
 {
     BSRangeNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cc0860  bsmain/BSDamageStage.cpp:97
@@ -80,7 +78,6 @@ void BSRangeNode_SaveBinary();
 void BSDamageStage_SaveBinary(void)
 {
     BSRangeNode_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc0890  bsmain/BSDamageStage.cpp:121
@@ -89,7 +86,6 @@ void BSRangeNode_IsEqual();
 void BSDamageStage_IsEqual(void)
 {
     BSRangeNode_IsEqual();
-    return;
 }
 
 // @f4 0x141cc08a0  bsmain/BSDamageStage.cpp:132
@@ -101,19 +97,12 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSRangeNode_ctor(NiObject*);
 
 NiObject* BSDamageStage_CreateObject()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
@@ -182,7 +171,6 @@ void BSDamageStage_CreateObject();
 void CreateNS_BSDamageStage_Create(void)
 {
     BSDamageStage_CreateObject();
-    return;
 }
 
 // @f4 0x141cc0980  bsmain/BSDamageStage.h:44
@@ -208,10 +196,6 @@ CombatInventoryItem* CombatInventoryItem::BSDamageStage_ctor()
 }   // namespace ns_BSDamageStage_ctor
 
 // @f4 0x141cc09c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNiNode_dtor(void*, int);
 
 void* BSDamageStage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -219,11 +203,7 @@ void* BSDamageStage_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

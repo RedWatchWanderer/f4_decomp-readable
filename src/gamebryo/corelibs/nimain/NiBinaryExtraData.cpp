@@ -92,13 +92,11 @@ void NiExtraData_LoadBinary(NiBinaryExtraData*, NiStream*);  // NiExtraData::Loa
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void NiBinaryExtraData::LoadBinary(NiStream& kStream)
 {
-    NiBinaryStream* entry;
-    int64_t value;
     void* object;
 
     NiExtraData_LoadBinary(this, &kStream);
-    entry = kStream.m_pkIstr;
-    value = entry->Read(&this->m_uiSize, 4);
+    NiBinaryStream* entry = kStream.m_pkIstr;
+    int64_t value = entry->Read(&this->m_uiSize, 4);
     if (this->m_uiSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiSize);
@@ -114,7 +112,6 @@ void NiExtraData_LinkObject();
 void NiBinaryExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bcffb0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:70
@@ -123,7 +120,6 @@ void NiExtraData_RegisterStreamables();
 void NiBinaryExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bcffc0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:75
@@ -258,10 +254,6 @@ namespace ns_NiBinaryExtraData_scalar_deleting_dtor {
 extern "C" void* NiBinaryExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* self);
 extern "C" void NiExtraData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct NiBinaryExtraData {
     void* vtable;
@@ -277,10 +269,7 @@ extern "C" NiBinaryExtraData* NiBinaryExtraData_scalar_deleting_dtor(NiBinaryExt
     self->m_pcBinaryData = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

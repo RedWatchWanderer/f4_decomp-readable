@@ -155,8 +155,8 @@ hkMemorySnapshot::Allocation const* hkTrackerSnapshot::findAllocationForClassAll
         if (we < as) {
             num = half;
         } else if (ws >= as + a->m_size) {
-            num = num + (-1 - half);
-            base = base + (half + 1);
+            num += (-1 - half);
+            base += (half + 1);
         } else {
             if (ws < as || we > as + a->m_size) return 0;
             return a;
@@ -192,7 +192,7 @@ namespace ns_hkTrackerSnapshot_ctor_hkMemoryAllocator {
 
 struct hkArrayBase_hkDefaultMemoryTracker_ClassAlloc
 {
-    hkArrayBase_hkDefaultMemoryTracker_ClassAlloc() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArrayBase_hkDefaultMemoryTracker_ClassAlloc() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -210,7 +210,7 @@ public:
 
 struct hkArrayBase_char
 {
-    hkArrayBase_char() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArrayBase_char() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08

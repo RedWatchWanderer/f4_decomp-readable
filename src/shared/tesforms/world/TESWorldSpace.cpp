@@ -783,7 +783,7 @@ class TESFile;
 struct TESWorldSpace_OFFSET_DATA{unsigned*pCellFileOffsets;void*pCellFileSizes;float OffsetMinCoords_x,OffsetMinCoords_y,OffsetMaxCoords_x,OffsetMaxCoords_y;unsigned iFileOffset;};
 inline int Coordinate(float value){float integer=(float)(int)value;return(int)(value-integer>=0.f?integer:integer-1.f)>>12;}
 class TESWorldSpace{public:TESWorldSpace_OFFSET_DATA*TESWorldSpace_GetOffsetData(TESFile*);int GetIndexForCellCoord(TESFile*,int,int);void AdjustCellOffsets(TESFile*,int);};
-void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){TESWorldSpace_OFFSET_DATA*pdata=TESWorldSpace_GetOffsetData(apFile);if(pdata&&pdata->pCellFileOffsets&&aiDelta){int iminX=Coordinate(pdata->OffsetMinCoords_x),iminY=Coordinate(pdata->OffsetMinCoords_y),imaxX=Coordinate(pdata->OffsetMaxCoords_x),imaxY=Coordinate(pdata->OffsetMaxCoords_y);for(int x=iminX;x<=imaxX;++x){for(int iy=iminY;iy<=imaxY;++iy){int index=GetIndexForCellCoord(apFile,x,iy);if(index<0)continue;unsigned offset=pdata->pCellFileOffsets[index];if(offset)pdata->pCellFileOffsets[index]=offset+aiDelta;}}}}
+void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){TESWorldSpace_OFFSET_DATA*pdata=TESWorldSpace_GetOffsetData(apFile);if(pdata&&pdata->pCellFileOffsets&&aiDelta){int iminX=Coordinate(pdata->OffsetMinCoords_x),iminY=Coordinate(pdata->OffsetMinCoords_y),imaxX=Coordinate(pdata->OffsetMaxCoords_x),imaxY=Coordinate(pdata->OffsetMaxCoords_y);for(int ix=iminX;ix<=imaxX;++ix){for(int iy=iminY;iy<=imaxY;++iy){int iindex=GetIndexForCellCoord(apFile,ix,iy);if(iindex<0)continue;unsigned offset=pdata->pCellFileOffsets[iindex];if(offset)pdata->pCellFileOffsets[iindex]=offset+aiDelta;}}}}
 }   // namespace ns_TESWorldSpace_AdjustCellOffsets
 
 // @f4 0x1404924d0  shared/tesforms/world/TESWorldSpace.cpp:1841
@@ -2387,9 +2387,8 @@ uint64_t TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(u
 void TESWorldSpace_UpdateLargeRefData(uint64_t self)
 {
     uint64_t outputValue1;
-    uint64_t outputValue2;
     BGSLargeRefData_ClearAllOverlapData(self + 0x258);
-    outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
+    uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     outputValue1 = self + 0x258;
     TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
 }
@@ -3005,17 +3004,17 @@ void TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(float, vo
 void TESWorldSpace_FindClosestLandingZones(void*, NiPoint3* arLocation, Arg2* arpClosestLandMarker, Arg3* arpClosestCrashMarker)
 {
 	Localm38 functor;
-	float v0 = arLocation->x;
-	float v1 = arLocation->y;
+	float locationX = arLocation->x;
+	float locationY = arLocation->y;
 	functor.uc = 0x7f7fffff;
 	functor.u10 = 0;
 	functor.u18 = 0x7f7fffff;
 	functor.u20 = 0;
-	functor.f0 = v0;
-	float v2 = arLocation->z;
-	functor.f4 = v1;
-	functor.f8 = v2;
-	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(v2, &functor);
+	functor.f0 = locationX;
+	float locationZ = arLocation->z;
+	functor.f4 = locationY;
+	functor.f8 = locationZ;
+	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(locationZ, &functor);
 	arpClosestLandMarker->u0 = functor.u10;
 	unsigned __int64 u202 = functor.u20;
 	arpClosestCrashMarker->u0 = u202;
@@ -4668,30 +4667,30 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t parameter0,layout::BSSimpleList_TESObjectREFR* apList)
 
 {
-  layout::BSSimpleList_TESObjectREFR* value1;
-  layout::BSSimpleList_TESObjectREFR* value2;
+  layout::BSSimpleList_TESObjectREFR* newListNext;
+  layout::BSSimpleList_TESObjectREFR* oldListNext;
 
   if (apList != 0) {
-    value1 = apList->m_pkNext;
-    while (value1 != 0) {
-      value1 = apList->m_pkNext->m_pkNext;
+    newListNext = apList->m_pkNext;
+    while (newListNext != 0) {
+      newListNext = apList->m_pkNext->m_pkNext;
       apList->m_pkNext->m_pkNext = nullptr;
-      value2 = apList->m_pkNext;
-      if (value2 != 0) {
-        BSSimpleList_TESObjectREFR_dtor((uint64_t)(value2));
+      oldListNext = apList->m_pkNext;
+      if (oldListNext != 0) {
+        BSSimpleList_TESObjectREFR_dtor((uint64_t)(oldListNext));
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(oldListNext),(uint64_t)(0));
       }
-      apList->m_pkNext = value1;
+      apList->m_pkNext = newListNext;
     }
     apList->m_item = nullptr;
     BSSimpleList_TESObjectREFR_dtor((uint64_t)(apList));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(apList),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(apList),(uint64_t)(0));
   }
   return BSContainer::Continue;
 }
@@ -5368,12 +5367,10 @@ public:
 
 void TESDataHandler::Process(int32_t aeType, Ctx* arFunc)
 {
-    RealForm** it;
     BSTFormArray& forms = pFormArrayA[aeType];
     auto t1 = 0 == forms.size ? 0 : (RealForm**)forms.data;
-    it = t1;
-    RealForm** e;
-    e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
+    RealForm** it = t1;
+    RealForm** e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
     for (; it != e; ++it) {
         RealForm* pform = *it;
         if (pform) {
@@ -5437,12 +5434,10 @@ public:
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType, AddMapMarkersScrapFunctor* arFunc)
 {
-    RealForm** it;
     BSTFormArray& forms = pFormArrayA[aeType];
     auto t1 = 0 == forms.size ? 0 : (RealForm**)forms.data;
-    it = t1;
-    RealForm** e;
-    e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
+    RealForm** it = t1;
+    RealForm** e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
     for (; it != e; ++it) {
         RealForm* pform = *it;
         if (pform) {

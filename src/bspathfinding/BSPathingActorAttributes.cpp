@@ -118,13 +118,12 @@ public:
 
 void BSPathingActorAttributes_Read(uint64_t self, uint64_t arStream)
 {
-    uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self);
     reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
     reinterpret_cast<DispatchInterface_33*>(arStream)->DoRead(self + 0x8);
     reinterpret_cast<DispatchInterface_40*>(arStream)->DoRead(self + 0x18);
     reinterpret_cast<DispatchInterface_4d*>(arStream)->DoRead(self + 0x1c);
     BSTPathingFactoryManager_Read_BSPathingLockData(arStream, self + 0x10);
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<DispatchInterface_6f*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
 }

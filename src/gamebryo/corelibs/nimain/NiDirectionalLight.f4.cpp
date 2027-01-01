@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NiRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bc2ae0  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:39
 namespace ns_NiDirectionalLight_CreateClone {
@@ -15,28 +16,6 @@ NiDirectionalLight* NiDirectionalLight::CreateClone(NiCloningProcess& kCloning){
 
 // @f4 0x141bc2ca0  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:53
 namespace ns_NiDirectionalLight_CreateObject {
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initState);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 enum MEM_CONTEXT
 {
     MC_DIRECTIONAL_LIGHT = 0x3b
@@ -66,12 +45,12 @@ class NiObject : public NiRefObject
 public:
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
 
     static void operator delete(void* memory)
     {
-        MemoryManager::GetSingleton().Deallocate(memory, true);
+        MemoryManager::Instance().Deallocate(memory, true);
     }
 };
 

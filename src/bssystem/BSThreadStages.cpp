@@ -59,14 +59,14 @@ void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 {
 	Local8 kLocal8;
 	BSThreadStagesManager_ForEach_lambda_89f1a5d9(apThis, &kLocal8);
-	unsigned __int64 v0 = apThis->pElements;
-	if (v0)
+	unsigned __int64 oldElements = apThis->pElements;
+	if (oldElements)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldElements, false);
 	apThis->pElements = 0;
 	BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = 0;
 	return;
@@ -78,10 +78,6 @@ void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 // @f4 0x141b62f40  bssystem/BSThreadStages.cpp:81
 namespace ns_BSThreadStagesManager_InitStages {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void* allocator, uint32_t size, uint32_t flags, uint32_t extra);
-void MemoryManager_UpdateInitState(void* a, void* b);
 void* BSThreadStages_ctor(void* object, uint32_t arg);
 }
 
@@ -94,10 +90,7 @@ struct BSThreadStagesManager {
 void BSThreadStagesManager::InitStages(uint32_t auiThread, uint32_t auiEventCount) {
     void** slot = &pElements[auiThread];
     uint32_t savedArg = auiEventCount;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* object = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, 0);
+    void* object = MemoryManager::Instance().Allocate(16, 0, false);
     if (object) {
         *slot = BSThreadStages_ctor(object, savedArg);
     } else {
@@ -217,12 +210,11 @@ void BSThreadStagesManager_ResetThreadStages()
 {
     Object2* __restrict value7;
     auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-    value7 = (Object2*)(((t1))[(uint32_t)uiThreadStageIndex]);
-    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]))
+    value7 = (Object2*)((t1)[uiThreadStageIndex]);
+    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[uiThreadStageIndex]))
     {
         auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-        Object2* sub;
-        sub = (Object2*)(((t3))[(unsigned int)uiThreadStageIndex]);
+        Object2* sub = (Object2*)((t3)[uiThreadStageIndex]);
         for (uint32_t cur = 0; cur < sub->m8; ++cur)
         {
             auto t2 = (void**)sub->m0;
@@ -255,7 +247,7 @@ extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 void BSThreadStagesManager_SetThreadStage(unsigned int auiStage)
 {
     Object2* sub = (Object2*)(((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]);
-    SetEvent(((void**)sub->m0)[(unsigned int)auiStage]);
+    SetEvent(((void**)sub->m0)[auiStage]);
 }
 }   // namespace ns_BSThreadStagesManager_SetThreadStage
 
@@ -264,10 +256,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
 bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-    if (!(value3 == 0)) {
+    if (value3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(static_cast<uint32_t>(auiStage)) * 8));
         const uint32_t callResult1 = static_cast<uint32_t>(WaitForSingleObject(reinterpret_cast<void*>(value5), static_cast<DWORD>(0)));
@@ -327,9 +318,9 @@ void BSThreadStagesManager_Kill(__int64 self)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSThreadStagesManager_ForEach_lambda_89f1a5d9((__int64)((__int64)(self)), (__int64)(v1001));
+    BSThreadStagesManager_ForEach_lambda_89f1a5d9(self, v1001);
     return;
 }
 
@@ -385,10 +376,7 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSThreadStages_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 {
@@ -396,11 +384,7 @@ void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 	if (v0)
 	{
 	BSThreadStages_dtor(v0);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager::Instance().Deallocate((void*)v0, false);
 	rValue->u0 = 0;
 	return;
 	}
@@ -410,12 +394,6 @@ void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 
 // @f4 0x141b63400  bssystem/BSThreadStages.cpp:61
 namespace ns_BSThreadStages_lambda_89f1a5d9_helper_func_cdecl {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSThreadStages
 {
 };
@@ -428,9 +406,7 @@ void BSThreadStages_lambda_89f1a5d9_helper_func_cdecl(BSThreadStages** rValue)
     if (object)
     {
         BSThreadStages_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
         *rValue = 0;
     }
     else
@@ -455,18 +431,11 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSThreadStages_ctor(unsigned __int64, unsigned int);
 
 void BSThreadStages_lambda_5ca19904_operator_call(Object* apThis, Arg1* rse)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
 	if (r1)
 	{
 	unsigned __int64 r2 = BSThreadStages_ctor(r1, apThis->auiEventCount);
@@ -540,10 +509,6 @@ extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*a
 // @f4 0x141b636e0  bssystem/BSThreadStages.h:167
 namespace ns_BSThreadStagesManager_ForEach_lambda_89f1a5d9 {
 extern "C" void* imp_CloseHandle;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 struct BSThreadStagesManager {
     uint8_t unk00[8];
@@ -572,16 +537,10 @@ extern "C" void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesMana
             }
             void** block = inner->handles;
             if (block != nullptr) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+                MemoryManager::Instance().Deallocate(block, false);
                 inner->handles = nullptr;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, inner, false);
+            MemoryManager::Instance().Deallocate(inner, false);
         }
         *slot = nullptr;
         ++i;
@@ -693,33 +652,19 @@ extern "C" BSThreadStages* BSThreadStages_ctor(BSThreadStages* self, uint32_t au
 }   // namespace ns_BSThreadStages_ctor
 
 // @f4 0x141b63980  bscore/bsstaticarray.h:136
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_BSThreadStages_dtor(void* apArg1)
 {
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)apArg1 = nullptr;
     }
 }
 
 // @f4 0x141b639e0  bscore/bsstaticarray.h:136
 namespace ns_BSStaticArray_void_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSStaticArray_void_ptr
 {
     void* pElements;
@@ -732,9 +677,7 @@ void BSStaticArray_void_ptr::BSStaticArray_void_dtor()
     void* buffer = pElements;
     if (buffer)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
         pElements = 0;
     }
 }
@@ -742,11 +685,7 @@ void BSStaticArray_void_ptr::BSStaticArray_void_dtor()
 
 // @f4 0x141b63a70  bssystem/win32/bsthreadstages_win32.inl:81
 namespace ns_BSThreadStages_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* imp_CloseHandle;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSThreadStages {
     void** pElements;
@@ -761,20 +700,13 @@ extern "C" void BSThreadStages_dtor(BSThreadStages* self)
     }
     void** block = self->pElements;
     if (block != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         self->pElements = nullptr;
     }
 }
 }   // namespace ns_BSThreadStages_dtor
 
 // @f4 0x141b63b30
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSThreadStages_dtor(void*, int);
 
 void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -782,28 +714,16 @@ void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSThreadStages_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141b63b90  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_BSThreadStages_AllocateElements {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct BSStaticArray_BSThreadStages_ptr
@@ -824,11 +744,6 @@ void BSStaticArray_BSThreadStages_AllocateElements(BSStaticArray_BSThreadStages_
 
 // @f4 0x141b63c00  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_void_AllocateElements {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct BSStaticArray_void_ptr
 {
     void* pElements;
@@ -840,10 +755,7 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_void_ptr* self
     uint32_t count = self->uiNumElements;
     if (count != 0) {
         uint64_t uisize = static_cast<uint64_t>(count) << 3;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        self->pElements = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
+        self->pElements = MemoryManager::Instance().Allocate(uisize, 0, false);
     } else {
         self->pElements = nullptr;
     }
@@ -851,41 +763,25 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_void_ptr* self
 }   // namespace ns_BSStaticArray_void_AllocateElements
 
 // @f4 0x141b63c90  bscore/bsstaticarray.h:95
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_BSThreadStages_DeallocateElements(void* apArg1)
 {
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)apArg1 = nullptr;
     }
 }
 
 // @f4 0x141b63cf0  bscore/bsstaticarray.h:95
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_void_DeallocateElements(void* apArg1)
 {
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)apArg1 = nullptr;
     }
 }
@@ -7422,7 +7318,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -7518,14 +7413,11 @@ local void putShortMSB(deflate_state *s, uInt b)
 int ZEXPORT deflate(z_streamp strm, int flush)
 
 {
-    int old_flush;
-    deflate_state *s;
-
     if (strm == Z_NULL || strm->state == Z_NULL ||
         flush > Z_BLOCK || flush < 0) {
         return Z_STREAM_ERROR;
     }
-    s = strm->state;
+    deflate_state *s = strm->state;
 
     if (strm->next_out == Z_NULL ||
         (strm->next_in == Z_NULL && strm->avail_in != 0) ||
@@ -7535,7 +7427,7 @@ int ZEXPORT deflate(z_streamp strm, int flush)
     if (strm->avail_out == 0) ERR_RETURN(strm, Z_BUF_ERROR);
 
     s->strm = strm;
-    old_flush = s->last_flush;
+    int old_flush = s->last_flush;
     s->last_flush = flush;
 
     if (s->status == INIT_STATE) {
@@ -7719,11 +7611,9 @@ int ZEXPORT deflate(z_streamp strm, int flush)
     if (s->pending != 0) {
         flush_pending_2(strm);
         if (strm->avail_out == 0) {
-
             s->last_flush = -1;
             return Z_OK;
         }
-
     } else if (strm->avail_in == 0 && RANK(flush) <= RANK(old_flush) &&
                flush != Z_FINISH) {
         ERR_RETURN(strm, Z_BUF_ERROR);
@@ -7749,7 +7639,6 @@ int ZEXPORT deflate(z_streamp strm, int flush)
                 s->last_flush = -1;
             }
             return Z_OK;
-
         }
         if (bstate == block_done) {
             if (flush == Z_PARTIAL_FLUSH) {
@@ -7809,7 +7698,6 @@ int ZEXPORT deflate(z_streamp strm, int flush)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -7818,9 +7706,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -7836,7 +7722,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -7862,7 +7747,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -7877,9 +7761,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -7895,7 +7777,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -7907,10 +7788,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -7934,7 +7813,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -7953,7 +7831,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -7962,7 +7839,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -7987,9 +7863,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -7999,7 +7873,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;
@@ -8259,7 +8132,6 @@ struct ZDeflateState {
 
 extern "C" zULong deflateBound(ZStream *strm, zULong sourceLen)
 {
-    ZDeflateState *s;
     zULong complen, wraplen;
     zByte *str;
 
@@ -8267,7 +8139,7 @@ extern "C" zULong deflateBound(ZStream *strm, zULong sourceLen)
     if (strm == 0 || strm->state == 0)
         return complen + 6;
 
-    s = (ZDeflateState *)strm->state;
+    ZDeflateState *s = (ZDeflateState *)strm->state;
     switch (s->wrap) {
     case 0:
         wraplen = 0;
@@ -9424,7 +9296,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -9523,19 +9394,16 @@ int ZEXPORT deflateCopy(z_streamp dest, z_streamp source)
 #ifdef MAXSEG_64K
     return Z_STREAM_ERROR;
 #else
-    deflate_state *ds;
-    deflate_state *ss;
-    ushf *overlay;
 
     if (source == Z_NULL || dest == Z_NULL || source->state == Z_NULL) {
         return Z_STREAM_ERROR;
     }
 
-    ss = source->state;
+    deflate_state *ss = source->state;
 
     zmemcpy((voidpf)dest, (voidpf)source, sizeof(z_stream));
 
-    ds = (deflate_state *) ZALLOC(dest, 1, sizeof(deflate_state));
+    deflate_state *ds = (deflate_state *) ZALLOC(dest, 1, sizeof(deflate_state));
     if (ds == Z_NULL) return Z_MEM_ERROR;
     dest->state = (struct internal_state FAR *) ds;
     zmemcpy((voidpf)ds, (voidpf)ss, sizeof(deflate_state));
@@ -9544,7 +9412,7 @@ int ZEXPORT deflateCopy(z_streamp dest, z_streamp source)
     ds->window = (Bytef *) ZALLOC(dest, ds->w_size, 2*sizeof(Byte));
     ds->prev   = (Posf *)  ZALLOC(dest, ds->w_size, sizeof(Pos));
     ds->head   = (Posf *)  ZALLOC(dest, ds->hash_size, sizeof(Pos));
-    overlay = (ushf *) ZALLOC(dest, ds->lit_bufsize, sizeof(ush)+2);
+    ushf *overlay = (ushf *) ZALLOC(dest, ds->lit_bufsize, sizeof(ush)+2);
     ds->pending_buf = (uchf *) overlay;
 
     if (ds->window == Z_NULL || ds->prev == Z_NULL || ds->head == Z_NULL ||
@@ -9578,7 +9446,6 @@ int ZEXPORT deflateCopy(z_streamp dest, z_streamp source)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -9587,9 +9454,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -9605,7 +9470,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -9631,7 +9495,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -9646,9 +9509,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -9664,7 +9525,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -9676,10 +9536,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -9703,7 +9561,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -9722,7 +9579,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -9731,7 +9587,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -9756,9 +9611,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -9768,7 +9621,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;

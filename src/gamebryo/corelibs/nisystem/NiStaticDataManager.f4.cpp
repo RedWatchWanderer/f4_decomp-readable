@@ -2,25 +2,9 @@
 #include "f4_common.h"
 #include <new>
 #include "types/NiAllocator.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b3fa00  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:37
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
 
 enum MEM_CONTEXT { kNetImmerseContext = 0x3b };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -64,7 +48,7 @@ void NiStaticDataManager::Init(const NiInitOptions* pkOptions)
     {
         AutoMemContext context(kNetImmerseContext);
         if (!pkOptions && !NiStaticDataManager_ms_pkInitOptions) {
-            void* storage = MemoryManager::GetSingleton().Allocate(sizeof(NiInitOptions), 0, false);
+            void* storage = MemoryManager::Instance().Allocate(sizeof(NiInitOptions), 0, false);
             pkOptions = storage ? new (storage) NiInitOptions : nullptr;
             NiStaticDataManager_ms_bAutoCreatedInitOptions = true;
         } else {

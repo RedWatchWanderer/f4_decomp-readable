@@ -66,7 +66,6 @@ void NiObject_LinkObject();
 void NiPosData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c2fc80  gamebryo/corelibs/nianimation/NiPosData.cpp:140
@@ -75,7 +74,6 @@ void NiObject_RegisterStreamables();
 void NiPosData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c2fc90  gamebryo/corelibs/nianimation/NiPosData.cpp:145
@@ -352,18 +350,16 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    uint64_t pkKeys;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (value1 <= 0) {
+    const uint32_t numKeys = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (numKeys <= 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    pkKeys = value2;
+    uint64_t pkKeys = value2;
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(::NiAnimationKey::POSKEY, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
     const uint64_t value6 = pkKeys;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
-    return;
 }
 
 // @f4 0x141c30010  gamebryo/corelibs/nianimation/NiPosData.cpp:80
@@ -429,12 +425,12 @@ void NiPosData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiPo
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
+        int numKeys = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, value4, value3, value2, fStartTime, fEndTime, pkNewKeys, uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, value4, value3, numKeys, fStartTime, fEndTime, pkNewKeys, uiNewNumKeys);
         NiPosData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)
@@ -481,7 +477,6 @@ void NiPosData_CreateObject();
 void CreateNS_NiPosData_Create(void)
 {
     NiPosData_CreateObject();
-    return;
 }
 
 // @f4 0x141c30150  gamebryo/corelibs/nimain/nismartpointer.h:143

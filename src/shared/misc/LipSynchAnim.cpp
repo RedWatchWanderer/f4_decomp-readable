@@ -65,12 +65,6 @@ void UpdateClampedSampleRow(uint32_t auiPhoneme, const float* apData, int aeSex)
 
 // @f4 0x1401d5480  shared/misc/LipSynchAnim.cpp:736
 namespace ns_LipSynchAnim_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];      // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;         // MemoryManager initFence
-
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);          // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool release);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-
 // LipSynchAnim  // src: PDB 1.10.155
 struct LipSynchAnim
 {
@@ -97,29 +91,19 @@ struct LipSynchAnim
 void LipSynchAnim_dtor(LipSynchAnim *self)
 {
     float *data = self->ppPhonemes ? *self->ppPhonemes : nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, false);
+    MemoryManager::Instance().Deallocate(data, false);
 
     float *phonemes = self->pPhonemes;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, phonemes, false);
+    MemoryManager::Instance().Deallocate(phonemes, false);
 
     float **pp = self->ppPhonemes;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pp, false);
+    MemoryManager::Instance().Deallocate(pp, false);
 
     float **ppMods = self->ppModifiers;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ppMods, false);
+    MemoryManager::Instance().Deallocate(ppMods, false);
 
     void *pBuffer = self->VoiceData.pBuffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBuffer, false);
+    MemoryManager::Instance().Deallocate(pBuffer, false);
 }
 }   // namespace ns_LipSynchAnim_dtor
 
@@ -233,20 +217,14 @@ struct LipSynchAnim {
   static void operator delete(void *storage);
 };
 struct FrameHeap;
-extern FrameHeap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern float fDialogueLookingExaggeration_uValue_str, fDialogueHeadPitchExaggeration_uValue_str, fDialogueHeadRollExaggeration_uValue_str, fDialogueHeadYawExaggeration_uValue_str;
 extern void *operator_new(size_t);
 extern LipSynchAnim *LipSynchAnim_ctor(void *, unsigned, unsigned, unsigned, bool);
 extern void LipSynchAnim_dtor(LipSynchAnim *);
-extern void MemoryManager_UpdateInitState(FrameHeap *, unsigned *);
-extern void MemoryManager_Deallocate(FrameHeap *, void *, unsigned);
 
 inline LipSynchAnim::~LipSynchAnim() { LipSynchAnim_dtor(this); }
 inline void LipSynchAnim::operator delete(void *storage) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, 0);
+  MemoryManager::Instance().Deallocate(storage, false);
 }
 // src: FNV LipSynchAnim frame reader and dialogue exaggeration settings.
 LipSynchAnim *LipSynchAnim_Scatter(const unsigned char *pBuffer, unsigned nBufferSize,
@@ -413,7 +391,7 @@ bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
     char* pTemp = static_cast<char*>(scrap.pPtr);
     const char* pEnd = pBuffer + nBufferSize;
     char* const pStart = pBuffer;
-    const char* zeroStart = nullptr;
+    const char* pBlockStart = nullptr;
     memset(pTemp, 0, nBufferSize);
 
     unsigned int nCompressedBufferSize = 0;
@@ -421,28 +399,28 @@ bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
     {
         if (*pBuffer == 0)
         {
-            if (!zeroStart)
-                zeroStart = pBuffer;
+            if (!pBlockStart)
+                pBlockStart = pBuffer;
         }
         else
         {
-            if (zeroStart)
+            if (pBlockStart)
             {
                 pTemp[nCompressedBufferSize++] = 0;
-                const unsigned short length = static_cast<unsigned short>(pBuffer - zeroStart);
+                const unsigned short length = static_cast<unsigned short>(pBuffer - pBlockStart);
                 char* lengthSlot = pTemp + nCompressedBufferSize;
                 nCompressedBufferSize += sizeof(length); // Q14: Advance the count before writing the run length.
-                zeroStart = nullptr; // Q14: Clear the run pointer before writing its saved length.
+                pBlockStart = nullptr; // Q14: Clear the run pointer before writing its saved length.
                 memcpy(lengthSlot, &length, sizeof(length));
             }
             pTemp[nCompressedBufferSize++] = *pBuffer;
         }
     }
 
-    if (zeroStart)
+    if (pBlockStart)
     {
         pTemp[nCompressedBufferSize++] = 0;
-        const unsigned short length = static_cast<unsigned short>(pBuffer - zeroStart);
+        const unsigned short length = static_cast<unsigned short>(pBuffer - pBlockStart);
         char* const& lengthSlot = pTemp + nCompressedBufferSize; // Q14: Preserve the separate address calculation for the final run.
         memcpy(lengthSlot, &length, sizeof(length));
         nCompressedBufferSize += sizeof(length);
@@ -488,11 +466,7 @@ void LipSynchAnimDB_DBTraits_Create(unsigned __int64 arspStream, void*, void*, A
 
 // @f4 0x1401d6a50  shared/misc/LipSynchAnim.cpp:1901
 namespace ns_LipSynchAnimDB_DBTraits_Destroy {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void LipSynchAnim_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void LipSynchAnimDB_DBTraits_Destroy(void* arpLipSynchAnim)
 {
@@ -500,11 +474,7 @@ void LipSynchAnimDB_DBTraits_Destroy(void* arpLipSynchAnim)
     if (obj != nullptr)
     {
         LipSynchAnim_dtor(obj);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)arpLipSynchAnim = nullptr;
     }
     else
@@ -832,9 +802,9 @@ void LipSynchUtility::TranslateFrameFromOldLipToNewMorphs(
     for (unsigned int phoneme = 0; phoneme < 43; ++phoneme) {
         float weight = apSourcePhonemes[phoneme];
         if (weight > 0.0f) {
-            const float* apMorphs = pOldPhonemeTranslationTable[aeSex][phoneme];
+            const float* pworking = pOldPhonemeTranslationTable[aeSex][phoneme];
             for (unsigned int j = 0; j < auiTargetCount; ++j)
-                apDestMorphs[j] += weight * apMorphs[j];
+                apDestMorphs[j] += weight * pworking[j];
         }
     }
 }
@@ -866,10 +836,10 @@ void LipSynchUtility::TranslateFrameFromOldLipModifierToNewMorphs(
 		float modifier = apSourceModifiers[i];
 		if (modifier > 0.0f)
 		{
-			float const* weights = pOldModifierTranslationTable[aeSex][i];
+			float const* pworking = pOldModifierTranslationTable[aeSex][i];
 			for (unsigned int j = 0; j < auiTargetCount; ++j)
 			{
-				apDestMorphs[j] += modifier * weights[j];
+				apDestMorphs[j] += modifier * pworking[j];
 			}
 		}
 	}
@@ -1154,9 +1124,6 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
 // @f4 0x1401d7a80  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_a586cead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -1204,9 +1171,7 @@ template <class Storage, class Args> struct Entry : EntryBase {
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -2328,9 +2293,7 @@ void BSFixedString_ctor_2(void*, void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim(void* apArg1, void* arRhs)
 {
-    void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
-    BSFixedString_ctor_2(ptr1, ptr2);
+    BSFixedString_ctor_2(reinterpret_cast<uint8_t*>(apArg1) + 8, reinterpret_cast<uint8_t*>(arRhs) + 8);
     return apArg1;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim
@@ -2487,14 +2450,13 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
     Object3* sub2 = (Object3*)&apArg1->m100;
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 2;
         do
         {
             Object2* sub = (Object2*)sub2;
             BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(&sub->m2600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = cur;
@@ -2504,7 +2466,7 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
     {
         --cur2;
         BSFixedString_dtor(cur2);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_LipSynchAnim(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);
@@ -2714,21 +2676,13 @@ void BSFixedString_operator_assign(void*, void*);
 
 void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB(void* apArg1, void* arRhs)
 {
-    void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
-    BSFixedString_operator_assign(ptr1, ptr2);
+    BSFixedString_operator_assign(reinterpret_cast<uint8_t*>(apArg1) + 8, reinterpret_cast<uint8_t*>(arRhs) + 8);
     return apArg1;
 }
 
 // @f4 0x1401d9360
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2736,9 +2690,7 @@ void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* obje
     BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2746,10 +2698,6 @@ void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* obje
 
 // @f4 0x1401d93c0
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* apArg1, int apArg2)
@@ -2757,11 +2705,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* a
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2769,13 +2713,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* a
 
 // @f4 0x1401d9420
 namespace ns_BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSExternalAudioIO_ExternalIOInterface_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2784,12 +2722,7 @@ void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2797,13 +2730,7 @@ void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObje
 }   // namespace ns_BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor
 
 // @f4 0x1401d9470
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSExternalAudioIO_ExternalIOInterface_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2812,12 +2739,7 @@ void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2825,13 +2747,7 @@ void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* o
 
 // @f4 0x1401d94c0
 namespace ns_LipSynchAnim_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void LipSynchAnim_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* LipSynchAnim_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2839,9 +2755,7 @@ void* LipSynchAnim_scalar_deleting_dtor(void* object, uint32_t flags)
     LipSynchAnim_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3484,18 +3398,12 @@ struct BSResource_Entry {
     uint32_t UserFlags;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_LipSynchAnim(void* owner, void* arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;
@@ -3513,7 +3421,7 @@ void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned 
 
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
+	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0 + 0x100, 0, arNameID, arResult, abCreateIfNotExist, aArgs);
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_Demand
 
@@ -3572,7 +3480,7 @@ void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned 
 
 void BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
+	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 
 // @f4 0x1401da090  bsresource/BSResourceEntryDB.h:723
@@ -4714,7 +4622,7 @@ void BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned
 
 void BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
+	BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType
 

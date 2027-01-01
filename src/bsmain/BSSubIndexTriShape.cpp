@@ -31,17 +31,17 @@ void BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
     BSTriShape_CopyMembers();
     const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x170);
     const uint64_t callResult281 = NiObject_Clone(value211);
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(pkDest + 0x170);
-    if (!(value331 == callResult281)) {
-        if (!(callResult281 == 0)) {
+    const uint64_t oldSegmentData = *reinterpret_cast<const uint64_t*>(pkDest + 0x170);
+    if (oldSegmentData != callResult281) {
+        if (callResult281 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult281)->value);
         }
         *reinterpret_cast<uint64_t*>(pkDest + 0x170) = callResult281;
-        if (!(value331 == 0)) {
-            const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value));
-            if (!(atomicValue661 != 0)) {
-                const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value331);
-                reinterpret_cast<DispatchInterface_4b*>(value331)->DeleteThis();
+        if (oldSegmentData != 0) {
+            const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSegmentData)->value));
+            if (atomicValue661 == 0) {
+                const uint64_t value721 = *reinterpret_cast<const uint64_t*>(oldSegmentData);
+                reinterpret_cast<DispatchInterface_4b*>(oldSegmentData)->DeleteThis();
                 return;
             } else {
                 return;
@@ -133,21 +133,20 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& kStream
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
-    Object2* value5 = (Object2*)result3;
-    if (result3 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
+    Object2* value5 = (Object2*)memory;
+    if (memory != 0)
     {
-        Object2* result4 = BSGeometrySegmentData_ctor(result3);
-        value5 = result4;
+        value5 = BSGeometrySegmentData_ctor(memory);
     }
     if (apArg1->spSegmentData != (void*)value5)
     {
         BSGeometrySegmentData* value7 = apArg1->spSegmentData;
         if (value5 != 0)
         {
-            void* value6 = apArg1->spSegmentData;
+            void* segmentData = apArg1->spSegmentData;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (BSGeometrySegmentData*)value6;
+            value7 = (BSGeometrySegmentData*)segmentData;
         }
         apArg1->spSegmentData = (BSGeometrySegmentData*)value5;
         if (value7 != 0)
@@ -196,7 +195,6 @@ void BSTriShape_RegisterStreamables();
 void BSSubIndexTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cd4e00  bsmain/BSSubIndexTriShape.cpp:162
@@ -262,7 +260,6 @@ void BSTriShape_IsEqual();
 void BSSubIndexTriShape_IsEqual(void)
 {
     BSTriShape_IsEqual();
-    return;
 }
 
 // @f4 0x141cd4e50  bsmain/BSSubIndexTriShape.cpp:128
@@ -519,10 +516,10 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigne
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, auiSubSegmentIndex, auiNumPrimitives);
         }
-        NiRefObject* result2 = (NiRefObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
-        if (result2 != 0)
+        NiRefObject* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
+        if (memory != 0)
         {
-            value7 = BSGeometrySegmentData_ctor(result2);
+            value7 = BSGeometrySegmentData_ctor(memory);
             if (value7 != 0)
             {
                 _InterlockedIncrement((long*)&value7->m_uiRefCount);
@@ -633,7 +630,7 @@ void BSSubIndexTriShape::SetCustomIndexBuffer(unsigned int aNewNumCustomIndices,
 	pCustomIndexBuffer = arNewCustomIndexBuffer;
 	unsigned __int64 indexBuffer = BSGraphics_Renderer_IncRef_IndexBuffer(BSGraphics_gRenderer, arNewCustomIndexBuffer);
 	unsigned __int64 v1 = indexBuffer;
-	uiNumCustomIndices = (unsigned int)aNewNumCustomIndices;
+	uiNumCustomIndices = aNewNumCustomIndices;
 }
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer
 
@@ -660,7 +657,6 @@ void BSSubIndexTriShape_CreateObject();
 void CreateNS_BSSubIndexTriShape_Create(void)
 {
     BSSubIndexTriShape_CreateObject();
-    return;
 }
 
 // @f4 0x141cd54e0  gamebryo/corelibs/nimain/NiObjectNET.h:107

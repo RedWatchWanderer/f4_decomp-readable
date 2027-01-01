@@ -7,6 +7,7 @@
 #include "types/NiFloatInterpController.h"
 #include "types/BSNiAlphaPropertyTestRefController.h"
 #include "NiRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428c6710  bsshader/BSNiAlphaPropertyTestRefController.cpp:21
 namespace ns_BSNiAlphaPropertyTestRefController_CreateClone {
@@ -60,7 +61,6 @@ void NiFloatInterpController_LoadBinary();
 void BSNiAlphaPropertyTestRefController_LoadBinary(void)
 {
     NiFloatInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x1428c6800  bsshader/BSNiAlphaPropertyTestRefController.cpp:42
@@ -80,7 +80,6 @@ void NiFloatInterpController_RegisterStreamables();
 void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c6820  bsshader/BSNiAlphaPropertyTestRefController.cpp:57
@@ -89,7 +88,6 @@ void NiFloatInterpController_SaveBinary();
 void BSNiAlphaPropertyTestRefController_SaveBinary(void)
 {
     NiFloatInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x1428c6830  bsshader/BSNiAlphaPropertyTestRefController.cpp:65
@@ -98,7 +96,6 @@ void NiFloatInterpController_IsEqual();
 void BSNiAlphaPropertyTestRefController_IsEqual(void)
 {
     NiFloatInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x1428c6840  bsshader/BSNiAlphaPropertyTestRefController.cpp:22
@@ -201,7 +198,6 @@ void BSNiAlphaPropertyTestRefController_CreateObject();
 void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
 {
     BSNiAlphaPropertyTestRefController_CreateObject();
-    return;
 }
 
 // @f4 0x1428c6a30  bsshader/BSNiAlphaPropertyTestRefController.h:33
@@ -265,18 +261,11 @@ void BSNiAlphaPropertyTestRefController_dtor(BSNiAlphaPropertyTestRefController*
 // @f4 0x1428c6a90
 namespace ns_BSNiAlphaPropertyTestRefController_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void NiTimeController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSNiAlphaPropertyTestRefController_scalar_deleting_dtor(void** self, uint32_t flags) {

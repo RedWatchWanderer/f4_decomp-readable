@@ -1,36 +1,15 @@
 #include "f4_common.h"
 #include <list>
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x14025cd00 (std::_List_alloc<...pair<double, double>...>::_Buynode0)
 // std::_List_alloc<0, _List_base_types<pair<double, double>>>::_Buynode0: allocates a list node through the engine's
 // operator new and links it to next/prev (or to itself for the head). The engine builds its STL without
 // exceptions, so the try/catch of the library source is not there.
 
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-}
-
 inline void* __cdecl operator new(size_t auiSize)
 {
-    return MemoryManager::GetSingleton().Allocate(auiSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 namespace std

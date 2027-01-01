@@ -106,7 +106,6 @@ void NiSingleInterpController_LinkObject();
 void NiPSysModifierCtlr_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c64880  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:149
@@ -115,7 +114,6 @@ void NiSingleInterpController_RegisterStreamables();
 void NiPSysModifierCtlr_RegisterStreamables(void)
 {
     NiSingleInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c64890  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:154
@@ -184,15 +182,15 @@ uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(NiPSysModifierCtlr_vftable);
     BSFixedString_dtor((self + 0x50));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value3 == 0) {
+    const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (oldInterpolator == 0) {
         return NiTimeController_dtor(self);
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(oldInterpolator + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return NiTimeController_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
     return NiTimeController_dtor(self);
 }
 }   // namespace ns_NiPSysModifierCtlr_dtor
@@ -702,11 +700,7 @@ struct NiInterpolator
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiPSysModifierCtlr_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 void* NiTimeController_dtor(void*);
 
@@ -716,20 +710,16 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int ap
     BSFixedString_dtor(&apArg1->m_kModifierName, apArg2);
     if (apArg1->m_spInterpolator != 0)
     {
-        NiInterpolator* value2 = apArg1->m_spInterpolator;
+        NiInterpolator* oldInterpolator = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldInterpolator->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

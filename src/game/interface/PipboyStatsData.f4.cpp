@@ -7,22 +7,14 @@
 #include "BSTEventSource.h"
 #include "shared/PipboyDataGroup.h"
 #include "types/PipboyThrottleManager.h"
+#include "MemoryManager.h"
 
 // @f4 0x140c40690  game/interface/PipboyStatsData.cpp:161
 namespace ns_PipboyStatsData_Populate {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* apManager, int32_t* apInitState);
-void* MemoryManager_Allocate(void* apManager, size_t auiSize, uint32_t auiAlignment, bool abAligned);
-
 // Allocates from the engine's memory manager.
 inline void* HeapAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 
@@ -254,25 +246,6 @@ void PipboyStatsData::Populate(bool abUpdateUI)
 
 // @f4 0x140c41220  game/interface/PipboyStatsData.cpp:358
 namespace ns_PipboyStatsData_CreateEntry {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 class ActorValueInfo;
 
 class ActorValueOwner {
@@ -296,7 +269,7 @@ extern PlayerCharacter* pPlayer;
 
 class PipboyValue {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     virtual ~PipboyValue();

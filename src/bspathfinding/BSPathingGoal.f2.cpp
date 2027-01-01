@@ -122,7 +122,7 @@ void BSPathingGoal_SetPointToFace(BSPathingGoal* self, uint64_t arPoint, float a
     *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = value191;
     const uint32_t value251 = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
     *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = value251;
-    if (!(afTolerance == value81)) {
+    if (afTolerance != value81) {
         self->fTargetAngleTolerance = afTolerance;
     }
 }

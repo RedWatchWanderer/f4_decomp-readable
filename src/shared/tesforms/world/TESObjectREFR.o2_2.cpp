@@ -90,6 +90,8 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/HavokBodySaveLoad.h"
+#include "BSTObjectArena.h"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -548,71 +550,7 @@ void BSTEventSource_Activation_Event::BSTEventSource_Activation_Event_dtor()
 }   // namespace ns_BSTEventSource_Activation_Event_dtor
 
 // @f4 0x1404269d0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_dtor {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Item {
-    uint8_t data[56];
-};
-
-struct Page {
-    Item cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        pHead = next;
-    }
-
-    ~BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32();
-};
-
-// Drains remaining 56-byte items and releases active and free-list pages.
-// src: reasoned name
-BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32::~BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32() {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        Page* next = pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-        pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140426b10  bscore/BSTScatterTable.h:1024
 template BSTDefaultScatterTable<unsigned short, bool>::TableBase::~BSTScatterTableBase();
@@ -1671,7 +1609,6 @@ void BGSInventoryList_InventoryWeightFunctor_operator_call();
 void CalcContainerWeight_operator_call(void)
 {
     BGSInventoryList_InventoryWeightFunctor_operator_call();
-    return;
 }
 }   // namespace ns_CalcContainerWeight_operator_call_TESObjectREFR
 
@@ -1710,13 +1647,11 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 
 int CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList(CollectUsedUniqueIDsVisitor* apThis, void* arExtra)
 {
-    unsigned int uiignore;
-    unsigned short usuniqueID;
     int tmp3;
     unsigned char tmp4;
     char tmp5;
-    uiignore = 0;
-    usuniqueID = 0;
+    unsigned int uiignore = 0;
+    unsigned short usuniqueID = 0;
     ExtraDataList_GetUniqueID(arExtra, &usuniqueID, &uiignore);
     if (usuniqueID != 0)
     {
@@ -2182,7 +2117,7 @@ uint32_t FindTextDataFunctor_operator_call_ExtraDataList(FindTextDataFunctor* ap
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&scratch, (apArg1->rExtraRef));
         handle = Handle(scratch);
     }
-    BSPointerHandle_TESObjectREFR* result = (BSPointerHandle_TESObjectREFR*)(ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp2));
+    BSPointerHandle_TESObjectREFR* result = ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp2);
     if (result->iBits == handle.m0)
     {
         void* __restrict data = ExtraDataList_GetTextData(arExtra);
@@ -2249,7 +2184,7 @@ BSContainer::ForEachResult GetKeywordItemCountFunctor::operator()(const BGSInven
     pCurrentForm = arItem.pObject;
     BGSInventoryItem::Stack* pStack = arItem.spStackData;
     for (;;) {
-        if (pStack && ((!bSkipUnowned || (pStack->uiFlags & 7))) && pStack->HasKeyword(pKeyword, pKeywordForm)) {
+        if (pStack && (!bSkipUnowned || (pStack->uiFlags & 7)) && pStack->HasKeyword(pKeyword, pKeywordForm)) {
             uiCount += pStack->uiCount;
             if (pFormsSeen)
                 AddUnique(*pFormsSeen, pCurrentForm);
@@ -2459,10 +2394,8 @@ unsigned char ExtraDataList_HasQuestObjectAlias(void*);
 int HasQuestObjectFunctor_operator_call_BGSInventoryItem(HasQuestObjectFunctor* apThis, BGSInventoryItem* arItem)
 {
     unsigned int result = 0;
-    void* value;
-    Object2* cur;
-    value = arItem->spStackData;
-    cur = (Object2*)value;
+    void* value = arItem->spStackData;
+    Object2* cur = (Object2*)value;
     int value3;
     do
     {
@@ -2490,7 +2423,7 @@ uint64_t ExtraDataList_HasQuestObjectAlias(uint64_t);
 uint32_t HasQuestObjectFunctor_operator_call_ExtraDataList(HasQuestObjectFunctor* arg1, uint64_t arExtra)
 {
     const uint64_t callResult1 = ExtraDataList_HasQuestObjectAlias(arExtra);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         arg1->bFound = true;
         return BSContainer::Stop;
     }
@@ -2690,8 +2623,6 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     StackObj60 tmp4;
     int tmp5;
     BGSObjectInstanceT_TESObjectARMO armor;
-    void* result;
-    void* result2;
     int value3;
     void* result3;
     int value5;
@@ -2703,9 +2634,8 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     void* result8;
     void* result9;
     TBO_InstanceData* value11;
-    TBO_InstanceData* value12;
-    result = ExtraDataList_GetInstanceData(arStack->spExtra);
-    result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
+    void* result = ExtraDataList_GetInstanceData(arStack->spExtra);
+    void* result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
     if (apThis->eCurrentFormType != ARMO_ID)
     {
         if (apThis->eCurrentFormType != LIGH_ID)
@@ -2751,7 +2681,7 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
             result8 = value11->vf0(1);
         }
     }
-    value12 = currentObject.spInstanceData;
+    TBO_InstanceData* value12 = currentObject.spInstanceData;
     if (value12 != 0 && _InterlockedDecrement((long*)&value12->uiRefCount) == 0)
     {
         result9 = value12->vf0(1);
@@ -2800,7 +2730,7 @@ public:
         BSTArrayAllocatorFunctor<Allocator> functor(&allocator);
         uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(T));
         if (index != 0xFFFFFFFFu) {
-            T* items = allocator.isInline != 0 ? reinterpret_cast<T*>(allocator.inlineItems) : static_cast<T*>(allocator.data);
+            T* items = allocator.isInline != 0 ? allocator.inlineItems : static_cast<T*>(allocator.data);
             T* slot = items + index;
             if (slot != 0) {
                 *slot = arValue;
@@ -3719,8 +3649,8 @@ unsigned int BSTArray_Add_bhkNPCollisionObjectBase(Object* apThis, Arg1* amValue
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = (BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)&((BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	unsigned int v2 = (unsigned int)r0;
+	BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = &((BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->First = amValue->First;
@@ -3834,18 +3764,7 @@ uint32_t BSTArray_Add_BipedAnim(BipedAnimScrapArray* array, const BSTSmartPointe
 }   // namespace ns_BSTArray_Add_BipedAnim
 
 // @f4 0x1404297d0  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TESObjectREFR {
-void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TESObjectREFR(PointerBlockPool* pool, void* const* amValue)
-{
-    void** slot = BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *amValue;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TESObjectREFR
+template unsigned int BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Add(bhkNPCollisionObject*&&);
 
 // @f4 0x140429800  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Add {
@@ -4754,91 +4673,7 @@ void SharedDataArray::BSTArray_Clear_BipedAnim(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BipedAnim
 
 // @f4 0x14042a3c0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Clear {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* arena, void* page);
-
-// BSTObjectArena<T>::Clear  // src: modding community
-class BSTObjectArena {
-public:
-    struct Elem {
-        uint8_t data[56];
-    };
-
-    struct Page {
-        Elem cBuffer[32];
-        Page* pNext;
-    };
-
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Elem* pCurrAddPos;
-    Elem* pCurrHeadPos;
-    uint32_t Size;
-
-    void Clear(bool freePages);
-};
-
-void BSTObjectArena::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        ++pCurrHeadPos;
-        Page* h = pHead;
-        if (pCurrHeadPos >= h->cBuffer + 32) {
-            Page* nextPage = h->pNext;
-            if (h == pCurr) {
-                pCurrAddPos = nullptr;
-                pCurrHeadPos = nullptr;
-                ppTail = &pHead;
-                pCurr = nullptr;
-            } else {
-                pCurrHeadPos = nextPage->cBuffer;
-            }
-            if (abFreeMemory) {
-                BSTObjectArenaScrapAlloc_Deallocate(this, h);
-            } else {
-                h->pNext = pAvail;
-                pAvail = pHead;
-            }
-            pHead = nextPage;
-        }
-        --Size;
-    }
-
-    while (pHead != nullptr) {
-        Page* nextPage = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = nullptr;
-            pCurrHeadPos = nullptr;
-            ppTail = &pHead;
-            pCurr = nullptr;
-        } else {
-            pCurrHeadPos = nextPage->cBuffer;
-        }
-        if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
-        } else {
-            pHead->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = nextPage;
-    }
-
-    pCurr = nullptr;
-    pCurrAddPos = nullptr;
-    pCurrHeadPos = nullptr;
-    ppTail = &pHead;
-
-    if (abFreeMemory) {
-        while (pAvail != nullptr) {
-            Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x14042a510  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -5302,19 +5137,18 @@ extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint6
 uint64_t GetBestArmorFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t evaluateObject;
 
   if (*(char *)&((fields::GetBestArmorFunctor *)self)->bUseCannotWear != '\0') {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged(arItem, (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT(arItem, (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), arObject);
         return BSContainer::Stop;
       }
     }
   }
-  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), arItem, arObject);
   return evaluateObject;
 }
 }   // namespace ns_GetBestArmorFunctor_EvaluateObject
@@ -5329,19 +5163,18 @@ extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint6
 uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t evaluateObject;
 
   if (((fields::GetBestWeaponFunctor *)self)->eBipedObject != -1) {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged(arItem, (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT(arItem, (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), arObject);
         return BSContainer::Stop;
       }
     }
   }
-  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), arItem, arObject);
   return evaluateObject;
 }
 }   // namespace ns_GetBestWeaponFunctor_EvaluateObject
@@ -7354,7 +7187,7 @@ struct TargetStruct
 
 extern "C" bool GetBestAmmoFunctor_ItemQualifies(const GetBestAmmoFunctor* unused, TargetStruct** arObject)
 {
-    TargetStruct* target = (TargetStruct*)*arObject;
+    TargetStruct* target = *arObject;
     if (target != nullptr)
     {
         if (target->cFormType == 0x2c)
@@ -9005,47 +8838,7 @@ uint64_t NiTPointerListBase_RemoveHead_BSPortal(NiTPointerListBase* object)
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSPortal
 
 // @f4 0x14042e320  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32 {
-struct Block {
-    uint64_t raw[0x700 / 8];
-    Block* next;
-};
-
-struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    Block* pHead;
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    uint64_t pCurrAddPos;
-    Block* pCurrHeadPos;
-
-    void BSTObjectArenaScrapAlloc_Deallocate(Block* blk);
-    void BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32(bool freeBlock);
-};
-
-// src: reasoned name (pop head block from queue and free or recycle)
-void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32::BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32(bool abFreeMemory) {
-    Block* blk = pHead;
-    Block* next = blk->next;
-    if (blk == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(blk);
-        pHead = next;
-        return;
-    }
-    blk->next = pAvail;
-    pAvail = pHead;
-    pHead = next;
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32
+template void BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14042e3a0  bscore/BSTScatterTable.h:1159
 namespace RefrAudioUtils { class RefrLoopingSoundEntry; }
@@ -9189,48 +8982,7 @@ void* NiTPointerListBase_RemoveTail_BSPortal(NiTPointerListBase* self)
 }   // namespace ns_NiTPointerListBase_RemoveTail_BSPortal
 
 // @f4 0x14042e540  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Reserve {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x700];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x700) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x708);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x38;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x14042e5d0  shared/ai/ActorValueOwner.h:54
 namespace ns_ActorValueOwner_RestoreActorValue {
@@ -9324,24 +9076,22 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void HandleDetail_AsKeyStorage_Set(uint8_t* self, uint8_t* aRhs)
 {
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
     int32_t interlockedDecrement;
     *(uint32_t*)(self) = *(uint32_t*)(aRhs);
-    t0 = *(uint64_t*)(aRhs + 0x8);
-    t1 = ((uint64_t*)(self + 0x8))[0];
-    if ((t0 != t1)) {
-        if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(aRhs + 0x8);
+    uint64_t t1 = ((uint64_t*)(self + 0x8))[0];
+    if (t0 != t1) {
+        if (t0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(uint8_t*)t0);
             v0 = t0;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x8) = v0;
-        if ((t1 != (uint64_t)0)) {
+        if (t1 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement((long*)(uint8_t*)t1);
-            if ((interlockedDecrement == 0)) {
-                if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+            if (interlockedDecrement == 0) {
+                if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t1, false);
@@ -10246,11 +9996,10 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, layout::BGSInventoryItem_Stack* arStack)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    ExtraDataList* value2 = arStack->spExtra.pPtr;
-    outputValue1 = value1;
-    ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
+    ExtraDataList* extra = arStack->spExtra.pPtr;
+    uint32_t    outputValue1 = value1;
+    ExtraDataList_SetOriginalReferenceHandle(extra, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_ClearOriginalReferenceFunctor_WriteDataImpl
 
@@ -10377,12 +10126,12 @@ struct BSTArray_CALCED_OBJECT_BSScrapArrayAllocator { char pad00[0x8]; void* pBu
 uint64_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end(BSTArray_CALCED_OBJECT_BSScrapArrayAllocator* arg1, uint64_t arg2)
 {
     const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x58) + value2);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x58) + buffer);
     return arg2;
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end
@@ -10424,12 +10173,12 @@ struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int 
 uint64_t BSTArray_end_BipedAnim(BSTArray* arg1, uint64_t arg2)
 {
     const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = value2 + (static_cast<uint64_t>(value1) * 8);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    *reinterpret_cast<uint64_t*>(arg2) = buffer + (static_cast<uint64_t>(value1) * 8);
     return arg2;
 }
 }   // namespace ns_BSTArray_end_BipedAnim

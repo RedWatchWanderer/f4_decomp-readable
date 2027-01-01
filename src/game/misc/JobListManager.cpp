@@ -85,7 +85,7 @@ int JobListManager_QNumJobListManagerThreads()
 {
     if ((S38_JobListManager & 1) == 0)
     {
-        S38_JobListManager = S38_JobListManager | 1;
+        S38_JobListManager |= 1;
         numJobsListManagerThreadsC = 6;
         return 6;
     }
@@ -176,13 +176,12 @@ extern void* imp_SetEvent;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_StartThreads()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
-    if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x68));
+    char* servingThread = BSTSingletonSDMBase_pinstanceS_JobListManager;
+    if (servingThread != 0) {
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((servingThread + 0x68));
         if (value2 == 0) {
-            *reinterpret_cast<uint32_t*>((value1 + 0x68)) = 1;
-            char* value3 = *reinterpret_cast<char**>((value1 + 0x58));
-            reinterpret_cast<void (*)(char*)>(imp_SetEvent)(value3);
+            *reinterpret_cast<uint32_t*>((servingThread + 0x68)) = 1;
+            reinterpret_cast<void (*)(char*)>(imp_SetEvent)(*reinterpret_cast<char**>((servingThread + 0x58)));
         }
         return;
     }
@@ -197,14 +196,13 @@ extern void* imp_WaitForSingleObjectEx;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_WaitForThreads(char* arg0, uint32_t arg1)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
-    if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x68));
+    char* servingThread = BSTSingletonSDMBase_pinstanceS_JobListManager;
+    if (servingThread != 0) {
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((servingThread + 0x68));
         if (value2 == 1) {
-            *reinterpret_cast<uint32_t*>((value1 + 0x68)) = 0;
-            char* value3 = *reinterpret_cast<char**>((value1 + 0x60));
-            uint32_t value4 = arg1 | 0xffffffff;
-            reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value3, value4, 0);
+            *reinterpret_cast<uint32_t*>((servingThread + 0x68)) = 0;
+            char* value3 = *reinterpret_cast<char**>((servingThread + 0x60));
+            reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value3, arg1 | 0xffffffff, 0);
         }
         return;
     }
@@ -227,20 +225,16 @@ extern uint32_t JobListManager_DynamicJobListIndex;
 void JobListManager_Reset()
 {
     const uint32_t value1 = JobListManager_ActorProcessJobListIndex;
-    const uint64_t value2 = JobListManager_pJobListA;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(value1) * 8));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value1) * 8));
     BSJobs_JobList_Reset(value3);
     const uint32_t value5 = JobListManager_ActorRagdollVelocityUpdateListIndex;
-    const uint64_t value6 = JobListManager_pJobListA;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + (static_cast<uint64_t>(value5) * 8));
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value5) * 8));
     BSJobs_JobList_Reset(value7);
     const uint32_t value9 = JobListManager_CellAttachJobListIndex;
-    const uint64_t value10 = JobListManager_pJobListA;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + (static_cast<uint64_t>(value9) * 8));
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value9) * 8));
     BSJobs_JobList_Reset(value11);
     const uint32_t value13 = JobListManager_DynamicJobListIndex;
-    const uint64_t value14 = JobListManager_pJobListA;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + (static_cast<uint64_t>(value13) * 8));
+    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value13) * 8));
     BSJobs_JobList_Reset(value15);
     CELLJobs_Clear(0);
     ProcessLists_ResetJobs();
@@ -416,7 +410,6 @@ void BreakableFXManager_Update();
 void JobListManager_BreakableFXManager(void*)
 {
     BreakableFXManager_Update();
-    return;
 }
 }   // namespace ns_JobListManager_BreakableFXManager
 
@@ -501,10 +494,9 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_AsyncCollisionQuery()
 {
-    char* value1 = pPlayer;
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xB8));
-    if (value2 != 0) {
-        char* result3 = TESObjectCELL_GetbhkWorld(value2);
+    char* parentCell = *reinterpret_cast<char**>((pPlayer + 0xB8));
+    if (parentCell != 0) {
+        char* result3 = TESObjectCELL_GetbhkWorld(parentCell);
         if (result3 != 0) {
             bhkCollisionQuery_Process(result3);
         }
@@ -675,7 +667,6 @@ void BGSDestructibleObjectForm_UpdateDestructibleObjects();
 void JobListManager_Destructible(void*)
 {
     BGSDestructibleObjectForm_UpdateDestructibleObjects();
-    return;
 }
 }   // namespace ns_JobListManager_Destructible
 
@@ -792,7 +783,6 @@ void hknpBSWorld_ProcessDeferredCommands();
 void JobListManager_RunDeferredHavokPhysicsCommands(void*)
 {
     hknpBSWorld_ProcessDeferredCommands();
-    return;
 }
 }   // namespace ns_JobListManager_RunDeferredHavokPhysicsCommands
 
@@ -860,8 +850,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_GameVM;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_VMRenderSafe(void*)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_GameVM;
-    GameVM_DispatchRenderSafeCalls(value1, 0.0f);
+    GameVM_DispatchRenderSafeCalls(BSTSingletonSDMBase_pinstanceS_GameVM, 0.0f);
 }
 }   // namespace ns_JobListManager_VMRenderSafe
 
@@ -1066,8 +1055,7 @@ extern char* appMain;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_WaitMainSceneRenderFunc(void*)
 {
-    char* value1 = appMain;
-    Main_OnIdle_AI(value1);
+    Main_OnIdle_AI(appMain);
     uint32_t value3 = 3 - 2;
     BSThreadStagesManager_WaitOnThreadStage(value3, 3);
 }
@@ -1096,10 +1084,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_ObstacleManager()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+    char* navMeshObstacleManager = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
     uint32_t value2 = etMemContextS;
     etMemContextS = 0x4B;
-    NavMeshObstacleManager_Update(value1);
+    NavMeshObstacleManager_Update(navMeshObstacleManager);
     etMemContextS = value2;
 }
 }   // namespace ns_JobListManager_ObstacleManager
@@ -1120,20 +1108,19 @@ extern char* appMain;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_PathUpdates(void*)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
-    DynamicNavmesh_Update(value1);
-    char* value3 = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+    DynamicNavmesh_Update(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
+    char* navMeshObstacleManager = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
     uint32_t value4 = etMemContextS;
     etMemContextS = 0x4B;
-    NavMeshObstacleManager_Update(value3);
-    char* value6 = JobListManager_pPostPhysicsUpdateJobList;
+    NavMeshObstacleManager_Update(navMeshObstacleManager);
+    char* postPhysicsUpdateJobList = JobListManager_pPostPhysicsUpdateJobList;
     char* value7 = appMain;
     etMemContextS = value4;
-    Main_OnIdle_UpdatePathingAndNavMesh(value7, value6);
+    Main_OnIdle_UpdatePathingAndNavMesh(value7, postPhysicsUpdateJobList);
     uint32_t value9 = etMemContextS;
-    char* value10 = BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
+    char* movementNavmeshBoundsManager = BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
     etMemContextS = 0x4C;
-    MovementNavmeshBoundsManager_Update(value10);
+    MovementNavmeshBoundsManager_Update(movementNavmeshBoundsManager);
     etMemContextS = value9;
 }
 }   // namespace ns_JobListManager_PathUpdates
@@ -1210,15 +1197,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void JobListManager_MemCleanup_Terrain(void*)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-    char* value2 = *reinterpret_cast<char**>(value1);
-    (*reinterpret_cast<void (***)(char*)>(value1))[2](value1);
-    char* value4 = BSTSingletonSDMBase_pinstanceS_BGSBttDB;
-    char* value5 = *reinterpret_cast<char**>(value4);
-    (*reinterpret_cast<void (***)(char*)>(value4))[2](value4);
-    char* value7 = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
-    char* value8 = *reinterpret_cast<char**>(value7);
-    (*reinterpret_cast<void (***)(char*)>(value7))[2](value7);
+    (*reinterpret_cast<void (***)(char*)>(BSTSingletonSDMBase_pinstanceS_BGSBtoDB))[2](BSTSingletonSDMBase_pinstanceS_BGSBtoDB);
+    (*reinterpret_cast<void (***)(char*)>(BSTSingletonSDMBase_pinstanceS_BGSBttDB))[2](BSTSingletonSDMBase_pinstanceS_BGSBttDB);
+    (*reinterpret_cast<void (***)(char*)>(BSTSingletonSDMBase_pinstanceS_BGSBtrDB))[2](BSTSingletonSDMBase_pinstanceS_BGSBtrDB);
 }
 
 // @f4 0x140cbdd20  game/misc/JobListManager.cpp:1144
@@ -1229,12 +1210,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void JobListManager_MemCleanup_VisData(void*)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
-    char* value2 = *reinterpret_cast<char**>(value1);
-    (*reinterpret_cast<void (***)(char*)>(value1))[2](value1);
-    char* value4 = BSTSingletonSDMBase_pinstanceS_BSVisDB;
-    char* value5 = *reinterpret_cast<char**>(value4);
-    (*reinterpret_cast<void (***)(char*)>(value4))[2](value4);
+    char* terrainVisibilityDataDB = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
+    (*reinterpret_cast<void (***)(char*)>(terrainVisibilityDataDB))[2](terrainVisibilityDataDB);
+    (*reinterpret_cast<void (***)(char*)>(BSTSingletonSDMBase_pinstanceS_BSVisDB))[2](BSTSingletonSDMBase_pinstanceS_BSVisDB);
 }
 }   // namespace ns_JobListManager_MemCleanup_VisData
 
@@ -1271,9 +1249,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_MemCleanup_Models(void*)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    if (value1 != 0) {
-        ModelLoader_ClearUnusedModels(value1, 0);
+    if (BSTSingletonSDMBase_pinstanceS_ModelLoader != 0) {
+        ModelLoader_ClearUnusedModels(BSTSingletonSDMBase_pinstanceS_ModelLoader, 0);
     }
 }
 }   // namespace ns_JobListManager_MemCleanup_Models
@@ -1346,7 +1323,6 @@ void DeferredDeleter_DeleteTempEffects();
 void JobListManager_MemCleanup_TempEffects(void*)
 {
     DeferredDeleter_DeleteTempEffects();
-    return;
 }
 }   // namespace ns_JobListManager_MemCleanup_TempEffects
 
@@ -1408,7 +1384,6 @@ void BSThreadStagesManager_SetThreadStage();
 void JobListManager_SetThreadStageJob(void)
 {
     BSThreadStagesManager_SetThreadStage();
-    return;
 }
 }   // namespace ns_JobListManager_SetThreadStageJob
 
@@ -1421,14 +1396,14 @@ extern uint64_t pPlayer;
 bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
     bool bplayerCloth;
-    if (!(apTransformSet == 0)) {
-        const uint32_t value121 = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
-        if (!(value121 == 0xffffffffu)) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
-            const uint64_t value351 = pPlayer;
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value231 + (static_cast<uint64_t>(value121) * 8));
+    if (apTransformSet != 0) {
+        const uint32_t rootIdx = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
+        if (rootIdx != 0xffffffffu) {
+            const uint64_t boneMapBuffer = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
+            const uint64_t player = pPlayer;
+            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(boneMapBuffer + (static_cast<uint64_t>(rootIdx) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);
-            bplayerCloth = value351 == callResult461;
+            bplayerCloth = player == callResult461;
         } else {
             bplayerCloth = static_cast<bool>(0);
         }
@@ -1664,11 +1639,10 @@ void JobListManager_lambda_051171c2_helper_func_cdecl(char* parameter0, uint32_t
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
-    char* value3 = JobListManager_pPostPhysicsUpdateJobList;
-    char* value4 = *reinterpret_cast<char**>((value3 + 0x8));
-    uint32_t value5 = arg1 | 0xffffffff;
-    reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
-    BSJobs_JobList_Wait(value3);
+    char* postPhysicsUpdateJobList = JobListManager_pPostPhysicsUpdateJobList;
+    char* value4 = *reinterpret_cast<char**>((postPhysicsUpdateJobList + 0x8));
+    reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, arg1 | 0xffffffff, 0);
+    BSJobs_JobList_Wait(postPhysicsUpdateJobList);
 }
 
 // @f4 0x140cbf1a0  game/misc/JobListManager.cpp:935
@@ -1714,7 +1688,6 @@ void TESObjectCELL_PerformQueuedChildAttaches();
 void JobListManager_lambda_7f910135_helper_func_cdecl(void)
 {
     TESObjectCELL_PerformQueuedChildAttaches();
-    return;
 }
 }   // namespace ns_JobListManager_lambda_7f910135_helper_func_cdecl
 
@@ -1825,7 +1798,6 @@ namespace ns_JobListManager_ManagerJL_ctor {
 // src: PC_PDB_2019 0x140cbf580
 // JobListManager::ManagerJL::ManagerJL (Game/Misc/JobListManager.cpp): a job list that signals its own "jobs done"
 // event flag, with no end function yet.
-
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* lpEventAttributes, int bManualReset,
                                                               int bInitialState, const char* lpName);
 
@@ -1834,7 +1806,6 @@ class BSEventFlag
 {
 public:
     BSEventFlag() { hEvent = CreateEventA(0, 0, 0, 0); }
-
     void* hEvent;
 };
 
@@ -1846,7 +1817,6 @@ namespace BSJobs
     public:
         JobList(const BSFixedString& arName, unsigned char aPriority, unsigned int aNumThreads, unsigned int auiMaxJobs,
                 unsigned int auiMaxSyncs, bool abStatic, BSEventFlag* apDoneFlag, bool abUnk);
-
         void* pImpl;   // 00
     };
 }
@@ -1861,7 +1831,6 @@ namespace JobListManager
     public:
         ManagerJL(const BSFixedString& arName, unsigned char aPrioritiy, unsigned int aNumThreads, unsigned int auiMaxJobs,
                   unsigned int auiMaxSyncs, bool abStatic);
-
         BSEventFlag JobsDone;        // 08
         const JOBFUNC* pEndFunc;     // 10
     };
@@ -1896,11 +1865,9 @@ void std_unique_ptr_dtor_JobListManager(std_unique_ptr_JobListManager_ManagerJL*
 {
     ManagerJL* value1 = self->_Myptr;
     if (value1 != 0) {
-        char* value2 = reinterpret_cast<char*>(value1->JobsDone.hEvent);
-        reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
+        reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(reinterpret_cast<char*>(value1->JobsDone.hEvent));
         BSJobs_JobList_dtor(reinterpret_cast<char*>(value1));
-        uint32_t value5 = MemoryManager_Instance_uiinitFence;
-        if (value5 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value1, 0);
@@ -1916,8 +1883,7 @@ extern void* imp_CloseHandle;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void JobListManager_ManagerJL_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
-    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
+    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((self + 0x8)));
     BSJobs_JobList_dtor(self);
 }
 }   // namespace ns_JobListManager_ManagerJL_dtor
@@ -1933,10 +1899,8 @@ extern void* imp_CloseHandle;
 void JobListManager_ServingThread_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = JobListManager_ServingThread_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
-    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
-    char* value3 = *reinterpret_cast<char**>((self + 0x58));
-    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value3);
+    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((self + 0x60)));
+    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((self + 0x58)));
     BSTSingletonSDMBase_pinstanceS_JobListManager = 0;
     BSThread_dtor(self);
 }
@@ -1963,11 +1927,10 @@ void JobListManager_lambda_051171c2_operator_call(char* self, uint32_t parameter
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
-    char* value3 = JobListManager_pPostPhysicsUpdateJobList;
-    char* value4 = *reinterpret_cast<char**>((value3 + 0x8));
-    uint32_t value5 = parameter0 | 0xffffffff;
-    reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
-    BSJobs_JobList_Wait(value3);
+    char* postPhysicsUpdateJobList = JobListManager_pPostPhysicsUpdateJobList;
+    char* value4 = *reinterpret_cast<char**>((postPhysicsUpdateJobList + 0x8));
+    reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, parameter0 | 0xffffffff, 0);
+    BSJobs_JobList_Wait(postPhysicsUpdateJobList);
 }
 }   // namespace ns_JobListManager_lambda_051171c2_operator_call
 
@@ -2125,11 +2088,9 @@ extern void* imp_CloseHandle;
 void std_default_delete_JobListManager_ManagerJL_operator_call(char* self, char* _Ptr)
 {
     if (_Ptr != 0) {
-        char* value1 = *reinterpret_cast<char**>((_Ptr + 0x8));
-        reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
+        reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((_Ptr + 0x8)));
         BSJobs_JobList_dtor(_Ptr);
-        uint32_t value4 = MemoryManager_Instance_uiinitFence;
-        if (value4 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
@@ -2139,10 +2100,6 @@ void std_default_delete_JobListManager_ManagerJL_operator_call(char* self, char*
 
 // @f4 0x140cbfac0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BSShaderData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryBase_dtor(void*, int);
 
 void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg2)
@@ -2150,11 +2107,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg
     BSResource_EntryBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2164,11 +2117,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg
 namespace ns_JobListManager_ManagerJL_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 extern "C" void BSJobs_JobList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* imp_CloseHandle;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct ManagerJL {
     void* pJob;
@@ -2180,10 +2129,7 @@ extern "C" ManagerJL* JobListManager_ManagerJL_scalar_deleting_dtor(ManagerJL* s
     CloseHandle(self->JobsDone);
     BSJobs_JobList_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2201,13 +2147,9 @@ struct ServingThread
     void* WorkDone; // +0x60
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char JobListManager_ServingThread_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
 void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, int apArg2)
@@ -2219,11 +2161,7 @@ void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, i
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2283,9 +2221,9 @@ void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
     BSResource_EntryBase_dtor((LocalOwnedObject*)apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)apEntry, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 
@@ -2459,13 +2397,9 @@ bool BSResource_EntryQueue_Pop_BSShaderData(BSResource_EntryQueue* queue, BSReso
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_BSShaderData;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool __fastcall BSMaterialDB_DBTraits_IsReleasable(void* entry, void* data);
 void __fastcall BSMaterialDB_DBTraits_Destroy(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 void __fastcall BSResource_EntryQueue_Push_BSShaderData(void* queue, void* entry);
 }
 
@@ -2547,10 +2481,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         BSMaterialDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_BSShaderData(&ReleaseQueue_Buckets[(auiStep - 1) & 0x1f], apEntry);
@@ -2708,8 +2639,7 @@ extern void* imp_WaitForSingleObjectEx;
 void JobListManager_ManagerJL_WaitOnEvent(char* self, uint32_t arg1)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x8));
-    uint32_t value2 = arg1 | 0xffffffff;
-    reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value1, value2, 0);
+    reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value1, arg1 | 0xffffffff, 0);
     BSJobs_JobList_Wait(self);
 }
 }   // namespace ns_JobListManager_ManagerJL_WaitOnEvent
@@ -2729,11 +2659,9 @@ void std_unique_ptr_Delete_JobListManager(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
-        reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
+        reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
         BSJobs_JobList_dtor(value1);
-        int value5 = MemoryManager_Instance_uiinitFence_address;
-        if (value5 != 2) {
+        if (MemoryManager_Instance_uiinitFence_address != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
         }
         MemoryManager_Instance_cbuffer_address.Deallocate(value1, false);
@@ -2757,11 +2685,9 @@ void std_unique_ptr_reset_JobListManager(char* self, char* _Ptr)
     char* value1 = *reinterpret_cast<char**>(self);
     if (_Ptr != value1) {
         if (value1 != 0) {
-            char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
-            reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
+            reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
             BSJobs_JobList_dtor(value1);
-            int value5 = MemoryManager_Instance_uiinitFence_address;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence_address != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
             }
             MemoryManager_Instance_cbuffer_address.Deallocate(value1, false);
@@ -3773,12 +3699,6 @@ void atexit_JobListManager_pJobListA()
 namespace ns_atexit_JobListManager_pPlayerClothJobList {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // Stand-in for the singleton's class; its destructor is BSJobs_JobList_dtor.
 class Worker_BSJobs_JobList_dtor
 {
@@ -3787,9 +3707,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* pad00;

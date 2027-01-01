@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include "shared/NiQuaternion.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c4f770  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:20
 namespace ns_NiLinRotKey_RegisterLoader {
@@ -101,26 +102,17 @@ void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 }   // namespace ns_NiLinRotKey_Copy
 
 // @f4 0x141c4fb20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:57
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiLinRotKey_DeleteArray(void* apArg1)
 {
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
 }
 
@@ -142,7 +134,6 @@ void NiRotKey_FillDerivedVals();
 void NiLinRotKey_FillDerivedVals(void)
 {
     NiRotKey_FillDerivedVals();
-    return;
 }
 }   // namespace ns_NiLinRotKey_FillDerivedVals
 
@@ -174,32 +165,19 @@ void* NiLinRotKeyautoloader_ctor(void* apArg1)
 
 // @f4 0x141c4fe50
 namespace ns_NiLinRotKey_vector_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* NiLinRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 2) != 0)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -213,7 +191,6 @@ void NiRotKey_Equal();
 void NiLinRotKey_Equal(void)
 {
     NiRotKey_Equal();
-    return;
 }
 }   // namespace ns_NiLinRotKey_Equal
 

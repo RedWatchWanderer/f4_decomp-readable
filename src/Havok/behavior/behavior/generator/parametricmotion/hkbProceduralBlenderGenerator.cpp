@@ -343,16 +343,14 @@ struct hkbProceduralBlenderGenerator {
 
 void hkbProceduralBlenderGenerator_precompute(int64_t *self,uint64_t context)
 {
-  char value1;
   uint8_t buffer8 [8];
 
   hkStringPtr_ctor((uint64_t)(buffer8));
-  value1 = (char)(reinterpret_cast<hkbProceduralBlenderGenerator*>(self)->isValid((uint64_t)(0), (uint64_t)(buffer8)));
+  char value1 = (char)(reinterpret_cast<hkbProceduralBlenderGenerator*>(self)->isValid((uint64_t)(0), (uint64_t)(buffer8)));
   if (value1 != '\0') {
-    hkbProceduralBlenderGenerator_createBlender((uint64_t)(self), (uint64_t)(context));
+    hkbProceduralBlenderGenerator_createBlender((uint64_t)(self), context);
   }
   hkStringPtr_dtor((uint64_t)(buffer8));
-  return;
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_precompute
 
@@ -528,7 +526,6 @@ void hkbProceduralBlenderGenerator_updateWeights();
 void hkbProceduralBlenderGenerator_preUpdate(void)
 {
     hkbProceduralBlenderGenerator_updateWeights();
-    return;
 }
 
 // @f4 0x141a66790  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:143
@@ -537,7 +534,6 @@ void hkbProceduralBlenderGenerator_destroyBlender();
 void hkbProceduralBlenderGenerator_cleanup(void)
 {
     hkbProceduralBlenderGenerator_destroyBlender();
-    return;
 }
 
 // @f4 0x141a667a0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:148

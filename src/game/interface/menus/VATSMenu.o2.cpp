@@ -9,6 +9,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "Setting.h"
+#include "MemoryManager.h"
 
 // @f4 0x142a8c5b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu {
@@ -503,12 +504,8 @@ struct Object3
 
 
 extern Object* VATSMenuPrivate_PotentialTargets;
-extern int MemoryManager_Instance_uiinitFence;
 extern int VATSMenuPrivate_PotentialTargets_iSize;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* VatsEffectTarget_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
@@ -534,16 +531,12 @@ void atexit_VATSMenuPrivate_PotentialTargets()
                     if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
                     {
                         VatsEffectTarget_dtor(value4);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value4, 0);
+                        MemoryManager::Instance().Deallocate(value4, false);
                     }
                     value8 = value4;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x20);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }

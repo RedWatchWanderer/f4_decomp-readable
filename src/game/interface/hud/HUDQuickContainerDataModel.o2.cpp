@@ -29,6 +29,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140aa08d0  game/interface/InventoryUserUIInterface.h:74
 namespace ns_InventoryUserUIInterfaceEntry_AddStackID {
@@ -854,7 +855,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_128_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_128_Deallocate
 
@@ -1113,11 +1113,6 @@ void BSTArray<StackEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStart
 
 // @f4 0x140aa1be0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MultiActivateManager {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct Cls {
     uint32_t flags;
     uint32_t unk04;
@@ -1153,10 +1148,7 @@ extern "C" void BSTArray_DestructItems_MultiActivateManager(Cls* self, uint32_t 
         }
         void* ptr = elem->unk00;
         if (ptr != nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
             elem->unk00 = nullptr;
         }
         elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x20);
@@ -3650,7 +3642,7 @@ void* UserEvents_QQCOpenTransferMenu()
 {
     if ((UserEvents_QQCOpenTransferMenu_local_static_guard & 1) == 0)
     {
-        UserEvents_QQCOpenTransferMenu_local_static_guard = UserEvents_QQCOpenTransferMenu_local_static_guard | 1;
+        UserEvents_QQCOpenTransferMenu_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr, "QCOpenTransferMenu");
         atexit_atonexit(atexit_UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr);
     }
@@ -3670,7 +3662,7 @@ void* UserEvents_QQCTakeItem()
 {
     if ((UserEvents_QQCTakeItem_local_static_guard & 1) == 0)
     {
-        UserEvents_QQCTakeItem_local_static_guard = UserEvents_QQCTakeItem_local_static_guard | 1;
+        UserEvents_QQCTakeItem_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQCTakeItem_QCTakeItemStr, "QCTakeItem");
         atexit_atonexit(atexit_UserEvents_QQCTakeItem_QCTakeItemStr);
     }
@@ -3690,7 +3682,7 @@ void* UserEvents_QQuickContainerDown()
 {
     if ((UserEvents_QQuickContainerDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerDown_local_static_guard = UserEvents_QQuickContainerDown_local_static_guard | 1;
+        UserEvents_QQuickContainerDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerDown_QuickContainerDownStr, "QuickContainerDown");
         atexit_atonexit(atexit_UserEvents_QQuickContainerDown_QuickContainerDownStr);
     }
@@ -3710,7 +3702,7 @@ void* UserEvents_QQuickContainerPerk()
 {
     if ((UserEvents_QQuickContainerPerk_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerPerk_local_static_guard = UserEvents_QQuickContainerPerk_local_static_guard | 1;
+        UserEvents_QQuickContainerPerk_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerPerk_QuickContainerPerkStr, "QuickContainerPerk");
         atexit_atonexit(atexit_UserEvents_QQuickContainerPerk_QuickContainerPerkStr);
     }
@@ -3730,7 +3722,7 @@ void* UserEvents_QQuickContainerUp()
 {
     if ((UserEvents_QQuickContainerUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerUp_local_static_guard = UserEvents_QQuickContainerUp_local_static_guard | 1;
+        UserEvents_QQuickContainerUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerUp_QuickContainerUpStr, "QuickContainerUp");
         atexit_atonexit(atexit_UserEvents_QQuickContainerUp_QuickContainerUpStr);
     }

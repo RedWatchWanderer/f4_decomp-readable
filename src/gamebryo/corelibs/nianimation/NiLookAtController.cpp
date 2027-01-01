@@ -510,7 +510,6 @@ void NiLookAtController_CreateObject();
 void CreateNS_NiLookAtController_Create(void)
 {
     NiLookAtController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3dd40  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -601,8 +600,8 @@ uint64_t * NiLookAtController_ctor(uint64_t *self)
   *self = (uint64_t)NiLookAtController_vftable;
   *(uint16_t *)(self + 9) = 0;
   self[10] = 0;
-  *(uint16_t *)(self + 9) = *(uint16_t *)(self + 9) & 0xfff8;
-  *(uint16_t *)(self + 2) = *(uint16_t *)(self + 2) & 0xffbf;
+  *(uint16_t *)(self + 9) &= 0xfff8;
+  *(uint16_t *)(self + 2) &= 0xffbf;
   return self;
 }
 

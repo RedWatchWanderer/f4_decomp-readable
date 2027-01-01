@@ -136,7 +136,6 @@ void hkMemoryAllocator_dtor();
 void hkMallocAllocator_dtor(void)
 {
     hkMemoryAllocator_dtor();
-    return;
 }
 
 // @f4 0x1417fb1c0

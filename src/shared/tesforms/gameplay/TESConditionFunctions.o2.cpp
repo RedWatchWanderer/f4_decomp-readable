@@ -584,14 +584,14 @@ bool Cond_1(unsigned int v1011, unsigned int v1012)
 
 static __forceinline void Help_1(__int64& v1009, __int64& a0, unsigned int& v1011)
 {
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1011 = (unsigned int)((int)(-1));
+    v1009 = *(__int64*)((char*)(a0) + 8);
+    v1011 = (unsigned int)(-1);
 }
 
 static __forceinline void Help_2(unsigned int& v1011, __int64& v1006, __int64& v1015, __int64& v1013, unsigned int& v1014)
 {
-    v1011 = (unsigned int)(((__int64)*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011);
-    v1014 = (unsigned int)(v1014 + (unsigned int)1);
+    v1011 = (*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011;
+    v1014 = v1014 + (unsigned int)1;
 }
 
 static __forceinline int Body(__int64 a0, __int64 a1)
@@ -609,36 +609,36 @@ static __forceinline int Body(__int64 a0, __int64 a1)
     __int64 v1013;
     __int64 v1015;
     unsigned int v1021;
-    v1004 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
-    auto t1 = *(__int64*)((char*)((__int64)(a1)) + 8);
-    v1005 = (__int64)(t1);
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(a1))));
-    *(__int64*)((char*)(v1004)) = (__int64)(v1005);
+    v1004 = *(__int64*)((unsigned char*)(a0));
+    auto t1 = *(__int64*)((char*)(a1) + 8);
+    v1005 = t1;
+    v1006 = (unsigned int)(*(int*)((char*)(a1)));
+    *(__int64*)((char*)(v1004)) = v1005;
     {
-      v1007 = (__int64)((*(__int64*)((char*)(v1004) + 8)));
+      v1007 = (*(__int64*)((char*)(v1004) + 8));
     }
-    v1008 = (unsigned int)((int)1);
+    v1008 = (unsigned int)(1);
     if (v1007 != (__int64)0) {
-        v1006 = (unsigned int)(((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006));
+        v1006 = ((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006);
         *(int*)((char*)(v1007) + 32) = (int)((unsigned int)(v1006));
     }
-    v1010 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
+    v1010 = *(__int64*)((unsigned char*)(a0));
     Help_1(v1009, a0, v1011);
     v1012 = (unsigned int)(*(int*)((char*)(v1009) + 24));
-    v1013 = (__int64)(*(__int64*)((char*)(v1010)));
-    v1014 = (unsigned int)((unsigned int)0);
+    v1013 = *(__int64*)((char*)(v1010));
+    v1014 = (unsigned int)0;
     if (v1012 != (unsigned int)0) {
-        v1006 = (unsigned int)(v1014);
+        v1006 = v1014;
         LocalL:;
         if (v1011 == (unsigned int)(-1)) {
-            v1015 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+            v1015 = *(__int64*)((char*)(v1009) + 8);
             Help_2(v1011, v1006, v1015, v1013, v1014);
-            v1006 = (__int64)(v1006 + (__int64)8);
+            v1006 = v1006 + (__int64)8;
             if (v1014 < v1012) goto LocalL;
         }
     }
     if (Cond_1(v1011, v1012)) {
-        v1021 = (int)BGSInventoryItem_SumStackCounts((__int64)(v1010), (int)((int)(v1011)), (unsigned int)((int)(v1014)), (__int64)(v1006));
+        v1021 = BGSInventoryItem_SumStackCounts(v1010, (int)(v1011), (unsigned int)((int)(v1014)), v1006);
         *(int*)((char*)(v1009) + 32) += (int)(v1021);
     }
     return (int)v1008;
@@ -647,7 +647,7 @@ static __forceinline int Body(__int64 a0, __int64 a1)
 int TESConditionFunctions_lambda_e89c6a3b_operator_call(__int64 self, __int64 apContObj)
 {
     int ret_p2;
-    if ((__int64)(apContObj) != (__int64)0) {
+    if (apContObj != (__int64)0) {
         ret_p2 = Body(self, apContObj);
     } else {
         ret_p2 = 1;
@@ -744,7 +744,7 @@ int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_
             break;
         void** entries;
         if (object->unknown000 & 0x80000000)
-            entries = (void**)&object->data;
+            entries = &object->data;
         else
             entries = (void**)object->data;
         if (entries[startIndex] == target->value)
@@ -840,26 +840,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_d6a1dcb5(void* arFunctor)
 
 // @f4 0x1404dc2e0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_GetItemCountFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1744,7 +1725,7 @@ FindStatByCRC* MiscStatManager_FindStatByCRC_ctor(FindStatByCRC* apThis, unsigne
 {
 	apThis->pVtable = MiscStatManager_FindStatByCRC_vftable;
 	BSFixedString_ctor(&apThis->strResult);
-	apThis->uiTargetCRC = (unsigned int)auiTargetCRC;
+	apThis->uiTargetCRC = auiTargetCRC;
 	return apThis;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_ctor
@@ -1895,22 +1876,6 @@ template class BSTArray<EquippedItem, BSScrapArrayAllocator>;
 
 // @f4 0x1404dd260  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct Resource;
 
 int32_t BSScript_Object_DecRef(Resource* resource);
@@ -1922,7 +1887,7 @@ void BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor(Resou
     Resource* resource = *holder;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
-        MemoryManager_Deallocate(GetMemoryManager(), resource, false);
+        MemoryManager::Instance().Deallocate(resource, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor
@@ -2081,18 +2046,11 @@ void GetItemCountFunctor::GetItemCountFunctor_dtor()
 
 // @f4 0x1404dd4d0  bsscript/BSScriptObject.h:60
 namespace ns_BSScript_Object_operator_delete {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
 void BSScript_Object_operator_delete(void* apMem)
 {
     if (apMem == NULL)
         return;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
 }
 }   // namespace ns_BSScript_Object_operator_delete
 
@@ -2137,7 +2095,6 @@ struct Object;
 
 class TESForm
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2200,7 +2157,7 @@ unsigned char TESObjectREFR_WearingObject(unsigned __int64, TESForm*, unsigned i
 unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm* apForm)
 {
 	unsigned char r0 = apForm->IsBoundObject();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->rRef, apForm, 0);
 	unsigned __int64 v0 = wearingObject;
@@ -2262,17 +2219,17 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
         }
         else {
             v4 = *(int64_t **)(a1 + 0x20);
-            home_8 = (uint8_t *)0x0;
+            home_8 = nullptr;
             v6 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(a1 + 0x10) + 0x10)))->QString()));
             v2 = (*(char (**)(int64_t *, uint64_t, char *, bool, uint8_t * *, uint8_t))(*v4 + 0xf8))(v4,hcurAlias,v6,true,&home_8,0);
             self = home_8;
-            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == (uint8_t *)0x0) ? 0 : v1);
-            if ((home_8 != (uint8_t *)0x0) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
+            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == nullptr) ? 0 : v1);
+            if ((home_8 != nullptr) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
                 BSScript_Object_dtor(self);
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
+                ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
             }
         }
     }
@@ -2386,13 +2343,7 @@ extern "C" uint32_t IsRefAtLocationFunctor_operator_call(Obj* self, TESForm* apF
 
 // @f4 0x1404dd9c0
 namespace ns_std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_Object {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_ForEachResult;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_Object(PolymorphicObject* object, uint32_t flags)
@@ -2401,12 +2352,7 @@ void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_Object(Polymo
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2415,13 +2361,7 @@ void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_Object(Polymo
 
 // @f4 0x1404dda10
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_f95be250 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_ForEachResult;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_f95be250(PolymorphicObject* object, uint32_t flags)
@@ -2430,12 +2370,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_f95be250(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2470,11 +2405,6 @@ struct TBO_InstanceData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
 {
     if (apArg1->spData_m_pObject != 0)
@@ -2496,11 +2426,7 @@ void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2535,11 +2461,7 @@ struct ObjectTypeInfo
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESObjectREFRDef_IAliasFunctor_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int apArg2)
@@ -2555,20 +2477,16 @@ void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int 
     BSFixedString_dtor(&apArg1->m18);
     if (apArg1->pScriptType != 0)
     {
-        ObjectTypeInfo* value4 = apArg1->pScriptType;
+        ObjectTypeInfo* scriptType = apArg1->pScriptType;
         if (_InterlockedDecrement((long*)&apArg1->pScriptType->uiRefCount) == 0)
         {
-            value4->vf0(1);
+            scriptType->vf0(1);
         }
     }
     apArg1->m0 = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2576,13 +2494,7 @@ void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int 
 
 // @f4 0x1404ddb90
 namespace ns_IVisitProcedures_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IVisitProcedures_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IVisitProcedures_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2591,12 +2503,7 @@ void* IVisitProcedures_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2605,10 +2512,6 @@ void* IVisitProcedures_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
 // @f4 0x1404ddbe0
 namespace ns_BSScript_Object_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Object_dtor(void*, int);
 
 void* BSScript_Object_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2618,11 +2521,7 @@ void* BSScript_Object_scalar_deleting_dtor(void* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+            MemoryManager::Instance().Deallocate(apArg1, false);
         }
     }
     return apArg1;
@@ -2747,9 +2646,8 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)
@@ -2770,7 +2668,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -2937,11 +2835,9 @@ uint64_t AIProcess_ForEachEquippedItem_lambda_82386431(uint64_t, uint64_t, uint6
 
 uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, BSScrapArray_EquippedItem* arEquippedItemArray)
 {
-    uint64_t outputValue1;
-    outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
     AIProcess_ForEachEquippedItem_lambda_82386431(self, aeFormType, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = arEquippedItemArray->iSize;
-    return value3;
+    return arEquippedItemArray->iSize;
 }
 }   // namespace ns_AIProcess_GetEquippedItems_uchar
 
@@ -2988,7 +2884,7 @@ struct IComplexType {
 
 static __forceinline bool Cond_1(unsigned int v1003)
 {
-    return v1003 > (unsigned int)6u;
+    return v1003 > 6u;
 }
 
 static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, unsigned int& v1014)
@@ -2999,20 +2895,20 @@ static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, u
 
 static __forceinline void Help_2(unsigned int& v1026, int v1008, unsigned int& v1027, unsigned int& v1028, int v1025)
 {
-    v1026 = (unsigned int)(((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1027 = (unsigned int)(v1026 & (int)10);
+    v1026 = ((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0;
+    v1027 = v1026 & 10;
     v1028 = (int)(v1027 + v1025);
 }
 
 static __forceinline bool Cond_2(unsigned int v1007)
 {
-    return v1007 > (unsigned int)6u;
+    return v1007 > 6u;
 }
 
 unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
 {
     unsigned int v1003;
-    __int64 v1004;
+    __int64 complexTypeInfo;
     __int64 pcomplexType;
     __int64 v1006;
     int v1008;
@@ -3025,48 +2921,48 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     unsigned int v1028;
     unsigned char t6;
     unsigned int v1029;
-    unsigned int v1002 = (int)(*(int*)((char*)((__int64)(self))));
+    unsigned int v1002 = *(int*)((char*)(self));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
-        v1003 = (unsigned int)(v1002 + (int)(-11));
+        v1003 = v1002 + -11;
         if (Cond_1(v1003)) {
-            v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-            t3 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
+            complexTypeInfo = *(__int64*)((char*)(self));
+            t3 = (unsigned char)((unsigned char)(complexTypeInfo) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
-                pcomplexType = (__int64)(v1004);
+                pcomplexType = complexTypeInfo;
                 goto LocalL;
             }
         }
-        v1004 = (*(__int64*)((char*)((__int64)(self))));
-        v1006 = (__int64)(v1004);
-        pcomplexType = (__int64)(v1006 & (__int64)(-2));
+        complexTypeInfo = (*(__int64*)((char*)(self)));
+        v1006 = complexTypeInfo;
+        pcomplexType = v1006 & (__int64)(-2);
         LocalL:;
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
+        v1007 = (unsigned int)(*(int*)((char*)(self)) + -11);
         if (Cond_2(v1007)) {
-            t6 = (unsigned char)((unsigned char)(v1004) & (bool)1u);
+            t6 = (unsigned char)((unsigned char)(complexTypeInfo) & (bool)1u);
             if (t6 == (unsigned char)0) {
-                v1008 = (unsigned int)((unsigned int)0);
+                v1008 = (unsigned int)0;
                 goto LCopy;
             }
         }
-        v1008 = (unsigned int)((int)1);
+        v1008 = (unsigned int)(1);
         LCopy:;
-        v1009 = (__int64)(*(__int64*)((char*)(pcomplexType)));
-        v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
+        v1009 = *(__int64*)((char*)(pcomplexType));
+        v1014 = ((IComplexType*)(pcomplexType))->s1(complexTypeInfo, (int)(v1002));
         {
             unsigned char& v1023_in1 = v1023;
             int& v1008_in1 = v1008;
             int& v1025_in1 = v1025;
             unsigned int& v1014_in1 = v1014;
             v1023_in1 = (unsigned char)(-(unsigned char)(v1008_in1));
-            v1025_in1 = (unsigned int)(v1014_in1);
+            v1025_in1 = v1014_in1;
             Help_2(v1026, v1008, v1027, v1028, v1025);
         }
         return ((int)(v1028));
     } else {
-        v1029 = (unsigned int)(v1002);
-        return (int)((int)(v1029));
+        v1029 = v1002;
+        return (int)(v1029);
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetRawType
@@ -3114,7 +3010,7 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
             uint64_t offset = 0;
             do
             {
-                if (((found) != -0x1))
+                if ((found) != -0x1)
                     break;
                 uint64_t* base;
                 if ((*(uint32_t*)((uint8_t*)self + 0x68) & 0x80000000u) != 0)
@@ -3125,13 +3021,11 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
                     found = (int32_t)index;
                 ++offset;
                 ++index;
-
             } while (index < count);
         }
         if (found != -1)
             { ret_p2 = 1; goto exit_p2;
     }
-
 }
     ret_p2 = 0;
     exit_p2:
@@ -4908,8 +4802,6 @@ void* ActorValue_QWORKSHOP_PLAYER_OWNED()
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Object_dtor(void*);
 uint32_t BSScript_Object_DecRef(void*);
 
@@ -4918,10 +4810,7 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* apPtr)
     if (apPtr != 0) {
         if (BSScript_Object_DecRef(apPtr) == 0) {
             BSScript_Object_dtor(apPtr);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apPtr, 0);
+            MemoryManager::Instance().Deallocate(apPtr, false);
         }
     }
 }
@@ -4935,7 +4824,6 @@ void PlayerCharacter_ResetLastPlayingTimeUpdate(layout::PlayerCharacter* self)
     }
     const uint64_t callResult1 = GetTickCount64();
     self->iLastPlayingTimeUpdate = callResult1;
-    return;
 }
 
 // @f4 0x1404dec20  game/ai/PlayerCharacter.h:957
@@ -4967,11 +4855,6 @@ namespace ns_std_Func_impl_Copy_lambda_f95be250 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_f95be250;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -4979,10 +4862,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -5026,11 +4906,6 @@ namespace ns_std_Func_impl_Delete_this_lambda_f95be250 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct BSTThreadScrapSTLAllocator
@@ -5041,9 +4916,7 @@ struct BSTThreadScrapSTLAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -5119,11 +4992,6 @@ namespace ns_std_Func_impl_Move_lambda_f95be250 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_f95be250;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -5131,10 +4999,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -5219,12 +5084,6 @@ void std_Func_class_Tidy_BSContainer_ForEachResult(std__Func_class* self)
 
 // @f4 0x1404deec0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_f95be250 {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-class ScrapHeap;
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 // src: thread scrap heap allocation with a 56-byte element stride and 8-byte alignment.
@@ -5232,30 +5091,19 @@ void* AllocateScrapRecords(void*, size_t aiCount, const void*)
 {
     const size_t recordSize = 56;
     const size_t uiallocSizeC = aiCount * recordSize;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_f95be250
 
 // @f4 0x1404def10  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_f95be250 {
-class MemoryManager;
-class ScrapHeap;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* allocation);
 
 // src: thread scrap heap lookup followed by deallocation through the returned heap.
 void FreeScrapRecords(void*, void* apPointer, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_f95be250

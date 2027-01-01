@@ -950,14 +950,14 @@ void BGSCharacterTint::Entries::LoadFromBuffer(const Template::Groups* apTemplat
         if (apTemplate) {
             Template::Entry* entry = FindTemplateEntry(apTemplate, usidLink);
             if (entry) {
-                Entry* tint = Entry::Create(*entry);
+                Entry* pentry = Entry::Create(*entry);
                 float fvalue = 0.0f;
                 uint32_t uicolor = 0;
                 Read(arStreamer, uicolor);
                 Read(arStreamer, fvalue);
-                fvalue *= real_42c80000; tint->ucAlpha = (uint8_t)(int64_t)fvalue;
-                if (tint->GetType() == 1) {
-                    tint->uiColor = uicolor;
+                fvalue *= real_42c80000; pentry->ucAlpha = (uint8_t)(int64_t)fvalue;
+                if (pentry->GetType() == 1) {
+                    pentry->uiColor = uicolor;
                 }
                 uint32_t capacity = allocator.capacity;
                 BSTArrayBase* arr = &base;
@@ -969,7 +969,7 @@ void BGSCharacterTint::Entries::LoadFromBuffer(const Template::Groups* apTemplat
                 if (index != 0xffffffff) {
                     Entry** slot = &static_cast<Entry**>(allocator.data)[index];
                     if (slot) {
-                        *slot = tint;
+                        *slot = pentry;
                     }
                 }
                 continue;
@@ -994,11 +994,6 @@ namespace ns_BGSCharacterTint_Entry_Clone {
 extern const unsigned char BGSCharacterTint_MaskEntry_vftable[]; // MaskEntry vftable
 extern const unsigned char BGSCharacterTint_PaletteEntry_vftable[]; // PaletteEntry vftable
 extern const unsigned char BGSCharacterTint_TextureSetEntry_vftable[]; // TextureSetEntry vftable
-extern unsigned char MemoryManager_Instance_cbuffer[];       // MemoryManager instance buffer
-extern unsigned MemoryManager_Instance_uiinitFence;              // instance init fence
-
-void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
-void* MemoryManager_Allocate(unsigned char* buffer, unsigned size, unsigned alignment, bool clear);
 
 // Layout and virtual order from BGSCharacterTint::Entry and its vtables. // src: PDB 1.10.155
 namespace Tint {
@@ -1040,10 +1035,8 @@ Tint::Entry* CloneCharacterTintEntry(Tint::Entry* arEntryToClone)
 
     switch (arEntryToClone->GetType()) {
     case Tint::EntryType::TextureSet: {
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         Tint::TextureSetEntry* entry = static_cast<Tint::TextureSetEntry*>(
-            MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Tint::TextureSetEntry), 0u, false));
+            MemoryManager::Instance().Allocate(sizeof(Tint::TextureSetEntry), 0u, false));
         if (entry != nullptr) {
             entry->usIDLink = arEntryToClone->usIDLink;
             reinterpret_cast<VTableHeader*>(entry)->vftable = BGSCharacterTint_TextureSetEntry_vftable;
@@ -1054,10 +1047,8 @@ Tint::Entry* CloneCharacterTintEntry(Tint::Entry* arEntryToClone)
         break;
     }
     case Tint::EntryType::Palette: {
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         Tint::PaletteEntry* entry = static_cast<Tint::PaletteEntry*>(
-            MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Tint::PaletteEntry), 0u, false));
+            MemoryManager::Instance().Allocate(sizeof(Tint::PaletteEntry), 0u, false));
         if (entry != nullptr) {
             unsigned short idLink = arEntryToClone->usIDLink;
             entry->pTemplate = nullptr;
@@ -1071,10 +1062,8 @@ Tint::Entry* CloneCharacterTintEntry(Tint::Entry* arEntryToClone)
         break;
     }
     case Tint::EntryType::Mask: {
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         Tint::MaskEntry* entry = static_cast<Tint::MaskEntry*>(
-            MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Tint::MaskEntry), 0u, false));
+            MemoryManager::Instance().Allocate(sizeof(Tint::MaskEntry), 0u, false));
         if (entry != nullptr) {
             entry->usIDLink = arEntryToClone->usIDLink;
             reinterpret_cast<VTableHeader*>(entry)->vftable = BGSCharacterTint_MaskEntry_vftable;
@@ -1133,7 +1122,6 @@ class Entry;
 
 class BGSCharacterTint_Entry
 {
-
 public:
 	virtual void V0();
 	virtual void GetIsIdentical();
@@ -1147,7 +1135,6 @@ public:
 
 class Entry
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1164,7 +1151,7 @@ void BGSCharacterTint_Entry_CopyData(Entry* apThis, BGSCharacterTint_Entry* arCo
 	arCopy->GetType();
 	apThis->GetType();
 	unsigned char u122 = arCopy->cTintingValue;
-	apThis->cTintingValue = (unsigned char)u122;
+	apThis->cTintingValue = u122;
 }
 }   // namespace ns_BGSCharacterTint_Entry_CopyData
 
@@ -3098,13 +3085,13 @@ BSContainer::ForEachResult SaveToBufferFunctor::operator()(Entry* apEntry)
         if (apEntry->GetType() == Type_Palette)
             arStreamer->Write(static_cast<PaletteEntry*>(apEntry)->uiTintingColor);
         else
-            arStreamer->Write((uint32_t)0xFFFFFFFF);
+            arStreamer->Write(0xFFFFFFFF);
         arStreamer->Write((float)apEntry->cTintingValue * 0.01f);
     }
     else
     {
         arStreamer->Write((uint16_t)0xFFFF);
-        arStreamer->Write((uint32_t)0xFFFFFFFF);
+        arStreamer->Write(0xFFFFFFFF);
         arStreamer->Write(3.402823466e38f);
     }
     return BSContainer::Continue;
@@ -3554,7 +3541,6 @@ void ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator(RecordArra
 
 // @f4 0x1402a8140  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_7848109b {
-
 class TESFile;
 
 // One entry of the color list: a form ID while loading, the resolved form afterwards.
@@ -3637,7 +3623,7 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
                 goto next;
         }
         if (*aFunctor->uiindex < aFunctor->__this->uiDefaultIndex)
-            aFunctor->__this->uiDefaultIndex = aFunctor->__this->uiDefaultIndex - 1;
+            --aFunctor->__this->uiDefaultIndex;
         failed = true;
 next:
         ++*aFunctor->uiindex;
@@ -3847,11 +3833,6 @@ uint32_t ItemArray::BSTArray_ForEach_BGSCharacterTint_Entry()
 
 // @f4 0x1402a8670  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_Template_Group {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
 public:
@@ -3890,9 +3871,7 @@ public:
 
     static void operator delete(void* p) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     RawArray items;   // 0x10
@@ -4881,11 +4860,10 @@ void __fastcall QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAll
         if (v5 != 0)
         {
             unsigned int v6 = ArrayPartitionRecursive_lambda_4ca0cd41(arArray, arFunctor, 0, v5);
-            unsigned int v7 = v6;
             if (v6 != 0)
                 ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, 0, v6 - 1);
-            if (v7 < arArray->iSize - 1)
-                ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, v7 + 1, v5);
+            if (v6 < arArray->iSize - 1)
+                ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, v6 + 1, v5);
         }
     }
 }
@@ -5085,8 +5063,8 @@ Mask* BGSCharacterTint_Template_Mask_ctor(Mask* apThis, unsigned int aeSlot, uns
 	BGSLocalizedString_ctor(&apThis->Name);
 	TESCondition_ctor(&apThis->ChargenConditions);
 	apThis->pVtable = BGSCharacterTint_Template_Mask_vftable;
-	apThis->eSlot = (unsigned int)aeSlot;
-	apThis->usUniqueID = (unsigned short)((unsigned short)ausID);
+	apThis->eSlot = aeSlot;
+	apThis->usUniqueID = ausID;
 	apThis->cFlags = 0;
 	BSFixedString_ctor(&apThis->cMaskTextureName);
 	apThis->eBlendOp = BGSCharacterTint::Op_Default;
@@ -5456,18 +5434,8 @@ BGSColorForm* TESForm_DefaultFormIDResolver_BGSColorForm_operator_call(Context* 
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry {
 struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry(BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* self, uint32_t flags) {
@@ -5481,13 +5449,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry(BSTScatte
 
 // @f4 0x1402aa230
 namespace ns_BGSCharacterTint_Entry_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSCharacterTint_Entry_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSCharacterTint_Entry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5496,12 +5458,7 @@ void* BGSCharacterTint_Entry_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5513,10 +5470,6 @@ namespace ns_BGSCharacterTint_Template_Entry_scalar_deleting_dtor {
 extern "C" void* BGSCharacterTint_Template_Entry_vftable;
 extern "C" void TESCondition_dtor(void* self);
 extern "C" void BSFixedStringCS_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Entry {
     void* vtable;
@@ -5531,10 +5484,7 @@ extern "C" Entry* BGSCharacterTint_Template_Entry_scalar_deleting_dtor(Entry* se
     TESCondition_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSFixedStringCS_dtor(reinterpret_cast<uint8_t*>(self) + 0x8);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5546,10 +5496,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSFixedStringCS_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint64_t unk00;
@@ -5571,10 +5517,7 @@ extern "C" Cls* BGSCharacterTint_Template_Group_scalar_deleting_dtor(Cls* self, 
     BSTArrayHeapAllocator_dtor(&self->allocator);
     BSFixedStringCS_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5585,11 +5528,7 @@ namespace ns_BGSCharacterTint_Template_Mask_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void TESCondition_dtor(void* self);
 extern "C" void BSFixedStringCS_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BGSCharacterTint_Template_Entry_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Mask {
     void* vtable;
@@ -5606,10 +5545,7 @@ extern "C" Mask* BGSCharacterTint_Template_Mask_scalar_deleting_dtor(Mask* self,
     TESCondition_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSFixedStringCS_dtor(reinterpret_cast<uint8_t*>(self) + 0x8);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5617,13 +5553,6 @@ extern "C" Mask* BGSCharacterTint_Template_Mask_scalar_deleting_dtor(Mask* self,
 
 // @f4 0x1402aa400
 namespace ns_BGSCharacterTint_MaskEntry_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 namespace BGSCharacterTint
 {
     class Entry
@@ -5639,9 +5568,7 @@ BGSCharacterTint::Entry* BGSCharacterTint::Entry::BGSCharacterTint_MaskEntry_sca
     this->Entry::~Entry();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5649,17 +5576,9 @@ BGSCharacterTint::Entry* BGSCharacterTint::Entry::BGSCharacterTint_MaskEntry_sca
 
 // @f4 0x1402aa450
 namespace ns_BGSCharacterTint_Template_Palette_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct TintTemplateEntry;
@@ -5676,13 +5595,7 @@ TintTemplateEntry* BGSCharacterTint_Template_Palette_scalar_deleting_dtor(TintTe
 
 // @f4 0x1402aa4b0
 namespace ns_BGSCharacterTint_PaletteEntry_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSCharacterTint_Entry_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSCharacterTint_PaletteEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5691,12 +5604,7 @@ void* BGSCharacterTint_PaletteEntry_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5721,12 +5629,8 @@ struct TextureSet
     void* cSmoothSpecTextureName; // +0x30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSCharacterTint_Template_Entry_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESCondition_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 
@@ -5740,11 +5644,7 @@ void* BGSCharacterTint_Template_TextureSet_scalar_deleting_dtor(TextureSet* apAr
     BSFixedStringCS_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5752,13 +5652,7 @@ void* BGSCharacterTint_Template_TextureSet_scalar_deleting_dtor(TextureSet* apAr
 
 // @f4 0x1402aa590
 namespace ns_BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSCharacterTint_Entry_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5767,12 +5661,7 @@ void* BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5881,22 +5770,20 @@ struct BSTArray_BGSCharacterTint_Template_Palette_ColorValue { void* pBuffer; };
 void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_BGSCharacterTint_Template_Palette_ColorValue* self, uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
-    uint64_t *v2;
 
-    v2 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
+    uint64_t *ploc = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
     if (aiCount != 0) {
         w_v1.v = (uint64_t)aiCount;
         do {
-            if (v2 != (uint64_t *)0x0) {
-                *v2 = 0;
-                v2[1] = 0;
-                *(uint16_t *)(v2 + 2) = 0;
+            if (ploc != nullptr) {
+                *ploc = 0;
+                ploc[1] = 0;
+                *(uint16_t *)(ploc + 2) = 0;
             }
-            v2 = v2 + 3;
-            w_v1.v = w_v1.v - 1;
+            ploc += 3;
+            --w_v1.v;
         } while (w_v1.v != 0);
     }
-    return;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint
 
@@ -6260,7 +6147,7 @@ public:
 
 Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {

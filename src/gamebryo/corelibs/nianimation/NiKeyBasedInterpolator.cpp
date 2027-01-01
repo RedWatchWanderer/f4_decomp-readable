@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c2c970  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:100
 void NiInterpolator_CopyMembers();
@@ -10,7 +11,6 @@ void NiInterpolator_CopyMembers();
 void NiKeyBasedInterpolator_CopyMembers(void)
 {
     NiInterpolator_CopyMembers();
-    return;
 }
 
 // @f4 0x141c2c980  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:109
@@ -19,7 +19,6 @@ void NiInterpolator_LoadBinary();
 void NiKeyBasedInterpolator_LoadBinary(void)
 {
     NiInterpolator_LoadBinary();
-    return;
 }
 
 // @f4 0x141c2c990  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:114
@@ -50,7 +49,6 @@ void NiInterpolator_RegisterStreamables();
 void NiKeyBasedInterpolator_RegisterStreamables(void)
 {
     NiInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c2c9b0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:124
@@ -59,7 +57,6 @@ void NiInterpolator_SaveBinary();
 void NiKeyBasedInterpolator_SaveBinary(void)
 {
     NiInterpolator_SaveBinary();
-    return;
 }
 
 // @f4 0x141c2c9c0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:129
@@ -68,7 +65,6 @@ void NiInterpolator_IsEqual();
 void NiKeyBasedInterpolator_IsEqual(void)
 {
     NiInterpolator_IsEqual();
-    return;
 }
 
 // @f4 0x141c2c9d0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:30
@@ -516,18 +512,9 @@ void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, 
 
 // @f4 0x141c2cef0
 namespace ns_NiKeyBasedInterpolator_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 inline void FreeAllocation(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 extern const void* NiKeyBasedInterpolator_vftable[];

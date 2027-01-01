@@ -188,19 +188,15 @@ void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writ
 // @f4 0x14175e650  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:250
 void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *self,int64_t allocator,int64_t blockStream)
 {
-  uint16_t value1;
-  uint16_t *value2;
-
-  value2 = *(uint16_t **)(*(int64_t *)(blockStream + 0x20) + -8 + (int64_t)*(int *)(blockStream + 0x28) * 8)
+  uint16_t *value2 = *(uint16_t **)(*(int64_t *)(blockStream + 0x20) - 8 + (int64_t)*(int *)(blockStream + 0x28) * 8)
   ;
   self[3] = allocator;
   *self = blockStream;
   *(uint32_t *)(self + 2) = (uint32_t)value2[1];
-  value1 = *value2;
+  uint16_t value1 = *value2;
   *(uint32_t *)((int64_t)self + 0x14) = (uint32_t)value1;
-  *(int *)(blockStream + 8) = *(int *)(blockStream + 8) - (uint32_t)value1;
+  *(int *)(blockStream + 8) -= (uint32_t)value1;
   self[1] = (int64_t)value2;
-  return;
 }
 
 // @f4 0x14175e690  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:287

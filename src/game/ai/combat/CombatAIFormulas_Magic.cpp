@@ -115,8 +115,8 @@ struct VTable {
 
 float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float apActor, MagicItem* apMagic)
 {
-    float start = CombatAIFormulas_CalcModifiedOffensiveMult();
-    float blended = LerpByFactor(start, fCombatCastConcentrationOffensiveMagicWaitTimeMax_uValue_str, fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str);
+    float fbaseMult = CombatAIFormulas_CalcModifiedOffensiveMult();
+    float blended = LerpByFactor(fbaseMult, fCombatCastConcentrationOffensiveMagicWaitTimeMax_uValue_str, fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str);
     float target = BSRandom_Float(fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str, blended);
     VTable* vtable = (VTable*)apMagic->vtable;
     float current = vtable->GetChargeTime(apMagic);
@@ -171,8 +171,7 @@ float CombatAIFormulas_CalcRestoreRestrictTime(char* apActorValue)
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
     char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
     if (value2 == apActorValue) {
-        float value3 = fCombatRestoreHealthRestrictTime_uValue_str;
-        return value3;
+        return fCombatRestoreHealthRestrictTime_uValue_str;
     }
     return 0.0f;
 }

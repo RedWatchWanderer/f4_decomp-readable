@@ -257,13 +257,9 @@ bool ActorMover_SetGoal_NiPoint3(void*, uint8_t*, void*, void*, float, void*);  
 
 bool ActorMover_SetGoal_TESObjectREFR(ActorMover* object, TESObjectREFR* apReference, float afTargetRadius, BSPathingAvoidNodeArray* apAvoidNodes)
 {
-    void* node;
-    bool flag;
-    void* item;
-
-    node = apReference->pParentCell;
-    item = TESObjectREFR_GetWorldSpace(apReference);
-    flag = ActorMover_SetGoal_NiPoint3(object, apReference->unknown0d0, node, item, afTargetRadius, apAvoidNodes);
+    void* node = apReference->pParentCell;
+    void* item = TESObjectREFR_GetWorldSpace(apReference);
+    bool flag = ActorMover_SetGoal_NiPoint3(object, apReference->unknown0d0, node, item, afTargetRadius, apAvoidNodes);
     return flag;
 }
 }   // namespace ns_ActorMover_SetGoal_TESObjectREFR
@@ -550,7 +546,7 @@ void ActorMover::StopMoving(float afDecelerationMult)
                 float fDeceleration = Actor_GetNormalizedDeceleration(pActor) * afDecelerationMult;
                 float fAcceleration = Actor_GetNormalizedAcceleration(pActor);
                 pParameters->uiRefCount = 0;
-                pParameters->__vftable = (void**)&MovementParameters_vftable;
+                pParameters->__vftable = &MovementParameters_vftable;
                 pParameters->DefaultRotationSpeedMult = DefaultRotationSpeedMultS_ActorMover;
                 pParameters->fNormalizedAcceleration = fAcceleration;
                 pParameters->fNormalizedDeceleration = fDeceleration;
@@ -671,14 +667,14 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
     uint8_t *movementControllerNPC;
     int64_t *v3;
 
-    if (*(uint8_t **)(self + 8) != (uint8_t *)0x0) {
+    if (*(uint8_t **)(self + 8) != nullptr) {
         movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
         v1 = *(int64_t **)movementControllerNPC;
-        if (v1 != (int64_t *)0x0) {
+        if (v1 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v1 + 1));
             if (v1 > 0) {
                 v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(IMovementSetState_TypeString);
-                if (v3 != (int64_t *)0x0) {
+                if (v3 != nullptr) {
                     struct { uint32_t f0; float f1; float f2; float f3; float f4; float f5; float f6; } ft;
                     ft.f1 = *(float *)a1;
                     ft.f2 = *(float *)(a1 + 4);
@@ -696,7 +692,6 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
             }
         }
     }
-    return;
 }
 }   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3_2
 
@@ -717,30 +712,27 @@ uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 bool ActorMover::HasLookAtTarget() const
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
-    uint8_t *movementControllerNPC;
     int64_t *v3;
     int *v4;
-    bool v5;
 
-    v5 = false;
-    movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
-    v1 = *(int64_t **)movementControllerNPC;
-    if (v1 != (int64_t *)0x0) {
+    bool result = false;
+    uint8_t *movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
+    int64_t *v1 = *(int64_t **)movementControllerNPC;
+    if (v1 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {
-            v3 = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*v1 + 0x18)))(v1,&IMovementQueryState_TypeString);
-            if (v3 != (int64_t *)0x0) {
-                v4 = (int *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 8)))(v3);
-                v5 = *v4 != 0;
+            v3 = (int64_t *)(**(vfunc_t **)(*v1 + 0x18))(v1,&IMovementQueryState_TypeString);
+            if (v3 != nullptr) {
+                v4 = (int *)(**(vfunc_t **)(*v3 + 8))(v3);
+                result = *v4 != 0;
             }
             v3 = v1 + 1;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-                (*(vfunc_t *)(*(vfunc_t **)*v1))(v1,1);
+                (**(vfunc_t **)*v1)(v1,1);
             }
         }
     }
-    return v5;
+    return result;
 }
 }   // namespace ns_ActorMover_HasLookAtTarget
 
@@ -764,17 +756,15 @@ uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 void ActorMover::ClearLookAtTarget()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
-    uint8_t *movementControllerNPC;
     int64_t *v3;
 
-    movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
-    v1 = *(int64_t **)movementControllerNPC;
-    if (v1 != (int64_t *)0x0) {
+    uint8_t *movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
+    int64_t *v1 = *(int64_t **)movementControllerNPC;
+    if (v1 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {
             v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(IMovementSetState_TypeString);
-            if (v3 != (int64_t *)0x0) {
+            if (v3 != nullptr) {
                 struct { uint32_t f0; float f1; float f2; float f3; float f4; uint32_t f5; uint32_t f6; } none;
                 none.f0 = 0;
                 none.f5 = 0x7f7fffff;
@@ -787,13 +777,11 @@ void ActorMover::ClearLookAtTarget()
             }
             v3 = v1 + 1;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-
-                (*(vfunc_t *)(*(vfunc_t **)*v1))(v1,1);
+                (**(vfunc_t **)*v1)(v1,1);
                 return;
             }
         }
     }
-    return;
 }
 }   // namespace ns_ActorMover_ClearLookAtTarget
 
@@ -847,7 +835,6 @@ uint8_t ActorMover::DidPathingFail()
 {
     uint8_t bres = 0;
     BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(pActor);
-    MovementControllerNPC* value9 = result->pPtr;
     if (result->pPtr != 0)
     {
         MovementControllerNPC* value2 = result->pPtr;
@@ -1178,14 +1165,12 @@ BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
 
 unsigned char ActorMover::IsPathing()
 {
-    BSTSmartPointer_MovementControllerNPC* result;
-    MovementControllerNPC* value3;
     void* value2;
     IMovementQueryPathingState* pqueryPathingState;
-    unsigned char result3;
+    unsigned char isPathing;
     void* result4;
-    result = Actor_QMovementControllerNPC(pActor);
-    value3 = result->pPtr;
+    BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(pActor);
+    MovementControllerNPC* value3 = result->pPtr;
     if (result->pPtr != 0)
     {
         value2 = result->pPtr;
@@ -1200,8 +1185,8 @@ unsigned char ActorMover::IsPathing()
         {
             goto L_4c;
         }
-        result3 = pqueryPathingState->IsPathing();
-        if (result3 == 0)
+        isPathing = pqueryPathingState->IsPathing();
+        if (isPathing == 0)
         {
             goto L_4c;
         }
@@ -1400,7 +1385,6 @@ unsigned char ActorMover::ActorMover_IsPathValid()
 {
     unsigned char bres = 0;
     BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(this->pActor);
-    MovementControllerNPC* value9 = result->pPtr;
     if (result->pPtr != 0)
     {
         MovementControllerNPC* value2 = result->pPtr;
@@ -2406,9 +2390,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(Factory*
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementParameters;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_IMovementParameters()->manager;
@@ -2448,9 +2431,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed(Fac
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementParametersFixed;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_IMovementParameters()->manager;
@@ -2513,11 +2495,6 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_IMovementParameters()
 
 // @f4 0x140f23990
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementParameters {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParameters;
@@ -2566,10 +2543,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParameters, BSTSmartP
 {
     object->AutoRegisterCreator<MovementParameters, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2577,11 +2551,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParameters, BSTSmartP
 
 // @f4 0x140f239e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementParametersFixed {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParametersFixed;
@@ -2630,10 +2599,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParametersFixed, BSTS
 {
     object->AutoRegisterCreator<MovementParametersFixed, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2641,11 +2607,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParametersFixed, BSTS
 
 // @f4 0x140f23a30
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementParameters {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParameters;
@@ -2685,10 +2646,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters>, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2696,11 +2654,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
 
 // @f4 0x140f23a80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementParametersFixed {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParametersFixed;
@@ -2740,10 +2693,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters>, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2751,11 +2701,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
 
 // @f4 0x140f23ad0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_MovementParameters {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParameters;
@@ -2813,10 +2758,7 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
 {
     object->AutoRegisterSmartPtrDerivedPathingType<MovementParameters, IMovementParameters, 64>::~AutoRegisterSmartPtrDerivedPathingType();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2824,11 +2766,6 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
 
 // @f4 0x140f23b20
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_MovementParametersFixed {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParametersFixed;
@@ -2886,10 +2823,7 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
 {
     object->AutoRegisterSmartPtrDerivedPathingType<MovementParametersFixed, IMovementParameters, 64>::~AutoRegisterSmartPtrDerivedPathingType();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2897,11 +2831,6 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
 
 // @f4 0x140f23b70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementParameters {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParameters;
@@ -2930,10 +2859,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParameters, IMovementPa
 {
     object->BSTDerivedCreator<MovementParameters, IMovementParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2941,11 +2867,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParameters, IMovementPa
 
 // @f4 0x140f23bc0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementParametersFixed {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 class MovementParametersFixed;
@@ -2974,10 +2895,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParametersFixed, IMovem
 {
     object->BSTDerivedCreator<MovementParametersFixed, IMovementParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2992,10 +2910,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters(void** self, uint32_t flags) {
@@ -3008,11 +2923,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters(void** self,
 
 // @f4 0x140f23c60
 namespace ns_IBSTCreator_IMovementParameters_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementParameters;
 
 template <class TBase> struct IBSTCreator;
@@ -3030,10 +2940,7 @@ void* ScalarDeletingDestructor(IBSTCreator<IMovementParameters>* object, unsigne
 {
     object->IBSTCreator<IMovementParameters>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3041,11 +2948,6 @@ void* ScalarDeletingDestructor(IBSTCreator<IMovementParameters>* object, unsigne
 
 // @f4 0x140f23cb0
 namespace ns_ActorMover_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVActorMover@@)
 class ActorMover {
 public:
@@ -3060,10 +2962,7 @@ void* ActorMover::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ActorMover::~ActorMover();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3071,27 +2970,7 @@ void* ActorMover::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f23d30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -3142,21 +3021,16 @@ public:
 template <>
 IMovementParameters* BSTDerivedCreator<MovementParameters, IMovementParameters>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x30, 0, false);  // sizeof(MovementParameters)
+    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);  // sizeof(MovementParameters)
     return memory ? new (memory) MovementParameters : 0;
 }
 }   // namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Create
 
 // @f4 0x140f23dc0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Create {
-class MemoryManager;
 class MovementParametersFixed;
 class IMovementParameters;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern MovementParametersFixed* MovementParametersFixed_ctor(void* storage);
 
 template <class Derived, class Base>
@@ -3173,12 +3047,9 @@ public:
 MovementParametersFixed* BSTDerivedCreator<MovementParametersFixed, IMovementParameters>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x30;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return MovementParametersFixed_ctor(storage);
     }
@@ -3188,11 +3059,6 @@ MovementParametersFixed* BSTDerivedCreator<MovementParametersFixed, IMovementPar
 
 // @f4 0x140f23e20  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Destroy {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementParameters;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
@@ -3214,11 +3080,6 @@ void Destroy(BSTDerivedCreator<MovementParameters, IMovementParameters>* creator
 
 // @f4 0x140f23e40  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Destroy {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementParametersFixed;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
@@ -3274,9 +3135,9 @@ UintIBSTCreatorIMovementParametersEntry* UintIBSTCreatorIMovementParametersEntry
 {
     UintIBSTCreatorIMovementParametersEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

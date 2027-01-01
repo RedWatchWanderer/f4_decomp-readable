@@ -103,7 +103,6 @@ void NiPSysCollider_RegisterStreamables();
 void NiPSysSphericalCollider_RegisterStreamables(void)
 {
     NiPSysCollider_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c79ca0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:241
@@ -118,7 +117,7 @@ struct Cls {
 extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, NiStream* kStream)
 {
     NiPSysCollider_SaveBinary(self);
-    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkColliderObj));
+    kStream->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkColliderObj));
     layout::NiBinaryStream* rbx = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     void** vtbl2 = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, void*, uint32_t);
@@ -129,23 +128,6 @@ extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, NiStream* kStream)
 // @f4 0x141c79d80  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:215
 namespace ns_NiPSysSphericalCollider_CreateObject {
 extern __declspec(thread) int32_t etMemContextS;
-extern char     MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton() throw()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-	}
-	void* Allocate(uint64_t a_size, uint32_t a_alignment, bool a_aligned) throw();
-
-protected:
-	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
-};
 
 struct AllocContext
 {
@@ -169,7 +151,7 @@ struct NiPSysSphericalColliderFactory
 NiObject* NiPSysSphericalColliderFactory::CreateObject()
 {
 	AllocContext context(62);
-	void* mem = MemoryManager::GetSingleton().Allocate(0xE0, 0, false);
+	void* mem = MemoryManager::Instance().Allocate(0xE0, 0, false);
 	NiObject* result = mem ? reinterpret_cast<NiObject*>(InitializeSphericalCollider(static_cast<NiPSysSphericalCollider*>(mem), 1.0f, false, false, 0, 0, 1.0f)) : 0;
 	context.Restore();
 	return result;
@@ -651,7 +633,6 @@ void NiPSysSphericalCollider_CreateObject();
 void CreateNS_NiPSysSphericalCollider_Create(void)
 {
     NiPSysSphericalCollider_CreateObject();
-    return;
 }
 
 // @f4 0x141c7ac30
@@ -694,10 +675,6 @@ struct NiPSysCollider
 };
 
 class HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 extern const void* NiRefObject_vftable[];
 extern long NiRefObject_ms_uiObjects;
@@ -727,9 +704,7 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider_scalar
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

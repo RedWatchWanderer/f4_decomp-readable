@@ -385,12 +385,11 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
     Object2* sub = (Object2*)((uint8_t*)value + (__int64)geomSourceId * 24);
     hkcdPlanarGeometry_getAllPolygons(sub->m0, &srcPolyIds, geomRes);
     void* value4 = sub->m0;
-    void* value5;
-    value5 = sub->m0->m18;
-    if (value5 != (void*)(hkcdPlanarCsgOperand_getPlanesCollection(this)))
+    void* value5 = sub->m0->m18;
+    if (value5 != hkcdPlanarCsgOperand_getPlanesCollection(this))
     {
-        void* result3 = hkcdPlanarCsgOperand_getPlanesCollection(this);
-        hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(value5, result3, remapTable);
+        void* planesCollection = hkcdPlanarCsgOperand_getPlanesCollection(this);
+        hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(value5, planesCollection, remapTable);
         hkcdPlanarGeometry_appendGeometryPolygons(geomRes, sub->m0, remapTable->m_data, maxPlaneIdValue, &srcPolyIds, polyIds, (sub->m10 != 0), sub->m8);
     }
     else
@@ -1422,7 +1421,7 @@ public:
     }
     __forceinline ~hkLocalArray() throw()
     {
-        if (wasReallocated() != true)
+        if (!wasReallocated())
         {
             hkArray<T, hkContainerHeapAllocator>::clear();
         }

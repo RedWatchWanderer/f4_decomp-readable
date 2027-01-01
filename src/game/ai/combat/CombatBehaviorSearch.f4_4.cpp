@@ -36,7 +36,7 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
     out = static_cast<Actor *>(entry.object);
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-        (static_cast<unsigned>(out->m_uiRefCount) >> 11) != index) {
+        (out->m_uiRefCount >> 11) != index) {
       out = 0;
     }
   } else

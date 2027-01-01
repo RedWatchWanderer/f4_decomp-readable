@@ -285,9 +285,7 @@ extern void hkString_memMove(uint64_t, uint64_t, uint32_t);
 
 void hkParserBuffer_bufferCommit(int64_t self)
 {
-  int value1;
-
-  value1 = ((fields::hkParserBuffer *)self)->m_lexemeStart;
+  int value1 = ((fields::hkParserBuffer *)self)->m_lexemeStart;
   ((fields::hkParserBuffer *)self)->m_bufferStart = value1;
   if (0x400 < value1) {
     hkString_memMove((uint64_t)(*(int64_t *)&((fields::hkParserBuffer *)self)->m_buffer_m_data), (uint64_t)(*(int64_t *)&((fields::hkParserBuffer *)self)->m_buffer_m_data + (int64_t)value1), (uint32_t)(((fields::hkParserBuffer *)self)->m_buffer_m_size - value1));
@@ -296,10 +294,9 @@ void hkParserBuffer_bufferCommit(int64_t self)
     *(uint8_t *)((int64_t)value1 + *(int64_t *)&((fields::hkParserBuffer *)self)->m_buffer_m_data) = 0;
     value1 = ((fields::hkParserBuffer *)self)->m_bufferStart;
     *(uint32_t *)&((fields::hkParserBuffer *)self)->m_bufferStart = 0;
-    *(int64_t *)&((fields::hkParserBuffer *)self)->m_pos = *(int64_t *)&((fields::hkParserBuffer *)self)->m_pos - (int64_t)value1;
-    ((fields::hkParserBuffer *)self)->m_lexemeStart = ((fields::hkParserBuffer *)self)->m_lexemeStart - value1;
+    *(int64_t *)&((fields::hkParserBuffer *)self)->m_pos -= (int64_t)value1;
+    ((fields::hkParserBuffer *)self)->m_lexemeStart -= value1;
   }
-  return;
 }
 
 // @f4 0x141941d70  Havok/common/serialize/util/xml/hkParserBuffer.h:21

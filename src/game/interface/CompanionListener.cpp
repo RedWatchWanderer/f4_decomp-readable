@@ -32,6 +32,7 @@
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class CompanionMenuEnabled;
@@ -119,15 +120,11 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
 {
-    uint64_t v3;
-    uint8_t *v4;
     bool v5;
     char v6;
     COMMAND_TYPE ecommandType;
-    uint8_t *tESForm;
-    uint8_t *v9;
     uint8_t *v10;
-    uint8_t *v11;
+    uint8_t *instanceData;
     char *v12;
     bool home_18;
     uint64_t home_20;
@@ -136,30 +133,29 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     if (CompanionListener_CompanionModeActiveS == '\0') {
         return;
     }
-    spcompanion[0] = (uint8_t *)0x0;
+    spcompanion[0] = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&CompanionListener_CurrCompanion, (uint8_t *)spcompanion);
-    v4 = spcompanion[0];
-    tESForm = (uint8_t *)GetAsActor_TESForm(spcompanion[0]);
-    v3 = CompanionDisableMenuAllDO_SC_pForm;
-    v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer))->GetActorDoingPlayerCommand()));
-    if ((((tESForm != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
-        v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
-        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,v3,v11);
+    uint8_t *v4 = spcompanion[0];
+    uint8_t *tESForm = (uint8_t *)GetAsActor_TESForm(spcompanion[0]);
+    uint64_t form = CompanionDisableMenuAllDO_SC_pForm;
+    uint8_t *v9 = ((uint8_t *)(pPlayer->GetActorDoingPlayerCommand()));
+    if ((((tESForm != nullptr) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && ((v5 = pPlayer->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion))) {
+        instanceData = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
+        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,form,instanceData);
         home_18 = true;
         if (v6 == '\0') goto LAB;
     }
     home_18 = false;
 LAB:
-    BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent((uint8_t *)(self + 0x18),&home_18);
+    BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(self + 0x18,&home_18);
     if (self[0x20] != (uint8_t)0x0) {
-        ecommandType = ((((PlayerCharacter *)(pPlayer))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
+        ecommandType = (pPlayer->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4)));
         v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(ecommandType), (TESObjectREFR *)(v4))));
         *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;
     }
-    if (v4 != (uint8_t *)0x0) {
+    if (v4 != nullptr) {
         DecRefCount(v4 + 0x20);
     }
-    return;
 }
 }   // namespace ns_CompanionListener_UpdatePickRef
 
@@ -767,12 +763,6 @@ namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dto
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 
@@ -795,11 +785,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnab
     BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

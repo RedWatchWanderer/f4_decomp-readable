@@ -229,9 +229,9 @@ extern "C" float GamePlayFormulas_GetActorWalkSpeed();
 
 float GamePlayFormulas_GetActorFlyWalkSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorWalkSpeed();
+    float flySpeed = GamePlayFormulas_GetActorWalkSpeed();
     float factor = fMoveFlyWalkMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663dd0  shared/formulas/GamePlayFormulas.cpp:708
@@ -241,9 +241,9 @@ extern "C" float GamePlayFormulas_GetActorRunSpeed();
 
 float GamePlayFormulas_GetActorFlyRunSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorRunSpeed();
+    float flySpeed = GamePlayFormulas_GetActorRunSpeed();
     float factor = fMoveFlyRunMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663e00  shared/formulas/GamePlayFormulas.cpp:584
@@ -334,11 +334,11 @@ namespace GamePlayFormulas { float GetRepairedCondition(int, float, float, int*)
 float GamePlayFormulas::GetRepairedCondition(int aiRepairSkill, float afCondition1, float afCondition2, int* apiMinSkillNeeded)
 {
     float fSkill = (float)aiRepairSkill;
-    afCondition2 = afCondition2 * 0.1f;
-    afCondition1 = afCondition1 * 0.1f;
+    afCondition2 *= 0.1f;
+    afCondition1 *= 0.1f;
     float fskillFactor = (fRepairMax_uValue_str - fRepairMin_uValue_str) * fSkill * 0.01f;
     float lo = !(afCondition1 >= afCondition2) ? afCondition1 : afCondition2;
-    lo = lo * fRepairScavengeMult_uValue_str;
+    lo *= fRepairScavengeMult_uValue_str;
     float range = fRepairSkillMax_uValue_str - fRepairSkillBase_uValue_str;
     float fskillCap = range * fSkill * 0.01f + fRepairSkillBase_uValue_str;
     float fbestCondition = afCondition1 > afCondition2 ? afCondition1 : afCondition2;
@@ -475,11 +475,10 @@ void BGSEntryPoint_HandleEntryPoint(void* unused, void* object, float* outValue)
 
 float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
 {
-    float result;
     TESObjectREFR* target = 0;
     if (form.cFormType == ACHR_ID)
         target = &form;
-    result = fActorSwimBreathTime_uValue_str;
+    float result = fActorSwimBreathTime_uValue_str;
 
     if (target != 0)
         BGSEntryPoint_HandleEntryPoint(0, target, &result);
@@ -525,9 +524,9 @@ extern "C" float fLockMinChance_uValue_str;
 extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, int aiLockLevel)
 {
     float v = fLockSkillMult_uValue_str * afPlayerPerception;
-    v = v + fLockSkillBase_uValue_str;
-    v = v - static_cast<float>(aiLockLevel);
-    v = v * 0.01f;
+    v += fLockSkillBase_uValue_str;
+    v -= static_cast<float>(aiLockLevel);
+    v *= 0.01f;
     if (v >= fLockMaxChance_uValue_str) {
         v = fLockMaxChance_uValue_str;
     }
@@ -778,18 +777,18 @@ extern float fPartialPickVeryHard_uValue_str;  // fPartialPickVeryHard
 float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int auiLockLevel)
 {
     float v2 = fLockpickSkillPartialPickMult_uValue_str * afPlayerSkill;
-    float v4 = v2 + fLockpickSkillPartialPickBase_uValue_str;
+    float fpartialPickSkillFactor = v2 + fLockpickSkillPartialPickBase_uValue_str;
     float f = 0.0f;
     if (auiLockLevel != 0)
     {
         switch (auiLockLevel)
         {
         case 1:
-            return fPartialPickAverage_uValue_str * v4;
+            return fPartialPickAverage_uValue_str * fpartialPickSkillFactor;
         case 2:
-            return fPartialPickHard_uValue_str * v4;
+            return fPartialPickHard_uValue_str * fpartialPickSkillFactor;
         case 3:
-            return fPartialPickVeryHard_uValue_str * v4;
+            return fPartialPickVeryHard_uValue_str * fpartialPickSkillFactor;
         default:
             break;
         }
@@ -798,7 +797,7 @@ float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int aui
     {
         f = fPartialPickEasy_uValue_str;
     }
-    return f * v4;
+    return f * fpartialPickSkillFactor;
 }
 
 // @f4 0x140664f20  shared/formulas/GamePlayFormulas.cpp:1507

@@ -20,15 +20,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 // ---------------------------------------------------------------------------------------------------------------
 // Engine memory
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-
 static inline void* AllocateFromManager(size_t size, unsigned alignment, bool aligned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, alignment, aligned);
+    return MemoryManager::Instance().Allocate(size, alignment, aligned);
 }
 
 // ---------------------------------------------------------------------------------------------------------------

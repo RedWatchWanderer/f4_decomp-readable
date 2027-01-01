@@ -19,7 +19,6 @@ void hknpSolverIntegrator_subIntegrateBatch();
 void hknpSolverIntegrator_subIntegrate(void)
 {
     hknpSolverIntegrator_subIntegrateBatch();
-    return;
 }
 
 // @f4 0x1419996f0  Havok/physics/internal/dynamics/solver/integrator/hknpSolverIntegrator.cpp:87

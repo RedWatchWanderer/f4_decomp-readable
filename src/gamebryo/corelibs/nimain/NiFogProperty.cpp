@@ -123,7 +123,7 @@ void NiProperty_CopyMembers();
 void NiFogProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->m_uFlags = (unsigned short)u28;
+	pkDest->m_uFlags = u28;
 	pkDest->m_fDepth = u2c;
 	pkDest->m_kNearColor_r = u30;
 	pkDest->m_kNearColor_g = u34;
@@ -172,7 +172,6 @@ void NiProperty_LinkObject();
 void NiFogProperty_LinkObject(void)
 {
     NiProperty_LinkObject();
-    return;
 }
 
 // @f4 0x141bd1e70  gamebryo/corelibs/nimain/NiFogProperty.cpp:83
@@ -181,7 +180,6 @@ void NiProperty_RegisterStreamables();
 void NiFogProperty_RegisterStreamables(void)
 {
     NiProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd1e80  gamebryo/corelibs/nimain/NiFogProperty.cpp:88
@@ -197,25 +195,13 @@ void NiFogProperty_SaveBinary(uint64_t self, NiStream* kStream)
 }
 
 // @f4 0x141bd2030  gamebryo/corelibs/nimain/NiFogProperty.cpp:155
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
-
 
 NiRefObject* NiFogProperty_ctor(void* memory);
 extern NiPointer<NiRefObject> NiFogProperty_ms_spDefault;
 
 // Creates the singleton and stores it.
 void NiFogProperty_SDMInit() {
-    void* memory = GetMemoryManager()->Allocate(0x48, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);
     NiRefObject* object = memory ? NiFogProperty_ctor(memory) : 0;
     NiFogProperty_ms_spDefault = object;
 }
@@ -249,7 +235,6 @@ void NiFogProperty_CreateObject();
 void CreateNS_NiFogProperty_Create(void)
 {
     NiFogProperty_CreateObject();
-    return;
 }
 
 // @f4 0x141bd20f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -455,10 +440,6 @@ RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, NiFogPrope
 }
 
 // @f4 0x141bd22b0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class NiFogProperty;
 
@@ -470,10 +451,7 @@ void* ScalarDeletingDestructor(NiFogProperty* object, unsigned int flags)
 {
     NiObjectNET_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

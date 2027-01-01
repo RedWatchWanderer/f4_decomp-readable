@@ -161,11 +161,11 @@ extern __declspec(thread) uint32_t etMemContextS;
 void BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor(uint8_t *);
 void BSTScatterTableBase_dtor_GrassType(uint8_t *);
 
-inline uint32_t decref_19(int64_t * v1, int64_t * v4)
+inline uint32_t decref_19(int64_t * v1, int64_t * grassNode)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
-        (*(void (**)(int64_t *))(*v4 + 8))(v4);
+        (*(void (**)(int64_t *))(*grassNode + 8))(grassNode);
     }
     return count;
 }
@@ -174,29 +174,26 @@ void BGSGrassManager_dtor(uint8_t *self)
 {
     int64_t *v1;
     struct { uint32_t v; } w_v2;
-    uint8_t *v3;
-    int64_t *v4;
 
     w_v2.v = etMemContextS;
     etMemContextS = 0x20;
     ((BGSGrassManager *)(self))->Clear();
-    v3 = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
-    if (v3 != (uint8_t *)0x0) {
+    uint8_t *oldInstanceData = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
+    if (oldInstanceData != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldInstanceData), false);
     }
     etMemContextS = w_v2.v;
-    v4 = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
-    if (v4 != (int64_t *)0x0) {
-        v1 = v4 + 1;
-        decref_19(v1, v4);
+    int64_t *grassNode = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
+    if (grassNode != nullptr) {
+        v1 = grassNode + 1;
+        decref_19(v1, grassNode);
     }
-    BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor ((uint8_t *)(self + 0x40));
-    BSTScatterTableBase_dtor_GrassType ((uint8_t *)(self + 0x10));
+    BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor (self + 0x40);
+    BSTScatterTableBase_dtor_GrassType (self + 0x10);
     BSTSingletonSDMBase_pinstanceS_BGSGrassManager = 0;
-    return;
 }
 }   // namespace ns_BGSGrassManager_dtor
 
@@ -614,7 +611,7 @@ extern uint32_t uGridsToLoad_uValue_str;
 // src: PC_PDB_2019 0x140191d60
 void BGSGrassManager::UpdateGrassRadius() {
     fGrassRadius = fGrassStartFadeDistance_uValue_str + fGrassFadeRange_uValue_str;
-    float limit = (float)(int64_t)(uint32_t)(uGridsToLoad_uValue_str << 12);
+    float limit = (float)(int64_t)(uGridsToLoad_uValue_str << 12);
     if (fGrassRadius > limit) fGrassRadius = limit;
     float ffadedist = fGrassStartFadeDistance_uValue_str;
     if (ffadedist > fGrassRadius) ffadedist = fGrassRadius;
@@ -661,16 +658,16 @@ public:
 bool BGSGrassManager::CheckCreateFromDensity(float fgrassSizeInv, const float* apfDensityA, float afX, float afY)
 {
     float fdensx = afX * 2.0f * fgrassSizeInv;
-    float fy = afY * 2.0f * fgrassSizeInv;
+    float fdensy = afY * 2.0f * fgrassSizeInv;
     int idensx = (int)fdensx;
-    int idensy = (int)fy;
+    int idensy = (int)fdensy;
     fdensx -= (float)idensx;
-    fy -= (float)idensy;
+    fdensy -= (float)idensy;
     float d00 = apfDensityA[idensy * 3 + idensx];
     float d01 = apfDensityA[idensy * 3 + idensx + 1];
     float d10 = apfDensityA[(idensy + 1) * 3 + idensx];
     float d11 = apfDensityA[(idensy + 1) * 3 + idensx + 1];
-    float fdens = ((1.0f - fdensx) * d00 + fdensx * d01) * (1.0f - fy) + ((1.0f - fdensx) * d10 + fdensx * d11) * fy;
+    float fdens = ((1.0f - fdensx) * d00 + fdensx * d01) * (1.0f - fdensy) + ((1.0f - fdensx) * d10 + fdensx * d11) * fdensy;
     int threshold = (int)(__int64)(fdens * 32768.0f);
     return threshold != 0 && BSRandom::Int(0, 0x7fff) < threshold;
 }
@@ -692,14 +689,13 @@ unsigned int ReadFromBuffer(unsigned __int64 apInBufferEnd, Arg1* arpInBufferCur
 	unsigned __int64 v0 = arpInBufferCursor->u0;
 	if (v0 < apInBufferEnd)
 	{
-	unsigned int uiread;
-	uiread = (unsigned int)auiToRead;
-	if (((unsigned __int64)((unsigned int)auiToRead) + v0) > apInBufferEnd)
+	unsigned int uiread = auiToRead;
+	if (((unsigned __int64)(auiToRead) + v0) > apInBufferEnd)
 	{
 	uiread = (unsigned int)apInBufferEnd - (unsigned int)v0;
 	}
-	memcpy_s((void*)apOutBuffer, (unsigned int)auiToRead, (const void*)v0, uiread);
-	arpInBufferCursor->u0 = arpInBufferCursor->u0 + (unsigned __int64)uiread;
+	memcpy_s((void*)apOutBuffer, auiToRead, (const void*)v0, uiread);
+	arpInBufferCursor->u0 += (unsigned __int64)uiread;
 	return uiread;
 	}
 	return 0;
@@ -2008,9 +2004,9 @@ uint64_t BSResource_LooseFileLocation_dtor(LooseFileLocation* self)
 {
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uint64_t>(&self->Prefix)) - 0x10) = reinterpret_cast<uintptr_t>(BSResource_LooseFileLocation_vftable);
     BSFixedString_dtor((reinterpret_cast<uint64_t>(&self->Prefix)));
-    const uint8_t value3 = self->bMounted;
+    const uint8_t mounted = self->bMounted;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
-    if (value3 == 0) {
+    if (mounted == 0) {
         return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     }
     return lambda_b53adc36_operator_call_data(reinterpret_cast<uint64_t>(self));
@@ -3422,7 +3418,7 @@ void BSResource_EntryDBBase_Demand_BSModelDB_char(unsigned __int64, unsigned int
 
 void BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_BSModelDB_char(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
+	BSResource_EntryDBBase_Demand_BSModelDB_char(auiArg0 + 0x100, 0, arNameID, arResult, abCreateIfNotExist, aArgs);
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID
 
@@ -3829,7 +3825,6 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)(void);
 void BSResource_IEntryDB_OnRequestQueued(void)
 {
     BSResource_IEntryDB_QRequestQueuedCB_instance();
-    return;
 }
 
 // @f4 0x1401973b0  bsresource/BSResourceEntryDB.h:845
@@ -4814,9 +4809,9 @@ void BSGrassShaderProperty_SetWavePeriod(BSGrassShaderProperty* self, float afWa
 // @f4 0x140198aa0  bsmain/BSMultiStreamInstanceTriShape.h:145
 void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t self, uint64_t auiIndex, uint64_t abShow)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x170);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-    if (!(value2 == 0)) {
+    const uint64_t groupsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(groupsBuffer + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
+    if (value2 != 0) {
         *reinterpret_cast<uint8_t*>(value2 + 0x51) = static_cast<uint8_t>(static_cast<uint8_t>(abShow) == 0);
     }
 }

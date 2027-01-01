@@ -377,11 +377,11 @@ void* hknpEaseConstraintsAction_dtor(hknpEaseConstraintsAction* apArg1)
     }
     apArg1->m_constraintIds_m_data = 0;
     (&apArg1->m_constraintIds_m_capacityAndFlags)[0] = 0x80000000;
-    int value3 = apArg1->m_bodyIds_m_capacityAndFlags;
+    int bodyIdsCapacityAndFlags = apArg1->m_bodyIds_m_capacityAndFlags;
     apArg1->m_bodyIds_m_size = 0;
-    if (value3 >= 0)
+    if (bodyIdsCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_bodyIds_m_data, (value3 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_bodyIds_m_data, (bodyIdsCapacityAndFlags & 0x3fffffff) * 4);
     }
     apArg1->m_bodyIds_m_data = 0;
     (&apArg1->m_bodyIds_m_capacityAndFlags)[0] = 0x80000000;

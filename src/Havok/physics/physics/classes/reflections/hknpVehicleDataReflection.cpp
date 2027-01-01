@@ -21,11 +21,10 @@ extern uint8_t hknpVehicleData_vftable[];
 
 void finishLoadedObjecthknpVehicleData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     *p = reinterpret_cast<uint64_t>(hknpVehicleData_vftable);
     p[0x16] = reinterpret_cast<uint64_t>(hkpVehicleFrictionDescription_vftable);
   }
-  return;
 }
 
 // @f4 0x141e07820  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:170

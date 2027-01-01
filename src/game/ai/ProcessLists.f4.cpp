@@ -141,6 +141,7 @@
 #include "enums/PackageNS.h"
 #include "enums/MODEL_STATE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140f03a20  game/ai/ProcessLists.cpp:2606
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -513,7 +514,6 @@ void ProcessLists::ProcessActorsAnimationPose(TESObjectCELL* apCell)
 
 // @f4 0x140f03c70  game/ai/ProcessLists.cpp:2833
 namespace ns_ProcessLists_ChangeProcessLevelTempList {
-
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
@@ -582,7 +582,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 aspObject = 0;
                 ahHandle.uiHandle = 0;
@@ -1451,7 +1451,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -1539,14 +1539,14 @@ void ProcessLists::LowMovementMessages()
 {
     if (bRunSchedules)
     {
-        while (ActorHandle* handle = MovementMessageQueue_Queued_QueueA_0.Next())
+        while (ActorHandle* phandle = MovementMessageQueue_Queued_QueueA_0.Next())
         {
             NiPointer<Actor> spactor;
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*handle, spactor);
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*phandle, spactor);
             if (spactor && spactor->QMovementControllerNPC().pPtr)
                 spactor->QMovementControllerNPC().pPtr->ProcessMessages();
-            *handle = BSUntypedPointerHandle_21_5_hNull;
-            MovementMessageQueue_Free_QueueA_0.Add(handle);
+            *phandle = BSUntypedPointerHandle_21_5_hNull;
+            MovementMessageQueue_Free_QueueA_0.Add(phandle);
         }
     }
 }
@@ -2196,16 +2196,7 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
 };
 
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(void* self, void* apDeallocateFn, void* apArg);
-
-static inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 typedef BSSimpleList<ActorHandle> ActorList;
 
@@ -2230,7 +2221,7 @@ void ProcessLists::CalculateAliveActorList() {
         ActorList* node = AliveActorList.m_pkNext;
         if (node) {
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(node, 0, 0);
-            GetMemoryManager()->Deallocate(node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         AliveActorList.m_pkNext = next;
     }
@@ -2242,7 +2233,7 @@ void ProcessLists::CalculateAliveActorList() {
         if (actor && !actor->IsDead(false) && hactor.value) {
             ActorHandle item = hactor;
             if (AliveActorList.m_item.value) {
-                ActorList* node = new (GetMemoryManager()->Allocate(sizeof(ActorList), 0, false))
+                ActorList* node = new (MemoryManager::Instance().Allocate(sizeof(ActorList), 0, false))
                     ActorListNode(AliveActorList.m_item);
                 node->m_pkNext = AliveActorList.m_pkNext;
                 AliveActorList.m_pkNext = node;
@@ -2322,32 +2313,6 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
     return spactor;
-}
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-public:
-    // src: reasoned name (the heap, set up on first use)
-    static MemoryManager& GetHeap();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
-
-inline MemoryManager& MemoryManager::GetHeap()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
 typedef BSSimpleList<BSPointerHandle<Actor> > ActorHandleList;
@@ -2430,7 +2395,7 @@ void ProcessLists::PopRandomDialogueActorList()
             pList->m_item = pNext->m_item;
             pNext->m_pkNext = 0;
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(pNext, 0, 0);
-            MemoryManager::GetHeap().Deallocate(pNext, false);
+            MemoryManager::Instance().Deallocate(pNext, false);
         }
         else
         {
@@ -4724,11 +4689,10 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ReferenceH
 // src: PC_PDB_2019 0x140f08750
 void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
 {
-    Actor* pApActor;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hReference;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hApActorHandle;
     hApActorHandle.iBits = BSUntypedPointerHandle_21_5_hNull;
-    pApActor = (apActor->cFormType == ACHR_ID) ? static_cast<Actor*>(apActor) : nullptr;
+    Actor* pApActor = (apActor->cFormType == ACHR_ID) ? static_cast<Actor*>(apActor) : nullptr;
     if (pApActor)
     {
         hApActorHandle = pApActor->GetActorHandle();
@@ -5692,7 +5656,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
-
       spSmartPointerOut = nullptr;
     }
   } else {
@@ -5755,7 +5718,7 @@ public:
     const unsigned count = size;
     for (unsigned i = 0; i < count && result == ~0u; ++i)
       if (items()[i] == value)
-        result = static_cast<unsigned>(i);
+        result = i;
     return result;
   }
 };
@@ -6241,7 +6204,6 @@ void ProcessLists::MoveFollowersOnToPlayer()
 
 // @f4 0x140f0a200  game/ai/ProcessLists.cpp:4327
 namespace ns_ProcessLists_UpdateFollowersPackages {
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -6299,7 +6261,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -6417,9 +6379,6 @@ struct ReferenceEntry {
   NiRefObject *object;
 };
 extern ReferenceEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 
 class Actor : public WorldReference {};
 void Actor_SetAngryAtPlayer(Actor *, bool);
@@ -6434,9 +6393,7 @@ void BSSimpleList_Crime_dtor(CrimeList *);
 static inline void releaseNode(CrimeList *node) {
   node->m_pkNext = 0;
   BSSimpleList_Crime_dtor(node);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(node, false);
+  MemoryManager::Instance().Deallocate(node, false);
 }
 static inline void removeCrime(CrimeList &head, Crime *ref) {
   if (head.m_pkNext || head.m_item) {
@@ -6717,9 +6674,6 @@ extern bool Crime_IsCrimeViolent(Crime *self);
 extern void Actor_SetAngryAtPlayer(Actor *self, bool abFlag);
 extern void TESFaction_SetPCAnEnemy(TESFaction *self, bool abVal, bool abClearCrime);
 extern void Crime_ClearActorKnowList(Crime *self);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
 extern bool TESFaction_GetPCAnEnemy(TESFaction *self);
 extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
                          char const *apFormat, ...);
@@ -6728,7 +6682,6 @@ extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *a
 extern void BSSimpleList_Crime_dtor(BSSimpleList<Crime *> *);
 extern void Crime_dtor(Crime *);
 extern unsigned MemoryManager_Instance_uiinitFence, hPlayer;
-extern char MemoryManager_Instance_cbuffer[];
 extern const char *sWitnessKilled_uValue_str, *sRemoveCrimeGold_uValue_str;
 
 struct ActorVTable {
@@ -6826,9 +6779,7 @@ public:
 };
 
 inline void FreeCrimeMemory(void *p) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 typedef BSSimpleList<Crime *> CrimeList;
 class ProcessLists {
@@ -7722,68 +7673,6 @@ public:
 
 
 
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator
-{
-    struct Page
-    {
-        T items[N];
-        Page* pNext;
-    };
-
-public:
-    struct iterator
-    {
-        iterator(T* apCurrent, Page* apPage) : pCurrent(apCurrent), pPage(apPage) {}
-        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        const T& operator*() const { return *pCurrent; }
-
-        iterator& operator++()
-        {
-            T* pPageEnd = pPage->items + N;
-            ++pCurrent;
-            if (pCurrent >= pPageEnd) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pCurrent = pPage->items;
-            }
-            return *this;
-        }
-
-        T* pCurrent;
-        Page* pPage;
-    };
-
-    BSTObjectArena()
-        : pHead(0), ppTail(&pHead), pTail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
-    {}
-    ~BSTObjectArena();
-
-    __forceinline iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    __forceinline iterator end() const
-    {
-        T* p = pCurrAddPos;
-        if (pTail && p >= pTail->items + N && pTail->pNext)
-            p = pTail->pNext->items;
-        return iterator(p, 0);
-    }
-
-    bool empty() const { return Size == 0; }
-
-private:
-    Page* pHead;
-    Page** ppTail;
-    Page* pTail;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    unsigned int Size;
-};
-
 namespace BSJobs
 {
     enum SyncType
@@ -7899,7 +7788,7 @@ void ProcessLists::QueueActorProcesses(BSJobs::JobList& arProcessJobList, BSJobs
         index.handles.ForEach(gather);
     }
 
-    if (!dependentA.empty()) {
+    if (!dependentA.QEmpty()) {
         arProcessJobList.InsertSyncPoint(BSJobs::kSyncStart);
         arProcessJobList.InsertSyncPoint(BSJobs::kSyncEnd);
         arSGUpdateJobList.InsertSyncPoint(BSJobs::kSyncStart);
@@ -11112,7 +11001,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     HandleTableEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     arOut = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : 0;
     if ((rEntry.uiBits & 0x4000000) != 0 && (rEntry.uiBits & 0x3e00000) == (uiBits & 0x3e00000)
-        && (static_cast<uint32_t>(arOut->m_uiRefCount) >> 11) == uiIndex)
+        && (arOut->m_uiRefCount >> 11) == uiIndex)
         return true;
 
     arHandle.m_uiBits = 0;
@@ -13106,12 +12995,6 @@ public:
 };
 
 
-template <class T, class Alloc, unsigned N>
-class BSTObjectArena {
-public:
-    unsigned Add(T &&amValue);
-};
-
 class TES {
 public:
     bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
@@ -13920,39 +13803,6 @@ public:
 
 
 
-// src: PDB 1.10.155 (class template, the base, the members, the nested Page, Reserve; the size, 0x40)
-template <class T, class TAllocator, unsigned int BufferCount>
-class BSTObjectArena : protected TAllocator
-{
-public:
-    struct Page
-    {
-        char cBuffer[BufferCount * sizeof(T)];
-        Page* pNext;
-    };
-
-    static const unsigned __int64 BufferSizeC;
-
-    unsigned int Add(const T& arElem)
-    {
-        T* pElem = static_cast<T*>(Reserve());
-        new (pElem) T(arElem);
-        return Size - 1;
-    }
-
-private:
-    void* Reserve();
-
-public:
-
-    Page* pHead;        // 08
-    Page** ppTail;      // 10
-    Page* pCurr;        // 18
-    Page* pAvail;       // 20
-    char* pCurrAddPos;  // 28
-    char* pCurrHeadPos; // 30
-    unsigned int Size;  // 38
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -14080,7 +13930,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -14182,7 +14032,6 @@ public:
         for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
@@ -14240,7 +14089,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -14343,7 +14192,6 @@ public:
         for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;

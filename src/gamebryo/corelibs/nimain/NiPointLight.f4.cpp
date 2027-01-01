@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiPointLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141ba83c0  gamebryo/corelibs/nimain/NiPointLight.cpp:34
 // src: checked FO4 clone template; target RTTI identifies NiPointLight. Field defaults, base constructor/copy bindings and TLS category recovered independently.

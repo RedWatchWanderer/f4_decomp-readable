@@ -249,12 +249,12 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t oldRecords = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_GradientData_vftable);
-    if (!(value61 == 0)) {
+    if (oldRecords != 0) {
         const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
-        reinterpret_cast<MemoryHeap*>(value281)->Free(value61);
+        reinterpret_cast<MemoryHeap*>(value281)->Free(oldRecords);
     }
     return Scaleform_RefCountImplCore_dtor(self);
 }
@@ -500,7 +500,6 @@ struct GradientImage
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -537,7 +536,7 @@ GradientImage* Scaleform_Render_GradientImage_scalar_deleting_dtor(GradientImage
 	Scaleform_RefCountImpl_Release(u302);
 	}
 	Scaleform_Render_Image_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -1848,8 +1847,7 @@ struct ColorType { unsigned short r; unsigned short g; unsigned short b; unsigne
 void Scaleform_Render_GradientRamp_blendColors(char *c,ColorType* c1,ColorType* c2,int ratio,uint32_t maxRatio)
 
 {
-
-  maxRatio = maxRatio | maxRatio << 8;
+  maxRatio |= maxRatio << 8;
 
   *c = (char)((int)(((uint32_t)c2->r - (uint32_t)c1->r) * ratio) / (int)maxRatio) +
 
@@ -1866,9 +1864,6 @@ void Scaleform_Render_GradientRamp_blendColors(char *c,ColorType* c1,ColorType* 
   c[3] = (char)((int)(((uint32_t)c2->a - (uint32_t)c1->a) * ratio) / (int)maxRatio) +
 
                (char)c1->a;
-
-  return;
-
 }
 }   // namespace ns_Scaleform_Render_GradientRamp_blendColors
 

@@ -415,17 +415,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: modding community (BSSimpleList)
 template <class T>
 class BSSimpleList
@@ -434,7 +423,7 @@ public:
     struct Node
     {
         Node(T item) : m_item(item), m_pkNext(0) {}
-        void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
+        void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
         T m_item;       // 00
         Node* m_pkNext;   // 08
@@ -929,11 +918,6 @@ ConcreteFormFactory<TESLandTexture, 23>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1403ab920  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESGrass_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESGrass_dtor(ListNode* list)
 {
@@ -943,9 +927,7 @@ void BSSimpleList_TESGrass_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESGrass_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -980,10 +962,6 @@ ConcreteFormFactory<TESLandTexture, 23>::~ConcreteFormFactory()
 
 // @f4 0x1403aba20
 namespace ns_BSSimpleList_TESGrass_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_TESGrass_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -998,10 +976,7 @@ Cls* Cls::BSSimpleList_TESGrass_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESGrass_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1010,10 +985,6 @@ Cls* Cls::BSSimpleList_TESGrass_scalar_deleting_dtor(int flags)
 // @f4 0x1403aba80
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESLandTexture_23_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1035,10 +1006,7 @@ ConcreteFormFactory<TESLandTexture, 23>* ConcreteFormFactory_TESLandTexture_23_s
 {
     object->ConcreteFormFactory<TESLandTexture, 23>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1048,10 +1016,6 @@ ConcreteFormFactory<TESLandTexture, 23>* ConcreteFormFactory_TESLandTexture_23_s
 // @f4 0x1403abaf0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1073,10 +1037,7 @@ ConcreteFormFactory<TESLandTexture, 23>* ConcreteObjectFormFactory_TESLandTextur
 {
     object->ConcreteFormFactory<TESLandTexture, 23>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1085,10 +1046,6 @@ ConcreteFormFactory<TESLandTexture, 23>* ConcreteObjectFormFactory_TESLandTextur
 
 // @f4 0x1403abb60
 namespace ns_TESLandTexture_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member40
 {
 	char data[0x8];
@@ -1113,9 +1070,7 @@ TESLandTexture* TESLandTexture_scalar_deleting_dtor(TESLandTexture* apThis, unsi
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1131,17 +1086,9 @@ struct BSSimpleList_TESGrass_ptr
     explicit BSSimpleList_TESGrass_ptr(void* value) : m_item(value), m_pkNext(0) {}
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 inline void* AllocateListEntry()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESGrass_ptr), 0, false);
+    return MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESGrass_ptr), 0, false);
 }
 
 typedef BSSimpleList_TESGrass_ptr* (*CreateEntry)(void* item, void* context);
@@ -1179,12 +1126,6 @@ struct BSSimpleList_TESGrass_ptr
     explicit BSSimpleList_TESGrass_ptr(ListItem* value) : m_item(value), m_pkNext(0) {}
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 typedef BSSimpleList_TESGrass_ptr* (*CreateListNode)(ListItem* item, void* context);
 
 void BSSimpleList_TESGrass_AddTail(BSSimpleList_TESGrass_ptr* head, ListItem* const& item, CreateListNode apAllocateFn, void* apArg)
@@ -1203,11 +1144,7 @@ void BSSimpleList_TESGrass_AddTail(BSSimpleList_TESGrass_ptr* head, ListItem* co
                 pkCur->m_pkNext = apAllocateFn(item, apArg);
                 return;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESGrass_ptr), 0, false);
+            void* storage = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESGrass_ptr), 0, false);
             pkCur->m_pkNext = storage ? new (storage) BSSimpleList_TESGrass_ptr(item) : 0;
         }
         else
@@ -1220,12 +1157,6 @@ void BSSimpleList_TESGrass_AddTail(BSSimpleList_TESGrass_ptr* head, ListItem* co
 
 // @f4 0x1403abd40  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLandTexture_23_Create {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class TESGrass;
 class BGSTextureSet;
 class BGSMaterialType;
@@ -1239,9 +1170,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -1455,18 +1384,8 @@ namespace ns_BSSimpleList_TESGrass_RemoveAll {
 class TESGrass;
 struct BSSimpleList_TESGrass_ptr { TESGrass* m_item; BSSimpleList_TESGrass_ptr* m_pkNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_TESGrass_RemoveAll(BSSimpleList_TESGrass_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -1512,11 +1431,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_TESGrass_ptr* node, void* context);
 
 void BSSimpleList_TESGrass_RemoveAll(BSSimpleList_TESGrass_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -1534,9 +1448,7 @@ void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback apDeallocateF
         else
         {
             BSSimpleList_TESGrass_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else

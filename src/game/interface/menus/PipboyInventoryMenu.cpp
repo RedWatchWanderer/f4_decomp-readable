@@ -250,9 +250,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyInventoryMenu_EnableItem3D()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-    char* result2 = InterfaceStrings_QInventoryMenu();
-    Inventory3DManager_EnableRendering((value1 + 0x40), result2);
+    char* pipboyManager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
+    Inventory3DManager_EnableRendering((pipboyManager + 0x40), InterfaceStrings_QInventoryMenu());
 }
 }   // namespace ns_PipboyInventoryMenu_EnableItem3D
 
@@ -477,12 +476,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyInventoryMenu_ToggleComponentFavorite()
 {
-    TESForm* result1 = TESForm_GetFormByNumericID();
-    if (result1 != 0) {
-        uint8_t value2 = result1->cFormType;
-        if (value2 == 8) {
-            char* value3 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-            FavoritesManager_ToggleComponentFavorite(value3, reinterpret_cast<char*>(result1));
+    TESForm* form = TESForm_GetFormByNumericID();
+    if (form != 0) {
+        if (form->cFormType == 8) {
+            char* favoritesManager = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+            FavoritesManager_ToggleComponentFavorite(favoritesManager, reinterpret_cast<char*>(form));
             UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuAssign");
         }
         return;
@@ -2346,11 +2344,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 
 // @f4 0x140b92c10
 namespace ns_PipboyInventoryMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -2380,10 +2373,7 @@ void* ScalarDeletingDestructor(PipboyInventoryMenu* object, unsigned int flags)
 {
     object->PipboyInventoryMenu::~PipboyInventoryMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

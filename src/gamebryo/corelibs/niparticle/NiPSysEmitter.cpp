@@ -9,6 +9,7 @@
 #include "types/NiParticleInfo.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c62c90  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:187
 namespace ns_NiPSysEmitter_CopyMembers {
@@ -143,7 +144,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysEmitter_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c62ea0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:233
@@ -152,7 +152,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysEmitter_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c62eb0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:238
@@ -289,8 +288,7 @@ void* NiPSysEmitter_ctor_char(NiPSysEmitter* apArg1, const char* pcName, uint32_
     apArg1->m_kInitialColor_r = kInitialColor->r;
     apArg1->m_kInitialColor_g = kInitialColor->g;
     apArg1->m_kInitialColor_b = kInitialColor->b;
-    int value4;
-    value4 = kInitialColor->a;
+    int value4 = kInitialColor->a;
     apArg1->m_fScale = 0x3f800000;
     apArg1->m_fInitialRadius = fInitialRadius;
     apArg1->m_fRadiusVar = fRadiusVar;
@@ -358,10 +356,6 @@ NiPSysEmitter::NiPSysEmitter() throw() :
 }   // namespace ns_NiPSysEmitter_ctor
 
 // @f4 0x141c636c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -369,11 +363,7 @@ void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

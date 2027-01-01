@@ -200,12 +200,12 @@ void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGam
     {
         BGSPackageDataList_SaveGame(thisPtr + 8, apSaveGameBuffer, (char*)pkg + 8);
     }
-    if (*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
+    if (*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
     {
-        void* name = ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->QType();
+        void* name = ((IProcedureTreeExecState*)*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->QType();
         const char* str = (const char*)BSFixedString_QString(name);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str, 0);
-        ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->SaveGame(apSaveGameBuffer, thisPtr);
+        ((IProcedureTreeExecState*)*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->SaveGame(apSaveGameBuffer, thisPtr);
     }
     else
     {
@@ -334,9 +334,9 @@ uint64_t BGSPackageDataList_Copy(uint64_t, uint64_t);
 
 void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 {
-    if (!(apPack == 0)) {
+    if (apPack != 0) {
         const uint64_t callResult161 = TESPackage_GetCustomPackageData(apPack);
-        if (!(callResult161 == 0)) {
+        if (callResult161 != 0) {
             BGSPackageDataList_Copy(self + 0x8, callResult161 + 0x8);
         }
     }
@@ -582,11 +582,6 @@ uint32_t CustomPackage_lambda_f1ff24dc_operator_call(Functor* self, Form** arEqu
 
 // @f4 0x140f52790
 namespace ns_CustomActorPackageData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct CustomActorPackageData
 {
 	void** pVtable;
@@ -605,9 +600,7 @@ CustomActorPackageData* CustomActorPackageData_scalar_deleting_dtor(CustomActorP
 	ActorPackageData_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

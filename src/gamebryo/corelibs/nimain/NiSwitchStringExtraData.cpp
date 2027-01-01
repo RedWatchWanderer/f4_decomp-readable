@@ -187,7 +187,6 @@ void NiExtraData_LinkObject();
 void NiSwitchStringExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd5670  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:163
@@ -196,7 +195,6 @@ void NiExtraData_RegisterStreamables();
 void NiSwitchStringExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd5680  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:168
@@ -207,48 +205,28 @@ struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();vi
 // @f4 0x141bd5720  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:182
 // Reference: FNV niswitchstringextradata.cpp; reference type identity unconfirmed.
 struct StringData {void* field00;void* field08;void* m_kName;unsigned int m_uiSize;char** m_ppcValue;int m_iIndex;bool NiSwitchStringExtraData_IsEqual(StringData*);};
+
 bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pObject)
-
 {
-
     if (!pObject)
-
         return false;
-
     if (m_uiSize != pObject->m_uiSize)
-
         return false;
-
     if (m_iIndex != pObject->m_iIndex)
-
         return false;
-
     if ((m_ppcValue && !pObject->m_ppcValue) || (!m_ppcValue && pObject->m_ppcValue))
-
         return false;
-
     if (m_ppcValue)
-
     {
-
         for (unsigned int i = 0; i < m_uiSize; i++)
-
         {
-
             if ((m_ppcValue[i] && !pObject->m_ppcValue[i]) || (!m_ppcValue[i] && pObject->m_ppcValue[i]))
-
                 return false;
-
             if (m_ppcValue[i] && strcmp(m_ppcValue[i], pObject->m_ppcValue[i]) != 0)
-
                 return false;
-
         }
-
     }
-
     return true;
-
 }
 
 // @f4 0x141bd5810  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:133
@@ -263,7 +241,6 @@ extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is i
 
 void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
 void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-void  MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 inline MemoryManager& MemoryManager::GetSingleton()
 {
@@ -453,18 +430,10 @@ void __thiscall NiSwitchStringExtraData::NiSwitchStringExtraData_dtor()
 // @f4 0x141bd5b20
 namespace ns_NiSwitchStringExtraData_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class NiExtraData;

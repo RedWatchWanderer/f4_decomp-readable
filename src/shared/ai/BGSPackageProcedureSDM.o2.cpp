@@ -686,9 +686,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(BSTScat
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -724,9 +724,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -762,9 +762,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(BSTSc
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2643,43 +2643,23 @@ uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
 void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t self)
-
 {
-
-  int64_t *pChildState2;
-
   uint64_t value2;
-
   uint64_t iProcedureTreeExecState;
-
   int64_t *iProcedureTreeExecState2;
+  int64_t *pChildState2 = *(int64_t * *)&((fields::BGSProcedureTreeOneChildExecState *)self)->pChildState;
 
-  pChildState2 = *(int64_t * *)&((fields::BGSProcedureTreeOneChildExecState *)self)->pChildState;
-
-  if (pChildState2 != (int64_t *)0x0) {
-
+  if (pChildState2 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(pChildState2)->QType());
-
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value2));
-
-    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
-
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value2);
+    if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(pChildState2));
-
     }
-
     *(uint64_t *)&((fields::BGSProcedureTreeOneChildExecState *)self)->pChildState = 0;
-
     return;
-
   }
-
   *(uint64_t *)&((fields::BGSProcedureTreeOneChildExecState *)self)->pChildState = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_RecycleChildren
 

@@ -15,8 +15,6 @@
 namespace ns_BSPlatform_BSLegalDocument_ctor {
 // src: PC_PDB_2019 0x14256c220 (BSPlatform::BSLegalDocument::BSLegalDocument, BSPlatform/BSLegalDocument.cpp)
 // Default legal document: no id (-1), type 5 (unset), empty name/type/URL strings and no body.
-
-
 // src: PC_PDB_2019 (DynamicMemoryManagementPol: the characters live on the heap)
 template <class T, int N>
 class DynamicMemoryManagementPol
@@ -30,9 +28,7 @@ class BSStringT : public Pol<T, N>
 public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) { Set(""); }
     ~BSStringT();
-
     bool Set(const T* apString, size_t auiLength = 0);
-
     T* pString;         // 00
     uint16_t sLen;      // 08
     uint16_t sMaxLen;   // 0A
@@ -51,7 +47,6 @@ namespace BSPlatform
         };
 
         BSLegalDocument();
-
         int iDocumentId;                                                    // 00
         DocumentType eType;                                                 // 04
         BSStringT<char, -1, DynamicMemoryManagementPol> sInternalName;     // 08
@@ -266,65 +261,34 @@ BSLegalDocument& BSLegalDocument::operator=(const BSLegalDocument& rhs)
 
 // @f4 0x14256c5a0  bsplatform/BSLegalDocument.cpp:118
 uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
-
 {
-
-  uint64_t value1;
-
   *self = *rhs;
-
   self[1] = rhs[1];
-
   *(uint64_t *)(self + 2) = 0;
-
   *(uint16_t *)(self + 4) = *(uint16_t *)(rhs + 4);
-
   *(uint16_t *)((int64_t)self + 0x12) = *(uint16_t *)((int64_t)rhs + 0x12);
-
-  value1 = *(uint64_t *)(rhs + 2);
-
+  uint64_t value1 = *(uint64_t *)(rhs + 2);
   *(uint64_t *)(rhs + 2) = 0;
-
   *(uint64_t *)(self + 2) = value1;
-
   rhs[4] = 0;
-
   *(uint64_t *)(self + 6) = 0;
-
   *(uint16_t *)(self + 8) = *(uint16_t *)(rhs + 8);
-
   *(uint16_t *)((int64_t)self + 0x22) = *(uint16_t *)((int64_t)rhs + 0x22);
-
   value1 = *(uint64_t *)(rhs + 6);
-
   *(uint64_t *)(rhs + 6) = 0;
-
   *(uint64_t *)(self + 6) = value1;
-
   rhs[8] = 0;
-
   *(uint64_t *)(self + 10) = 0;
-
   *(uint16_t *)(self + 0xc) = *(uint16_t *)(rhs + 0xc);
-
   *(uint16_t *)((int64_t)self + 0x32) = *(uint16_t *)((int64_t)rhs + 0x32);
-
   value1 = *(uint64_t *)(rhs + 10);
-
   *(uint64_t *)(rhs + 10) = 0;
-
   *(uint64_t *)(self + 10) = value1;
-
   rhs[0xc] = 0;
-
   value1 = *(uint64_t *)(rhs + 0xe);
-
   *(uint64_t *)(rhs + 0xe) = 0;
-
   *(uint64_t *)(self + 0xe) = value1;
-
   return self;
-
 }
 
 // @f4 0x14256c630  bsplatform/BSLegalDocument.cpp:126

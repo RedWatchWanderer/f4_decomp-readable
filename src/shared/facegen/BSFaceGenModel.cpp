@@ -472,26 +472,6 @@ bool BSFaceGenModel_ApplyMorphToNewMesh(BSFaceGenModel* context, ActionSource* a
 
 // @f4 0x14067f080  shared/facegen/BSFaceGenModel.cpp:321
 namespace ns_BSFaceGenModel_UnloadMeshData {
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-
-public:
-    void Deallocate(void* ptr, bool aligned);
-
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
 class BSNonReentrantSpinLock {
 public:
     bool TryLock() {
@@ -527,7 +507,7 @@ public:
             pPtr = p;
             if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
                 old->~T();
-                MemoryManager::GetSingleton()->Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
         return *this;
@@ -692,12 +672,8 @@ BSFaceGenDB_TRI_DBTraits_ArgsType::BSFaceGenDB_TRI_DBTraits_ArgsType(unsigned ch
 // @f4 0x14067f850  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSFaceGenModelMeshData {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSFaceGenModelMeshData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -712,10 +688,7 @@ void BSTSmartPointer_dtor_BSFaceGenModelMeshData(RefCountedBlock** slot)
 
     BSFaceGenModelMeshData_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSFaceGenModelMeshData
 
@@ -752,15 +725,15 @@ void BSFaceGenModelExtraData_dtor(BSFaceGenModelExtraData* apArg1)
         auto t1 = (uint8_t*)cur;
         cur = (char*)cur - 0x8;
         BSFixedString_dtor(t1 - 0x8);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     if (0 != (&apArg1->spModel)[0])
     {
-        NiRefObject* value3 = (&apArg1->spModel)[0];
+        NiRefObject* oldModel = (&apArg1->spModel)[0];
         unsigned long count0 = _InterlockedDecrement((long*)&apArg1->spModel->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->DeleteThis();
+            oldModel->DeleteThis();
         }
     }
     NiExtraData_dtor(apArg1);
@@ -777,11 +750,7 @@ struct BSTSmartPointer_BSFaceGenModelMeshData {
     BSFaceGenModelMeshData* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSFaceGenModelMeshData_dtor(BSFaceGenModelMeshData* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSFaceGenModelMeshData* BSTSmartPointer_operator_assign_BSFaceGenModel(BSTSmartPointer_BSFaceGenModelMeshData* handle, BSTSmartPointer_BSFaceGenModelMeshData* aRhs)
@@ -794,9 +763,7 @@ BSTSmartPointer_BSFaceGenModelMeshData* BSTSmartPointer_operator_assign_BSFaceGe
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFaceGenModelMeshData_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -814,12 +781,7 @@ struct BSTSmartPointer {
     BSFaceGenModelMeshData* pPtr;
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 void BSFaceGenModelMeshData_dtor(BSFaceGenModelMeshData* p);            // ~BSFaceGenModelMeshData
-void MemoryManager_Deallocate(unsigned char* pool, void* p, bool b);  // MemoryManager::Deallocate
-void MemoryManager_UpdateInitState(unsigned char* pool, unsigned* fence);  // MemoryManager::UpdateInitState
 
 // BSTSmartPointer<BSFaceGenModelMeshData,BSTSmartPointerIntrusiveRefCount>::operator=  // src: PDB 1.10.155
 BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointer* self, BSFaceGenModelMeshData* apRhs)
@@ -831,9 +793,7 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointe
         self->pPtr = apRhs;
         if (pPtr != nullptr && _InterlockedDecrement(&pPtr->uiRefCount) == 0) {
             BSFaceGenModelMeshData_dtor(pPtr);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pPtr, false);
+            MemoryManager::Instance().Deallocate(pPtr, false);
         }
     }
     return self;
@@ -946,13 +906,9 @@ BSResource_RHandleType* BSResource_RHandleType::BSResource_RHandleType_operator_
 // @f4 0x14067fb80
 namespace ns_BSFaceGenModel_scalar_deleting_dtor {
 // Forward declarations from DECLS.txt
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // Callees
 void __fastcall BSFaceGenModel_dtor(void *thisPtr);
-void __fastcall MemoryManager_UpdateInitState(unsigned char *cbuffer, unsigned *uiinitFence);
-void __fastcall MemoryManager_Deallocate(unsigned char *cbuffer, void *ptr, int bSub);
 
 // BSFaceGenModel scalar deleting destructor // src: PDB 1.10.155
 void *__fastcall BSFaceGenModel_scalar_deleting_dtor(void *thisPtr, int flags)
@@ -960,11 +916,7 @@ void *__fastcall BSFaceGenModel_scalar_deleting_dtor(void *thisPtr, int flags)
     BSFaceGenModel_dtor(thisPtr);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, 0);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -991,10 +943,6 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern bool MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* NiExtraData_dtor(void*);
 
@@ -1008,7 +956,7 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apAr
         auto t2 = (uint8_t*)cur;
         cur = (t1) - 0x8;
         BSFixedString_dtor(t2 - 0x8);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     if ((&apArg1->spModel)[0] != 0)
     {
@@ -1021,11 +969,7 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apAr
     NiExtraData_dtor(apArg1);
     if ((1 & apArg2) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1033,13 +977,7 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apAr
 
 // @f4 0x14067fc90
 namespace ns_BSFaceGenModelMeshData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFaceGenModelMeshData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSFaceGenModelMeshData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1047,9 +985,7 @@ void* BSFaceGenModelMeshData_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenModelMeshData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1165,28 +1101,18 @@ unsigned __int64 BSFaceGenModelMeshData::QTriData()
 
 // @f4 0x14067fd70  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release {
-class MemoryManager;
-
 struct BSFaceGenModelMeshData {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSFaceGenModelMeshData_dtor(BSFaceGenModelMeshData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenModelMeshData_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release

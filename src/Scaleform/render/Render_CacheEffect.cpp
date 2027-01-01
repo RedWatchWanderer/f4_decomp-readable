@@ -13,20 +13,15 @@ namespace f4m_14244ae40 {
 
 
 extern "C" {
-
 typedef char XML_Char;
 typedef char XML_LChar;
 
 typedef long XML_Index;
 typedef unsigned long XML_Size;
-
-
 }
 
 extern "C" {
-
 typedef struct position {
-
   XML_Size lineNumber;
   XML_Size columnNumber;
 } POSITION;
@@ -140,7 +135,6 @@ XmlInitUnknownEncodingNS(void *mem,
                          int *table,
                          CONVERTER convert,
                          void *userData);
-
 }
 
  const unsigned namingBitmap[] = {
@@ -441,7 +435,6 @@ void utf8_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim, 
  const struct normal_encoding utf8_encoding_ns = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, utf8_toUtf8, utf8_toUtf16, 1, 1, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -514,7 +507,6 @@ void utf8_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim, 
  const struct normal_encoding utf8_encoding = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, utf8_toUtf8, utf8_toUtf16, 1, 1, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -587,7 +579,6 @@ void utf8_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim, 
  const struct normal_encoding internal_utf8_encoding_ns = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, utf8_toUtf8, utf8_toUtf16, 1, 1, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -660,7 +651,6 @@ void utf8_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim, 
  const struct normal_encoding internal_utf8_encoding = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, utf8_toUtf8, utf8_toUtf16, 1, 1, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -737,7 +727,6 @@ void latin1_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim
  const struct normal_encoding latin1_encoding_ns = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, latin1_toUtf8, latin1_toUtf16, 1, 0, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -804,13 +793,11 @@ void latin1_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
   },
-
 };
 
  const struct normal_encoding latin1_encoding = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, latin1_toUtf8, latin1_toUtf16, 1, 0, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -877,7 +864,6 @@ void latin1_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
   },
-
 };
 
 void ascii_toUtf8(const ENCODING *enc, const char **fromP, const char *fromLim, char **toP, const char *toLim);
@@ -885,7 +871,6 @@ void ascii_toUtf8(const ENCODING *enc, const char **fromP, const char *fromLim, 
  const struct normal_encoding ascii_encoding_ns = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, ascii_toUtf8, latin1_toUtf16, 1, 1, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -918,15 +903,12 @@ void ascii_toUtf8(const ENCODING *enc, const char **fromP, const char *fromLim, 
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_OTHER,
  BT_VERBAR, BT_OTHER, BT_OTHER, BT_OTHER,
-
   },
-
 };
 
  const struct normal_encoding ascii_encoding = {
   { { normal_prologTok, normal_contentTok, normal_cdataSectionTok , normal_ignoreSectionTok }, { normal_attributeValueTok, normal_entityValueTok }, normal_sameName, normal_nameMatchesAscii, normal_nameLength, normal_skipS, normal_getAtts, normal_charRefNumber, normal_predefinedEntityName, normal_updatePosition, normal_isPublicId, ascii_toUtf8, latin1_toUtf16, 1, 1, 0 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -959,10 +941,7 @@ void ascii_toUtf8(const ENCODING *enc, const char **fromP, const char *fromLim, 
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_OTHER,
  BT_VERBAR, BT_OTHER, BT_OTHER, BT_OTHER,
-
-
   },
-
 };
 
 int unicode_byte_type(char hi, char lo);
@@ -1037,11 +1016,8 @@ void little2_updatePosition(const ENCODING *enc, const char *ptr, const char *en
   { { little2_prologTok, little2_contentTok, little2_cdataSectionTok , little2_ignoreSectionTok }, { little2_attributeValueTok, little2_entityValueTok }, little2_sameName, little2_nameMatchesAscii, little2_nameLength, little2_skipS, little2_getAtts, little2_charRefNumber, little2_predefinedEntityName, little2_updatePosition, little2_isPublicId, little2_toUtf8, little2_toUtf16, 2, 0,
 
     1
-
-
   },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -1108,18 +1084,14 @@ void little2_updatePosition(const ENCODING *enc, const char *ptr, const char *en
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
   },
-
 };
 
  const struct normal_encoding little2_encoding = {
   { { little2_prologTok, little2_contentTok, little2_cdataSectionTok , little2_ignoreSectionTok }, { little2_attributeValueTok, little2_entityValueTok }, little2_sameName, little2_nameMatchesAscii, little2_nameLength, little2_skipS, little2_getAtts, little2_charRefNumber, little2_predefinedEntityName, little2_updatePosition, little2_isPublicId, little2_toUtf8, little2_toUtf16, 2, 0,
 
     1
-
-
   },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -1186,13 +1158,11 @@ void little2_updatePosition(const ENCODING *enc, const char *ptr, const char *en
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
   },
-
 };
 
  const struct normal_encoding internal_little2_encoding_ns = {
   { { little2_prologTok, little2_contentTok, little2_cdataSectionTok , little2_ignoreSectionTok }, { little2_attributeValueTok, little2_entityValueTok }, little2_sameName, little2_nameMatchesAscii, little2_nameLength, little2_skipS, little2_getAtts, little2_charRefNumber, little2_predefinedEntityName, little2_updatePosition, little2_isPublicId, little2_toUtf8, little2_toUtf16, 2, 0, 1 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -1259,13 +1229,11 @@ void little2_updatePosition(const ENCODING *enc, const char *ptr, const char *en
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
   },
-
 };
 
  const struct normal_encoding internal_little2_encoding = {
   { { little2_prologTok, little2_contentTok, little2_cdataSectionTok , little2_ignoreSectionTok }, { little2_attributeValueTok, little2_entityValueTok }, little2_sameName, little2_nameMatchesAscii, little2_nameLength, little2_skipS, little2_getAtts, little2_charRefNumber, little2_predefinedEntityName, little2_updatePosition, little2_isPublicId, little2_toUtf8, little2_toUtf16, 2, 0, 1 },
   {
-
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_NONXML, BT_NONXML, BT_NONXML,
  BT_NONXML, BT_S, BT_LF, BT_NONXML,
@@ -1332,7 +1300,6 @@ void little2_updatePosition(const ENCODING *enc, const char *ptr, const char *en
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
  BT_NMSTRT, BT_NMSTRT, BT_NMSTRT, BT_NMSTRT,
   },
-
 };
 
 int big2_scanComment(const ENCODING *enc, const char *ptr, const char *end, const char **nextTokPtr);
@@ -1389,7 +1356,7 @@ big2_predefinedEntityName(const ENCODING *enc, const char *ptr,
 {
   switch ((end - ptr)/2) {
   case 2:
-    if (((ptr + 2)[0] == 0 && (ptr + 2)[1] == 0x74)) {
+    if ((ptr + 2)[0] == 0 && (ptr + 2)[1] == 0x74) {
       switch (((ptr)[0] == 0 ? (ptr)[1] : -1)) {
       case 0x6C:
         return 0x3C;
@@ -1399,11 +1366,11 @@ big2_predefinedEntityName(const ENCODING *enc, const char *ptr,
     }
     break;
   case 3:
-    if (((ptr)[0] == 0 && (ptr)[1] == 0x61)) {
+    if ((ptr)[0] == 0 && (ptr)[1] == 0x61) {
       ptr += 2;
-      if (((ptr)[0] == 0 && (ptr)[1] == 0x6D)) {
+      if ((ptr)[0] == 0 && (ptr)[1] == 0x6D) {
         ptr += 2;
-        if (((ptr)[0] == 0 && (ptr)[1] == 0x70))
+        if ((ptr)[0] == 0 && (ptr)[1] == 0x70)
           return 0x26;
       }
     }
@@ -1412,22 +1379,22 @@ big2_predefinedEntityName(const ENCODING *enc, const char *ptr,
     switch (((ptr)[0] == 0 ? (ptr)[1] : -1)) {
     case 0x71:
       ptr += 2;
-      if (((ptr)[0] == 0 && (ptr)[1] == 0x75)) {
+      if ((ptr)[0] == 0 && (ptr)[1] == 0x75) {
         ptr += 2;
-        if (((ptr)[0] == 0 && (ptr)[1] == 0x6F)) {
+        if ((ptr)[0] == 0 && (ptr)[1] == 0x6F) {
           ptr += 2;
-          if (((ptr)[0] == 0 && (ptr)[1] == 0x74))
+          if ((ptr)[0] == 0 && (ptr)[1] == 0x74)
             return 0x22;
         }
       }
       break;
     case 0x61:
       ptr += 2;
-      if (((ptr)[0] == 0 && (ptr)[1] == 0x70)) {
+      if ((ptr)[0] == 0 && (ptr)[1] == 0x70) {
         ptr += 2;
-        if (((ptr)[0] == 0 && (ptr)[1] == 0x6F)) {
+        if ((ptr)[0] == 0 && (ptr)[1] == 0x6F) {
           ptr += 2;
-          if (((ptr)[0] == 0 && (ptr)[1] == 0x73))
+          if ((ptr)[0] == 0 && (ptr)[1] == 0x73)
             return 0x27;
         }
       }
@@ -1630,8 +1597,8 @@ extern unsigned char xmlrole_error_address[];
 uint32_t xmlrole_common(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
-    if (!(value1 != 0)) {
-        if (!(static_cast<uint32_t>(arg2) != 0x1c)) {
+    if (value1 == 0) {
+        if (static_cast<uint32_t>(arg2) == 0x1c) {
             return 0x3b;
         }
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(xmlrole_error_address);
@@ -1863,21 +1830,18 @@ uint64_t Scaleform_Render_SortKey_ctor_Matrix4x4Ref(uint8_t *, uint32_t, uint8_t
 
 uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *node,uint8_t *state, uint8_t *next)
 {
-    int64_t *v1;
-    uint64_t v2;
-    uint64_t *matrix4x4Ref;
     struct { int64_t *f0; uint64_t f1; } m_s18;
 
     *(uint8_t **)(self + 8) = next;
     *(uint8_t ***)self = &Scaleform_Render_ProjectionMatrix3DEffect_vftable;
     *(uint32_t *)(self + 0x10) = 0;
-    matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,Scaleform::Render::SortKey_ProjectionMatrix3DStart,*(uint8_t **)(state + 8));
+    uint64_t *matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,Scaleform::Render::SortKey_ProjectionMatrix3DStart,*(uint8_t **)(state + 8));
     *(uint64_t *)(self + 0x18) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0x28) = 0;
-    v1 = (int64_t *)*matrix4x4Ref;
+    int64_t *v1 = (int64_t *)*matrix4x4Ref;
     *(int64_t **)(self + 0x30) = v1;
-    v2 = matrix4x4Ref[1];
+    uint64_t v2 = matrix4x4Ref[1];
     *(uint64_t *)(self + 0x38) = v2;
     (*(void (**)(int64_t *, uint64_t))(*v1 + 8))(v1,v2);
     *(uint64_t *)(self + 0x40) = 0;
@@ -2439,67 +2403,36 @@ struct MaskEffect   // the members used here
 };
 
 void Scaleform_Render_MaskEffect_ChainNext(MaskEffect* self,layout::Render_BundleEntryRange* chain,layout::Render_BundleEntryRange* maskChain)
-
 {
-
   layout::Render_BundleEntry* value1;
-
   layout::Render_BundleEntry* value2;
-
   int value3;
 
   if (((self->MES != 0) && (maskChain != 0)) &&
-
      ((static_cast<uint32_t>(maskChain->Length) & 0x7fffffff) != 0)) {
-
     value1 = maskChain->pFirst;
-
     self->StartEntry.pChain = nullptr;
-
     self->StartEntry.ChainHeight = 0;
-
     self->StartEntry.pNextPattern = value1;
-
     maskChain->pLast->pNextPattern = reinterpret_cast<layout::Render_BundleEntry*>((int64_t *)(&self->EndEntry));
-
     value2 = chain->pFirst;
-
     self->EndEntry.pChain = nullptr;
-
     self->EndEntry.ChainHeight = 0;
-
     self->EndEntry.pNextPattern = value2;
-
     chain->pLast->pNextPattern = &self->PopEntry;
-
     self->PopEntry.pChain = nullptr;
-
     self->PopEntry.ChainHeight = 0;
-
     value3 = (maskChain->Length & 0x7fffffff) + 3 + (chain->Length & 0x7fffffff);
-
     self->Length = value3;
-
     chain->pFirst = &self->StartEntry;
-
     chain->pLast = &self->PopEntry;
-
     chain->Length = value3;
-
     return;
-
   }
-
   self->StartEntry.pNextPattern = nullptr;
-
   self->EndEntry.pNextPattern = chain->pFirst;
-
   self->PopEntry.pNextPattern = chain->pLast;
-
   self->Length = chain->Length & 0x7fffffff;
-
-  return;
-
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_ChainNext
 
@@ -2764,19 +2697,19 @@ struct FilterEffect   // the members used here
 void Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Render_BundleEntryRange* result)
 {
     const uint8_t value1 = self->Contributing;
-    if (!(value1 == 0)) {
-        const uint32_t value2 = self->Length;
+    if (value1 != 0) {
+        const uint32_t nextPattern = self->Length;
         result->pFirst = &self->StartEntry;
-        result->Length = value2;
+        result->Length = nextPattern;
         result->pLast = &self->EndEntry;
         return;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
-    const uint32_t value3 = self->Length;
+    const uint64_t nextPattern = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
+    const uint32_t length = self->Length;
     layout::Render_BundleEntry* value4 = self->StartEntry.pNextPattern;
     result->pFirst = value4;
-    result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(value2);
-    result->Length = value3;
+    result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(nextPattern);
+    result->Length = length;
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_GetRange
 

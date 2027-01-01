@@ -468,8 +468,8 @@ public:
 
 void BGSStoryManager_Revert(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    reinterpret_cast<BGSStoryManagerQuestFinder*>(value1)->Revert();
+    const uint64_t visitor = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    reinterpret_cast<BGSStoryManagerQuestFinder*>(visitor)->Revert();
     *reinterpret_cast<uint32_t*>(self + 0x50) = (*reinterpret_cast<const uint32_t*>(self + 0x50) + 1);
 }
 }   // namespace ns_BGSStoryManager_Revert

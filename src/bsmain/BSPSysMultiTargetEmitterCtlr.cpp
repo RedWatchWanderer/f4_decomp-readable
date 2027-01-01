@@ -40,7 +40,7 @@ void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* pDest)
 {
 	NiPSysEmitterCtlr_CopyMembers();
 	unsigned short u882 = usMaxFullEmitters;
-	pDest->usMaxFullEmitters = (unsigned short)u882;
+	pDest->usMaxFullEmitters = u882;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
@@ -125,7 +125,6 @@ void NiPSysEmitterCtlr_LinkObject();
 void BSPSysMultiTargetEmitterCtlr_LinkObject(void)
 {
     NiPSysEmitterCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141ce52b0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:361
@@ -240,7 +239,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_ctor_char(BSPSysMulti
 	NiPSysEmitterCtlr_ctor_char();
 	apThis->pMasterParticleSystem = apMasterParticleSystem;
 	apThis->pVtable = BSPSysMultiTargetEmitterCtlr_vftable;
-	apThis->usMaxFullEmitters = (unsigned short)((unsigned short)ausMaxFullEmitters);
+	apThis->usMaxFullEmitters = ausMaxFullEmitters;
 	return apThis;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char
@@ -420,14 +419,10 @@ void BSPSysMultiTargetEmitterCtlr_CreateObject();
 void CreateNS_BSPSysMultiTargetEmitterCtlr_Create(void)
 {
     BSPSysMultiTargetEmitterCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141ce5b00
 namespace ns_BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -459,9 +454,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor(
 	NiPSysModifierCtlr_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

@@ -164,11 +164,6 @@ CombatInventoryItem* CombatInventoryItem::DetectLifeEffect_ctor(Actor* apCaster,
 
 // @f4 0x140c5a8f0
 namespace ns_DetectLifeEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DetectLifeEffect;
 
 void ActiveEffect_dtor(DetectLifeEffect* object);  // DetectLifeEffect's destructor
@@ -179,10 +174,7 @@ void* ScalarDeletingDestructor(DetectLifeEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -198,8 +190,7 @@ bool DetectLifeEffect_CheckCustomSkillUseConditions(uint64_t self, uint64_t arg2
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint64_t targetAsActor = MagicTarget_GetTargetAsActor(value1, arg2, arg3, arg4);
-    const uint64_t value3 = TESObjectREFR_pPlayerRefr;
-    return targetAsActor != value3;
+    return targetAsActor != TESObjectREFR_pPlayerRefr;
 }
 }   // namespace ns_DetectLifeEffect_CheckCustomSkillUseConditions
 
@@ -218,15 +209,13 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char DetectLifeEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pCaster;
-	if (v0)
+	if (arArgs->pCaster)
 	{
-	if (v0 == TESObjectREFR_pPlayerRefr)
+	if (arArgs->pCaster == TESObjectREFR_pPlayerRefr)
 	{
-	unsigned __int64 v1 = arArgs->pTarget;
-	if (v1)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v1);
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (targetAsActor)
 	{
 	return 1;
@@ -282,7 +271,6 @@ void ActiveEffect_DoStandardCustomSkillUsage();
 void DetectLifeEffect_Update(void)
 {
     ActiveEffect_DoStandardCustomSkillUsage();
-    return;
 }
 
 // @f4 0x142a95490  bsmain/bspointerhandlemanager.h:615

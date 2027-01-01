@@ -230,7 +230,6 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
 {
     char tokenBuffer[64];
     char postfix[513];
-    char* tokenInPostfix;
     char* pscriptData = (char*)sptr;
     EXPRESSION_OPERATORS eOperator = EXP_COUNT;
     ExpressionOperand eo;
@@ -249,7 +248,7 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
     }
     memcpy(postfix, sptr, postfixSize);
     postfix[postfixSize] = '\0';
-    tokenInPostfix = postfix;
+    char* tokenInPostfix = postfix;
 
     unsigned int uiSize = GetNextToken(&tokenInPostfix, tokenBuffer, eOperator, abEndian, &pscriptData);
     while (uiSize)

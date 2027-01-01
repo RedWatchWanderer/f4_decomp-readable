@@ -233,34 +233,20 @@ bool BSNavmeshSearchFilters::CanCrossEdge(const NavmeshSearchTraversalData& arTr
 }   // namespace ns_BSNavmeshSearchFilters_CanCrossEdge
 
 // @f4 0x14251a1c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSNavmeshSearchFilters_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSNavmeshSearchFilters_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSNavmeshSearchFilters_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x14251a220
 namespace ns_INavmeshSearchFilterSet_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (INavmeshSearchFilterSet, vtable slot 0 is its scalar deleting destructor)
 class INavmeshSearchFilterSet
 {
@@ -274,9 +260,7 @@ void* INavmeshSearchFilterSet::INavmeshSearchFilterSet_scalar_deleting_dtor(unsi
 {
 	this->INavmeshSearchFilterSet::~INavmeshSearchFilterSet();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

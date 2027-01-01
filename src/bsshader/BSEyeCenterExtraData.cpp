@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include <immintrin.h>
 #include "types/BSEyeCenterExtraData.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428a28f0  bsshader/BSEyeCenterExtraData.cpp:26
 namespace ns_BSEyeCenterExtraData_CreateClone {
@@ -28,7 +29,6 @@ void NiFloatsExtraData_CopyMembers();
 void BSEyeCenterExtraData_CopyMembers(void)
 {
     NiFloatsExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x1428a2910  bsshader/BSEyeCenterExtraData.cpp:46
@@ -37,7 +37,6 @@ void NiFloatsExtraData_LoadBinary();
 void BSEyeCenterExtraData_LoadBinary(void)
 {
     NiFloatsExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x1428a2920  bsshader/BSEyeCenterExtraData.cpp:51
@@ -46,7 +45,6 @@ void NiFloatsExtraData_LinkObject();
 void BSEyeCenterExtraData_LinkObject(void)
 {
     NiFloatsExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x1428a2930  bsshader/BSEyeCenterExtraData.cpp:56
@@ -55,7 +53,6 @@ void NiFloatsExtraData_RegisterStreamables();
 void BSEyeCenterExtraData_RegisterStreamables(void)
 {
     NiFloatsExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428a2940  bsshader/BSEyeCenterExtraData.cpp:61
@@ -64,7 +61,6 @@ void NiFloatsExtraData_SaveBinary();
 void BSEyeCenterExtraData_SaveBinary(void)
 {
     NiFloatsExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x1428a2950  bsshader/BSEyeCenterExtraData.cpp:66
@@ -93,7 +89,6 @@ bool BSEyeCenterExtraData::IsEqual(NiObject* pkObject)
 
 // @f4 0x1428a2960  bsshader/BSEyeCenterExtraData.cpp:43
 namespace ns_BSEyeCenterExtraData_CreateObject {
-struct MemoryManager;
 struct EyeCenterExtraData;
 struct ExtraDataHeader
 {
@@ -102,13 +97,9 @@ struct ExtraDataHeader
     const char* name;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
 extern const void* const BSEyeCenterExtraData_vftable[];
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiExtraData_ctor(ExtraDataHeader* extra) throw();
 
 struct EyeCenterExtraData : ExtraDataHeader
@@ -146,11 +137,7 @@ EyeCenterExtraData* BSEyeCenterExtraData_CreateObject()
 {
     AllocationContext context;
     context.Enter(0x3b);
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(EyeCenterExtraData), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(EyeCenterExtraData), 0, false);
     EyeCenterExtraData* extra = storage ? new (storage) EyeCenterExtraData : 0;
     context.Leave();
     return extra;
@@ -196,7 +183,6 @@ void BSEyeCenterExtraData_CreateObject();
 void CreateNS_BSEyeCenterExtraData_Create(void)
 {
     BSEyeCenterExtraData_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSEyeCenterExtraData_Create
 
@@ -232,8 +218,7 @@ extern unsigned char NiFloatsExtraData_vftable[];
 uint64_t BSEyeCenterExtraData_dtor(BSEyeCenterExtraData* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->m_pfValue);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(reinterpret_cast<uint64_t>(self->m_pfValue));
     self->m_pfValue = nullptr;
     return NiExtraData_dtor(reinterpret_cast<uint64_t>(self));
 }
@@ -249,11 +234,7 @@ struct BSEyeCenterExtraData
     void* m_pfValue; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFloatsExtraData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiExtraData_dtor(void*);
 
@@ -265,11 +246,7 @@ void* BSEyeCenterExtraData_scalar_deleting_dtor(BSEyeCenterExtraData* apArg1, in
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -613,16 +590,13 @@ bool TestBoundsAgainstActivePlanes(const Views *views, const __m128 &lowArg,
       __m128 low = _mm_setzero_ps();
       const __m128 high = highArg;
       low = lowArg;
-      int count;
-      const int *indices;
-      count = volume.activeCount;
-      indices = volume.activePlanes;
+      int count = volume.activeCount;
+      const int *indices = volume.activePlanes;
       if (selection) {
         count = selection->count;
         indices = selection->indices;
       }
       if (count) {
-
         const __m128 lo = _mm_cmpgt_ps(volume.boundsMin, high);
         const __m128 hi = _mm_cmpgt_ps(low, volume.boundsMax);
         const __m128 outside = _mm_or_ps(hi, lo);

@@ -45,7 +45,6 @@ void NiObject_LinkObject();
 void NiBSplineBasisData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c34d90  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:75
@@ -54,7 +53,6 @@ void NiObject_RegisterStreamables();
 void NiBSplineBasisData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c34da0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:80
@@ -350,7 +348,6 @@ void NiBSplineBasisData_CreateObject();
 void CreateNS_NiBSplineBasisData_Create(void)
 {
     NiBSplineBasisData_CreateObject();
-    return;
 }
 
 // @f4 0x141c35130  gamebryo/corelibs/nianimation/nibsplinebasis.inl:29

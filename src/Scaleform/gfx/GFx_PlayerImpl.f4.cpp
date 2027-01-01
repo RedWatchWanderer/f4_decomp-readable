@@ -316,7 +316,7 @@ public:
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
           ValueType* GetFirst()       { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };
@@ -2898,7 +2898,7 @@ template<class T, class B = T> class List
 public:
     typedef T ValueType;
           ValueType* GetFirst()       { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };
@@ -10767,7 +10767,7 @@ namespace Scaleform
             for (i = 0, n = pTable->SizeMask; i <= n; i++)
             {
                 HashsetCachedEntry<GFx::StateBagImpl::StatePtr, GFx::StateBagImpl::StatePtrHashOp>* e = &E(i);
-                if (e->IsEmpty() == false)
+                if (!e->IsEmpty())
                 {
                     newHash.Add(pheapAddr, e->Value);
                     e->Clear();
@@ -10993,7 +10993,7 @@ namespace Scaleform
             for (i = 0, n = pTable->SizeMask; i <= n; i++)
             {
                 HashsetCachedEntry<Ptr<Render::Font>, FixedSizeHash<Ptr<Render::Font> >>* e = &E(i);
-                if (e->IsEmpty() == false)
+                if (!e->IsEmpty())
                 {
                     newHash.Add(pheapAddr, e->Value);
                     e->Clear();

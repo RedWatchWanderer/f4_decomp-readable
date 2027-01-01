@@ -524,7 +524,6 @@ namespace hkcdVertexGeometryImpl
 		const Plane& m_edgePlane1;
 		const PlanesCollection* m_geomPlanes;
 	};
-
 }
 
 // src: PDB 1.10.155 0x141fe3f10
@@ -602,7 +601,7 @@ void hkcdVertexGeometryImpl_sortColinearVertices(const hkcdVertexGeometry* geomI
 
 		for (int k = 0; k < numColinearVerts; k++)
 		{
-			colinearVerts[k].m_vtxId = (int)vtxPlanePairs[k].m_vertexIdx;
+			colinearVerts[k].m_vtxId = vtxPlanePairs[k].m_vertexIdx;
 		}
 	}
 }   // namespace ns_hkcdVertexGeometryImpl_sortColinearVertices

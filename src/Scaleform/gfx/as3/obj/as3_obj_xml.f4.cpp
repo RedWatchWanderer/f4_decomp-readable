@@ -9561,14 +9561,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -9799,7 +9797,7 @@ public:
             else
                 return (pHash == it.pHash) && (Index == it.Index);
         }
-        bool operator!=(const ConstIterator& it) const { return !(*this == it); }
+        bool operator!=(const ConstIterator& it) const { return *this != it; }
 
         bool IsEnd() const { return (pHash == 0) || (pHash->pTable == 0) || (Index > (SPInt)pHash->pTable->SizeMask); }
 
@@ -9856,7 +9854,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 namespace Scaleform
@@ -17005,7 +17002,6 @@ real_pcre* pcre_compile(
 }
 
 namespace Scaleform {
-
 typedef uint64_t UPInt;
 typedef int64_t SPInt;
 
@@ -17035,7 +17031,6 @@ public:
 };
 
 namespace GFx {
-
 struct ASStringNode {
     void ReleaseNode();
 
@@ -17095,7 +17090,6 @@ public:
 };
 
 namespace AS3 {
-
 class VM;
 class VMAppDomain;
 class Traits;
@@ -17177,7 +17171,7 @@ public:
         ASStringManager* mgr = pStringManager;
         const String::DataDesc* d = str.GetData();
         return ASString(mgr->CreateStringNode(
-            d->Data, d->Size & static_cast<UPInt>(0x7FFFFFFFFFFFFFFFULL)));
+            d->Data, d->Size & 0x7FFFFFFFFFFFFFFFULL));
     }
 
     uint64_t Builtins[65];
@@ -17241,7 +17235,6 @@ public:
 
 namespace Instances {
 namespace fl {
-
 class Object : public AS3::Object {
 };
 
@@ -17270,7 +17263,6 @@ protected:
     int OptionFlags;
     bool HasNamedGroups;
 };
-
 }  // namespace fl
 }  // namespace Instances
 }  // namespace AS3
@@ -43073,7 +43065,6 @@ namespace Scaleform {
                     ReleaseNode();
             }
             void ReleaseNode();
-
             const char* pData;      // 00
             void* pManager;         // 08
             ASStringNode* pNext;    // 10
@@ -43084,7 +43075,6 @@ namespace Scaleform {
         class ASString {
         public:
             ~ASString() { pNode->Release(); }
-
             ASStringNode* pNode;
         };
 
@@ -43099,12 +43089,9 @@ namespace Scaleform {
             public:
                 enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber };
                 enum { kKindMask = 0x1F };
-
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
                 bool IsNumber() const { return GetKind() == kNumber; }
-
                 void Assign(const Value& other);
-
                 unsigned long Flags;  // 00
                 void* Bonus;          // 08
                 double value;         // 10
@@ -43115,11 +43102,9 @@ namespace Scaleform {
             class VM {
             public:
                 enum ErrorID { eInvokeOnIncompatibleObjectError = 1004 };
-
                 class Error {
                 public:
                     Error(ErrorID id, VM& vm);
-
                     int ID;            // 00
                     ASString Message;  // 08
                 };
@@ -45582,7 +45567,6 @@ namespace InstanceTraits
 // @f4 0x1421811b0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:898
 namespace ns_Scaleform_GFx_AS3_Instances_fl_AttrGet_Call {
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 
 template <class T, int Stat>
@@ -45608,7 +45592,6 @@ struct ArrayDataBase {
 };
 
 namespace GFx { namespace AS3 {
-
 template <int N>
 class RefCountBaseGC
 {
@@ -45648,7 +45631,7 @@ public:
                 pObject = (T*)((uintptr_t)p - 1);
             else if (p->RefCount & 0x3FFFFF)
             {
-                p->RefCount = p->RefCount - 1;
+                --p->RefCount;
                 p->ReleaseInternal();
             }
         }
@@ -45657,7 +45640,6 @@ public:
 };
 
 namespace Instances { namespace fl {
-
 class XML : public RefCountBaseGC<328> {};
 class XMLAttr : public XML {};
 
@@ -80217,7 +80199,7 @@ namespace Scaleform
                 {
                     Release();
                     SetKind(kObject);
-                    value = (Object*)0;
+                    value = nullptr;
                 }
 
                 void Assign(Class* v);

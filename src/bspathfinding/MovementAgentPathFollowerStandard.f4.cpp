@@ -30,6 +30,7 @@
 #include "shared/MovementAgent.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x142504a60  bspathfinding/MovementAgentPathFollowerStandard.cpp:497
 namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
@@ -488,31 +489,6 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(const MovementPlannerUp
 
 // @f4 0x142505860  bspathfinding/MovementAgentPathFollowerStandard.cpp:1335
 namespace ns_MovementAgentPathFollowerStandard_ClearPath {
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // Holds a write lock for its lifetime.  src: PC_PDB_2019 (class name)
 class BSAutoWriteLock {
 public:
@@ -1591,13 +1567,6 @@ struct NiPoint3 {
 struct NiPoint3A : NiPoint3 {
   float w;
 };
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool) throw();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
 class PathIdleData {
 public:
   long uiRefCount;
@@ -1605,9 +1574,7 @@ public:
   PathIdleData() throw();
   void Read(BSPathingStreamRead &) throw();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData *) throw();

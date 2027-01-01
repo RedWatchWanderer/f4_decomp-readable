@@ -1026,10 +1026,6 @@ CombatPathBuilder::CombatPathBuilder(
 
 // @f4 0x1411e36f0  game/ai/combat/CombatPathBuilder.cpp:430
 namespace ns_CombatPathBuilder_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 void BSPathingSolution_dtor(BSPathingSolution*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
@@ -1079,9 +1075,7 @@ struct PathSolutionPtr {
         BSPathingSolution* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -2139,12 +2133,11 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 
 // @f4 0x1411e50e0  game/ai/combat/CombatPathBuilder.cpp:643
 namespace ns_CombatPathBuilder_GetTargetRadius {
-
 float CombatPathBuilder_GetTargetRadius(layout::CombatPathBuilder* self)
 {
     layout::BSPathingSolution* value1 = self->spSolution.pPtr;
     const uint8_t value2 = value1->bRequestGoalUnused;
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         const float value3 = 10.0f;
         return value3;
     }
@@ -2188,9 +2181,9 @@ float CombatPathBuilder::GetTargetHeight() const
 // @f4 0x1411e5140  game/ai/combat/CombatPathBuilder.cpp:552
 void CombatPathBuilder_AdvanceStage(layout::CombatPathBuilder* self)
 {
-    const uint32_t value1 = self->eState;
-    if (!(value1 <= 1)) {
-        if (!(value1 != 2)) {
+    const uint32_t oldState = self->eState;
+    if (!(oldState <= 1)) {
+        if (oldState == 2) {
             self->eState = 0;
             return;
         }
@@ -5626,26 +5619,25 @@ extern "C" void BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_f
 
 unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e170(BSFastNavmeshTriLocation* arStart, Object2* arEnd, Object3* ariLastEdge, void* arFunctor)
 {
-    unsigned char tmp;
     StackObj58 traverseFunctor;
     BSFastNavmeshEdgeLocation edgeLocation;
     BSNavmeshRaycast rayCast;
     int tmp5;
     unsigned short value = arStart->usTriangle;
-    tmp = 0;
+    unsigned char tmp = 0;
     if (value == arEnd->usTriangle && arStart->pNavMesh == arEnd->pNavMesh) return true;
-    float value2 = arStart->Location_x;
-    float value3 = arStart->Location_y;
+    float locationX = arStart->Location_x;
+    float locationY = arStart->Location_y;
     traverseFunctor.bresult = &tmp;
-    void* value4 = arStart->pNavMesh;
+    void* navMesh = arStart->pNavMesh;
     traverseFunctor.arEnd = arEnd;
-    edgeLocation.Location_x = value2;
-    float value5 = arStart->Location_z;
-    edgeLocation.Location_y = value3;
-    edgeLocation.pNavMesh = value4;
+    edgeLocation.Location_x = locationX;
+    float locationZ = arStart->Location_z;
+    edgeLocation.Location_y = locationY;
+    edgeLocation.pNavMesh = navMesh;
     int value6 = ariLastEdge->m0;
     traverseFunctor.arStart = arStart;
-    edgeLocation.Location_z = value5;
+    edgeLocation.Location_z = locationZ;
     edgeLocation.iEdgeIndex = value6;
     traverseFunctor.arFunctor = arFunctor;
     rayCast.rStartLocation = &edgeLocation;
@@ -6104,7 +6096,7 @@ Object* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBu
 	BSTArrayBase_ctor(&apThis->k10);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)aiReserveSize, 0x18);
+	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, aiReserveSize, 0x18);
 	return apThis;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBuilder
@@ -6907,10 +6899,6 @@ extern "C" BSPathingNode* BSPathingNode_operator_assign(BSPathingNode* self, BSP
 
 // @f4 0x1411eafd0
 namespace ns_CombatPathMovementMessageEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementMessage_dtor(void*, int);
 
 void* CombatPathMovementMessageEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -6918,11 +6906,7 @@ void* CombatPathMovementMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6930,11 +6914,6 @@ void* CombatPathMovementMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1411eb030
 namespace ns_CheckNavmeshPathFilter_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AUCheckLineOfSightFilter@BSPathing@@)
 class BSPathing {
 public:
@@ -6958,10 +6937,7 @@ void* CheckNavmeshPathFilter::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CheckNavmeshPathFilter::~CheckNavmeshPathFilter();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6969,22 +6945,14 @@ void* CheckNavmeshPathFilter::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x1411eb080
 namespace ns_CombatNavmeshSearch_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatNavmeshSearch_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatNavmeshSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatNavmeshSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6992,22 +6960,14 @@ void* CombatNavmeshSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1411eb0e0
 namespace ns_CombatPathBuilder_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPathBuilder_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7015,11 +6975,6 @@ void* CombatPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1411eb140
 namespace ns_CombatPathBuilderOpen_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct CombatPathBuilderOpen
 {
 	char pad00[0x80];
@@ -7034,9 +6989,7 @@ CombatPathBuilderOpen* CombatPathBuilderOpen_scalar_deleting_dtor(CombatPathBuil
 	CombatPathBuilder_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -7044,11 +6997,6 @@ CombatPathBuilderOpen* CombatPathBuilderOpen_scalar_deleting_dtor(CombatPathBuil
 
 // @f4 0x1411eb1b0
 namespace ns_CombatPathBuilderStandard_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
 struct CombatRayCastPath
 {
     uint8_t searchState[0x70];
@@ -7093,9 +7041,7 @@ CombatPathBuilderStandard* CombatPathBuilderStandard::CombatPathBuilderStandard_
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7103,10 +7049,6 @@ CombatPathBuilderStandard* CombatPathBuilderStandard::CombatPathBuilderStandard_
 
 // @f4 0x1411eb260
 namespace ns_CombatPathMovementMessage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementMessage_dtor(void*, int);
 
 void* CombatPathMovementMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7114,11 +7056,7 @@ void* CombatPathMovementMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7126,10 +7064,6 @@ void* CombatPathMovementMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1411eb2c0
 namespace ns_IPathBuilder_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IPathBuilder_dtor(void*, int);
 
 void* IPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7137,11 +7071,7 @@ void* IPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7348,45 +7278,24 @@ void BSPathingNode_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
 void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* self,char abFreeMemory)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
 
   if (value1 != 0) {
-
     if (self->iSize != 0) {
-
       value2 = (uint64_t)self->iSize;
-
       do {
-
         BSPathingNode_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x48;
-
-        value2 = value2 - 1;
-
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
-
     }
-
     if (abFreeMemory != '\0') {
-
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-
     }
-
     self->iSize = 0;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1411eb5f0  bscore/bsthashmap.h:283
@@ -8211,7 +8120,6 @@ void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
 {
     CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType
 
@@ -8242,14 +8150,12 @@ uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint
 
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
-    uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
-    if (value1 == 0) {
+    const uint64_t combatController = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
+    if (combatController == 0) {
         return;
     }
-    outputValue1 = apActor;
-    CombatEventSource_NotifyInternal_CombatPathTeleportEvent(value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return;
+    uint64_t outputValue1 = apActor;
+    CombatEventSource_NotifyInternal_CombatPathTeleportEvent(combatController, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x1411ebd10  bspathfinding/BSPathManager.h:179

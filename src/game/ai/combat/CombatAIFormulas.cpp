@@ -87,8 +87,7 @@ TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_CalcDefensiveMult(Actor* apActor)
 {
     TESCombatStyle* pcombatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = pcombatStyle->GeneralData.fDefensiveMult;
-    return v2;
+    return pcombatStyle->GeneralData.fDefensiveMult;
 }
 }   // namespace ns_CombatAIFormulas_CalcDefensiveMult
 
@@ -190,8 +189,8 @@ extern "C" float CombatAIFormulas_CalcModifiedDefensiveMultOffset(Actor* apActor
     if (!(xmm0 > xmm1)) {
         xmm0 = xmm1;
     }
-    xmm0 = xmm0 * xmm7;
-    xmm6 = xmm6 - xmm0;
+    xmm0 *= xmm7;
+    xmm6 -= xmm0;
     return xmm6;
 }
 }   // namespace ns_CombatAIFormulas_CalcModifiedDefensiveMultOffset

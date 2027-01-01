@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "types/NiRTTI.h"
 #include "types/NiInterpolator.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c2b5c0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:48
 void NiBlendInterpolator_LoadBinary();
@@ -12,7 +13,6 @@ void NiBlendInterpolator_LoadBinary();
 void BSBlendTreadTransfInterpolator_LoadBinary(void)
 {
     NiBlendInterpolator_LoadBinary();
-    return;
 }
 
 // @f4 0x141c2b5d0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:57
@@ -21,7 +21,6 @@ void NiBlendInterpolator_LinkObject();
 void BSBlendTreadTransfInterpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c2b5e0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:67
@@ -30,7 +29,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void BSBlendTreadTransfInterpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c2b5f0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:76
@@ -39,7 +37,6 @@ void NiBlendInterpolator_SaveBinary();
 void BSBlendTreadTransfInterpolator_SaveBinary(void)
 {
     NiBlendInterpolator_SaveBinary();
-    return;
 }
 
 // @f4 0x141c2b600  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:86
@@ -48,7 +45,6 @@ void NiBlendInterpolator_IsEqual();
 void BSBlendTreadTransfInterpolator_IsEqual(void)
 {
     NiBlendInterpolator_IsEqual();
-    return;
 }
 
 // @f4 0x141c2b7a0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:97
@@ -172,18 +168,10 @@ void BSBlendTreadTransfInterpolator_CreateObject();
 void CreateNS_BSBlendTreadTransfInterpolator_Create(void)
 {
     BSBlendTreadTransfInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c2bbf0
 namespace ns_BSBlendTreadTransfInterpolator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiBlendInterpolator_dtor(void* object);
 
@@ -200,9 +188,7 @@ void* BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_scalar_dele
 {
 	this->BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -242,7 +228,6 @@ void NiInterpolator_Update();
 void BSBlendTreadTransfInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c2bc80  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:54
@@ -251,7 +236,6 @@ void NiInterpolator_Update_NiColorA();
 void BSBlendTreadTransfInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c2bc90  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:53
@@ -260,7 +244,6 @@ void NiInterpolator_Update_NiPoint3();
 void BSBlendTreadTransfInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c2bca0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:55
@@ -269,7 +252,6 @@ void NiInterpolator_Update_NiQuaternion();
 void BSBlendTreadTransfInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c2bcb0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:51
@@ -278,7 +260,6 @@ void NiInterpolator_Update_bool();
 void BSBlendTreadTransfInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1040  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:24

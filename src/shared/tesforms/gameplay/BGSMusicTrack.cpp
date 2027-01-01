@@ -122,12 +122,9 @@ struct BGSMusicTrack
 	unsigned __int64 pConditions;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSMusicTrack_vftable[];
 extern void* BSIMusicTrack_vftable[];
 void TESCondition_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSMusicTrack_dtor(BGSMusicTrack* apThis)
 {
@@ -136,11 +133,7 @@ void BGSMusicTrack_dtor(BGSMusicTrack* apThis)
 	if (u102)
 	{
 	TESCondition_dtor(u102);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
+	MemoryManager::Instance().Deallocate((void*)u102, false);
 	apThis->pVtable = BSIMusicTrack_vftable;
 	return;
 	}
@@ -208,8 +201,7 @@ void BGSMusicTrack::LoadConditions(unsigned __int64 apFile)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(8, 0, false);
-	unsigned __int64 v1;
-	v1 = r4;
+	unsigned __int64 v1 = r4;
 	if (r4)
 	{
 	unsigned __int64 r5 = TESCondition_ctor(r4);
@@ -326,13 +318,7 @@ bool BGSMusicTrack_lambda_fed41dad_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x1404ba5e0
 namespace ns_BGSMusicTrack_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSMusicTrack_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSMusicTrack_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -340,9 +326,7 @@ void* BGSMusicTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMusicTrack_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -350,13 +334,7 @@ void* BGSMusicTrack_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1404ba640
 namespace ns_BSIMusicTrack_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSIMusicTrack_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSIMusicTrack_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -365,12 +343,7 @@ void* BSIMusicTrack_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

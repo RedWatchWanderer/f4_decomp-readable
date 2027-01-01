@@ -404,7 +404,7 @@ static inline bool IsPlayerTarget(Actor* target) {
 
 static inline bool UsesFurniture(void* p) {
     void* inner = At<void*>(p, 0xb0);
-    return inner ? BGSScene_QPlayerDialogueScene(inner) : (bool)Bit(At<uint32_t>(p, 0xb8), 5);
+    return inner ? BGSScene_QPlayerDialogueScene(inner) : Bit(At<uint32_t>(p, 0xb8), 5);
 }
 
 static inline PlayerCharacter* GetPlayerSingleton() {
@@ -435,7 +435,6 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     Actor* target = apItemActivated ? GetAsActor(apItemActivated) : 0;
     if (target && activator && At<void*>(activator, 0x300) && (Actor_IsSneaking(activator) || Actor_CanBeActivated(target)) &&
         !Bit(At<uint32_t>(target, 0x440), 3)) {
-
     AIProcess* pprocess = At<AIProcess*>(target, 0x300);
     if (!pprocess) return false;
     if (pprocess->GetCommandingActor().iBits != 0 && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) return false;

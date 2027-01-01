@@ -298,16 +298,16 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t apBatchRenderer, u
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value461 = BSMTAManager_pJobDataTLS;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(value461 + 0x8);
+    const uint64_t jobDataTLS = BSMTAManager_pJobDataTLS;
+    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(jobDataTLS + 0x8);
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    localState1.value2 = value461;
-    const uint64_t callResult861 = BSTArrayBase_AddUninitialized(value461 + 0x10, reinterpret_cast<uintptr_t>(&localState1), value621, 16);
+    localState1.value2 = jobDataTLS;
+    const uint64_t callResult861 = BSTArrayBase_AddUninitialized(jobDataTLS + 0x10, reinterpret_cast<uintptr_t>(&localState1), value621, 16);
     if (static_cast<uint32_t>(callResult861) == 0xffffffffu) {
         return callResult861;
     } else {
-        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(value461);
-        if (!(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) == 0)) {
+        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(jobDataTLS);
+        if (((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) != 0) {
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021)) = apBatchRenderer;
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) + 0x8) = apRenderPass;
         }
@@ -663,14 +663,14 @@ unsigned int BSTArray_Add_RegisterObjectTask(Object* apThis, unsigned __int64 aP
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x38);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned int)aP1;
-	v1->u18 = (unsigned char)((unsigned char)aP3);
+	v1->u8 = aP1;
+	v1->u18 = aP3;
 	v1->u10 = aP2;
 	v1->u20 = 0;
 	v1->u28 = 0;
@@ -986,7 +986,6 @@ void BSMTAManager_JobData_dtor(int64_t *self)
   }
   BSTArrayBase_dtor((uint64_t)(self + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSMTAManager_JobData_dtor
 
@@ -1137,7 +1136,7 @@ void BSBatchRenderer_RegisterGeometryGroupPass(unsigned __int64, unsigned __int6
 void RegisterGeometryGroupPassTask::Execute()
 {
 	unsigned char u1c2 = AddToFront;
-	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, (unsigned char)u1c2);
+	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, u1c2);
 }
 
 // @f4 0x142861af0  bsshader/BSMTAManager.cpp:80
@@ -1212,18 +1211,18 @@ struct RegisterObjectTask
 void RegisterObjectTask::BSMTAManager_RegisterObjectTask_Execute()
 {
     uint32_t* idSlot = &BSBatchRenderer_iGroupingAlphas;
-    uint32_t savedId = *idSlot;
+    uint32_t groupingAlphas = *idSlot;
     *idSlot = GroupingAlphas;
     void** contextSlot = &BSBatchRenderer_pCurrentAlphaGroup;
     void* palphaGroup = *contextSlot;
     *contextSlot = pCurrentAlphaGroup;
     uint8_t* flagSlot = &BSBatchRenderer_bAlphaGroupZPrePass;
-    uint8_t savedFlag = *flagSlot;
+    uint8_t alphaGroupZPrePass = *flagSlot;
     *flagSlot = AlphaGroupZPrePass;
     BSMTAManager_pAccumulator->RegisterObject(pGeometry);
-    *idSlot = savedId;
+    *idSlot = groupingAlphas;
     *contextSlot = palphaGroup;
-    *flagSlot = savedFlag;
+    *flagSlot = alphaGroupZPrePass;
 }
 }   // namespace ns_BSMTAManager_RegisterObjectTask_Execute
 

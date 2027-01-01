@@ -30,7 +30,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void bnet_impl_Mutex_lock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 
 // @f4 0x1425ddfe0
@@ -39,5 +38,4 @@ extern void (*imp_LeaveCriticalSection)(void);
 void bnet_impl_Mutex_unlock(void)
 {
     imp_LeaveCriticalSection();
-    return;
 }

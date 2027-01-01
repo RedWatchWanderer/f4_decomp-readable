@@ -161,26 +161,6 @@ void BSFaceGenManager::GetFaceGenModel(const char* apNIFFilename, const char* ap
 // @f4 0x140678e40  shared/facegen/BSFaceGenManager.cpp:364
 namespace ns_BSFaceGenManager_RefreshMeshFromBaseMorphExtraData {
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class CompactingStore
 {
 public:
@@ -257,10 +237,10 @@ void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
         if (pdynamicGeom->GetVertexDesc() & eyeDataFlags) {
             const unsigned int vertexCount = apGeom->VertexCount;
             float* eyeData = static_cast<float*>(
-                MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(vertexCount * sizeof(float), 8));
+                MemoryManager::Instance().GetThreadScrapHeap()->Allocate(vertexCount * sizeof(float), 8));
             memset(eyeData, 0, apGeom->VertexCount * sizeof(float));
             pdynamicGeom->UpdateDynamicPositionsEyeData(psrc, eyeData, false);
-            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(eyeData);
+            MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(eyeData);
         } else {
             pdynamicGeom->UpdateDynamicPositions(psrc, false);
         }

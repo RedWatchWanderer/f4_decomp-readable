@@ -1491,15 +1491,15 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 {
     Scaleform_Render_ImageSwizzlerContext mappedSwizzler;
     int tmp2;
-    TextureManager* result = (TextureManager*)(context->pHAL->vf61(context, dest));
-    ImageSwizzler* result2 = result->GetImageSwizzler();
+    TextureManager* result = context->pHAL->vf61(context, dest);
+    ImageSwizzler* imageSwizzler = result->GetImageSwizzler();
     mappedSwizzler.pImage = dest;
     mappedSwizzler.pCurrentScanline = 0;
     mappedSwizzler.CachedBlockY = 0;
     mappedSwizzler.CachedBlockLine = 0;
     mappedSwizzler.pPlane = 0;
-    mappedSwizzler.Swizzler = (Object6*)result2;
-    result2->Initialize(&mappedSwizzler);
+    mappedSwizzler.Swizzler = (Object6*)imageSwizzler;
+    imageSwizzler->Initialize(&mappedSwizzler);
     unsigned __int64 value11 = (unsigned __int64)dest;
     int value12 = apArg1->SourceRect_y1;
     if (apArg1->SourceRect_y1 < apArg1->SourceRect_y2)
@@ -1516,7 +1516,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
                 mappedSwizzler.Swizzler->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
                 apArg1->Provider->WriteNextPixel(tmp2);
             }
-            cur = cur + 1;
+            ++cur;
         } while ((cur) < apArg1->SourceRect_y2);
         value11 = cur2;
         value12 = cur;
@@ -3142,7 +3142,6 @@ struct Object
 
 class Type1_0
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -3154,7 +3153,7 @@ public:
 
 unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, (unsigned int)auiArg2);
+	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, auiArg2);
 	return auiArg1;
 }
 

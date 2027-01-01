@@ -235,12 +235,11 @@ namespace Scaleform
         void AllocBitSet1::Free(Heap::HeapSegment* seg, void* ptr, unsigned __int64 bytes)
         {
             bool freeBefore, freeAfter, notLast;
-            unsigned __int64 count;
             unsigned char* dataStart = seg->pData;
             unsigned char* dataEnd = dataStart + seg->DataSize;
             unsigned long* bits = GetBitSet(seg);
             unsigned __int64 first = (static_cast<unsigned char*>(ptr) - dataStart) >> MinAlignShift;
-            count = bytes >> MinAlignShift;
+            unsigned __int64 count = bytes >> MinAlignShift;
             markFree(bits, first, count);
             notLast = static_cast<unsigned char*>(ptr) + bytes < dataEnd;
             freeBefore = first && isZero(bits, first - 1);

@@ -12,6 +12,7 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1420f1f40  bsmenu/components/BSGFxShaderFXTarget.cpp:473
 
@@ -133,63 +134,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: pages of N items; the destructor is out of line)
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        T kItems[N];
-        Page* pNext;
-    };
-
-    struct Iterator
-    {
-        Iterator(T* apCurrent, Page* apPage) : pCurrent(apCurrent), pPage(apPage) {}
-        T& operator*() const { return *pCurrent; }
-        T* operator->() const { return pCurrent; }
-        bool operator!=(const Iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        Iterator& operator++()
-        {
-            ++pCurrent;
-            if (pCurrent >= pPage->kItems + N)
-            {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pCurrent = pPage->kItems;
-            }
-            return *this;
-        }
-
-        T* pCurrent;
-        Page* pPage;
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    // src: PC_PDB_2019 (Begin and End: names of the arena's kept copies, e.g. 0x141db8310 and 0x1400ee520 for other items)
-    Iterator Begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? End() : Iterator(pHead ? reinterpret_cast<T*>(pCurrHeadPos) : 0, pHead);
-    }
-    Iterator End() const
-    {
-        T* pEntry = reinterpret_cast<T*>(pCurrAddPos);
-        if (pCurr && pEntry >= pCurr->kItems + N && pCurr->pNext)
-            pEntry = pCurr->pNext->kItems;
-        return Iterator(pEntry, 0);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
 
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject

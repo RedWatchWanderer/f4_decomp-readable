@@ -109,13 +109,10 @@ extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 
 void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
 {
-  int64_t uint;
-
-  uint = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), (uint64_t)(ptr), (uint64_t)(0));
+  int64_t uint = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), (uint64_t)(ptr), (uint64_t)(0));
   if (uint == 0) {
-    hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), (uint64_t)(ptr - 0x10U & 0xfffffffffffffffe), (uint64_t)(0));
+    hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), ptr - 0x10U & 0xfffffffffffffffe, (uint64_t)(0));
   }
-  return;
 }
 
 // @f4 0x141aba170  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:78
@@ -668,7 +665,6 @@ class hkTrackerScanSnapshot { public: struct Block; };
 typedef hkBool (*CmpFn)(const hkTrackerScanSnapshot::Block*, const hkTrackerScanSnapshot::Block*);
 
 namespace hkAlgorithm {
-
 template <typename T>
 class less {
 public:
@@ -700,8 +696,7 @@ begin:
         }
         if (i >= j) {
             if (i != j) {
-                hkTrackerScanSnapshot::Block* zal;
-                zal = pArr[i];
+                hkTrackerScanSnapshot::Block* zal = pArr[i];
                 pArr[i] = pArr[j];
                 pArr[j] = zal;
             }
@@ -718,7 +713,6 @@ begin:
         goto begin;
     }
 }
-
 } // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot
 
@@ -740,7 +734,6 @@ class hkTrackerScanSnapshot { public: struct Block; };
 typedef hkBool (*CmpFn)(const hkTrackerScanSnapshot::Block*, const hkTrackerScanSnapshot::Block*);
 
 namespace hkAlgorithm {
-
 template <typename T>
 class less {
 public:
@@ -772,8 +765,7 @@ begin:
         }
         if (i >= j) {
             if (i != j) {
-                const hkTrackerScanSnapshot::Block* zal;
-                zal = pArr[i];
+                const hkTrackerScanSnapshot::Block* zal = pArr[i];
                 pArr[i] = pArr[j];
                 pArr[j] = zal;
             }
@@ -790,7 +782,6 @@ begin:
         goto begin;
     }
 }
-
 } // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot_2
 

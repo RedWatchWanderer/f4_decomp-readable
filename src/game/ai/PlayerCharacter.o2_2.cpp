@@ -884,27 +884,15 @@ template void BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel:
 
 // @f4 0x140ee2070  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
-
 {
-
-  if (apEntry != (uint64_t *)0x0) {
-
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
-
     *(uint32_t *)(apEntry + 1) = *aValue;
-
     *(uint32_t *)((int64_t)apEntry + 0xc) = aValue[1];
-
     *(uint32_t *)(apEntry + 2) = aValue[2];
-
     *(uint32_t *)((int64_t)apEntry + 0x14) = aValue[3];
-
     apEntry[3] = apNext;
-
   }
-
-  return;
-
 }
 
 // @f4 0x140ee20a0  bscore/BSTScatterTable.h:209
@@ -1552,8 +1540,6 @@ unsigned int CombatManager::GetCombatGroupCount() {
 
 // @f4 0x140ee3020  bsmenu/bstinterpolator.inl:49
 namespace ns_BSTInterpolator_GetCurrent_NiPoint2 {
-
-
 struct GetCurrentPositionFunctor
 {
     uint8_t pad0[3];
@@ -1582,16 +1568,16 @@ void BSTInterpolator::GetCurrent(NiPoint2& aCurrent)
     NiPoint2 finish = Finish;
     NiPoint2 result = finish;
 
-    result.x = result.x - start.x;
-    result.y = result.y - start.y;
+    result.x -= start.x;
+    result.y -= start.y;
 
     NiPoint2 scaled = result;
-    scaled.x = scaled.x * value;
-    scaled.y = scaled.y * value;
+    scaled.x *= value;
+    scaled.y *= value;
 
     result = scaled;
-    result.x = result.x + start.x;
-    result.y = result.y + start.y;
+    result.x += start.x;
+    result.y += start.y;
 
     aCurrent = result;
 }
@@ -3464,7 +3450,7 @@ void* BSTValueEventSource_PlayerAutoAimActorEvent_QValue(UnkObject* self) {
 // TESObjectCELL_QVisCalcDate: word field getter at far offset 0xec.
 // src: reasoned â€” movzx word of an unknown owner's field; Q4 byte arithmetic.
 unsigned short TESObjectCELL_QVisCalcDate(void* self) {
-    return *(unsigned short *)&((fields::TESObjectCELL *)self)->usVisCalcDate;
+    return *&((fields::TESObjectCELL *)self)->usVisCalcDate;
 }
 
 // @f4 0x140eedcf0  bscore/bstevent.h:131

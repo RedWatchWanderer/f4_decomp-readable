@@ -21,6 +21,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSCRC32.h"
 #include "types/NiFile.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cdfb40  bsmain/BSStream.cpp:185
 namespace ns_BSStream_ObjectRefRec {
@@ -391,7 +392,6 @@ void NiStream_Load_uint64();
 void BSStream_Load_uint64(void)
 {
     NiStream_Load_uint64();
-    return;
 }
 
 // @f4 0x141ce01b0  bsmain/BSStream.cpp:62
@@ -400,7 +400,6 @@ void NiStream_Save_uint64();
 void BSStream_Save_uint64(void)
 {
     NiStream_Save_uint64();
-    return;
 }
 
 // @f4 0x141ce01c0  bsmain/BSStream.cpp:64
@@ -409,7 +408,6 @@ void NiStream_Load_NiBinaryStream();
 void BSStream_Load_NiBinaryStream(void)
 {
     NiStream_Load_NiBinaryStream();
-    return;
 }
 
 // @f4 0x141ce01d0  bsmain/BSStream.cpp:65
@@ -419,7 +417,6 @@ void NiStream_Save_NiBinaryStream();
 void BSStream_Save_NiBinaryStream(void)
 {
     NiStream_Save_NiBinaryStream();
-    return;
 }
 }   // namespace ns_BSStream_Save_NiBinaryStream
 
@@ -492,9 +489,9 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
                         size_t uilen = strlen(ptPtr);
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        char* name = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uilen + 1, 0, false);
-                        strcpy_s(name, uilen + 1, ptPtr);
-                        NiStream_RegisterLoader(name, factory);
+                        char* pdude = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uilen + 1, 0, false);
+                        strcpy_s(pdude, uilen + 1, ptPtr);
+                        NiStream_RegisterLoader(pdude, factory);
                     }
                     break;
                 }
@@ -820,18 +817,18 @@ void BSStream::GetModifiedTextureFilename(char* apDstFileName, const char* apSrc
     strcpy_s(psrcfilename, 0x104, apSrcFileName);
     apDstFileName[0] = 0;
 
-    char* dot = strrchr(psrcfilename, '.');
+    char* extension = strrchr(psrcfilename, '.');
     char* pfilenameStart = strrchr(psrcfilename, '\\');
-    char* underscore = strrchr(psrcfilename, '_');
-    if (pfilenameStart && underscore && underscore < pfilenameStart)
-        underscore = 0;
+    char* postfix = strrchr(psrcfilename, '_');
+    if (pfilenameStart && postfix && postfix < pfilenameStart)
+        postfix = 0;
 
-    if (dot) {
+    if (extension) {
         char pext[0xa];
-        strcpy_s(pext, 0xa, dot);
-        if (underscore)
-            *underscore = 0;
-        *dot = 0;
+        strcpy_s(pext, 0xa, extension);
+        if (postfix)
+            *postfix = 0;
+        *extension = 0;
 
         if (psrcfilename[0] == '\\' || psrcfilename[1] == ':' || _strnicmp(psrcfilename, "data", 4) == 0) {
             strcpy_s(apDstFileName, 0x104, psrcfilename);
@@ -1547,19 +1544,12 @@ NiPointer_BSReference* NiPointer_BSReference_operator_assign(NiPointer_BSReferen
 
 // @f4 0x141ce1500
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1574,19 +1564,12 @@ void* NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_scalar_deleting_dtor(voi
 // @f4 0x141ce1570
 namespace ns_NiTPrimitiveArray_NiAVObject_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTPrimitiveArray_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1601,10 +1584,6 @@ void* NiTPrimitiveArray_NiAVObject_scalar_deleting_dtor(void** self, uint32_t fl
 
 // @f4 0x141ce15e0
 namespace ns_BSNodeReferences_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNodeReferences_dtor(void*, int);
 
 void* BSNodeReferences_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1612,11 +1591,7 @@ void* BSNodeReferences_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNodeReferences_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1632,13 +1607,9 @@ struct BSReference
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BSReference_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSReference*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSReference_SetName(BSReference*, int);
 
 BSReference* BSReference_scalar_deleting_dtor(BSReference* apArg1, int apArg2)
@@ -1649,11 +1620,7 @@ BSReference* BSReference_scalar_deleting_dtor(BSReference* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1661,22 +1628,12 @@ BSReference* BSReference_scalar_deleting_dtor(BSReference* apArg1, int apArg2)
 
 // @f4 0x141ce16f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObjectNET {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_NiObjectNET(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObjectNET
 
@@ -1808,9 +1765,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -1923,8 +1880,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_char_Hash(uint64_t self, uint64_t aKey
     uint32_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, BSCRC32::FORCE_CASE_NONE, 0);
-    const uint32_t value3 = outputValue1;
-    return value3;
+    return outputValue1;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_char_Hash
 
@@ -1934,12 +1890,6 @@ namespace ns_BSTScatterTableBase_Rehash_NiObjectNET {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* hash, unsigned __int64 key, unsigned int seed, unsigned int flags);
 
 struct BSTScatterTableEntry
@@ -1968,9 +1918,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1999,9 +1947,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObjectNET
@@ -2082,13 +2028,12 @@ uint64_t BSTScatterTableKernel_ConditionalRemoveAt_char(uint64_t, uint64_t, uint
 uint64_t BSTScatterTableBase_RemoveAtImpl_char(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
-    uint64_t outputValue2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = outputValue1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    outputValue2 = aValue;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_char(self, value4, value3, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t table = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    uint64_t outputValue2 = aValue;
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_char(self, table, value3, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_char

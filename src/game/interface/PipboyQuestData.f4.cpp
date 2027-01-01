@@ -355,8 +355,6 @@ struct BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 : BSTObjectAr
   }
   ~BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32();
 };
-extern void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 *);
-inline BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32::~BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32() { BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(this); }
 extern void PipboyDataGroup_LockDataGroup(PipboyDataGroup *);
 extern void PipboyDataGroup_UnlockDataGroup(PipboyDataGroup *);
 namespace PlayerCharacterQuestEvent {
@@ -1378,27 +1376,6 @@ void PipboyQuestData::AddObjectiveToQuest(
 namespace ns_PipboyQuestData_SetObjectiveToPipboyData {
 // src: PC_PDB_2019 0x140c37790
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apInit, unsigned int* apState);
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager* GetSingleton();
-};
-
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer;
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-inline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-}
-
 class BSFixedStringCS {
 public:
     const char* pData;
@@ -1411,7 +1388,7 @@ class DynamicMemoryManagementPol {
 public:
     void Deallocate(CharT* apBuffer) {
         if (apBuffer) {
-            MemoryManager::GetSingleton()->Deallocate(apBuffer, false);
+            MemoryManager::Instance().Deallocate(apBuffer, false);
         }
     }
 };
@@ -1507,7 +1484,7 @@ public:
     virtual ~PipboyValue();
 
     static void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 
@@ -1845,8 +1822,6 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
 
 // @f4 0x140c38370  game/interface/PipboyQuestData.cpp:696
 namespace ns_PipboyQuestData_lambda_29be46f5_operator_call {
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint64_t PipboyQuestData_ActiveKeySC;
 extern uint64_t PipboyQuestData_EnableKeySC;
 extern uint64_t PipboyQuestData_DescriptionKeySC;
@@ -1867,18 +1842,13 @@ struct PipboyObject;
 struct PipboyPrimitiveValue_bool;
 struct PipboyPrimitiveValue_BSFixedStringCS;
 
-void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-void MemoryManager_Deallocate(char* buffer, void* ptr, bool aligned);
 bool TESQuest_GetActive(const TESQuest* quest);
 void TESQuest_GetCurrentJournalText(const TESQuest* quest, BSStringT_char_1* outText);
 PipboyPrimitiveValue_BSFixedStringCS* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
 PipboyPrimitiveValue_bool* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
 
 inline void DeallocateMemory(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 struct BSStringT_char_1 {
@@ -2025,25 +1995,6 @@ int32_t PipboyQuestData_lambda_29be46f5_operator_call(const QuestUpdateClosure* 
 
 // @f4 0x140c38b30  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_PipboyObject {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-};
-
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
@@ -2067,7 +2018,7 @@ public:
 
 inline void Free(void* memory)
 {
-    MemoryManager::GetSingleton().Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // The empty string.

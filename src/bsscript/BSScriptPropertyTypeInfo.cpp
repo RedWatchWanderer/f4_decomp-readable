@@ -252,7 +252,7 @@ void* BSScript_Internal_AutoPropGetFunction_GetDocString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -558,7 +558,7 @@ void* BSScript_Internal_AutoPropSetFunction_GetDocString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -708,7 +708,7 @@ BSScript::Internal::AutoPropGetFunction::AutoPropGetFunction(BSFixedString const
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kRetType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
-    uiVarIndex = (unsigned int)auiVarIndex;
+    uiVarIndex = auiVarIndex;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_ctor
 
@@ -750,7 +750,7 @@ BSScript::Internal::AutoPropSetFunction::AutoPropSetFunction(BSFixedString const
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kParamType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
-    uiVarIndex = (unsigned int)auiVarIndex;
+    uiVarIndex = auiVarIndex;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_ctor
 
@@ -832,11 +832,7 @@ void BSScript_Internal_AutoPropSetFunction_dtor(AutoPropSetFunction* object)
 // @f4 0x14276e080
 namespace ns_BSScript_Internal_AutoPropGetFunction_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSScript_IFunction_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct AutoPropGetFunction {
     void* vtable;
@@ -851,10 +847,7 @@ extern "C" AutoPropGetFunction* BSScript_Internal_AutoPropGetFunction_scalar_del
     BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -863,11 +856,7 @@ extern "C" AutoPropGetFunction* BSScript_Internal_AutoPropGetFunction_scalar_del
 // @f4 0x14276e0f0
 namespace ns_BSScript_Internal_AutoPropSetFunction_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSScript_IFunction_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct AutoPropSetFunction {
     void* vtable;
@@ -882,10 +871,7 @@ extern "C" AutoPropSetFunction* BSScript_Internal_AutoPropSetFunction_scalar_del
     BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

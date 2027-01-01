@@ -261,17 +261,17 @@ struct WorldSpace
 
 bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
 {
-    bool result = true;
+    bool bexterior = true;
     if (pParentCell)
     {
-        result = !pParentCell->loaded3D;
+        bexterior = !pParentCell->loaded3D;
     }
-    if (result)
+    if (bexterior)
     {
         WorldSpace* pworld = (WorldSpace*)GetWorldspace();
-        result = !pworld || !pworld->pLightingTemplate;
+        bexterior = !pworld || !pworld->pLightingTemplate;
     }
-    return result;
+    return bexterior;
 }
 }   // namespace ns_AiFormulas_GetInDetectionExterior
 
@@ -501,9 +501,9 @@ int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32
     BGSObjectInstance itemInstance;
 
     float value = fPickPocketActorSkillMult_uValue_str * first + fPickPocketActorSkillBase_uValue_str;
-    value = value + (fPickPocketTargetSkillMult_uValue_str * afTargetSkill + fPickPocketTargetSkillBase_uValue_str);
-    value = value + (static_cast<float>(auiValueStolen) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
-    value = value + (fPickPocketWeightMult_uValue_str * afWeightStolen + fPickPocketWeightBase_uValue_str);
+    value += (fPickPocketTargetSkillMult_uValue_str * afTargetSkill + fPickPocketTargetSkillBase_uValue_str);
+    value += (static_cast<float>(auiValueStolen) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
+    value += (fPickPocketWeightMult_uValue_str * afWeightStolen + fPickPocketWeightBase_uValue_str);
 
     BGSObjectInstance_ctor_TESForm(&targetInstance, apTarget, false);
     BGSObjectInstance_ctor_TESForm(&itemInstance, apItemPickpocketing, false);
@@ -571,10 +571,10 @@ void __fastcall AiFormulas_ComputeRandomSandboxActivityStartAndDuration(
     float fStartMax = settings->StartMax->f;
     float fStartMin = settings->StartMin->f;
     if (fStartMin > fStartMax)
-        fStartMax = fStartMax + 24.0f;
+        fStartMax += 24.0f;
     float fStart = BSRandom_Float(fStartMin, fStartMax);
     if ((fStart - 24.0f) >= 0.0f)
-        fStart = fStart - 24.0f;
+        fStart -= 24.0f;
     *afStartOut = fStart;
     *afDurationOut = BSRandom_Float(settings->DurMin->f, settings->DurMax->f);
 }
@@ -913,17 +913,17 @@ public:
 };
 unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
 {
-    unsigned int level = 0;
+    unsigned int eresult = 0;
     unsigned int i = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
     do {
-        if (level != 0) return level;
+        if (eresult != 0) return eresult;
         IntelligenceThreshold* p = *entry;
-        if (auiIntelligenceValue >= p->threshold) level = i;
+        if (auiIntelligenceValue >= p->threshold) eresult = i;
         --entry;
         --i;
     } while (i != 0);
-    return level;
+    return eresult;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
 

@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
+#include "MemoryManager.h"
 
 class NiAnimationKey;
 
@@ -104,27 +105,18 @@ void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 
 // @f4 0x141c51e00  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:57
 namespace ns_NiStepRotKey_DeleteArray {
 class NiAnimationKey;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiStepRotKey_DeleteArray(NiAnimationKey* pkKeyArray)
 {
     if (pkKeyArray != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
 }
 }   // namespace ns_NiStepRotKey_DeleteArray
@@ -136,7 +128,6 @@ void NiRotKey_FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
 void NiStepRotKey_FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys, unsigned char ucSize)
 {
     NiRotKey_FillDerivedVals(pkKeys, uiNumKeys, ucSize);
-    return;
 }
 
 // @f4 0x141c52100  gamebryo/corelibs/nianimation/NiStepRotKey.inl:17
@@ -181,10 +172,6 @@ void* NiStepRotKeyautoloader_ctor(NiStepRotKeyautoloader* apArg1)
 }   // namespace ns_NiStepRotKeyautoloader_ctor
 
 // @f4 0x141c52160
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NiStepRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
@@ -192,21 +179,13 @@ void* NiStepRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -219,7 +198,6 @@ void NiRotKey_Equal(const NiAnimationKey&, const NiAnimationKey&);
 void NiStepRotKey_Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
 {
     NiRotKey_Equal(key0, key1);
-    return;
 }
 }   // namespace ns_NiStepRotKey_Equal
 

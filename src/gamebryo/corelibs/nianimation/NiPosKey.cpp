@@ -78,13 +78,13 @@ void NiPosKey_Equal();
 
 void NiPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_Equal;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_Equal;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_FillDerivedVals_address;
 }
 }   // namespace ns_NiPosKey_RegisterSupportedFunctions
 
@@ -189,8 +189,8 @@ NiPoint3* NiPosKey_GenInterpDefault(NiPoint3* out, float fTime, const char* pkKe
             out->z = ((const Key_141c2ebf0*)(pkKeys + offset))->z;
             return out;
         }
-        uint32_t index = 0;
-        NiPosKey_GenInterp(out, fTime, pkKeys, eType, uiNumKeys, &index, ucSize);
+        uint32_t uiLastIdx = 0;
+        NiPosKey_GenInterp(out, fTime, pkKeys, eType, uiNumKeys, &uiLastIdx, ucSize);
         return out;
     }
     out->x = NiPosKey_ms_kDefault;

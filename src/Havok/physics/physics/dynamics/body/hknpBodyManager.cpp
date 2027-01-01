@@ -95,7 +95,7 @@ void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, P
     if (source != 0)
     {
         uint32_t* pu6 = source->m_occupancy.m_storage.m_words.m_data;
-        int count = (int)source->m_occupancy.m_storage.m_words.m_size;
+        int count = source->m_occupancy.m_storage.m_words.m_size;
         if (rdx[2] < count) count = rdx[2];
         {
           int* srcPtr = (int*)pu6;
@@ -1972,9 +1972,8 @@ struct hkMemoryAllocator {
 
 void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->blockAlloc();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((hkMemoryAllocator*)(self))->blockAlloc();
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
 
@@ -1989,9 +1988,8 @@ struct hkMemoryAllocator {
 
 void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->blockFree();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((hkMemoryAllocator*)(self))->blockFree();
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
 
@@ -2338,41 +2336,21 @@ template void hkArrayBase<hkAabb16>::_setSize(hkMemoryAllocator&, int);
 namespace ns_hkMapBase_clear_ushort {
 struct Pair;
 struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
-
 void hkMapBase_clear_ushort(hkMapBase* self)
-
 {
-
-  int value1;
-
   int64_t index;
-
-  int64_t value3;
-
-  value1 = self->m_hashMod + 1;
-
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
 
   if (0 < value1) {
-
     index = 0;
-
     do {
-
       *(uint16_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffff;
-
-      value3 = value3 + -1;
-
-      index = index + 0x10;
-
+      --value3;
+      index += 0x10;
     } while (value3 != 0);
-
   }
-
-  self->m_numElems = self->m_numElems & 0x80000000;
-
-  return;
-
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_ushort
 
@@ -2662,8 +2640,8 @@ uint64_t hkMapBase_findKey_ushort(hkMapBase*, uint32_t);
 uint64_t hkMapBase_hasKey_ushort(hkMapBase* arg1, uint64_t arg2, uint64_t key)
 {
     const uint64_t callResult1 = hkMapBase_findKey_ushort(arg1, static_cast<uint32_t>(static_cast<uint16_t>(key)));
-    const uint32_t value2 = arg1->m_hashMod;
-    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)) <= static_cast<int32_t>(value2));
+    const uint32_t hashMod = arg1->m_hashMod;
+    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)) <= static_cast<int32_t>(hashMod));
     return arg2;
 }
 }   // namespace ns_hkMapBase_hasKey_ushort

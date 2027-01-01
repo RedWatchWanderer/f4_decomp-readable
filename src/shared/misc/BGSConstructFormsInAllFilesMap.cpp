@@ -1450,12 +1450,12 @@ uint64_t TESForm_InitItem(uint64_t);
 
 uint32_t CallInitItem(const ConstructFormData* arFormData)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arFormData->pForm);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
-    if ((static_cast<uint8_t>((value2 >> 3)) & 1) != 0) {
+    const uint64_t form = reinterpret_cast<uint64_t>(arFormData->pForm);
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(form + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 3)) & 1) != 0) {
         return BSContainer::Continue;
     }
-    TESForm_InitItem(value1);
+    TESForm_InitItem(form);
     return BSContainer::Continue;
 }
 }   // namespace ns_CallInitItem
@@ -3080,7 +3080,7 @@ void BGSConstructedForms_dtor(uint64_t self)
     for (;;) {
         loopValue1 = (loopValue1 - 0x18);
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value361 == static_cast<uint64_t>(0))) {
+        if (value361 != static_cast<uint64_t>(0)) {
             BSTArrayHeapAllocator_Deallocate(loopValue1);
             *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
         }
@@ -4005,7 +4005,7 @@ namespace ns_TESDataHandler_QCompiledFiles {
     struct TESDataHandler { char m_pad[1];
     TESDataHandler* QCompiledFiles();
 };
-TESDataHandler* TESDataHandler::QCompiledFiles() { return (TESDataHandler*)(this + 0xfc0); }
+TESDataHandler* TESDataHandler::QCompiledFiles() { return this + 0xfc0; }
 }   // namespace ns_TESDataHandler_QCompiledFiles
 
 // @f4 0x14017ee20  shared/tesforms/world/TESObjectREFR.h:2095

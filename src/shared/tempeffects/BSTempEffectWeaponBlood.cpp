@@ -410,11 +410,11 @@ void BSTempEffectWeaponBlood_dtor(BSTempEffectWeaponBlood* apArg1)
     }
     if (apArg1->spWeapon != 0)
     {
-        NiAVObject* value4 = apArg1->spWeapon;
+        NiAVObject* oldWeapon = apArg1->spWeapon;
         long count1 = _InterlockedDecrement((long*)&apArg1->spWeapon->m_uiRefCount);
         if (count1 == 0)
         {
-            value4->DeleteThis();
+            oldWeapon->DeleteThis();
         }
     }
     BSTempEffect_dtor(apArg1);

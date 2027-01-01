@@ -37,6 +37,7 @@
 #include "BSTArray_inst.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 template <class T, class Allocator> class BSTArray;
 
@@ -320,7 +321,7 @@ void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats
             } else {
                 unsigned index = static_cast<unsigned>(it.pCurrent - (points.local ? points.stored : points.heap));
                 if (points.count.size == 1) {
-                    if ((points.local ? points.stored : points.heap)) points.count.size = 0;
+                    if (points.local ? points.stored : points.heap) points.count.size = 0;
                 } else {
                     unsigned remaining = points.count.size - index - 1;
                     points.count.MoveItems((points.local ? points.stored : points.heap), index, index + 1, remaining, sizeof(SamplePoint));
@@ -554,12 +555,7 @@ struct BSTScatterTableBase
 // The object that receives each entry.  src: reasoned name
 struct EntryOwner;
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void SoundIDReleaseFunc_operator_call_NiNode(EntryOwner* owner, void* key, uint64_t value);
-void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
 void BSTScatterTableBase_KillTable_SoundIDReleaseFunc(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
@@ -579,9 +575,7 @@ void BSTScatterTableBase_KillTable_SoundIDReleaseFunc(BSTScatterTableBase* map, 
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
+            MemoryManager::Instance().Deallocate((OwnedObject*)entry, false);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -814,17 +808,12 @@ struct SignalHandle
 };
 struct SignalList;
 struct BSTArrayBase;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 bool BSSoundHandle_Stop(SignalHandle* signal) throw();
 void BSSoundHandle_Release(SignalHandle* signal, bool release) throw();
 void BSTArrayHeapAllocator_Deallocate(SignalList* signals) throw();
 void BSTArrayBase_dtor(BSTArrayBase* count) throw();
 void BSTArrayHeapAllocator_dtor(SignalList* signals) throw();
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct BSTArrayBase
 {
@@ -877,9 +866,7 @@ void SoundIDReleaseFunc_operator_call_NiNode(Callback*, CallbackData*, SignalLis
     if (apIDA)
     {
         apIDA->SignalList::~SignalList();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apIDA, false);
+        MemoryManager::Instance().Deallocate(apIDA, false);
     }
 }
 }   // namespace ns_SoundIDReleaseFunc_operator_call_NiNode
@@ -925,7 +912,7 @@ unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* a
 	{
 	if (!((unsigned char)(apArg1->iFormFlags >> 5) & 1))
 	{
-	if ((apArg1->u60 & 1))
+	if (apArg1->u60 & 1)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal10, &apArg1->k30);
 	if (apThis->bMute)
@@ -943,13 +930,8 @@ unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* a
 
 // @f4 0x1407d5610
 namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BSSoundHandle {
@@ -968,9 +950,7 @@ void* BSTArray_BSSoundHandle_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -979,10 +959,6 @@ void* BSTArray_BSSoundHandle_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray
 // @f4 0x1407d5690
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_108 {
 extern char BSTArrayBase_IAllocatorFunctor_vftable;                 // ??_7IAllocatorFunctor@BSTArrayBase@@6B@
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -996,10 +972,7 @@ Cls* Cls::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocat
 {
     vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1007,21 +980,13 @@ Cls* Cls::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocat
 
 // @f4 0x1407d56e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

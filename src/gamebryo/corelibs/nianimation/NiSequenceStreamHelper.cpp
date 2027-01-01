@@ -12,7 +12,6 @@ void NiObjectNET_LoadBinary();
 void NiSequenceStreamHelper_LoadBinary(void)
 {
     NiObjectNET_LoadBinary();
-    return;
 }
 
 // @f4 0x141c46240  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:33
@@ -21,7 +20,6 @@ void NiObjectNET_LinkObject();
 void NiSequenceStreamHelper_LinkObject(void)
 {
     NiObjectNET_LinkObject();
-    return;
 }
 
 // @f4 0x141c46250  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:38
@@ -30,7 +28,6 @@ void NiObjectNET_RegisterStreamables();
 void NiSequenceStreamHelper_RegisterStreamables(void)
 {
     NiObjectNET_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c46260  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:43
@@ -39,7 +36,6 @@ void NiObjectNET_SaveBinary();
 void NiSequenceStreamHelper_SaveBinary(void)
 {
     NiObjectNET_SaveBinary();
-    return;
 }
 
 // @f4 0x141c46270  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:48
@@ -48,7 +44,6 @@ void NiObjectNET_IsEqual();
 void NiSequenceStreamHelper_IsEqual(void)
 {
     NiObjectNET_IsEqual();
-    return;
 }
 
 // @f4 0x141c46280  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:25
@@ -105,7 +100,6 @@ void NiSequenceStreamHelper_CreateObject();
 void CreateNS_NiSequenceStreamHelper_Create(void)
 {
     NiSequenceStreamHelper_CreateObject();
-    return;
 }
 
 // @f4 0x141c46340  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.h:30
@@ -125,7 +119,6 @@ ConstructedObject* NiSequenceStreamHelper_ctor(ConstructedObject* object)
 // @f4 0x141c46380
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiObjectNET_dtor(void*, int);
 
@@ -134,11 +127,7 @@ void* NiSequenceStreamHelper_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiObjectNET_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

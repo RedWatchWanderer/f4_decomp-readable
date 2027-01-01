@@ -34,13 +34,11 @@ BSTFunction_ButtonHintDataWithClone_ctor(uint64_t *self,int64_t arParentObject,u
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x20;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_ButtonHintDataWithClone_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];
@@ -265,11 +263,7 @@ void std_unique_ptr_dtor_ButtonHintDataVector(layout::std_unique_ptr_ButtonHintD
     if (arg1 != 0)
     {
         ButtonHintDataVector_dtor(arg1);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
+        MemoryManager::Instance().Deallocate(arg1, false);
     }
 }
 
@@ -289,8 +283,7 @@ void std_unique_ptr_dtor_ButtonHintDataWithClone(char* self)
     if (value1 != 0) {
         ButtonHintData_dtor((value1 + 0x98));
         ButtonHintData_dtor(value1);
-        int value4 = MemoryManager_Instance_uiinitFence;
-        if (value4 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -335,7 +328,7 @@ void ButtonHintDataVector_dtor(uint64_t self)
     BSTArrayBase_dtor(self + 0x68);
     BSTArrayHeapAllocator_dtor(self + 0x58);
     const uint32_t value471 = *reinterpret_cast<const uint32_t*>(self + 0x40);
-    if (!((static_cast<uint8_t>((value471 >> 6)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value471 >> 6)) & 1) != 0) {
         const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self + 0x38);
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value631, self + 0x38, value591);
@@ -344,7 +337,7 @@ void ButtonHintDataVector_dtor(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0;
     BSTArray_dtor_BSGFxFunctionBase(self + 0x20);
     const uint32_t value921 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    if (!((static_cast<uint8_t>((value921 >> 6)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value921 >> 6)) & 1) != 0) {
         const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(self);
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value1061, self, value1021);
@@ -456,11 +449,7 @@ namespace ns_std_default_delete_ButtonHintDataVector_operator_call {
 struct OwnedObject;
 
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 void ButtonHintDataVector_dtor(OwnedObject*);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void std_default_delete_ButtonHintDataVector_operator_call(void* unused, void* _Ptr)
@@ -470,10 +459,7 @@ void std_default_delete_ButtonHintDataVector_operator_call(void* unused, void* _
 
     ButtonHintDataVector_dtor((OwnedObject*)_Ptr);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_default_delete_ButtonHintDataVector_operator_call
 
@@ -492,8 +478,7 @@ void std_default_delete_ButtonHintDataWithClone_operator_call(char* self, char* 
     if (_Ptr != 0) {
         ButtonHintData_dtor((_Ptr + 0x98));
         ButtonHintData_dtor(_Ptr);
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(_Ptr, false);
@@ -503,11 +488,6 @@ void std_default_delete_ButtonHintDataWithClone_operator_call(char* self, char* 
 
 // @f4 0x140b07b90
 namespace ns_BSTEventSink_ButtonBarMenuUpdateEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ButtonBarMenuUpdateEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -525,10 +505,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ButtonBarMenuUpdateEvent>* object, u
 {
     object->BSTEventSink<ButtonBarMenuUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -536,11 +513,6 @@ void* ScalarDeletingDestructor(BSTEventSink<ButtonBarMenuUpdateEvent>* object, u
 
 // @f4 0x140b07be0
 namespace ns_BSTEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class SaveLoadMessageStringEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -558,10 +530,7 @@ void* ScalarDeletingDestructor(BSTEventSink<SaveLoadMessageStringEvent>* object,
 {
     object->BSTEventSink<SaveLoadMessageStringEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -580,10 +549,7 @@ void* DeleteBSTFunctionOfButtonHintDataWithClone(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_ButtonHintDataWithClone_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -593,10 +559,6 @@ namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_scalar_deleting
 extern void* BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ButtonBarMenuUpdateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfButtonBarMenuUpdateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfButtonBarMenuUpdateEvent(void* object, uint32_t flags) {
@@ -604,10 +566,7 @@ void* DeleteEventSourceOfButtonBarMenuUpdateEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -615,24 +574,6 @@ void* DeleteEventSourceOfButtonBarMenuUpdateEvent(void* object, uint32_t flags) 
 
 // @f4 0x140b07db0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state) throw();  // one-time singleton setup
-	void Deallocate(void* a_block, bool a_aligned) throw();
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern int32_t MemoryManager_Instance_uiinitFence;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 struct ButtonHintData
 {
 	~ButtonHintData() { ButtonHintData_dtor(); }
@@ -644,7 +585,7 @@ struct ButtonHintData
 
 struct ButtonHintDataWithClone
 {
-	static void operator delete(void* a_block) { MemoryManager::GetSingleton().Deallocate(a_block, false); }
+	static void operator delete(void* a_block) { MemoryManager::Instance().Deallocate(a_block, false); }
 
 	ButtonHintData first;   // 00
 	ButtonHintData ClonedButton;  // 98
@@ -664,7 +605,7 @@ std_unique_ptr_ButtonHintDataWithClone* std_unique_ptr_ButtonHintDataWithClone::
 {
 	this->~std_unique_ptr_ButtonHintDataWithClone();
 	if (a_flags & 1)
-		MemoryManager::GetSingleton().Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	return this;
 }
 }   // namespace ns_std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone
@@ -692,22 +633,14 @@ void *ObjectStub::ButtonBarMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140b07ea0
 namespace ns_ButtonHintDataVector_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ButtonHintDataVector_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ButtonHintDataVector_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ButtonHintDataVector_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -715,10 +648,6 @@ void* ButtonHintDataVector_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140b07f00
 namespace ns_ButtonHintDataWithClone_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct ButtonHintData
 {
 	char data[0x8];
@@ -737,9 +666,7 @@ ButtonHintDataWithClone* ButtonHintDataWithClone_scalar_deleting_dtor(ButtonHint
 	ButtonHintData_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -835,10 +762,9 @@ void BSTArray_Clear_ButtonHintDataWithClone(BSTArray* self,char abFreeMemory)
 {
   int64_t value1;
   uint64_t value2;
-  int64_t *value3;
 
-  value3 = (int64_t *)self->pBuffer;
-  if (value3 != (int64_t *)0x0) {
+  int64_t *value3 = (int64_t *)self->pBuffer;
+  if (value3 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
@@ -847,12 +773,12 @@ void BSTArray_Clear_ButtonHintDataWithClone(BSTArray* self,char abFreeMemory)
           ButtonHintData_dtor((uint64_t)(value1 + 0x98));
           ButtonHintData_dtor((uint64_t)(value1));
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
         }
-        value3 = value3 + 1;
-        value2 = value2 - 1;
+        ++value3;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -860,19 +786,12 @@ void BSTArray_Clear_ButtonHintDataWithClone(BSTArray* self,char abFreeMemory)
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_ButtonHintDataWithClone
 
 // @f4 0x140b08300  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ButtonHintDataWithClone {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void*, int*);
 extern "C" void ButtonHintData_dtor(void* object);
-
-void MemoryManager_Deallocate(void*, void*, bool);
 
 struct Object
 {
@@ -913,9 +832,7 @@ void BSTArray_DestructItems_ButtonHintDataWithClone(BSTArray* container, uint32_
         {
             ButtonHintData_dtor(&object->unk98);
             ButtonHintData_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
         ++slot;
     }
@@ -1232,11 +1149,7 @@ void std_unique_ptr_Delete_ButtonHintDataVector(layout::std_unique_ptr_ButtonHin
     if (arg1 != 0)
     {
         ButtonHintDataVector_dtor(arg1);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
+        MemoryManager::Instance().Deallocate(arg1, false);
     }
 }
 
@@ -1256,8 +1169,7 @@ void std_unique_ptr_Delete_ButtonHintDataWithClone(char* self)
     if (value1 != 0) {
         ButtonHintData_dtor((value1 + 0x98));
         ButtonHintData_dtor(value1);
-        int value4 = MemoryManager_Instance_uiinitFence;
-        if (value4 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -1268,10 +1180,6 @@ void std_unique_ptr_Delete_ButtonHintDataWithClone(char* self)
 // @f4 0x140b09510  VC/Memory:1432
 namespace ns_std_unique_ptr_reset_ButtonHintDataVector {
 extern "C" void ButtonHintDataVector_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct std_unique_ptr_ButtonHintDataVector
 {
@@ -1286,10 +1194,7 @@ extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_ButtonH
     }
     if (rbx != nullptr) {
         ButtonHintDataVector_dtor(rbx);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
     self->_Myptr = _Ptr;
 }

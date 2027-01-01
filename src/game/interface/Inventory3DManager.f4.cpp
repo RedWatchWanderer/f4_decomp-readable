@@ -3098,20 +3098,6 @@ struct NiUpdateData {
   NiUpdateData() : fTime(0), pCamera(0), b(0), FadeNodeDepth(0) {}
 };
 
-class ScrapHeap;
-class MemoryManager {
-public:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
 struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
   NiAVObject *Key;
   NiNode *Value;
@@ -3158,7 +3144,7 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound) {
     objsToIgnore.table.uiSize = 0;
     objsToIgnore.table.uiFree = 0;
     objsToIgnore.table.uiLastFree = 0;
-    objsToIgnore.table.pThreadScrapHeap = GetMemoryManager().GetThreadScrapHeap();
+    objsToIgnore.table.pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     objsToIgnore.table.pTable = 0;
     Closure fn = {objsToIgnore};
     BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(apObject, fn);

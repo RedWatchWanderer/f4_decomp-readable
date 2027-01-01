@@ -8,6 +8,7 @@
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 #include "types/NiExtraDataContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c1b5f0  gamebryo/corelibs/nianimation/NiInterpController.cpp:126
 void NiTimeController_CopyMembers();
@@ -15,7 +16,6 @@ void NiTimeController_CopyMembers();
 void NiInterpController_CopyMembers(void)
 {
     NiTimeController_CopyMembers();
-    return;
 }
 
 // @f4 0x141c1b600  gamebryo/corelibs/nianimation/NiInterpController.cpp:135
@@ -24,7 +24,6 @@ void NiTimeController_LoadBinary();
 void NiInterpController_LoadBinary(void)
 {
     NiTimeController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c1b610  gamebryo/corelibs/nianimation/NiInterpController.cpp:140
@@ -33,7 +32,6 @@ void NiTimeController_LinkObject();
 void NiInterpController_LinkObject(void)
 {
     NiTimeController_LinkObject();
-    return;
 }
 
 // @f4 0x141c1b620  gamebryo/corelibs/nianimation/NiInterpController.cpp:145
@@ -42,7 +40,6 @@ void NiTimeController_RegisterStreamables();
 void NiInterpController_RegisterStreamables(void)
 {
     NiTimeController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c1b630  gamebryo/corelibs/nianimation/NiInterpController.cpp:150
@@ -51,7 +48,6 @@ void NiTimeController_SaveBinary();
 void NiInterpController_SaveBinary(void)
 {
     NiTimeController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c1b640  gamebryo/corelibs/nianimation/NiInterpController.cpp:155
@@ -60,7 +56,6 @@ void NiTimeController_IsEqual();
 void NiInterpController_IsEqual(void)
 {
     NiTimeController_IsEqual();
-    return;
 }
 
 // @f4 0x141c1b650  gamebryo/corelibs/nianimation/NiInterpController.cpp:41
@@ -380,7 +375,7 @@ Object* NiInterpController_ctor(Object* apThis)
 {
 	NiTimeController_ctor();
 	apThis->pVtable = NiInterpController_vftable;
-	apThis->m_uFlags = apThis->m_uFlags & 0xffdf;
+	apThis->m_uFlags &= 0xffdf;
 	return apThis;
 }
 
@@ -392,11 +387,6 @@ Object* NiInterpController_ctor(Object* apThis)
 struct NiInterpController;
 
 void NiTimeController_dtor(NiInterpController* self);
-void MemoryManager_UpdateInitState(void* manager, unsigned int* initFence);
-void MemoryManager_Deallocate(void* manager, void* block, bool freeMemory);
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 void* NiInterpController_scalar_deleting_dtor(NiInterpController* self, unsigned int flags)
 {
@@ -405,10 +395,8 @@ void* NiInterpController_scalar_deleting_dtor(NiInterpController* self, unsigned
     if ((flags & 1) != 0)
     {
         // The pool must be fully initialized before it can take a block back.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

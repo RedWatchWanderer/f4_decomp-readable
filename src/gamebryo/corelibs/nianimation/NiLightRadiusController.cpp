@@ -59,7 +59,6 @@ void NiFloatInterpController_LoadBinary();
 void NiLightRadiusController_LoadBinary(void)
 {
     NiFloatInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c3ce60  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:84
@@ -68,7 +67,6 @@ void NiFloatInterpController_LinkObject();
 void NiLightRadiusController_LinkObject(void)
 {
     NiFloatInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c3ce70  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:92
@@ -77,7 +75,6 @@ void NiFloatInterpController_RegisterStreamables();
 void NiLightRadiusController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c3ce80  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:99
@@ -86,7 +83,6 @@ void NiFloatInterpController_SaveBinary();
 void NiLightRadiusController_SaveBinary(void)
 {
     NiFloatInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c3ce90  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:107
@@ -95,7 +91,6 @@ void NiFloatInterpController_IsEqual();
 void NiLightRadiusController_IsEqual(void)
 {
     NiFloatInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c3cea0  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:15
@@ -239,14 +234,10 @@ void NiLightRadiusController_CreateObject();
 void CreateNS_NiLightRadiusController_Create(void)
 {
     NiLightRadiusController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3d140
 namespace ns_NiLightRadiusController_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -275,9 +266,7 @@ NiLightRadiusController* NiLightRadiusController_scalar_deleting_dtor(NiLightRad
 	NiTimeController_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

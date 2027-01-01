@@ -36,7 +36,7 @@ void NiLightColorController::CopyMembers(Arg1* pkDest)
 {
 	NiPoint3InterpController_CopyMembers();
 	unsigned short u502 = m_uFlags;
-	pkDest->m_uFlags = (unsigned short)u502;
+	pkDest->m_uFlags = u502;
 }
 }   // namespace ns_NiLightColorController_CopyMembers
 
@@ -73,7 +73,6 @@ void NiPoint3InterpController_LinkObject();
 void NiLightColorController_LinkObject(void)
 {
     NiPoint3InterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c3c290  gamebryo/corelibs/nianimation/NiLightColorController.cpp:160
@@ -390,7 +389,6 @@ void NiLightColorController_CreateObject();
 void CreateNS_NiLightColorController_Create(void)
 {
     NiLightColorController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3c700  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

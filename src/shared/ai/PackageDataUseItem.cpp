@@ -21,12 +21,6 @@ void** TESUseItemPackageData_ctor(void** apThis)
 
 // @f4 0x140723c80  shared/ai/PackageDataUseItem.cpp:41
 namespace ns_TESUseItemPackageData_Copy {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 PackageLocation* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(PackageLocation* location, PackageLocation* source, int32_t flags);
 
@@ -38,9 +32,7 @@ public:
 
 inline void* AllocatePackageLocation()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    return MemoryManager::Instance().Allocate(0x20, 0, false);
 }
 
 void TESUseItemPackageData::Copy(TESPackageData* apCopy)
@@ -196,8 +188,7 @@ void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __in
 	Local18 bhasLocation;
 	bhasLocation.u0 = 0;
 	unsigned __int64 loadDataEndian = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
-	unsigned __int64 v1;
-	v1 = loadDataEndian;
+	unsigned __int64 v1 = loadDataEndian;
 	if (bhasLocation.u0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -205,8 +196,7 @@ void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __in
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
-	unsigned __int64 v0;
-	v0 = r2;
+	unsigned __int64 v0 = r2;
 	if (r2)
 	{
 	unsigned __int64 r3 = PackageLocation_ctor(r2);
@@ -235,12 +225,8 @@ struct PackageLocation
     virtual ~PackageLocation();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_vftable[];
 extern unsigned char TESUseItemPackageData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TESUseItemPackageData_scalar_deleting_dtor(TESUseItemPackageData* apArg1, int apArg2)
 {
@@ -252,11 +238,7 @@ void* TESUseItemPackageData_scalar_deleting_dtor(TESUseItemPackageData* apArg1, 
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

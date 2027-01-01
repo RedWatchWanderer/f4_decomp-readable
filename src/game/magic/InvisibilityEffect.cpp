@@ -235,7 +235,6 @@ void ValueModifierEffect_Update();
 void InvisibilityEffect_Update(void)
 {
     ValueModifierEffect_Update();
-    return;
 }
 
 // @f4 0x140c60120  game/magic/InvisibilityEffect.cpp:46
@@ -450,10 +449,7 @@ void* ScalarDeletingDestructor(InvisibilityEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

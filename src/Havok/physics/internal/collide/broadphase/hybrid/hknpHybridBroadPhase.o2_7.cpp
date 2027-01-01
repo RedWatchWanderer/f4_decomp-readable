@@ -126,13 +126,13 @@ void hknpHybridBroadPhase_updateNonVolatileTree(hknpHybridBroadPhase* apArg1, hk
     hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16* sub = (hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16*)(((void**)apArg1)[(__int64)treeIndex + 2]);
     hknpHybridBroadPhaseUtils_update(0, sub, bodies, 0, (updateAll == 0), sub->m_numLeaves);
     ((unsigned char*)apArg1)[(__int64)treeIndex + 88] = 0;
-    Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
-    if (result3->m8 < result3->m18)
+    Object* monitorStream = TlsGetValue(hkMonitorStream_m_instance);
+    if (monitorStream->m8 < monitorStream->m18)
     {
-        Object2* value6 = result3->m8;
-        result3->m8->m0 = "Et";
+        Object2* value6 = monitorStream->m8;
+        monitorStream->m8->m0 = "Et";
         value6->m8 = (int)__rdtsc();
-        result3->m8 = (Object2*)&value6->m10;
+        monitorStream->m8 = (Object2*)&value6->m10;
     }
 }
 }   // namespace ns_hknpHybridBroadPhase_updateNonVolatileTree

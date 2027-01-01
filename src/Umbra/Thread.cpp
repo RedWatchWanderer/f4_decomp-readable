@@ -144,7 +144,6 @@ extern void (*imp_TlsAlloc)(void);
 void Umbra_Thread_allocTls(void)
 {
     imp_TlsAlloc();
-    return;
 }
 
 // @f4 0x14291c6b0

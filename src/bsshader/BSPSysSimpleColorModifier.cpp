@@ -12,6 +12,7 @@
 #include "types/BSShaderProperty.h"
 #include "enums/BSVisit.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428c6c10  bsshader/BSPSysSimpleColorModifier.cpp:264
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
@@ -146,7 +147,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysSimpleColorModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x1428c6dd0  bsshader/BSPSysSimpleColorModifier.cpp:307
@@ -155,7 +155,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysSimpleColorModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c6de0  bsshader/BSPSysSimpleColorModifier.cpp:312
@@ -202,23 +201,7 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream& kStream)
 
 // @f4 0x1428c6fb0  bsshader/BSPSysSimpleColorModifier.cpp:282
 namespace ns_BSPSysSimpleColorModifier_CreateObject {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned int etMemContextS;
-
-class MemoryManager {
-public:
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool aligned);
-    static MemoryManager* GetInstance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return (MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-protected:
-    static void UpdateInitState(char* manager, unsigned int* state);
-};
 
 struct Saved { unsigned int value; };
 
@@ -251,7 +234,7 @@ NiObject* BSPSysSimpleColorModifier::CreateObject()
     Saved previous = { etMemContextS };
     etMemContextS = 0x3b;
 
-    BSPSysSimpleColorModifier* pkObject = (BSPSysSimpleColorModifier*)MemoryManager::GetInstance()->Allocate(0x80, 0, false);
+    BSPSysSimpleColorModifier* pkObject = (BSPSysSimpleColorModifier*)MemoryManager::Instance().Allocate(0x80, 0, false);
     if (pkObject) {
         NiPSysModifier_ctor((NiPSysModifier*)pkObject);
         pkObject->vtable = BSPSysSimpleColorModifier_vftable;
@@ -650,7 +633,6 @@ void BSPSysSimpleColorModifier_CreateObject();
 void CreateNS_BSPSysSimpleColorModifier_Create(void)
 {
     BSPSysSimpleColorModifier_CreateObject();
-    return;
 }
 
 // @f4 0x1428c7970  bsmain/bsnodevisitation.h:130
@@ -766,10 +748,6 @@ uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, BSGeometry* apG
 }   // namespace ns_CreateUniqueMaterialFunctor_operator_call
 
 // @f4 0x1428c7a80
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* BSPSysSimpleColorModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -777,11 +755,7 @@ void* BSPSysSimpleColorModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

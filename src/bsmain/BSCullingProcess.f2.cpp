@@ -241,15 +241,15 @@ public:
 bool BSCullingProcess::TestBaseVisibility(const NiBound& aBound) const
 {
     const NiFrustumPlanes& kplanes = m_bUseCustomPlanes ? m_kCustomPlanes : m_kPlanes;
-    bool bVisible = true;
-    for (unsigned int i = 0; i < NiFrustumPlanes::MAX_PLANES && bVisible; ++i)
+    bool bvisible = true;
+    for (unsigned int i = 0; i < NiFrustumPlanes::MAX_PLANES && bvisible; ++i)
     {
         if (kplanes.IsPlaneActive(i))
         {
-            bVisible = aBound.WhichSide(kplanes.GetPlane(i)) != NiPlane::NEGATIVE_SIDE;
+            bvisible = aBound.WhichSide(kplanes.GetPlane(i)) != NiPlane::NEGATIVE_SIDE;
         }
     }
-    return bVisible;
+    return bvisible;
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_NiBound
 

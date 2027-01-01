@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/IFormFactory.h"
+#include "MemoryManager.h"
 
 // @f4 0x14032d4d0  shared/tesforms/objects/TESObjectANIO.cpp:29
 namespace ns_TESObjectANIO_ctor {
@@ -45,7 +46,7 @@ void* TESObjectANIO_ctor(TESObjectANIO* apArg1)
     apArg1->cFormType = 0x56;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -164,10 +165,6 @@ ConcreteFormFactory<TESObjectANIO, 86>::~ConcreteFormFactory()
 // @f4 0x14032daa0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectANIO_86_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -189,10 +186,7 @@ ConcreteFormFactory<TESObjectANIO, 86>* ConcreteFormFactory_TESObjectANIO_86_sca
 {
     object->ConcreteFormFactory<TESObjectANIO, 86>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -202,10 +196,6 @@ ConcreteFormFactory<TESObjectANIO, 86>* ConcreteFormFactory_TESObjectANIO_86_sca
 // @f4 0x14032db10
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -227,10 +217,7 @@ ConcreteFormFactory<TESObjectANIO, 86>* ConcreteObjectFormFactory_TESObjectANIO_
 {
     object->ConcreteFormFactory<TESObjectANIO, 86>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -239,7 +226,6 @@ ConcreteFormFactory<TESObjectANIO, 86>* ConcreteObjectFormFactory_TESObjectANIO_
 
 // @f4 0x14032db80
 namespace ns_TESObjectANIO_scalar_deleting_dtor {
-struct MemoryManager;
 struct StringEntry;
 struct MaterialSwap;
 class TESObjectANIO;
@@ -258,15 +244,11 @@ struct ModelComponent
 };
 
 extern const void* TESObjectANIO_vftable_BGSModelMaterialSwap;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESForm_ClearData(TESObjectANIO* object);
 void BSFixedString_dtor(StringEntry** string);
 void BGSModelMaterialSwap_dtor(ModelComponent* model);
 void TESForm_dtor(TESObjectANIO* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 class TESFileArray;
 class TESObjectANIO
@@ -296,23 +278,16 @@ TESObjectANIO* TESObjectANIO_scalar_deleting_dtor(TESObjectANIO* object, uint32_
     object->TESObjectANIO::~TESObjectANIO();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_TESObjectANIO_scalar_deleting_dtor
 
 // @f4 0x14032dc20  shared/formcomponents/TESForm.h:210
-class MemoryManager;
 class TESObjectANIO;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectANIO* TESObjectANIO_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -329,12 +304,9 @@ public:
 TESObjectANIO* ConcreteFormFactory<TESObjectANIO, static_cast<ENUM_FORM_ID>(86)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x70;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return TESObjectANIO_ctor(storage);
     }

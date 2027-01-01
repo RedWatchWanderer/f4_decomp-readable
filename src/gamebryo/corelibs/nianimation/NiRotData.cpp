@@ -9,6 +9,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c44600  gamebryo/corelibs/nianimation/NiRotData.cpp:111
 namespace ns_NiRotData_LoadBinary {
@@ -67,7 +68,6 @@ void NiObject_LinkObject();
 void NiRotData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c446e0  gamebryo/corelibs/nianimation/NiRotData.cpp:142
@@ -76,7 +76,6 @@ void NiObject_RegisterStreamables();
 void NiRotData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c446f0  gamebryo/corelibs/nianimation/NiRotData.cpp:147
@@ -383,12 +382,12 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRo
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
+        int numKeys = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, value4, value3, numKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiRotData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)
@@ -435,7 +434,6 @@ void NiRotData_CreateObject();
 void CreateNS_NiRotData_Create(void)
 {
     NiRotData_CreateObject();
-    return;
 }
 
 // @f4 0x141c44bf0
@@ -443,8 +441,6 @@ namespace ns_NiRotData_scalar_deleting_dtor {
 extern const void* const NiRotData_vftable[];
 extern const void* const NiRefObject_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern void (*NiAnimationKey_ms_deletes_12[])(void*);
 
@@ -457,8 +453,6 @@ struct NiRotData
     NiRotKey* m_pkKeys;
     int32_t m_eType;
 };
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, NiRotData* object, int mode);
 
 void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 {
@@ -475,9 +469,7 @@ void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

@@ -350,7 +350,6 @@ public:
 		virtual void getVertex(int index, hkVector4& vertexOut) const = 0;
 		virtual bool isWeldingAllowed(int vertexA, int vertexB) const;
 	};
-
 };
 
 namespace hkcdDynamicTree
@@ -392,7 +391,6 @@ namespace hkcdDynamicTree
 			hkVector4 m_center;
 			hkVector4 m_extent;
 		};
-
 	};
 
 	// src: PDB 1.10.155 (class and members)
@@ -881,7 +879,7 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
 			}
 			else
 			{
-				hkIntVector i; i.set((int)(vertex & MASK_X), (int)((vertex >> BitsX) & MASK_Y), (int)((vertex >> SHIFT_Z) & MASK_Z), 0);
+				hkIntVector i; i.set(vertex & MASK_X, (vertex >> BitsX) & MASK_Y, (vertex >> SHIFT_Z) & MASK_Z, 0);
 				i.convertS32ToF32(unpacked);
 			}
 			output.setAddMul(config.m_origin, unpacked, config.m_scale);
@@ -2638,7 +2636,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -3726,7 +3724,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -3892,7 +3890,7 @@ if (numVertices < numAllocatedVertices)
 						targetInput.m_shapeKey = targetShapeInfo.m_shapeKeyPath.getKey();
 						targetInput.m_shape = shape;
 
-						if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST, (m_queryAndTargetSwapped == false), queryInput, targetInput))
+						if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST, !m_queryAndTargetSwapped, queryInput, targetInput))
 						{
 							continue;
 						}
@@ -4903,7 +4901,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -5877,7 +5875,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -6970,7 +6968,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -8069,7 +8067,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -8235,7 +8233,7 @@ if (numVertices < numAllocatedVertices)
 						targetInput.m_shapeKey = targetShapeInfo.m_shapeKeyPath.getKey();
 						targetInput.m_shape = shape;
 
-						if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST, (m_queryAndTargetSwapped == false), queryInput, targetInput))
+						if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST, !m_queryAndTargetSwapped, queryInput, targetInput))
 						{
 							continue;
 						}
@@ -11007,7 +11005,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -11173,7 +11171,7 @@ if (numVertices < numAllocatedVertices)
 						targetInput.m_shapeKey = targetShapeInfo.m_shapeKeyPath.getKey();
 						targetInput.m_shape = shape;
 
-						if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST, (m_queryAndTargetSwapped == false), queryInput, targetInput))
+						if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST, !m_queryAndTargetSwapped, queryInput, targetInput))
 						{
 							continue;
 						}
@@ -12030,7 +12028,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -13086,7 +13084,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}

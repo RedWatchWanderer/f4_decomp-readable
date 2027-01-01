@@ -190,9 +190,9 @@ bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
   spVM = BSTSingletonSDMBase_pinstanceS_GameVM->spVM;
   unsigned uiCount;
   const int iError = akStorage.Read(4, (unsigned char *)&uiCount);
-  unsigned uiNumSounds = iError == 0 ? uiCount : 0;
+  unsigned uicount = iError == 0 ? uiCount : 0;
   bool bretVal = iError == 0;
-  for (unsigned uicurItem = 0; uicurItem < uiNumSounds && bretVal; ++uicurItem) {
+  for (unsigned uicurItem = 0; uicurItem < uicount && bretVal; ++uicurItem) {
     unsigned uiSoundID;
     bretVal = akStorage.Read(4, (unsigned char *)&uiSoundID) == 0;
     if (bretVal) {
@@ -216,25 +216,6 @@ bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
 
 // @f4 0x141356380  game/script/eventhandlers/BGSGameScriptSoundCallbackMgr.cpp:137
 namespace ns_GameScript_SoundCallbackMgr_HandleSoundCompletion {
-class MemoryManager {
-public:
-    void Deallocate(void* pMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -443,7 +424,7 @@ namespace SoundMgrInternal {
 class WaitingOnSoundScripts {
 public:
     ~WaitingOnSoundScripts() { BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&kScripts); }
-    void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
+    void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
     void DecRef()

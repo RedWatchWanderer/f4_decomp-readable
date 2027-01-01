@@ -36,6 +36,7 @@
 #include "types/hkbAssetLoader.h"
 #include "enums/hkbNodeType.h"
 #include "BSTScrapHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141703050  bsanimation/BShkbUtils.cpp:309
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1253,21 +1254,21 @@ namespace BShkbUtils
     // src: PC_PDB_2019 0x1417050c0
     bool IsGraphInTransition(const hkbCharacter& arCharacter)
     {
-        bool bInTransition = false;
+        bool breturnVal = false;
         hkbBehaviorGraph* prootBehavior = arCharacter.m_behaviorGraph.val();
         if (prootBehavior && prootBehavior->m_isActive)
         {
             hkArray<hkbNodeInfo*, hkContainerHeapAllocator>& ractiveNodes = *prootBehavior->m_activeNodes;
-            for (int i = 0; !bInTransition && i < ractiveNodes.getSize(); ++i)
+            for (int i = 0; !breturnVal && i < ractiveNodes.getSize(); ++i)
             {
-                hkbNodeInfo* pNodeInfo = ractiveNodes[i];
-                if (!pNodeInfo || !pNodeInfo->m_nodeTemplate || !pNodeInfo->m_nodeTemplate->isTransitionEffect())
+                hkbNodeInfo* pnodeInfo = ractiveNodes[i];
+                if (!pnodeInfo || !pnodeInfo->m_nodeTemplate || !pnodeInfo->m_nodeTemplate->isTransitionEffect())
                 {
-                    bInTransition = false;
+                    breturnVal = false;
                     continue;
                 }
-                hkbNode* peffect = pNodeInfo->m_nodeClone;
-                bInTransition = true;
+                hkbNode* peffect = pnodeInfo->m_nodeClone;
+                breturnVal = true;
                 if (!peffect || peffect->m_type != HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT)
                     continue;
                 hkLocalArray<hkbNodeChildInfo> childInfos(peffect->getMaxNumChildren(1));
@@ -1279,10 +1280,10 @@ namespace BShkbUtils
                 {
                     uinumActive += childInfo.m_childInfos[j].m_stopped == false;
                 }
-                bInTransition = uinumActive > 1;
+                breturnVal = uinumActive > 1;
             }
         }
-        return bInTransition;
+        return breturnVal;
     }
 }
 }   // namespace ns_BShkbUtils_IsGraphInTransition
@@ -1786,14 +1787,6 @@ public:
 	bool Insert(const Key& aKey, const Value& aValue) { return kTable.Insert(aKey, aValue); }
 };
 
-
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena
-{
-public:
-	~BSTObjectArena();
-	char pad00[0x40];
-};
 
 template <class T>
 struct BSTScrapSetEntry
@@ -3389,16 +3382,6 @@ struct BSTTuple {
     Second second;
 };
 
-
-template <class T, class Alloc, unsigned int BlockSize>
-class BSTObjectArena {
-public:
-    void Add(const T& value) { new (Reserve()) T(value); }
-
-private:
-    void* Reserve();
-    unsigned char arenaState[0x40];
-};
 
 class hkbVariableValueSet : public hkReferencedObject {
 public:

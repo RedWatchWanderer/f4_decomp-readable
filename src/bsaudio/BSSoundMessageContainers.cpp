@@ -13,7 +13,6 @@ void SoundMessageList_Clear();
 void SoundMessageList_dtor(void)
 {
     SoundMessageList_Clear();
-    return;
 }
 
 // @f4 0x141aee570  bsaudio/BSSoundMessageContainers.cpp:36
@@ -196,7 +195,6 @@ void SoundMessageStack_Clear();
 void SoundMessageStack_dtor(void)
 {
     SoundMessageStack_Clear();
-    return;
 }
 
 // @f4 0x141aee7d0  bsaudio/BSSoundMessageContainers.cpp:159
@@ -255,23 +253,6 @@ void SoundMessageStack::Push(BSSoundMessage** apMsg)
 // @f4 0x141aee890  bsaudio/BSSoundMessageContainers.cpp:180
 namespace ns_SoundMessageStack_Pop {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool aligned);
-
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 
 class BSSoundMessage {
 public:
@@ -322,7 +303,7 @@ BSSoundMessage* SoundMessageStack::Pop() {
         message->pNext = nullptr;
         --uiCount;
     } else if (bBottomless) {
-        void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(BSSoundMessage), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(BSSoundMessage), 0, false);
         message = storage ? ::new (storage) BSSoundMessage : nullptr;
         message->pNext = nullptr;
         uiTimeLastAllocated = GetTickCount64();
@@ -333,11 +314,6 @@ BSSoundMessage* SoundMessageStack::Pop() {
 
 // @f4 0x141aee970  bsaudio/BSSoundMessageContainers.cpp:203
 namespace ns_SoundMessageStack_Clear {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class NiRefObject
 {
 public:
@@ -390,9 +366,7 @@ struct BSSoundMessage
     ~BSSoundMessage() throw() {}
     static void operator delete(void* p) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -442,11 +416,7 @@ void* BSSoundMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSoundMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

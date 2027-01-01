@@ -9,6 +9,7 @@
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bd1350  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:29
 extern "C" {
@@ -103,7 +104,6 @@ void NiExtraData_LinkObject();
 void NiFloatExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd13e0  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:53
@@ -112,7 +112,6 @@ void NiExtraData_RegisterStreamables();
 void NiFloatExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd13f0  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:58
@@ -205,13 +204,6 @@ NiFloatExtraData::NiFloatExtraData() : m_fValue(0)
 
 // @f4 0x141bd1560
 namespace ns_NiFloatExtraData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
@@ -228,9 +220,7 @@ void* NiFloatExtraData::NiFloatExtraData_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiFloatExtraData::~NiFloatExtraData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

@@ -12,11 +12,6 @@
 
 // @f4 0x140282210  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class MovementController;
 struct MovementAgent {
     const void* vtable;
@@ -63,9 +58,7 @@ template<>
 // src: PC_PDB_2019 0x140282210
 MovementAgent* BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAgent>::Create() const
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentAnimationDriven), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentAnimationDriven), 0, false);
     return new (storage) MovementHandlerAgentAnimationDriven;
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven

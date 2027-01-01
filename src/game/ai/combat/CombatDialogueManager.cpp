@@ -283,11 +283,8 @@ void* CombatDialogueManager_FindDialogue(void*, void*, void*, int, int, bool, fl
 
 bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void* apSpeaker, void* apTarget, int aiDialogueType, int aiDialogueTopic, bool abInterrupt, float afOverrideTimer)
 {
-    bool found;
-    void* pdialogue;
-
-    pdialogue = CombatDialogueManager_FindDialogue(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, abInterrupt, afOverrideTimer);
-    found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, pdialogue, -1.0);
+    void* pdialogue = CombatDialogueManager_FindDialogue(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, abInterrupt, afOverrideTimer);
+    bool found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, pdialogue, -1.0);
     return found;
 }
 
@@ -484,12 +481,12 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
                 const float fdistanceMult = topicData && topicData->pDistanceMultSetting ? topicData->pDistanceMultSetting->uValue.f : 1.0f;
                 const BGSSoundOutput* poutputModel = static_cast<BGSSoundOutput*>(
                     BGSDefaultObjectManager::QInstance().defaultObjects[BGSDefaultObjectManager::kDialogueSoundOutput]);
-                const float baseDistance = poutputModel && poutputModel->pAttenuation
+                const float fmaxDistance = poutputModel && poutputModel->pAttenuation
                     ? poutputModel->pAttenuation->GetMaxDistance()
                     : FLT_MAX;
                 const float distanceSquared = CombatUtilities::CalculateDistanceSquared(speaker, BSAudioManager_GetListenerPosition(BSAudioManager_QInstance()));
                 BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-                const float maxDistance = baseDistance * fdistanceMult;
+                const float maxDistance = fmaxDistance * fdistanceMult;
 
                 result = distanceSquared > maxDistance * maxDistance
                     ? nullptr
@@ -620,13 +617,13 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* apCombatBlackboar
     case 5:
     {
         if ((unsigned int)(aiDialogueTopic - 0x3f) <= 0xb)
-            entry = (TimerEntry*)((char*)&DetectionDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x3f) * 0x38);
+            entry = (TimerEntry*)(&DetectionDialogueTopicDataArray + (int64_t)(aiDialogueTopic - 0x3f) * 0x38);
         break;
     }
     case 3:
     {
         if ((unsigned int)(aiDialogueTopic - 0x19) <= 0x14)
-            entry = (TimerEntry*)((char*)&CombatDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x19) * 0x38);
+            entry = (TimerEntry*)(&CombatDialogueTopicDataArray + (int64_t)(aiDialogueTopic - 0x19) * 0x38);
         break;
     }
     }

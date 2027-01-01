@@ -60,7 +60,6 @@ void NiFloatInterpController_LoadBinary();
 void NiLightDimmerController_LoadBinary(void)
 {
     NiFloatInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c3ca10  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:101
@@ -69,7 +68,6 @@ void NiFloatInterpController_LinkObject();
 void NiLightDimmerController_LinkObject(void)
 {
     NiFloatInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c3ca20  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:106
@@ -87,7 +85,6 @@ void NiFloatInterpController_SaveBinary();
 void NiLightDimmerController_SaveBinary(void)
 {
     NiFloatInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c3ca50  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:120
@@ -278,7 +275,6 @@ void NiLightDimmerController_CreateObject();
 void CreateNS_NiLightDimmerController_Create(void)
 {
     NiLightDimmerController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3ccb0
@@ -327,9 +323,6 @@ void NiFloatInterpController_dtor(NiFloatInterpController* container)
 
 // @f4 0x141c3cce0
 namespace ns_NiLightDimmerController_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -358,9 +351,7 @@ NiLightDimmerController* NiLightDimmerController_scalar_deleting_dtor(NiLightDim
 	NiTimeController_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

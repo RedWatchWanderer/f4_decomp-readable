@@ -1023,7 +1023,7 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
             for (; key.current != pEnd; ++key.current)
             {
                 int iKey = *key.current;
-                if (iKey == 0xff && newEntry.bRemappable == false)
+                if (iKey == 0xff && !newEntry.bRemappable)
                     continue;
 
                 UserEventMapping newMapping = newEntry;

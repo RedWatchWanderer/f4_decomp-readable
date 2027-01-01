@@ -109,15 +109,13 @@ void SitWaitMenu_dtor(SitWaitMenu* apArg1)
         void* value7 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value2 = sub->m10;
-            void* value3 = sub->m0;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -146,8 +144,7 @@ void SitWaitMenu_OnMenuStackChanged(char* self)
     SitWaitMenu_UpdateSitWaitVisibility(self);
     uint8_t value4 = *((self + 0x61));
     if (value2 != value4) {
-        char* value5 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        ControlMap_SetInputContext(value5, UserEvents::ICI_SITWAIT, value4);
+        ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_SITWAIT, value4);
         uint8_t value7 = *((self + 0x61));
         uint32_t value8 = value7 != 0 ? 0x12 : 0x22;
         *reinterpret_cast<uint32_t*>((self + 0x68)) = value8;

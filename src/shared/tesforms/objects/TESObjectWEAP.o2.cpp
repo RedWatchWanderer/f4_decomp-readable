@@ -42,6 +42,7 @@
 #include "enums/MELEE_ATTACK_SPEED.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -93,14 +94,9 @@ template void BSTArray<NiPoint2, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403593d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create {
-class MemoryManager;
 class TESObjectWEAP;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectWEAP* TESObjectWEAP_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -117,12 +113,9 @@ public:
 TESObjectWEAP* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x300;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return TESObjectWEAP_ctor(storage);
     }
@@ -804,41 +797,22 @@ namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex 
 extern uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 0x5f);
-
   return 0xffffffff;
-
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex
 
@@ -1421,7 +1395,6 @@ extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, unsigned int);
 bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTreePolicy* apArg1, void* arKey, void* arValue)
 {
     StackObj40 tmp;
-    uint32_t tmp3;
     uint8_t tmp2;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp4;
 
@@ -1446,31 +1419,31 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTre
     }
 
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&tmp);
-    void* value6 = apArg1->pRoot;
+    void* root = apArg1->pRoot;
     tmp4.rHandler = &tmp2;
     tmp.m8 = 0;
-    tmp3 = 0;
+    uint32_t tmp3 = 0;
     tmp4.uiUniqueKey = 1;
 
-    bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, value6, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
+    bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, root, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
 
     if (tmp3 != 0)
     {
         BSTBTreePolicy_Node* value10;
         if (apArg1->pAvailNodes != 0)
         {
-            void* value8 = apArg1->pAvailNodes;
+            void* oldAvailNodes = apArg1->pAvailNodes;
             apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m30;
-            value10 = (BSTBTreePolicy_Node*)value8;
+            value10 = (BSTBTreePolicy_Node*)oldAvailNodes;
         }
         else
         {
-            void* result4 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
             apArg1->uiAllocatedSize += 6;
-            value10 = (BSTBTreePolicy_Node*)result4;
+            value10 = (BSTBTreePolicy_Node*)memory;
         }
         value10->uiUsedEntries = 1;
-        value10->m30 = value6;
+        value10->m30 = root;
         value10->m0 = tmp.m0;
         value10->m38 = (void*)tmp.m8;
         apArg1->pRoot = value10;
@@ -5386,7 +5359,7 @@ void init_WeaponUtils_weaponToWeaponBoneName()
     {
         BSFixedString_ctor(cur);
         cur = (uint8_t*)cur + 0x8;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_WeaponUtils_weaponToWeaponBoneName);
 }

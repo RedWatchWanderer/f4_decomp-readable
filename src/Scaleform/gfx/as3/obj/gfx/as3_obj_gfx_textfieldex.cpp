@@ -9478,16 +9478,16 @@ uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value1 == 0)) {
-        if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
-            *reinterpret_cast<uint64_t*>(self + 0x68) = value1 - 0x1;
+    const uint64_t oldRelatedObj = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (oldRelatedObj != 0) {
+        if ((static_cast<uint8_t>(oldRelatedObj) & 1) != 0) {
+            *reinterpret_cast<uint64_t*>(self + 0x68) = oldRelatedObj - 0x1;
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if (!((value2 & 0x3fffff) == 0)) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldRelatedObj + 0x20);
+        if ((refCount & 0x3fffff) != 0) {
+            *reinterpret_cast<uint32_t*>(oldRelatedObj + 0x20) = (refCount - 1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldRelatedObj);
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
         return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
@@ -9893,16 +9893,16 @@ uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value1 == 0)) {
-        if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
-            *reinterpret_cast<uint64_t*>(self + 0x68) = value1 - 0x1;
+    const uint64_t oldRelatedObj = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (oldRelatedObj != 0) {
+        if ((static_cast<uint8_t>(oldRelatedObj) & 1) != 0) {
+            *reinterpret_cast<uint64_t*>(self + 0x68) = oldRelatedObj - 0x1;
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if (!((value2 & 0x3fffff) == 0)) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldRelatedObj + 0x20);
+        if ((refCount & 0x3fffff) != 0) {
+            *reinterpret_cast<uint32_t*>(oldRelatedObj + 0x20) = (refCount - 1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldRelatedObj);
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
         return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
@@ -11964,22 +11964,22 @@ void GamePadAnalogEvent::AS3Constructor(unsigned int argc, Object* argv)
     int v;
     int tmp2;
     Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(this, argc, argv);
-    if ((unsigned int)argc >= 4)
+    if (argc >= 4)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(&argv->m60, &tmp2, &v);
         this->Code = v;
     }
-    if ((unsigned int)argc >= 5)
+    if (argc >= 5)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(&argv->m80, &tmp2, &v);
         this->ControllerIdx = v;
     }
-    if ((unsigned int)argc >= 6)
+    if (argc >= 6)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->ma0, &tmp2, &v);
         this->XValue = (*(double*)&v);
     }
-    if ((unsigned int)argc >= 7)
+    if (argc >= 7)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->mc0, &tmp2, &v);
         this->YValue = (*(double*)&v);
@@ -12006,7 +12006,7 @@ void TextField::AppendHtml(unsigned __int64 putf8Str, unsigned __int64 utf8Len, 
 {
 	unsigned __int64 r0 = Scaleform_Render_Text_DocView_AppendHtml_char(pDocument, putf8Str, utf8Len, condenseWhite, pimgInfoArr);
 	unsigned __int64 v0 = r0;
-	Flags = Flags | 0x10000;
+	Flags |= 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendHtml
 
@@ -12034,17 +12034,16 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_TextField_ClearImageSubstitutor(layout::TextField* self)
 {
-    layout::Text_DocView* value1 = self->pDocument.pObject;
-    layout::DocView_ImageSubstitutor* value2 = value1->pImageSubstitutor;
-    if (value2 == 0) {
-        value1->pImageSubstitutor = nullptr;
+    layout::Text_DocView* document = self->pDocument.pObject;
+    layout::DocView_ImageSubstitutor* oldImageSubstitutor = document->pImageSubstitutor;
+    if (oldImageSubstitutor == 0) {
+        document->pImageSubstitutor = nullptr;
         return;
     }
-    Scaleform_ArrayDataBase_dtor_DocView(reinterpret_cast<uint64_t>(value2));
+    Scaleform_ArrayDataBase_dtor_DocView(reinterpret_cast<uint64_t>(oldImageSubstitutor));
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(value2));
-    value1->pImageSubstitutor = nullptr;
-    return;
+    reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(oldImageSubstitutor));
+    document->pImageSubstitutor = nullptr;
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearImageSubstitutor
 
@@ -12076,15 +12075,12 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_Clone(uint64_t, uint64_t);
 
 int64_t * Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone(int64_t arg1,int64_t *arg2)
 {
-  uint64_t *value1;
-  uint64_t *value2;
-  int64_t value3;
   uint64_t value4;
 
   Scaleform_GFx_AS3_Instances_fl_events_Event_Clone((uint64_t)(arg1), (uint64_t)(arg2));
-  value3 = *arg2;
-  value1 = (uint64_t *)(arg1 + 0x68);
-  value2 = (uint64_t *)(value3 + 0x68);
+  int64_t value3 = *arg2;
+  uint64_t *value1 = (uint64_t *)(arg1 + 0x68);
+  uint64_t *value2 = (uint64_t *)(value3 + 0x68);
   if (value1 != value2) {
     value4 = *value1;
     if (value4 != 0) {
@@ -12097,7 +12093,7 @@ int64_t * Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone(int64_t arg1,int
       }
       else {
         if ((*(uint32_t *)(value4 + 0x20) & 0x3fffff) != 0) {
-          *(uint32_t *)(value4 + 0x20) = *(uint32_t *)(value4 + 0x20) - 1;
+          --*(uint32_t *)(value4 + 0x20);
           Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value4);
         }
       }
@@ -12118,13 +12114,10 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_Clone(uint64_t arg1, uint64_t arg2)
 {
     Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x64);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(value3 + 0x64) = value2;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    *reinterpret_cast<uint64_t*>(value3 + 0x68) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(value3 + 0x70) = value7;
+    *reinterpret_cast<uint32_t*>(value3 + 0x64) = *reinterpret_cast<const uint32_t*>(arg1 + 0x64);
+    *reinterpret_cast<uint64_t*>(value3 + 0x68) = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    *reinterpret_cast<uint64_t*>(value3 + 0x70) = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
     return arg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_Clone
@@ -12135,13 +12128,10 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_Clone(uint64_t arg1, uint64_t arg2)
 {
     Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x60);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(value3 + 0x60) = value2;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x64);
-    *reinterpret_cast<uint32_t*>(value3 + 0x64) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x68);
-    *reinterpret_cast<uint32_t*>(value3 + 0x68) = value7;
+    *reinterpret_cast<uint32_t*>(value3 + 0x60) = *reinterpret_cast<const uint32_t*>(arg1 + 0x60);
+    *reinterpret_cast<uint32_t*>(value3 + 0x64) = *reinterpret_cast<const uint32_t*>(arg1 + 0x64);
+    *reinterpret_cast<uint32_t*>(value3 + 0x68) = *reinterpret_cast<const uint32_t*>(arg1 + 0x68);
     const uint8_t value9 = *reinterpret_cast<const uint8_t*>(arg1 + 0x6c);
     *reinterpret_cast<uint8_t*>(value3 + 0x6c) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
     const uint8_t value11 = *reinterpret_cast<const uint8_t*>(arg1 + 0x70);
@@ -12152,10 +12142,8 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_Clone(uint64_t arg1,
     *reinterpret_cast<uint8_t*>(value3 + 0x72) = static_cast<uint8_t>(static_cast<uint32_t>(value15));
     const uint8_t value17 = *reinterpret_cast<const uint8_t*>(arg1 + 0x73);
     *reinterpret_cast<uint8_t*>(value3 + 0x73) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg1 + 0x74);
-    *reinterpret_cast<uint32_t*>(value3 + 0x74) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg1 + 0x78);
-    *reinterpret_cast<uint32_t*>(value3 + 0x78) = value21;
+    *reinterpret_cast<uint32_t*>(value3 + 0x74) = *reinterpret_cast<const uint32_t*>(arg1 + 0x74);
+    *reinterpret_cast<uint32_t*>(value3 + 0x78) = *reinterpret_cast<const uint32_t*>(arg1 + 0x78);
     return arg2;
 }
 
@@ -12831,7 +12819,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_vftable[
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_MakeInstance(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_ctor(callResult1, arg2);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x78) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_vftable);
@@ -13250,7 +13238,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_ctor(Object*, void*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseCursorEvent_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t));
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t);
     Object* value6;
     if (result != 0)
     {
@@ -13286,12 +13274,11 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_MakeObject(uint8_t* se
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint8_t* alloc;
-    alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
-    if (((uint64_t)alloc != (uint64_t)0)) {
+    uint8_t* alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
+    if ((uint64_t)alloc != (uint64_t)0) {
         Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctor(alloc, t);
         *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_vftable;
-        *(uint32_t*)((uint8_t*)(alloc + 0x88) + 4) = (uint32_t)0x0; *(uint32_t*)(alloc + 0x88) = (uint32_t)0x0;
+        *(uint32_t*)((alloc + 0x88) + 4) = (uint32_t)0x0; *(uint32_t*)(alloc + 0x88) = (uint32_t)0x0;
         *(uint32_t*)(alloc + 0x90) = 0;
         v0 = 0;
         v1 = alloc;
@@ -14209,24 +14196,24 @@ void TextFieldEx::appendHtml(void* apArg2, TextField* textField, ASString* newHt
     }
     if (pTraits->pVM->m3c0 != 0)
     {
-        Object9* value5 = textField->pDispObj;
-        unsigned char result4 = Scaleform_GFx_TextField_HasStyleSheet(value5);
+        Object9* dispObj = textField->pDispObj;
+        unsigned char result4 = Scaleform_GFx_TextField_HasStyleSheet(dispObj);
         if (result4 == 0)
         {
-            void* result5 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(value5);
+            void* allocHeap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(dispObj);
             ASStringNode* value8 = newHtml->pNode;
             void* zero = 0;
             imageInfoArray.Data_Data = zero;
-            imageInfoArray.Data_pHeap = result5;
+            imageInfoArray.Data_pHeap = allocHeap;
             imageInfoArray.Data_Size = (Object3 *)(zero);
             imageInfoArray.Data_Policy = zero;
-            Scaleform_Render_Text_DocView_AppendHtml_char(value5->me0, value8->pData, -1, 0, &imageInfoArray);
-            value5->mfc |= 0x10000;
+            Scaleform_Render_Text_DocView_AppendHtml_char(dispObj->me0, value8->pData, -1, 0, &imageInfoArray);
+            dispObj->mfc |= 0x10000;
             if (imageInfoArray.Data_Size > 0)
             {
-                Scaleform_GFx_TextField_ProcessImageTags(value5, &imageInfoArray);
+                Scaleform_GFx_TextField_ProcessImageTags(dispObj, &imageInfoArray);
             }
-            Scaleform_GFx_TextField_SetDirtyFlag(value5);
+            Scaleform_GFx_TextField_SetDirtyFlag(dispObj);
             Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imageInfoArray.Data_Data, (unsigned __int64)(imageInfoArray.Data_Size));
             Scaleform_Memory_pGlobalHeap->Free(imageInfoArray.Data_Data);
         }
@@ -14270,8 +14257,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_AS3_Obj_Gfx
     uint64_t outputValue1;
     *reinterpret_cast<uint64_t*>(arg2) = 0;
     const uint64_t callResult1 = reinterpret_cast<GamePadAnalogEvent*>(arg1)->Clone(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(callResult1);
-    Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(arg2, value4);
+    Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(arg2, *reinterpret_cast<const uint64_t*>(callResult1));
     const uint64_t value6 = outputValue1;
     if (value6 == 0) {
         return arg2;
@@ -14324,8 +14310,7 @@ void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_SPtr(uint64_t s
 {
     uint64_t outputValue1;
     const uint64_t callResult1 = reinterpret_cast<GamePadAnalogEvent*>(self)->Clone(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1);
-    Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, value3);
+    Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, *reinterpret_cast<const uint64_t*>(callResult1));
     const uint64_t value5 = outputValue1;
     if (value5 == 0) {
         return;
@@ -15483,10 +15468,10 @@ uint64_t Scaleform_GFx_MovieImpl_GetControllerMaskByFocusGroup(uint64_t, uint32_
 
 void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup(uint64_t self, uint64_t result, uint64_t focusGroupIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
+    const uint64_t traits = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(traits + 0x80);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x3c0);
-    if (!(value3 == 0)) {
+    if (value3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
         const uint64_t callResult1 = Scaleform_GFx_MovieImpl_GetControllerMaskByFocusGroup(value5, static_cast<uint32_t>(focusGroupIdx));
@@ -15638,7 +15623,7 @@ void FocusManager::getFocusGroupMask(Arg1* result, InteractiveObject* obj)
 	{
 	Traits* p282 = pTraits;
 	unsigned short u602 = Scaleform_GFx_InteractiveObject_GetFocusGroupMask(obj->pDispObj);
-	unsigned int v1 = (unsigned short)u602;
+	unsigned int v1 = u602;
 	result->u0 = v1;
 	}
 }
@@ -15944,7 +15929,6 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getModalClip {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 namespace Instances {
 namespace fl_display {
 class Sprite
@@ -15968,7 +15952,6 @@ public:
 
 namespace Classes {
 namespace fl_gfx {
-
 class FocusManager
 {
 public:
@@ -15976,7 +15959,6 @@ public:
     uint8_t pad0[0x28];
     void* pTraits;
 };
-
 }
 }
 }
@@ -16000,7 +15982,7 @@ void Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager::getModalClip(Scaleform:
     if (modal == 0)
         return;
 
-    uintptr_t index = *(uint8_t*)((uint8_t*)modal + 0x6d);
+    uintptr_t index = *((uint8_t*)modal + 0x6d);
     uintptr_t sprite = *(uintptr_t*)((uint8_t*)modal + index * 4 + 0x10);
     if (sprite == 0)
         sprite = *(uintptr_t*)((uint8_t*)modal + index * 4 + 8);
@@ -16037,7 +16019,6 @@ void Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager::getModalClip(Scaleform:
         result.pObject = 0;
     }
 }
-
 }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getModalClip

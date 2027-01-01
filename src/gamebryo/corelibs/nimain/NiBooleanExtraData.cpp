@@ -9,6 +9,7 @@
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bd0330  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:30
 namespace ns_NiBooleanExtraData_CopyMembers {
@@ -34,7 +35,7 @@ void NiBooleanExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned char u182 = m_bValue;
-	pDest->m_bValue = (unsigned char)u182;
+	pDest->m_bValue = u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
 
@@ -104,7 +105,6 @@ void NiExtraData_LinkObject();
 void NiBooleanExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd03c0  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:56
@@ -113,7 +113,6 @@ void NiExtraData_RegisterStreamables();
 void NiBooleanExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd03d0  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:61
@@ -223,13 +222,6 @@ NiBooleanExtraData* NiBooleanExtraData_ctor(NiBooleanExtraData* apThis)
 
 // @f4 0x141bd0540
 namespace ns_NiBooleanExtraData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
@@ -246,9 +238,7 @@ void* NiBooleanExtraData::NiBooleanExtraData_scalar_deleting_dtor(unsigned int f
 {
 	this->NiBooleanExtraData::~NiBooleanExtraData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

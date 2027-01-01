@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "types/ContainerItemExtra.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x14015ba50
 // Shared/FormComponents/TESLeveledList.cpp
@@ -69,26 +70,14 @@ private:
     uint32_t m_uiPrevious;
 };
 
-extern "C"
-{
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    void MemoryManager_Deallocate(char* cbuffer, void* pData, bool abUnk);
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-}
-
 inline void operator delete(void* pData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pData, false);
+    MemoryManager::Instance().Deallocate(pData, false);
 }
 
 inline void operator delete[](void* pData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pData, false);
+    MemoryManager::Instance().Deallocate(pData, false);
 }
 
 void TESLeveledList::FreeLeveledList()

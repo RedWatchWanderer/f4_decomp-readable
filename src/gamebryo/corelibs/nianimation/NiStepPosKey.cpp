@@ -10,6 +10,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiPosKey.h"
 #include "types/NiStepPosKey.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c512f0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:20
 
@@ -85,13 +86,13 @@ void NiStepPosKey_Insert();
 
 void NiStepPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Equal_address;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_FillDerivedVals_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_Equal_address;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_Insert;
 }
 }   // namespace ns_NiStepPosKey_RegisterSupportedFunctions
 
@@ -140,21 +141,13 @@ void NiStepPosKey_Copy(FourU32* pkNewKey, const FourU32* pkOrigKey) {
 // @f4 0x141c51670  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:57
 
 class NiAnimationKey;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiStepPosKey::DeleteArray(NiAnimationKey* apArg1)
 {
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
 }
 
@@ -220,32 +213,19 @@ void* NiStepPosKeyautoloader_ctor(NiStepPosKeyautoloader* apArg1)
 
 // @f4 0x141c519a0
 namespace ns_NiStepPosKey_vector_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* NiStepPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 2) != 0)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -258,7 +238,6 @@ void NiPosKey_Equal();
 void NiStepPosKey_Equal(void)
 {
     NiPosKey_Equal();
-    return;
 }
 
 // @f4 0x141c51a40  gamebryo/corelibs/nianimation/NiStepPosKey.inl:34

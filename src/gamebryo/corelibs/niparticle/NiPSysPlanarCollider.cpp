@@ -11,6 +11,7 @@
 #include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c75330  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:242
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -113,7 +114,6 @@ void NiPSysCollider_RegisterStreamables();
 void NiPSysPlanarCollider_RegisterStreamables(void)
 {
     NiPSysCollider_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c75470  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:304
@@ -349,7 +349,6 @@ void NiPSysPlanarCollider_CreateObject();
 void CreateNS_NiPSysPlanarCollider_Create(void)
 {
     NiPSysPlanarCollider_CreateObject();
-    return;
 }
 
 // @f4 0x141c76b50
@@ -411,37 +410,17 @@ extern "C" void NiPSysPlanarCollider_dtor(NiRefObject* self)
 }   // namespace ns_NiPSysPlanarCollider_dtor
 
 // @f4 0x141c76bd0  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:35
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* NiPSysPlanarCollider_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 
 // @f4 0x141c76c20  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:35
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void NiPSysPlanarCollider_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x141c76c60
@@ -464,12 +443,8 @@ struct NiPSysCollider
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* NiPSysPlanarCollider_scalar_deleting_dtor(NiPSysPlanarCollider* apArg1, int apArg2)
 {
@@ -485,11 +460,7 @@ void* NiPSysPlanarCollider_scalar_deleting_dtor(NiPSysPlanarCollider* apArg1, in
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

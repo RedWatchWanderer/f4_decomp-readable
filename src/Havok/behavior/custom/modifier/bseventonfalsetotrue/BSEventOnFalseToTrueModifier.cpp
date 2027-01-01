@@ -239,7 +239,7 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
             if (0 != value2)
             {
                 auto t1 = apArg1->m_EventToSend1_m_id;
-                int result = value2->vf4(((t1)));
+                int result = value2->vf4((t1));
                 tmp.m_id = result;
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
@@ -248,28 +248,27 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
         {
             tmp.m_id = apArg1->m_EventToSend2_m_id;
             tmp.m_sender = apArg1;
-            tmp.m_payload = (((apArg1->m80)));
+            tmp.m_payload = (apArg1->m80);
             if (value2 != 0)
             {
-                tmp.m_id = (value2->vf4((((&apArg1->m_EventToSend2_m_id)[0]))));
+                tmp.m_id = (value2->vf4(((&apArg1->m_EventToSend2_m_id)[0])));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
         if (((apArg1->m_bSlot3ActivatedLastFrame == 0 && 0 != apArg1->m_bEnableEvent3) && apArg1->m_bVariableToTest3) && apArg1->m_EventToSend3_m_id != -1)
         {
-            int value12;
-            value12 = apArg1->m_EventToSend3_m_id;
+            int eventToSend3Id = apArg1->m_EventToSend3_m_id;
             tmp.m_id = (&apArg1->m_EventToSend3_m_id)[0];
             tmp.m_sender = apArg1;
             tmp.m_payload = (apArg1->m_EventToSend3_m_payload);
             if (value2 != 0)
             {
-                tmp.m_id = (value2->vf4(value12));
+                tmp.m_id = (value2->vf4(eventToSend3Id));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
     }
-    apArg1->m_bSlot1ActivatedLastFrame = (((apArg1->m_bEnableEvent1)) != 0 && apArg1->m_bVariableToTest1 != 0);
+    apArg1->m_bSlot1ActivatedLastFrame = ((apArg1->m_bEnableEvent1) != 0 && apArg1->m_bVariableToTest1 != 0);
     apArg1->m_bSlot2ActivatedLastFrame = ((apArg1->m_bEnableEvent2) && apArg1->m_bVariableToTest2);
     apArg1->m_bSlot3ActivatedLastFrame = (!(apArg1->m_bEnableEvent3 != 0 && apArg1->m_bVariableToTest3 != 0) ? 0 : 1);
 }

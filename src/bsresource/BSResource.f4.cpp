@@ -436,10 +436,10 @@ struct GlobalLocations
 int GlobalLocations::BSResource_GlobalLocations_Traverse_AsyncStream(const char* apPath, Functor& arFunctor)
 {
     BSAutoLock guard(&Lock);
-    int result = 1;
-    for (Entry* pcurr = pHead; pcurr && result; pcurr = pcurr->pNext)
-        result = arFunctor(pcurr->pLocation, apPath);
-    return result;
+    int eresult = 1;
+    for (Entry* pcurr = pHead; pcurr && eresult; pcurr = pcurr->pNext)
+        eresult = arFunctor(pcurr->pLocation, apPath);
+    return eresult;
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_AsyncStream
 
@@ -580,12 +580,12 @@ struct GlobalLocations
 uint32_t GlobalLocations::Traverse(void* apPath, GetInfoFunctor* arFunctor)
 {
     S_LockGuard guard(&Lock);
-    uint32_t result = 1;
-    for (Entry* pcurr = pHead; pcurr && result; pcurr = pcurr->pNext)
+    uint32_t eresult = 1;
+    for (Entry* pcurr = pHead; pcurr && eresult; pcurr = pcurr->pNext)
     {
-        result = pcurr->pLocation->DoGetInfo(apPath, arFunctor->rResult, arFunctor->pTraverser);
+        eresult = pcurr->pLocation->DoGetInfo(apPath, arFunctor->rResult, arFunctor->pTraverser);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor
 

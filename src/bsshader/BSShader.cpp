@@ -186,8 +186,8 @@ uint64_t BSShader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSShader_vftable_BSReloadShaderI);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x110);
-    if (value3 == 0) {
+    const uint64_t fxpFilename = *reinterpret_cast<const uint64_t*>(self + 0x110);
+    if (fxpFilename == 0) {
         const uint64_t callResult1 = BSShader_DeleteShaders(self);
         const uint64_t callResult2 = BSTScatterTableBase_dtor_ComputeShader(self + 0xe8);
         const uint64_t callResult3 = BSTScatterTableBase_dtor_PixelShader(self + 0xb8);
@@ -198,7 +198,7 @@ uint64_t BSShader_dtor(uint64_t self)
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
         return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     }
-    const uint64_t callResult1 = BSShaderManager_UnregisterShaderLoader(value3);
+    const uint64_t callResult1 = BSShaderManager_UnregisterShaderLoader(fxpFilename);
     const uint64_t callResult2 = BSShader_DeleteShaders(self);
     const uint64_t callResult3 = BSTScatterTableBase_dtor_ComputeShader(self + 0xe8);
     const uint64_t callResult4 = BSTScatterTableBase_dtor_PixelShader(self + 0xb8);
@@ -538,7 +538,6 @@ void BSShader_DeleteShaders();
 void BSShader_ReloadShaders(void)
 {
     BSShader_DeleteShaders();
-    return;
 }
 }   // namespace ns_BSShader_ReloadShaders_bool
 
@@ -1143,12 +1142,12 @@ unsigned char BSGraphics_Renderer_SetShaders(__int64, __int64, __int64, __int64,
 
 unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID)
 {
-    __int64 v1005;
+    __int64 vertexShaderMapTable;
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
     __int64 v1009;
-    unsigned int v1010;
+    unsigned int vertexShaderMapSize;
     __int64 v1011;
     __int64 v1012;
     __int64 v1013;
@@ -1157,21 +1156,21 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 v1016;
     unsigned char v1017;
     __int64 v1018;
-    __int64 v1019;
-    unsigned int v1020;
+    __int64 hullShaderMapTable;
+    unsigned int hullShaderMapSize;
     __int64 v1021;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
-    unsigned int v1027;
+    __int64 domainShaderMapTable;
+    unsigned int domainShaderMapSize;
     __int64 v1028;
     __int64 v1029;
     __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
-    unsigned int v1034;
+    __int64 pixelShaderMapTable;
+    unsigned int pixelShaderMapSize;
     __int64 v1035;
     __int64 v1036;
     __int64 v1037;
@@ -1191,156 +1190,156 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 t21;
     uint64_t hsFound;
     uint64_t dsFound;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 72));
-    v1006 = (unsigned int)((unsigned int)0);
-    v1007 = (__int64)((__int64)(self));
-    v1008 = (unsigned int)((unsigned int)(auiDsID));
-    v1009 = (unsigned int)((unsigned int)(v1006));
+    vertexShaderMapTable = *(__int64*)((char*)(self) + 72);
+    v1006 = (unsigned int)0;
+    v1007 = self;
+    v1008 = auiDsID;
+    v1009 = (unsigned int)(v1006);
     hsFound = v1006;
     dsFound = v1006;
-    if (v1005 != (__int64)0) {
-        v1010 = (unsigned int)(*(int*)((char*)(v1007) + 44));
-        v1011 = (unsigned int)((unsigned int)(auiVsID));
-        v1012 = (unsigned int)(v1010 - (unsigned int)1);
-        v1013 = (__int64)(v1012 & v1011);
-        v1014 = (__int64)(v1013 << (unsigned char)4);
-        v1015 = (__int64)(v1014 + v1005);
+    if (vertexShaderMapTable != (__int64)0) {
+        vertexShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 44));
+        v1011 = auiVsID;
+        v1012 = vertexShaderMapSize - (unsigned int)1;
+        v1013 = v1012 & v1011;
+        v1014 = v1013 << (unsigned char)4;
+        v1015 = v1014 + vertexShaderMapTable;
         if (v1015 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1015) + 8) != v1009) {
+            if (*(__int64*)((char*)(v1015) + 8) != v1009) {
                 LocalL:;
-                v1016 = (__int64)(*(__int64*)((char*)(v1015)));
-                if ((int)*(int*)((char*)(v1016)) != (int)((unsigned int)(auiVsID))) {
-                    v1015 = (__int64)(*(__int64*)((char*)(v1015) + 8));
+                v1016 = *(__int64*)((char*)(v1015));
+                if (*(int*)((char*)(v1016)) != (int)(auiVsID)) {
+                    v1015 = *(__int64*)((char*)(v1015) + 8);
                     if (v1015 != (__int64)0) {
-                        if (v1015 != (__int64)*(__int64*)((char*)(v1007) + 56)) goto LocalL;
+                        if (v1015 != *(__int64*)((char*)(v1007) + 56)) goto LocalL;
                     }
                 } else {
-                    v1009 = (__int64)(v1015);
+                    v1009 = v1015;
                 }
             }
         }
     }
     v1017 = (unsigned char)(v1009 != (__int64)0);
     if (v1017 != (unsigned char)0) {
-        v1018 = (__int64)(*(__int64*)((char*)(v1009)));
-        *(__int64*)BSShader_pCurrentVertexShader = (__int64)(v1018);
+        v1018 = *(__int64*)((char*)(v1009));
+        *(__int64*)BSShader_pCurrentVertexShader = v1018;
     } else {
-        v1018 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentVertexShader));
+        v1018 = *(__int64*)BSShader_pCurrentVertexShader;
     }
-    if ((unsigned int)(auiHsID) != (unsigned int)0) {
-        v1019 = (__int64)(*(__int64*)((char*)(v1007) + 120));
-        if (v1019 != (__int64)0) {
-            v1020 = (unsigned int)(*(int*)((char*)(v1007) + 92));
-            v1021 = (unsigned int)((unsigned int)(auiHsID));
-            v1022 = (unsigned int)(v1020 - (unsigned int)1);
-            v1023 = (__int64)(v1022 & v1021);
-            t11 = (__int64)(v1023 << (int)1);
-            v1024 = (__int64)(v1023 + t11);
-            t12 = (__int64)(v1024 << (int)3);
-            v1009 = (__int64)(v1019 + t12);
+    if (auiHsID != (unsigned int)0) {
+        hullShaderMapTable = *(__int64*)((char*)(v1007) + 120);
+        if (hullShaderMapTable != (__int64)0) {
+            hullShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 92));
+            v1021 = auiHsID;
+            v1022 = hullShaderMapSize - (unsigned int)1;
+            v1023 = v1022 & v1021;
+            t11 = v1023 << 1;
+            v1024 = v1023 + t11;
+            t12 = v1024 << 3;
+            v1009 = hullShaderMapTable + t12;
             if (v1009 != (__int64)0) {
-                if ((__int64)*(__int64*)((char*)(v1009) + 16) != v1006) {
+                if (*(__int64*)((char*)(v1009) + 16) != v1006) {
                     LType:;
-                    if ((int)*(int*)((char*)(v1009)) == (int)((unsigned int)(auiHsID))) {
+                    if (*(int*)((char*)(v1009)) == (int)(auiHsID)) {
                         hsFound = v1009;
                         goto L142891f1c;
                     }
-                    v1009 = (__int64)(*(__int64*)((char*)(v1009) + 16));
+                    v1009 = *(__int64*)((char*)(v1009) + 16);
                     if (v1009 != (__int64)0) {
-                        if (v1009 != (__int64)*(__int64*)((char*)(v1007) + 104)) goto LType;
+                        if (v1009 != *(__int64*)((char*)(v1007) + 104)) goto LType;
                     }
                 }
             }
         }
     }
     L142891e78:;
-    v1025 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentHullShader));
+    v1025 = *(__int64*)BSShader_pCurrentHullShader;
     L142891e7f:;
     if ((unsigned int)(v1008) != (unsigned int)0) {
-        v1026 = (__int64)(*(__int64*)((char*)(v1007) + 168));
-        if (v1026 != (__int64)0) {
-            v1027 = (unsigned int)(*(int*)((char*)(v1007) + 140));
-            v1028 = (unsigned int)(v1027 - (unsigned int)1);
-            v1029 = (__int64)(v1028 & v1008);
-            t20 = (__int64)(v1029 << (int)1);
-            v1030 = (__int64)(v1029 + t20);
-            t21 = (__int64)(v1030 << (int)3);
-            v1009 = (__int64)(v1026 + t21);
+        domainShaderMapTable = *(__int64*)((char*)(v1007) + 168);
+        if (domainShaderMapTable != (__int64)0) {
+            domainShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 140));
+            v1028 = domainShaderMapSize - (unsigned int)1;
+            v1029 = v1028 & v1008;
+            t20 = v1029 << 1;
+            v1030 = v1029 + t20;
+            t21 = v1030 << 3;
+            v1009 = domainShaderMapTable + t21;
             if (v1009 != (__int64)0) {
-                if ((__int64)*(__int64*)((char*)(v1009) + 16) != v1006) {
+                if (*(__int64*)((char*)(v1009) + 16) != v1006) {
                     L142891eb0:;
-                    if ((int)*(int*)((char*)(v1009)) == (int)((unsigned int)(v1008))) {
+                    if (*(int*)((char*)(v1009)) == (int)((unsigned int)(v1008))) {
                         dsFound = v1009;
                         goto L142891f35;
                     }
-                    v1009 = (__int64)(*(__int64*)((char*)(v1009) + 16));
+                    v1009 = *(__int64*)((char*)(v1009) + 16);
                     if (v1009 != (__int64)0) {
-                        if (v1009 != (__int64)*(__int64*)((char*)(v1007) + 152)) goto L142891eb0;
+                        if (v1009 != *(__int64*)((char*)(v1007) + 152)) goto L142891eb0;
                     }
                 }
             }
         }
     }
     L142891eca:;
-    v1031 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentDomainShader));
+    v1031 = *(__int64*)BSShader_pCurrentDomainShader;
     L142891ed1:;
-    v1032 = (__int64)(*(__int64*)((char*)(v1007) + 216));
-    if (v1032 == (__int64)0) goto L142891f4a;
-    v1034 = (unsigned int)(*(int*)((char*)(v1007) + 188));
+    pixelShaderMapTable = *(__int64*)((char*)(v1007) + 216);
+    if (pixelShaderMapTable == (__int64)0) goto L142891f4a;
+    pixelShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 188));
     v1035 = (unsigned int)((int)(auiPsID));
-    v1036 = (unsigned int)(v1034 - (unsigned int)1);
-    v1037 = (__int64)(v1036 & v1035);
-    v1038 = (__int64)(v1037 << (unsigned char)4);
-    v1009 = (__int64)(v1038 + v1032);
+    v1036 = pixelShaderMapSize - (unsigned int)1;
+    v1037 = v1036 & v1035;
+    v1038 = v1037 << (unsigned char)4;
+    v1009 = v1038 + pixelShaderMapTable;
     if (v1009 == (__int64)0) goto L142891f4a;
-    if ((__int64)*(__int64*)((char*)(v1009) + 8) == v1006) goto L142891f4a;
+    if (*(__int64*)((char*)(v1009) + 8) == v1006) goto L142891f4a;
     do {
-        v1039 = (__int64)(*(__int64*)((char*)(v1009)));
-        if ((int)*(int*)((char*)(v1039)) == (int)((unsigned int)(v1035))) goto L142891f47;
-        v1009 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+        v1039 = *(__int64*)((char*)(v1009));
+        if (*(int*)((char*)(v1039)) == (int)((unsigned int)(v1035))) goto L142891f47;
+        v1009 = *(__int64*)((char*)(v1009) + 8);
         if (v1009 == (__int64)0) break;
-    } while (v1009 != (__int64)*(__int64*)((char*)(v1007) + 200));
+    } while (v1009 != *(__int64*)((char*)(v1007) + 200));
     goto L142891f4a;
     L142891f1c:;
-    if ((uint64_t)hsFound > (uint64_t)0) {
+    if (hsFound > (uint64_t)0) {
         goto L142891f1b;
     }
     goto L142891e78;
     L142891f1b:;
-    v1025 = (__int64)(*(__int64*)((char*)(hsFound) + 8));
-    *(__int64*)BSShader_pCurrentHullShader = (__int64)(v1025);
+    v1025 = *(__int64*)((char*)(hsFound) + 8);
+    *(__int64*)BSShader_pCurrentHullShader = v1025;
     goto L142891e7f;
     L142891f35:;
-    if ((uint64_t)dsFound > (uint64_t)0) {
+    if (dsFound > (uint64_t)0) {
         goto L142891f34;
     }
     goto L142891eca;
     L142891f34:;
-    v1031 = (__int64)(*(__int64*)((char*)(dsFound) + 8));
-    *(__int64*)BSShader_pCurrentDomainShader = (__int64)(v1031);
+    v1031 = *(__int64*)((char*)(dsFound) + 8);
+    *(__int64*)BSShader_pCurrentDomainShader = v1031;
     goto L142891ed1;
     L142891f47:;
-    v1006 = (__int64)(v1009);
+    v1006 = v1009;
     L142891f4a:;
     v1040 = (unsigned char)(v1006 != (__int64)0);
     if (v1040 != (unsigned char)0) {
-        v1041 = (__int64)(*(__int64*)((char*)(v1006)));
-        *(__int64*)BSShader_pCurrentPixelShader = (__int64)(v1041);
+        v1041 = *(__int64*)((char*)(v1006));
+        *(__int64*)BSShader_pCurrentPixelShader = v1041;
     } else {
-        v1041 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentPixelShader));
+        v1041 = *(__int64*)BSShader_pCurrentPixelShader;
     }
     if (v1017 != (unsigned char)0) {
         if (v1040 != (unsigned char)0) {
-            v1044 = (__int64)((__int64)BSGraphics_gRenderer);
-            v1045 = (__int64)(v1025);
-            v1046 = (__int64)(v1018);
-            setShaders = (unsigned char)BSGraphics_Renderer_SetShaders((__int64)(v1044), (__int64)(v1046), (__int64)(v1045), (__int64)(v1031), (__int64)(v1041));
-            v1060 = (unsigned char)((unsigned char)1);
-            return (unsigned char)(v1060);
+            v1044 = (__int64)BSGraphics_gRenderer;
+            v1045 = v1025;
+            v1046 = v1018;
+            setShaders = BSGraphics_Renderer_SetShaders(v1044, v1046, v1045, v1031, v1041);
+            v1060 = (unsigned char)1;
+            return v1060;
         }
     }
-    v1062 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1062);
+    v1062 = (unsigned char)0;
+    return v1062;
 }
 }   // namespace ns_BSShader_BeginTechnique
 
@@ -1505,7 +1504,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_ComputeShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_ComputeShader
 
@@ -1556,7 +1554,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_HullShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_HullShader
 
@@ -1567,7 +1564,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_PixelShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_PixelShader
 
@@ -1578,7 +1574,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_VertexShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_VertexShader
 
@@ -1589,9 +1584,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 static __forceinline void Help_1(unsigned int& v1001, unsigned char a1, __int64& v1002, __int64& v1003, __int64 a0)
 {
     __int64 v_lh0;
-    v1001 = (unsigned int)((unsigned char)(a1));
-    v1002 = (__int64)((__int64)&v_lh0);
-    v1003 = (__int64)((__int64)(a0) + (__int64)8);
+    v1001 = (unsigned int)(a1);
+    v1002 = (__int64)&v_lh0;
+    v1003 = a0 + (__int64)8;
 }
 
 void BSContainer_ClearHashMap_ComputeShader(__int64 aHashMap, unsigned char abFreeMemory)
@@ -1601,7 +1596,7 @@ void BSContainer_ClearHashMap_ComputeShader(__int64 aHashMap, unsigned char abFr
     {
       __int64 v1003;
       Help_1(v1001, abFreeMemory, v1002, v1003, aHashMap);
-      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer((__int64)(v1003), (__int64)(v1002), (int)((int)(v1001)));
+      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer(v1003, v1002, (int)(v1001));
     }
     return;
 }
@@ -1614,9 +1609,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 static __forceinline void Help_1(unsigned int& v1001, unsigned char a1, __int64& v1002, __int64& v1003, __int64 a0)
 {
     __int64 v_lh0;
-    v1001 = (unsigned int)((unsigned char)(a1));
-    v1002 = (__int64)((__int64)&v_lh0);
-    v1003 = (__int64)((__int64)(a0) + (__int64)8);
+    v1001 = (unsigned int)(a1);
+    v1002 = (__int64)&v_lh0;
+    v1003 = a0 + (__int64)8;
 }
 
 void BSContainer_ClearHashMap_DomainShader(__int64 aHashMap, unsigned char abFreeMemory)
@@ -1626,7 +1621,7 @@ void BSContainer_ClearHashMap_DomainShader(__int64 aHashMap, unsigned char abFre
     {
       __int64 v1003;
       Help_1(v1001, abFreeMemory, v1002, v1003, aHashMap);
-      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer((__int64)(v1003), (__int64)(v1002), (int)((int)(v1001)));
+      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer(v1003, v1002, (int)(v1001));
     }
     return;
 }
@@ -1639,9 +1634,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 static __forceinline void Help_1(unsigned int& v1001, unsigned char a1, __int64& v1002, __int64& v1003, __int64 a0)
 {
     __int64 v_lh0;
-    v1001 = (unsigned int)((unsigned char)(a1));
-    v1002 = (__int64)((__int64)&v_lh0);
-    v1003 = (__int64)((__int64)(a0) + (__int64)8);
+    v1001 = (unsigned int)(a1);
+    v1002 = (__int64)&v_lh0;
+    v1003 = a0 + (__int64)8;
 }
 
 void BSContainer_ClearHashMap_HullShader(__int64 aHashMap, unsigned char abFreeMemory)
@@ -1651,7 +1646,7 @@ void BSContainer_ClearHashMap_HullShader(__int64 aHashMap, unsigned char abFreeM
     {
       __int64 v1003;
       Help_1(v1001, abFreeMemory, v1002, v1003, aHashMap);
-      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer((__int64)(v1003), (__int64)(v1002), (int)((int)(v1001)));
+      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer(v1003, v1002, (int)(v1001));
     }
     return;
 }
@@ -1664,9 +1659,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 static __forceinline void Help_1(unsigned int& v1001, unsigned char a1, __int64& v1002, __int64& v1003, __int64 a0)
 {
     __int64 v_lh0;
-    v1001 = (unsigned int)((unsigned char)(a1));
-    v1002 = (__int64)((__int64)&v_lh0);
-    v1003 = (__int64)((__int64)(a0) + (__int64)8);
+    v1001 = (unsigned int)(a1);
+    v1002 = (__int64)&v_lh0;
+    v1003 = a0 + (__int64)8;
 }
 
 void BSContainer_ClearHashMap_PixelShader(__int64 aHashMap, unsigned char abFreeMemory)
@@ -1676,7 +1671,7 @@ void BSContainer_ClearHashMap_PixelShader(__int64 aHashMap, unsigned char abFree
     {
       __int64 v1003;
       Help_1(v1001, abFreeMemory, v1002, v1003, aHashMap);
-      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer((__int64)(v1003), (__int64)(v1002), (int)((int)(v1001)));
+      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer(v1003, v1002, (int)(v1001));
     }
     return;
 }
@@ -1689,9 +1684,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 static __forceinline void Help_1(unsigned int& v1001, unsigned char a1, __int64& v1002, __int64& v1003, __int64 a0)
 {
     __int64 v_lh0;
-    v1001 = (unsigned int)((unsigned char)(a1));
-    v1002 = (__int64)((__int64)&v_lh0);
-    v1003 = (__int64)((__int64)(a0) + (__int64)8);
+    v1001 = (unsigned int)(a1);
+    v1002 = (__int64)&v_lh0;
+    v1003 = a0 + (__int64)8;
 }
 
 void BSContainer_ClearHashMap_VertexShader(__int64 aHashMap, unsigned char abFreeMemory)
@@ -1701,7 +1696,7 @@ void BSContainer_ClearHashMap_VertexShader(__int64 aHashMap, unsigned char abFre
     {
       __int64 v1003;
       Help_1(v1001, abFreeMemory, v1002, v1003, aHashMap);
-      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer((__int64)(v1003), (__int64)(v1002), (int)((int)(v1001)));
+      BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer(v1003, v1002, (int)(v1001));
     }
     return;
 }
@@ -3597,9 +3592,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(BSTScatter
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -3636,9 +3631,9 @@ BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableKe
 {
     BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3674,9 +3669,9 @@ BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* BSTScatterTableKern
 {
     BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3702,11 +3697,11 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* t
     uint32_t freeCount = table->freeCount;
     if (freeCount)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             BSTScatterTableEntry* pentry = &apTable[index];
@@ -3740,9 +3735,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(BSTScatterT
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

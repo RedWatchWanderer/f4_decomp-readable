@@ -209,35 +209,18 @@ typedef uint64_t (*StoredCallback3)(uint64_t);
 typedef void (*StoredCallback4)(uint64_t, uint64_t);
 
 void bnet_HttpTransport_DoStart(int64_t *argument1)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
-  value1 = (int64_t *)argument1[9];
+  int64_t *value1 = (int64_t *)argument1[9];
 
   if ((char)value1[0x42b9] != '\0') {
-
     (*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x20)))((uint64_t)(argument1), (uint64_t)(0x2000000000001));
-
     return;
-
   }
-
   (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x10)))((uint64_t)(value1));
-
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 8)))((uint64_t)(value1));
-
+  int64_t value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 8)))((uint64_t)(value1));
   if (value2 != 0) {
-
     (*reinterpret_cast<const StoredCallback4*>((*argument1 + 0x20)))((uint64_t)(argument1), (uint64_t)(value2));
-
   }
-
-  return;
-
 }
 }   // namespace ns_bnet_HttpTransport_DoStart
 

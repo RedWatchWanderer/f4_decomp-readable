@@ -43,9 +43,9 @@ uint64_t NiPath_Standardize(uint64_t);
 
 void NiSearchPath_SetFilePath(NiSearchPath* self, uint64_t pcFilePath)
 {
-    if (!(pcFilePath == 0)) {
+    if (pcFilePath != 0) {
         const uint8_t value1 = *reinterpret_cast<const uint8_t*>(pcFilePath);
-        if (!(value1 == 0)) {
+        if (value1 != 0) {
             static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(&self->m_acFilePath), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x103) + 0x1)), reinterpret_cast<const char*>(pcFilePath), static_cast<size_t>(0x103)));
             NiPath_Standardize(reinterpret_cast<uint64_t>(&self->m_acFilePath[0]));
             return;
@@ -54,7 +54,6 @@ void NiSearchPath_SetFilePath(NiSearchPath* self, uint64_t pcFilePath)
         return;
     }
     self->m_acFilePath[0] = 0;
-    return;
 }
 
 // @f4 0x141b3fe10  gamebryo/corelibs/nisystem/NiSearchPath.cpp:51
@@ -162,11 +161,6 @@ bool NiSearchPath::GetNextSearchPath(char* pcPath, unsigned int uiStringLen)
 
 
 // @f4 0x141b40050
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 
 // src: RTTI (slot 0 of NiSearchPath's vtable: its scalar deleting destructor, written out). Runs the destructor
 // chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
@@ -174,10 +168,7 @@ void* ScalarDeletingDestructor(NiSearchPath* object, unsigned int flags)
 {
     object->NiSearchPath::~NiSearchPath();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

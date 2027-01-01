@@ -113,12 +113,11 @@ hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* mem, int memSize)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0 + 0x28);
+    void* memory = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkMemoryStreamReader_ctor(result2, mem, memSize, 0 + 2);
-        value4 = result3;
+        value4 = hkMemoryStreamReader_ctor(memory, mem, memSize, 0 + 2);
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
     {
@@ -186,11 +185,11 @@ hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0x28);
+    void* memory = result->m58->blockAlloc(0x28);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkMemoryTrackStreamReader_ctor(result2, track, hkMemoryTrackStreamReader::MEMORY_INPLACE, 0);
+        void* result3 = hkMemoryTrackStreamReader_ctor(memory, track, hkMemoryTrackStreamReader::MEMORY_INPLACE, 0);
         value4 = result3;
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
@@ -376,10 +375,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_short(layout::hkIstream* argument1,short *argument2)
 {
-  short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  short value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -392,10 +390,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,short *argument2)
 {
-  short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  short value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -521,10 +518,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_uint64(layout::hkIstream* argument1,int64_t *argument2)
 {
-  int64_t value1;
   char buffer8 [8];
 
-  value1 = readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  int64_t value1 = readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }

@@ -91,7 +91,7 @@ void CombatBehaviorResource_dtor(uint64_t *self)
 
 {
   *self = (uint64_t)CombatBehaviorResource_vftable;
-  CombatBehaviorController_RemoveResource((uint64_t)(self[2]),(uint64_t)(self));
+  CombatBehaviorController_RemoveResource(self[2],(uint64_t)(self));
   if (self[8] != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 8));
     *(uint32_t *)(self + 10) = 0;
@@ -107,7 +107,6 @@ void CombatBehaviorResource_dtor(uint64_t *self)
   BSFixedString_dtor((uint64_t)(self + 3));
   *self = (uint64_t)NiRefObject_vftable;
   _InterlockedDecrement((long *)(&NiRefObject_ms_uiObjects));
-  return;
 }
 }   // namespace ns_CombatBehaviorResource_dtor
 
@@ -1005,7 +1004,7 @@ uint64_t CombatBehaviorAcquireResource_ctor_BSFixedString(uint8_t* self, uint64_
     ((uint32_t*)(self + 0x8))[0] = auiPriority;
     *(uint64_t *)&((fields::CombatBehaviorAcquireResource *)self)->pChildThread = (uint64_t)0;
     *(uint32_t *)&((fields::CombatBehaviorAcquireResource *)self)->Flags_Flags = aFlags;
-    CombatBehaviorController_GetResource((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)CombatBehaviorController_pCurrentThread + 0x158), (uint8_t*)arResourceID, self);
+    CombatBehaviorController_GetResource((uint8_t*)*(uint64_t*)((uint8_t*)CombatBehaviorController_pCurrentThread + 0x158), (uint8_t*)arResourceID, self);
     return (uint64_t)self;
 }
 }   // namespace ns_CombatBehaviorAcquireResource_ctor_BSFixedString
@@ -1157,23 +1156,6 @@ void CombatBehaviorAcquireResource::Enter()
 
 // @f4 0x1410c64b0  game/ai/combat/CombatBehaviorResource.cpp:279
 namespace ns_CombatBehaviorAcquireResource_Update {
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;     // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
-
 template <class T> class CombatFlagsT
 {
 public:
@@ -1201,7 +1183,7 @@ class CombatBehaviorThread
 {
 public:
     ~CombatBehaviorThread();
-    void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, false); }
+    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     void Ascend();
     void SetFailed(bool);
     bool CheckParent(const CombatBehaviorThread*) const;
@@ -1393,8 +1375,7 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 layout::CombatBehaviorResetResource* CombatBehaviorResetResource_ctor(layout::CombatBehaviorResetResource* self, uint64_t arResourceID)
 {
     self->spResource.m_pObject = nullptr;
-    const uint64_t value411 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value411 + 0x158);
+    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
     CombatBehaviorController_GetResource(value481, arResourceID, reinterpret_cast<uint64_t>(self));
     return self;
 }
@@ -1407,15 +1388,13 @@ extern bool CombatBehaviorResource_ResetResource(uint64_t, uint64_t);
 
 void CombatBehaviorResetResource_Enter(layout::CombatBehaviorResetResource* self)
 {
-  char resetResource;
   uint32_t *value1;
 
-  resetResource = (char)CombatBehaviorResource_ResetResource((uint64_t)(self->spResource.m_pObject), (uint64_t)(*(int64_t *)&CombatBehaviorController_pCurrentThread));
+  char resetResource = (char)CombatBehaviorResource_ResetResource((uint64_t)(self->spResource.m_pObject), (uint64_t)(*(int64_t *)&CombatBehaviorController_pCurrentThread));
   if (resetResource == '\0') {
     value1 = (uint32_t *)(*(int64_t *)&CombatBehaviorController_pCurrentThread + 0x150);
-    *value1 = *value1 | 1;
+    *value1 |= 1;
   }
-  return;
 }
 }   // namespace ns_CombatBehaviorResetResource_Enter
 
@@ -1752,12 +1731,12 @@ unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiA
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)auiArg1;
+	v1->u0 = auiArg1;
 	v1->u8 = auiArg2;
 	}
 	}
@@ -1988,11 +1967,6 @@ template BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllo
 
 // @f4 0x1410c72d0
 namespace ns_CombatBehaviorResource_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorResource;
 
 void CombatBehaviorResource_dtor(CombatBehaviorResource* object);  // CombatBehaviorResource's destructor
@@ -2003,10 +1977,7 @@ void* ScalarDeletingDestructor(CombatBehaviorResource* object, unsigned int flag
 {
     CombatBehaviorResource_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

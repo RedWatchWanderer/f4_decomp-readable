@@ -25,33 +25,27 @@ hknpRagdollKeyFrameHierarchyController_ctor_bool(uint64_t * __restrict a1,uint64
 
 uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *self,int64_t ragdollInterface)
 {
-  uint64_t l2;
   uint32_t i4;
-  uint64_t u3;
-  int i1;
   int i5;
-  int64_t physicsInterface;
-  uint64_t *pu9;
-  uint32_t u6;
   LPVOID pv8;
   uint8_t h8 [8];
 
   *self = (uint64_t)(&PTR_hkbnpRagdollRigidBodyController_vftable);
   *(uint32_t *)(1 + self) = 0xffff0001;
-  l2 = *(int64_t *)(0x18 + ragdollInterface);
-  physicsInterface = hkbnpRagdollInterface_getPhysicsInterface(ragdollInterface);
-  u3 = *(uint64_t *)(0x18 + physicsInterface);
+  uint64_t l2 = *(int64_t *)(0x18 + ragdollInterface);
+  int64_t physicsInterface = hkbnpRagdollInterface_getPhysicsInterface(ragdollInterface);
+  uint64_t u3 = *(uint64_t *)(0x18 + physicsInterface);
   pv8 = (LPVOID)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-  pu9 = (uint64_t *) (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv8) + 8)) (*(uint64_t **)(0x58 + (int64_t)pv8),0xe0u);
-  if (!((uint64_t *)0x0 == pu9)) {
+  uint64_t *pu9 = (uint64_t *) (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv8) + 8)) (*(uint64_t **)(0x58 + (int64_t)pv8),0xe0u);
+  if ((uint64_t *)0x0 != pu9) {
     hknpRagdollKeyFrameHierarchyController_ctor_bool(pu9,l2,u3,0);
     *pu9 = (uint64_t)(&PTR_RagdollKeyFrameHierarchyController_vftable);
   } else {
-    pu9 = (uint64_t *)0x0;
+    pu9 = nullptr;
   }
   self[2] = (int64_t)(pu9);
-  i1 = *(int *)(*(int64_t *)(l2 + 0x40) + 0x30);
-  u6 = *(uint32_t *)(0xcc + (int64_t)pu9) & 0x3fffffff;
+  int i1 = *(int *)(*(int64_t *)(l2 + 0x40) + 0x30);
+  uint32_t u6 = *(uint32_t *)(0xcc + (int64_t)pu9) & 0x3fffffff;
   if ((int)u6 < i1) {
     i5 = u6 * 2;
     i4 = i1;

@@ -29,6 +29,7 @@
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
 #include "NiPoint3A.h"
+#include "MemoryManager.h"
 
 // @f4 0x140843ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
@@ -157,7 +158,7 @@ struct AimModelPlayerComponent
 
 void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Point3* arRecoilEulerRad)
 {
-    arRecoilEulerRad->x = arRecoilEulerRad->x + state->SnapAimAdjustRad_x;
+    arRecoilEulerRad->x += state->SnapAimAdjustRad_x;
     arRecoilEulerRad->y = state->SnapAimAdjustRad_y + arRecoilEulerRad->y;
     *(uint64_t*)&state->SnapAimAdjustRad_x = NiPoint2_ZERO;
 }
@@ -209,18 +210,12 @@ ActorTargetCollector* AimModelPlayerComponent_ActorTargetCollector_ctor(ActorTar
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable);
     localState1.value2 = reinterpret_cast<uint64_t>(self);
     BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
-    const float value6 = NiPoint3_ZERO;
-    self->AimingPos.x = value6;
-    const float value8 = NiPoint3_ZERO_y;
-    self->AimingPos.y = value8;
-    const float value10 = NiPoint3_ZERO_z;
-    self->AimingPos.z = value10;
-    const float value12 = NiPoint3_ZERO;
-    self->AimingDir.x = value12;
-    const float value14 = NiPoint3_ZERO_y;
-    self->AimingDir.y = value14;
-    const float value16 = NiPoint3_ZERO_z;
-    self->AimingDir.z = value16;
+    self->AimingPos.x = NiPoint3_ZERO;
+    self->AimingPos.y = NiPoint3_ZERO_y;
+    self->AimingPos.z = NiPoint3_ZERO_z;
+    self->AimingDir.x = NiPoint3_ZERO;
+    self->AimingDir.y = NiPoint3_ZERO_y;
+    self->AimingDir.z = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor
@@ -875,13 +870,7 @@ void AimModelPlayerComponent_dtor(AimModelPlayerComponent* object)
 
 // @f4 0x140845940
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_96 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_96(PolymorphicObject* object, uint32_t flags)
@@ -890,12 +879,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_9
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -904,11 +888,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_9
 
 // @f4 0x140845990
 namespace ns_AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct Actor {
@@ -934,10 +913,7 @@ extern "C" ActorTarget* AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -971,12 +947,8 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* AimModel_Component_dtor(void*);
 void* BSTArray_dtor_AimModelPlayerComponent(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apArg1, int apArg2)
 {
@@ -993,11 +965,7 @@ void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apAr
     AimModel_Component_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1103,7 +1071,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_96_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate
 

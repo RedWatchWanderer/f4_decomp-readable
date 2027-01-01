@@ -1206,9 +1206,9 @@ template <typename FIRST, typename SECOND>
 inline hkUlong hkGeometryProcessing::makeHash(FIRST ia, SECOND ib)
 {
     hkUlong va = 3424933;
-    (*(FIRST*)&va) = ia;
+    (*&va) = ia;
     hkUlong vb = 1661161;
-    (*(SECOND*)&vb) = ib;
+    (*&vb) = ib;
     return ((va * 3424933) ^ (vb * 1661161));
 }
 

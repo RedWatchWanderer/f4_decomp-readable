@@ -111,9 +111,8 @@ struct vc0 {
 
 void BGSZoomData_InitializeData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearData();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearData();
 }
 
 // @f4 0x140309b80  shared/tesforms/objects/BGSZoomData.cpp:77
@@ -128,23 +127,20 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-    outputValue1 = value2;
+    uint32_t outputValue1 = value2;
     if (value2 == 0) {
         return;
     }
     const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
-    const uint32_t value6 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value6);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x38) = callResult4;
-    return;
 }
 }   // namespace ns_BGSZoomData_InitItemImpl
 
@@ -551,10 +547,6 @@ ConcreteFormFactory<BGSZoomData, 146>::~ConcreteFormFactory()
 // @f4 0x140309fc0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSZoomData_146_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -576,10 +568,7 @@ ConcreteFormFactory<BGSZoomData, 146>* ConcreteFormFactory_BGSZoomData_146_scala
 {
     object->ConcreteFormFactory<BGSZoomData, 146>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -589,10 +578,6 @@ ConcreteFormFactory<BGSZoomData, 146>* ConcreteFormFactory_BGSZoomData_146_scala
 // @f4 0x14030a030
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -614,10 +599,7 @@ ConcreteFormFactory<BGSZoomData, 146>* ConcreteObjectFormFactory_BGSZoomData_146
 {
     object->ConcreteFormFactory<BGSZoomData, 146>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -625,13 +607,8 @@ ConcreteFormFactory<BGSZoomData, 146>* ConcreteObjectFormFactory_BGSZoomData_146
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14030a0a0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void TESForm_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSZoomData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -639,29 +616,18 @@ void* BGSZoomData_scalar_deleting_dtor(void* object, uint32_t flags)
     TESForm_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x14030a100
 namespace ns_BGSZoomData_Data_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BGSZoomData_Data_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -669,11 +635,6 @@ void* BGSZoomData_Data_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x14030a150  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSZoomData_146_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
@@ -721,9 +682,7 @@ template<>
 // src: PC_PDB_2019 0x14030a150
 TESForm* ConcreteFormFactory<BGSZoomData, 146>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSZoomData), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSZoomData), 0, false);
     return new (storage) BGSZoomData;
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_Create

@@ -30,10 +30,6 @@ namespace ns_CombatBehaviorTreeAcquireObject_Initialize {
 // Acquire-object combat behavior tree, virtual function slot 0: builds the acquire-object behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
@@ -79,9 +75,7 @@ public:
     virtual void Unk00();
 
     void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSFixedString name;
@@ -333,11 +327,6 @@ void CombatBehaviorTreeAcquireObject_Initialize(CombatBehaviorTree* tree) {
 
 // @f4 0x1410d76a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Create {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -403,10 +392,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1410d76a0
 CombatObjectBase* BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), sizeof(CombatAcquireSearchDebugData), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(CombatAcquireSearchDebugData), 0, false);
     return new (storage) CombatAcquireSearchDebugData;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Create

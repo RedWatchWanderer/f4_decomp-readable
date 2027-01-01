@@ -135,7 +135,6 @@ void hkbStateMachine_ActiveTransitionInfo_dtor();
 void cleanupLoadedObjecthkbStateMachineActiveTransitionInfo(void)
 {
     hkbStateMachine_ActiveTransitionInfo_dtor();
-    return;
 }
 
 // @f4 0x141de72b0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:400

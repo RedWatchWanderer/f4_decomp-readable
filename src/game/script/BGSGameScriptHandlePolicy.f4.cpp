@@ -1925,12 +1925,6 @@ typedef unsigned __int64 Handle;
 extern __declspec(thread) unsigned etMemContextS;
 
 extern unsigned int BSInputEnableLayer_DecRef(BSInputEnableLayer *self) throw();
-struct MemoryManager {
-  void UpdateInitState(unsigned *) throw();
-  void Deallocate(void *, bool) throw();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 template <class V> struct Record {
   Handle key;
@@ -1981,9 +1975,7 @@ template <class T> struct BSTSmartPointer {
   ~BSTSmartPointer() {
     T *p = ptr;
     if (p && !BSInputEnableLayer_DecRef(p)) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(p, false);
+      MemoryManager::Instance().Deallocate(p, false);
     }
   }
 };
@@ -2902,7 +2894,7 @@ public:
             arspObject = pObj ? static_cast<T*>(pObj) : 0;
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge) {
-                if ((static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) == uiIndex) {
+                if ((arspObject->m_uiRefCount >> 11) == uiIndex) {
                     return arspObject != 0;
                 }
             }
@@ -2930,7 +2922,6 @@ public:
 
 namespace GameScript {
 namespace {
-
 struct FindUniqueIDVisitor {
     TESObjectREFR* pRefr;
     BSContainer::ForEachResult eResult;
@@ -2946,7 +2937,6 @@ struct FindUniqueIDVisitor {
         return eResult;
     }
 };
-
 }
 }
 

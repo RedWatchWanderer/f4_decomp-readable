@@ -1513,25 +1513,6 @@ public:
 };
 
 // src: PC_PDB_2019
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-
-public:
-    static MemoryManager& Get();
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* allocation, bool aligned);
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Get() // src: reasoned from lazy initialization
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-}
 
 bool BSTArrayBase_SetAllocSize(BSTArrayBase*, const BSTArrayBase::IAllocatorFunctor&, uint32_t, uint32_t, uint32_t);
 
@@ -1590,12 +1571,12 @@ public:
 
     static void* operator new(size_t size)
     {
-        return MemoryManager::Get().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* allocation)
     {
-        MemoryManager::Get().Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 
     void AddRef() { _InterlockedIncrement(&uiRefCount); }

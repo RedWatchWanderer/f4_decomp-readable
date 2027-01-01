@@ -28,7 +28,6 @@ void hkThread_joinThread();
 void hkThread_dtor(void)
 {
     hkThread_joinThread();
-    return;
 }
 }   // namespace ns_hkThread_dtor
 
@@ -68,11 +67,10 @@ extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, 
 void hkThread_joinThread(hkThread* self)
 {
   if (self->m_thread != 0) {
-    WaitForSingleObject((void *)(self->m_thread), (uint32_t)(0xffffffff));
-    CloseHandle((void *)(self->m_thread));
+    WaitForSingleObject(self->m_thread, 0xffffffff);
+    CloseHandle(self->m_thread);
     self->m_thread = 0;
   }
-  return;
 }
 }   // namespace ns_hkThread_joinThread
 
