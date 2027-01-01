@@ -91,7 +91,7 @@ public:
     static void* __stdcall Alloc(UPInt size, UPInt align)                          { return Scaleform_Memory_pGlobalHeap->Alloc(size, align); }
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size, UPInt align)                          { return heap->Alloc(size, align); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -290,9 +290,7 @@ class MsgFormat;
 class FmtResource
 {
 public:
-    struct TAttrs
-    {
-    };
+    struct TAttrs;
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;
 };

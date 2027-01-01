@@ -1188,22 +1188,14 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1216,16 +1208,7 @@ class RefCountImplCore
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -1407,9 +1390,7 @@ enum StrokeStyleFlags
     StrokeEndCap_Square       = 0x0200,
     StrokeEndCap_Mask         = 0x0300
 };
-struct FillStyleType
-{
-};
+struct FillStyleType;
 struct StrokeStyleType
 {
     float               Width;
@@ -1432,9 +1413,6 @@ public:
 }}
 namespace Scaleform { namespace Render {
 struct Scale9GridData;
-struct Scale9GridInfo : public RefCountBase<Scale9GridInfo, StatRender_TreeCache_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <typename T>
@@ -1443,9 +1421,7 @@ class Matrix4x4Data
 };
 }}
 namespace Scaleform { namespace Render {
-struct ToleranceParams
-{
-};
+struct ToleranceParams;
 }}
 namespace Scaleform { namespace Render {
 typedef float CoordType;
@@ -1462,25 +1438,9 @@ enum SegmentType
 }}}
 namespace Scaleform { namespace Render {
 class Renderer2DImpl;
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 struct StrokeGenerator;
-class MeshProvider
-{
-};
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
-class RenderQueueItem
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class TessBase
@@ -1524,19 +1484,6 @@ public:
     virtual float GetXScale() const ;
     virtual float GetYScale() const ;
 };
-struct MorphShapeData : public RefCountBase<MorphShapeData, StatRender_TreeCache_Mem>
-{
-    typedef ArrayLH_POD<UByte> ContainerType;
-};
-class ShapeMeshProvider : public MeshProvider_KeySupport
-{
-public:
-    bool            HitTestShape(const Matrix2F& m, float x, float y, float morphRatio,
-                                 StrokeGenerator* gen, const ToleranceParams* tol, Scale9GridInfo* s9g) const;
-private:
-    Ptr<ShapeDataInterface>     pShapeData;
-    Ptr<MorphShapeData>         pMorphData;
-};
 }}
 namespace Scaleform { namespace Render {
 class StrokerTypes
@@ -1571,9 +1518,6 @@ public:
 };
 class StrokeSorter : public TessBase
 {
-    struct PathType
-    {
-    };
 public:
     struct VertexType
     {
@@ -1774,19 +1718,6 @@ bool HitTestFillAndStrokes(const ShapeDataInterface& shape,
 }
 }}
 namespace Scaleform { namespace Render {
-class MorphInterpolator : public ShapeDataInterface
-{
-public:
-    MorphInterpolator(ShapeDataInterface* shape, MorphShapeData* morph, float ratio,
-                      const ShapePosInfo& pos2);
-    virtual unsigned GetFillStyleCount() const;
-    virtual unsigned GetStrokeStyleCount() const;
-    virtual void GetFillStyle(unsigned idx, FillStyleType* f1) const;
-    virtual void GetStrokeStyle(unsigned idx, StrokeStyleType* s1) const;
-    virtual unsigned GetStartingPos() const;
-    virtual ShapePathType ReadPathInfo(ShapePosInfo* pos1, float* coord1, unsigned* styles1) const;
-    virtual PathEdgeType ReadEdge(ShapePosInfo* pos1, float* coord1) const;
-};
 template bool HitTestShapeStrokes<TransformerBase>(const ShapeDataInterface& shape,
                                                    const TransformerBase& trans, float x, float y,
                                                    StrokeGenerator* gen, const ToleranceParams& tol);
@@ -2565,12 +2496,9 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2585,16 +2513,10 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2698,9 +2620,6 @@ namespace ContextImpl {
     using ContextImpl::Context;
 }}
 namespace Scaleform { namespace Render { namespace ContextImpl {
-class RenderNotify
-{
-};
 class Context
 {
 };
@@ -2777,14 +2696,8 @@ namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct ShapePosInfo
@@ -2815,12 +2728,8 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-struct FillStyleType
-{
-};
-struct StrokeStyleType
-{
-};
+struct FillStyleType;
+struct StrokeStyleType;
 class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
 {
 public:
@@ -2855,9 +2764,6 @@ inline CoordType QuadCurveExtremum(CoordType x1, CoordType x2, CoordType x3);
 inline void CubicCurveExtremum(CoordType x1, CoordType x2, CoordType x3, CoordType x4, CoordType* t1, CoordType* t2);
 }}}
 namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
 {
 public:
@@ -2865,12 +2771,6 @@ public:
 };
 class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
     public MeshProvider
-{
-};
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
-class RenderQueueItem
 {
 };
 }}
@@ -2888,9 +2788,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class ShapeMeshProvider : public MeshProvider_KeySupport
@@ -3018,9 +2915,6 @@ void ExpandBoundsToPath(const ShapeDataInterface& shape, const Transformer& tran
 }
 }}
 namespace Scaleform { namespace Render {
-class HALNotify : public ListNode<HALNotify>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 RectF ShapeMeshProvider::getLayerBounds(unsigned drawLayer) const

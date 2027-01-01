@@ -35,12 +35,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -125,22 +119,14 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -155,9 +141,6 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -166,9 +149,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -314,9 +294,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -327,15 +305,11 @@ class Mutex : public Waitable, public AcquireInterface
 class WaitCondition
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -459,9 +433,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -740,24 +712,8 @@ class HashSet : public HashSetBase<C, HashF, AltHashF, Allocator, Entry>
 };
 }
 namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
-class MeshProvider
-{
-};
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template<class ContainerType>

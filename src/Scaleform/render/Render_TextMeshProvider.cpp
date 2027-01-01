@@ -4384,12 +4384,9 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4564,9 +4561,6 @@ class TextureManager;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 enum TextLayerType
@@ -4607,9 +4601,7 @@ class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Defaul
     public MeshProvider
 {
 };
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
+class MeshBase;
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
 };
@@ -4794,12 +4786,9 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4814,9 +4803,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -4962,9 +4948,6 @@ namespace ContextImpl {
 }
 }}
 namespace Scaleform { namespace Render {
-class Fence
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class VertexOutput;
@@ -4974,13 +4957,7 @@ struct MeshStagingNode : public ListNode<MeshStagingNode>
 class MeshProvider
 {
 };
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
+class MeshBase;
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
 };
@@ -5357,9 +5334,7 @@ namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry {
 // Computes index = size >> 6, reserves if needed, returns slot address.
 // src: reasoned from the hash table lookup pattern (shift, mask, stride).
 
-struct TmpTextMeshEntry {
-    uint8_t data[0x30];
-};
+struct TmpTextMeshEntry;
 
 struct Scaleform_Render_ArrayPaged {
     uint8_t pad[8];

@@ -18,9 +18,6 @@ namespace Scaleform {
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -108,7 +105,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase

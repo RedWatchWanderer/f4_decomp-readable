@@ -68,21 +68,16 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAlloc : public SysAllocBase
-{
-};
 template<class A, class B>
 class SysAllocBase_SingletonSupport : public B
 {
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -201,9 +196,6 @@ public:
     String(const char* data);
     operator const char*() const        ;
     static int __stdcall   CompareNoCase(const char* a, const char* b, SPInt len);
-};
-class StringDataPtr
-{
 };
 }
 namespace Scaleform {
@@ -392,9 +384,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -761,9 +750,6 @@ namespace Abc
         NS_PackageInternal
     };
     typedef SInt32 SInd;
-    class MiInd
-    {
-    };
     class MbiInd
     {
     };

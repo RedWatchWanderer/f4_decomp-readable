@@ -338,11 +338,6 @@ namespace Scaleform
     class AllocAddr
     {
     public:
-        struct AddrAccessor
-        {
-            static UPInt GetKey(const AllocAddrNode* n) { return n->Addr; }
-            static const AllocAddrNode* GetChild(const AllocAddrNode* n, UPInt i) { return n->AddrChild[i]; }
-        };
 
         struct SizeAccessor
         {
@@ -490,11 +485,6 @@ namespace Scaleform
             static const AllocAddrNode* GetChild(const AllocAddrNode* n, UPInt i) { return n->AddrChild[i]; }
         };
 
-        struct SizeAccessor
-        {
-            static UPInt GetKey(const AllocAddrNode* n) { return n->Size; }
-            static const AllocAddrNode* GetChild(const AllocAddrNode* n, UPInt i) { return n->SizeChild[i]; }
-        };
     };
 
     template<class T, class Accessor>

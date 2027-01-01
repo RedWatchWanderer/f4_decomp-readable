@@ -3675,9 +3675,6 @@ void Capabilities::hasAudioGet(bool&)
 
 // @f4 0x1422ab100  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:78
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_hasDefinition {
-struct ASStringNode {
-    const char* pData;
-};
 
 struct ASString {
     ASStringNode* pNode;

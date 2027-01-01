@@ -284,43 +284,6 @@ public:
     }
 };
 
-class CompareValuePtr {
-    const bool Desc;
-    VM& Vm;
-    const Value& Func;
-
-    int Compare(const Value& a, const Value& b) const;
-public:
-    __forceinline bool operator()(const ValuePtrIdxPair& a, const ValuePtrIdxPair& b) const
-    {
-        if (Desc)
-            return Compare(*b.First, *a.First) < 0;
-        return Compare(*a.First, *b.First) < 0;
-    }
-};
-
-class CompareAsNumber {
-    const bool Desc;
-public:
-    __forceinline bool operator()(const DoubleValIdxTriple& a, const DoubleValIdxTriple& b) const
-    {
-        if (Desc)
-            return b.First < a.First;
-        return a.First < b.First;
-    }
-};
-
-class CompareAsNumberInd {
-    const bool Desc;
-public:
-    __forceinline bool operator()(const DoubleIdxPair& a, const DoubleIdxPair& b) const
-    {
-        if (Desc)
-            return b.First < a.First;
-        return a.First < b.First;
-    }
-};
-
 } // namespace Impl
 } // namespace AS3
 } // namespace GFx
@@ -507,19 +470,6 @@ typedef Pair<const Value*, unsigned long> ValuePtrIdxPair;
 typedef Pair<double, unsigned long> DoubleIdxPair;
 typedef Triple<double, const Value*, unsigned long> DoubleValIdxTriple;
 
-class CompareOn {
-    VM& Vm;
-    const ArrayDH<Value, 2, ArrayDefaultPolicy>& Fields;
-    const ArrayDH<unsigned long, 2, ArrayDefaultPolicy>& Flags;
-
-    double Compare(const Value& a, const Value& b) const;
-public:
-    __forceinline bool operator()(const ValuePtrIdxPair& a, const ValuePtrIdxPair& b) const
-    {
-        return Compare(*a.First, *b.First) < 0.0;
-    }
-};
-
 class CompareValuePtr {
     const bool Desc;
     VM& Vm;
@@ -532,28 +482,6 @@ public:
         if (Desc)
             return Compare(*b.First, *a.First) < 0;
         return Compare(*a.First, *b.First) < 0;
-    }
-};
-
-class CompareAsNumber {
-    const bool Desc;
-public:
-    __forceinline bool operator()(const DoubleValIdxTriple& a, const DoubleValIdxTriple& b) const
-    {
-        if (Desc)
-            return b.First < a.First;
-        return a.First < b.First;
-    }
-};
-
-class CompareAsNumberInd {
-    const bool Desc;
-public:
-    __forceinline bool operator()(const DoubleIdxPair& a, const DoubleIdxPair& b) const
-    {
-        if (Desc)
-            return b.First < a.First;
-        return a.First < b.First;
     }
 };
 
@@ -743,49 +671,10 @@ typedef Pair<const Value*, unsigned long> ValuePtrIdxPair;
 typedef Pair<double, unsigned long> DoubleIdxPair;
 typedef Triple<double, const Value*, unsigned long> DoubleValIdxTriple;
 
-class CompareOn {
-    VM& Vm;
-    const ArrayDH<Value, 2, ArrayDefaultPolicy>& Fields;
-    const ArrayDH<unsigned long, 2, ArrayDefaultPolicy>& Flags;
-
-    double Compare(const Value& a, const Value& b) const;
-public:
-    __forceinline bool operator()(const ValuePtrIdxPair& a, const ValuePtrIdxPair& b) const
-    {
-        return Compare(*a.First, *b.First) < 0.0;
-    }
-};
-
-class CompareValuePtr {
-    const bool Desc;
-    VM& Vm;
-    const Value& Func;
-
-    int Compare(const Value& a, const Value& b) const;
-public:
-    __forceinline bool operator()(const ValuePtrIdxPair& a, const ValuePtrIdxPair& b) const
-    {
-        if (Desc)
-            return Compare(*b.First, *a.First) < 0;
-        return Compare(*a.First, *b.First) < 0;
-    }
-};
-
 class CompareAsNumber {
     const bool Desc;
 public:
     __forceinline bool operator()(const DoubleValIdxTriple& a, const DoubleValIdxTriple& b) const
-    {
-        if (Desc)
-            return b.First < a.First;
-        return a.First < b.First;
-    }
-};
-
-class CompareAsNumberInd {
-    const bool Desc;
-public:
-    __forceinline bool operator()(const DoubleIdxPair& a, const DoubleIdxPair& b) const
     {
         if (Desc)
             return b.First < a.First;
@@ -993,10 +882,7 @@ struct ASStringNode
     int RefCount;
 };
 
-struct ASString
-{
-    ASStringNode* pNode;
-};
+struct ASString;
 
 struct StringDataPtr
 {
@@ -1167,10 +1053,7 @@ struct ASStringNode
     int RefCount;
 };
 
-struct ASString
-{
-    ASStringNode* pNode;
-};
+struct ASString;
 
 struct StringDataPtr
 {
@@ -1380,12 +1263,6 @@ namespace AS3 {
 
 class Object;
 
-class Class
-{
-public:
-    Object& GetPrototype() throw();
-};
-
 }}}
 
 
@@ -1471,12 +1348,6 @@ struct VMHolder { char pad[0x80]; VMImpl* pVM; };
 namespace AS3 {
 
 class Object;
-
-class Class
-{
-public:
-    Object& GetPrototype() throw();
-};
 
 }}}
 
@@ -2041,17 +1912,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2160,18 +2025,6 @@ class HashLH
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -2230,18 +2083,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
-struct ASStringNodeHolder
-{
-};
-class ASConstString : protected ASStringNodeHolder
-{
-};
-class ASString : public ASConstString
-{
-};
+struct ASStringNode;
 }}
 namespace Scaleform
 {
@@ -2304,9 +2146,7 @@ public:
 private:
     bool Result;
 };
-struct ThunkInfo
-{
-};
+struct ThunkInfo;
 class Value
 {
 public:
@@ -2503,21 +2343,9 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -2532,9 +2360,7 @@ public:
     };
     typedef HashLH<DynAttrsKey, Value, DynAttrsKey::HashFunctor> DynAttrsType;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;

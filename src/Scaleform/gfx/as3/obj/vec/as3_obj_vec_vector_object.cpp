@@ -3424,7 +3424,6 @@ namespace GFx { namespace AS3 {
 class Value {
 public:
     enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
-    struct HashFunctor {};
     union VU { struct { void* _1; void* _2; } VS; };
     Value(const Value& v) : Flags(v.Flags), Bonus(v.Bonus), value(v.value) {
         if (v.IsRefCounted())
@@ -3474,7 +3473,6 @@ namespace GFx { namespace AS3 {
 class Value {
 public:
     enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
-    struct HashFunctor {};
     union VU { struct { void* _1; void* _2; } VS; };
     Value(const Value& v) : Flags(v.Flags), Bonus(v.Bonus), value(v.value) {
         if (v.IsRefCounted())
@@ -3611,7 +3609,6 @@ namespace GFx { namespace AS3 {
 class Value {
 public:
     enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
-    struct HashFunctor {};
     union VU { struct { void* _1; void* _2; } VS; };
     Value(const Value& v) : Flags(v.Flags), Bonus(v.Bonus), value(v.value) {
         if (v.IsRefCounted())
@@ -4269,7 +4266,6 @@ namespace GFx { namespace AS3 {
 class Value {
 public:
     enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
-    struct HashFunctor {};
     union VU { struct { void* _1; void* _2; } VS; };
     Value(const Value& v) : Flags(v.Flags), Bonus(v.Bonus), value(v.value) {
         if (v.IsRefCounted())
@@ -5179,7 +5175,6 @@ namespace GFx { namespace AS3 {
 class Value {
 public:
     enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
-    struct HashFunctor {};
     union VU { struct { void* _1; void* _2; } VS; };
     Value(const Value& v) : Flags(v.Flags), Bonus(v.Bonus), value(v.value) {
         if (v.IsRefCounted())
@@ -6419,9 +6414,7 @@ namespace GFx
 namespace AS3
 {
 
-class Object
-{
-};
+class Object;
 
 class Value
 {
@@ -6731,8 +6724,8 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-struct Value {};
-struct VM {};
+class Value;
+class VM;
 
 struct VectorBase {
     struct CompareValuePtr {
@@ -7863,14 +7856,9 @@ void Scaleform_Alg_Swap_Scaleform_GFx_ASString(RefCounted** left, RefCounted** r
 
 // @f4 0x1422b8ac0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_long_unsigned_long_ctor {
-struct VM {
-};
+struct VM;
 
-struct Value {
-    unsigned long Flags;
-    void* Bonus;
-    unsigned long long value;
-};
+struct Value;
 
 struct DefArgs1 {
     unsigned long _0;
@@ -16339,11 +16327,7 @@ namespace GFx
 {
 namespace AS3
 {
-class Value
-{
-public:
-    unsigned long Flags;   // 0x00
-};
+class Value;
 }
 }
 }
@@ -17101,11 +17085,7 @@ namespace GFx
 {
 namespace AS3
 {
-class Value
-{
-public:
-    unsigned long Flags;   // 0x00
-};
+class Value;
 }
 }
 }
@@ -17179,11 +17159,7 @@ namespace GFx
 {
 namespace AS3
 {
-class Value
-{
-public:
-    unsigned long Flags;   // 0x00
-};
+class Value;
 }
 }
 }
@@ -18812,9 +18788,7 @@ struct Error
     Scaleform_GFx_ASStringNode* Message;
 };
 
-struct VM
-{
-};
+struct VM;
 
 Error* Scaleform_GFx_AS3_VM_Error_ctor(Error* error, uint32_t id, VM& vm);
 void Scaleform_GFx_AS3_VM_ThrowRangeError(VM* vm, const Error* error);
@@ -19266,10 +19240,7 @@ public:
     bool IsNullOrUndefined() const { return IsUndefined() || IsNull(); }
 };
 
-class Traits {
-public:
-    char pad[0x100];
-};
+class Traits;
 
 namespace ClassTraits {
 class Traits {

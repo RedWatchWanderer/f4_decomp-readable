@@ -952,7 +952,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -8347,10 +8347,7 @@ enum
     Type_ImageBase_Value    = 0
 };
 
-struct TextureFormat
-{
-    unsigned Format;
-};
+struct TextureFormat;
 
 class ImageBase
 {

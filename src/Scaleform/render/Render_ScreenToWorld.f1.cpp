@@ -15,7 +15,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
 }
 namespace Scaleform { namespace Render {
 template <class T>

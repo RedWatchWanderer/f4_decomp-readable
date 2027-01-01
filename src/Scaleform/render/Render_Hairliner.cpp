@@ -794,18 +794,13 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -850,12 +845,6 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -2945,11 +2934,7 @@ const CoordType MinCoord = -1e30f;
 
 inline float fabsf(float v) { return (float)fabs(v); }
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
@@ -3117,17 +3102,6 @@ private:
 
     typedef ArrayPaged<MonoChainType*, 4, 8>   ChainPtrArray;
     typedef ArrayPaged<SrcVertexType, 4, 16>   SrcVertexArray;
-
-    struct CmpScanbeams
-    {
-        const SrcVertexArray& Ver;
-        CmpScanbeams(const SrcVertexArray& v):Ver(v){}
-        bool operator() (unsigned a, unsigned b) const
-        {
-            return Ver[a].y < Ver[b].y;
-        }
-    private: void operator=(CmpScanbeams&);
-    };
 
     static bool Scaleform_Render_Hairliner_cmpMonoChains(const MonoChainType* a, const MonoChainType* b);
     static bool Scaleform_Render_Hairliner_cmpHorizontalEdges(const HorizontalEdgeType& a, const HorizontalEdgeType& b);
@@ -4907,17 +4881,6 @@ private:
     typedef ArrayPaged<MonoChainType*, 4, 8>   ChainPtrArray;
     typedef ArrayPaged<SrcVertexType, 4, 16>   SrcVertexArray;
 
-    struct CmpScanbeams
-    {
-        const SrcVertexArray& Ver;
-        CmpScanbeams(const SrcVertexArray& v):Ver(v){}
-        bool operator() (unsigned a, unsigned b) const
-        {
-            return Ver[a].y < Ver[b].y;
-        }
-    private: void operator=(CmpScanbeams&);
-    };
-
     static bool Scaleform_Render_Hairliner_cmpMonoChains(const MonoChainType* a, const MonoChainType* b);
     static bool Scaleform_Render_Hairliner_cmpHorizontalEdges(const HorizontalEdgeType& a, const HorizontalEdgeType& b);
 
@@ -5321,11 +5284,7 @@ const CoordType MinCoord = -1e30f;
 
 inline float fabsf(float v) { return (float)fabs(v); }
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
@@ -5482,17 +5441,6 @@ private:
 
     typedef ArrayPaged<MonoChainType*, 4, 8>   ChainPtrArray;
     typedef ArrayPaged<SrcVertexType, 4, 16>   SrcVertexArray;
-
-    struct CmpScanbeams
-    {
-        const SrcVertexArray& Ver;
-        CmpScanbeams(const SrcVertexArray& v):Ver(v){}
-        bool operator() (unsigned a, unsigned b) const
-        {
-            return Ver[a].y < Ver[b].y;
-        }
-    private: void operator=(CmpScanbeams&);
-    };
 
     unsigned Scaleform_Render_Hairliner_addEventVertex_MonoChainType(const MonoChainType* mc, CoordType yb, bool enforce);
     unsigned Scaleform_Render_Hairliner_processHorizontalEdges(MonoChainType* mc, unsigned vertex, CoordType yb);

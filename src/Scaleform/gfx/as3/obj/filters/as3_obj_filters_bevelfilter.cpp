@@ -1942,7 +1942,7 @@ void Scaleform_GFx_AS3_Value_Pick_GlowFilter(void* a_first, void* v, Less a_pred
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_filters {
 
 struct Holder { char pad[1]; };
-struct Value { char pad[1]; };
+struct Value;
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* target, Counted* value);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* value);
@@ -1979,21 +1979,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -2904,7 +2890,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace InstanceTraits {
-class Traits {};
+class Traits;
 }
 namespace Instances {
 namespace fl {
@@ -6291,43 +6277,11 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
+        struct ASStringNode;
 
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        class ASString;
 
-        class ASString
-        {
-        public:
-            explicit ASString(ASStringNode* pnode) : pNode(pnode) { pNode->AddRef(); }
-            ~ASString() { pNode->Release(); }
-
-            ASStringNode* pNode;
-        };
-
-        class ASStringManager
-        {
-        public:
-            ASStringNode* CreateConstStringNode(const char* pstr, UPInt length, unsigned long stringFlags);
-            ASString CreateConstString(const char* pstr, UPInt length, unsigned long stringFlags = 0)
-            {
-                return ASString(CreateConstStringNode(pstr, length, stringFlags));
-            }
-            ASString CreateConstString(const char* pstr) { return CreateConstString(pstr, strlen(pstr)); }
-        };
+        class ASStringManager;
 
         namespace AS3
         {
@@ -6433,9 +6387,7 @@ namespace Scaleform
                 {
                     class Object;
 
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -6521,15 +6473,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -6562,11 +6506,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
             }
 
             struct ArrayDefaultPolicy
@@ -6614,58 +6553,11 @@ namespace Scaleform
                 T DefaultValue;
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pStack;
-            };
-
-            class ValueStack : public VSBase
-            {
-            public:
-                struct Page;
-
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
             class VRFBase
             {
             public:
                 Value* pRF;
                 UPInt ReservedNum;
-            };
-
-            class ValueRegisterFile : public VRFBase
-            {
-            public:
-                struct Page;
-
-                unsigned short MaxReservedPageSize;
-                unsigned short MaxAllocatedPageSize;
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
-            class CallFrame
-            {
-            public:
-                bool DiscardResult;
-                bool ACopy;
-                unsigned __int64 ScopeStackBaseInd;
-                const unsigned __int64* CP;
-                ValueRegisterFile* pRegisterFile;
-                MemoryHeap* pHeap;
-                VMAbcFile* pFile;
-                Abc::MbiInd MBIIndex;
-                const ArrayDH<Value, 2>* pSavedScope;
-                const Traits* OriginationTraits;
-                ArrayDH<Value, 2>* pScopeStack;
-                Value* PrevInitialStackPos;
-                SPtr<Instances::fl::Namespace> DefXMLNamespace;
-                Value* PrevFirstStackPos;
-                Value Invoker;
             };
 
             enum BuiltinType
@@ -6681,59 +6573,7 @@ namespace Scaleform
                 ASStringManager* pStringManager;
             };
 
-            class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-            };
-
-            class VM
-            {
-            public:
-                class GCGuard
-                {
-                public:
-                    RefCountCollector<328>* pRCC;
-                };
-
-                virtual ~VM();
-
-                StringManager& GetStringManager() const { return StringManagerRef; }
-                Instances::fl::Namespace& GetPublicNamespace() const { return *PublicNamespace.GetPtr(); }
-
-                bool Initialized;
-                bool InDestructor;
-                bool LoadingAbcFile;
-                StringManager& StringManagerRef;
-                GCGuard GC;
-                FlashUI& UI;
-                int InInitializer;
-                MemoryHeap* MHeap;
-                SPtr<XMLSupport> XMLSupport_;
-                ValueStack OpStack;
-                ValueRegisterFile RegisterFile;
-                ArrayDH<Value, 2> ScopeStack;
-                bool HandleException;
-                Value ExceptionObj;
-                ArrayLH<Instances::fl::GlobalObject*, 2> GlobalObjects;
-                ArrayPagedCC<CallFrame, 6, 64, 329> CallStack;
-                SPtr<VMAppDomain> SystemDomain;
-                SPtr<VMAppDomain> CurrentDomain;
-                SPtr<Instances::fl::Namespace> PublicNamespace;
-            };
-
-            class ASVM : public VM
-            {
-            public:
-                template <class T>
-                bool ConstructInstance(SPtr<T>& result, Object* _class, unsigned argc, const Value* argv)
-                {
-                    return _constructInstance(reinterpret_cast<SPtr<Object>&>(result), _class, argc, argv);
-                }
-
-            private:
-                bool _constructInstance(SPtr<Object>& result, Object* _class, unsigned argc, const Value* argv);
-            };
+            class VM;
 
             class Slots
             {
@@ -7825,29 +7665,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet {
 extern "C" float cosf_2(float x);
 extern "C" float sinf_2(float x);
 
-struct BevelFilter {
-    virtual void* FUN_0000();
-    virtual void* FUN_0008();
-    virtual void* FUN_0010();
-    virtual void* FUN_0018();
-    virtual void* FUN_0020();
-    virtual void* FUN_0028();
-    virtual void* FUN_0030();
-    virtual void* FUN_0038();
-    virtual void* FUN_0040();
-    virtual void* FUN_0048();
-    virtual void* FUN_0050();
-    virtual void* FUN_0058();
-    virtual void* FUN_0060();
-    virtual void* FUN_0068();
-    virtual void* FUN_0070();
-    virtual void* FUN_0078();
-    virtual void* FUN_0080();
-    virtual void* FUN_0088();
-    virtual void* FUN_0090();
-    virtual void* FUN_0098();
-    virtual void* FUN_00a0();
-};
+struct BevelFilter;
 
 struct Sub {
     uint8_t unk00[0x28];
@@ -9753,14 +9571,7 @@ namespace GFx
 {
 namespace AS3
 {
-class Value
-{
-public:
-    unsigned long Flags;
-    uint8_t pad08[8 - sizeof(unsigned long)];
-    uint64_t Bonus;
-    uint64_t value;
-};
+class Value;
 
 namespace Instances
 {

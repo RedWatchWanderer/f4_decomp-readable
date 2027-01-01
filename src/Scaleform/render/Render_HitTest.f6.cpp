@@ -81,7 +81,6 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
 }
 namespace Scaleform {
 template<class T, int StaticSize, int SID=Stat_Default_Mem> class ArrayStaticBuffPOD
@@ -127,9 +126,6 @@ inline CoordType CrossProduct(CoordType x1, CoordType y1,
 }
 }}}
 namespace Scaleform {
-class RefCountImplCore
-{
-};
 }
 namespace Scaleform { namespace Render {
 namespace Math2D

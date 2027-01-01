@@ -1030,11 +1030,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextSet {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-};
-
 class ASString
 {
 public:

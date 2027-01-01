@@ -4313,7 +4313,7 @@ namespace Render {
 
 struct PrimitiveFill : RefCountNTSImpl {};
 
-struct VertexFormat {};
+struct VertexFormat;
 
 namespace ComplexMesh {
 
@@ -6533,10 +6533,7 @@ struct ArrayDefaultPolicy
 namespace Render {
 namespace MatrixPoolImpl {
 
-struct DataHeader
-{
-    void Release();
-};
+class DataHeader;
 
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(DataHeader* self);
 
@@ -7536,12 +7533,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
-};
-
 template <class C>
 class Ptr
 {
@@ -7909,12 +7900,9 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -8078,20 +8066,9 @@ class HAL;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-struct AttributeType
-{
-};
-struct VertexElement
-{
-};
-struct VertexFormat
-{
-};
+struct VertexFormat;
 }}
 namespace Scaleform { namespace Render {
 class MeshCacheItem;

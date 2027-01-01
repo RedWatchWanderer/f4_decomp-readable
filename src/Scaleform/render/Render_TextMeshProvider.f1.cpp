@@ -225,7 +225,7 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -474,9 +474,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
 class HAL;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform {
 template<class T, class Allocator> class ArrayUnsafeBase
@@ -495,9 +493,6 @@ class ArrayUnsafe :
 namespace Scaleform { namespace Render {
 class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
-class Image : public ImageBase
 {
 };
 }}
@@ -641,12 +636,8 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-struct FillStyleType
-{
-};
-struct StrokeStyleType
-{
-};
+struct FillStyleType;
+struct StrokeStyleType;
 class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
 {
 public:
@@ -1430,12 +1421,9 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -1449,9 +1437,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -1656,9 +1641,6 @@ public:
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 namespace MatrixPoolImpl {
@@ -1795,9 +1777,6 @@ inline CoordType LinePointDistance(CoordType x1, CoordType y1,
 }
 }}}
 namespace Scaleform { namespace Render { namespace ContextImpl {
-class Entry
-{
-};
 }}}
 namespace Scaleform { namespace Render {
 class Viewport
@@ -1814,9 +1793,6 @@ class MeshProvider
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class TextMeshProvider : public ListNode<TextMeshProvider>, public MeshProvider
@@ -1826,9 +1802,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-class StrokerTypes
-{
-};
 }}
 namespace Scaleform { namespace Render {
 float TextMeshProvider::calcHeightRatio(const HMatrix& m, const Matrix4F& m4, const Viewport& vp)
@@ -1919,9 +1892,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
 class Memory
@@ -1929,7 +1900,7 @@ class Memory
 public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 ;
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2336,9 +2307,6 @@ enum TextLayerType
 };
 }}
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl {
-class HMatrixConstants
-{
-};
 }}}
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
@@ -2375,17 +2343,11 @@ namespace Scaleform { namespace Render { namespace ContextImpl {
 class Entry
 {
 };
-class RenderNotify
-{
-};
 class Context
 {
 };
 }}}
 namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
 {
 public:
@@ -2695,12 +2657,10 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -2957,9 +2917,7 @@ class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
-class Image : public ImageBase
-{
-};
+class Image;
 }}
 namespace Scaleform { namespace Render {
 enum TextLayerType
@@ -2997,17 +2955,8 @@ namespace ContextImpl {
 }
 }}
 namespace Scaleform { namespace Render { namespace ContextImpl {
-class Entry
-{
-};
-class RenderNotify
-{
-};
 }}}
 namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
 {
 public:
@@ -3046,9 +2995,6 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct TextNotifier;
@@ -3643,12 +3589,10 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3832,9 +3776,6 @@ class HAL;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class FontCacheHandle;
@@ -3904,9 +3845,6 @@ namespace Scaleform { namespace Render { namespace ContextImpl {
 class Entry
 {
 };
-class RenderNotify
-{
-};
 class Context
 {
 };
@@ -3923,9 +3861,7 @@ class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Defaul
     public MeshProvider
 {
 };
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
+class MeshBase;
 class VertexOutput
 {
 public:
@@ -3960,9 +3896,6 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class MeshProvider_KeySupport : public MeshProvider_RCImpl
@@ -4306,9 +4239,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -4316,7 +4246,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4526,9 +4456,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
 class HAL;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform {
 template<class T, class Allocator> class ArrayUnsafeBase
@@ -4546,9 +4474,6 @@ class ArrayUnsafe :
 }
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
     template <typename T>
@@ -4583,9 +4508,6 @@ public:
     enum {
         Has_TableSize = 1 << Element_Last_Index,
         Has_TableMask = Has_TableSize - 1
-    };
-    struct ElementsInfo
-    {
     };
 };
 class MatrixPool : public RefCountBase<MatrixPool, StatRender_MatrixPool_Mem>,
@@ -4671,14 +4593,7 @@ public:
 }}}
 namespace Scaleform { namespace Render {
 class Renderer2DImpl;
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
-{
-};
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
 {
 };
 class VertexOutput

@@ -18,9 +18,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -60,12 +57,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -524,15 +518,9 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

@@ -2608,7 +2608,7 @@ public:
     bool Result;
 };
 
-class Object {};
+class Object;
 
 class Value {
 public:
@@ -3295,7 +3295,7 @@ namespace Scaleform { namespace GFx {
 
 namespace AS3 {
 
-class Object {};
+class Object;
 
 class Value {
 public:
@@ -5727,9 +5727,7 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_TransformGestureEvent {
 // src: PC_PDB_2019 0x142215650
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class Object
-{
-};
+class Object;
 
 class Value
 {
@@ -6186,7 +6184,7 @@ UnboxArg *Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_display_InteractiveObject(UnboxAr
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_events {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class VM { public: char pad00[0xa8]; bool HandleException; };
+class VM;
 struct TypeInfo { char pad[1]; };
 extern TypeInfo Scaleform_GFx_AS3_fl_events_EventTI;
 
@@ -8749,15 +8747,9 @@ public:
 
 class Object;
 
-class Value
-{
-public:
-    void Pick(Object* v);
-};
-
 template <class T> class SPtr { public: SPtr() : pObject(0) {} T* pObject; };
 
-namespace InstanceTraits { class Traits : public AS3::Traits {}; }
+namespace InstanceTraits { class Traits; }
 
 namespace Instances {
 namespace fl {

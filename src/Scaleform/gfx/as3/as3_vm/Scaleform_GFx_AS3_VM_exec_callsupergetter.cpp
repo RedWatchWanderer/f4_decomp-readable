@@ -239,10 +239,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -286,20 +283,6 @@ namespace Scaleform
 
                 mutable int RefCount;
                 GASRefCountBase* pObject;
-            };
-
-            // src: PDB 1.10.155 (class, member Result, the constructors, the destructor, operator!)
-            class CheckResult
-            {
-            public:
-                CheckResult(bool passed) : Result(passed) {}
-                CheckResult(const CheckResult& other) : Result(other.Result) {}
-                ~CheckResult() {}
-
-                bool operator!() const { return !Result; }
-
-            private:
-                bool Result;
             };
 
             class VSBase;

@@ -92,7 +92,6 @@ public:
   static MemoryHeap *Scaleform_Memory_pGlobalHeap;
   static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
 template<int Stat>
 class NewOverrideBase {
 public:
@@ -353,8 +352,6 @@ struct ASStringNode {
 };
 struct ASStringNodeHolder {
 };
-class ASConstString : protected ASStringNodeHolder {
-};
 template<class Builtin_Type, unsigned Builtin_Count>
 class ASStringBuiltinManagerT {
 };
@@ -428,9 +425,7 @@ enum BuiltinType {
   AS3Builtin_scroll,
   AS3BuiltinConst_Count_
 };
-class StringManager
-  : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_> {
-};
+class StringManager;
 }}}
 namespace Scaleform {
 enum { Mem_Stat = GFx::StatMV_VM };

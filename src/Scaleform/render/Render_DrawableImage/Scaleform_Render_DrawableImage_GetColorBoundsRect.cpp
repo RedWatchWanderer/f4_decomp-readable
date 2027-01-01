@@ -85,7 +85,7 @@ private:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -236,9 +236,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -249,15 +247,11 @@ class Mutex : public Waitable, public AcquireInterface
 class WaitCondition
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -381,9 +375,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };

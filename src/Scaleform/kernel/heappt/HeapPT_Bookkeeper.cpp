@@ -135,9 +135,7 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
 namespace Heap {

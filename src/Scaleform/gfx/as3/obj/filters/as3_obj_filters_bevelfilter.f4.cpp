@@ -441,15 +441,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -1036,43 +1028,11 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
+        struct ASStringNode;
 
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        class ASString;
 
-        class ASString
-        {
-        public:
-            explicit ASString(ASStringNode* pnode) : pNode(pnode) { pNode->AddRef(); }
-            ~ASString() { pNode->Release(); }
-
-            ASStringNode* pNode;
-        };
-
-        class ASStringManager
-        {
-        public:
-            ASStringNode* CreateConstStringNode(const char* pstr, UPInt length, unsigned long stringFlags);
-            ASString CreateConstString(const char* pstr, UPInt length, unsigned long stringFlags = 0)
-            {
-                return ASString(CreateConstStringNode(pstr, length, stringFlags));
-            }
-            ASString CreateConstString(const char* pstr) { return CreateConstString(pstr, strlen(pstr)); }
-        };
+        class ASStringManager;
 
         namespace AS3
         {
@@ -1178,9 +1138,7 @@ namespace Scaleform
                 {
                     class Object;
 
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -1266,15 +1224,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -1307,11 +1257,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
             }
 
             struct ArrayDefaultPolicy
@@ -1359,58 +1304,11 @@ namespace Scaleform
                 T DefaultValue;
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pStack;
-            };
-
-            class ValueStack : public VSBase
-            {
-            public:
-                struct Page;
-
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
             class VRFBase
             {
             public:
                 Value* pRF;
                 UPInt ReservedNum;
-            };
-
-            class ValueRegisterFile : public VRFBase
-            {
-            public:
-                struct Page;
-
-                unsigned short MaxReservedPageSize;
-                unsigned short MaxAllocatedPageSize;
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
-            class CallFrame
-            {
-            public:
-                bool DiscardResult;
-                bool ACopy;
-                unsigned __int64 ScopeStackBaseInd;
-                const unsigned __int64* CP;
-                ValueRegisterFile* pRegisterFile;
-                MemoryHeap* pHeap;
-                VMAbcFile* pFile;
-                Abc::MbiInd MBIIndex;
-                const ArrayDH<Value, 2>* pSavedScope;
-                const Traits* OriginationTraits;
-                ArrayDH<Value, 2>* pScopeStack;
-                Value* PrevInitialStackPos;
-                SPtr<Instances::fl::Namespace> DefXMLNamespace;
-                Value* PrevFirstStackPos;
-                Value Invoker;
             };
 
             enum BuiltinType
@@ -1426,59 +1324,7 @@ namespace Scaleform
                 ASStringManager* pStringManager;
             };
 
-            class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-            };
-
-            class VM
-            {
-            public:
-                class GCGuard
-                {
-                public:
-                    RefCountCollector<328>* pRCC;
-                };
-
-                virtual ~VM();
-
-                StringManager& GetStringManager() const { return StringManagerRef; }
-                Instances::fl::Namespace& GetPublicNamespace() const { return *PublicNamespace.GetPtr(); }
-
-                bool Initialized;
-                bool InDestructor;
-                bool LoadingAbcFile;
-                StringManager& StringManagerRef;
-                GCGuard GC;
-                FlashUI& UI;
-                int InInitializer;
-                MemoryHeap* MHeap;
-                SPtr<XMLSupport> XMLSupport_;
-                ValueStack OpStack;
-                ValueRegisterFile RegisterFile;
-                ArrayDH<Value, 2> ScopeStack;
-                bool HandleException;
-                Value ExceptionObj;
-                ArrayLH<Instances::fl::GlobalObject*, 2> GlobalObjects;
-                ArrayPagedCC<CallFrame, 6, 64, 329> CallStack;
-                SPtr<VMAppDomain> SystemDomain;
-                SPtr<VMAppDomain> CurrentDomain;
-                SPtr<Instances::fl::Namespace> PublicNamespace;
-            };
-
-            class ASVM : public VM
-            {
-            public:
-                template <class T>
-                bool ConstructInstance(SPtr<T>& result, Object* _class, unsigned argc, const Value* argv)
-                {
-                    return _constructInstance(reinterpret_cast<SPtr<Object>&>(result), _class, argc, argv);
-                }
-
-            private:
-                bool _constructInstance(SPtr<Object>& result, Object* _class, unsigned argc, const Value* argv);
-            };
+            class VM;
 
             class Slots
             {
@@ -1742,10 +1588,6 @@ namespace Scaleform
 
             float Distance;
             float Angle;
-        };
-
-        class BevelFilter : public BlurFilterImpl
-        {
         };
 
         class Image;
@@ -2053,34 +1895,13 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
             class VMAppDomain;
             class XMLSupport;
-            class FlashUI
-            {
-            public:
-                enum OutputMessageType
-                {
-                    Output_Message,
-                    Output_Error,
-                    Output_Warning,
-                    Output_Action
-                };
-
-                virtual ~FlashUI();
-                virtual void Output(OutputMessageType type, const char* msg) = 0;
-            };
+            class FlashUI;
             class SlotInfo;
             class PropRef;
 
@@ -2287,19 +2108,6 @@ namespace Scaleform
                 SPtr<VMAppDomain> SystemDomain;
                 SPtr<VMAppDomain> CurrentDomain;
                 SPtr<Instances::fl::Namespace> PublicNamespace;
-            };
-
-            class ASVM : public VM
-            {
-            public:
-                template <class T>
-                bool ConstructInstance(SPtr<T>& result, Object* _class, unsigned argc, const Value* argv)
-                {
-                    return _constructInstance(reinterpret_cast<SPtr<Object>&>(result), _class, argc, argv);
-                }
-
-            private:
-                bool _constructInstance(SPtr<Object>& result, Object* _class, unsigned argc, const Value* argv);
             };
 
             class Slots
@@ -3210,15 +3018,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -3752,43 +3552,11 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
+        struct ASStringNode;
 
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        class ASString;
 
-        class ASString
-        {
-        public:
-            explicit ASString(ASStringNode* pnode) : pNode(pnode) { pNode->AddRef(); }
-            ~ASString() { pNode->Release(); }
-
-            ASStringNode* pNode;
-        };
-
-        class ASStringManager
-        {
-        public:
-            ASStringNode* CreateConstStringNode(const char* pstr, UPInt length, unsigned long stringFlags);
-            ASString CreateConstString(const char* pstr, UPInt length, unsigned long stringFlags = 0)
-            {
-                return ASString(CreateConstStringNode(pstr, length, stringFlags));
-            }
-            ASString CreateConstString(const char* pstr) { return CreateConstString(pstr, strlen(pstr)); }
-        };
+        class ASStringManager;
 
         namespace AS3
         {
@@ -4009,15 +3777,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -4050,11 +3810,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
             }
 
             struct ArrayDefaultPolicy
@@ -4102,58 +3857,11 @@ namespace Scaleform
                 T DefaultValue;
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pStack;
-            };
-
-            class ValueStack : public VSBase
-            {
-            public:
-                struct Page;
-
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
             class VRFBase
             {
             public:
                 Value* pRF;
                 UPInt ReservedNum;
-            };
-
-            class ValueRegisterFile : public VRFBase
-            {
-            public:
-                struct Page;
-
-                unsigned short MaxReservedPageSize;
-                unsigned short MaxAllocatedPageSize;
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
-            class CallFrame
-            {
-            public:
-                bool DiscardResult;
-                bool ACopy;
-                unsigned __int64 ScopeStackBaseInd;
-                const unsigned __int64* CP;
-                ValueRegisterFile* pRegisterFile;
-                MemoryHeap* pHeap;
-                VMAbcFile* pFile;
-                Abc::MbiInd MBIIndex;
-                const ArrayDH<Value, 2>* pSavedScope;
-                const Traits* OriginationTraits;
-                ArrayDH<Value, 2>* pScopeStack;
-                Value* PrevInitialStackPos;
-                SPtr<Instances::fl::Namespace> DefXMLNamespace;
-                Value* PrevFirstStackPos;
-                Value Invoker;
             };
 
             enum BuiltinType
@@ -4169,59 +3877,7 @@ namespace Scaleform
                 ASStringManager* pStringManager;
             };
 
-            class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-            };
-
-            class VM
-            {
-            public:
-                class GCGuard
-                {
-                public:
-                    RefCountCollector<328>* pRCC;
-                };
-
-                virtual ~VM();
-
-                StringManager& GetStringManager() const { return StringManagerRef; }
-                Instances::fl::Namespace& GetPublicNamespace() const { return *PublicNamespace.GetPtr(); }
-
-                bool Initialized;
-                bool InDestructor;
-                bool LoadingAbcFile;
-                StringManager& StringManagerRef;
-                GCGuard GC;
-                FlashUI& UI;
-                int InInitializer;
-                MemoryHeap* MHeap;
-                SPtr<XMLSupport> XMLSupport_;
-                ValueStack OpStack;
-                ValueRegisterFile RegisterFile;
-                ArrayDH<Value, 2> ScopeStack;
-                bool HandleException;
-                Value ExceptionObj;
-                ArrayLH<Instances::fl::GlobalObject*, 2> GlobalObjects;
-                ArrayPagedCC<CallFrame, 6, 64, 329> CallStack;
-                SPtr<VMAppDomain> SystemDomain;
-                SPtr<VMAppDomain> CurrentDomain;
-                SPtr<Instances::fl::Namespace> PublicNamespace;
-            };
-
-            class ASVM : public VM
-            {
-            public:
-                template <class T>
-                bool ConstructInstance(SPtr<T>& result, Object* _class, unsigned argc, const Value* argv)
-                {
-                    return _constructInstance(reinterpret_cast<SPtr<Object>&>(result), _class, argc, argv);
-                }
-
-            private:
-                bool _constructInstance(SPtr<Object>& result, Object* _class, unsigned argc, const Value* argv);
-            };
+            class VM;
 
             class Slots
             {

@@ -770,12 +770,7 @@ namespace AS3
         __int64 Index;   // 0x00
     };
 
-    class Value
-    {
-    public:
-        unsigned long Flags;            // 0x00
-        unsigned __int64 m_bonus[3];    // 0x08
-    };
+    class Value;
 
     template <typename T>
     class VectorBase
@@ -833,12 +828,7 @@ namespace AS3
         __int64 Index;   // 0x00
     };
 
-    class Value
-    {
-    public:
-        unsigned long Flags;            // 0x00
-        unsigned __int64 m_bonus[3];    // 0x08
-    };
+    class Value;
 
     template <typename T>
     class VectorBase
@@ -1032,13 +1022,7 @@ public:
     __int64 Index;
 };
 
-class Value {
-public:
-    unsigned long Flags;
-    uint32_t pad04;
-    uint64_t Bonus;
-    uint64_t value[2];
-};
+class Value;
 
 template <typename T>
 class VectorBase {
@@ -2855,9 +2839,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Multiname
-{
-};
+class Multiname;
 
 class CheckResult
 {
@@ -2938,9 +2920,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Multiname
-{
-};
+class Multiname;
 
 class CheckResult
 {
@@ -3021,9 +3001,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Multiname
-{
-};
+class Multiname;
 
 class CheckResult
 {
@@ -3104,9 +3082,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Multiname
-{
-};
+class Multiname;
 
 class CheckResult
 {
@@ -3187,9 +3163,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Multiname
-{
-};
+class Multiname;
 
 class CheckResult
 {
@@ -4185,16 +4159,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
 };
 
 template <class C>
@@ -10041,9 +10005,7 @@ struct ASStringNode;
 
 namespace AS3 {
 
-class Value
-{
-};
+class Value;
 
 // What a vector operation reports back; large enough to come back through a hidden buffer.
 class CheckResult
@@ -10054,9 +10016,7 @@ public:
 
 namespace ClassTraits {
 
-class Traits
-{
-};
+class Traits;
 
 } // namespace ClassTraits
 
@@ -10110,9 +10070,7 @@ class Ptr
 
 namespace AS3 {
 
-class Value
-{
-};
+class Value;
 
 // What a vector operation reports back; large enough to come back through a hidden buffer.
 class CheckResult
@@ -10123,9 +10081,7 @@ public:
 
 namespace ClassTraits {
 
-class Traits
-{
-};
+class Traits;
 
 } // namespace ClassTraits
 
@@ -10179,9 +10135,7 @@ class Ptr
 
 namespace AS3 {
 
-class Value
-{
-};
+class Value;
 
 // What a vector operation reports back; large enough to come back through a hidden buffer.
 class CheckResult
@@ -10192,9 +10146,7 @@ public:
 
 namespace ClassTraits {
 
-class Traits
-{
-};
+class Traits;
 
 } // namespace ClassTraits
 
@@ -10256,9 +10208,7 @@ public:
 class ClassTraits
 {
 public:
-    class Traits
-    {
-    };
+    class Traits;
 };
 
 template<class T>
@@ -11148,10 +11098,7 @@ public:
     CheckResult Resize(uint64_t count);
 };
 
-struct Value
-{
-    uint8_t unknown000[0x10];
-};
+class Value;
 
 namespace Instances
 {
@@ -11190,12 +11137,7 @@ namespace GFx
 {
 namespace AS3
 {
-    class Value
-    {
-    public:
-        unsigned long Flags;            // 0x00
-        unsigned __int64 m_bonus[3];    // 0x08
-    };
+    class Value;
 
     class CheckResult
     {
@@ -11247,12 +11189,7 @@ namespace GFx
 {
 namespace AS3
 {
-    class Value
-    {
-    public:
-        unsigned long Flags;            // 0x00
-        unsigned __int64 m_bonus[3];    // 0x08
-    };
+    class Value;
 
     class CheckResult
     {

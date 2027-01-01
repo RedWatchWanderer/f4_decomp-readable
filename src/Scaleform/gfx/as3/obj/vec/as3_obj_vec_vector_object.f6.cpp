@@ -363,10 +363,6 @@ class CallFrame;
 class GlobalSlotIndex;
 class PropRef;
 
-struct SlotInfo {
-    enum Attribute {};
-};
-
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -478,7 +474,7 @@ public:
         kVTableIndClosure = 17
     };
 
-    struct VStruct {};
+    struct VStruct;
     union V1U {
         bool VBool;
         long VInt;
@@ -649,9 +645,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
     const Traits& GetTraits() const { return *pTraits; }
@@ -810,17 +803,6 @@ public:
 
 namespace Instances {
 namespace fl_vec {
-
-class Vector_double : public fl::Object {
-public:
-    Vector_double(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_double& other) { V.Append(other.V); }
-    void PushBack(double v);
-
-    VectorBase<double> V;
-};
 
 class Vector_object : public fl::Object {
 public:
@@ -1247,10 +1229,6 @@ class CallFrame;
 class GlobalSlotIndex;
 class PropRef;
 
-struct SlotInfo {
-    enum Attribute {};
-};
-
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -1366,7 +1344,7 @@ public:
         kVTableIndClosure = 17
     };
 
-    struct VStruct {};
+    struct VStruct;
     union V1U {
         bool VBool;
         long VInt;
@@ -1554,9 +1532,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
     const Traits& GetTraits() const { return *pTraits; }
@@ -2001,10 +1976,6 @@ class CallFrame;
 class GlobalSlotIndex;
 class PropRef;
 
-struct SlotInfo {
-    enum Attribute {};
-};
-
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -2120,7 +2091,7 @@ public:
         kVTableIndClosure = 17
     };
 
-    struct VStruct {};
+    struct VStruct;
     union V1U {
         bool VBool;
         long VInt;
@@ -2308,9 +2279,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
     const Traits& GetTraits() const { return *pTraits; }

@@ -848,9 +848,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -932,12 +929,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1011,9 +1006,7 @@ class   AcquireInterface
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
@@ -1236,9 +1229,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -2177,9 +2168,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -2264,12 +2252,9 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2291,9 +2276,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2338,9 +2320,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -2376,9 +2356,7 @@ namespace Scaleform { namespace Render {
 class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 class Image;

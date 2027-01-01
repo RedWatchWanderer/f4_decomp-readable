@@ -55,12 +55,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -81,9 +78,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -435,9 +429,6 @@ enum StateType
     State_OrigNodeBounds,
     State_Type_Count
 };
-class StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class FilterSet : public RefCountBase<FilterSet, Stat_Default_Mem>
@@ -448,9 +439,7 @@ public:
 }}
 namespace Scaleform { namespace Render {
 typedef void* SortKeyData;
-struct SortKeyInterface
-{
-};
+struct SortKeyInterface;
 class SortKey
 {
 protected:

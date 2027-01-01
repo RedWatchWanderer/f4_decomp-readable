@@ -54,12 +54,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -831,9 +829,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -901,9 +896,7 @@ public:
 protected:
     bool IsException() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -1009,9 +1002,7 @@ protected:
 class ValueStack : public VSBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     Page*   pCurrentPage;
     Page*   pReserved;
@@ -1027,9 +1018,7 @@ protected:
 class ValueRegisterFile : public VRFBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     UInt16      MaxAllocatedPageSize;
     Page*       pCurrentPage;

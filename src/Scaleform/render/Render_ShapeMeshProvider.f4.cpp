@@ -222,22 +222,14 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -504,9 +496,6 @@ class ArrayUnsafe :
 }
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct ShapePosInfo
@@ -553,9 +542,7 @@ enum StrokeStyleFlags
 struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
 {
 };
-struct FillStyleType
-{
-};
+struct FillStyleType;
 struct DashArray : public RefCountBase<DashArray, StatRender_TreeCache_Mem>
 {
 };
@@ -584,9 +571,7 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-struct ToleranceParams
-{
-};
+struct ToleranceParams;
 }}
 namespace Scaleform { namespace Render {
 typedef float CoordType;
@@ -1039,14 +1024,8 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -1054,7 +1033,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1074,12 +1053,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -1187,13 +1160,6 @@ private:
     UPInt       NumPages;
     UPInt       MaxPages;
     T**         Pages;
-};
-class BitSet
-{
-public:
-    BitSet(MemoryHeap* heap) ;
-    void Set(unsigned bit);
-    UInt32 operator [] (unsigned bit) const;
 };
 }}
 namespace Scaleform {
@@ -2370,12 +2336,9 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -2386,19 +2349,10 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Scaleform_RefCountImpl_Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -2544,9 +2498,7 @@ namespace Scaleform { namespace Render {
 struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
 {
 };
-struct FillStyleType
-{
-};
+struct FillStyleType;
 struct DashArray : public RefCountBase<DashArray, StatRender_TreeCache_Mem>
 {
 };
@@ -2571,9 +2523,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
 {
 public:
@@ -2598,9 +2547,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct MorphShapeData : public RefCountBase<MorphShapeData, StatRender_TreeCache_Mem>
@@ -3202,12 +3148,9 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -3218,18 +3161,12 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -3370,17 +3307,8 @@ namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
-class Image : public ImageBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
-class StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
@@ -3415,9 +3343,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
 {
 public:
@@ -3425,9 +3350,6 @@ public:
 };
 class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
     public MeshProvider
-{
-};
-class RenderQueueItem
 {
 };
 }}
@@ -3445,9 +3367,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class ShapeMeshProvider : public MeshProvider_KeySupport

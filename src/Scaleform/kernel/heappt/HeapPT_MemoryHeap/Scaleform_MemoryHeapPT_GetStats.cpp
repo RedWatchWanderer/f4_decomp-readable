@@ -81,14 +81,10 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 enum StatHeap
@@ -137,9 +133,7 @@ public:
         MemoryHeap*     pParent;
         char*           pName;
     };
-    struct LimitHandler
-    {
-    };
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -193,9 +187,6 @@ private:
 };
 }
 namespace Scaleform { namespace HeapPT {
-class HeapRoot
-{
-};
 }}
 namespace Scaleform { namespace HeapPT {
 struct HeapOtherStats

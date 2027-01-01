@@ -114,7 +114,7 @@ public:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -129,17 +129,11 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 public:
     void    AddRef();
     void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base

@@ -287,13 +287,7 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-};
+struct ThunkInfo;
 
 template <int Stat> class RefCountCollector;
 

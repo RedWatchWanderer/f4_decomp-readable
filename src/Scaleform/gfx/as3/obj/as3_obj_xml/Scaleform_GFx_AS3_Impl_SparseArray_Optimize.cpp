@@ -21,9 +21,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -69,12 +66,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -341,13 +336,7 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -412,18 +401,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
-struct ASStringNodeHolder
-{
-};
-class ASConstString : protected ASStringNodeHolder
-{
-};
-class ASString : public ASConstString
-{
-};
+struct ASStringNode;
 }}
 namespace Scaleform
 {
@@ -657,68 +635,35 @@ class RefCountCollector : public RefCountBase<RefCountCollector<Stat>, Stat>
 {
 };
 typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
-class GASRefCountBase : public GASRefCountBaseType
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class Object : public GASRefCountBase
-{
-};
-class Class : public Object
-{
-};
+class Object;
+class Class;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class Slots
-{
-};
-class Traits : public GASRefCountBase, public Slots
-{
-};
+class Traits;
 namespace ClassTraits
 {
-    class Traits : public AS3::Traits
-    {
-    };
+    class Traits;
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 namespace InstanceTraits
 {
-    class Traits : public AS3::Traits
-    {
-    };
-    class CTraits : public Traits
-    {
-    };
+    class Traits;
 }
-class Instance : public AS3::Object
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 namespace InstanceTraits { namespace fl
 {
-    class Object : public CTraits
-    {
-    };
+    class Object;
 }}
 }}}
 namespace Scaleform { namespace GFx { namespace AS3

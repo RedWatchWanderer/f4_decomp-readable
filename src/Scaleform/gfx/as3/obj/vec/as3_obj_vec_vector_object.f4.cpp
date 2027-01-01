@@ -201,9 +201,6 @@ class GlobalSlotIndex;
 class AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -407,9 +404,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
     const Traits& GetTraits() const { return *pTraits; }
@@ -563,28 +557,6 @@ public:
 namespace Instances {
 namespace fl_vec {
 
-class Vector_int : public fl::Object {
-public:
-    Vector_int(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_int& other) { V.Append(other.V); }
-    void PushBack(long v);
-
-    VectorBase<long> V;
-};
-
-class Vector_uint : public fl::Object {
-public:
-    Vector_uint(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_uint& other) { V.Append(other.V); }
-    void PushBack(unsigned long v);
-
-    VectorBase<unsigned long> V;
-};
-
 class Vector_String : public fl::Object {
 public:
     Vector_String(InstanceTraits::Traits& t)
@@ -594,17 +566,6 @@ public:
     void PushBack(ASStringNode* v);
 
     VectorBase<Ptr<ASStringNode> > V;
-};
-
-class Vector_object : public fl::Object {
-public:
-    Vector_object(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_object& other) { V.Append(other.V); }
-    void PushBack(const Value& v) { V.PushBack(v); }
-
-    VectorBase<Value> V;
 };
 
 } // namespace fl_vec
@@ -1109,9 +1070,6 @@ class GlobalSlotIndex;
 class AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -1318,9 +1276,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
 
@@ -1486,39 +1441,6 @@ public:
     void PushBack(long v);
 
     VectorBase<long> V;
-};
-
-class Vector_uint : public fl::Object {
-public:
-    Vector_uint(InstanceTraits::Traits& t)
-        : fl::Object(t), V(t.GetVM().GetMemoryHeap(), t.GetVM()) {}
-
-    void Append(const Vector_uint& other) { V.Append(other.V); }
-    void PushBack(unsigned long v);
-
-    VectorBase<unsigned long> V;
-};
-
-class Vector_String : public fl::Object {
-public:
-    Vector_String(InstanceTraits::Traits& t)
-        : fl::Object(t), V(t.GetVM().GetMemoryHeap(), t.GetVM()) {}
-
-    void Append(const Vector_String& other) { V.Append(other.V); }
-    void PushBack(ASStringNode* v);
-
-    VectorBase<Ptr<ASStringNode> > V;
-};
-
-class Vector_object : public fl::Object {
-public:
-    Vector_object(InstanceTraits::Traits& t)
-        : fl::Object(t), V(t.GetVM().GetMemoryHeap(), t.GetVM()) {}
-
-    void Append(const Vector_object& other) { V.Append(other.V); }
-    void PushBack(const Value& v) { V.PushBack(v); }
-
-    VectorBase<Value> V;
 };
 
 } // namespace fl_vec
@@ -1712,9 +1634,6 @@ class GlobalSlotIndex;
 class AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -1918,9 +1837,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
     const Traits& GetTraits() const { return *pTraits; }
@@ -2073,39 +1989,6 @@ public:
 
 namespace Instances {
 namespace fl_vec {
-
-class Vector_int : public fl::Object {
-public:
-    Vector_int(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_int& other) { V.Append(other.V); }
-    void PushBack(long v);
-
-    VectorBase<long> V;
-};
-
-class Vector_uint : public fl::Object {
-public:
-    Vector_uint(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_uint& other) { V.Append(other.V); }
-    void PushBack(unsigned long v);
-
-    VectorBase<unsigned long> V;
-};
-
-class Vector_String : public fl::Object {
-public:
-    Vector_String(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_String& other) { V.Append(other.V); }
-    void PushBack(ASStringNode* v);
-
-    VectorBase<Ptr<ASStringNode> > V;
-};
 
 class Vector_object : public fl::Object {
 public:
@@ -2309,9 +2192,6 @@ class GlobalSlotIndex;
 class AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -2515,9 +2395,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
     const Traits& GetTraits() const { return *pTraits; }
@@ -2671,17 +2548,6 @@ public:
 namespace Instances {
 namespace fl_vec {
 
-class Vector_int : public fl::Object {
-public:
-    Vector_int(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_int& other) { V.Append(other.V); }
-    void PushBack(long v);
-
-    VectorBase<long> V;
-};
-
 class Vector_uint : public fl::Object {
 public:
     Vector_uint(InstanceTraits::Traits& t)
@@ -2691,28 +2557,6 @@ public:
     void PushBack(unsigned long v);
 
     VectorBase<unsigned long> V;
-};
-
-class Vector_String : public fl::Object {
-public:
-    Vector_String(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_String& other) { V.Append(other.V); }
-    void PushBack(ASStringNode* v);
-
-    VectorBase<Ptr<ASStringNode> > V;
-};
-
-class Vector_object : public fl::Object {
-public:
-    Vector_object(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_object& other) { V.Append(other.V); }
-    void PushBack(const Value& v) { V.PushBack(v); }
-
-    VectorBase<Value> V;
 };
 
 } // namespace fl_vec
@@ -5324,7 +5168,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct TypeInfo { uint64_t qUnused; };
+struct TypeInfo;
 
 class CheckResult {
 public:
@@ -5397,24 +5241,7 @@ struct ObjectTraits {
     virtual bool Coerce(const Value& src, Value& dst);
 };
 
-class VM {
-public:
-    uint64_t qHeader[2];
-    struct StringMgrHolder {
-        uint64_t Builtins[65];
-        ASStringManager* pStringManager;
-    }* StringManagerRef;
-    uint64_t qState[18];
-    uint8_t HandleException;
-    uint8_t bPad[7];
-    uint64_t qMid[37];
-    ObjectTraits* TraitsObject;
-
-    ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pStringManager;
-    }
-    bool IsException() const { return HandleException != 0; }
-};
+class VM;
 
 namespace Impl {
     void CoerceInternal(VM& vm, const TypeInfo& ti, Value& dst, const Value& src);
@@ -5427,17 +5254,12 @@ public:
     SPtr() : pObject(0) {}
 };
 
-class Class { uint64_t qF; };
-
 namespace Instances {
 namespace fl {
-    class Object { uint64_t qF; };
 }
 namespace fl_display {
-    class DisplayObject { uint64_t qF; };
 }
 namespace fl_utils {
-    class ByteArray { uint64_t qF; };
 }
 namespace fl_text {
     class TextField { uint64_t qF; };
@@ -5500,12 +5322,7 @@ template UnboxArgV1<long, const ASString&>::UnboxArgV1(
 // @f4 0x1422badb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_int_dtor {
 namespace Scaleform {
-class MemoryHeap {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);   // 60
-};
+class MemoryHeap;
 }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
@@ -7793,28 +7610,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -7864,16 +7659,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-                const ASString& GetBuiltin(int ind) const { return reinterpret_cast<const ASString&>(Builtins[ind]); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
+            class StringManager;
 
             struct ThunkInfo;
 
@@ -8212,10 +7998,6 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Object : public AS3::Object
-                    {
-                    };
 
                     // src: PDB 1.10.155 (class, base, member SA, GetSize, At)
                     class Array : public Object
@@ -15820,12 +15602,7 @@ public:
 
 class Multiname;
 
-class Value {
-public:
-    uint64_t f00[4];
-    void Assign(ASStringNode* n);
-    void Assign(const Value& v);
-};
+class Value;
 
 class VM {
 public:
@@ -15925,12 +15702,7 @@ public:
 
 class Multiname;
 
-class Value {
-public:
-    uint64_t f00[4];
-    void Assign(ASStringNode* n);
-    void Assign(const Value& v);
-};
+class Value;
 
 class VM {
 public:

@@ -1475,14 +1475,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -1974,7 +1966,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -3352,14 +3344,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -3579,14 +3563,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_12 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
@@ -4720,14 +4696,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -5689,14 +5657,6 @@ double NaN();
 
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -5747,14 +5707,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -6033,26 +5986,19 @@ public:
     SPtr() : pObject(0) {}
 };
 
-class Class { uint64_t qF; };
-
 namespace Instances {
 namespace fl {
-    class Object { uint64_t qF; };
 }
 namespace fl_display {
-    class DisplayObject { uint64_t qF; };
+    class DisplayObject;
 }
 namespace fl_utils {
-    class ByteArray { uint64_t qF; };
 }
 namespace fl_text {
-    class TextField { uint64_t qF; };
 }
 namespace fl_external {
-    class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
-    class Vector_object { uint64_t qF; };
 }
 namespace fl_geom {
     class Matrix { uint64_t qF; };
@@ -6265,26 +6211,19 @@ public:
     SPtr() : pObject(0) {}
 };
 
-class Class { uint64_t qF; };
-
 namespace Instances {
 namespace fl {
-    class Object { uint64_t qF; };
 }
 namespace fl_display {
-    class DisplayObject { uint64_t qF; };
 }
 namespace fl_utils {
-    class ByteArray { uint64_t qF; };
 }
 namespace fl_text {
-    class TextField { uint64_t qF; };
+    class TextField;
 }
 namespace fl_external {
-    class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
-    class Vector_object { uint64_t qF; };
 }
 namespace fl_geom {
     class Matrix { uint64_t qF; };
@@ -6745,14 +6684,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -7145,14 +7076,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -7544,14 +7467,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_bool {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
@@ -8501,7 +8416,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -8729,9 +8644,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -11607,32 +11519,7 @@ public:
     void* pClassData1;
 };
 
-class Value
-{
-public:
-    struct Extra
-    {
-        void* pWeakProxy;
-    };
-
-    union VU
-    {
-        bool VBool;
-        int32_t VInt;
-        uint32_t VUInt;
-        double VNumber;
-        void* VPtr;
-        struct
-        {
-            void* pObj;
-            void* pAux;
-        } VPair;
-    };
-
-    unsigned long Flags;
-    Extra Bonus;
-    VU value;
-};
+class Value;
 
 namespace Instances
 {

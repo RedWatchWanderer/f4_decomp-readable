@@ -905,8 +905,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoC
 
 // @f4 0x142372060  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator {
-// src: PDB 1.10.155
-struct MonoVertexType {};
+struct MonoVertexType;
 
 // src: PDB 1.10.155
 class Scaleform_Render_ArrayPaged
@@ -5077,11 +5076,7 @@ inline bool Intersection(CoordType ax, CoordType ay,
 }
 }}}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-public:
-private:
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -5456,11 +5451,7 @@ inline CoordType CrossProduct(const V1& v1, const V2& v2, const V3& v)
 
 } // namespace Math2D
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 // Page-based array used by the tessellator. Pages are fixed-size blocks of
 // 1 << PageSh elements; a page is allocated on first use.
@@ -7407,9 +7398,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -10466,9 +10455,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -11870,9 +11857,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 private:
@@ -14788,9 +14773,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -14843,9 +14826,7 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-struct TessMesh
-{
-};
+struct TessMesh;
 struct TessVertex
 {
     CoordType x, y;
@@ -15717,11 +15698,7 @@ namespace Render {
 
 typedef float CoordType;
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {

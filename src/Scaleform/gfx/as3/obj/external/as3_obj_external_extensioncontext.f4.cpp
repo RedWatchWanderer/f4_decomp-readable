@@ -258,12 +258,6 @@ namespace Scaleform
             {
                 namespace fl_events
                 {
-                    // stand-in for the dispatcher base
-                    class EventDispatcher
-                    {
-                    public:
-                        void* unk00;
-                    };
                 }
 
                 namespace fl_external

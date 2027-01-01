@@ -1450,10 +1450,7 @@ void ValueHashSet::Add<ValueNode::NodeRef>(const ValueNode::NodeRef& key)
 
 // @f4 0x14229dfc0  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_Value_HashFunctor_NodeRef {
-struct Value
-{
-    char data[0x20];
-};
+struct Value;
 
 struct HashFunctor
 {
@@ -3211,14 +3208,9 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor(ObjectSlot* slot,
 
 // @f4 0x14229f0e0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_long_long_ctor {
-struct VM {
-};
+struct VM;
 
-struct Value {
-    unsigned long Flags;
-    void* Bonus;
-    unsigned long long value;
-};
+struct Value;
 
 struct DefArgs1 {
     long _0;
@@ -3725,10 +3717,7 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor(Timer* apArg1, Scaleform::
 namespace ns_Scaleform_GFx_AS3_ZStream_ctor {
 void inflateInit_2(void* self, const char* version, size_t size);
 
-struct ZStream
-{
-    uint8_t unk00[0x58];
-};
+struct ZStream;
 
 ZStream* Scaleform_GFx_AS3_ZStream_ctor(ZStream* self)
 {
@@ -9405,10 +9394,6 @@ void ByteArray::endianGet(ASString& result)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_endianSet {
 struct FindResult;
 
-struct ASStringNode {
-    const char* pData;
-};
-
 struct ASString {
     ASStringNode* pNode;
 };
@@ -9724,9 +9709,7 @@ void Proxy::flash_proxygetProperty()
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxyhasProperty {
 struct FindResult;
 
-struct VM {
-    uint64_t unk00;
-};
+struct VM;
 
 struct Traits {
     uint64_t unk00;
@@ -10437,13 +10420,7 @@ public:
 namespace GFx {
 namespace AS3 {
 
-class Value {
-public:
-    unsigned long Flags;
-    void* Bonus;
-    void* value;
-    void* value2;
-};
+class Value;
 
 namespace Instances {
 namespace fl {
@@ -12259,14 +12236,7 @@ class ASString : public ASConstString {
 
 namespace AS3 {
 
-class Value {
-public:
-    unsigned long Flags;
-    unsigned long pad;
-    void* Bonus;
-    void* pValue;
-    void* pad2;
-};
+class Value;
 
 class VM {
 public:
@@ -12545,11 +12515,7 @@ public:
     void ThrowSecurityError(const Error& err) throw();
 };
 
-class Value
-{
-public:
-    unsigned long Flags;
-};
+class Value;
 
 struct Traits
 {

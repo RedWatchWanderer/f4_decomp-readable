@@ -5637,9 +5637,7 @@ namespace Scaleform
 namespace Render
 {
 
-class DrawableImage
-{
-};
+class DrawableImage;
 
 template <typename T>
 class Rect
@@ -5821,7 +5819,7 @@ namespace Render {
 
 struct DICommand_Threshold {};
 
-class DrawableImage {};
+class DrawableImage;
 
 template<class T> class Point {
 public:

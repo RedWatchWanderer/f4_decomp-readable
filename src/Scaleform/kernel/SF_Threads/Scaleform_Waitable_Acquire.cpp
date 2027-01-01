@@ -16,7 +16,6 @@ inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
 struct AtomicOpsRawBase
 {
-    struct FullSync {  };
 };
 struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
 {
@@ -157,7 +156,7 @@ public:
     static void* __stdcall Realloc(void *p, UPInt newSize)         { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -174,9 +173,6 @@ protected:
 public:
     inline RefCountImplCore() : RefCount(1) { }
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {

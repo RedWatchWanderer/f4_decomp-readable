@@ -187,10 +187,7 @@ extern const unsigned char Scaleform_Render_DICommand_Draw_vftable[];
 namespace Scaleform {
 namespace Render {
 
-class TreeRoot {
-public:
-    virtual void AddRef();
-};
+class TreeRoot;
 
 struct RectLong {
     int left;
@@ -3836,12 +3833,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -3940,17 +3931,12 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3976,9 +3962,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -4101,9 +4084,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -4114,15 +4095,11 @@ class Mutex : public Waitable, public AcquireInterface
 class WaitCondition
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -4760,7 +4737,7 @@ class ImageData {
 public:
     char pad00[0x50];
 };
-class ImageBase {};
+class ImageBase;
 
 struct Texture {
     virtual void v00(); virtual void v08(); virtual void v10(); virtual void v18();
@@ -4832,13 +4809,6 @@ typedef unsigned __int64    UInt64;
 }
 namespace Scaleform {
 struct AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
 {
 };
 template<class O>
@@ -4974,7 +4944,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {

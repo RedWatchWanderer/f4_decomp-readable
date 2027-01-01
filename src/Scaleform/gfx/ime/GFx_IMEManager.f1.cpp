@@ -100,9 +100,6 @@ enum StatIME
 };
 }}
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 template<class T>
@@ -111,12 +108,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -133,9 +127,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -449,9 +440,7 @@ public:
 class StateBag : public FileTypeConstants
 {
 };
-class Loader : public StateBag
-{
-};
+class Loader;
 }}
 namespace Scaleform { namespace GFx {
 template<class Derived>

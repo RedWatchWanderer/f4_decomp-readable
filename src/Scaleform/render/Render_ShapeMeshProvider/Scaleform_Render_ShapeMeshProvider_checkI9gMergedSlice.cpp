@@ -58,12 +58,9 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -252,9 +249,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
 {
 public:
@@ -262,9 +256,6 @@ public:
 };
 class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
     public MeshProvider
-{
-};
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
 {
 };
 }}
@@ -282,9 +273,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct MorphShapeData : public RefCountBase<MorphShapeData, StatRender_TreeCache_Mem>
@@ -307,9 +295,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-class StrokerTypes
-{
-};
 }}
 namespace Scaleform { namespace Render {
 bool ShapeMeshProvider::checkI9gMergedSlice() const

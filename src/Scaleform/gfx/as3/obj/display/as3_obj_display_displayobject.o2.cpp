@@ -354,19 +354,6 @@ public:
 };
 
 namespace Instances { namespace fl_display {
-class MovieClip
-{
-public:
-    class FrameScript
-    {
-    public:
-        struct Descr
-        {
-            Value v;
-            void* extra;
-        };
-    };
-};
 }}
 
 }}}
@@ -9835,9 +9822,7 @@ struct DisplayObject {
     char pad6E[0x12];
 };
 
-struct AvmButton {
-    char opaque;
-};
+struct AvmButton;
 
 struct StateObject {
     char pad0[0x60];
@@ -11730,9 +11715,7 @@ namespace Scaleform
 namespace GFx
 {
 
-class DisplayObject
-{
-};
+class DisplayObject;
 
 namespace AS3
 {
@@ -13260,10 +13243,7 @@ namespace AS3 {
 namespace Instances {
 namespace fl_display {
 
-struct LoadTaskData
-{
-    uint8_t pad0[0x40];
-};
+struct LoadTaskData;
 
 struct MovieClip
 {
@@ -13354,10 +13334,6 @@ namespace Scaleform
 
     namespace GFx
     {
-        struct ASStringNode
-        {
-            const char* pData;
-        };
 
         class ASString
         {
@@ -14640,7 +14616,6 @@ namespace fl_display
 {
 class DisplayObject : public fl::Object {};
 class DisplayObjectContainer : public DisplayObject {};
-class Sprite : public DisplayObjectContainer {};
 class InteractiveObject : public DisplayObjectContainer {};
 }
 }
@@ -17510,7 +17485,7 @@ struct Value
 };
 
 namespace ClassTraits {
-struct Traits {};
+class Traits;
 }
 
 class VM
@@ -17806,9 +17781,7 @@ public:
 class ClassTraits
 {
 public:
-    class Traits
-    {
-    };
+    class Traits;
 };
 
 template<class T>

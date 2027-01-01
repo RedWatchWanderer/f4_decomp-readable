@@ -1654,9 +1654,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
 class RefCountImplCore
@@ -2622,9 +2620,6 @@ struct Entry {
     } PNode;             // +0x28
 };
 
-struct EntryListAccessor {
-};
-
 } // namespace ContextImpl
 
 class List2 {
@@ -2897,11 +2892,7 @@ class TreeCacheNode;
 class ContextImpl
 {
 public:
-    class Entry
-    {
-    public:
-        TreeCacheNode* GetRenderDataClean(void) const;
-    };
+    class Entry;
 };
 
 }
@@ -3758,7 +3749,7 @@ private:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -3945,20 +3936,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SE
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
-class Lock {
-public:
-    CRITICAL_SECTION cs;
-    void DoLock() { EnterCriticalSection(&cs); }
-    void Unlock() { LeaveCriticalSection(&cs); }
-
-    class Locker {
-    public:
-        Lock* pLock;
-        Locker(Lock* plock) : pLock(plock) { pLock->DoLock(); }
-        ~Locker() { pLock->Unlock(); }
-    };
-};
-
 template<class T> struct ListNode {
     T* pPrev;
     T* pNext;
@@ -3993,21 +3970,6 @@ public:
         Root.pPrev->pNext = p;
         Root.pPrev = p;
     }
-};
-
-class MemoryHeap {
-public:
-    virtual void* v00();
-    virtual void* v01();
-    virtual void* v02();
-    virtual void* v03();
-    virtual void* v04();
-    virtual void* v05();
-    virtual void* v06();
-    virtual void* v07();
-    virtual void* v08();
-    virtual void* v09();
-    virtual void* Alloc(unsigned __int64 size, void* info);
 };
 
 class GlobalHeap {

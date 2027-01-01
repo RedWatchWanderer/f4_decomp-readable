@@ -913,10 +913,7 @@ extern "C" void Scaleform_Render_Text_ParagraphFormat_dtor(void* self);
 extern "C" void Scaleform_Render_Text_TextFormat_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Style {
-    uint8_t unk00[0x50];
-    uint8_t unk50[0x10];
-};
+struct Style;
 
 extern "C" Style* Scaleform_Render_Text_Style_scalar_deleting_dtor(Style* self, uint32_t flags)
 {
@@ -1180,10 +1177,6 @@ namespace Scaleform
             UPInt Size;
             int RefCount;
             char Data[1];
-        };
-
-        struct NoCaseHashFunctor
-        {
         };
 
         ~String() { GetData()->Release(); }
@@ -2102,13 +2095,7 @@ namespace ns_Scaleform_GFx_Text_StyleManager_GetTempStyleKey {
 extern "C" void Scaleform_String_operator_assign_SF_String(void* self, void* src);
 extern "C" uint64_t Scaleform_String_BernsteinHashFunction(void* data, uint64_t len, uint32_t seed);
 
-struct StyleManager {
-    uint8_t unk00[0x10];
-    uint32_t f10;
-    uint32_t pad14;
-    uint64_t f18;
-    uint64_t f20;
-};
+struct StyleManager;
 
 extern "C" StyleManager* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(StyleManager* self, uint32_t t, void* val)
 {
@@ -3263,12 +3250,7 @@ class Array {
 namespace Render {
 namespace Text {
 
-class TextFormat {
- public:
-  void SetUnderline(bool enable);
-};
-
-class Style : public TextFormat {};
+struct Style;
 
 }  // namespace Text
 }  // namespace Render
@@ -4621,7 +4603,7 @@ public:
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  ;
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4745,9 +4727,6 @@ class RefCountImplCore
 {
 };
 class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore

@@ -54,14 +54,9 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -187,14 +182,9 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -275,9 +265,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCri
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
 namespace Scaleform {
-struct AllocInfo {
-    unsigned StatId;
-};
+struct AllocInfo;
 class Lock {
 public:
     void DoLock() { EnterCriticalSection(&cs); }
@@ -820,9 +808,7 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -845,9 +831,7 @@ public:
         MemoryHeap*     pParent;
         char*           pName;
     };
-    struct LimitHandler
-    {
-    };
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -941,9 +925,6 @@ enum HeapConstants
 namespace Scaleform {
 namespace HeapPT {
 using namespace Heap;
-struct TreeSeg
-{
-};
 }}
 namespace Scaleform { namespace HeapPT {
 class Starter
@@ -991,9 +972,6 @@ private:
 extern PageTable* Scaleform_HeapPT_GlobalPageTable;
 }}
 namespace Scaleform { namespace HeapPT {
-class HeapRoot
-{
-};
 }}
 namespace Scaleform { namespace HeapPT {
 class AllocEngine
@@ -1123,9 +1101,7 @@ public:
 };
 }
 namespace Scaleform {
-class StatBag
-{
-};
+class StatBag;
 }
 namespace Scaleform {
 template<class T>
@@ -1154,14 +1130,10 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -1193,9 +1165,7 @@ public:
         MemoryHeap*     pParent;
         char*           pName;
     };
-    struct LimitHandler
-    {
-    };
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -1309,9 +1279,6 @@ public:
 };
 }
 namespace Scaleform {
-class Stat
-{
-};
 }
 namespace Scaleform {
 template<class T>
@@ -1434,9 +1401,6 @@ enum HeapConstants
 namespace Scaleform {
 namespace HeapPT {
 using namespace Heap;
-struct TreeSeg
-{
-};
 }}
 namespace Scaleform { namespace HeapPT {
 class Starter
@@ -1617,9 +1581,6 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -1733,9 +1694,6 @@ template<class T, class Accessor> class RadixTree
 namespace Scaleform {
 namespace HeapPT {
 using namespace Heap;
-struct DualTNode : ListNode<DualTNode>
-{
-};
 }}
 namespace Scaleform { namespace HeapPT {
 class Starter
@@ -1783,9 +1741,6 @@ private:
 extern PageTable* Scaleform_HeapPT_GlobalPageTable;
 }}
 namespace Scaleform { namespace HeapPT {
-class HeapRoot
-{
-};
 }}
 namespace Scaleform { namespace HeapPT {
 class AllocEngine
@@ -2126,9 +2081,7 @@ struct RootStats
 
 namespace HeapPT
 {
-struct AllocEngine
-{
-};
+class AllocEngine;
 }
 
 struct CriticalSection

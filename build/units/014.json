@@ -44238,7 +44238,7 @@
 },
 {
 "address":"0x14215fa70",
-"symbol":"?Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAUValue@1234@UPickableXMLList@1234@@Z",
+"symbol":"?Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAVValue@1234@UPickableXMLList@1234@@Z",
 "size":14
 },
 {
@@ -45083,7 +45083,7 @@
 },
 {
 "address":"0x142168280",
-"symbol":"??0XMLElement@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_ctor@@QEAA@AEAUTraits@InstanceTraits@3456@AEAUNamespace@123456@AEBUASString@456@PEAUXML@123456@@Z",
+"symbol":"??0XMLElement@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_ctor@@QEAA@AEAVTraits@InstanceTraits@3456@AEAUNamespace@123456@AEBUASString@456@PEAUXML@123456@@Z",
 "size":252
 },
 {
@@ -46185,7 +46185,7 @@
 "?Scaleform_GFx_AS3_Value_HashFunctor_operator_call@LocalHashFunctor@ns_Scaleform_HashSetBase_Get_AS3@@QEBA_KAEBVLocalValue@2@@Z":"0x142074ea0",
 "?Scaleform_GFx_AS3_Value_HashFunctor_operator_call@LocalHashFunctor@ns_Scaleform_HashSetBase_Get_AS3@@QEBA_KAEBVValue@2@@Z":"0x142074ea0",
 "?Scaleform_GFx_AS3_Value_HashFunctor_operator_call@LocalHashFunctor@ns_Scaleform_HashSetBase_findIndex_AS3@@QEBA_KAEBVValue@AS3@GFx@Scaleform@2@@Z":"0x142074ea0",
-"?Scaleform_GFx_AS3_Value_PickUnsafe_Object@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAUValue@1234@UPickableXMLList@1234@@Z":"0x1420be410",
+"?Scaleform_GFx_AS3_Value_PickUnsafe_Object@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAVValue@1234@UPickableXMLList@1234@@Z":"0x1420be410",
 "?Scaleform_GFx_AS3_Value_PickUnsafe_Object@ns_Scaleform_GFx_AS3_Value_ctor_XMLList_Pickable@@YAXPEAUObject@1@@Z":"0x1420be410",
 "?Scaleform_GFx_AS3_Value_PickUnsafe_Object@ns_Scaleform_GFx_AS3_Value_ctor_XMLList_Pickable@@YAXPEAUValue@1@@Z":"0x1420be410",
 "?Scaleform_GFx_AS3_Value_PickUnsafe_Object@ns_Scaleform_GFx_AS3_Value_ctor_XML_Pickable@@YAXPEAUObject@1@@Z":"0x1420be410",
@@ -52245,7 +52245,7 @@
 },
 {
 "address":"0x14217edb0",
-"symbol":"?Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3toUpperCase@ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3toUpperCase@@YAXPEAXAEAUVM@AS3@GFx@Scaleform@1@AEBUValue@3451@AEAU63451@IPEBU63451@@Z",
+"symbol":"?Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3toUpperCase@ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3toUpperCase@@YAXPEAXAEAUVM@AS3@GFx@Scaleform@1@AEBVValue@3451@AEAV63451@IPEBV63451@@Z",
 "size":122
 },
 {
@@ -54562,7 +54562,7 @@
 },
 {
 "address":"0x142191e90",
-"symbol":"?GetChildIndex@XML@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_GetChildIndex@@QEBAPEAUCheckResult@4567@AEAE@Z",
+"symbol":"?GetChildIndex@XML@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_GetChildIndex@@QEBAPEAVCheckResult@4567@AEAE@Z",
 "size":7
 },
 {
@@ -57304,7 +57304,7 @@
 },
 {
 "address":"0x1421a5ed0",
-"symbol":"?Scaleform_GFx_AS3_InstanceTraits_Thunk_lengthGet@ns_Scaleform_GFx_AS3_InstanceTraits_Thunk_lengthGet@@YAXAEBUThunkInfo@AS3@GFx@Scaleform@1@AEAUVM@3451@AEBUValue@3451@AEAU73451@IPEBU73451@@Z",
+"symbol":"?Scaleform_GFx_AS3_InstanceTraits_Thunk_lengthGet@ns_Scaleform_GFx_AS3_InstanceTraits_Thunk_lengthGet@@YAXAEBUThunkInfo@AS3@GFx@Scaleform@1@AEAVVM@3451@AEBUValue@3451@AEAU73451@IPEBU73451@@Z",
 "size":125
 },
 {
@@ -69834,7 +69834,7 @@
 },
 {
 "address":"0x142255060",
-"symbol":"?Set@?$VectorBase@K@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_Set@@QEAA?AVCheckResult@2345@KAEBUValue@2345@AEBUTraits@ClassTraits@2345@@Z",
+"symbol":"?Set@?$VectorBase@K@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_Set@@QEAA?AVCheckResult@2345@KAEBUValue@2345@AEBVTraits@ClassTraits@2345@@Z",
 "size":363
 },
 {
@@ -83042,7 +83042,7 @@
 },
 {
 "address":"0x142229110",
-"symbol":"?Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_textSet@ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_textSet@@YAXPEAUURLRequest@fl_net@Instances@AS3@GFx@Scaleform@1@AEBUValue@5671@AEBUASString@671@@Z",
+"symbol":"?Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_textSet@ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_textSet@@YAXPEAUURLRequest@fl_net@Instances@AS3@GFx@Scaleform@1@AEBVValue@5671@AEBUASString@671@@Z",
 "size":48
 },
 {
@@ -102963,7 +102963,7 @@
 },
 {
 "address":"0x1421c7ba0",
-"symbol":"?MakeObject@Socket@fl_net@InstanceTraits@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_Socket_MakeObject@@UEAAXAEAUValue@4567@AEAUTraits@34567@@Z",
+"symbol":"?MakeObject@Socket@fl_net@InstanceTraits@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_Socket_MakeObject@@UEAAXAEAVValue@4567@AEAUTraits@34567@@Z",
 "size":100
 },
 {
@@ -103178,7 +103178,7 @@
 },
 {
 "address":"0x1421c9960",
-"symbol":"?Scaleform_GFx_AS3_Instances_fl_net_URLRequest_contentTypeSet@ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_contentTypeSet@@YAXPEAUURLRequest@fl_net@Instances@AS3@GFx@Scaleform@1@AEBUValue@5671@AEBUASString@671@@Z",
+"symbol":"?Scaleform_GFx_AS3_Instances_fl_net_URLRequest_contentTypeSet@ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_contentTypeSet@@YAXPEAUURLRequest@fl_net@Instances@AS3@GFx@Scaleform@1@AEBVValue@5671@AEBUASString@671@@Z",
 "size":48
 },
 {
@@ -120234,7 +120234,7 @@
 },
 {
 "address":"0x1422b2320",
-"symbol":"?Scaleform_Alg_QuickSortSafe_Value_VectorBase@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@YA_NAEAU?$ArrayDH@PEBUValue@AS3@GFx@Scaleform@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@$01H@GFx@Scaleform@1@UCompareValuePtr@VectorBase@AS3@341@@Z",
+"symbol":"?Scaleform_Alg_QuickSortSafe_Value_VectorBase@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@YA_NAEAU?$ArrayDH@PEBVValue@AS3@GFx@Scaleform@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@$01H@GFx@Scaleform@1@UCompareValuePtr@VectorBase@AS3@341@@Z",
 "size":33
 },
 {
@@ -122056,7 +122056,7 @@
 "?Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd@ns_Scaleform_Alg_QuickSortSafe_CompareAsNumberInd@@YAXPEAUObject@1@HPEAXH@Z":"0x1422b3180",
 "?Scaleform_Alg_QuickSortSlicedSafe_CompareAsStringInd@ns_Scaleform_Alg_QuickSortSafe_CompareAsStringInd@@YAXPEAUObject2@1@HPEAX1@Z":"0x1422b3560",
 "?Scaleform_Alg_QuickSortSlicedSafe_Ptr@ns_Scaleform_Alg_QuickSortSafe_Ptr@@YA_NAEAUArrayDH@1@_J1UCompareValuePtr@1@@Z":"0x1422b2be0",
-"?Scaleform_Alg_QuickSortSlicedSafe_Value_VectorBase@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@YA_NAEAU?$ArrayDH@PEBUValue@AS3@GFx@Scaleform@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@$01H@GFx@Scaleform@1@_K1UCompareValuePtr@VectorBase@AS3@341@@Z":"0x1422b2ea0",
+"?Scaleform_Alg_QuickSortSlicedSafe_Value_VectorBase@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@YA_NAEAU?$ArrayDH@PEBVValue@AS3@GFx@Scaleform@ns_Scaleform_Alg_QuickSortSafe_Value_VectorBase@@$01H@GFx@Scaleform@1@_K1UCompareValuePtr@VectorBase@AS3@341@@Z":"0x1422b2ea0",
 "?Scaleform_Alg_QuickSortSlicedSafe_VectorBase_CompareValuePtr@ns_Scaleform_Alg_QuickSortSafe_VectorBase_CompareValuePtr@@YAXPEAX_K1USortRange@1@@Z":"0x1422b2660",
 "?Scaleform_Alg_QuickSortSlicedSafe_double_VectorBase@ns_Scaleform_Alg_QuickSortSafe_double_VectorBase@@YAXPEAX_K1USortRange@1@@Z":"0x1422b2920",
 "?Scaleform_Alg_QuickSortSlicedSafe_long@ns_Scaleform_Alg_QuickSortSafe_long@@YAXPEAX_K1USortRange@1@@Z":"0x1422b23a0",
@@ -125380,7 +125380,7 @@
 },
 {
 "address":"0x1422cfb90",
-"symbol":"?lengthSet@Vector_String@fl_vec@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthSet@@QEAAXAEBUValue@4567@K@Z",
+"symbol":"?lengthSet@Vector_String@fl_vec@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthSet@@QEAAXAEBVValue@4567@K@Z",
 "size":26
 },
 {

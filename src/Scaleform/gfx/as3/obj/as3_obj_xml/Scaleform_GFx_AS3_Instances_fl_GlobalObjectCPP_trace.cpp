@@ -134,7 +134,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -300,9 +300,6 @@ template<class C, class HashF = FixedSizeHash<C>,
 class HashSetBase
 {
 public:
-    struct ConstIterator
-    {
-    };
 };
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,

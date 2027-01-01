@@ -19,12 +19,6 @@ namespace Scaleform { namespace Alg {
 inline UByte UpperBit(UPInt val);
 }}
 namespace Scaleform {
-class Lock
-{
-};
-class LockSafe
-{
-};
 }
 namespace Scaleform {
 template<class T>

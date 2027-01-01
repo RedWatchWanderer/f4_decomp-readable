@@ -808,7 +808,7 @@ class ASString { public: void* pNode; };
 
 namespace AS3 {
 
-struct ThunkInfo { char data[0x30]; };
+struct ThunkInfo;
 
 class Object;
 
@@ -1151,25 +1151,10 @@ namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1
 
 // @f4 0x14215bf20  Scaleform/gfx/as3/obj/as3_obj_namespace.cpp:432
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_prefixGet {
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-};
+struct Value;
 
 
-struct VM
-{
-    uint8_t pad0[0x720];
-};
+struct VM;
 
 struct ASStringNode
 {
@@ -2472,7 +2457,7 @@ void Scaleform_GFx_AS3_Convert_double_Scaleform_GFx_AS3_Value(void* apArg1, void
 namespace ns_Scaleform_GFx_AS3_Convert_fl_utils {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class VM { public: char pad00[0xa8]; bool HandleException; };
+class VM;
 struct TypeInfo { char pad[1]; };
 extern TypeInfo Scaleform_GFx_AS3_fl_utils_ByteArrayTI;
 
@@ -7255,9 +7240,7 @@ namespace GFx
 namespace AS3
 {
 
-class Object
-{
-};
+class Object;
 
 class Value
 {
@@ -7290,9 +7273,7 @@ namespace GFx
 namespace AS3
 {
 
-class Object
-{
-};
+class Object;
 
 class Value
 {
@@ -7376,9 +7357,7 @@ namespace GFx
 namespace AS3
 {
 
-class Object
-{
-};
+class Object;
 
 class Value
 {
@@ -7407,7 +7386,7 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Error {
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Error: 14 bytes.
 // src: PC_PDB_2019 0x14215f930
 namespace Scaleform { namespace GFx { namespace AS3 {
-class Object {};
+class Object;
 class Value { public: void Pick(Object* p); };
 }}}
 
@@ -7686,9 +7665,7 @@ namespace GFx
 namespace AS3
 {
 
-class Object
-{
-};
+class Object;
 
 class Value
 {
@@ -7809,11 +7786,7 @@ struct ValueVU {
     ValueExtra extra;
 };
 
-struct Value {
-    unsigned long Flags;
-    uint64_t reserved;
-    ValueVU value;
-};
+class Value;
 
 // The picked object is stored into a Value by this shared helper.
 void Scaleform_GFx_AS3_Value_PickUnsafe_Object(Value* self, PickableXMLList v);
@@ -7923,10 +7896,7 @@ namespace GFx {
 
 namespace AS3 {
 
-class Value {
-public:
-    int unk00;
-};
+class Value;
 
 namespace Impl {
 
@@ -8017,9 +7987,7 @@ namespace ns_Scaleform_GFx_AS3_ReadArg_long {
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class VM
-{
-};
+class VM;
 
 class CheckResult
 {
@@ -9475,9 +9443,7 @@ struct Coerce {
     char unused;
 };
 
-struct VM {
-    char unused;
-};
+struct VM;
 
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 extern "C" void Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* from, ASString* out);
@@ -10563,20 +10529,9 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Value {
-public:
-    unsigned long Flags;
-    unsigned long long Bonus;
-    unsigned long long value[2];
-};
+class Value;
 
-class VM {
-public:
-    unsigned long long vtable;
-    bool Initialized;
-    bool InDestructor;
-    bool LoadingAbcFile;
-};
+class VM;
 
 template <class T>
 class UnboxArgV0 {
@@ -10754,7 +10709,7 @@ Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* Scaleform_GFx_AS3_U
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_utils_ByteArray {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class VM { public: char pad00[0xa8]; bool HandleException; };
+class VM;
 struct TypeInfo { char pad[1]; };
 extern TypeInfo Scaleform_GFx_AS3_fl_utils_ByteArrayTI;
 
@@ -11424,9 +11379,7 @@ struct DefArgs2 : DefArgs1<T>
 template <class T>
 inline void UnboxValue(const Value& arValue, T& arOut);
 
-class Class
-{
-};
+class Class;
 
 template <class T>
 inline void UnboxValue(VM& arVM, const Value& arValue, T& arOut)
@@ -15540,75 +15493,7 @@ struct Sub
     Sub* unk48;
 };
 
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t ExceptionObj_Bonus;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t GlobalObjects_Data_Data;
-    uint64_t GlobalObjects_Data_Size;
-    uint64_t GlobalObjects_Data_Policy;
-    uint64_t unke8;
-    uint64_t CallStack_Size;
-    uint64_t CallStack_NumPages;
-    uint64_t CallStack_MaxPages;
-    uint64_t CallStack_Pages;
-    uint64_t unk110;
-    uint64_t CallStack_DefaultValue_ScopeStackBaseInd;
-    uint64_t CallStack_DefaultValue_CP;
-    uint64_t CallStack_DefaultValue_pRegisterFile;
-    uint64_t CallStack_DefaultValue_pHeap;
-    uint64_t CallStack_DefaultValue_pFile;
-    uint64_t unk140;
-    uint64_t CallStack_DefaultValue_pSavedScope;
-    uint64_t CallStack_DefaultValue_OriginationTraits;
-    uint64_t CallStack_DefaultValue_pScopeStack;
-    uint64_t CallStack_DefaultValue_PrevInitialStackPos;
-    uint64_t CallStack_DefaultValue_DefXMLNamespace;
-    uint64_t CallStack_DefaultValue_PrevFirstStackPos;
-    uint64_t unk178;
-    uint64_t CallStack_DefaultValue_Invoker_Bonus;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t SystemDomain;
-    uint64_t CurrentDomain;
-    uint64_t PublicNamespace;
-    uint64_t AS3Namespace;
-    uint64_t VectorNamespace;
-    uint64_t ProxyNamespace;
-    uint64_t XMLNamespace;
-    uint64_t TraitsClassClass;
-    uint64_t TraitsObject;
-    uint64_t TraitsNamespace;
-    uint64_t TraitsFunction;
-    uint64_t TraitsBoolean;
-    uint64_t TraitsNumber;
-    uint64_t TraitsInt;
-    uint64_t TraitsUint;
-};
+struct VM;
 
 struct Traits
 {
@@ -16704,7 +16589,7 @@ struct ASString {
 
 namespace AS3 {
 namespace InstanceTraits {
-struct Traits {};
+class Traits;
 }
 
 namespace Instances {

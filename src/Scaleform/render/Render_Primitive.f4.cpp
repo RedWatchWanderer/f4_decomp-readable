@@ -931,16 +931,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -1353,17 +1343,11 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1589,9 +1573,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
 class TextureManager;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 typedef Size<UInt32> ImageSize;
@@ -1629,17 +1611,9 @@ struct ImageFillMode
 };
 }}
 namespace Scaleform { namespace Render {
-class GradientData : public RefCountBase<GradientData, StatGroup_GFxMovieData+1>
-{
-};
+class GradientData;
 }}
 namespace Scaleform { namespace Render {
-struct AttributeType
-{
-};
-struct VertexElement
-{
-};
 struct VertexFormat
 {
 };
@@ -1653,9 +1627,7 @@ struct VertexXY16iCF32
 };
 }}
 namespace Scaleform { namespace Render {
-struct ToleranceParams
-{
-};
+struct ToleranceParams;
 }}
 namespace Scaleform { namespace Render {
 namespace ContextImpl {

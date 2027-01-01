@@ -1240,12 +1240,9 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1422,9 +1419,7 @@ class RenderBuffer : public NewOverrideBase<StatRender_TextureManager_Mem>, publ
 {
     friend class RenderBufferManager;
 public:
-    class RenderTargetData : public NewOverrideBase<StatRender_TextureManager_Mem>
-    {
-    };
+    class RenderTargetData;
 protected:
     const RenderBufferType Type;
     RenderBufferManager*   pManager;

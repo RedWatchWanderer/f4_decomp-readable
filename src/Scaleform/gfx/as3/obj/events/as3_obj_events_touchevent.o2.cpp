@@ -2065,10 +2065,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_AS3Constructor
 namespace Scaleform {
 namespace GFx {
 
-class ASString {
-public:
-    void* pNode;
-};
+class ASString;
 
 namespace AS3 {
 
@@ -9120,13 +9117,6 @@ namespace ns_Scaleform_ArrayStaticBuff_PushBack {
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (struct, the allocation request's statistics id)
-    struct AllocInfo
-    {
-        explicit AllocInfo(unsigned statId) : StatId(statId) {}
-
-        unsigned StatId;
-    };
 
     // src: PDB 1.10.155 (class and its virtual slots; the slots before Alloc are named by their offset)
     class MemoryHeap
@@ -10238,16 +10228,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
 };
 
 template <class C>
@@ -14810,14 +14790,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_localXSet {
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-// AS3 value; only passed by reference here.
-class Value
-{
-public:
-    unsigned long Flags;        // +0x00
-    unsigned long long Bonus;   // +0x08
-    void* Data;                 // +0x10
-};
+class Value;
 
 namespace Instances { namespace fl_events {
 
@@ -14996,15 +14969,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// An action-script value: a flag word, an 8-byte bonus slot and an 8-byte payload.
-class Value
-{
-public:
-    unsigned Flags;             // 0x00
-    unsigned unk04;             // 0x04
-    unsigned long long Bonus;   // 0x08
-    unsigned long long v;       // 0x10
-};
+class Value;
 
 namespace Instances {
 namespace fl_events {
@@ -15111,11 +15076,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Value
-{
-public:
-    uint8_t pad[32];
-};
+class Value;
 
 namespace Instances {
 namespace fl_events {
@@ -16788,9 +16749,7 @@ struct ASString
 }}
 
 namespace Scaleform { namespace GFx { namespace AS3 {
-struct Value
-{
-};
+class Value;
 }}}
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_net {

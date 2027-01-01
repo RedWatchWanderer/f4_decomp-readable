@@ -1409,7 +1409,7 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
+struct ThunkInfo;
 
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -2422,7 +2422,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 struct TypeInfo { uint64_t qUnused; };
 
 class Value;
@@ -2472,7 +2472,7 @@ namespace Impl {
 
 namespace Instances {
 namespace fl_geom {
-    class Rectangle { uint64_t qFields; };
+    class Rectangle;
 }
 namespace fl_display {
     class BaseA { uint64_t qA; };
@@ -3398,16 +3398,11 @@ class BitmapData
 };
 }
 namespace fl_filters {
-class BitmapFilter
-{
-};
+class BitmapFilter;
 }
 }
 
-struct ThunkInfo
-{
-    char data[0x30];
-};
+struct ThunkInfo;
 
 class VM
 {
@@ -3776,7 +3771,7 @@ struct UnboxArgV3_142234a20 : UnboxArgV2_142234a20 {
     }
 };
 
-struct VM {};
+struct VM;
 
 struct ThunkInfo {
     static void Func(const VM& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -3908,7 +3903,7 @@ struct UnboxArgV3_142234b60 : UnboxArgV2_142234b60 {
     }
 };
 
-struct VM {};
+struct VM;
 
 struct ThunkInfo {
     static void Func(const VM& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -6136,13 +6131,6 @@ namespace Scaleform
 
             struct ThunkInfo;
 
-            // stand-in for the class object base
-            class Class
-            {
-            public:
-                void* unk00;
-            };
-
             // stand-in for the object base
             class Object
             {
@@ -7879,7 +7867,7 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
+struct ThunkInfo;
 
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -9342,14 +9330,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -9493,14 +9474,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -9590,14 +9564,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -9687,14 +9654,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -9784,14 +9744,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -9881,14 +9834,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -9978,14 +9924,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10075,14 +10014,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10172,14 +10104,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10269,14 +10194,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10366,14 +10284,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10463,14 +10374,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10560,14 +10464,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10657,14 +10554,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -10754,14 +10644,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -13247,7 +13130,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct TypeInfo { uint64_t qUnused; };
+struct TypeInfo;
 
 class CheckResult {
 public:
@@ -13320,24 +13203,7 @@ struct ObjectTraits {
     virtual bool Coerce(const Value& src, Value& dst);
 };
 
-class VM {
-public:
-    uint64_t qHeader[2];
-    struct StringMgrHolder {
-        uint64_t Builtins[65];
-        ASStringManager* pStringManager;
-    }* StringManagerRef;
-    uint64_t qState[18];
-    uint8_t HandleException;
-    uint8_t bPad[7];
-    uint64_t qMid[37];
-    ObjectTraits* TraitsObject;
-
-    ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pStringManager;
-    }
-    bool IsException() const { return HandleException != 0; }
-};
+class VM;
 
 namespace Impl {
     void CoerceInternal(VM& vm, const TypeInfo& ti, Value& dst, const Value& src);
@@ -13350,20 +13216,15 @@ public:
     SPtr() : pObject(0) {}
 };
 
-class Class { uint64_t qF; };
-
 namespace Instances {
 namespace fl {
-    class Object { uint64_t qF; };
 }
 namespace fl_display {
     class DisplayObject { uint64_t qF; };
 }
 namespace fl_utils {
-    class ByteArray { uint64_t qF; };
 }
 namespace fl_text {
-    class TextField { uint64_t qF; };
 }
 namespace fl_external {
     class ExtensionContext { uint64_t qF; };
@@ -14678,7 +14539,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct TypeInfo { uint64_t qUnused; };
+struct TypeInfo;
 
 class CheckResult {
 public:
@@ -14781,23 +14642,17 @@ public:
     SPtr() : pObject(0) {}
 };
 
-class Class { uint64_t qF; };
-
 namespace Instances {
 namespace fl {
-    class Object { uint64_t qF; };
+    class Object;
 }
 namespace fl_display {
-    class DisplayObject { uint64_t qF; };
 }
 namespace fl_utils {
-    class ByteArray { uint64_t qF; };
 }
 namespace fl_text {
-    class TextField { uint64_t qF; };
 }
 namespace fl_external {
-    class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
     class Vector_object { uint64_t qF; };
@@ -15276,7 +15131,7 @@ public:
     uint64_t ScopeStack_Data_pHeap;
     bool HandleException;   // a8
 };
-namespace Instances { namespace fl_geom { class Rectangle : public Object {}; } namespace fl_utils { class ByteArray : public Object {}; } }
+namespace Instances { namespace fl_geom { class Rectangle; } namespace fl_utils { class ByteArray : public Object {}; } }
 
 template <class T>
 class UnboxArgV0 {
@@ -21532,12 +21387,7 @@ namespace Instances
 {
 namespace fl
 {
-// src: PDB 1.10.155 (class, base)
-class Namespace : public GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x40];
-};
+class Namespace;
 }
 }
 
@@ -21581,21 +21431,7 @@ public:
     T* pObject;
 };
 
-// src: PDB 1.10.155 (class, base, members RefCount and pObject, AddRef, Release): the proxy a weak value holds
-class WeakProxy : public NewOverrideBase<328>
-{
-public:
-    void AddRef() const { ++RefCount; }
-
-    void Release() const
-    {
-        if (--RefCount == 0)
-            delete this;
-    }
-
-    mutable int RefCount;
-    GASRefCountBase* pObject;
-};
+class WeakProxy;
 
 // src: PDB 1.10.155 (class, member Result, the constructors, the destructor, DoNotCheck)
 class CheckResult
@@ -21778,10 +21614,7 @@ private:
     VU value;
 };
 
-// src: PDB 1.10.155 (class)
-class StringManager
-{
-};
+class StringManager;
 
 
 }
@@ -23317,12 +23150,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -23465,9 +23295,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -23758,15 +23585,9 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -23826,9 +23647,7 @@ public:
     }
     VM& GetVM() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -23887,9 +23706,6 @@ namespace Scaleform { namespace GFx { namespace AS3
 namespace InstanceTraits
 {
     class Traits : public AS3::Traits
-    {
-    };
-    class CTraits : public Traits
     {
     };
 }
@@ -24095,9 +23911,6 @@ class LogBase
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {
@@ -26196,7 +26009,7 @@ class AvmInteractiveObjBase { public: virtual ~AvmInteractiveObjBase(); };
 class AvmSpriteBase;
 class AvmTextFieldBase;
 class AvmButtonBase;
-class AvmDisplayObjContainerBase { public: virtual ~AvmDisplayObjContainerBase(); };
+class AvmDisplayObjContainerBase;
 class AvmDisplayObjBase {
 public:
     virtual ~AvmDisplayObjBase();
@@ -27623,7 +27436,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -30939,10 +30752,7 @@ namespace AS3 {
 		VM* pVM;                    // 0x80
 	};
 
-	class Value {
-	public:
-		unsigned long Flags;
-	};
+	class Value;
 
 namespace Instances {
 namespace fl_display {
@@ -31503,7 +31313,6 @@ namespace Scaleform { namespace Render { class DrawableImage { public: void Scro
 
 namespace Scaleform
 {
-	struct ArrayDefaultPolicy {};
 	template <class T, int SID> struct AllocatorDH {};
 
 	template <class T, class Allocator, class SizePolicy>

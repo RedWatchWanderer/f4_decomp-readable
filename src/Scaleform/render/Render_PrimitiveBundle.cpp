@@ -722,18 +722,9 @@ namespace ns_Scaleform_Render_SortKey_ctor_MeshProvider {
 namespace Scaleform {
 namespace Render {
 
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-};
+class MeshProvider;
 
-class SortKeyInterface
-{
-public:
-    virtual ~SortKeyInterface();
-    virtual void Init(void* data) = 0;
-};
+struct SortKeyInterface;
 
 class SortKey
 {
@@ -4474,12 +4465,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4656,9 +4644,6 @@ namespace Scaleform { namespace Render {
 typedef Size<UInt32> ImageSize;
 class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
-{
-};
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
 }}

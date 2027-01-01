@@ -81,7 +81,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
 }
 namespace Scaleform { namespace Render {
 typedef float CoordType;
@@ -540,11 +539,7 @@ typedef float   CoordType;
 typedef size_t  UPInt;
 typedef unsigned char UByte;
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 // Page-based array: fixed-size pages of 1 << PageSh elements, allocated
 // on first use.
@@ -749,12 +744,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -808,9 +800,6 @@ class TessBase
 namespace Scaleform { namespace Render {
 class StrokeSorter : public TessBase
 {
-    struct PathType
-    {
-    };
 public:
     struct VertexType
     {
@@ -877,12 +866,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -1020,11 +1006,7 @@ namespace Render {
 typedef float  CoordType;
 typedef size_t UPInt;
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 // Page-based array: fixed-size pages of 1 << PageSh elements, allocated
 // on first use.
@@ -2805,9 +2787,7 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType {
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* heap, uint64_t size);
 
-struct LinearHeap {
-    char unk00[8];
-};
+struct LinearHeap;
 
 struct Scaleform_Render_ArrayPaged {
     LinearHeap* pHeap;   // +0x00
@@ -3622,12 +3602,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
