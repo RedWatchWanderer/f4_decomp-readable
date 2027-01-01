@@ -761,7 +761,7 @@ bool BGSAIWorldLocationInteriorCell::IsMobile() const
 extern "C" __declspec(thread) int etMemContextS_global;  // src: TLS template + 0x9c0
 
 
-// AutoMemContext_Leave: publish the object's location index into thread-local storage.
+// AutoMemContext::Leave: publish the object's location index into thread-local storage.
 void AutoMemContext::Leave()
 {
     etMemContextS_global = iOldMemContext;

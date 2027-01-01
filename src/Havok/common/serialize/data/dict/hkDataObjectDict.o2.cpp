@@ -1864,7 +1864,7 @@ template void hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkPointer
 // @f4 0x1417d6000  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2362
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_StructArrayImplementation_removeMember {
-// StructArrayImplementation_removeMember: 156 bytes.
+// StructArrayImplementation::removeMember: 156 bytes.
 // Real name (PC_PDB_2019): StructArrayImplementation::removeMember
 // Declaration: void StructArrayImplementation::removeMember(`anonymous namespace'::InternedString s)
 // Original source file: Havok/Common/Serialize/Data/Dict/hkDataObjectDict.cpp

@@ -5974,7 +5974,7 @@ bool TES_FindRandomReferenceOfBaseObjectWithinRadius(Space* space, uint64_t orig
 
 // @f4 0x1400ff050  shared/fileio/TES.cpp:10803
 namespace ns_TES_CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius {
-// TES_CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius: 101 bytes.
+// TES::CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius: 101 bytes.
 // Real name (PC_PDB_2019): TES::CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius
 // Declaration: bool TES::CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(BSScrapArray<TESBoundObject*> const& arBaseObjectsA, NiPoint3 const& arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& arOutRefsA) const
 // Decorated: ?CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius@TES@@QEBA_NAEBV?$BSScrapArray@PEAVTESBoundObject@@@@AEBVNiPoint3@@MAEAV?$BSScrapArray@V?$NiPointer@VTESObjectREFR@@@@@@@Z

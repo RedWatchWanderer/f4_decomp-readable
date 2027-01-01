@@ -160,7 +160,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData()
 
 // @f4 0x141083610  game/ai/combat/CombatState.h:132
 namespace ns_CombatState_QAnticipatedThreatArray {
-// CombatState_QAnticipatedThreatArray: returns address of the sub-object at offset 0x80.
+// CombatState::QAnticipatedThreatArray: returns address of the sub-object at offset 0x80.
 // src: reasoned â€” field-address return via a named trailing member.
 struct CombatState {
     void* UnreachableTargetArray_pBuffer; void* f08; void* f10; void* f18; void* f20; void* f28; void* f30; void* f38;

@@ -218,7 +218,7 @@ void TESNPC_ClearData(TESNPC* npc)
 
 // @f4 0x1405b12f0  shared/tesforms/character/TESNPC.cpp:2059
 namespace ns_TESNPC_CopyHeadData {
-// TESNPC_CopyHeadData: TESNPC copy of another NPC's owned data (src: pack; sits next to TESNPC virtual slot 8).
+// TESNPC::CopyHeadData: TESNPC copy of another NPC's owned data (src: pack; sits next to TESNPC virtual slot 8).
 // Copies or frees each owned block to follow the source NPC, then optionally records the source.
 
 extern char MemoryManager_Instance_cbuffer[];

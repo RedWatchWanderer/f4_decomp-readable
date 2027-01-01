@@ -2032,7 +2032,7 @@ struct CombatCoverSearch {
     void SetSearchArea(CombatPathingSearchArea* newPtr);
 };
 
-// CombatCoverSearch_SetSearchArea: replace the owner's referenced object, retaining the new one
+// CombatCoverSearch::SetSearchArea: replace the owner's referenced object, retaining the new one
 // and releasing the old one (disposing it through vtable slot 1 at zero refs).
 void CombatCoverSearch::SetSearchArea(CombatPathingSearchArea* apSearchArea)
 {
@@ -3082,7 +3082,7 @@ float CombatCoverUtilities::CalculateReservationWidth(float afActorWidth)
 
 // @f4 0x14100d770  game/ai/combat/CombatCoverUtilities.cpp:2410
 namespace ns_CombatCoverUtilities_GetCoverHeight_uchar {
-// CombatCoverUtilities_GetCoverHeight: 480 bytes.
+// CombatCoverUtilities::GetCoverHeight: 480 bytes.
 // Real name (PC_PDB_2019): CombatCoverUtilities::GetCoverHeight
 // Declaration: static void CombatCoverUtilities::GetCoverHeight(CombatCoverEdge const& arCoverEdge, float afStartOffset, float afEndOffset, unsigned char& arucMinHeight, unsigned char& arucMaxHeight)
 // Decorated: ?GetCoverHeight@CombatCoverUtilities@@SAXAEBVCombatCoverEdge@@MMAEAE1@Z

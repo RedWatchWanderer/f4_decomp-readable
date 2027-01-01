@@ -1368,7 +1368,7 @@ void TESObjectREFR_CreateGroupData(TESObjectREFR* self, FORM* apOutGroupFORM, FO
 
 // @f4 0x1403edba0  shared/tesforms/world/TESObjectREFR.cpp:14036
 namespace ns_TESObjectREFR_AddLockChange {
-// TESObjectREFR_AddLockChange: 365 bytes.
+// TESObjectREFR::AddLockChange: 365 bytes.
 // Real name (PC_PDB_2019): TESObjectREFR::AddLockChange
 // Declaration: void TESObjectREFR::AddLockChange()
 // Decorated: ?AddLockChange@TESObjectREFR@@QEAAXXZ
@@ -10768,7 +10768,7 @@ uint8_t TESObjectREFR_GetLight(const TESObjectREFR* self, void* arLightOut)
 
 // @f4 0x1403f8b40  shared/tesforms/world/TESObjectREFR.cpp:9822
 namespace ns_TESObjectREFR_HasLight {
-// TESObjectREFR_HasLight: tests flag 0x29 of the object's shared data while holding the data's read lock.
+// TESObjectREFR::HasLight: tests flag 0x29 of the object's shared data while holding the data's read lock.
 
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* a_lock) throw();

@@ -2392,7 +2392,7 @@ extern "C" {
 extern char hkbInternal_hks_StaticStringCache_s_strings_35_m_flags[];
 }
 
-// hkbInternal_hksi_lua_newthread: 245 bytes.
+// hkbInternal::hksi_lua_newthread: 245 bytes.
 // Real name (PC_PDB_2019): hkbInternal::hksi_lua_newthread
 // Declaration: hkbInternal::lua_State* hkbInternal::hksi_lua_newthread(hkbInternal::lua_State* s)
 // Decorated: ?hksi_lua_newthread@hkbInternal@@YAPEAUlua_State@1@PEAU21@@Z

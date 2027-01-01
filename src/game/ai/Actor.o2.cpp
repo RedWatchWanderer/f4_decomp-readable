@@ -7005,7 +7005,7 @@ float Actor::CalculateCachedForwardLength() const
 // @f4 0x140db0e90  game/ai/Actor.cpp:5115
 
 
-// Actor_PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
+// Actor::PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
 
 void Actor_CalculateCachedRadius(void* actor);
 void Actor_CalculateCachedWidth(void* actor);

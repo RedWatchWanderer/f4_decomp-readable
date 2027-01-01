@@ -2441,7 +2441,7 @@ bool TESObjectLAND_GetCoordData(TESObjectLAND* self, COORD_DATA* state, void* ar
 bool TESObjectLAND_GetLandHeight_COORD_DATA(TESObjectLAND* self, COORD_DATA* state, float* out);
 float TESWorldSpace_GetDefaultLandHeight(void* detail);
 
-// TESObjectLAND_GetLandHeight_NiPoint3: evaluates the query and, when it fails, writes the default value for the target.
+// TESObjectLAND::GetLandHeight: evaluates the query and, when it fails, writes the default value for the target.
 bool TESObjectLAND::GetLandHeight(void* coord, float* height)
 {
     COORD_DATA cdata;

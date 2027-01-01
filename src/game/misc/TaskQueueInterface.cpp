@@ -3268,7 +3268,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* arActor
 
 // @f4 0x140d5bd90  game/misc/TaskQueueInterface.cpp:1317
 namespace ns_TaskQueueInterface_QueueActorTriggerPain {
-// TaskQueueInterface_QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
+// TaskQueueInterface::QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
 // owning thread; otherwise take the global lock and let the sink decide whether
 // the slow path is still required.  // src: reasoned name
 

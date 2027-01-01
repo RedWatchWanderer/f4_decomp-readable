@@ -1405,7 +1405,7 @@ static_assert(offsetof(CombatController, eDesiredStance) == 0x78, "unk78 offset"
 
 bool CombatController_UpdateStance(CombatController* obj);
 
-// CombatController_ChangeStance: store the value, then hand off to the update routine.
+// CombatController::ChangeStance: store the value, then hand off to the update routine.
 bool CombatController::ChangeStance(int value) {
     eDesiredStance = value;
     return CombatController_UpdateStance(this);

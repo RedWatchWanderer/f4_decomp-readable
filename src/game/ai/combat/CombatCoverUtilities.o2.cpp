@@ -1213,7 +1213,7 @@ Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
 // @f4 0x1410206d0  game/ai/combat/CombatCoverUtilities.h:174
 
 
-// CombatCoverEdge_QCoverEdgeIndex: indexed word getter, table at 0x50.
+// CombatCoverEdge::QCoverEdgeIndex: indexed word getter, table at 0x50.
 // src: reasoned â€” unsigned index keeps zero-extend + scaled word load (L37).
 unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int auiDirection) const {
     return *(unsigned short*)((char*)this + 0x50 + (size_t)auiDirection * 2);

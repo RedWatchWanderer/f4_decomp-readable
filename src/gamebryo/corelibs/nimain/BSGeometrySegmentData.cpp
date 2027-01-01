@@ -481,7 +481,7 @@ void BSGeometrySegmentData_RegisterStreamables(void)
 
 // @f4 0x141b9c260  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:604
 namespace ns_BSGeometrySegmentData_SaveBinary {
-// BSGeometrySegmentData_SaveBinary: 357 bytes, BSGeometrySegmentData, virtual function slot 30.
+// BSGeometrySegmentData::SaveBinary: 357 bytes, BSGeometrySegmentData, virtual function slot 30.
 // Real name (PC_PDB_2019): BSGeometrySegmentData::SaveBinary
 // src: PC_PDB_2019 0x141b9c260
 

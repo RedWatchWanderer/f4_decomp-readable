@@ -416,7 +416,7 @@ void BSGeometryListCullingProcess::CullCollectedGeometry(BSCullingProcess* apCul
 
 // @f4 0x142978040  bsmain/BSGeometryListCullingProcess.cpp:177
 namespace ns_BSGeometryListCullingProcess_ResetCollectedGeometryArray {
-// BSGeometryListCullingProcess_ResetCollectedGeometryArray: 100 bytes.
+// BSGeometryListCullingProcess::ResetCollectedGeometryArray: 100 bytes.
 // Real name (PC_PDB_2019): BSGeometryListCullingProcess::ResetCollectedGeometryArray
 // Declaration: void BSGeometryListCullingProcess::ResetCollectedGeometryArray()
 // Decorated: ?ResetCollectedGeometryArray@BSGeometryListCullingProcess@@QEAAXXZ

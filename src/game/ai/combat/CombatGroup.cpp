@@ -3486,7 +3486,7 @@ void CombatGroup::NotifyMemberKilled(Actor *apMember, Actor *apAttacker) {
 
 // @f4 0x141029c70  game/ai/combat/CombatGroup.cpp:2474
 namespace ns_CombatGroup_FindTargetNearLocation {
-// CombatGroup_FindTargetNearLocation: 278 bytes.
+// CombatGroup::FindTargetNearLocation: 278 bytes.
 // Real name (PC_PDB_2019): CombatGroup::FindTargetNearLocation
 // Declaration: Actor* CombatGroup::FindTargetNearLocation(BGSWorldLocation const& arWorldLoc, float afRadius, bool abDetectedOnly) const
 // Decorated: ?FindTargetNearLocation@CombatGroup@@QEBAPEAVActor@@AEBVBGSWorldLocation@@M_N@Z

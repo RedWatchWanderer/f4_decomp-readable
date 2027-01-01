@@ -1280,7 +1280,7 @@ struct BipedAnim {
 
 bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* argument, float value);
 
-// BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: PDB 1.10.155 (name)
+// BipedAnim::SetBipObjectGraphVar: forwards to the target of an indexed entry, or fails when there is none.  src: PDB 1.10.155 (name)
 bool BipedAnim::SetBipObjectGraphVar(int aeBipedObject, void* arVariable, float afValue)
 {
     BIPOBJECT* pbipObj = &entries[aeBipedObject];

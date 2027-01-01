@@ -574,7 +574,7 @@ struct BGSSaveLoadFileEntry {
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
-// BGSSaveLoadFileEntry_GetPlayerLevel: returns the index, computing it on first use (-1 means not computed).  src: PDB 1.10.155 (name)
+// BGSSaveLoadFileEntry::GetPlayerLevel: returns the index, computing it on first use (-1 means not computed).  src: PDB 1.10.155 (name)
 int BGSSaveLoadFileEntry::GetPlayerLevel()
 {
     if (iPlayerLevel == -1)

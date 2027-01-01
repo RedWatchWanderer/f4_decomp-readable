@@ -17754,7 +17754,7 @@ Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin(Container* 
 
 // @f4 0x141ae1ee0  bsaudio/BSAudioManager.cpp:392
 namespace ns_VolumeFadeDesc_CalcCurrentVolume {
-// VolumeFadeDesc_CalcCurrentVolume: piecewise-linear interpolation over an index; src: unknown original name, accepted placeholder.
+// VolumeFadeDesc::CalcCurrentVolume: piecewise-linear interpolation over an index; src: unknown original name, accepted placeholder.
 struct VolumeFadeDesc {
     uint64_t reserved0;
     uint64_t uiElapsedMS;

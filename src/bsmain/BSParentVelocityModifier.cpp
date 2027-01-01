@@ -307,7 +307,7 @@ BSParentVelocityModifier::BSParentVelocityModifier(const char* pcName) throw()
 
 // @f4 0x141cfc470  bsmain/BSParentVelocityModifier.cpp:62
 namespace ns_BSParentVelocityModifier_Initialize {
-// BSParentVelocityModifier_Initialize: 144 bytes, BSParentVelocityModifier, virtual function slot 41.
+// BSParentVelocityModifier::Initialize: 144 bytes, BSParentVelocityModifier, virtual function slot 41.
 // Real name (PC_PDB_2019): BSParentVelocityModifier::Initialize
 // Declaration: virtual void BSParentVelocityModifier::Initialize(NiPSysData* apData, unsigned short aiNewParticle, NiPoint3* apVerts)
 // Decorated: ?Initialize@BSParentVelocityModifier@@UEAAXPEAVNiPSysData@@GPEAVNiPoint3@@@Z

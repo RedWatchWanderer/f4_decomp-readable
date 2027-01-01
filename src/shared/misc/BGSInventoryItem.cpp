@@ -1168,7 +1168,7 @@ TBO_InstanceData* BGSInventoryItem::GetInstanceData(unsigned int auiStackID) con
 // @f4 0x1401a6230  shared/misc/BGSInventoryItem.cpp:157
 namespace ns_BGSInventoryItem_GetInstanceDataStack {
 class TBO_InstanceData;
-// BGSInventoryItem_GetInstanceDataStack: returns the position of the first node whose entry resolves to a_target,
+// BGSInventoryItem::GetInstanceDataStack: returns the position of the first node whose entry resolves to a_target,
 // or -1 when no node in the list does.
 
 struct Stack

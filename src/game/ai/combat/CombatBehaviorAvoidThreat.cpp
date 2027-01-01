@@ -11034,7 +11034,7 @@ struct CombatPathingRequestGeneric {
     void CopyTo(CombatPathingRequestGeneric* out);
 };
 
-// CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyAvoidThreat: virtual function slot 2 of the generic combat pathing request with the
+// CombatPathingRequestGeneric::CopyTo: virtual function slot 2 of the generic combat pathing request with the
 // avoid-threat goal policy and the standard search policy (src: RTTI).
 void CombatPathingRequestGeneric::CopyTo(CombatPathingRequestGeneric* apRequest)
 {

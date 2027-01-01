@@ -14695,7 +14695,7 @@ void TESObjectCELL::ActivateAllSubmergedReferencesIslands() {
 
 // @f4 0x1403c2f70  shared/tesforms/world/TESObjectCELL.cpp:13313
 namespace ns_TESObjectCELL_QueueGrassData {
-// TESObjectCELL_QueueGrassData: when the object has both of its parts, hands it to the manager while the
+// TESObjectCELL::QueueGrassData: when the object has both of its parts, hands it to the manager while the
 // manager is active, otherwise to the fallback handler.
 
 class TESObjectLAND;

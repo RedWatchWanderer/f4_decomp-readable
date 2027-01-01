@@ -599,7 +599,7 @@ void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned in
 
 // @f4 0x140726910  shared/ai/PackageLocation.cpp:1127
 namespace ns_PackageLocation_SetLocAlias {
-// PackageLocation_SetLocAlias: placeholder name (no provenance found). Sets the byte at
+// PackageLocation::SetLocAlias: placeholder name (no provenance found). Sets the byte at
 // offset 0x08 of its first argument to 9 and stores its second argument in
 // the 32-bit field at offset 0x18.
 struct PackageLocation {

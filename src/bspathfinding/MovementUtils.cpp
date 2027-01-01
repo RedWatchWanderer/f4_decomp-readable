@@ -16,7 +16,7 @@
 
 // @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
-// MovementUtils_ComputeRotationFromDelta: 152 bytes.
+// MovementUtils::ComputeRotationFromDelta: 152 bytes.
 // Real name (PC_PDB_2019): MovementUtils::ComputeRotationFromDelta
 // Declaration: float MovementUtils::ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float afTimeDelta)
 // Decorated: ?ComputeRotationFromDelta@MovementUtils@@YAMMMM@Z

@@ -8712,7 +8712,7 @@ bool TESForm::GetDisabledOrDeleted() const
 
 // @f4 0x140023490  bspathfinding/BSPathingSolution.h:573
 namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange {
-// BSPathingSolution_GetFirstNode_BGSProcedureRange: small accessor; the real name is unknown (Q9).
+// BSPathingSolution::GetFirstNode: small accessor; the real name is unknown (Q9).
 // The object stores an entries pointer at +0x90 and a 32-bit count/flag at +0xA0.
 // The accessor yields the pointer only when that count/flag is non-zero.
 struct BSPathingSolution {

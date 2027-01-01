@@ -7111,7 +7111,7 @@ struct AIProcess {
     float GetFurnitureEntryFootstepDeltaTarget();
 };
 
-// AIProcess_GetFurnitureEntryFootstepDeltaTarget: returns the owner's value, or a default when there is no owner.
+// AIProcess::GetFurnitureEntryFootstepDeltaTarget: returns the owner's value, or a default when there is no owner.
 float AIProcess::GetFurnitureEntryFootstepDeltaTarget()
 {
     MiddleHighProcessData* owner = pMiddleHigh;
@@ -7284,7 +7284,7 @@ struct AIProcess {
     bool GetFurnitureSubgraphID(void** result);
 };
 
-// AIProcess_GetFurnitureSubgraphID: copies the pointer at +0x470 of the linked object and reports whether it is set.  src: PDB 1.10.155 (name)
+// AIProcess::GetFurnitureSubgraphID: copies the pointer at +0x470 of the linked object and reports whether it is set.  src: PDB 1.10.155 (name)
 bool AIProcess::GetFurnitureSubgraphID(void** arFurnitureSubgraphID)
 {
     if (pMiddleHigh)

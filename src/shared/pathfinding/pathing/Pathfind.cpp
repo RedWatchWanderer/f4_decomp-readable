@@ -1850,7 +1850,7 @@ float Pathing_GetExteriorCellWidth()
 
 // @f4 0x14076c070  shared/pathfinding/pathing/Pathfind.cpp:1974
 namespace ns_Pathing_GetPathingCell_TESObjectREFR {
-// Pathing_GetPathingCell_TESObjectREFR: 186 bytes.
+// Pathing::GetPathingCell: 186 bytes.
 // Real name (PC_PDB_2019): Pathing::GetPathingCell
 // Declaration: bool Pathing::GetPathingCell(TESObjectREFR const* apRef, BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount>& aspRetCell)
 // Decorated: ?GetPathingCell@Pathing@@QEAA_NPEBVTESObjectREFR@@AEAV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@@Z

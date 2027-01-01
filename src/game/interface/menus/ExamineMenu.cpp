@@ -14751,7 +14751,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value_Objec
 void Scaleform_GFx_Value_operator_assign(Value* dst,
                    const Value* src);
 
-// FindFormFunc_Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
+// FindFormFunc::Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
 void FindFormFunc::Visit(
                    uint32_t idx,
                    const Value* val)

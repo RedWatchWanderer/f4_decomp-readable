@@ -1456,7 +1456,7 @@ const ActorValueInfo* EffectSetting::QPrimaryAV()
 
 // @f4 0x14006e470  shared/magic/EffectItem.h:181
 namespace ns_EffectItem_QRawCost {
-// EffectItem_QRawCost: float getter at offset 0x18.
+// EffectItem::QRawCost: float getter at offset 0x18.
 // src: reasoned â€” movss getter shape.
 class EffectSetting;
 struct EffectItem {

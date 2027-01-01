@@ -244,7 +244,7 @@ struct BGSStoryTeller {
     void FindQuestsForAllEventsInQueue();
 };
 
-// BGSStoryTeller_FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
+// BGSStoryTeller::FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
 void BGSStoryTeller::FindQuestsForAllEventsInQueue()
 {
     if (ImmediateEventsA_iSize != 0 || StoryEventQueueA_iSize != 0)

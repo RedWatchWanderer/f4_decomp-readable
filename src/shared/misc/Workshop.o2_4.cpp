@@ -1863,7 +1863,7 @@ void Workshop_EnumerateLoadedWorkshops(void* arg)
 
 // @f4 0x1401f5770  shared/misc/Workshop.cpp:16632
 namespace ns_Workshop_SetIsWorkshopItem {
-// Workshop_SetIsWorkshopItem: 127 bytes.
+// Workshop::SetIsWorkshopItem: 127 bytes.
 // Real name (PC_PDB_2019): Workshop::SetIsWorkshopItem
 // Declaration: void Workshop::SetIsWorkshopItem(TESObjectREFR& arRefr, bool abValue, TESObjectREFR* apWorkshop)
 // Decorated: ?SetIsWorkshopItem@Workshop@@YAXAEAVTESObjectREFR@@_NPEAV2@@Z

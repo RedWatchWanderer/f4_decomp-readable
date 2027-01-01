@@ -3857,7 +3857,7 @@ bool TESDataHandler_IsFormIDCreated(void* a_unused, unsigned int aiFormID)
 
 // @f4 0x14011b070  shared/fileio/TESDataHandler.cpp:4418
 namespace ns_TESDataHandler_InitAllForms {
-// TESDataHandler_InitAllForms: runs after all files are loaded: finishes every form, runs the init jobs per form type,
+// TESDataHandler::InitAllForms: runs after all files are loaded: finishes every form, runs the init jobs per form type,
 // sorts one form list and clears the load-time state.
 
 
@@ -6933,7 +6933,7 @@ uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apSt
 
 // @f4 0x140120830  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_ObstacleRemover {
-// GridCellArray_ForEachAttachedCell_ObstacleRemover: walks every cell of a square grid, column by column, and hands each occupant of kind 8 to
+// GridCellArray::ForEachAttachedCell: walks every cell of a square grid, column by column, and hands each occupant of kind 8 to
 // TESObjectCELL_RemoveObstaclesAndDoors. When a start occupant is given, the walk begins at it (the occupants before it are passed over).
 // Always returns 1; the second argument is not used. The grid and its occupants are private stand-ins in own words.
 

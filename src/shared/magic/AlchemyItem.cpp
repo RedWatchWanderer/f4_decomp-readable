@@ -2474,7 +2474,7 @@ extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 }
 
 // @f4 0x14006b3c0  shared/formcomponents/BGSModelMaterialSwap.h:64
-// BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
+// BGSModelMaterialSwap::SetColorRemappingIndex: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
 void BGSModelMaterialSwap::SetColorRemappingIndex(float afIndex) { fColorRemappingIndex = afIndex; }
 

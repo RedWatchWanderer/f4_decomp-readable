@@ -1862,7 +1862,7 @@ void BSEffectShaderData::SetAlphaTestRef(bool auiRef) { ucAlphaTestRef = auiRef;
 
 // @f4 0x140313350  bsshader/shaders/BSEffectShaderData.h:150
 namespace ns_BSEffectShaderData_SetBaseFillAlpha {
-// BSEffectShaderData_SetBaseFillAlpha: float setter at offset 0x50.
+// BSEffectShaderData::SetBaseFillAlpha: float setter at offset 0x50.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -1884,7 +1884,7 @@ void BSEffectShaderData::SetBaseFillAlpha(float afAlpha) { fBaseFillAlpha = afAl
 
 // @f4 0x140313360  bsshader/shaders/BSEffectShaderData.h:130
 namespace ns_BSEffectShaderData_SetBaseFillScale {
-// BSEffectShaderData_SetBaseFillScale: float setter at offset 0x4c.
+// BSEffectShaderData::SetBaseFillScale: float setter at offset 0x4c.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -1906,7 +1906,7 @@ void BSEffectShaderData::SetBaseFillScale(float afBaseFillScale) { fBaseFillScal
 
 // @f4 0x140313370  bsshader/shaders/BSEffectShaderData.h:180
 namespace ns_BSEffectShaderData_SetBaseRimAlpha {
-// BSEffectShaderData_SetBaseRimAlpha: float setter at offset 0x54.
+// BSEffectShaderData::SetBaseRimAlpha: float setter at offset 0x54.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -1982,7 +1982,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
 
 // @f4 0x1403133c0  bsshader/shaders/BSEffectShaderData.h:240
 namespace ns_BSEffectShaderData_SetBoundDiameter {
-// BSEffectShaderData_SetBoundDiameter: float setter at offset 0x6c.
+// BSEffectShaderData::SetBoundDiameter: float setter at offset 0x6c.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2008,7 +2008,7 @@ void BSEffectShaderData::SetBoundDiameter(float afBoundDiameter) { fBoundDiamete
 
 // @f4 0x1403133d0  bsshader/shaders/BSEffectShaderData.h:230
 namespace ns_BSEffectShaderData_SetEdgeExponent {
-// BSEffectShaderData_SetEdgeExponent: float setter at offset 0x68.
+// BSEffectShaderData::SetEdgeExponent: float setter at offset 0x68.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2033,7 +2033,7 @@ void BSEffectShaderData::SetEdgeExponent(float afEdgeExponent) { fEdgeExponent =
 
 // @f4 0x1403133e0  bsshader/shaders/BSEffectShaderData.h:140
 namespace ns_BSEffectShaderData_SetFillAlpha {
-// BSEffectShaderData_SetFillAlpha: float setter at offset 0x38.
+// BSEffectShaderData::SetFillAlpha: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2144,7 +2144,7 @@ void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* apTex)
 
 // @f4 0x140313470  bsshader/shaders/BSEffectShaderData.h:170
 namespace ns_BSEffectShaderData_SetRimAlpha {
-// BSEffectShaderData_SetRimAlpha: float setter at offset 0x48.
+// BSEffectShaderData::SetRimAlpha: float setter at offset 0x48.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2174,7 +2174,7 @@ void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* aCol
 
 // @f4 0x1403134a0  bsshader/shaders/BSEffectShaderData.h:190
 namespace ns_BSEffectShaderData_SetUOffset {
-// BSEffectShaderData_SetUOffset: float setter at offset 0x58.
+// BSEffectShaderData::SetUOffset: float setter at offset 0x58.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2197,7 +2197,7 @@ void BSEffectShaderData::SetUOffset(float afOffset) { fUOffset = afOffset; }
 
 // @f4 0x1403134b0  bsshader/shaders/BSEffectShaderData.h:210
 namespace ns_BSEffectShaderData_SetUScale {
-// BSEffectShaderData_SetUScale: float setter at offset 0x60.
+// BSEffectShaderData::SetUScale: float setter at offset 0x60.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2221,7 +2221,7 @@ void BSEffectShaderData::SetUScale(float afScale) { fUScale = afScale; }
 
 // @f4 0x1403134c0  bsshader/shaders/BSEffectShaderData.h:200
 namespace ns_BSEffectShaderData_SetVOffset {
-// BSEffectShaderData_SetVOffset: float setter at offset 0x5c.
+// BSEffectShaderData::SetVOffset: float setter at offset 0x5c.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {

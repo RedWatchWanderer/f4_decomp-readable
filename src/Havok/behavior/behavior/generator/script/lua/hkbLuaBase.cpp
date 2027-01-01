@@ -7729,7 +7729,7 @@ int hkbLuaBase::hkQsTransform___div(hkbInternal::lua_State* L)
 
 // @f4 0x141a01610  Havok/behavior/behavior/generator/script/lua/hkbdebugdisplay.cxx:25
 namespace ns_hkbLuaBase_hkDebugDisplay_showPoint {
-// hkbLuaBase_hkDebugDisplay_showPoint: 306 bytes.
+// hkbLuaBase::hkDebugDisplay_showPoint: 306 bytes.
 // Real name (PC_PDB_2019): hkbLuaBase::hkDebugDisplay_showPoint
 // Declaration: static int hkbLuaBase::hkDebugDisplay_showPoint(hkbInternal::lua_State* L)
 // Decorated: ?hkDebugDisplay_showPoint@hkbLuaBase@@CAHPEAUlua_State@hkbInternal@@@Z
@@ -7865,7 +7865,7 @@ int hkbLuaBase_hkDebugDisplay_showLine(void* L)
 
 // @f4 0x141a01c00  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.inl:74
 namespace ns_hkbBehaviorGraph_setVariableValueQuad_hkQuaternionf {
-// hkbBehaviorGraph_setVariableValueQuad_hkQuaternionf: 72 bytes.
+// hkbBehaviorGraph::setVariableValueQuad: 72 bytes.
 // Real name (PC_PDB_2019): hkbBehaviorGraph::setVariableValueQuad<hkQuaternionf>
 // Declaration: void hkbBehaviorGraph::setVariableValueQuad<hkQuaternionf>(int externalVariableIndex, hkQuaternionf const& value)
 // Decorated: ??$setVariableValueQuad@VhkQuaternionf@@@hkbBehaviorGraph@@QEAAXHAEBVhkQuaternionf@@@Z
