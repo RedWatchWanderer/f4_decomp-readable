@@ -19,7 +19,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'f3PArrowTiltUpAngle'. src: reasoned name
 void init_f3PArrowTiltUpAngle() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -57,7 +57,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapcAccuracyBonus'. src: reasoned name
 void init_WeaponProperties_fPropModScaleWeapcAccuracyBonus() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -85,7 +85,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapeStaggerValue'. src: reasoned name
 void init_WeaponProperties_fPropModScaleWeapeStaggerValue() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -113,7 +113,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapfAimModelMinConeDegrees'. src: reasoned name
 void init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -141,7 +141,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapfDamageToWeaponMult'. src: reasoned name
 void init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -169,7 +169,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapfSecondaryDamage'. src: reasoned name
 void init_WeaponProperties_fPropModScaleWeapfSecondaryDamage() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -197,7 +197,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeappNPCAddAmmoList'. src: reasoned name
 void init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -225,7 +225,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapuiValue'. src: reasoned name
 void init_WeaponProperties_fPropModScaleWeapuiValue() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

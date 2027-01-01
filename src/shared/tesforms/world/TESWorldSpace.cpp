@@ -11517,7 +11517,7 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_uDefaultLevelZone01min();
 int atexit_atonexit(void (*func)());
 
-// src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
+// Original: dynamic initializer for '(anonymous namespace)::uDefaultLevelZone01min'. src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
 void RegisterStaticEntry()
 {
     uint32_t savedContext = etMemContextS;
