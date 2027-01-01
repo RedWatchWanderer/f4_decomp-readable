@@ -1539,14 +1539,14 @@ void ProcessLists::LowMovementMessages()
 {
     if (bRunSchedules)
     {
-        while (ActorHandle* handle = MovementMessageQueue_Queued_QueueA_0.Next())
+        while (ActorHandle* phandle = MovementMessageQueue_Queued_QueueA_0.Next())
         {
             NiPointer<Actor> spactor;
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*handle, spactor);
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*phandle, spactor);
             if (spactor && spactor->QMovementControllerNPC().pPtr)
                 spactor->QMovementControllerNPC().pPtr->ProcessMessages();
-            *handle = BSUntypedPointerHandle_21_5_hNull;
-            MovementMessageQueue_Free_QueueA_0.Add(handle);
+            *phandle = BSUntypedPointerHandle_21_5_hNull;
+            MovementMessageQueue_Free_QueueA_0.Add(phandle);
         }
     }
 }

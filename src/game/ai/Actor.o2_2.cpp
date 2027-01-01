@@ -11619,9 +11619,9 @@ void Actor_ForEachCastingSource_LoadGameMagicCasterVisitor(void* pUnused, LoadGa
 {
     (void)pUnused;
 
-    bool bContinue = true;
-    for (int esource = MagicSystem::LEFT_HAND; esource < 4 && bContinue; esource++)
-        bContinue = visitor->m_pVTable->slot1(visitor, esource);
+    bool bcontinue = true;
+    for (int esource = MagicSystem::LEFT_HAND; esource < 4 && bcontinue; esource++)
+        bcontinue = visitor->m_pVTable->slot1(visitor, esource);
 }
 }   // namespace ns_Actor_ForEachCastingSource_LoadGameMagicCasterVisitor
 
@@ -11635,12 +11635,12 @@ struct RevertSelectedSpellFunctor
 
 void Actor_ForEachCastingSource_RevertSelectedSpellFunctor(void* self, RevertSelectedSpellFunctor* visitor)
 {
-    bool ok = true;
+    bool bcontinue = true;
     for (int esource = MagicSystem::LEFT_HAND; esource < 4; ++esource)
     {
-        if (!ok)
+        if (!bcontinue)
             break;
-        ok = visitor->V1(esource);
+        bcontinue = visitor->V1(esource);
     }
 }
 }   // namespace ns_Actor_ForEachCastingSource_RevertSelectedSpellFunctor
@@ -11654,12 +11654,12 @@ struct SaveGameMagicCasterVisitor
 
 void Actor_ForEachCastingSource_SaveGameMagicCasterVisitor(void* self, SaveGameMagicCasterVisitor* visitor)
 {
-    bool ok = true;
+    bool bcontinue = true;
     for (int esource = MagicSystem::LEFT_HAND; esource < 4; ++esource)
     {
-        if (!ok)
+        if (!bcontinue)
             break;
-        ok = visitor->V1(esource);
+        bcontinue = visitor->V1(esource);
     }
 }
 
@@ -19792,23 +19792,23 @@ int Actor_lambda_64299df6_operator_call(TraversalVisitor* visitor, TraversalNode
 int BSVisit_TraverseScenegraphAVObjects_lambda_64299df6(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = Actor_lambda_64299df6_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = Actor_lambda_64299df6_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_64299df6(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_64299df6(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_64299df6
 
@@ -19930,23 +19930,23 @@ int Actor_lambda_b5b5fd7d_operator_call(TraversalVisitor* visitor, TraversalNode
 int BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = Actor_lambda_b5b5fd7d_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = Actor_lambda_b5b5fd7d_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d
 

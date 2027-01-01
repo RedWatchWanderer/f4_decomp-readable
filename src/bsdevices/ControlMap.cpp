@@ -752,9 +752,9 @@ struct ControlMap {
 // src: REASONED, resolve linked user events for each input context and device.
 void ControlMap::RefreshLinkedMappings() {
   for (unsigned i = 0; i < 33; ++i) {
-    for (unsigned short device = 0; device < 3; ++device) {
+    for (unsigned short uiDevice = 0; uiDevice < 3; ++uiDevice) {
       if (contexts[i]) {
-        for (UserEventMapping &mapping : contexts[i]->DeviceMappings[device]) {
+        for (UserEventMapping &mapping : contexts[i]->DeviceMappings[uiDevice]) {
           if (mapping.bLinked)
             mapping.iInputKey = 0x7fffffff;
         }

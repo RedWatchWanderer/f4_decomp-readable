@@ -15,9 +15,9 @@
 // src: PC_PDB_2019 0x141cbeff0
 bool BSOcclusionShape::TestLineSegment(NiPoint3& akPoint0, NiPoint3& akPoint1, NiPlane const& akPlane0, NiPlane const& akPlane1, NiPlane const& akPlane2)
 {
-    NiPoint3 direction = akPoint1 - akPoint0;
+    NiPoint3 lv = akPoint1 - akPoint0;
     NiPoint3 normal = akPlane0.m_kNormal;
-    float pndotlv = normal * direction;
+    float pndotlv = normal * lv;
     if (pndotlv == 0.0f)
         return false;
 
@@ -25,7 +25,7 @@ bool BSOcclusionShape::TestLineSegment(NiPoint3& akPoint0, NiPoint3& akPoint1, N
     if (t < 0.0f || t > 1.0f)
         return false;
 
-    NiPoint3 intPt = direction * t + akPoint0;
+    NiPoint3 intPt = lv * t + akPoint0;
     if ((akPlane1.m_kNormal * intPt - akPlane1.m_fConstant) < -0.0001 || (akPlane2.m_kNormal * intPt - akPlane2.m_fConstant) < -0.0001)
         return false;
     return true;
@@ -83,11 +83,11 @@ bool BSOcclusionShape::TestLineSegmentAllPlanes(NiPoint3& akPoint0, NiPoint3& ak
     if (fT < 0.0f || fT > 1.0f)
         return false;
 
-    const NiPoint3 kPoint = lv * fT + akPoint0;
+    const NiPoint3 intPt = lv * fT + akPoint0;
     unsigned int uishift = 1;
     for (int i = 0; i < NiFrustumPlanes::MAX_PLANES; ++i, uishift += uishift) {
         if (akPlanes.m_uiActivePlanes & uishift) {
-            if (akPlanes.m_akCullingPlanes[i].Distance(kPoint) <= -0.001f)
+            if (akPlanes.m_akCullingPlanes[i].Distance(intPt) <= -0.001f)
                 return false;
         }
     }

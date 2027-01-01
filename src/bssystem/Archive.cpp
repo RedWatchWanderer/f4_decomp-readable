@@ -676,8 +676,8 @@ public:
 
 // src: PC_PDB_2019 0x141b5c9e0
 ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExtension) {
-    unsigned int uiLow = 0;
-    unsigned int uiHigh = 29;
+    unsigned int ilowerBound = 0;
+    unsigned int iupperBound = 29;
     if (*apExtension == '.') {
         ++apExtension;
     } else if (apExtension[1] == '.') {
@@ -688,13 +688,13 @@ ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExten
     unsigned int icurrent;
     int icompare;
     do {
-        ioffset = (uiHigh - uiLow) >> 1;
-        icurrent = ioffset + uiLow;
+        ioffset = (iupperBound - ilowerBound) >> 1;
+        icurrent = ioffset + ilowerBound;
         icompare = _stricmp(apExtension, ArchiveManager_ArchiveTypeExtensionsMap[icurrent].acExtension);
         if (icompare > 0) {
-            uiLow = icurrent;
+            ilowerBound = icurrent;
         } else if (icompare < 0) {
-            uiHigh = icurrent;
+            iupperBound = icurrent;
         } else {
             break;
         }
@@ -1077,8 +1077,8 @@ bool Archive::Archive_FindDirectory(BSHash* arDirectoryHash,size_t* aruiDirector
  bool bfound=false;
  size_t uitempLastDirectoryIndex=uiLastDirectoryIndex;
  if(uitempLastDirectoryIndex<uiDirectories){if(arDirectoryHash->Compare(GetHash(uitempLastDirectoryIndex))==0){*aruiDirectoryIndex=uitempLastDirectoryIndex;bfound=true;}}
- if(!bfound){uiLastFileIndex=-1;if(uiDirectories){size_t uilowerBound=0;size_t uiupperBound=uiDirectories;size_t uicurrent=0;size_t step=1;int icompare=0;
- while(step){step=(uiupperBound-uilowerBound)>>1;uicurrent=uilowerBound+step;icompare=arDirectoryHash->Compare(GetHash(uicurrent));if(icompare>0)uilowerBound=uicurrent;else if(icompare<0)uiupperBound=uicurrent;else break;}
+ if(!bfound){uiLastFileIndex=-1;if(uiDirectories){size_t uilowerBound=0;size_t uiupperBound=uiDirectories;size_t uicurrent=0;size_t uioffset=1;int icompare=0;
+ while(uioffset){uioffset=(uiupperBound-uilowerBound)>>1;uicurrent=uilowerBound+uioffset;icompare=arDirectoryHash->Compare(GetHash(uicurrent));if(icompare>0)uilowerBound=uicurrent;else if(icompare<0)uiupperBound=uicurrent;else break;}
  if(icompare==0){*aruiDirectoryIndex=uicurrent;uiLastDirectoryIndex=uicurrent;bfound=true;if(apFileName&&ArchiveManager_bCheckRuntimeCollisions&&(oFlags&1)){char pdirectoryName[260];_splitpath_s(apFileName,0,0,pdirectoryName,260,0,0,0,0);const char* pdirectoryString=Archive_GetDirectoryString(uicurrent);if(_stricmp(pdirectoryString,pdirectoryName))bfound=false;}}
  }}return bfound;
 }
@@ -2438,7 +2438,7 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
     if (auxPos == -1) {
         pos = pThis->uiTrueFilePos;
     }
-    int64_t targetPos = pos + pThis->iArchiveOffset;
+    int64_t uiarchivePos = pos + pThis->iArchiveOffset;
 
     Archive* pArchive2 = pThis->spArchive;
     int64_t archivePos = (int64_t)pArchive2->iAuxTrueFilePos;
@@ -2446,8 +2446,8 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
         archivePos = pArchive2->uiTrueFilePos;
     }
 
-    if (archivePos != targetPos) {
-        pArchive2->vtable->Seek(pArchive2, targetPos, 0);
+    if (archivePos != uiarchivePos) {
+        pArchive2->vtable->Seek(pArchive2, uiarchivePos, 0);
     }
 
     Archive* pArchive3 = pThis->spArchive;

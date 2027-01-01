@@ -254,17 +254,17 @@ struct FirstPersonStateRotationView {
 void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* arRotation)
 {
     if (state->p1stPersonCameraObj) {
-        float x;
-        float y;
+        float fheading;
+        float fpitch;
         float froll;
-        y = 0.0f;
+        fpitch = 0.0f;
         froll = 0.0f;
-        x = 0.0f;
-        NiMatrix3_ToEulerAnglesZXY(state->p1stPersonCameraObj->m_kWorld_m_Rotate, &x, &y, &froll);
-        x += state->fSittingRotation;
-        y += state->fSittingPitch;
+        fheading = 0.0f;
+        NiMatrix3_ToEulerAnglesZXY(state->p1stPersonCameraObj->m_kWorld_m_Rotate, &fheading, &fpitch, &froll);
+        fheading += state->fSittingRotation;
+        fpitch += state->fSittingPitch;
         CameraMatrix3 matrix;
-        NiMatrix3_FromEulerAnglesZXY(&matrix, x, y, froll);
+        NiMatrix3_FromEulerAnglesZXY(&matrix, fheading, fpitch, froll);
         NiQuaternion_FromRotation(arRotation, &matrix);
     } else {
         *arRotation = NiQuaternion_IDENTITY;

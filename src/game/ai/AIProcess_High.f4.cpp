@@ -7981,14 +7981,14 @@ bool AIProcess::ProcessWanderOneHour_High(Actor* apActor)
     if (pPack->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER)
         AddToProcedureIndexRunning(apActor, -1);
     NiPoint3 pointP = pPack->GetLocationCoord(apActor);
-    TESObjectCELL* cell = apActor->pParentCell;
-    if (!cell) {
+    TESObjectCELL* pCell = apActor->pParentCell;
+    if (!pCell) {
         TESDataHandler* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         TESWorldSpace* world = apActor->GetWorldspace();
-        cell = handler->GetCellFromWorldCoord(pointP.x, pointP.y, world, false);
+        pCell = handler->GetCellFromWorldCoord(pointP.x, pointP.y, world, false);
     }
     BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
-    closePointRequest.Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pointP, cell));
+    closePointRequest.Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pointP, pCell));
     closePointRequest.fMinDistance = 32.0f;
     closePointRequest.fMaxDistance = static_cast<float>(pPack->GetLocationRadius(apActor));
     BSTSingletonSDMBase_pinstanceS_Pathing->FindClosePoint(&closePointRequest, &pointP);

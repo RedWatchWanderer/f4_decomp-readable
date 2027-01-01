@@ -7488,12 +7488,12 @@ struct std_vector_char_bnet__impl_StdAllocator_char
 
 size_t std_vector_char_bnet__impl_StdAllocator_char::std_vector_char_bnet_impl_StdAllocator_char_Grow_to(size_t _Count) const
 {
-    size_t capacity = static_cast<size_t>(_Myend - _Myfirst);
-    const size_t extra = capacity / 2;
-    capacity = size_t(-1) - extra < capacity ? 0 : capacity + extra;
-    if (capacity < _Count)
-        capacity = _Count;
-    return capacity;
+    size_t _Capacity = static_cast<size_t>(_Myend - _Myfirst);
+    const size_t extra = _Capacity / 2;
+    _Capacity = size_t(-1) - extra < _Capacity ? 0 : _Capacity + extra;
+    if (_Capacity < _Count)
+        _Capacity = _Count;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Grow_to
 
@@ -7501,17 +7501,17 @@ size_t std_vector_char_bnet__impl_StdAllocator_char::std_vector_char_bnet_impl_S
 namespace ns_std_vector_Grow_to_FixedString_64 {
 size_t std_vector_Grow_to_FixedString_64(const uint8_t* const* vec, size_t _Count)
 {
-    size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 96);
+    size_t _Capacity = static_cast<size_t>((vec[2] - vec[0]) / 96);
     const size_t maxSize = 0x2aaaaaaaaaaaaaaULL;
-    if (maxSize - cap / 2 < cap) {
-        cap = 0;
+    if (maxSize - _Capacity / 2 < _Capacity) {
+        _Capacity = 0;
     } else {
-        cap += cap / 2;
+        _Capacity += _Capacity / 2;
     }
-    if (cap < _Count) {
-        cap = _Count;
+    if (_Capacity < _Count) {
+        _Capacity = _Count;
     }
-    return cap;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_Grow_to_FixedString_64
 
@@ -7525,16 +7525,16 @@ struct Buffer
 
 uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Grow_to(const Buffer* buffer, uint64_t value)
 {
-    uint64_t capacity = buffer->_Myend - buffer->_Myfirst;
-    uint64_t half = capacity >> 1;
+    uint64_t _Capacity = buffer->_Myend - buffer->_Myfirst;
+    uint64_t half = _Capacity >> 1;
     uint64_t limit = 0x3fffffffffffffffULL - half;
-    if (limit < capacity)
-        capacity = 0;
+    if (limit < _Capacity)
+        _Capacity = 0;
     else
-        capacity += half;
-    if (capacity < value)
-        capacity = value;
-    return capacity;
+        _Capacity += half;
+    if (_Capacity < value)
+        _Capacity = value;
+    return _Capacity;
 }
 
 // @f4 0x142598700  VC/vector:1495
@@ -7996,28 +7996,28 @@ inline FixedString64* Umove(FixedString64* first, FixedString64* last, FixedStri
 // the old block is destroyed and freed, and the vector is repointed at the new one.
 void std_vector_Reallocate_FixedString_64(std_vector* self, unsigned __int64 count)
 {
-    FixedString64* newBlock = (FixedString64*)bnet_impl_Memory_s_allocator(count * sizeof(FixedString64));
+    FixedString64* _Ptr = (FixedString64*)bnet_impl_Memory_s_allocator(count * sizeof(FixedString64));
     VectorAllocator allocator;
     try
     {
-        Umove(self->_Myfirst, self->_Mylast, newBlock, allocator);
+        Umove(self->_Myfirst, self->_Mylast, _Ptr, allocator);
     }
     catch (...)
     {
-        bnet_impl_detail_ToValue_ctor_helper(newBlock);
+        bnet_impl_detail_ToValue_ctor_helper(_Ptr);
         throw;
     }
 
-    __int64 liveCount = self->_Mylast - self->_Myfirst;
+    __int64 _Size = self->_Mylast - self->_Myfirst;
     if (self->_Myfirst != nullptr)
     {
         std_vector_Destroy_FixedString_64(self, self->_Myfirst, self->_Mylast);
         bnet_impl_detail_ToValue_ctor_helper(self->_Myfirst);
     }
     self->_Orphan_all();
-    self->_Myend = newBlock + count;
-    self->_Mylast = newBlock + liveCount;
-    self->_Myfirst = newBlock;
+    self->_Myend = _Ptr + count;
+    self->_Mylast = _Ptr + _Size;
+    self->_Myfirst = _Ptr;
 }
 }   // namespace ns_std_vector_Reallocate_FixedString_64
 
@@ -8058,22 +8058,22 @@ private:
 // src: PC_PDB_2019 0x142598c40
 void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate(size_t count)
 {
-    bnet::Platform* storage = static_cast<bnet::Platform*>(bnet_impl_Memory_s_allocator(count * sizeof(bnet::Platform)));
+    bnet::Platform* _Ptr = static_cast<bnet::Platform*>(bnet_impl_Memory_s_allocator(count * sizeof(bnet::Platform)));
     try {
         PlatformAllocator allocator;
-        std_Uninit_move_Platform(_Myfirst, _Mylast, storage, allocator, 0, NonscalarPointerIteratorTag());
+        std_Uninit_move_Platform(_Myfirst, _Mylast, _Ptr, allocator, 0, NonscalarPointerIteratorTag());
     } catch (...) {
-        bnet_impl_detail_ToValue_ctor_helper(storage);
+        bnet_impl_detail_ToValue_ctor_helper(_Ptr);
         throw;
     }
 
-    const size_t size = _Mylast - _Myfirst;
+    const size_t _Size = _Mylast - _Myfirst;
     if (_Myfirst)
         bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     _Orphan_all();
-    _Myend = storage + count;
-    _Mylast = storage + size;
-    _Myfirst = storage;
+    _Myend = _Ptr + count;
+    _Mylast = _Ptr + _Size;
+    _Myfirst = _Ptr;
 }
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate
 
@@ -9716,12 +9716,12 @@ void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else
@@ -9754,12 +9754,12 @@ void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else

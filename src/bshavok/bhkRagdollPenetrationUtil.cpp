@@ -1065,8 +1065,8 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
     if (!container)
         return;
 
-    int proceed = 1;
-    for (int i = 0; i < container->m_bodyIds_m_size && proceed == 1; ++i)
+    int eresult = 1;
+    for (int i = 0; i < container->m_bodyIds_m_size && eresult == 1; ++i)
     {
         uint32_t* element = &container->m_bodyIds_m_data[i];
         void* lookup = self->spSystemInstance->m_world;
@@ -1075,7 +1075,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
         {
             *arFunctor->bnonDynamicBody = bhkNPCollisionObject_IsBodyStaticOrKeyframed(pcolObj);
             bool value = *arFunctor->bnonDynamicBody;
-            proceed = value == 0;
+            eresult = value == 0;
         }
     }
 }
@@ -1123,11 +1123,11 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 {
     hknpRagdoll* pragdoll = spSystemInstance;
     if (pragdoll != 0) {
-        int result = 1;
+        int eresult = 1;
         int i = 0;
         if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
-                if (result != 1)
+                if (eresult != 1)
                     break;
                 bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
@@ -1140,7 +1140,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
                         ? pragdoll->m_boneToBodyMap.indexOf(bodyIdx)
                         : -1;
                     if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, iboneIdx, pcolObj);
+                        eresult = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
             } while (i < pragdoll->m_bodyIds.getSize());
@@ -1193,11 +1193,11 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 {
     hknpRagdoll* pragdoll = spSystemInstance;
     if (pragdoll != 0) {
-        int result = 1;
+        int eresult = 1;
         int i = 0;
         if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
-                if (result != 1)
+                if (eresult != 1)
                     break;
                 bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
@@ -1210,7 +1210,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
                         ? pragdoll->m_boneToBodyMap.indexOf(bodyIdx)
                         : -1;
                     if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, iboneIdx, pcolObj);
+                        eresult = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
             } while (i < pragdoll->m_bodyIds.getSize());
@@ -1246,26 +1246,26 @@ int bhkRagdollPenetrationUtil_lambda_831599da_operator_call(Context* context, No
 int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(visitor, pcolObj);
+            econtrol = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141db7600  Havok/common/base/container/array/hkArrayUtil.inl:66

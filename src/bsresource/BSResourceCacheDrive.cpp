@@ -1440,19 +1440,19 @@ uint32_t CacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPath, St
 {
     uint32_t uicount = uiNumPartitions;
     Location* ppart = pPartitions;
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     while (uicount)
     {
         --uicount;
-        if (result == 0)
+        if (eresult == 0)
             break;
         if (apPath)
-            result = ppart->DoCreateStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
+            eresult = ppart->DoCreateStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
         else
-            result = 2;
+            eresult = 2;
         ++ppart;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_DoCreateStream
 
@@ -1483,20 +1483,20 @@ uint32_t BatchedHandlerList::DoCreateAsyncStream(void* apPath, void* arspResult,
 {
     uint32_t uicount = uiNumPartitions;
     BatchedHandler* ppart = pPartitions;
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     while (uicount) {
         --uicount;
-        if (!result) {
+        if (!eresult) {
             break;
         }
         if (apPath) {
-            result = ppart->DoCreateAsyncStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
+            eresult = ppart->DoCreateAsyncStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
         } else {
-            result = 2;
+            eresult = 2;
         }
         ++ppart;
     }
-    return result;
+    return eresult;
 }
 
 // @f4 0x141b8a4a0  bsresource/BSResourceCacheDrive.cpp:873
@@ -1551,18 +1551,18 @@ int BSResource_CacheDrive_DoGetInfo_LocationTraverser(CacheDrive* self, void* ap
 {
     uint32_t uicount = self->uiNumPartitions;
     LooseFileLocation* ppart = self->pPartitions;
-    int keepGoing = 1;
+    int eresult = 1;
 
     if (uicount != 0) {
         do {
             --uicount;
-            if (keepGoing == 0)
+            if (eresult == 0)
                 break;
-            keepGoing = ((ElementVtbl*)ppart->vtable)->DoGetInfo(ppart, apPath, arResult, apTraverser);
+            eresult = ((ElementVtbl*)ppart->vtable)->DoGetInfo(ppart, apPath, arResult, apTraverser);
             ppart = (LooseFileLocation*)((char*)ppart + 0x20);
         } while (uicount != 0);
     }
-    return keepGoing;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_DoGetInfo_LocationTraverser
 
@@ -1604,23 +1604,23 @@ struct CacheDrive {
 
 int BSResource_CacheDrive_DoGetInfo_Location(CacheDrive* drive, void* apPath, void* arResult, CacheRecord** arpLocation)
 {
-    int allAccepted = 1;
+    int eresult = 1;
     uint32_t uicount = drive->uiNumPartitions;
     CacheRecord* ppart = drive->pPartitions;
 
     if (uicount != 0) {
         do {
             --uicount;
-            if (!allAccepted)
+            if (!eresult)
                 break;
-            allAccepted = ppart->vtable->DoGetInfo(ppart, apPath, arResult, 0);
-            if (!allAccepted)
+            eresult = ppart->vtable->DoGetInfo(ppart, apPath, arResult, 0);
+            if (!eresult)
                 *arpLocation = ppart;
             ++ppart;
         } while (uicount != 0);
     }
 
-    return allAccepted;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_DoGetInfo_Location
 
@@ -1652,13 +1652,13 @@ void BSResource_CacheDrive_DoDelete(CacheDrive* object, LooseFileLocation* apPat
 {
     uint32_t uicount = object->uiNumPartitions;
     LooseFileLocation* ppart = object->pPartitions;
-    int keepGoing = 1;
+    int eresult = 1;
     while (uicount != 0)
     {
         --uicount;
-        if (keepGoing == 0)
+        if (eresult == 0)
             break;
-        keepGoing = ppart->DoDelete(apPath);
+        eresult = ppart->DoDelete(apPath);
         ++ppart;
     }
 }
@@ -1704,24 +1704,24 @@ struct CacheDrive {
 int CacheDrive::CreateStreamInternal(void* apPath, void* arspResult, LooseFileLocation** arpLocation) {
     LooseFileLocation* ppart = pPartitions;
     unsigned int uicount = uiNumPartitions;
-    int result = 1;
+    int eresult = 1;
     if (uicount != 0) {
         do {
             --uicount;
-            if (result == 0)
+            if (eresult == 0)
                 break;
             if (apPath) {
                 void* pscratch;
-                result = ppart->DoCreateStream(apPath, arspResult, &pscratch, false, 0);
-                if (result == 0)
+                eresult = ppart->DoCreateStream(apPath, arspResult, &pscratch, false, 0);
+                if (eresult == 0)
                     *arpLocation = ppart;
             } else {
-                result = 2;
+                eresult = 2;
             }
             ++ppart;
         } while (uicount != 0);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_CreateStreamInternal
 

@@ -442,10 +442,10 @@ struct Actor_GetCombatStyle_Result {
 };
 
 void CombatAIFormulas_CalcFallbackChance(float apActor, float b, float c, float d) {
-    Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
+    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackChanceMax_uValue_str;
     float factor_unknown = fCombatFallbackChanceMin_uValue_str;
-    float val_from_rax = result->unk80;
+    float val_from_rax = pcombatStyle->unk80;
 
     CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
 }
@@ -517,10 +517,10 @@ struct Actor_GetCombatStyle_Result {
 };
 
 void CombatAIFormulas_CalcFallbackWaitTime(float apActor, float b, float c, float d) {
-    Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
+    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackWaitTimeMax_uValue_str;
     float factor_unknown = fCombatFallbackWaitTimeMin_uValue_str;
-    float val_from_rax = result->unk80;
+    float val_from_rax = pcombatStyle->unk80;
 
     CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
 }

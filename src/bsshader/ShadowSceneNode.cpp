@@ -3088,11 +3088,11 @@ struct QueuedObject
 // qsort comparison of the queued objects of ShadowSceneNode::UpdateQueuedObjectLightingStart: highest value first.
 int CompareLightLum(const void* left, const void* right)
 {
-    float leftPriority = static_cast<const QueuedObject*>(left)->priority;
+    float fp1 = static_cast<const QueuedObject*>(left)->priority;
     float fp2 = static_cast<const QueuedObject*>(right)->priority;
-    if (leftPriority > fp2)
+    if (fp1 > fp2)
         return -1;
-    return fp2 > leftPriority;
+    return fp2 > fp1;
 }
 
 // @f4 0x142814180  bsmain/BSQueuedResourceCollection.h:216

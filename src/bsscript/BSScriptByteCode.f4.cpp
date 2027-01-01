@@ -256,11 +256,11 @@ extern BSScript::ByteCode::Argument BSScript_ByteCode_Argument_NoneArgument;
 bool BSScript::ByteCode::Argument::ReadFromStorage(const Internal::ReadableStringTable& akStringTable, const BSStorage& akInput)
 {
     *this = BSScript_ByteCode_Argument_NoneArgument;
-    bool bResult;
+    bool bargValid;
     unsigned char ucType;
     if (akInput.ReadVal(ucType) == 0 && ucType < kTypeCount)
     {
-        bResult = true;
+        bargValid = true;
         switch (ucType)
         {
         case kNone:
@@ -268,53 +268,53 @@ bool BSScript::ByteCode::Argument::ReadFromStorage(const Internal::ReadableStrin
         case kIdentifier:
             {
                 BSFixedString svarName;
-                bResult = akStringTable.ReadString(akInput, svarName);
+                bargValid = akStringTable.ReadString(akInput, svarName);
                 *this = CreateStr(kIdentifier, svarName);
             }
             break;
         case kString:
             {
                 BSFixedString sstringVal;
-                bResult = akStringTable.ReadString(akInput, sstringVal);
+                bargValid = akStringTable.ReadString(akInput, sstringVal);
                 *this = CreateStr(kString, sstringVal);
             }
             break;
         case kStackSelf:
             {
                 BSFixedString svarName;
-                bResult = akStringTable.ReadString(akInput, svarName);
+                bargValid = akStringTable.ReadString(akInput, svarName);
                 *this = CreateStr(kStackSelf, svarName);
             }
             break;
         case kInt:
             {
                 int iVal = 0;
-                bResult = akInput.ReadVal(iVal) == 0;
+                bargValid = akInput.ReadVal(iVal) == 0;
                 *this = CreateIntLiteral(iVal);
             }
             break;
         case kFloat:
             {
                 float fVal = 0.0f;
-                bResult = akInput.ReadVal(fVal) == 0;
+                bargValid = akInput.ReadVal(fVal) == 0;
                 *this = CreateFloatLiteral(fVal);
             }
             break;
         case kBool:
             {
                 bool bVal = false;
-                bResult = akInput.ReadVal(bVal) == 0;
+                bargValid = akInput.ReadVal(bVal) == 0;
                 *this = CreateBoolLiteral(bVal);
             }
             break;
         default:
-            bResult = false;
+            bargValid = false;
             break;
         }
     }
     else
-        bResult = false;
-    return bResult;
+        bargValid = false;
+    return bargValid;
 }
 }   // namespace ns_BSScript_ByteCode_Argument_ReadFromStorage
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

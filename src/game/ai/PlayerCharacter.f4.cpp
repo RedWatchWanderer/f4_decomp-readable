@@ -11131,16 +11131,16 @@ void PerkUtilities::UpdateHighlightedObjects()
 
         for (RefArena::iterator it = highlightObjectArena.begin(), itEnd = highlightObjectArena.end(); it != itEnd; ++it)
         {
-            TESObjectREFR* pRef = *it;
-            if (PerkUtilities_HighlightedObjectMap.QContainsKey(pRef->GetHandle()))
+            TESObjectREFR* pref = *it;
+            if (PerkUtilities_HighlightedObjectMap.QContainsKey(pref->GetHandle()))
             {
-                previousHighlightedObjectMap.RemoveAt(pRef->GetHandle());
+                previousHighlightedObjectMap.RemoveAt(pref->GetHandle());
             }
             else
             {
-                VatsEffectTargetPtr spvatsTarget(new VatsEffectTarget(pRef->Get3D()));
+                VatsEffectTargetPtr spvatsTarget(new VatsEffectTarget(pref->Get3D()));
                 VatsEffectControl::AddTarget(spvatsTarget);
-                PerkUtilities_HighlightedObjectMap.SetAtImpl(pRef->GetHandle(), spvatsTarget);
+                PerkUtilities_HighlightedObjectMap.SetAtImpl(pref->GetHandle(), spvatsTarget);
             }
 
         }

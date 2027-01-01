@@ -10357,9 +10357,9 @@ void BSTSmallSharedArray_ForEach_BSTSmartPointer(const BSTSmallSharedArray* entr
     else
         plist = &entries->embedded;
 
-    uint32_t status = 1;
-    for (uint32_t uiindex = 0; uiindex < entries->uiSize && status == 1; ++uiindex)
-        status = BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(arFunctor, plist + uiindex);
+    uint32_t eresult = 1;
+    for (uint32_t uiindex = 0; uiindex < entries->uiSize && eresult == 1; ++uiindex)
+        eresult = BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(arFunctor, plist + uiindex);
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_FindBoundObjectOnParentFunctor
 
@@ -11119,13 +11119,13 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
     uint8_t* entry = pTable;
     if (entry != nullPtr)
     {
-        unsigned int remaining = uiSize;
-        if (remaining != 0)
+        unsigned int uisize = uiSize;
+        if (uisize != 0)
         {
             entry += 0x10;
             do
             {
-                --remaining;
+                --uisize;
                 if ((&((EntryView*)entry)->occupied)[0] != nullPtr)
                 {
                     BSTSmallSharedArray array;
@@ -11150,7 +11150,7 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
                         ReleaseScript(*(BoundScript**)entry);
                 }
                 entry += 0x20;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {

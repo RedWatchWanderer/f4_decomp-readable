@@ -615,26 +615,26 @@ bool ConditionTree::ProcessMultiBound(TreeContext* context)
 		unsigned int index = iFirstOp;
 		while (kFunctionOperators_pBuffer[index].op != 2 && kFunctionOperators_pBuffer[index].op != 3)
 		{
-			bool result;
+			bool bpass;
 			switch (kFunctionOperators_pBuffer[index].op)
 			{
 			case 7:
 				{
 					TreeOperand* operand = &kPlanes_pBuffer[kFunctionOperators_pBuffer[index + 1].op];
-					result = context->WithinFrustum(operand);
+					bpass = context->WithinFrustum(operand);
 				}
 				break;
 			case 8:
 				{
 					TreeOperand* operand = &kPlanes_pBuffer[kFunctionOperators_pBuffer[index + 1].op];
-					result = !context->CompletelyWithinFrustum(operand);
+					bpass = !context->CompletelyWithinFrustum(operand);
 				}
 				break;
 			default:
-				result = false;
+				bpass = false;
 				break;
 			}
-			if (result)
+			if (bpass)
 				index = kFunctionOperators_pBuffer[index].jp;
 			else
 				index = kFunctionOperators_pBuffer[index].jf;

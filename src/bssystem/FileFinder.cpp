@@ -341,15 +341,15 @@ void FileFinder::CombineFileNames(char* apBase, char* apAddition, char* apOutput
         pdirectory[ilength - 1] = 0;
     if (strncmp(apAddition, "..\\", 3) == 0) {
         do {
-            char* p = pdirectory;
+            char* pslash = pdirectory;
             for (size_t i = strlen(pdirectory) - 1; i != 0; i--) {
                 if (pdirectory[i] == '\\') {
-                    p = pdirectory + i;
+                    pslash = pdirectory + i;
                     break;
                 }
             }
-            if (p) {
-                *p = 0;
+            if (pslash) {
+                *pslash = 0;
                 apAddition += 3;
             } else {
                 pdirectory[0] = 0;

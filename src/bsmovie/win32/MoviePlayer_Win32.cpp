@@ -906,9 +906,9 @@ int Lock_RAD_3D_image_pow2(BINKTEXTURESET* rad_image, void* out_pixel_buffer, un
                 *out_buffer_pitch = textureAccess.MappedResource_RowPitch;
             }
             uint32_t idx = rad_image->texture_count;
-            uint32_t cols = (rad_image->remnant_width != 0 ? 1 : 0) + rad_image->textures_across;
-            uint32_t y = idx / cols;
-            uint32_t x = idx - y * cols;
+            uint32_t acc = (rad_image->remnant_width != 0 ? 1 : 0) + rad_image->textures_across;
+            uint32_t y = idx / acc;
+            uint32_t x = idx - y * acc;
             if (src_x) {
                 *src_x = x * rad_image->maximum_texture_size;
             }

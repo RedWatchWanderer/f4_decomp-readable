@@ -875,13 +875,13 @@ namespace BSPrecomputedVisibility
     {
         const NiFrustum& rViewFrustum = apCamera->m_kViewFrustum;
         const NiTransform& rWorld = apCamera->m_kWorld;
-        float fNear = rViewFrustum.m_fNear;
+        float fshiftednear = rViewFrustum.m_fNear;
         if (BSPrecomputedVisibility_bUseCameraBufferZone)
-            fNear += BSPrecomputedVisibility_fPreVisCameraBufferNear_uValue_str;
+            fshiftednear += BSPrecomputedVisibility_fPreVisCameraBufferNear_uValue_str;
         Umbra::Frustum frust = {
-            fNear * rViewFrustum.m_fLeft, fNear * rViewFrustum.m_fRight,
-            fNear * rViewFrustum.m_fTop, fNear * rViewFrustum.m_fBottom,
-            fNear, rViewFrustum.m_fFar, 0
+            fshiftednear * rViewFrustum.m_fLeft, fshiftednear * rViewFrustum.m_fRight,
+            fshiftednear * rViewFrustum.m_fTop, fshiftednear * rViewFrustum.m_fBottom,
+            fshiftednear, rViewFrustum.m_fFar, 0
         };
         const NiPoint4* pEntry = rWorld.m_Rotate.m_pEntry;
         const NiPoint3 entry0 = {pEntry[0].v.x, pEntry[0].v.y, pEntry[0].v.z};  // Q14: Preserve grouped rotation loads.
@@ -4343,9 +4343,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValu
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

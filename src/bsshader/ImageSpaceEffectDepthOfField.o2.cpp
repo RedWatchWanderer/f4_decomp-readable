@@ -226,7 +226,7 @@ void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage
 
 bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageSpaceEffectParam*) {
     ImageManager* manager = ImageSpaceManager_pInstance;
-    const float nearPlane = BSShaderManager_spCamera->nearPlane;
+    const float fnear = BSShaderManager_spCamera->nearPlane;
     const float ffar = BSShaderManager_spCamera->farPlane;
     float fstrength, fdepth, frange;
     uint32_t settings;
@@ -238,8 +238,8 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
         fdepth = manager->distance; frange = manager->range; fstrength = manager->strength;
         settings = static_cast<uint32_t>(manager->mode);
     }
-    const float ffar_near = ffar - nearPlane;
-    const float ffarnear = ffar * nearPlane;
+    const float ffar_near = ffar - fnear;
+    const float ffarnear = ffar * fnear;
     const uint32_t emode = settings & 3;
     const float fblurfront = emode > 1 ? 0.0f : 1.0f;
     const float fblurback = (emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_FRONT_BACK || emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_BACK) ? 1.0f : 0.0f;
@@ -249,7 +249,7 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     Buffer* pparam = effect->pEffectOn_m_pBase->masked ? effect->passes.entries[4] : effect->passes.entries[2];
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, fdepth - fmindistance, fmaxdistance - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fstrength, fblurfront, fblurback, fnosky);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, -100000000.0f, fnear, ffar_near, ffarnear);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     if (effect->pEffectOn_m_pBase->masked) {
         const Color uwfogcolor = {
@@ -259,14 +259,14 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
         ImageSpaceShaderParam_SetPixelConstant_2(pparam, 4, uwfogcolor.r, uwfogcolor.g, uwfogcolor.b, uwfogcolor.a);
         ImageSpaceShaderParam_SetPixelConstant_2(pparam, 5, BSWaterShader_kUnderwaterFogParams[0], BSWaterShader_kUnderwaterFogParams[1], BSWaterShader_kUnderwaterFogParams[2], 0);
     }
-    int32_t iheight, width;
-    ImageSpaceTexture_GetDimensions(effect->textures.entries[1], &width, &iheight);
-    const float pixelWidth = static_cast<float>(width);
+    int32_t iheight, iwidth;
+    ImageSpaceTexture_GetDimensions(effect->textures.entries[1], &iwidth, &iheight);
+    const float pixelWidth = static_cast<float>(iwidth);
     const float pixelHeight = static_cast<float>(iheight);
     pparam = effect->passes.entries[0];
     ImageSpaceShaderParam_SetBlurClearMode(pparam);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, 1.0f / pixelWidth, 1.0f / pixelHeight, 0, 0);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio), 2.0f / (iheight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (iwidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio), 2.0f / (iheight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     uint32_t uiradius = settings >> 3;
     if (!uiradius) uiradius = 3;
     ImageSpaceEffectBlur_fBlurRadius = static_cast<float>(uiradius);

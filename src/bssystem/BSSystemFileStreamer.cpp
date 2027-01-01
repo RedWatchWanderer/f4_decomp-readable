@@ -3374,9 +3374,9 @@ BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringU
 {
     BSFixedStringUintEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -5645,19 +5645,19 @@ void Streamer::RunPhysicalRead() {
     unsigned completedReads = 0;
     for (PhysicalRequest *entry = pPhysicalRequestQueue->Queued.pop(); entry;
          entry = pPhysicalRequestQueue->Queued.pop()) {
-      Entry *chunk = entry->pEntry;
+      Entry *pentry = entry->pEntry;
       void *stream = entry->uiOffset;
       ControlRequest *preadReq = entry->pReq;
       BSSystemFile *pfile = entry->pFile;
       entry->pEntry = 0;
       pPhysicalRequestQueue->Free.push(entry);
-      if (chunk) {
-        unsigned ec = BSSystemFile_DoReadAt(pfile, chunk->pBuffer, 0x10000, stream,
-                                        &chunk->uiTotalBytes);
+      if (pentry) {
+        unsigned ec = BSSystemFile_DoReadAt(pfile, pentry->pBuffer, 0x10000, stream,
+                                        &pentry->uiTotalBytes);
         pfile->uiFlags &= 0x80000000;
         pfile->uiFlags |= ec;
-        chunk->uiBusy = 0;
-        BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(pCompletedPhysicalQueue, chunk);
+        pentry->uiBusy = 0;
+        BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(pCompletedPhysicalQueue, pentry);
       } else {
         unsigned __int64 uiread = 0;
         unsigned ec = BSSystemFile_DoReadAt(pfile, preadReq->pDest, preadReq->uiSize,

@@ -626,7 +626,7 @@ struct VisitContext;
 int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject, VisitContext* visitor)
 {
     uint32_t i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject)
     {
         CollisionObject* pcolObj = apAVObject->m_spCollisionObject;
@@ -636,14 +636,14 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject
         if (pnode)
         {
             uint32_t icount = pnode->m_kChildren_m_usSize;
-            for (; i < icount && result != 1; ++i)
+            for (; i < icount && econtrol != 1; ++i)
             {
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0
 

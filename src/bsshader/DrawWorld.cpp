@@ -4457,21 +4457,21 @@ struct BSGeometry {
 
 int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (BSGeometry* pgeom = apAVObject->IsGeometry()) {
             pgeom->m_kWorld_m_Translate = pgeom->m_kWorld_m_Translate - NiTransform_PlayerAdjust;
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e46435fb
 

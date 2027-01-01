@@ -1307,11 +1307,11 @@ bool ObjectTypeInfo::HasStateFunction(const BSFixedString& asStateName, const BS
         if (sEmptyStateNameC_BSScriptObjectTypeInfo.pData == asStateName.pData) {
             bretVal = FindLinkedEmptyStateMemberFunction(asFunctionName.QString()) != 0;
         } else {
-            const NamedStateInfo* pLinkedState = FindLinkedState(asStateName.QString());
-            if (pLinkedState) {
+            const NamedStateInfo* pstate = FindLinkedState(asStateName.QString());
+            if (pstate) {
                 const char* pcFunctionName = asFunctionName.QString();
                 const FunctionPtr* functions;
-                const unsigned int count = pLinkedState->GetMemberFunctions(functions);
+                const unsigned int count = pstate->GetMemberFunctions(functions);
                 bretVal = BinarySearch(functions, count, pcFunctionName) != 0;
             }
         }
@@ -4934,9 +4934,9 @@ BSTScatterTableEntry_BSFixedString_unsigned_int* BSTScatterTableKernel::BSTScatt
 {
     BSTScatterTableEntry_BSFixedString_unsigned_int* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

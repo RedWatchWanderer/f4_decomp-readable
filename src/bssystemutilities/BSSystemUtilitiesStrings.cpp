@@ -117,12 +117,12 @@ void BSSystemUtilitiesStrings::SetString(int aeType, const char* apcString)
         slot = 0;
     }
     if (apcString) {
-        size_t size = strlen(apcString) + 1;
+        size_t isize = strlen(apcString) + 1;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        slot = static_cast<char*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false));
-        memset(slot, 0, size);
-        strcpy_s(slot, size, apcString);
+        slot = static_cast<char*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, isize, 0, false));
+        memset(slot, 0, isize);
+        strcpy_s(slot, isize, apcString);
     }
 }
 

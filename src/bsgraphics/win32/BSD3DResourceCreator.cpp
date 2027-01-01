@@ -4033,9 +4033,9 @@ struct DeferredRequestQueue {
 void target(const BSD3DResourceCreator_ResourceToEscalatePriority* apResourceToEscalate, DeferredRequestQueue* apDeferredRequestQueue) {
     BSD3DResourceCreator_Request* prequest = apDeferredRequestQueue->pdeferredRequestHead;
     BSD3DResourceCreator_Request* pdeferredRequestHead = prequest;
-    BSD3DResourceCreator_Request* prev = nullptr;
+    BSD3DResourceCreator_Request* ppreviousRequest = nullptr;
     BSD3DResourceCreator_Request* pnewDeferredRequestHead = nullptr;
-    BSD3DResourceCreator_Request* escTail = nullptr;
+    BSD3DResourceCreator_Request* pnewDeferredRequestTail = nullptr;
     while (prequest) {
         switch (apResourceToEscalate->ResourceId) {
         case 0:
@@ -4055,35 +4055,35 @@ void target(const BSD3DResourceCreator_ResourceToEscalatePriority* apResourceToE
             if (prequest == pdeferredRequestHead) {
                 pdeferredRequestHead = prequest->pNext;
             }
-            if (prev) {
-                prev->pNext = prequest->pNext;
+            if (ppreviousRequest) {
+                ppreviousRequest->pNext = prequest->pNext;
             }
-            if (escTail) {
-                escTail->pNext = prequest;
+            if (pnewDeferredRequestTail) {
+                pnewDeferredRequestTail->pNext = prequest;
             } else {
                 pnewDeferredRequestHead = prequest;
             }
-            escTail = prequest;
+            pnewDeferredRequestTail = prequest;
             prequest = prequest->pNext;
             continue;
         }
     next_node:
-        prev = prequest;
+        ppreviousRequest = prequest;
         prequest = prequest->pNext;
     }
     if (pnewDeferredRequestHead) {
-        escTail->pNext = pdeferredRequestHead;
+        pnewDeferredRequestTail->pNext = pdeferredRequestHead;
         apDeferredRequestQueue->pdeferredRequestHead = pnewDeferredRequestHead;
-        if (prev) {
-            while (prev->pNext) {
-                prev = prev->pNext;
+        if (ppreviousRequest) {
+            while (ppreviousRequest->pNext) {
+                ppreviousRequest = ppreviousRequest->pNext;
             }
-            apDeferredRequestQueue->ppdeferredRequestTail = &prev->pNext;
+            apDeferredRequestQueue->ppdeferredRequestTail = &ppreviousRequest->pNext;
         } else {
-            while (escTail->pNext) {
-                escTail = escTail->pNext;
+            while (pnewDeferredRequestTail->pNext) {
+                pnewDeferredRequestTail = pnewDeferredRequestTail->pNext;
             }
-            apDeferredRequestQueue->ppdeferredRequestTail = &escTail->pNext;
+            apDeferredRequestQueue->ppdeferredRequestTail = &pnewDeferredRequestTail->pNext;
         }
     }
 }

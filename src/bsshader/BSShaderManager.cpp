@@ -1887,23 +1887,23 @@ int DoAddToInstanceMap_operator_call(TraversalVisitor* visitor, TraversalNode* n
 int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoAddToInstanceMap_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoAddToInstanceMap_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap
 
@@ -3160,9 +3160,9 @@ UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* UInt64BSTArrayBSGeometryBSTA
 {
     UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

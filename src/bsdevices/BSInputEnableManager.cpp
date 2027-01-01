@@ -1226,9 +1226,9 @@ void BSInputEnableManager::BSInputEnableManager_UpdateCachedResults()
 {
 	combined.low = 0xFFFFFFFF;
 	combined.high = 0xFFFFFFFF;
-	for (uint32_t i = 0; i < kLayers_iSize; ++i) {
-		if (kLayerWrappers_pBuffer[i]->uiRefCount > 1) {
-			combined &= kLayers_pBuffer[i];
+	for (uint32_t uicurLayer = 0; uicurLayer < kLayers_iSize; ++uicurLayer) {
+		if (kLayerWrappers_pBuffer[uicurLayer]->uiRefCount > 1) {
+			combined &= kLayers_pBuffer[uicurLayer];
 		}
 	}
 }

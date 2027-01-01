@@ -2125,9 +2125,9 @@ BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* BSTScatterTableKernel::GetNew
 {
     BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2147,11 +2147,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSMultisound(HashTable* table, Hash
     HashEntry* presult = nullptr;
     if (table->freeCount != 0)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = &apTable[index];
@@ -2189,9 +2189,9 @@ BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* BSTScatterTableKernel::GetNew
 {
     BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2217,9 +2217,9 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_SndCallbackEntry(HashTable* table, 
     HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             HashEntry* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -2255,9 +2255,9 @@ UintBSTSmartPointerAnonymous_namespace_CategoryChangeCrossfadeBSTSmartPointerInt
 {
     UintBSTSmartPointerAnonymous_namespace_CategoryChangeCrossfadeBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2293,9 +2293,9 @@ UintBSTSmartPointerAnonymous_namespace_SyncedSeekInfoBSTSmartPointerIntrusiveRef
 {
     UintBSTSmartPointerAnonymous_namespace_SyncedSeekInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2331,9 +2331,9 @@ UintBSTSmartPointerAnonymous_namespace_VolumeFadeDescBSTSmartPointerIntrusiveRef
 {
     UintBSTSmartPointerAnonymous_namespace_VolumeFadeDescBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2369,9 +2369,9 @@ BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* BSTScatterTableKernel::G
 {
     BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2407,9 +2407,9 @@ BSISoundCategoryBSTSmartPointerAnonymous_namespace_CategoryFadeEntryBSTSmartPoin
 {
     BSISoundCategoryBSTSmartPointerAnonymous_namespace_CategoryFadeEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2445,9 +2445,9 @@ BSTScatterTableEntry_BSISoundOutputModel_ptr_float* BSTScatterTableKernel::GetNe
 {
     BSTScatterTableEntry_BSISoundOutputModel_ptr_float* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2483,9 +2483,9 @@ BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* BSTScatterTableKern
 {
     BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2511,9 +2511,9 @@ BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* BSTScatterTableKernel_GetNewEntry_
     BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -2544,9 +2544,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

@@ -1212,18 +1212,18 @@ struct RegisterObjectTask
 void RegisterObjectTask::BSMTAManager_RegisterObjectTask_Execute()
 {
     uint32_t* idSlot = &BSBatchRenderer_iGroupingAlphas;
-    uint32_t savedId = *idSlot;
+    uint32_t groupingAlphas = *idSlot;
     *idSlot = GroupingAlphas;
     void** contextSlot = &BSBatchRenderer_pCurrentAlphaGroup;
     void* palphaGroup = *contextSlot;
     *contextSlot = pCurrentAlphaGroup;
     uint8_t* flagSlot = &BSBatchRenderer_bAlphaGroupZPrePass;
-    uint8_t savedFlag = *flagSlot;
+    uint8_t alphaGroupZPrePass = *flagSlot;
     *flagSlot = AlphaGroupZPrePass;
     BSMTAManager_pAccumulator->RegisterObject(pGeometry);
-    *idSlot = savedId;
+    *idSlot = groupingAlphas;
     *contextSlot = palphaGroup;
-    *flagSlot = savedFlag;
+    *flagSlot = alphaGroupZPrePass;
 }
 }   // namespace ns_BSMTAManager_RegisterObjectTask_Execute
 

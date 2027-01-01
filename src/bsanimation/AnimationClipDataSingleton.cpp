@@ -7972,9 +7972,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -8010,9 +8010,9 @@ BSTScatterTableEntry_BSFixedString_BoundAnimationData_ptr* BSTScatterTableKernel
 {
     BSTScatterTableEntry_BSFixedString_BoundAnimationData_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -8048,9 +8048,9 @@ BSTScatterTableEntry_BSFixedString_LoadedGraphData_ptr* BSTScatterTableKernel::G
 {
     BSTScatterTableEntry_BSFixedString_LoadedGraphData_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -8086,9 +8086,9 @@ BSTScatterTableEntry_BSFixedString_ClipGeneratorData_ptr* BSTScatterTableKernel:
 {
     BSTScatterTableEntry_BSFixedString_ClipGeneratorData_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -8119,9 +8119,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -8157,9 +8157,9 @@ BSTScatterTableEntry_BSFixedString_BSFixedString* BSTScatterTableKernel::GetNewE
 {
     BSTScatterTableEntry_BSFixedString_BSFixedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

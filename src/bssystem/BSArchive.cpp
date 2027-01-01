@@ -2885,7 +2885,7 @@ extern "C" __declspec(dllimport) int __cdecl tolower(int);
 extern char HashFileExtensionStrings[6][10];
 void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* apExtension, BSHash& arHash)
 {
-    const unsigned char* p;
+    const unsigned char* cp;
     unsigned int icrc;
     unsigned int c;
     arHash.cFirst = (unsigned char)tolower(apString[0]);
@@ -2898,29 +2898,29 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
         arHash.cLast = 0;
         return;
     }
-    p = apString + 1;
-    if (p[0] && p[1])
+    cp = apString + 1;
+    if (cp[0] && cp[1])
     {
         unsigned int ilen = 3;
-        const unsigned char* cp2 = p + 2;
+        const unsigned char* cp2 = cp + 2;
         while (*cp2)
         {
-            c = tolower(*p);
+            c = tolower(*cp);
             icrc = c + (icrc << 6) + (icrc << 16) - icrc;
             ++ilen;
-            ++p;
+            ++cp;
             ++cp2;
         }
         arHash.cLength = (unsigned char)ilen;
         arHash.iCRC = icrc;
-        arHash.cLast2 = (unsigned char)tolower(p[0]);
-        arHash.cLast = (unsigned char)tolower(p[1]);
+        arHash.cLast2 = (unsigned char)tolower(cp[0]);
+        arHash.cLast = (unsigned char)tolower(cp[1]);
     }
     else
     {
-        if (p[0])
+        if (cp[0])
         {
-            arHash.cLast = (unsigned char)tolower(p[0]);
+            arHash.cLast = (unsigned char)tolower(cp[0]);
             arHash.cLength = 2;
         }
         else
@@ -2933,18 +2933,18 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
     if (apExtension)
     {
         char extA[16];
-        char* dest6 = extA;
-        p = apExtension;
+        char* cpe = extA;
+        cp = apExtension;
         icrc = 0;
-        while (*p)
+        while (*cp)
         {
-            c = tolower(*p);
-            *dest6 = (char)c;
-            ++dest6;
+            c = tolower(*cp);
+            *cpe = (char)c;
+            ++cpe;
             icrc = c + (icrc << 6) + (icrc << 16) - icrc;
-            ++p;
+            ++cp;
         }
-        *dest6 = 0;
+        *cpe = 0;
         arHash.iCRC += icrc;
         unsigned int code7 = *(unsigned int*)extA;
         for (unsigned int i = 0; i < 6; ++i)

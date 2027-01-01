@@ -1949,10 +1949,10 @@ public:
 void ImageSpaceManager::ShutdownEffects()
 {
     for (int i = 0; i < 232; ++i) {
-        ImageSpaceEffect* effect = effects[i];
-        if (effect != 0) {
-            effect->Shutdown();
-            delete effect;
+        ImageSpaceEffect* peffect = effects[i];
+        if (peffect != 0) {
+            peffect->Shutdown();
+            delete peffect;
             effects.SetAt(i, 0);
         }
     }

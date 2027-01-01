@@ -3295,15 +3295,15 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float afDuration) throw()
         hknpRagdoll* pragdoll = pragdollInterface->m_ragdoll;
         if (pragdoll)
         {
-            hknpBSWorld* pWorld = pragdoll->m_world;
-            if (pWorld)
+            hknpBSWorld* pphysicsWorld = pragdoll->m_world;
+            if (pphysicsWorld)
             {
-                hknpSafeEaseConstraintsAction* pAction =
-                    new hknpSafeEaseConstraintsAction(pWorld, pragdoll->m_constraintIds, pragdoll->m_constraintIds_m_size);
-                pAction->loosenConstraints(*pWorld);
-                pAction->restoreConstraints(*pWorld, afDuration);
-                hknpBSWorld_getActionManager(pWorld)->addAction(pAction);
-                pAction->removeReference();
+                hknpSafeEaseConstraintsAction* peaseConstraintAction =
+                    new hknpSafeEaseConstraintsAction(pphysicsWorld, pragdoll->m_constraintIds, pragdoll->m_constraintIds_m_size);
+                peaseConstraintAction->loosenConstraints(*pphysicsWorld);
+                peaseConstraintAction->restoreConstraints(*pphysicsWorld, afDuration);
+                hknpBSWorld_getActionManager(pphysicsWorld)->addAction(peaseConstraintAction);
+                peaseConstraintAction->removeReference();
             }
         }
     }
@@ -9826,23 +9826,23 @@ int BShkbUtils_RemoveControllersFunctor_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BShkbUtils_RemoveControllersFunctor_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BShkbUtils_RemoveControllersFunctor_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor
 
@@ -9969,26 +9969,26 @@ int BShkbAnimationGraph_lambda_e1b71fb1_operator_call(Context* context, Node* no
 int BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = BShkbAnimationGraph_lambda_e1b71fb1_operator_call(visitor, pcolObj);
+            econtrol = BShkbAnimationGraph_lambda_e1b71fb1_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1
 

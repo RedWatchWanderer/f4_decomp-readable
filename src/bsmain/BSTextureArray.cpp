@@ -3111,7 +3111,7 @@ struct BSBTreeFile_BPTree
 bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
-    uint32_t depth = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].node != root.node)
     {
         arCursor.PageA[0].node = root.node;
@@ -3120,29 +3120,29 @@ bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(BSBTreeFi
 
     do
     {
-        const uint32_t level = depth;
+        const uint32_t level = uidepth;
         ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSTextureArray_Info_2048_QPosForKey(branch, arKey);
-            ++depth;
+            ++uidepth;
             arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.PageA[depth].cached != child)
+            if (arCursor.PageA[uidepth].cached != child)
             {
-                arCursor.PageA[depth].node = child;
-                arCursor.PageA[depth].cached = child;
+                arCursor.PageA[uidepth].node = child;
+                arCursor.PageA[uidepth].cached = child;
             }
         }
         else
         {
             bresult = BSBTreeFile_PGFSEDL_Search_MasterTextureDB(node, arKey, &arCursor.uiPosA[level]);
-            ++depth;
+            ++uidepth;
         }
-    } while (depth < uiDepth);
+    } while (uidepth < uiDepth);
 
-    arCursor.uiDepth = depth;
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_MasterTextureDB
@@ -3196,7 +3196,7 @@ struct BSBTreeFile_BPTree
 bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_MasterTexture(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
-    uint32_t depth = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].node != root.node)
     {
         arCursor.PageA[0].node = root.node;
@@ -3205,29 +3205,29 @@ bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_MasterTexture(BSBTreeFile
 
     do
     {
-        const uint32_t level = depth;
+        const uint32_t level = uidepth;
         ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSResource_ID_2048_QPosForKey(branch, arKey);
-            ++depth;
+            ++uidepth;
             arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.PageA[depth].cached != child)
+            if (arCursor.PageA[uidepth].cached != child)
             {
-                arCursor.PageA[depth].node = child;
-                arCursor.PageA[depth].cached = child;
+                arCursor.PageA[uidepth].node = child;
+                arCursor.PageA[uidepth].cached = child;
             }
         }
         else
         {
             bresult = BSBTreeFile_PGFSEDL_Search_MasterTexture(node, arKey, &arCursor.uiPosA[level]);
-            ++depth;
+            ++uidepth;
         }
-    } while (depth < uiDepth);
+    } while (uidepth < uiDepth);
 
-    arCursor.uiDepth = depth;
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_MasterTexture
@@ -3334,7 +3334,7 @@ namespace BSBTreeFile {
     // src: PC_PDB_2019 0x141cea450
     bool MasterTextureTree::CursorInsertAt(Cursor& arCursor, const Entry& arEntry, Entry& arPrevious, bool abKeyFound)
     {
-        bool bResult = false;
+        bool bresult = false;
         if (arCursor.uiDepth == uiDepth) {
             unsigned int uicurr = arCursor.uiDepth - 1;
             PagePtr pleaf = arCursor.PageA[uicurr].pPage;
@@ -3342,12 +3342,12 @@ namespace BSBTreeFile {
             if (abKeyFound) {
                 arPrevious = pleaf.pLN->EntryA[uipos];
                 pleaf.pLN->EntryA[uipos] = arEntry;
-                bResult = true;
+                bresult = true;
             } else {
-                bResult = TryInsertAt(pleaf.pLN, arEntry, uipos);
-                if (!bResult) {
+                bresult = TryInsertAt(pleaf.pLN, arEntry, uipos);
+                if (!bresult) {
                     if (uicurr) {
-                        bResult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
+                        bresult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
                     } else {
                         unsigned __int64 uinewPage = 0;
                         void* pnewPage = 0;
@@ -3355,15 +3355,15 @@ namespace BSBTreeFile {
                             Key keysplit;
                             InsertSplit(static_cast<LeafNode*>(pnewPage), pleaf.pLN, arEntry, uipos, keysplit);
                             NewRoot(keysplit, uinewPage);
-                            bResult = true;
+                            bresult = true;
                         }
                     }
                 }
-                if (bResult)
+                if (bresult)
                     ++uiActive;
             }
         }
-        return bResult;
+        return bresult;
     }
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorInsertAt_MasterTextureDB
@@ -6569,12 +6569,12 @@ void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(void* self, uint32
         return;
 
     uint32_t size16 = count * 16;
-    uint32_t size8 = count * 8;
+    uint32_t uipageIndexMoveSize = count * 8;
 
     memmove_s((char*)self + (size_t)destIndex * 16, size16,
               (char*)self + (size_t)srcIndex * 16, size16);
-    memmove_s((char*)self + 0x548 + (size_t)destIndex * 8, size8,
-              (char*)self + 0x548 + (size_t)srcIndex * 8, size8);
+    memmove_s((char*)self + 0x548 + (size_t)destIndex * 8, uipageIndexMoveSize,
+              (char*)self + 0x548 + (size_t)srcIndex * 8, uipageIndexMoveSize);
 }
 
 // @f4 0x141ced180  bssystem/BSTBTreeFile.h:345
@@ -6604,9 +6604,9 @@ void BSBTreeFilePageBasicsID2048::InteriorNode::MoveRight(InteriorNode* apNode, 
 
     if (auiCount) {
         unsigned int keyBytes = auiCount * sizeof(BSResource::ID);
-        unsigned int pageBytes = auiCount * sizeof(uint64_t);
+        unsigned int uipageIndexMoveSize = auiCount * sizeof(uint64_t);
         memmove_s((uint8_t*)apNode + auiDest * sizeof(BSResource::ID), keyBytes, (uint8_t*)apNode + auiStart * sizeof(BSResource::ID), keyBytes);
-        memmove_s((uint8_t*)apNode + 1208 + auiDest * sizeof(uint64_t), pageBytes, (uint8_t*)apNode + 1208 + auiStart * sizeof(uint64_t), pageBytes);
+        memmove_s((uint8_t*)apNode + 1208 + auiDest * sizeof(uint64_t), uipageIndexMoveSize, (uint8_t*)apNode + 1208 + auiStart * sizeof(uint64_t), uipageIndexMoveSize);
     }
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_MoveRight
@@ -7338,11 +7338,11 @@ struct PageBasics
 template <>
 unsigned int PageBasics<BSResource::ID, 2048>::QPosForKey(const InteriorNode* apNode, const BSResource::ID& arKey)
 {
-    unsigned int uiLow = 0;
+    unsigned int uileft = 0;
     unsigned int uiright = Count(apNode);
-    while (uiLow < uiright)
+    while (uileft < uiright)
     {
-        unsigned int uiindex = (uiLow + uiright) >> 1;
+        unsigned int uiindex = (uileft + uiright) >> 1;
         const BSResource::ID& rKey = apNode->KeyA[uiindex];
         if (arKey == rKey)
         {
@@ -7352,7 +7352,7 @@ unsigned int PageBasics<BSResource::ID, 2048>::QPosForKey(const InteriorNode* ap
         if (arKey < rKey)
             uiright = uiindex;
         else
-            uiLow = uiindex + 1;
+            uileft = uiindex + 1;
     }
     return uiright;
 }
@@ -7422,11 +7422,11 @@ namespace BSBTreeFile
     template <>
     unsigned int PageBasics<BSTextureArray::Info, 2048>::QPosForKey(const InteriorNode* apNode, const BSTextureArray::Info& arKey)
     {
-        unsigned int uiLow = 0;
+        unsigned int uileft = 0;
         unsigned int uiright = reinterpret_cast<const InteriorPage*>(apNode)->keyCount;
-        while (uiLow < uiright)
+        while (uileft < uiright)
         {
-            unsigned int uiindex = (uiLow + uiright) >> 1;
+            unsigned int uiindex = (uileft + uiright) >> 1;
             if (arKey == apNode->KeyA[uiindex])
             {
                 uiright = uiindex;
@@ -7435,7 +7435,7 @@ namespace BSBTreeFile
             if (arKey < apNode->KeyA[uiindex])
                 uiright = uiindex;
             else
-                uiLow = uiindex + 1;
+                uileft = uiindex + 1;
         }
         return uiright;
     }
@@ -7795,13 +7795,13 @@ struct SortedMap
 bool SortedMap::BSBTreeFile_PGFSEDL_Search_MasterTextureDB(const Info& arKey, uint32_t* aruiPos)
 {
     uint32_t uiactive = count;
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright)
+    while (uileft < uiright)
     {
-        uint32_t uiindex = (low + uiright) >> 1;
+        uint32_t uiindex = (uileft + uiright) >> 1;
         if (arKey > entries[uiindex].key)
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         else
             uiright = uiindex;
     }
@@ -8124,14 +8124,14 @@ namespace BSBTreeFile {
 template <>
 bool PGFSEDL<BSTextureArray::MasterTexture::IDToVirtualEntry, BSResource::ID, 2048>::Search(const LeafNode* apNode, const BSResource::ID& arKey, uint32_t& aruiPos) {
     uint32_t uiactive = GetLeafCount(apNode);
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright) {
-        uint32_t uiindex = (low + uiright) >> 1;
+    while (uileft < uiright) {
+        uint32_t uiindex = (uileft + uiright) >> 1;
         if (!(arKey > apNode->EntryA[uiindex].GetKey())) {
             uiright = uiindex;
         } else {
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         }
     }
     aruiPos = uiright;

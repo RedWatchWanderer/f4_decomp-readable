@@ -1006,11 +1006,11 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 	unsigned int n = childCount - 1;
 	for (;;)
 	{
-		NiAVObject* child = apNode->m_kChildren.m_pBase[n];
-		if (child != 0)
+		NiAVObject* pobj = apNode->m_kChildren.m_pBase[n];
+		if (pobj != 0)
 		{
-			NiNode* pnode = child->IsNode_2();
-			BSGeometry* pgeom = child->IsGeometry();
+			NiNode* pnode = pobj->IsNode_2();
+			BSGeometry* pgeom = pobj->IsGeometry();
 			if (pnode != 0 && pgeom == 0)
 			{
 				if (pnode->m_kChildren.m_usSize > 0)
@@ -1097,7 +1097,7 @@ public:
 // src: PC_PDB_2019 0x1427cd300
 BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse(NiNode* apNode)
 {
-    BSLightingShaderProperty* pResult = 0;
+    BSLightingShaderProperty* pretprop = 0;
     if (apNode->GetChildCount() == 0)
     {
         return 0;
@@ -1106,9 +1106,9 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
     unsigned int icount = apNode->GetChildCount();
     for (unsigned int iindex = 0; iindex < icount; ++iindex)
     {
-        if (pResult)
+        if (pretprop)
         {
-            return pResult;
+            return pretprop;
         }
 
         NiAVObject* pobj = apNode->GetAt(iindex);
@@ -1116,20 +1116,20 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
         {
             if (pobj->IsNode())
             {
-                pResult = FindPerPixelLighting_Recurse(static_cast<NiNode*>(pobj));
+                pretprop = FindPerPixelLighting_Recurse(static_cast<NiNode*>(pobj));
             }
             else if (pobj->IsGeometry())
             {
-                BSShaderProperty* pProperty = static_cast<BSGeometry*>(pobj)->QShaderProperty();
-                if (pProperty && pProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+                BSShaderProperty* pproperty = static_cast<BSGeometry*>(pobj)->QShaderProperty();
+                if (pproperty && pproperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
                 {
-                    return static_cast<BSLightingShaderProperty*>(pProperty);
+                    return static_cast<BSLightingShaderProperty*>(pproperty);
                 }
             }
         }
     }
 
-    return pResult;
+    return pretprop;
 }
 }   // namespace ns_BSLightingShaderProperty_FindPerPixelLighting_Recurse
 
@@ -1690,9 +1690,9 @@ void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint
 // Returns the checksum of the 0x50-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* aData, uint32_t aInitialValue, void* unused)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aData, 0x50, aInitialValue);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(&uiCRC, aData, 0x50, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1427cfed0  bscore/BSTArray.inl:43

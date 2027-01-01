@@ -7699,7 +7699,7 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
         unsigned short uFadeTime = 0;
         float fvolumePercent = 1.0f;
         const char* p = arPayload.QString();
-        const char* pTok = arPayload.QString();
+        const char* pcurParam = arPayload.QString();
         iField = 0;
         char ptmpBuf[260];
 
@@ -7709,11 +7709,11 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
 
             char curr = *p++;
             if ((curr & 0xDF) == 0) {
-                unsigned int uiLen = (unsigned int)(p - pTok);
-                if (uiLen > 0x103)
-                    uiLen = 0x103;
-                strncpy_s(ptmpBuf, (size_t)uiLen + 1, pTok, uiLen);
-                ptmpBuf[uiLen] = 0;
+                unsigned int uilen = (unsigned int)(p - pcurParam);
+                if (uilen > 0x103)
+                    uilen = 0x103;
+                strncpy_s(ptmpBuf, (size_t)uilen + 1, pcurParam, uilen);
+                ptmpBuf[uilen] = 0;
                 if (iField == 0) {
                     fvolumePercent = (float)atof(ptmpBuf);
                     iField = 1;
@@ -7721,7 +7721,7 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
                     bfoundParams = true;
                     uFadeTime = (unsigned short)atoi(ptmpBuf);
                 }
-                pTok = p;
+                pcurParam = p;
             }
         } while (!bfoundParams);
 

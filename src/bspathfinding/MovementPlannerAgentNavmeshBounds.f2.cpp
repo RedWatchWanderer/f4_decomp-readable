@@ -83,15 +83,15 @@ struct PathBoundary {
 bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoint &origin,
                                  const PathPoint &direction, const void *,
                                  float offset, float reach) {
-  bool clear = true;
+  bool bres = true;
   if (reach > 0.0f && outlineCount) {
-    for (unsigned i = 0; i < outlineCount && clear; ++i) {
+    for (unsigned i = 0; i < outlineCount && bres; ++i) {
       at(i).VelocityObstacle_ObstaclePolygon_Invariant();
       PathProjection hit;
       PathPoint end = origin + direction;
       at(i).VelocityObstacle_Polygon_CheckRay_bool(origin, end, true, hit);
-      clear = hit.fRetFirstIntersection > reach;
-      if (!clear) {
+      bres = hit.fRetFirstIntersection > reach;
+      if (!bres) {
         const PathPoint &a = at(i).points()[hit.uiRetFirstIntersectionEdge];
         const PathPoint &b = at(i).points()[hit.uiRetFirstIntersectionEdge + 1];
         PathPoint closest = origin;
@@ -103,14 +103,14 @@ bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoi
           float side = hit.fRetFirstIntersection > 0.0f || hit.fRetFirstIntersection == -FLT_MAX
                            ? offset
                            : -offset;
-          clear = MovementPlannerAgentNavmeshBounds_CheckPathAgainstPolygon(origin, side, at(i));
+          bres = MovementPlannerAgentNavmeshBounds_CheckPathAgainstPolygon(origin, side, at(i));
         } else {
-          clear = true;
+          bres = true;
         }
       }
     }
   }
-  return clear;
+  return bres;
 }
 
 // @f4 0x14254a4b0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:432

@@ -15390,12 +15390,12 @@ extern SettingT<GameSettingCollection> fBribeScale;
 unsigned int Actor::CalculateBribeAmount() {
     const ActorValueInfo& morality = *BSTSingletonImplicit<ActorValue>::QInstance().morality;
     const float moralityMult = fBribeMoralityMult.uValue.f;
-    const float moralityMultiplier = GetActorValue(morality) * moralityMult + 1.0f;
+    const float fmorality = GetActorValue(morality) * moralityMult + 1.0f;
     const unsigned short playerLevel = static_cast<TESActorBase*>(pPlayer->objectReference)->GetLevel();
     const float npcLevelMult = fBribeNPCLevelMult.uValue.f;
     const unsigned short npcLevel = static_cast<TESActorBase*>(objectReference)->GetLevel();
     const float level = npcLevel * npcLevelMult + playerLevel;
-    float famount = powf(level, fBribeCostCurve.uValue.f) * (fBribeScale.uValue.f * moralityMultiplier);
+    float famount = powf(level, fBribeCostCurve.uValue.f) * (fBribeScale.uValue.f * fmorality);
     BGSObjectInstance instance(this, 0);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModBribeAmount, pPlayer, &instance, &famount);
     return static_cast<unsigned int>(famount);

@@ -6358,7 +6358,7 @@ struct BSBTreeFile_BPTree
 bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
-    uint32_t depth = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].node != root.node)
     {
         arCursor.PageA[0].node = root.node;
@@ -6367,29 +6367,29 @@ bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTr
 
     do
     {
-        const uint32_t level = depth;
+        const uint32_t level = uidepth;
         ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey(branch, arKey);
-            ++depth;
+            ++uidepth;
             arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.PageA[depth].cached != child)
+            if (arCursor.PageA[uidepth].cached != child)
             {
-                arCursor.PageA[depth].node = child;
-                arCursor.PageA[depth].cached = child;
+                arCursor.PageA[uidepth].node = child;
+                arCursor.PageA[uidepth].cached = child;
             }
         }
         else
         {
             bresult = BSBTreeFile_PGFSEDL_Search_Archive2(node, arKey, &arCursor.uiPosA[level]);
-            ++depth;
+            ++uidepth;
         }
-    } while (depth < uiDepth);
+    } while (uidepth < uiDepth);
 
-    arCursor.uiDepth = depth;
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2
@@ -8219,10 +8219,10 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft(Vec3* apNode, uint32_t a
     if (auiCount == 0)
         return;
     uint32_t bytes12 = auiCount * sizeof(Vec3);
-    uint32_t bytes8 = auiCount * sizeof(uint64_t);
+    uint32_t uipageIndexMoveSize = auiCount * sizeof(uint64_t);
     memmove_s(apNode + auiDest, bytes12, apNode + auiStart, bytes12);
     uint64_t* second = (uint64_t*)apNode;
-    memmove_s(second + ((uint64_t)auiDest + 0x133), bytes8, second + ((uint64_t)auiStart + 0x133), bytes8);
+    memmove_s(second + ((uint64_t)auiDest + 0x133), uipageIndexMoveSize, second + ((uint64_t)auiStart + 0x133), uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft
 
@@ -8263,10 +8263,10 @@ void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveRight(InteriorNode* apNo
     unsigned int start = auiStart;
     unsigned int dest = auiDest;
     unsigned int keyBytes = auiCount * sizeof(BSResource::ID);
-    unsigned int indexBytes = auiCount * sizeof(uint64_t);
+    unsigned int uipageIndexMoveSize = auiCount * sizeof(uint64_t);
 
     ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->KeyA + dest, keyBytes, apNode->KeyA + start, keyBytes);
-    ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)((uint8_t*)apNode + 2456 + dest * sizeof(uint64_t), indexBytes, (uint8_t*)apNode + 2456 + start * sizeof(uint64_t), indexBytes);
+    ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)((uint8_t*)apNode + 2456 + dest * sizeof(uint64_t), uipageIndexMoveSize, (uint8_t*)apNode + 2456 + start * sizeof(uint64_t), uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight
 
@@ -8858,11 +8858,11 @@ namespace BSBTreeFile
     unsigned int PageBasics<Key, PAGE_SIZE>::QPosForKey(const InteriorNode* apNode, const Key& arKey)
     {
         const InteriorPage* pPage = (const InteriorPage*)apNode;
-        unsigned int uiLow = 0;
+        unsigned int uileft = 0;
         unsigned int uiright = pPage->uiCount;
-        while (uiLow < uiright)
+        while (uileft < uiright)
         {
-            unsigned int uiindex = (uiLow + uiright) >> 1;
+            unsigned int uiindex = (uileft + uiright) >> 1;
             const Key& rKey = apNode->KeyA[uiindex];
             if (arKey == rKey)
             {
@@ -8872,7 +8872,7 @@ namespace BSBTreeFile
             if (arKey < rKey)
                 uiright = uiindex;
             else
-                uiLow = uiindex + 1;
+                uileft = uiindex + 1;
         }
         return uiright;
     }
@@ -9134,14 +9134,14 @@ struct KeyedTable {
 // Binary-searches the table; stores the insertion index and returns whether key exists.
 bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* aruiPos) {
     uint32_t uiactive = count & 0x7fffffff;
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright) {
-        uint32_t uiindex = (uiright + low) >> 1;
+    while (uileft < uiright) {
+        uint32_t uiindex = (uiright + uileft) >> 1;
         if (!KeyGreater(arKey, entries[uiindex].NameID)) {
             uiright = uiindex;
         } else {
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         }
     }
     *aruiPos = uiright;

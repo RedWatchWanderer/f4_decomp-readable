@@ -3683,20 +3683,20 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* apW
                                                           bool abPenetrating, bool abStairsMaterialOnly,
                                                           unsigned int auiShapeKey)
 {
-    bool result;
+    bool bconsideredPenetrating;
     if (!abPenetrating && abStairsMaterialOnly)
     {
-        result = true;
+        bconsideredPenetrating = true;
     }
     else
     {
-        result = abPenetrating;
-        if (result && apShape && apWorld)
+        bconsideredPenetrating = abPenetrating;
+        if (bconsideredPenetrating && apShape && apWorld)
         {
-            result = !bhkUtilFunctions::GetMaterialIsStairs(bhkUtilFunctions::GetMaterialForShape(apShape, auiShapeKey));
+            bconsideredPenetrating = !bhkUtilFunctions::GetMaterialIsStairs(bhkUtilFunctions::GetMaterialForShape(apShape, auiShapeKey));
         }
     }
-    return result;
+    return bconsideredPenetrating;
 }
 }   // namespace ns_bhkCharacterController_IsShapeConsideredPenetrating
 
@@ -5493,26 +5493,26 @@ int FindCharacterWorldObjFunctor_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = FindCharacterWorldObjFunctor_operator_call(visitor, pcolObj);
+            econtrol = FindCharacterWorldObjFunctor_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor
 
@@ -8331,9 +8331,9 @@ template <>
 ImpactTraits::EntryType* BSTScatterTableKernel<ImpactTraits>::GetNewEntry(EntryType* apTable) {
     EntryType* presult = 0;
     if (uiFree != 0) {
-        const uint32_t uiMask = uiSize - 1;
+        const uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & uiMask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             EntryType* pentry = &apTable[uiLastFree];
             if (!pentry->pNext)
                 presult = pentry;

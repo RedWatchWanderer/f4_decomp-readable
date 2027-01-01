@@ -2139,7 +2139,7 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
 
     DeviceInfo testDetails;
     char clocalBufA[0x400];
-    int selected = -1;
+    int uiselectedDevice = -1;
     uint32_t uidevices = 0;
     pXAudio2->GetDeviceCount(&uidevices);
 
@@ -2151,8 +2151,8 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
 
         pXAudio2->GetDeviceDetails(ui, &testDetails);
 
-        if (selected == -1 && (testDetails.data.flagBits & 8))
-            selected = (int)ui;
+        if (uiselectedDevice == -1 && (testDetails.data.flagBits & 8))
+            uiselectedDevice = (int)ui;
 
         FormatTextBuffer(clocalBufA, 0x400, "Index %u: Name: %ls, Channels: %hu, ChannelMask: 0x%X, SampleRate: %u, BitRate: %hu, Role: 0x%X\n", ui, testDetails.data.DisplayName,
                          testDetails.data.OutputFormat_Format_nChannels, testDetails.data.OutputFormat_dwChannelMask, testDetails.data.OutputFormat_Format_nSamplesPerSec,
@@ -2160,10 +2160,10 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
     }
 
-    if (selected == -1)
-        selected = 0;
+    if (uiselectedDevice == -1)
+        uiselectedDevice = 0;
 
-    FormatTextBuffer(clocalBufA, 0x400, "Selected device: %u", selected);
+    FormatTextBuffer(clocalBufA, 0x400, "Selected device: %u", uiselectedDevice);
     BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
 }
 }   // namespace ns_BSXAudio2Graph_GetDeviceInfo
@@ -2192,9 +2192,9 @@ BSFixedStringIBSTCreatorBSAudioEntry* BSFixedStringIBSTCreatorBSAudioEntryKernel
 {
     BSFixedStringIBSTCreatorBSAudioEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

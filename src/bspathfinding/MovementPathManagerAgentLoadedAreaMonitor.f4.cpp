@@ -168,11 +168,11 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(const Movement
     spPath->GetPrevAndNextNodeIndex(fparameter, iprevNodeIndex, inextNodeIndex);
     enum LoadState { kInside, kBoundary, kOutside };
     LoadState state = kOutside;
-    int first = spPath->iFirstLoadedVirtualNodeIndex, last = spPath->iLastLoadedVirtualNodeIndex;
-    if (first != -1 && last != -1 && iprevNodeIndex >= first) {
-      if (inextNodeIndex < last)
+    int first = spPath->iFirstLoadedVirtualNodeIndex, ilastLoadedNodeIndex = spPath->iLastLoadedVirtualNodeIndex;
+    if (first != -1 && ilastLoadedNodeIndex != -1 && iprevNodeIndex >= first) {
+      if (inextNodeIndex < ilastLoadedNodeIndex)
         state = kInside;
-      else if (inextNodeIndex <= last + 1)
+      else if (inextNodeIndex <= ilastLoadedNodeIndex + 1)
         state = kBoundary;
     }
     const BSTSmartPointer<BSPathingCell> &prev = spPath->GetVirtualNode(iprevNodeIndex).Location.GetCell();

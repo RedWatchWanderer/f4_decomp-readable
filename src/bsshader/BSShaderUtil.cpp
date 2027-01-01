@@ -3794,23 +3794,23 @@ int DoEnableWeaponBlood_operator_call(TraversalVisitor* visitor, TraversalNode* 
 int BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoEnableWeaponBlood_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoEnableWeaponBlood_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood
 
@@ -3861,7 +3861,7 @@ struct DoSetAlphaTestRef {
 
 int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* apAVObject, DoSetAlphaTestRef* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* leaf = apAVObject->IsGeometry()) {
             if (Flags* flags = leaf->flags) {
@@ -3876,14 +3876,14 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* apAVObject
         if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef
 
@@ -4608,7 +4608,7 @@ struct RetrieveShadowFlagFunctor {
 // src: PC_PDB_2019 0x142823d90
 int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* apAVObject, RetrieveShadowFlagFunctor* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
 
     if (apAVObject) {
         if (Geometry* pgeom = apAVObject->IsGeometry()) {
@@ -4622,15 +4622,15 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
             uint32_t icount = pnode->m_kChildren_m_usSize;
             uint32_t i = 0;
             for (; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(child, visitor);
             }
         }
     }
 
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor
 

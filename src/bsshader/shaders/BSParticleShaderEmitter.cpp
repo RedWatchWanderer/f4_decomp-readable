@@ -629,10 +629,10 @@ bool BSParticleShaderCollisionEmitter::Generate(bool abWorldSpace, NiPoint3 &arO
 
         if (pbone->m_kChildren.m_usESize > 0u && pbone->m_pkParent) {
             const NiNode *pbone2 = pbone->m_pkParent;
-            const float nodeWeight = BSRandom::Float0To1();
-            const float parentWeight = 1.0f - nodeWeight;
+            const float fblend = BSRandom::Float0To1();
+            const float parentWeight = 1.0f - fblend;
             const NiPoint3 weightedParent = pbone2->m_kWorld.m_Translate * parentWeight;
-            const NiPoint3 weightedNode = pbone->m_kWorld.m_Translate * nodeWeight;
+            const NiPoint3 weightedNode = pbone->m_kWorld.m_Translate * fblend;
             arOutPosition = NiPoint3(weightedNode.x + weightedParent.x, weightedParent.y + weightedNode.y,
                                      weightedNode.z + weightedParent.z);
 

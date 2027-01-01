@@ -721,28 +721,28 @@ private:
 bool BSTaskJobber::AddTaskJob(Task* apTask)
 {
 	unsigned int uiJobList = uiWhichJoblistAdding;
-	unsigned int uiAdded = uiAddedCount[uiJobList];
-	if (uiAdded < uiMaxJobs)
+	unsigned int uicount = uiAddedCount[uiJobList];
+	if (uicount < uiMaxJobs)
 	{
 		BSJobs_JobList_AddJob(pJobListA[uiJobList], JobFn, apTask, 0);
-		uiAddedCount[uiWhichJoblistAdding] = uiAdded + 1;
+		uiAddedCount[uiWhichJoblistAdding] = uicount + 1;
 		apTask->pOwner = this;
 		apTask->pNext = 0;
 		if (bSharedSlots)
 		{
-			pJobListAddingHeads[uiAdded] = apTask;
-			ppJobListAddingTails[uiAdded] = &apTask->pNext;
+			pJobListAddingHeads[uicount] = apTask;
+			ppJobListAddingTails[uicount] = &apTask->pNext;
 		}
 		return true;
 	}
 
 	if (bSharedSlots)
 	{
-		unsigned int uipos = (uiMaxJobs - 1) & uiAdded;
+		unsigned int uipos = (uiMaxJobs - 1) & uicount;
 		Task** ppTail = ppJobListAddingTails[uipos];
 		*ppTail = apTask;
 		ppJobListAddingTails[uipos] = &apTask->pNext;
-		uiAddedCount[uiWhichJoblistAdding] = uiAdded + 1;
+		uiAddedCount[uiWhichJoblistAdding] = uicount + 1;
 		apTask->pNext = 0;
 		apTask->pOwner = this;
 		return true;

@@ -119,8 +119,8 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     }
     float fVignetteStrength = pstate->fVignetteStrength;
     bool bvignette = fVignetteStrength > 0.0f;
-    unsigned uiType = uiMode & 3;
-    if (uiType == 3 && !bvignette)
+    unsigned emode = uiMode & 3;
+    if (emode == 3 && !bvignette)
         return;
 
     float screenWidth = static_cast<float>(BSGraphics_gState_uiBackBufferWidth);
@@ -147,18 +147,18 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     float fHalfRange = fdofRange * 0.05f;
     float focalNear = fDistance - fHalfRange;
     float fFarEdge = fHalfRange + fDistance;
-    if (uiType == 1)
+    if (emode == 1)
         fFarEdge = farPlane;
-    else if (uiType == 2)
+    else if (emode == 2)
         focalNear = 0.0f;
     float vignetteInnerRadius = pstate->fVignetteRadius * 0.01f;
-    unsigned uiSamples = uiMode >> 3;
-    if (uiSamples == 0)
-        uiSamples = 3;
+    unsigned uiradius = uiMode >> 3;
+    if (uiradius == 0)
+        uiradius = 3;
     float cocPerPixelX = 1.0f / width;
     float fPixelY = 1.0f / height;
     fPixelY *= 0.81915206f;
-    float maxBlur = static_cast<float>(uiSamples);
+    float maxBlur = static_cast<float>(uiradius);
     float A = nearPlane * 2.0f * farPlane;
     float B = farPlane + nearPlane;
     float C = farPlane - nearPlane;

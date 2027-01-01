@@ -4479,21 +4479,21 @@ int BSShaderData_LoadAndApplyMaterialData(Leaf* leaf);
 
 int TraverseScenegraphGeometries(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             BSShaderData_LoadAndApplyMaterialData(pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = TraverseScenegraphGeometries(child, visitor);
+                econtrol = TraverseScenegraphGeometries(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_7c49c534
 

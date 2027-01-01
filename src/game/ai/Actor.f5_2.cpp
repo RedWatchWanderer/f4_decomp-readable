@@ -578,10 +578,10 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
                     : GetMoreFlag(self, 16)                          ? (Actor*)GetCommandingActor(self)
                                                                      : 0;
     AIProcess* playerProcess = pPlayer->pCurrentProcess;
-    bool bEndAlarm = AIProcess_GetEndAlarm(playerProcess);
+    bool bplayerendalarm = AIProcess_GetEndAlarm(playerProcess);
     if (pOwner)
     {
-        if (!(apActor == pPlayer && !bEndAlarm &&
+        if (!(apActor == pPlayer && !bplayerendalarm &&
               ((GetActorFlag(self, 26) &&
                 (GetMoreFlag(self, 11) || (Actor_IsAngryWithPlayer(self) && aggression > 0))) ||
                (GetMoreFlag(self, 16) && GetMoreFlag(self, 11)))))
@@ -605,23 +605,23 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
     bool bAttack = false;
     if (!ActorUtils_ShouldFrenziedAttack(*self, *apActor, bAttack))
     {
-        ActorKnowledge* pKnowledge = InProcess(apActor, 0) ? CreateKnowledge(self, apActor) : 0;
-        if (acAttacked == -1 && pKnowledge)
+        ActorKnowledge* pknowledge = InProcess(apActor, 0) ? CreateKnowledge(self, apActor) : 0;
+        if (acAttacked == -1 && pknowledge)
         {
-            AITimeStamp time = pKnowledge->fShouldAttackTargetTimeStamp;
+            AITimeStamp time = pknowledge->fShouldAttackTargetTimeStamp;
             if (time.fTimeStamp == AITimer_fTimer)
-                return (((unsigned)pKnowledge->iFlags >> 2) & 1) ? true : false;
+                return (((unsigned)pknowledge->iFlags >> 2) & 1) ? true : false;
         }
-        int eReaction;
-        if (pKnowledge)
+        int efactionFight;
+        if (pknowledge)
         {
-            eReaction = pKnowledge->eFactionFightReaction;
-            if (eReaction == 4)
-                eReaction = ActorKnowledge_CalculateFightReaction(pKnowledge);
+            efactionFight = pknowledge->eFactionFightReaction;
+            if (efactionFight == 4)
+                efactionFight = ActorKnowledge_CalculateFightReaction(pknowledge);
         }
         else
         {
-            eReaction = Actor_CalculateFactionFightReaction(self, apActor, false);
+            efactionFight = Actor_CalculateFactionFightReaction(self, apActor, false);
         }
         bool bfight = acAttacked == 1;
         if (acAttacked == -1 && apActor != pPlayer && Actor_IsInCombatWithActor(apActor, self))
@@ -639,7 +639,7 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
                 if (pFaction && TESFaction_IsPlayerResistingArrest(pFaction))
                     goto attack; // Resisting arrest joins the same positive decision.
             }
-            if (!bEndAlarm && GetMoreFlag(self, 11))
+            if (!bplayerendalarm && GetMoreFlag(self, 11))
             {
                 bAttack = true;
                 goto entry; // The alarm override skips the fight test.
@@ -649,7 +649,7 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
         {
             if (Actor_GetActorAggression(apActor) == ACTOR_AGGRESSION_FRENZIED)
                 goto attack; // The assistance override skips the reaction check.
-            if ((unsigned)(eReaction - 2) <= 1)
+            if ((unsigned)(efactionFight - 2) <= 1)
                 goto entry; // Both reactions keep the existing decision.
         attack:
             bAttack = true;
@@ -659,15 +659,15 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
             switch (aggression)
             {
             case 0:
-                if (eReaction == 1 && GetMoreFlag(apActor, 15))
+                if (efactionFight == 1 && GetMoreFlag(apActor, 15))
                     bAttack = true;
                 break;
             case 1:
-                if (eReaction == 1)
+                if (efactionFight == 1)
                     bAttack = true;
                 break;
             case 2:
-                if (eReaction <= 1)
+                if (efactionFight <= 1)
                     bAttack = true;
                 break;
             }
@@ -675,12 +675,12 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
     entry:
         BGSObjectInstance instance(apActor, 0);
         BGSEntryPoint_HandleEntryPoint(7, self, &instance, &bAttack);
-        if (acAttacked == -1 && pKnowledge)
+        if (acAttacked == -1 && pknowledge)
         {
             AITimeStamp time = {AITimer_fTimer};
             bool attackResult = bAttack;
-            pKnowledge->fShouldAttackTargetTimeStamp = time;
-            pKnowledge->SetAttack(attackResult);
+            pknowledge->fShouldAttackTargetTimeStamp = time;
+            pknowledge->SetAttack(attackResult);
         }
     }
     return bAttack;
@@ -1871,10 +1871,10 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
             }
             NiPointer<TESObjectREFR> spHeadingTarget = Resolve(Actor_GetHeadingTarget());
             if (spHeadingTarget) {
-                Actor* pactor = spHeadingTarget->cFormType == ACHR_ID ? static_cast<Actor*>(spHeadingTarget.operator->()) : 0;
-                if (pactor && pactor->pCurrentProcess && pactor != pPlayer) {
-                    AIProcess_SetLastGreeted(pactor->pCurrentProcess, BSUntypedPointerHandle_21_5_hNull);
-                    AIProcess_ClearActionHeadTrackTarget(pactor->pCurrentProcess, pactor, true);
+                Actor* ptarget = spHeadingTarget->cFormType == ACHR_ID ? static_cast<Actor*>(spHeadingTarget.operator->()) : 0;
+                if (ptarget && ptarget->pCurrentProcess && ptarget != pPlayer) {
+                    AIProcess_SetLastGreeted(ptarget->pCurrentProcess, BSUntypedPointerHandle_21_5_hNull);
+                    AIProcess_ClearActionHeadTrackTarget(ptarget->pCurrentProcess, ptarget, true);
                 }
             }
             if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen) {

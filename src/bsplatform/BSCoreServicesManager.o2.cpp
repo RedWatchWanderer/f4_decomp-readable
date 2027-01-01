@@ -1506,13 +1506,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_b868380e(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_b868380e
 
@@ -1528,13 +1528,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_d63480f7(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_d63480f7
 

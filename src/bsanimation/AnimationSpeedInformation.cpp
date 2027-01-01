@@ -1339,17 +1339,17 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void*
 
 void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
 {
-    uint8_t length = 0;
-    m_uiAbsoluteCurrentPos += Read(&length, 1);
-    if (!length)
+    uint8_t ucsize = 0;
+    m_uiAbsoluteCurrentPos += Read(&ucsize, 1);
+    if (!ucsize)
     {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, "");
         return;
     }
     ScrapBuffer stringBuffer;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, length, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, ucsize, 8);
     char* preadString = (char*)stringBuffer.pPtr;
-    uint32_t n = length;
+    uint32_t n = ucsize;
     m_uiAbsoluteCurrentPos += Read(preadString, n);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, preadString);
     MemoryManager_AutoScrapBuffer_dtor(&stringBuffer);
@@ -1565,18 +1565,18 @@ struct Cls {
 
 extern "C" void SaveStringHelper_BSFixedString(Cls* arStream, void* arStringC)
 {
-    uint8_t flag;
+    uint8_t ucsize;
     if (BSFixedString_QLength(arStringC)) {
-        flag = static_cast<uint8_t>(BSFixedString_QLength(arStringC) + 1);
+        ucsize = static_cast<uint8_t>(BSFixedString_QLength(arStringC) + 1);
     } else {
-        flag = 0;
+        ucsize = 0;
     }
     void** vtbl = arStream->vtbl;
-    uint64_t r = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(&flag, 1);
+    uint64_t r = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(&ucsize, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r;
-    if (flag != 0) {
+    if (ucsize != 0) {
         void* p = BSFixedString_QString(arStringC);
-        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(p, flag);
+        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(p, ucsize);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r2;
     }
 }
@@ -2822,9 +2822,9 @@ BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCoun
 {
     BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -1599,23 +1599,23 @@ int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, Tr
 int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x140f8f190  bsmain/bsnodevisitation.h:431

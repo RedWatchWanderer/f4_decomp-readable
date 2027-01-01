@@ -298,18 +298,18 @@ struct BSSystemFile
 
 int BSSystemFile::DoRead(void* apvBuffer, uint32_t auiBytes, uint64_t* auiRead)
 {
-	int result = 6;
+	int eResult = 6;
 	*auiRead = 0;
 	if (!(uiFlags & 0x80000000)) {
 		uint32_t dwBytesRead = 0;
 		if (!ReadFile(hFile, apvBuffer, auiBytes, &dwBytesRead, 0)) {
-			result = BSTranslateFileError_ulong(GetLastError());
+			eResult = BSTranslateFileError_ulong(GetLastError());
 		} else {
 			*auiRead = dwBytesRead;
-			result = 0;
+			eResult = 0;
 		}
 	}
-	return result;
+	return eResult;
 }
 }   // namespace ns_BSSystemFile_DoRead
 

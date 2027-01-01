@@ -348,10 +348,10 @@ void ImageSpaceTexture_GetDimensions(Texture* texture, int32_t* width, int32_t* 
 void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage, ImageSpaceShaderParam* setup, uint32_t flags);
 
 bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, const ImageSpaceEffectParam*) {
-    const float nearPlane = BSShaderManager_spCamera->nearPlane;
+    const float fnear = BSShaderManager_spCamera->nearPlane;
     const float ffar = BSShaderManager_spCamera->farPlane;
-    const float ffar_near = ffar - nearPlane;
-    const float ffarnear = ffar * nearPlane;
+    const float ffar_near = ffar - fnear;
+    const float ffarnear = ffar * fnear;
     ImageManager* manager = ImageSpaceManager_pInstance;
     float fstrength = manager->strength;
     float fdepth = manager->distance;
@@ -364,7 +364,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     ImageSpaceShaderParam* pass = effect->passes.entries[3];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, fnear, ffar_near, ffarnear);
     {
         ImageSpaceShaderParam* blur = effect->passes.entries[1];
         uint32_t kernel = settings >> 3;
@@ -387,7 +387,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     pass = effect->passes.entries[4];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, fnear, ffar_near, ffarnear);
     const NiColorA uwfogcolor = {
         BSWaterShaderProperty_WaterColorMult.r * BSWaterShader_kUnderwaterFogColor.r, BSWaterShaderProperty_WaterColorMult.g * BSWaterShader_kUnderwaterFogColor.g,
         BSWaterShaderProperty_WaterColorMult.b * BSWaterShader_kUnderwaterFogColor.b, BSWaterShaderProperty_WaterColorMult.a * BSWaterShader_kUnderwaterFogColor.a

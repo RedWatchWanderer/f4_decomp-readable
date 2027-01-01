@@ -1018,13 +1018,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_0f372fe2(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_0f372fe2
 
@@ -1093,13 +1093,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_2f6d6b02(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_2f6d6b02
 
@@ -1241,13 +1241,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_fc0b1edd(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_fc0b1edd
 

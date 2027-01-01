@@ -228,7 +228,7 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
     if (pTextureAnims != nullptr)
     {
         BSParticleShaderProperty* property = pProperty;
-        unsigned int loopStartVar = property->uiLoopStartVar;
+        unsigned int uiloopStartVar = property->uiLoopStartVar;
         unsigned int uiloopStartFrame = property->uiLoopStartFrame;
         float fendFrame = (float)property->uiEndFrame;
         unsigned int uitextureCountX = property->uiTextureCountX;
@@ -245,7 +245,7 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
                     * absoluteDelta + animation.fCurrentFrame;
                 if (fnewFrame > fendFrame)
                 {
-                    fnewFrame = (float)(BSRandom::UnsignedInt(0, loopStartVar) + uiloopStartFrame)
+                    fnewFrame = (float)(BSRandom::UnsignedInt(0, uiloopStartVar) + uiloopStartFrame)
                         + (fnewFrame - fendFrame);
                 }
 

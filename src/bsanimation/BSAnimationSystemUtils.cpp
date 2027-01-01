@@ -919,13 +919,13 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
     if (!bcheckArchive)
         return Continue;
 
-    for (const char* pEntry = arEvt.Reader.QCurrentString();
+    for (const char* pstring = arEvt.Reader.QCurrentString();
          arEvt.Reader.QCurrentStringLength() != 0;
-         pEntry = arEvt.Reader.QCurrentString())
+         pstring = arEvt.Reader.QCurrentString())
     {
         FilePathStrings paths;
 
-        if (FilePathUtilities_SplitExt(pEntry, paths.file, paths.ext))
+        if (FilePathUtilities_SplitExt(pstring, paths.file, paths.ext))
         {
             const char* pExt = paths.ext.pString ? paths.ext.pString : "";
             if (operator==(BShkbHkxDBUtils_QTXTExtension(), pExt))

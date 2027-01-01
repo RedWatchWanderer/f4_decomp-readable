@@ -616,19 +616,19 @@ private:
 // src: PC_PDB_2019 0x141af6d40
 unsigned int BSXAudio2DataSrc::GetTotalSamples() const
 {
-    unsigned int samples = 0;
+    unsigned int uitotalSamples = 0;
     switch (format.formatTag) {
     case 0x166: // XMA2
-        samples = format.samplesEncoded;
+        uitotalSamples = format.samplesEncoded;
         break;
     case 0x161: // WMAudio2
-        samples = pDPDSArray[RiffData_uiDPDSPackets - 1] * 8 / (format.channels * format.bitsPerSample);
+        uitotalSamples = pDPDSArray[RiffData_uiDPDSPackets - 1] * 8 / (format.channels * format.bitsPerSample);
         break;
     case 0x1: // PCM
-        samples = RiffData_uiDataSize / format.blockAlign;
+        uitotalSamples = RiffData_uiDataSize / format.blockAlign;
         break;
     }
-    return samples;
+    return uitotalSamples;
 }
 }   // namespace ns_BSXAudio2DataSrc_GetTotalSamples
 
@@ -3651,9 +3651,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

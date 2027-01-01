@@ -24,23 +24,23 @@ public:
 
 // src: PC_PDB_2019 0x1425106e0
 bool BSNavmeshBounds::IsPointInBounds(const NiPoint3 &aPoint) const {
-  bool bResult = true;
+  bool bres = true;
   if (aPoint.x < BoundingBoxMin.x || aPoint.x > BoundingBoxMax.x || aPoint.y < BoundingBoxMin.y ||
       aPoint.y > BoundingBoxMax.y || aPoint.z < BoundingBoxMin.z - 64.0f ||
       aPoint.z > BoundingBoxMax.z + 180.0f) {
-    bResult = false;
+    bres = false;
   } else if (pVertices) {
     float zdiff;
-    bResult = false;
-    for (unsigned int i = 0; i < uiNumTriangles && !bResult; ++i) {
+    bres = false;
+    for (unsigned int i = 0; i < uiNumTriangles && !bres; ++i) {
       const NavMeshBoundsTriangle &tri = pTriangles[i];
       const NiPoint3 &rTriVert1 = pVertices[tri.Vertices[0]];
       const NiPoint3 &rTriVert2 = pVertices[tri.Vertices[1]];
       const NiPoint3 &rTriVert3 = pVertices[tri.Vertices[2]];
-      bResult = BSNavmeshMath_IsPointInsideTriangle(rTriVert1, rTriVert2, rTriVert3, aPoint, zdiff, 180.0f, 64.0f);
+      bres = BSNavmeshMath_IsPointInsideTriangle(rTriVert1, rTriVert2, rTriVert3, aPoint, zdiff, 180.0f, 64.0f);
     }
   }
-  return bResult;
+  return bres;
 }
 
 // @f4 0x142510820  bspathfinding/BSNavmeshBounds.cpp:127
@@ -172,13 +172,13 @@ bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void*, const Point3& apEdgeVer
     Point3 normal;
     float dummy;
     BSNavmeshMath_ComputeTriangleNormalAndXYArea(*apTriangle[0], *apTriangle[1], *apTriangle[2], normal, dummy);
-    bool clear = true;
-    for (unsigned v = 0; v < 3 && clear; ++v) {
+    bool bret = true;
+    for (unsigned v = 0; v < 3 && bret; ++v) {
         Point3 triVert1(*apTriangle[v]), triVert2(*apTriangle[(v+1)%3]), intersection;
         if (BSNavmeshMath_Find2DIntersection_NiPoint3(vert1Loc, vert3Loc, triVert1, triVert2, intersection)) {
             float height = normal.dot(intersection - *apTriangle[0]) / normal.dot(NiPoint3_UNIT_Z);
-            clear = !(height < 180.0f && height > -64.0f);
+            bret = !(height < 180.0f && height > -64.0f);
         }
     }
-    return clear;
+    return bret;
 }

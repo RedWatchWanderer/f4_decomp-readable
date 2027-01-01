@@ -3053,9 +3053,9 @@ BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnim
 {
     BSFixedStringIBSTCreatorIAnimationStanceDataEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

@@ -1943,9 +1943,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -1986,10 +1986,10 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray(B
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree != 0)
     {
-        unsigned int uiMask = thisptr->uiSize - 1;
+        unsigned int uimask = thisptr->uiSize - 1;
         do
         {
-            thisptr->uiLastFree = (thisptr->uiLastFree - 1) & uiMask;
+            thisptr->uiLastFree = (thisptr->uiLastFree - 1) & uimask;
             if (apTable[thisptr->uiLastFree].pNext == nullptr)
                 presult = &apTable[thisptr->uiLastFree];
         } while (presult == nullptr);

@@ -722,8 +722,8 @@ extern BSFixedString sSelfVarNameC_BSScriptUnlinkedTypes;
 void BSScript::UnlinkedTypes::InstructionStream::UnpackVariableIndices(const Internal::VDescTable& arLocalDesc, const BSScrapArray<BSFixedString>* apReverseMemberVariableLookup, ErrorLogger& arErrorLogger, const BSFixedString& asTypeName, const BSFixedString& asFunctionName)
 {
     for (ArgumentSeqElem* pElem = pHead; pElem; pElem = pElem->pNext) {
-        for (uint32_t i = 0; i < pElem->uiNumUsed; ++i) {
-            ByteCode::Argument& arg = pElem->pArgumentsA[i];
+        for (uint32_t uiarg = 0; uiarg < pElem->uiNumUsed; ++uiarg) {
+            ByteCode::Argument& arg = pElem->pArgumentsA[uiarg];
             if (arg.kType == 7 && apReverseMemberVariableLookup) {
                 bool bDone = false;
                 uint32_t uiIndex = 0;
@@ -1011,15 +1011,15 @@ void InstructionStream::ForEachInstruction(InstructionFunctor& apFunctor) const
 {
     ArgumentBlock* pargBlock = pHead;
     uint32_t uiargInBlock = 0;
-    bool stop = false;
-    for (uint32_t uicurInst = 0; uicurInst < uiNumInstructions && !stop; ++uicurInst) {
+    bool binstDone = false;
+    for (uint32_t uicurInst = 0; uicurInst < uiNumInstructions && !binstDone; ++uicurInst) {
         const ByteCode::PackedInstructionStream::InstructionInfo& rcurInstruction = pBaseIntruction[uicurInst];
-        stop = apFunctor.VisitInstruction(rcurInstruction.eOpcode, rcurInstruction.uiNumArguments) == 0;
-        if (!stop) {
-            bool stopArgs = false;
+        binstDone = apFunctor.VisitInstruction(rcurInstruction.eOpcode, rcurInstruction.uiNumArguments) == 0;
+        if (!binstDone) {
+            bool bargsDone = false;
             for (uint32_t uiarg = 0; uiarg < rcurInstruction.uiNumArguments; ++uiarg) {
-                if (!stopArgs) {
-                    stopArgs = apFunctor.VisitArgument(pargBlock->pArgumentsA[uiargInBlock]) == 0;
+                if (!bargsDone) {
+                    bargsDone = apFunctor.VisitArgument(pargBlock->pArgumentsA[uiargInBlock]) == 0;
                 }
                 ++uiargInBlock;
                 if (uiargInBlock >= pargBlock->uiNumUsed) {
@@ -6780,9 +6780,9 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableKernel_GetNewEntr
 {
     BSTScatterTableEntry_unsigned_int_unsigned_int* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

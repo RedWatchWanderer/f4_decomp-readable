@@ -170,7 +170,7 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const cha
 bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
 {
     char normalizedPath[0x110];
-    char* out = normalizedPath;
+    char* pnormalizedPath = normalizedPath;
     const char* p = path;
     bool bvalid = true;
     char c = *p;
@@ -194,16 +194,16 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
                     char c2 = p[2];
                     if (c2 == '\\' || c2 == '/')
                     {
-                        bvalid = out > normalizedPath;
+                        bvalid = pnormalizedPath > normalizedPath;
                         if (bvalid)
                         {
-                            --out;
-                            while (out > normalizedPath)
+                            --pnormalizedPath;
+                            while (pnormalizedPath > normalizedPath)
                             {
-                                char prev = out[-1];
+                                char prev = pnormalizedPath[-1];
                                 if (prev == '\\' || prev == '/')
                                     break;
-                                --out;
+                                --pnormalizedPath;
                             }
                             p += 3;
                         }
@@ -221,18 +221,18 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
             else
             {
             normal:
-                *out = c;
+                *pnormalizedPath = c;
                 if (backslash)
                 {
                     if (c == '/')
-                        *out = '\\';
+                        *pnormalizedPath = '\\';
                 }
                 else
                 {
                     if (c == '\\')
-                        *out = '/';
+                        *pnormalizedPath = '/';
                 }
-                ++out;
+                ++pnormalizedPath;
                 ++p;
             }
 
@@ -246,7 +246,7 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
         }
     }
 
-    *out = 0;
+    *pnormalizedPath = 0;
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, normalizedPath, 0);
     return bvalid;
 }

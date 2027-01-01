@@ -52,10 +52,10 @@ ScatterTableEntry* ScatterTableHeader::GetFreeEntry(ScatterTableEntry* apTable)
     ScatterTableEntry* presult = 0;
     if (uiFree)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             ScatterTableEntry* pentry = &apTable[uiLastFree];
             if (!pentry->next)
                 presult = pentry;
@@ -81,9 +81,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_VirtualMachine(HashTable
     BSTScatterTableEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -109,9 +109,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_AttachedScript(HashTable
     BSTScatterTableEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -147,9 +147,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -170,11 +170,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(HashTable* table, Has
     HashEntry* presult = 0;
     if (freeCount)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = apTable + index;
@@ -212,9 +212,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -250,9 +250,9 @@ BSTScatterTableEntry_unsigned___int64_unsigned___int64* BSTScatterTableKernel::G
 {
     BSTScatterTableEntry_unsigned___int64_unsigned___int64* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -5240,11 +5240,11 @@ struct SuspendedStack {
 extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush(BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128* self, SuspendedStack* aMessage)
 {
     void* rcx = static_cast<uint8_t*>(self->pLLQueue) + 0x1200;
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(rcx);
-    void* rdx = rax;
-    bool bresult = (rax != nullptr);
+    void* pmessage = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(rcx);
+    void* rdx = pmessage;
+    bool bresult = (pmessage != nullptr);
     if (bresult) {
-        if (rax != nullptr) {
+        if (pmessage != nullptr) {
             Stack* a = aMessage->pStack;
             *reinterpret_cast<Stack**>(rdx) = a;
             Stack* a2 = aMessage->pStack;

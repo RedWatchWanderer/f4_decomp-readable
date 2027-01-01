@@ -876,17 +876,17 @@ extern "C" void BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(void* self,
 // src: reasoned name
 uint8_t BSScript_LinkerProcessor_TypeCheckStates(void* pFirst, void* aObjectType)
 {
-    uint8_t ucFlag = 1;
+    uint8_t bsuccess = 1;
 
     VisitContext context;
     context.m_pFirst = pFirst;
     context.m_pSecond = aObjectType;
-    context.m_pFlag = &ucFlag;
+    context.m_pFlag = &bsuccess;
 
     VisitContext* pContext = &context;
     BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(aObjectType, &pContext, BSScript::ObjectTypeInfo::PARENTS_LAST);
 
-    return ucFlag;
+    return bsuccess;
 }
 }   // namespace ns_BSScript_LinkerProcessor_TypeCheckStates
 
@@ -12985,9 +12985,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13023,9 +13023,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13061,9 +13061,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13179,9 +13179,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

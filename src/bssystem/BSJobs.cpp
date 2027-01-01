@@ -2283,19 +2283,19 @@ struct SubmitRingBuffer
 
 BSJobs_JobThread_SubmitRingBuffer_Desc* SubmitRingBuffer::Next(uint64_t* arLocalCursor)
 {
-    BSJobs_JobThread_SubmitRingBuffer_Desc* result = 0;
+    BSJobs_JobThread_SubmitRingBuffer_Desc* presult = 0;
     BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor();
     uint64_t committed = Committed;
-    while (*arLocalCursor != committed && result == 0)
+    while (*arLocalCursor != committed && presult == 0)
     {
         uint64_t cursor = *arLocalCursor;
         if (BufferA[(uint8_t)cursor].ToConsume > 0)
-            result = &BufferA[(uint8_t)cursor];
+            presult = &BufferA[(uint8_t)cursor];
         else
             *arLocalCursor = cursor + 1;
         committed = Committed;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_Next
 
@@ -2986,13 +2986,13 @@ bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc,
     unsigned __int64 witness = Claimed.Value;
     unsigned __int64 cursor = Cursor.Value;
     unsigned __int64 next = witness + 1;
-    bool bSubmitted = false;
+    bool bresult = false;
     unsigned __int64 curr = witness;
-    while (!bSubmitted && static_cast<unsigned char>(cursor ^ next) != 0)
+    while (!bresult && static_cast<unsigned char>(cursor ^ next) != 0)
     {
         witness = Claimed.CompareAndSwap(next, witness);
-        bSubmitted = (witness == curr);
-        if (bSubmitted)
+        bresult = (witness == curr);
+        if (bresult)
         {
             Desc desc(arDesc, aToConsume);
             BufferA[curr & 0xFF] = desc;
@@ -3012,7 +3012,7 @@ bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc,
         curr = witness;
         next = witness + 1;
     }
-    return bSubmitted;
+    return bresult;
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_TrySubmit
 

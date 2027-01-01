@@ -3770,7 +3770,7 @@ public:
 // src: PC_PDB_2019 0x140e2cc80
 bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
 {
-    bool result = true;
+    bool bresult = true;
 
     if (apActor != nullptr)
     {
@@ -3780,11 +3780,11 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
             if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QMultiActivateMenu()))
             {
                 Actor_StopMoving(apActor, 1.0f);
-                result = false;
+                bresult = false;
             }
         }
 
-        if (result)
+        if (bresult)
         {
             if (apActor != TESObjectREFR_pPlayerRefr)
             {
@@ -3793,14 +3793,14 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
                     if (TESPackage_QInterruptOverrideType(apPackage) != PIO_COMBAT)
                     {
                         int packType = (int)((LocalTESPackage*)apPackage)->kind;
-                        result = ((packType - 0x1a) == 0) || ((packType - 0x1a) == 0x10);
+                        bresult = ((packType - 0x1a) == 0) || ((packType - 0x1a) == 0x10);
                     }
                 }
             }
         }
     }
 
-    return result;
+    return bresult;
 }
 }   // namespace ns_AIProcess_CanProcessPackage
 
@@ -4321,21 +4321,21 @@ void AIProcess::SortObjectListByType()
         if (!bSwappedItems)
             break;
         bSwappedItems = false;
-        BSSimpleList_ObjectstoAcquire_ptr* scan = current;
+        BSSimpleList_ObjectstoAcquire_ptr* pSecond = current;
         if (current != NULL)
         {
             do
             {
                 ObjectstoAcquire* pFirstData = current->m_item;
-                ObjectstoAcquire* pSecondData = scan->m_item;
+                ObjectstoAcquire* pSecondData = pSecond->m_item;
                 if (pFirstData->eType > pSecondData->eType)
                 {
                     current->m_item = pSecondData;
                     bSwappedItems = true;
-                    scan->m_item = pFirstData;
+                    pSecond->m_item = pFirstData;
                 }
-                scan = scan->m_pkNext;
-            } while (scan != NULL);
+                pSecond = pSecond->m_pkNext;
+            } while (pSecond != NULL);
             current = current->m_pkNext;
         }
         --count;

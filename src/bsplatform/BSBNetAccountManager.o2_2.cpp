@@ -218,7 +218,7 @@ static inline bool IsStringEmpty(const char* apStr)
 // src: PC_PDB_2019 0x1425b28d0
 bool BSPlatform::BSBNetAccountManager::IsLoggedIn(bool abValidateCDP) const
 {
-    bool bResult = false;
+    bool bloggedIn = false;
     if (pParent && pParent->bInitialized && upUser.get())
     {
         const char* pusername = bnet_User_GetUsername(upUser.get());
@@ -229,13 +229,13 @@ bool BSPlatform::BSBNetAccountManager::IsLoggedIn(bool abValidateCDP) const
             if (!IsStringEmpty(paccessTokenBEAM))
             {
                 if (abValidateCDP)
-                    bResult = !IsStringEmpty(paccessTokenCDP);
+                    bloggedIn = !IsStringEmpty(paccessTokenCDP);
                 else
-                    bResult = true;
+                    bloggedIn = true;
             }
         }
     }
-    return bResult;
+    return bloggedIn;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_IsLoggedIn
 

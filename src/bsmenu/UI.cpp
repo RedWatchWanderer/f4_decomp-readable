@@ -614,13 +614,13 @@ void UI_EnumerateMenuStack_lambda_b9571ee6(void* object, void** data);
 
 bool UI_CustomRendererHasQuads(void* object, void* arCustomRenderName)
 {
-    bool result;
+    bool bFoundAtLeastOneMovieToRender;
     void* searchFunc[2];
-    searchFunc[0] = &result;
+    searchFunc[0] = &bFoundAtLeastOneMovieToRender;
     searchFunc[1] = arCustomRenderName;
-    result = false;
+    bFoundAtLeastOneMovieToRender = false;
     UI_EnumerateMenuStack_lambda_b9571ee6(object, searchFunc);
-    return result;
+    return bFoundAtLeastOneMovieToRender;
 }
 
 // @f4 0x142043870  bsmenu/UI.cpp:925
@@ -628,13 +628,13 @@ void UI_EnumerateMenuStack_lambda_b5de1dde(void* object, void** data);
 
 bool UI_CustomRenderHasMenus(void* object, void* arCustomRenderName)
 {
-    bool result;
+    bool bFoundAtLeastOneMovieToRender;
     void* searchFunc[2];
-    searchFunc[0] = &result;
+    searchFunc[0] = &bFoundAtLeastOneMovieToRender;
     searchFunc[1] = arCustomRenderName;
-    result = false;
+    bFoundAtLeastOneMovieToRender = false;
     UI_EnumerateMenuStack_lambda_b5de1dde(object, searchFunc);
-    return result;
+    return bFoundAtLeastOneMovieToRender;
 }
 
 // @f4 0x1420438b0  bsmenu/UI.cpp:945
@@ -642,13 +642,13 @@ void UI_EnumerateMenuStack_lambda_cac9fe86(void* object, void** data);
 
 bool UI_CopyQuadsToCustomRenderer(void* object, void* arCustomRenderName)
 {
-    bool result;
+    bool bFoundAtLeastOneMovieToRender;
     void* customRenderFunc[2];
-    customRenderFunc[0] = &result;
+    customRenderFunc[0] = &bFoundAtLeastOneMovieToRender;
     customRenderFunc[1] = arCustomRenderName;
-    result = false;
+    bFoundAtLeastOneMovieToRender = false;
     UI_EnumerateMenuStack_lambda_cac9fe86(object, customRenderFunc);
-    return result;
+    return bFoundAtLeastOneMovieToRender;
 }
 
 // @f4 0x1420438f0  bsmenu/UI.cpp:970
@@ -5834,10 +5834,10 @@ BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNe
     Entry* presult = 0;
     if (uiFree != 0)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             Entry* pentry = &apTable[uiLastFree];
             if (pentry->pNext == 0)
                 presult = pentry;

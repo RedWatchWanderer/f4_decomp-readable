@@ -447,12 +447,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else
@@ -485,12 +485,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else

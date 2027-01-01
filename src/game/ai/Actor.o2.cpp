@@ -2386,9 +2386,9 @@ void ActorKnowledge_RemoveDetectionListener(char*, char*);
 void Actor_RemoveDetectionListener(Actor* self, char* apTarget, char* apListener)
 {
     if (self->pCurrentProcess != 0) {
-        char* result2 = AIProcess_GetActorKnowledge(reinterpret_cast<char*>(self->pCurrentProcess));
-        if (result2 != 0) {
-            ActorKnowledge_RemoveDetectionListener(result2, apListener);
+        char* pactorKnowledge = AIProcess_GetActorKnowledge(reinterpret_cast<char*>(self->pCurrentProcess));
+        if (pactorKnowledge != 0) {
+            ActorKnowledge_RemoveDetectionListener(pactorKnowledge, apListener);
         }
         return;
     }
@@ -3482,10 +3482,10 @@ extern "C" float Actor_CalculateViewDelta(float a, float b);
 
 extern "C" bool Actor_IsPointInViewCone(float a, float arPoint, float afFOV)
 {
-    float r = Actor_CalculateViewDelta(a, arPoint);
+    float fviewDelta = Actor_CalculateViewDelta(a, arPoint);
     afFOV *= 0.5f;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    return afFOV > r;
+    return afFOV > fviewDelta;
 }
 }   // namespace ns_Actor_IsPointInViewCone
 
@@ -3495,10 +3495,10 @@ extern "C" float Actor_CalculateAimDelta(float a, float b);
 
 extern "C" bool Actor_IsPointInAimCone(float a, float arPoint, float afFOV)
 {
-    float r = Actor_CalculateAimDelta(a, arPoint);
+    float faimDelta = Actor_CalculateAimDelta(a, arPoint);
     afFOV *= 0.5f;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    return afFOV > r;
+    return afFOV > faimDelta;
 }
 }   // namespace ns_Actor_IsPointInAimCone
 
@@ -3515,11 +3515,11 @@ extern "C" float real_3f000000;
 // src: reasoned name
 bool Actor_IsPointInHeadingCone(void* pObject, void* arPoint, float afFOV)
 {
-    float fDistance = Actor_CalculateHeadingDelta(pObject, arPoint);
+    float fheadingDelta = Actor_CalculateHeadingDelta(pObject, arPoint);
 
     float& fScaled = afFOV;
     fScaled *= real_3f000000;
-    return fScaled > fDistance;
+    return fScaled > fheadingDelta;
 }
 }   // namespace ns_Actor_IsPointInHeadingCone
 
@@ -11575,10 +11575,10 @@ void Actor_ModifyMovementTypeBasedOnCurrentState(Actor*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_ComputeCurrentMovementType(Actor* self, char* arRetMovementTypeData)
 {
-    char* result1 = Actor_GetMovementType();
-    if (result1 != 0) {
+    char* pmoveType = Actor_GetMovementType();
+    if (pmoveType != 0) {
         if (self->pRace != 0) {
-            uint8_t result3 = TESRace_GetMovementTypeDataForMovementType(self->pRace, result1, arRetMovementTypeData);
+            uint8_t result3 = TESRace_GetMovementTypeDataForMovementType(self->pRace, pmoveType, arRetMovementTypeData);
             if (result3 != 0) {
                 Actor_ModifyMovementTypeBasedOnCurrentState(self, arRetMovementTypeData);
                 return true;
@@ -12561,8 +12561,8 @@ void TESObjectREFR_GetVisualsRace(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_GetVisualsRace(layout::Actor* self)
 {
-    char* result2 = ExtraDataList_GetPowerArmorRace(self->spExtraList.pPtr);
-    if (result2 == 0) {
+    char* prace = ExtraDataList_GetPowerArmorRace(self->spExtraList.pPtr);
+    if (prace == 0) {
         TESObjectREFR_GetVisualsRace(reinterpret_cast<char*>(self));
     }
 }
@@ -14940,7 +14940,7 @@ void Actor::ApplyMovementDelta(float afTimeDelta, const Point3A& arMoveDelta, co
             }
         }
 
-        const NiPoint3 previousPosition = GetPositionPoint();
+        const NiPoint3 vorigLocation = GetPositionPoint();
         if (!TESObjectREFR_GetNoCollision(this) && (this != TESObjectREFR_pPlayerRefr || !TES_bCollisionDisable))
         {
             Actor_Move(this, afTimeDelta, arMoveDelta, true);
@@ -14967,7 +14967,7 @@ void Actor::ApplyMovementDelta(float afTimeDelta, const Point3A& arMoveDelta, co
             const float speed = AIProcess_GetDesiredSpeed(GetProcess());
             MotionRecord record;
             FillRecord(record, TESObjectREFR_GetOrientation(), arMoveDelta, speed, turnSpeed);
-            record.positionChange = GetPositionPoint() - previousPosition;
+            record.positionChange = GetPositionPoint() - vorigLocation;
             record.heading = GetHeading();
             uint64_t result = 0;
             if (BuildMotionResult(&record, afTimeDelta, &result))

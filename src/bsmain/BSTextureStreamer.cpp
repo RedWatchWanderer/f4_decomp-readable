@@ -7363,7 +7363,7 @@ struct BSBTreeFile_BPTree
 bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
-    uint32_t depth = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].node != root.node)
     {
         arCursor.PageA[0].node = root.node;
@@ -7372,29 +7372,29 @@ bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(BSBTree
 
     do
     {
-        const uint32_t level = depth;
+        const uint32_t level = uidepth;
         ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey(branch, arKey);
-            ++depth;
+            ++uidepth;
             arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.PageA[depth].cached != child)
+            if (arCursor.PageA[uidepth].cached != child)
             {
-                arCursor.PageA[depth].node = child;
-                arCursor.PageA[depth].cached = child;
+                arCursor.PageA[uidepth].node = child;
+                arCursor.PageA[uidepth].cached = child;
             }
         }
         else
         {
             bresult = BSBTreeFile_PGFSEDL_Search_BSTextureStreamer(node, arKey, &arCursor.uiPosA[level]);
-            ++depth;
+            ++uidepth;
         }
-    } while (depth < uiDepth);
+    } while (uidepth < uiDepth);
 
-    arCursor.uiDepth = depth;
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer
@@ -11492,33 +11492,33 @@ void UnlinkTaggedRBNode(BSTextureStreamer_LocalHeap_FreeBlock* node);
 
 void remove_node(BSTextureStreamer_LocalHeap* tree, BSTextureStreamer_LocalHeap_FreeBlock* apFreeBlock) {
     if (apFreeBlock->uiSizeFlags & 0x4000000000000000ULL) {
-        BSTextureStreamer_LocalHeap_FreeBlock* next = apFreeBlock->pRightSibling;
-        if (next != apFreeBlock) {
+        BSTextureStreamer_LocalHeap_FreeBlock* pright = apFreeBlock->pRightSibling;
+        if (pright != apFreeBlock) {
             BSTextureStreamer_LocalHeap_FreeBlock** rootPtr = &tree->pFreeList;
-            next->uiParentAndBlack = (apFreeBlock->uiParentAndBlack & 1) ? (next->uiParentAndBlack | 1) : (next->uiParentAndBlack & ~1ULL);
+            pright->uiParentAndBlack = (apFreeBlock->uiParentAndBlack & 1) ? (pright->uiParentAndBlack | 1) : (pright->uiParentAndBlack & ~1ULL);
             BSTextureStreamer_LocalHeap_FreeBlock* parent = (BSTextureStreamer_LocalHeap_FreeBlock*)(apFreeBlock->uiParentAndBlack & ~1ULL);
-            next->uiParentAndBlack = (next->uiParentAndBlack & 1) | (uintptr_t)parent;
+            pright->uiParentAndBlack = (pright->uiParentAndBlack & 1) | (uintptr_t)parent;
             if (!parent) {
-                *rootPtr = next;
+                *rootPtr = pright;
             } else if (parent->pLeft == apFreeBlock) {
-                parent->pLeft = next;
+                parent->pLeft = pright;
             } else {
-                parent->pRight = next;
+                parent->pRight = pright;
             }
             BSTextureStreamer_LocalHeap_FreeBlock* left = apFreeBlock->pLeft;
-            next->pLeft = left;
+            pright->pLeft = left;
             if (left) {
-                left->uiParentAndBlack = (left->uiParentAndBlack & 1) | (uintptr_t)next;
+                left->uiParentAndBlack = (left->uiParentAndBlack & 1) | (uintptr_t)pright;
             }
             BSTextureStreamer_LocalHeap_FreeBlock* right = apFreeBlock->pRight;
-            next->pRight = right;
+            pright->pRight = right;
             if (right) {
-                right->uiParentAndBlack = (right->uiParentAndBlack & 1) | (uintptr_t)next;
+                right->uiParentAndBlack = (right->uiParentAndBlack & 1) | (uintptr_t)pright;
             }
-            next->uiSizeFlags |= 0x4000000000000000ULL;
-            next->ppRoot = rootPtr;
-            next->pLeftSibling = apFreeBlock->pLeftSibling;
-            apFreeBlock->pLeftSibling->pRightSibling = next;
+            pright->uiSizeFlags |= 0x4000000000000000ULL;
+            pright->ppRoot = rootPtr;
+            pright->pLeftSibling = apFreeBlock->pLeftSibling;
+            apFreeBlock->pLeftSibling->pRightSibling = pright;
             apFreeBlock->uiSizeFlags &= ~0x4000000000000000ULL;
             --tree->uiFreeBlocks;
             return;
@@ -12028,14 +12028,14 @@ namespace BSBTreeFile {
 template <>
 bool PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::Search(const LeafNode* apNode, const BSResource::ID& arKey, uint32_t& aruiPos) {
     uint32_t uiactive = GetLeafCount(apNode);
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright) {
-        uint32_t uiindex = (low + uiright) >> 1;
+    while (uileft < uiright) {
+        uint32_t uiindex = (uileft + uiright) >> 1;
         if (!(arKey > apNode->EntryA[uiindex].GetKey())) {
             uiright = uiindex;
         } else {
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         }
     }
     aruiPos = uiright;

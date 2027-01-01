@@ -5648,19 +5648,19 @@ struct std__Tree
 
 void std__Tree::std_Tree_Rrotate_uint64(std__Tree_node* _Wherenode)
 {
-    std__Tree_node* promoted = _Wherenode->_Left;
-    _Wherenode->_Left = promoted->_Right;
-    if (!promoted->_Right->_Isnil)
-        promoted->_Right->_Parent = _Wherenode;
-    promoted->_Parent = _Wherenode->_Parent;
+    std__Tree_node* _Pnode = _Wherenode->_Left;
+    _Wherenode->_Left = _Pnode->_Right;
+    if (!_Pnode->_Right->_Isnil)
+        _Pnode->_Right->_Parent = _Wherenode;
+    _Pnode->_Parent = _Wherenode->_Parent;
     if (_Wherenode == _Myhead->_Parent)
-        _Myhead->_Parent = promoted;
+        _Myhead->_Parent = _Pnode;
     else if (_Wherenode == _Wherenode->_Parent->_Right)
-        _Wherenode->_Parent->_Right = promoted;
+        _Wherenode->_Parent->_Right = _Pnode;
     else
-        _Wherenode->_Parent->_Left = promoted;
-    promoted->_Right = _Wherenode;
-    _Wherenode->_Parent = promoted;
+        _Wherenode->_Parent->_Left = _Pnode;
+    _Pnode->_Right = _Wherenode;
+    _Wherenode->_Parent = _Pnode;
 }
 }   // namespace ns_std_Tree_Rrotate_uint64
 

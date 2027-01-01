@@ -492,9 +492,9 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
                         size_t uilen = strlen(ptPtr);
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        char* name = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uilen + 1, 0, false);
-                        strcpy_s(name, uilen + 1, ptPtr);
-                        NiStream_RegisterLoader(name, factory);
+                        char* pdude = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uilen + 1, 0, false);
+                        strcpy_s(pdude, uilen + 1, ptPtr);
+                        NiStream_RegisterLoader(pdude, factory);
                     }
                     break;
                 }
@@ -820,18 +820,18 @@ void BSStream::GetModifiedTextureFilename(char* apDstFileName, const char* apSrc
     strcpy_s(psrcfilename, 0x104, apSrcFileName);
     apDstFileName[0] = 0;
 
-    char* dot = strrchr(psrcfilename, '.');
+    char* extension = strrchr(psrcfilename, '.');
     char* pfilenameStart = strrchr(psrcfilename, '\\');
-    char* underscore = strrchr(psrcfilename, '_');
-    if (pfilenameStart && underscore && underscore < pfilenameStart)
-        underscore = 0;
+    char* postfix = strrchr(psrcfilename, '_');
+    if (pfilenameStart && postfix && postfix < pfilenameStart)
+        postfix = 0;
 
-    if (dot) {
+    if (extension) {
         char pext[0xa];
-        strcpy_s(pext, 0xa, dot);
-        if (underscore)
-            *underscore = 0;
-        *dot = 0;
+        strcpy_s(pext, 0xa, extension);
+        if (postfix)
+            *postfix = 0;
+        *extension = 0;
 
         if (psrcfilename[0] == '\\' || psrcfilename[1] == ':' || _strnicmp(psrcfilename, "data", 4) == 0) {
             strcpy_s(apDstFileName, 0x104, psrcfilename);
@@ -1807,9 +1807,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

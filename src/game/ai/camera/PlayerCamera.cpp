@@ -2901,9 +2901,9 @@ inline void PlayerCamera::SetAllowAutoVanityMode(bool allowed)
 // src: PC_PDB_2019 0x14124b6f0
 void PlayerCamera::StopTweenMenuMode()
 {
-    TweenMenuCameraState* tweenMenu = static_cast<TweenMenuCameraState*>(CameraStatesA[kTweenMenu].get());
+    TweenMenuCameraState* pstate = static_cast<TweenMenuCameraState*>(CameraStatesA[kTweenMenu].get());
     TESCameraState* state = currentState.get();
-    if (state && state == tweenMenu && !tweenMenu->BlocksMenuExit()) {
+    if (state && state == pstate && !pstate->BlocksMenuExit()) {
         SetCameraState(PopState());
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetAllowAutoVanityMode(true);
     }
@@ -3428,12 +3428,12 @@ NiQuaternion PlayerCamera::ApplyCameraShake(NiQuaternion const& arRotation)
     float fy, fz, fx;
     NiQuaternion quat = NiQuaternion_IDENTITY;
 
-    float fAmount = GetCameraShake(fCellAppTime, cameraShakeMat);
+    float fmult = GetCameraShake(fCellAppTime, cameraShakeMat);
 
-    if (fAmount > 0.0f)
+    if (fmult > 0.0f)
     {
         cameraShakeMat.ToEulerAnglesXYZ(fx, fy, fz);
-        quat.FromEulerAnglesXYZ(fx * fAmount, fy * fAmount, fz * fAmount);
+        quat.FromEulerAnglesXYZ(fx * fmult, fy * fmult, fz * fmult);
     }
 
     quat = arRotation * quat;
@@ -4432,21 +4432,21 @@ extern "C" void* TaskQueueInterface_pInstance;
 extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 {
     NiAVObject* preference3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
-    uint32_t edi = 0;
-    uint32_t ebx = 0xFFFFFFFFU;
+    uint32_t refLayer = 0;
+    uint32_t uirefGroup = 0xFFFFFFFFU;
     if (preference3D != nullptr) {
         void* pcol = bhkUtilFunctions_FindFirstCollisionObject(preference3D);
         if (pcol != nullptr) {
             uint32_t out;
             bhkNPCollisionObject_GetCollisionFilterInfo(pcol, &out);
-            ebx = out;
-            edi = ebx & 0x7f;
-            ebx >>= 0x10;
+            uirefGroup = out;
+            refLayer = uirefGroup & 0x7f;
+            uirefGroup >>= 0x10;
         }
         uint32_t eax = CameraCaster_GetCollisionGroup();
-        TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, preference3D, edi, eax);
+        TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, preference3D, refLayer, eax);
     }
-    return static_cast<int>(ebx);
+    return static_cast<int>(uirefGroup);
 }
 }   // namespace ns_PlayerCamera_SetReferenceCollisionGroupToCamera
 
@@ -4465,14 +4465,14 @@ extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self,
 {
     void* preference3D = reinterpret_cast<void*(*)(TESObjectREFR*)>(self.vtable[0x8c])(&self);
     void* rdi = preference3D;
-    uint32_t ebx = 0;
+    uint32_t referenceLayer = 0;
     void* pcol = bhkUtilFunctions_FindFirstCollisionObject(preference3D);
     if (pcol != nullptr) {
         void* out;
         uint32_t* p = static_cast<uint32_t*>(bhkNPCollisionObject_GetCollisionFilterInfo(pcol, &out));
-        ebx = *p & 0x7f;
+        referenceLayer = *p & 0x7f;
     }
-    TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, rdi, ebx, auiCollisionGroup);
+    TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, rdi, referenceLayer, auiCollisionGroup);
 }
 }   // namespace ns_PlayerCamera_RestoreReferenceCollisionGroup
 

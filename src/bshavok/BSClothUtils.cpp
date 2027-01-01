@@ -2731,7 +2731,7 @@ void BSClothExtraData_SetWorld(void* target, int arg);
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(NiAVObject* apAVObject, uint8_t** visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         void* found = NiObjectNET_GetExtraData(apAVObject, &BSClothExtraData_ExtraDataStr);
         if (found) {
@@ -2741,14 +2741,14 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(NiAVObject* apAVObject, 
         if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7
 
@@ -2947,30 +2947,30 @@ uint32_t BSClothUtils_lambda_2fc68331_operator_call(Visitor* visitor, NiNode* no
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_2fc68331(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = BSClothUtils_lambda_2fc68331_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = BSClothUtils_lambda_2fc68331_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_2fc68331(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_2fc68331(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_2fc68331
 

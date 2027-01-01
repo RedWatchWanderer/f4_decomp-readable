@@ -303,14 +303,14 @@ struct hkbStateMachine
 // Returns the ID of the first slot whose name matches, or -1.
 int32_t hkbStateMachine::FindStateIDByName(const NameKey* arStateName)
 {
-    int32_t id = -1;
-    for (int32_t i = 0; i < m_states_m_size && id == -1; ++i)
+    int32_t ireturnVal = -1;
+    for (int32_t i = 0; i < m_states_m_size && ireturnVal == -1; ++i)
     {
         hkbStateMachine_StateInfo* rStateInfo = m_states_m_data[i];
         if (operator_eq_BSFixedString_char(arStateName, rStateInfo->m_name & ~(uintptr_t)1))
-            id = rStateInfo->m_stateId;
+            ireturnVal = rStateInfo->m_stateId;
     }
-    return id;
+    return ireturnVal;
 }
 }   // namespace ns_FindStateIDByName
 

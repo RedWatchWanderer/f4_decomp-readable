@@ -2753,10 +2753,10 @@ void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const Ni
       eadjacentLOSLocation = BSRandom_UnsignedInt() < 0x7fffffffu ? ACTOR_LOS_LOCATION_HEAD : ACTOR_LOS_LOCATION_FEET;
     NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, eadjacentLOSLocation);
     NiPoint3 vec = adjacentAttackOffset - arTargetAttackOffset;
-    float blend = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * fAimVariance);
-    float weight = 1.0f - blend;
-    AimOffset += vec * blend;
-    faimLocationVarianceMult = weight * faimLocationVarianceMult + blend * pCombatAimProjectileVarianceMultArray[eadjacentLOSLocation]->value;
+    float fattackOffsetMult = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * fAimVariance);
+    float weight = 1.0f - fattackOffsetMult;
+    AimOffset += vec * fattackOffsetMult;
+    faimLocationVarianceMult = weight * faimLocationVarianceMult + fattackOffsetMult * pCombatAimProjectileVarianceMultArray[eadjacentLOSLocation]->value;
   }
   float foffset = Actor_GetWidth(apTarget) * (faimLocationVarianceMult * fAimVariance) * 0.5f;
   AimOffset +=

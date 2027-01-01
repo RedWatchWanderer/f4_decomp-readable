@@ -11308,24 +11308,24 @@ public:
 
 int CombatManager::Visit(Target* arFunctor, Arg* apTarget)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
-        if (result != 1)
+        if (eresult != 1)
         {
             break;
         }
         Item* pgroup = CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = CombatingAGuardFunctor_operator_call(arFunctor, pgroup);
+            eresult = CombatingAGuardFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
-            result = 1;
+            eresult = 1;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_CombatingAGuardFunctor
 

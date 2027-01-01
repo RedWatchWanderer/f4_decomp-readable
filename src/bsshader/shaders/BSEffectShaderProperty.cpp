@@ -883,7 +883,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
     bstripparticles = false;
   else
     bstripparticles = apGeom->GetRTTI() == &BSStripParticleSystem_ms_RTTI;
-  bool particleTexture = false;
+  bool bindexedtexcoord = false;
   bool bmultblend = false;
   bool bmultblenddecal = false;
   bool additive = false;
@@ -913,7 +913,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
     bRGBfalloff = false;
   }
   if (apGeom && apGeom->IsParticlesGeom())
-    particleTexture =
+    bindexedtexcoord =
         static_cast<EffectParticles *>(apGeom)->particleData->count > 0;
   if (apAlpha) {
     unsigned dest = (apAlpha->m_uFlags >> 5) & 15;
@@ -928,13 +928,13 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
       bmultblend = true;
   }
   if (!btexcoord)
-    particleTexture = false;
+    bindexedtexcoord = false;
   unsigned uitechnique = 0;
   if (bvertexcolors)
     uitechnique |= 1;
   if (btexcoord)
     uitechnique |= 4;
-  if (particleTexture)
+  if (bindexedtexcoord)
     uitechnique |= 8;
   if (bskinned)
     uitechnique |= 2;
@@ -1151,23 +1151,23 @@ int DoSetColor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoSetColor_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoSetColor_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoSetColor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoSetColor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1427cbd60  bsmain/bsnodevisitation.h:394
@@ -1179,23 +1179,23 @@ int DoSetColorAlpha_operator_call(TraversalVisitor* visitor, TraversalNode* node
 int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoSetColorAlpha_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoSetColorAlpha_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1427cbe60  bsshader/shaders/BSEffectShaderProperty.cpp:814

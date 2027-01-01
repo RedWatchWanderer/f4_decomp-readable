@@ -563,7 +563,7 @@ inline bool IsValueCharacter(char c)
 // Reads the value suffix of the node's name into +0x144 and reports whether there was one.
 bool BSValueNode_ParseNameForValue(ValueNodeView* node)
 {
-    bool found = false;
+    bool bres = false;
     const char* pValue = BSFixedString_QString(&node->m_kName);
     unsigned int length = (unsigned int)strlen(pValue);
     unsigned int uicurrPos = 1;
@@ -572,10 +572,10 @@ bool BSValueNode_ParseNameForValue(ValueNodeView* node)
     }
     pValue += length - uicurrPos + 1;
     if (*pValue) {
-        found = true;
+        bres = true;
     }
     node->iValue = atoi(pValue);
-    return found;
+    return bres;
 }
 
 // @f4 0x141cae4e0  bsmain/BSValueNode.cpp:279

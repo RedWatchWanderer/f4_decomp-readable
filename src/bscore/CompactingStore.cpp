@@ -401,12 +401,12 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
     (&value1->pStoreBlockMin)[0] = value13;
     imp_VirtualAlloc(value13, 0x10000, 0x1000, 4);
 
-    CompactingStore_FreeBlock* value14 = value1->pAllocBase;
-    (&value14->m0)[0] = (void*)(uintptr_t)value7;
-    (&value14->pRight)[0] = value14;
-    (&value14->pLeft)[0] = value14;
-    (&value1->pCurrentFree)[0] = value14;
-    (&value1->pLastBlock)[0] = value14;
+    CompactingStore_FreeBlock* pfreeBlock = value1->pAllocBase;
+    (&pfreeBlock->m0)[0] = (void*)(uintptr_t)value7;
+    (&pfreeBlock->pRight)[0] = pfreeBlock;
+    (&pfreeBlock->pLeft)[0] = pfreeBlock;
+    (&value1->pCurrentFree)[0] = pfreeBlock;
+    (&value1->pLastBlock)[0] = pfreeBlock;
     (&value1->uiNumFreeBlocks)[0] = 1;
     (&value1->uiFree)[0] = (void*)(uintptr_t)value7;
     memset_2(&value1->m38, 0, 0x210);

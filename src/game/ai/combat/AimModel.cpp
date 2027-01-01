@@ -438,10 +438,10 @@ struct Blend
 // Interpolates between the two end values by the amount.
 float Blend::AimModel_GetFireConeRadius()
 {
-    float to = 0.0f;
+    float fmaxRadius = 0.0f;
     float fminRadius = 0.0f;
-    AimModel_GetFireConeRadiusExtents(&to, &fminRadius);
-    return (to - fminRadius) * fFireConeSize + fminRadius;
+    AimModel_GetFireConeRadiusExtents(&fmaxRadius, &fminRadius);
+    return (fmaxRadius - fminRadius) * fFireConeSize + fminRadius;
 }
 
 // @f4 0x140843130  game/ai/AIProcess.h:1380

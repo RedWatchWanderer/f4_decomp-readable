@@ -750,9 +750,9 @@ public:
 // src: PC_PDB_2019 0x141afbf50
 void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
     const BSXAudio2GameSound& original = static_cast<const BSXAudio2GameSound&>(arSrcSound);
-    const uint32_t originalSample = original.GetCurrentPlaybackSamples();
-    uint32_t dstSampleOffset = originalSample;
-    if (!originalSample && static_cast<uint8_t>((uiStateFlags >> kPlaying) & 1) &&
+    const uint32_t srcSampleOffset = original.GetCurrentPlaybackSamples();
+    uint32_t dstSampleOffset = srcSampleOffset;
+    if (!srcSampleOffset && static_cast<uint8_t>((uiStateFlags >> kPlaying) & 1) &&
         !static_cast<uint8_t>((uiStateFlags >> kResumeFromCursor) & 1)) {
         dstSampleOffset = spSource->GetTotalSamples();
     } else if (original.UsesLoopPoints() && UsesLoopPoints() && original.spSource && spSource) {
@@ -763,13 +763,13 @@ void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
         uint32_t dstLoopEnd = 0;
         spSource->GetLoopPoints(dstLoopBegin, dstLoopEnd);
 
-        if (originalSample >= srcLoopBegin && originalSample < srcLoopEnd) {
+        if (srcSampleOffset >= srcLoopBegin && srcSampleOffset < srcLoopEnd) {
             const uint32_t lastLoopSample = dstLoopEnd - 2;
             const uint32_t cloneLoopLength = dstLoopEnd - dstLoopBegin;
-            const float fraction = static_cast<float>(originalSample - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
+            const float fraction = static_cast<float>(srcSampleOffset - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
             const uint32_t remapped = dstLoopBegin + static_cast<uint32_t>(fraction * static_cast<float>(cloneLoopLength));
             dstSampleOffset = remapped < lastLoopSample ? remapped : lastLoopSample;
-        } else if (originalSample >= srcLoopEnd) {
+        } else if (srcSampleOffset >= srcLoopEnd) {
             dstSampleOffset += dstLoopEnd - srcLoopEnd;
         }
     }
@@ -1549,20 +1549,20 @@ void BSXAudio2GameSound::StartSyncedPlaybackImpl(
     iSeekSampleOffset = uibossPlaybackSamples;
     if (spSource->IsStreaming()) {
       bool submit = false;
-      unsigned offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+      unsigned uidataOffsetForSample = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
       BSScrapArray<BSXAudio2DataSrc::StreamPacket *> activePacketA;
       spStreamState->GetActivePackets(activePacketA);
-      if (!activePacketA.empty() && offset < activePacketA[0]->uiOffset) {
+      if (!activePacketA.empty() && uidataOffsetForSample < activePacketA[0]->uiOffset) {
         uibossPlaybackSamples =
             spSource->GetSampleIndexForDataOffset(activePacketA[0]->uiOffset);
         spSource->AlignForFormat(uibossPlaybackSamples, false);
         iSeekSampleOffset = uibossPlaybackSamples;
-        offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+        uidataOffsetForSample = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
         submit = true;
       }
       for (auto packet : activePacketA) {
-        submit = submit || (offset >= packet->uiOffset &&
-                            offset < packet->uiOffset + packet->uiSize);
+        submit = submit || (uidataOffsetForSample >= packet->uiOffset &&
+                            uidataOffsetForSample < packet->uiOffset + packet->uiSize);
         if (submit)
           SubmitStreamPacket(*packet);
       }
@@ -3028,9 +3028,9 @@ BSTScatterTableEntry_unsigned_int_float* BSTScatterTableKernel_GetNewEntry_uint_
 {
     BSTScatterTableEntry_unsigned_int_float* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_float* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

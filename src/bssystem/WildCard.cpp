@@ -157,12 +157,12 @@ PatternResult WildCard_RecMatch(const char* apString, const char* apPattern, uns
         if (binvert)
             ++apPattern;
         const char* cpend = apPattern;
-        bool escaped = false;
+        bool blit = false;
         while (*cpend) {
-            if (escaped)
-                escaped = false;
+            if (blit)
+                blit = false;
             else if (*cpend == '\\')
-                escaped = true;
+                blit = true;
             else if (*cpend == ']')
                 break;
             ++cpend;
@@ -171,11 +171,11 @@ PatternResult WildCard_RecMatch(const char* apString, const char* apPattern, uns
             return NoMatch;
 
         char first = 0;
-        escaped = *apPattern == '-';
+        blit = *apPattern == '-';
         while (apPattern < cpend) {
-            if ((aFlags & 0x10) && !escaped && *apPattern == '\\') {
-                escaped = true;
-            } else if (!escaped && *apPattern == '-') {
+            if ((aFlags & 0x10) && !blit && *apPattern == '\\') {
+                blit = true;
+            } else if (!blit && *apPattern == '-') {
                 first = apPattern[-1];
             } else {
                 if (apPattern[1] != '-') {
@@ -187,7 +187,7 @@ PatternResult WildCard_RecMatch(const char* apString, const char* apPattern, uns
                         }
                     }
                 }
-                escaped = false;
+                blit = false;
                 first = 0;
             }
             ++apPattern;

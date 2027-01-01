@@ -3219,15 +3219,15 @@ Crime* ProcessLists::ProcessLists_GetCrimeinGlobalCrimeList(int32_t aeType, unsi
     if ((uint32_t)aeType <= PackageNS::CRIME_TYPE_COUNT)
     {
         Node* node = lists[aeType];
-        Crime* result = 0;
-        while (node && node->item && !result)
+        Crime* preturncrime = 0;
+        while (node && node->item && !preturncrime)
         {
             Crime* pcrime = node->item;
             node = node->next;
             if (pcrime && pcrime->iCrimeNumber == aiCrime)
-                result = pcrime;
+                preturncrime = pcrime;
         }
-        return result;
+        return preturncrime;
     }
     return 0;
 }
@@ -4937,12 +4937,12 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     BSSimpleList<Crime*>** ppList = GlobalCrimeListArray;
     BSSimpleList<Crime*>** const ppEnd = ppList + 7;
     for (; ppList != ppEnd; ++ppList) {
-        const BSSimpleList<Crime*>* pList = *ppList;
+        const BSSimpleList<Crime*>* pglobalList = *ppList;
         uint32_t isaveGameCount = 0;
         const uint32_t isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
-        for (const BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
-            if (pNode->m_item) {
-                pNode->m_item->SaveGame(apSaveGameBuffer);
+        for (const BSSimpleList<Crime*>* plist = pglobalList; plist; plist = plist->m_pkNext) {
+            if (plist->m_item) {
+                plist->m_item->SaveGame(apSaveGameBuffer);
                 ++isaveGameCount;
             }
         }

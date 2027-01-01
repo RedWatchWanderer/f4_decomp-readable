@@ -63,16 +63,16 @@ extern const char* BSSysInfoSystemUtility_LanguageStringsA[21];
 
 int BSSysInfoSystemUtility_GetLanguage(const char* apLanguage)
 {
-    int index = 20;
+    int lang = 20;
     const char* const* entry = BSSysInfoSystemUtility_LanguageStringsA;
     for (int i = 0; i < 21; ++i)
     {
-        if (index != 20)
+        if (lang != 20)
             break;
         if (_stricmp(entry[i], apLanguage) == 0)
-            index = i;
+            lang = i;
     }
-    return index;
+    return lang;
 }
 
 // @f4 0x14292d030  bssystemutilities/BSSysInfoSystemUtility.cpp:81

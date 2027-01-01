@@ -648,7 +648,7 @@ extern SettingT<GameSettingCollection> fAIMaxAngleRangeMovingToStartSceneDialogu
 // speed); outside it, the actor still counts as facing unless its head tracking reports the look-at out of range.
 bool Actor::CalculateIsFacingActor(TESObjectREFR* apTarget) const
 {
-    bool bfacing = true;
+    bool bface = true;
     NiAVObject* pheadNode = pCurrentProcess ? pCurrentProcess->GetHeadNode() : 0;
     if (pheadNode)
     {
@@ -686,17 +686,17 @@ bool Actor::CalculateIsFacingActor(TESObjectREFR* apTarget) const
         if (bmoving)
             fmaxangle = fAIMaxAngleRangeMovingToStartSceneDialogue.uValue.f;
         if (fangle > fmaxangle)
-            bfacing = false;
+            bface = false;
     }
 
-    if (!bfacing)
+    if (!bface)
     {
         bool boutOfRange = false;
         if (GetRace()->QUsesHeadTrackAnims() && pCurrentProcess->GetLookAt())
             GetGraphVariable(FixedStrings_strLookAtOutOfRange, boutOfRange);
-        bfacing = !boutOfRange;
+        bface = !boutOfRange;
     }
-    return bfacing;
+    return bface;
 }
 }   // namespace ns_Actor_CalculateIsFacingActor
 
@@ -2643,23 +2643,23 @@ extern "C" float Actor_GetHeight(void*);
 
 extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* arPoint, void* apCell)
 {
-    float value = 0.0f;
+    float fwaterHeight = 0.0f;
     if (apCell != nullptr)
     {
-        TESObjectCELL_GetWaterHeight(apCell, arPoint, &value);
+        TESObjectCELL_GetWaterHeight(apCell, arPoint, &fwaterHeight);
     }
     else
     {
-        value = TESObjectREFR_GetRelevantWaterHeight();
+        fwaterHeight = TESObjectREFR_GetRelevantWaterHeight();
     }
-    if (value > arPoint->z)
+    if (fwaterHeight > arPoint->z)
     {
         float factorHeight = Actor_GetHeight(self);
         if (factorHeight == 0.0f)
         {
             return 0.0f;
         }
-        return (value - arPoint->z) / factorHeight;
+        return (fwaterHeight - arPoint->z) / factorHeight;
     }
     return 0.0f;
 }
@@ -6205,14 +6205,14 @@ bool Actor::InitializeAnimationGraphVariables(
     BShkbAnimationGraph_SetVariableImpl_int(aspAnimGraph.pPtr, FixedStrings_strSyncTurnState, direction);
     int steep = 0, downward = 0;
     if (moving) {
-      float pitch = GetPitch();
+      float fdirection = GetPitch();
       const float pi = 3.14159265358979323846f;
-      if (pitch > pi)
-        pitch = fmodf(pitch - -pi, 2 * pi) - pi;
-      else if (pitch < -pi)
-        pitch = fmodf(pitch - -pi, 2 * pi) + pi;
-      downward = pitch <= 0;
-      steep = fabsf(pitch) > pi / 2;
+      if (fdirection > pi)
+        fdirection = fmodf(fdirection - -pi, 2 * pi) - pi;
+      else if (fdirection < -pi)
+        fdirection = fmodf(fdirection - -pi, 2 * pi) + pi;
+      downward = fdirection <= 0;
+      steep = fabsf(fdirection) > pi / 2;
     }
     BShkbAnimationGraph_SetVariableImpl_int(aspAnimGraph.pPtr, FixedStrings_strSyncForwardState, steep);
     BShkbAnimationGraph_SetVariableImpl_int(aspAnimGraph.pPtr, FixedStrings_strSyncStrafeState, downward);
@@ -6270,8 +6270,8 @@ void Actor_ModifyMovementData(Entity* obj, void* unused, VecOut* arMoveDelta)
 {
     if (obj->pCurrentProcess)
     {
-        ActionState* state = AIProcess_GetCharController(obj->pCurrentProcess);
-        if (state && state->bStickyCollisions && state->iNumCollisions > 0)
+        ActionState* pcontroller = AIProcess_GetCharController(obj->pCurrentProcess);
+        if (pcontroller && pcontroller->bStickyCollisions && pcontroller->iNumCollisions > 0)
         {
             arMoveDelta->x = NiPoint3_ZERO;
             arMoveDelta->y = NiPoint3_ZERO_y;

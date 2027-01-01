@@ -1404,14 +1404,14 @@ namespace ns_BSTArray_ConstructItems_IMovementTweenerAgent {
 // Fills `count` pointer slots starting at slot `start` of the array's storage with the value given (placement copies).
 void BSTArray_ConstructItems_IMovementTweenerAgent(void*** storage, uint32_t aiStartIndex, uint32_t aiCount, void* const* aP0)
 {
-    void** slot = *storage + aiStartIndex;
+    void** ploc = *storage + aiStartIndex;
     if (aiCount) {
         size_t left = aiCount;
         do {
-            if (slot) {
-                *slot = *aP0;
+            if (ploc) {
+                *ploc = *aP0;
             }
-            ++slot;
+            ++ploc;
         } while (--left);
     }
 }

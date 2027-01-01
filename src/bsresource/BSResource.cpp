@@ -4713,9 +4713,9 @@ UintBSResource_IEntryDBEntry* UintBSResource_IEntryDBEntryKernel::GetNewEntry(Ui
 {
     UintBSResource_IEntryDBEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -5139,26 +5139,26 @@ namespace BSResource
         {
             char cbuffer[260];
             const char* pSrc = apPath;
-            char* pDest = cbuffer;
+            char* pdest = cbuffer;
             unsigned int uiremain = 258;
             for (int c = *pSrc; c && uiremain--; c = *++pSrc)
             {
                 if (c == '/' || c == '\\')
-                    *pDest = char(QPathSeparator());
+                    *pdest = char(QPathSeparator());
                 else
-                    *pDest = char(c);
-                ++pDest;
+                    *pdest = char(c);
+                ++pdest;
             }
             if (pSrc > apPath)
             {
-                if (pDest[-1] == '/' || pDest[-1] == '\\')
+                if (pdest[-1] == '/' || pdest[-1] == '\\')
                 {
-                    pDest[-1] = char(QPathSeparator());
+                    pdest[-1] = char(QPathSeparator());
                 }
                 else
                 {
-                    *pDest++ = char(QPathSeparator());
-                    *pDest = 0;
+                    *pdest++ = char(QPathSeparator());
+                    *pdest = 0;
                 }
             }
             aResult = cbuffer;

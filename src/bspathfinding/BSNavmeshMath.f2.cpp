@@ -252,45 +252,45 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     if (baSet && bbSet)
       return true;
 
-    int i1;
+    int iindex2;
     int iindex3 = 0;
     switch (iindex) {
     case 0:
       if (fy < c) {
-        i1 = 2;
+        iindex2 = 2;
         iindex3 = 1;
       } else {
-        i1 = 1;
+        iindex2 = 1;
         iindex3 = 2;
       }
       break;
     case 1:
       if (fx < c) {
-        i1 = 2;
+        iindex2 = 2;
         iindex3 = 0;
       } else {
-        i1 = 0;
+        iindex2 = 0;
         iindex3 = 2;
       }
       break;
     case 2:
       if (fx < fy) {
-        i1 = 1;
+        iindex2 = 1;
         iindex3 = 0;
       } else {
-        i1 = 0;
+        iindex2 = 0;
         iindex3 = 1;
       }
       break;
     default:
-      i1 = 0;
+      iindex2 = 0;
       break;
     }
 
-    float A0 = (&AA0.x)[i1];
-    float A1 = (&AA1.x)[i1];
-    float B0 = (&BB0.x)[i1];
-    float B1 = (&BB1.x)[i1];
+    float A0 = (&AA0.x)[iindex2];
+    float A1 = (&AA1.x)[iindex2];
+    float B0 = (&BB0.x)[iindex2];
+    float B1 = (&BB1.x)[iindex2];
     if (!baSet) {
       if (B0 < A0)
         aIsect0a = AA0;

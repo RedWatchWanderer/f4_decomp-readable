@@ -716,8 +716,8 @@ bool BoundScript::operator==(const BoundScript& arOther) const
         for (unsigned ui = 0; bretVal && ui < uicount; ++ui) {
             bool bfound = false;
             const PropertySetting& property = properties()[ui];
-            for (unsigned j = 0; !bfound && j < uicount; ++j) {
-                const PropertySetting& other = arOther.properties()[j];
+            for (unsigned uiother = 0; !bfound && uiother < uicount; ++uiother) {
+                const PropertySetting& other = arOther.properties()[uiother];
                 if (property.name.pData == other.name.pData) {
                     bfound = true;
                     bretVal = property.value == other.value;

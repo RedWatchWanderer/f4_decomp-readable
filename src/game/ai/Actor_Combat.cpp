@@ -680,9 +680,9 @@ void Actor_SetCombatStyle(char* self)
 {
     ExtraDataList_SetCombatStyle(*reinterpret_cast<char**>((self + 0x100)));
     reinterpret_cast<Actor*>(self)->AddChange(0x80000000);
-    char* value5 = *reinterpret_cast<char**>((self + 0x328));
-    if (value5 != 0) {
-        CombatController_UpdateCurrentCombatStyle(value5);
+    char* pcombatController = *reinterpret_cast<char**>((self + 0x328));
+    if (pcombatController != 0) {
+        CombatController_UpdateCurrentCombatStyle(pcombatController);
     }
 }
 

@@ -44,19 +44,19 @@ void hknpAllHitsCollector_addHit(hknpUniqueBodyIdHitCollector* container);
 void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container, Query* arHit)
 {
     int64_t count = container->m_hits_m_size;
-    bool found = false;
+    bool bbodyFound = false;
     int64_t i = 0;
     if (count > 0)
     {
         do
         {
-            if (found)
+            if (bbodyFound)
                 return;
-            found = container->m_hits_m_data[i].m_hitBodyInfo_m_bodyId == arHit->m_hitBodyInfo_m_bodyId;
+            bbodyFound = container->m_hits_m_data[i].m_hitBodyInfo_m_bodyId == arHit->m_hitBodyInfo_m_bodyId;
             ++i;
         } while (i < count);
     }
-    if (!found)
+    if (!bbodyFound)
         hknpAllHitsCollector_addHit(container);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_addHit

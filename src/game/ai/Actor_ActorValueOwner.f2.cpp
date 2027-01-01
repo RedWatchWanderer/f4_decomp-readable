@@ -305,25 +305,25 @@ void Actor::ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo&
     if (aeModifier == AVM_DAMAGE) {
         afDelta = vtable->CheckClampDamageModifier(this, arInfo, afDelta);
     }
-    float total = afDelta + modifiers->fModifiers[aeModifier];
+    float fnewValue = afDelta + modifiers->fModifiers[aeModifier];
     if (aeModifier == AVM_DAMAGE) {
         if (arInfo.DamageCanBePositive()) {
-            if (total >= 0.0f) {
+            if (fnewValue >= 0.0f) {
                 goto checkEpsilon;
             }
             goto clampModifier;
         }
-        if (total > 0.0f) {
+        if (fnewValue > 0.0f) {
             goto clampModifier;
         }
     }
 checkEpsilon:
-    if (total != 0.0f && !(fabsf(total) > 0.0001f)) {
+    if (fnewValue != 0.0f && !(fabsf(fnewValue) > 0.0001f)) {
     clampModifier:
-        total = 0.0f;
+        fnewValue = 0.0f;
     }
 
-    ModActorValueFunctor procedure = {modifiers, aeModifier, total};
+    ModActorValueFunctor procedure = {modifiers, aeModifier, fnewValue};
     AlterActorValue(arInfo, procedure, apSource);
     if (&arInfo == ActorValue::QInstance().health && afDelta < 0.0f) {
         vtable->HandleHealthDamage(this, apSource, afDelta);

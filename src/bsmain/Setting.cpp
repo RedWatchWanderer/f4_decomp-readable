@@ -304,12 +304,12 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
         char* existing = const_cast<char*>(setting->uValue.str);
         if (!existing || strcmp(apString, existing) != 0)
         {
-            const size_t valueSize = strlen(apString) + 1;
-            if (key[0] != 'S' || !existing || valueSize > strlen(existing) + 1)
+            const size_t ilen = strlen(apString) + 1;
+            if (key[0] != 'S' || !existing || ilen > strlen(existing) + 1)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                char* pstr = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, valueSize + ikeyLen, 0, false));
+                char* pstr = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, ilen + ikeyLen, 0, false));
                 if (pstr)
                 {
                     char* cp = pstr + ikeyLen;
@@ -1017,11 +1017,11 @@ BSTScatterTableEntry_Setting_ptr_void_Setting* ScatterTable::BSTScatterTableKern
     const uint32_t available = freeCount;
     if (available)
     {
-        const uint32_t mask = capacity - 1;
+        const uint32_t uimask = capacity - 1;
         size_t index = freeSearchIndex;
         do
         {
-            const uint32_t nextIndex = static_cast<uint32_t>(index - 1) & mask;
+            const uint32_t nextIndex = static_cast<uint32_t>(index - 1) & uimask;
             BSTScatterTableEntry_Setting_ptr_void_Setting* pentry = apTable + nextIndex;
             index = nextIndex;
             freeSearchIndex = static_cast<uint32_t>(index);

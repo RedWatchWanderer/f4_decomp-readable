@@ -470,19 +470,19 @@ uint32_t BSShaderMaterial_ComputeCRC32(void*);
 
 uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uint32_t auiUnique, bool aCombining)
 {
-    uint32_t crc;
+    uint32_t CRC;
     StackObj20 db;
-    crc = BSShaderMaterial_ComputeCRC32(apArg1);
+    CRC = BSShaderMaterial_ComputeCRC32(apArg1);
     const char* text = BSFixedString_QString(&apArg1->m88);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     text = BSFixedString_QString(&apArg1->m90);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     text = BSFixedString_QString(&apArg1->m98);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     text = BSFixedString_QString(&apArg1->ma8);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     text = BSFixedString_QString(&apArg1->ma0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     uint8_t b4 = apArg1->ucTextureClampMode;
     float f3c = apArg1->kFalloffData_g;
     db.kFalloffData_r = apArg1->kFalloffData_r;
@@ -512,7 +512,7 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
     db.fBaseColorScale = f84;
     db.fEnvmapScale = fb0;
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, &db, 0x30, crc);
+    BSCRC32_GenerateCRC(&result, &db, 0x30, CRC);
     return result;
 }
 }   // namespace ns_BSEffectShaderMaterial_ComputeCRC32
@@ -642,9 +642,9 @@ void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint
 // Returns the checksum of the 0x30-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSEffectShaderMaterial(const void* aData, uint32_t aInitialValue, void* unused)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aData, 0x30, aInitialValue);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(&uiCRC, aData, 0x30, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x142885350

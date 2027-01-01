@@ -91,7 +91,7 @@ public:
 unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
 {
     unsigned int maxNumberOfCubemapsPerFrameC = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
-    unsigned int uiOldestFrame = 0xffffffff;
+    unsigned int bestAge = 0xffffffff;
     bool bfound = false;
     unsigned int bestIndex = 0xff;
 
@@ -105,11 +105,11 @@ unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
                 bfound = true;
                 bestIndex = i;
             }
-        } else if (BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame < uiOldestFrame) {
+        } else if (BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame < bestAge) {
             if (_InterlockedIncrement(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[i]) == 1) {
                 if (bestIndex < maxNumberOfCubemapsPerFrameC)
                     _InterlockedExchange(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[bestIndex], 0);
-                uiOldestFrame = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame;
+                bestAge = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame;
                 bestIndex = i;
             }
         }

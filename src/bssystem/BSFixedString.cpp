@@ -1994,12 +1994,12 @@ extern "C" Entry* BSStringPool_Entry_Allocate(unsigned int auiStringLength, unsi
 // BSStringPool::Entry::CreateNoLink  // src: PDB 1.10.155
 void BSStringPool_Entry_CreateNoLink(Entry** apResult, const void* apString, unsigned int auiStringLength, unsigned int auiLenInBytesWithNull)
 {
-    Entry* entry = BSStringPool_Entry_Allocate(auiStringLength, auiLenInBytesWithNull);
+    Entry* pentry = BSStringPool_Entry_Allocate(auiStringLength, auiLenInBytesWithNull);
     if (auiStringLength != 0) {
-        memcpy_s(&entry[1], auiLenInBytesWithNull, apString, auiLenInBytesWithNull);
-        *apResult = entry;
+        memcpy_s(&pentry[1], auiLenInBytesWithNull, apString, auiLenInBytesWithNull);
+        *apResult = pentry;
     } else {
-        *apResult = entry;
+        *apResult = pentry;
     }
 }
 }   // namespace ns_BSStringPool_Entry_CreateNoLink

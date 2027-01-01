@@ -6207,11 +6207,11 @@ struct BSResource_Entry
 BSResource_Entry* BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(void* self, const ID* arID)
 {
     const ID* id = arID;
-    void** slot = BSResource_REntryCache_Search_BSStaticTriShapeDB(self, id, BSResource_REntryCache_deadbeef_BSStaticTriShapeDB);
-    if (slot == nullptr)
+    void** ppresult = BSResource_REntryCache_Search_BSStaticTriShapeDB(self, id, BSResource_REntryCache_deadbeef_BSStaticTriShapeDB);
+    if (ppresult == nullptr)
         return nullptr;
 
-    BSResource_Entry* pentry = (BSResource_Entry*)*slot;
+    BSResource_Entry* pentry = (BSResource_Entry*)*ppresult;
     if (pentry == nullptr || (void*)pentry == BSResource_REntryCache_deadbeef_BSStaticTriShapeDB)
         return nullptr;
 
@@ -7180,28 +7180,28 @@ typedef BSBTreeFile::BPTree<BSStaticTriShapeDB::Index::Pager,
 template <class Pager, class Policy, uint32_t MAX_DEPTH>
 bool BSBTreeFile::BPTree<Pager, Policy, MAX_DEPTH>::CursorGoto(Cursor& arCursor, const KeyType& arKey) const {
     bool bresult = false;
-    uint32_t uiLevel = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].pPage != pRoot) {
         arCursor.PageA[0].pPage = pRoot;
         arCursor.PageA[0].uiPageIndex = uiRootPageIndex;
     }
     do {
-        const InteriorNode* pInterior = arCursor.PageA[uiLevel].pPage->AsInterior();
+        const InteriorNode* pInterior = arCursor.PageA[uidepth].pPage->AsInterior();
         if (pInterior) {
             uint32_t uiPos = Policy::QPosForKey(pInterior, arKey);
-            arCursor.uiPosA[uiLevel] = uiPos;
-            ++uiLevel;
-            if (arCursor.PageA[uiLevel].uiPageIndex != pInterior->ChildA[uiPos]) {
-                arCursor.PageA[uiLevel].pPage = reinterpret_cast<PagePtr>(pInterior->ChildA[uiPos]);
-                arCursor.PageA[uiLevel].uiPageIndex = pInterior->ChildA[uiPos];
+            arCursor.uiPosA[uidepth] = uiPos;
+            ++uidepth;
+            if (arCursor.PageA[uidepth].uiPageIndex != pInterior->ChildA[uiPos]) {
+                arCursor.PageA[uidepth].pPage = reinterpret_cast<PagePtr>(pInterior->ChildA[uiPos]);
+                arCursor.PageA[uidepth].uiPageIndex = pInterior->ChildA[uiPos];
             }
         } else {
-            bresult = Policy::Search(reinterpret_cast<const LeafNode*>(arCursor.PageA[uiLevel].pPage), arKey,
-                                    arCursor.uiPosA[uiLevel]);
-            ++uiLevel;
+            bresult = Policy::Search(reinterpret_cast<const LeafNode*>(arCursor.PageA[uidepth].pPage), arKey,
+                                    arCursor.uiPosA[uidepth]);
+            ++uidepth;
         }
-    } while (uiLevel < uiDepth);
-    arCursor.uiDepth = uiLevel;
+    } while (uidepth < uiDepth);
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 
@@ -10323,14 +10323,14 @@ namespace BSBTreeFile {
 template <>
 bool PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::Search(const LeafNode* apNode, const BSResource::ID& arKey, uint32_t& aruiPos) {
     uint32_t uiactive = GetLeafCount(apNode);
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright) {
-        uint32_t uiindex = (low + uiright) >> 1;
+    while (uileft < uiright) {
+        uint32_t uiindex = (uileft + uiright) >> 1;
         if (!(arKey > apNode->EntryA[uiindex].GetKey())) {
             uiright = uiindex;
         } else {
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         }
     }
     aruiPos = uiright;

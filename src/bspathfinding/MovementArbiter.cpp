@@ -652,9 +652,9 @@ BSTScatterTableEntry_unsigned_char_BSFixedString* BSTScatterTableKernel::BSTScat
 {
     BSTScatterTableEntry_unsigned_char_BSFixedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -1279,14 +1279,14 @@ void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, ScriptStack
 void BShkbUtils_SetStateOfStateMachine(hkbContext* arContext, ScriptFrame* arStateMachine, int aiStateIDActivate)
 {
     ScriptRuntime* prootGraph = arContext->m_rootBehavior;
-    ScriptStack* stack = arContext->m_behavior;
+    ScriptStack* plocalGraph = arContext->m_behavior;
     if (!prootGraph)
         prootGraph = arContext->m_character->m_behaviorGraph;
 
     arContext->m_behavior = 0;
     ScriptFrame* ptemplate = hkbBehaviorGraph_getNodeTemplate(prootGraph, arStateMachine);
-    hkbBehaviorGraph_setStateOfStateMachine(prootGraph, stack, ptemplate, aiStateIDActivate, arContext, true, true, true);
-    arContext->m_behavior = stack;
+    hkbBehaviorGraph_setStateOfStateMachine(prootGraph, plocalGraph, ptemplate, aiStateIDActivate, arContext, true, true, true);
+    arContext->m_behavior = plocalGraph;
     arContext->m_eventTriggeredTransition = false;
 }
 }   // namespace ns_BShkbUtils_SetStateOfStateMachine
@@ -7340,9 +7340,9 @@ BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* BSTScatterTableKernel::
 {
     BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -7378,9 +7378,9 @@ BSTScatterTableEntry_BSFixedString_int* BSTScatterTableKernel::GetNewEntry(BSTSc
 {
     BSTScatterTableEntry_BSFixedString_int* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -7416,9 +7416,9 @@ BSTScatterTableEntry_BSFixedString_BSFixedString* BSTScatterTableKernel::BSTScat
 {
     BSTScatterTableEntry_BSFixedString_BSFixedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

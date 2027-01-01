@@ -175,10 +175,10 @@ float BSNavmeshMath::SqrDistanceFromLine(const NiPoint3A& arPointC, const NiPoin
 // src: PC_PDB_2019 0x1424c4d60
 float BSNavmeshMath::GetTriangleSmallestAngle(const NiPoint3& aV0, const NiPoint3& aV1, const NiPoint3& aV2)
 {
-    float fAngle0 = GetInnerAngle(aV0, aV1, aV2);
-    float fmin = fAngle0;
+    float f0 = GetInnerAngle(aV0, aV1, aV2);
+    float fmin = f0;
     float f1 = GetInnerAngle(aV1, aV0, aV2);
-    float fSum = fAngle0 + f1;
+    float fSum = f0 + f1;
     if (fSum >= 180.0f)
         return 0.0f;
 
@@ -540,17 +540,17 @@ bool BSNavmeshMath::CheckSegmentsOverlap(NiPoint3 const& arSegment1Start, NiPoin
 {
     const NiPoint3 segment1Vec = arSegment1End - arSegment1Start;
     const float fsegment1LengthSquared = segment1Vec.SqrLength();
-    const float fStart = (arSegment2Start - arSegment1Start).Dot(segment1Vec);
-    if (fStart >= fsegment1LengthSquared)
+    const float fdot1 = (arSegment2Start - arSegment1Start).Dot(segment1Vec);
+    if (fdot1 >= fsegment1LengthSquared)
         return false;
 
-    const float fEnd = (arSegment2End - arSegment1Start).Dot(segment1Vec);
-    if (fEnd > 0.0f)
+    const float fdot2 = (arSegment2End - arSegment1Start).Dot(segment1Vec);
+    if (fdot2 > 0.0f)
     {
         const float finverseLength = 1.0f / fsegment1LengthSquared;
-        const float fOverlapStart = finverseLength * fStart;
+        const float fOverlapStart = finverseLength * fdot1;
         arfOverlapStart = fOverlapStart > 0.0f ? fOverlapStart : 0.0f;
-        float fOverlapEnd = finverseLength * fEnd;
+        float fOverlapEnd = finverseLength * fdot2;
         if (fOverlapEnd >= 1.0f)
             fOverlapEnd = 1.0f;
         arfOverlapEnd = fOverlapEnd;
@@ -741,15 +741,15 @@ void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& aVert0, const NiPoint3
     const NiPoint3 edge1 = aVert1 - aVert0;
     const NiPoint3 edge2 = aVert2 - aVert0;
     float frandEdge1 = BSRandom::Float0To1();
-    float secondWeight = BSRandom::Float0To1();
+    float frandEdge2 = BSRandom::Float0To1();
 
-    if (secondWeight + frandEdge1 >= 1.0f) {
+    if (frandEdge2 + frandEdge1 >= 1.0f) {
         frandEdge1 = 1.0f - frandEdge1;
-        secondWeight = 1.0f - secondWeight;
+        frandEdge2 = 1.0f - frandEdge2;
     }
 
     arRetPoint = aVert0;
-    arRetPoint += edge1 * frandEdge1 + edge2 * secondWeight;
+    arRetPoint += edge1 * frandEdge1 + edge2 * frandEdge2;
 }
 
 // @f4 0x1424c9680  bspathfinding/BSNavmeshMath.cpp:2464

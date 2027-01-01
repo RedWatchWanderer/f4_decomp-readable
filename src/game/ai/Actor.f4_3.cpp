@@ -1909,11 +1909,11 @@ void Actor::StopCurrentDialogue(bool abForce)
                     const ResolvedReference& headingTarget = GetHeadingTarget().get();
                     if (TESObjectREFR* headingReference = headingTarget.pointer)
                     {
-                        Actor* other = headingReference->AsActor();
-                        if (other && other->pCurrentProcess && other != pPlayer)
+                        Actor* ptarget = headingReference->AsActor();
+                        if (ptarget && ptarget->pCurrentProcess && ptarget != pPlayer)
                         {
-                            other->pCurrentProcess->SetLastGreeted(ObjectRefHandle());
-                            other->pCurrentProcess->ClearActionHeadTrackTarget(other, true);
+                            ptarget->pCurrentProcess->SetLastGreeted(ObjectRefHandle());
+                            ptarget->pCurrentProcess->ClearActionHeadTrackTarget(ptarget, true);
                         }
                     }
                     pCurrentProcess->ClearActionHeadTrackTarget(this, true);

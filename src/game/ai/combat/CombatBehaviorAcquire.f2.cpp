@@ -864,16 +864,16 @@ public:
 
 // src: PC_PDB_2019 0x1410ccb20
 void CombatBehaviorContextAcquireObject::Exit() {
-  CombatController *pController = GetCombatController();
-  if (pController->pCombatBlackboard->GetValue(AcquireObjectTimerKey).Expired()) {
+  CombatController *pcombatController = GetCombatController();
+  if (pcombatController->pCombatBlackboard->GetValue(AcquireObjectTimerKey).Expired()) {
     float ftimer;
     if (CombatBehaviorController_pCurrentThread->eStatus == 1)
-      ftimer = pController->pCombatBlackboard->GetValue(CombatDisarmedTimeStampKey).GetElapsed() < fCombatAcquireObjectDisarmedTime_uValue_str ? fCombatAcquireObjectSearchDisarmedFailedDelay_uValue_str : fCombatAcquireObjectSearchFailedDelay_uValue_str;
+      ftimer = pcombatController->pCombatBlackboard->GetValue(CombatDisarmedTimeStampKey).GetElapsed() < fCombatAcquireObjectDisarmedTime_uValue_str ? fCombatAcquireObjectSearchDisarmedFailedDelay_uValue_str : fCombatAcquireObjectSearchFailedDelay_uValue_str;
     else
       ftimer = fCombatAcquireObjectSearchSuccessDelay_uValue_str;
     AITimer timer;
     timer.Start(ftimer);
-    pController->pCombatBlackboard->Set(AcquireObjectTimerKey, timer);
+    pcombatController->pCombatBlackboard->Set(AcquireObjectTimerKey, timer);
   }
   if (Object.pObject) {
     switch (Object.pObject->GetFormType()) {

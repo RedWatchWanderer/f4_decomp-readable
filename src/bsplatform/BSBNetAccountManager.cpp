@@ -4665,13 +4665,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_Bind_BSBNetAccountManager(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_Bind_BSBNetAccountManager
 
@@ -13760,16 +13760,16 @@ struct std_vector_int_bnet__impl_StdAllocator_int
 
 uint64_t std_vector_int_bnet_impl_StdAllocator_int_Grow_to(const std_vector_int_bnet__impl_StdAllocator_int* buffer, uint64_t _Count)
 {
-    uint64_t capacity = buffer->_Myend - buffer->_Myfirst;
-    uint64_t half = capacity >> 1;
+    uint64_t _Capacity = buffer->_Myend - buffer->_Myfirst;
+    uint64_t half = _Capacity >> 1;
     uint64_t limit = 0x3fffffffffffffffULL - half;
-    if (limit < capacity)
-        capacity = 0;
+    if (limit < _Capacity)
+        _Capacity = 0;
     else
-        capacity += half;
-    if (capacity < _Count)
-        capacity = _Count;
-    return capacity;
+        _Capacity += half;
+    if (_Capacity < _Count)
+        _Capacity = _Count;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Grow_to
 
@@ -14011,12 +14011,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
         throw;
     }
 
-    const size_t size = _Mylast - _Myfirst;
+    const size_t _Size = _Mylast - _Myfirst;
     if (_Myfirst)
         bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     _Orphan_all();
     _Myend = storage + count;
-    _Mylast = storage + size;
+    _Mylast = storage + _Size;
     _Myfirst = storage;
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Reallocate

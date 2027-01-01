@@ -779,13 +779,13 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
     currentStartLocation = arEntryLocation;
     currentStartLocation.edge.iEdgeIndex = -1;
     BSFastNavmeshEdgeLocation currentEndLocation;
-    unsigned steps = 0;
+    unsigned icount = 0;
     float frayEndThreshold = BSNavmeshRaycast_fEpsilonSC * BSNavmeshRaycast_fEpsilonSC;
-    while (arArc.WithinRange(currentGoalAngle) && steps < uiArccastAngleCountC) {
+    while (arArc.WithinRange(currentGoalAngle) && icount < uiArccastAngleCountC) {
         currentStartLocation.edge.iEdgeIndex = -1;
         if (!arRayCheckFunctor(currentStartLocation, currentGoalLoc, currentEndLocation)) {
             arReturnLocation = currentEndLocation;
-            steps = uiArccastAngleCountC;
+            icount = uiArccastAngleCountC;
         } else {
             NiPoint3 goalDelta = currentGoalLoc - currentEndLocation.Location;
             if (goalDelta.SqrXYLength() > frayEndThreshold) {
@@ -801,20 +801,20 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
             currentGoalAngle.fSin = ns;
             currentGoalLoc.x = nc * radius + sphereCenter.x;
             currentGoalLoc.y = ns * radius + sphereCenter.y;
-            ++steps;
+            ++icount;
         }
     }
-    bool result;
-    if (steps == uiArccastAngleCountC) {
-        result = false;
+    bool bresult;
+    if (icount == uiArccastAngleCountC) {
+        bresult = false;
         arReturnLocation = currentEndLocation;
     } else {
         NiPoint3 lastGoalLoc = PointOnCircle(sphereCenter, radius, arArc.End);
         currentStartLocation.edge.iEdgeIndex = -1;
-        result = arRayCheckFunctor(currentStartLocation, lastGoalLoc, currentEndLocation);
+        bresult = arRayCheckFunctor(currentStartLocation, lastGoalLoc, currentEndLocation);
         arReturnLocation = currentEndLocation;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CheckArcAgainstNavMesh
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1606,9 +1606,9 @@ BSNavmeshTriangleUintEntry* BSNavmeshTriangleUintEntryKernel::GetNewEntry(BSNavm
 {
     BSNavmeshTriangleUintEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

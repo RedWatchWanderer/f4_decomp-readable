@@ -111,10 +111,10 @@ void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, 
 bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* parameters)
 {
     void* pparam = effect->pEffectParamList_m_pBase[0];
-    int width;
+    int iwidth;
     int iheight;
-    ImageSpaceTexture_GetDimensions(effect->pTextures_m_pBase->texture, &width, &iheight);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, 1.0f / (float)width, 1.0f / (float)iheight, 0.0f, 0.0f);
+    ImageSpaceTexture_GetDimensions(effect->pTextures_m_pBase->texture, &iwidth, &iheight);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, 1.0f / (float)iwidth, 1.0f / (float)iheight, 0.0f, 0.0f);
     return true;
 }
 

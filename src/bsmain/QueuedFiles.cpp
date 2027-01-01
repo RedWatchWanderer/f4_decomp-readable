@@ -584,12 +584,12 @@ extern "C" const char* BSFixedString_QString(void* aObj);
 bool QueuedNamedFile::GetDescription(char* apDescription, uint32_t aBufferSize)
 {
     bool bresult = true;
-    const char* name = BSFixedString_QString(this + 0x60);
-    if (!name) {
-        name = "Unnamed QueuedNamedFile";
+    const char* pname = BSFixedString_QString(this + 0x60);
+    if (!pname) {
+        pname = "Unnamed QueuedNamedFile";
         bresult = false;
     }
-    strncpy_s(apDescription, (size_t)aBufferSize + 1, name, aBufferSize);
+    strncpy_s(apDescription, (size_t)aBufferSize + 1, pname, aBufferSize);
     return bresult;
 }
 

@@ -399,7 +399,7 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
     BoxCorner kboxpoints[8];
     GetOrientedBoxCorners(*this, kboxpoints);
 
-    bool visible = true;
+    bool bresult = true;
     int iplaneActiveFlag = 1;
     int jstride = 1;
     int jstart = 0;
@@ -411,15 +411,15 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
     }
     const int64_t start = jstart;
     const int64_t step = jstride;
-    for (int plane = 0; plane < 6 && visible; ++plane, iplaneActiveFlag <<= 1) {
+    for (int plane = 0; plane < 6 && bresult; ++plane, iplaneActiveFlag <<= 1) {
         if (aPlanes.m_uiActivePlanes & iplaneActiveFlag) {
-            bool allOutside = true;
-            for (int64_t corner = start; corner < 8 && allOutside; corner += step)
-                allOutside = aPlanes.m_akCullingPlanes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;
-            visible = !allOutside;
+            bool ballneg = true;
+            for (int64_t corner = start; corner < 8 && ballneg; corner += step)
+                ballneg = aPlanes.m_akCullingPlanes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;
+            bresult = !ballneg;
         }
     }
-    return visible;
+    return bresult;
 }
 }   // namespace ns_BSMultiBoundOBB_WithinFrustum
 

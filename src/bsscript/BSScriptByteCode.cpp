@@ -911,14 +911,14 @@ namespace ByteCode
         unsigned int uiinstructionNumber = 0;
         const void* pstreamStart = pkInstructions;
         BSBitReader stream(pstreamStart, 0);
-        bool bValid = true;
-        while (bValid && stream.GetBitOffset(pstreamStart) < uiNumInstructionBits && uiinstructionNumber < auiInstructionNumber)
+        bool bvalid = true;
+        while (bvalid && stream.GetBitOffset(pstreamStart) < uiNumInstructionBits && uiinstructionNumber < auiInstructionNumber)
         {
             ++uiinstructionNumber;
-            bValid = ScanInstruction(stream, Argument::SkipBitStream);
+            bvalid = ScanInstruction(stream, Argument::SkipBitStream);
         }
 
-        if (!bValid || stream.GetBitOffset(pstreamStart) >= uiNumInstructionBits)
+        if (!bvalid || stream.GetBitOffset(pstreamStart) >= uiNumInstructionBits)
             stream = BSBitReader(pstreamStart, uiNumInstructionBits);
 
         return stream.GetBitOffset(pstreamStart);
@@ -964,16 +964,16 @@ int32_t PackedInstructionStream::GetInstructionNumberForOffset(uint32_t auiInstr
 {
     const uint8_t* pstreamStart = pkInstructions;
     uint32_t uiinstructionNumber = 0;
-    bool ok = true;
+    bool bvalid = true;
     BSBitReader stream = { pstreamStart, 0 };
 
-    while (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) < auiInstructionOffset)
+    while (bvalid && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) < auiInstructionOffset)
     {
         ++uiinstructionNumber;
-        ok = ScanInstruction(stream, &Argument::SkipBitStream);
+        bvalid = ScanInstruction(stream, &Argument::SkipBitStream);
     }
 
-    if (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) == auiInstructionOffset)
+    if (bvalid && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) == auiInstructionOffset)
         return uiinstructionNumber;
 
     return -1;
@@ -1008,12 +1008,12 @@ void BSCRC32_GenerateCRC(uint32_t* checksum, const void* data, uint32_t bytes, u
 uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() const
 {
     const uint32_t* data = pkInstructions;
-    uint32_t checksum = 0;
+    uint32_t uiresult = 0;
     if (data && uiNumInstructionBits)
     {
         const uint32_t uinumInstructionBytes = ((uiNumInstructionBits + 31) >> 3) & ~3u;
-        BSCRC32_GenerateCRC(&checksum, data, uinumInstructionBytes, 0);
-        return checksum;
+        BSCRC32_GenerateCRC(&uiresult, data, uinumInstructionBytes, 0);
+        return uiresult;
     }
     return 0;
 }

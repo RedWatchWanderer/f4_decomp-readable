@@ -3382,9 +3382,9 @@ BSTScatterTableEntry_unsigned_short_unsigned_short* BSTScatterTableKernel_GetNew
 {
     BSTScatterTableEntry_unsigned_short_unsigned_short* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_short_unsigned_short* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

@@ -23,18 +23,18 @@ bool BSStringUtilities_IsWhitespace(char acTestChar)
 // True when the text is null, empty or only spaces, tabs and line breaks.
 bool BSStringUtilities_IsWhitespaceString(const char* apcTestString)
 {
-    bool blank = true;
-    while (blank)
+    bool bonlyWS = true;
+    while (bonlyWS)
     {
         if (!apcTestString || !*apcTestString)
         {
             break;
         }
         char c = *apcTestString;
-        blank = c == ' ' || c == '\t' || c == '\n' || c == '\r';
+        bonlyWS = c == ' ' || c == '\t' || c == '\n' || c == '\r';
         ++apcTestString;
     }
-    return blank;
+    return bonlyWS;
 }
 
 // @f4 0x141b13bc0  bscore/BSStringUtilities.cpp:39
@@ -43,27 +43,27 @@ bool BSStringUtilities_IsWhitespaceString(const char* apcTestString)
 // src: PDB 1.10.155 name BSStringUtilities::IsNumericString.
 bool BSStringUtilities_IsNumericString(const char* apTestString)
 {
-    bool valid = true;
+    bool bonlyNumeric = true;
     bool bfoundPeriod = false;
     bool bfirstChar = true;
 
-    while (valid) {
+    while (bonlyNumeric) {
         if (apTestString == NULL || *apTestString == '\0')
             break;
 
         char ctest = *apTestString;
         if (ctest == '.') {
-            valid = !bfoundPeriod;
+            bonlyNumeric = !bfoundPeriod;
             bfoundPeriod = true;
         } else {
-            valid = (ctest >= '0' && ctest <= '9') || (bfirstChar && ctest == '-');
+            bonlyNumeric = (ctest >= '0' && ctest <= '9') || (bfirstChar && ctest == '-');
         }
 
         ++apTestString;
         bfirstChar = false;
     }
 
-    return valid;
+    return bonlyNumeric;
 }
 
 // @f4 0x141b13c20  bscore/BSStringUtilities.cpp:65
@@ -121,7 +121,7 @@ bool BSStringUtilities_FindStrippedEnds(const char* apString, size_t* aruiStart,
     if (apString) {
         size_t length = strlen(apString);
         size_t end = 0;
-        size_t begin = length;
+        size_t uistart = length;
         for (size_t uipos = 0; uipos < length; ++uipos) {
             switch (apString[uipos]) {
             case '\t':
@@ -130,13 +130,13 @@ bool BSStringUtilities_FindStrippedEnds(const char* apString, size_t* aruiStart,
             case ' ':
                 break;
             default:
-                begin = begin < uipos ? begin : uipos;
+                uistart = uistart < uipos ? uistart : uipos;
                 end = end > uipos ? end : uipos;
                 break;
             }
         }
-        if (begin <= end && begin < length) {
-            *aruiStart = begin;
+        if (uistart <= end && uistart < length) {
+            *aruiStart = uistart;
             *aruiEnd = end;
             found = true;
         }

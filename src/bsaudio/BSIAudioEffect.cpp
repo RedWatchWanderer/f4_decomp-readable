@@ -434,22 +434,22 @@ namespace BSAudioEffects
     bool BSOverdriveParams::Deserialize(const BSStorage& arBuffer)
     {
         unsigned int uiversion = 0;
-        bool readVersion = arBuffer.Read(uiversion) == ::BSStorageDefs::NONE;
-        if (readVersion) {
+        bool bsuccess = arBuffer.Read(uiversion) == ::BSStorageDefs::NONE;
+        if (bsuccess) {
             switch (uiversion) {
             case 1:
-                readVersion = arBuffer.Read(fInGain) == ::BSStorageDefs::NONE &&
+                bsuccess = arBuffer.Read(fInGain) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fOutGain) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fHighThresh) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fLowThresh) == ::BSStorageDefs::NONE &&
                     arBuffer.GetPosition() == arBuffer.GetSize();
                 break;
             default:
-                readVersion = false;
+                bsuccess = false;
                 break;
             }
         }
-        return readVersion;
+        return bsuccess;
     }
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_Deserialize
@@ -871,26 +871,26 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSStateVariableFilterParams::Deserialize(const BSStorage& arBuffer)
 {
     uint32_t uiversion = 0;
-    bool bResult = arBuffer.ReadValue(uiversion);
-    if (bResult)
+    bool bsuccess = arBuffer.ReadValue(uiversion);
+    if (bsuccess)
     {
         switch (uiversion)
         {
         case 1:
             {
-            bResult = arBuffer.ReadValue(fCenterFreq) && arBuffer.ReadValue(fQValue);
+            bsuccess = arBuffer.ReadValue(fCenterFreq) && arBuffer.ReadValue(fQValue);
             uint32_t uitemp = 0;
-            bResult = bResult && arBuffer.ReadValue(uitemp);
+            bsuccess = bsuccess && arBuffer.ReadValue(uitemp);
             eFilterMode = (FILTER_MODE)uitemp;
-            bResult = bResult && arBuffer.GetPosition() == arBuffer.GetSize();
+            bsuccess = bsuccess && arBuffer.GetPosition() == arBuffer.GetSize();
             }
             break;
         default:
-            bResult = false;
+            bsuccess = false;
             break;
         }
     }
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_Deserialize
 
@@ -1289,19 +1289,19 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSDelayEffectParams::Deserialize(const BSStorage& arBuffer)
 {
     unsigned int version = 0;
-    bool bResult = arBuffer.ReadVersion(version);
-    if (bResult) {
+    bool success = arBuffer.ReadVersion(version);
+    if (success) {
         switch (version) {
         case 1:
-            bResult = arBuffer.ReadValue(WetPct) && arBuffer.ReadValue(FeedbackPct) && arBuffer.ReadValue(DelayMS)
+            success = arBuffer.ReadValue(WetPct) && arBuffer.ReadValue(FeedbackPct) && arBuffer.ReadValue(DelayMS)
                 && arBuffer.GetPosition() == arBuffer.GetSize();
             break;
         default:
-            bResult = false;
+            success = false;
             break;
         }
     }
-    return bResult;
+    return success;
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_Deserialize
 
@@ -2721,9 +2721,9 @@ UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParam
 {
     UintIBSTCreatorBSIAudioEffectParametersEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

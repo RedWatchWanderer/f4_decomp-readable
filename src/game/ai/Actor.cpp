@@ -9986,11 +9986,11 @@ uint64_t Actor_GetClassFullName(layout::Actor* self)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetRaceFullName(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x418));
-    if (value1 != 0) {
-        uint32_t result3 = reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullNameLength();
+    char* prace = *reinterpret_cast<char**>((self + 0x418));
+    if (prace != 0) {
+        uint32_t result3 = reinterpret_cast<TESFullName*>(prace + 0x20)->GetFullNameLength();
         if (result3 != 0) {
-            return (char *)((TESFullName *)(value1 + 0x20))->GetFullName();
+            return (char *)((TESFullName *)(prace + 0x20))->GetFullName();
         }
         return "";
     }
@@ -27930,24 +27930,24 @@ void Actor_CreateDismemberedLimbs(Actor* actor)
     for (unsigned i = 0; i < count; ++i)
     {
         DismemberedLimb* limb = limbs->DismemberedLimbs_pBuffer[i];
-        uint32_t limbType = limb->cLimb;
-        if (!BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(race, limbType))
+        uint32_t elimb = limb->cLimb;
+        if (!BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(race, elimb))
             continue;
 
         void* unk300 = actor->pCurrentProcess;
-        NiNode* plimbRoot = AIProcess_GetDamageNode(unk300, limbType);
+        NiNode* plimbRoot = AIProcess_GetDamageNode(unk300, elimb);
         bool alreadyPresent = false;
         if (plimbRoot && plimbRoot->m_pkParent)
         {
             B97A10Result_140d9ea70* pextra = NiObjectNET_GetExtraData(plimbRoot->m_pkParent, &BSDismembermentLimbExtraData_sTag);
-            if (pextra && pextra->unk18 == limbType)
+            if (pextra && pextra->unk18 == elimb)
                 alreadyPresent = true;
         }
         if (alreadyPresent)
             continue;
 
         if (limb->bLimbRemoved || limb->bLimbExploded)
-            bremovedDismemberedLimb |= Actor_RemoveDismemberedLimb(actor, limbType, 0);
+            bremovedDismemberedLimb |= Actor_RemoveDismemberedLimb(actor, elimb, 0);
     }
 
     if (bremovedDismemberedLimb)

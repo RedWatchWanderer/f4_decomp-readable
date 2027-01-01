@@ -1370,11 +1370,11 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
     return;
   if (currentState.pPtr && currentState.pPtr == CameraStatesA[7].pPtr)
     return;
-  TESFurniture *pFurniture =
+  TESFurniture *pfurniture =
       bFurniture ? static_cast<TESFurniture *>(apFurnitureREFR->data_pObjectReference) : 0;
   FurnitureCameraState *pstate =
       reinterpret_cast<FurnitureCameraState *>(CameraStatesA[9].pPtr);
-  if (bFurniture && pFurniture->IsWorkbench(apFurnitureREFR)) {
+  if (bFurniture && pfurniture->IsWorkbench(apFurnitureREFR)) {
     TESCameraState *pWorkbenchState = CameraStatesA[8].pPtr;
     if (currentState.pPtr && currentState.pPtr == CameraStatesA[6].pPtr) {
       TempReturnStatesA.BSTArray_Add_PlayerCamera(pWorkbenchState);

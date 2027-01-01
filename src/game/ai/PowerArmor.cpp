@@ -1229,8 +1229,8 @@ void InitiatePowerArmorEnter(Actor& arWearer, TESObjectREFR& arArmorFurniture, b
         Actor* cameraTarget = spcameraTarget.m_pObject;
         if (cameraTarget == wearer)
         {
-            uint32_t group = PlayerCamera_SetReferenceCollisionGroupToCamera(furniture);
-            ExtraDataList_SetPowerArmorCollisionGroup(*(ExtraDataList**)((uint8_t*)wearer + 0x100), group);
+            uint32_t uiFurnitureCollisionGroup = PlayerCamera_SetReferenceCollisionGroupToCamera(furniture);
+            ExtraDataList_SetPowerArmorCollisionGroup(*(ExtraDataList**)((uint8_t*)wearer + 0x100), uiFurnitureCollisionGroup);
             cameraTarget = spcameraTarget.m_pObject;
         }
 

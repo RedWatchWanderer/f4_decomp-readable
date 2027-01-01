@@ -432,32 +432,32 @@ bool BSMultiBoundAABB::WithinFrustum(const NiFrustumPlanes& aPlanes) const
     kboxpoints[7].y = loY;
     kboxpoints[7].z = loZ;
 
-    bool inside = true;
-    int step = 1;
+    bool bresult = true;
+    int jstride = 1;
     int iplaneActiveFlag = 1;
     int jstart = 0;
     unsigned int heightBits;
     memcpy(&heightBits, &HalfExtents.z, sizeof(heightBits));
     if (heightBits == 0) {
-        step = 2;
+        jstride = 2;
         jstart = 1;
     }
 
-    for (int i = 0; i < 6 && inside; ++i, iplaneActiveFlag <<= 1) {
+    for (int i = 0; i < 6 && bresult; ++i, iplaneActiveFlag <<= 1) {
         if (aPlanes.m_uiActivePlanes & iplaneActiveFlag) {
-            bool allBehind = true;
-            for (int j = jstart; j < 8 && allBehind; j += step) {
+            bool ballneg = true;
+            for (int j = jstart; j < 8 && ballneg; j += jstride) {
                 const NiPoint3& point = kboxpoints[j];
                 const NiPlane& plane = aPlanes.m_akCullingPlanes[i];
                 const NiPoint3& normal = plane.m_kNormal;
                 const float distance = point.x * normal.x + point.y * normal.y + point.z * normal.z - plane.m_fConstant;
                 const int side = !(distance >= 0.0f) ? 2 : (distance > 0.0f ? 1 : 0);
-                allBehind = side == 2;
+                ballneg = side == 2;
             }
-            inside = !allBehind;
+            bresult = !ballneg;
         }
     }
-    return inside;
+    return bresult;
 }
 }   // namespace ns_BSMultiBoundAABB_WithinFrustum
 

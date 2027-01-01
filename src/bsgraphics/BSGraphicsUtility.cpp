@@ -227,7 +227,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     uint64_t uiDesc=0;
     unsigned uistride[2];
     unsigned uiPositionsOffset=0;
-    unsigned uiTexCoords0Offset=0;
+    unsigned uitexcoord0_offset=0;
     unsigned uitexcoord1_offset=0;
     unsigned uinormal_offset=0;
     unsigned uibinormal_offset=0;
@@ -238,7 +238,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     uistride[0]=0;
     uistride[1]=0;
     PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,Position,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords0,uiTexCoords0Offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords0,uitexcoord0_offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,TexCoord1,8,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,Normal,4,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,Binormal,4,auiDynamicFlags);
@@ -269,7 +269,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
         if (apTexCoords0 && !((auiDynamicFlags >> 1) & 1))
         {
-            unsigned short* pDst = (unsigned short*)(apBuffer + uiTexCoords0Offset);
+            unsigned short* pDst = (unsigned short*)(apBuffer + uitexcoord0_offset);
             ConvertFloatToHalfStream(pDst, uistride[0], (float*)apTexCoords0, 8, auiNumVertices, apVertexMap);
             ConvertFloatToHalfStream(pDst + 1, uistride[0], (float*)apTexCoords0 + 1, 8, auiNumVertices, apVertexMap);
         }
@@ -1875,20 +1875,20 @@ void BSGraphics::Utility::ApplySkinningToGeometry(BSTriShape *apTriShape, NiPoin
                                                   NiPoint3 *apNormalsOut,
                                                   TriShapeDataAccess *apTriShapeDataAccess) {
   unsigned int uivertcount = apTriShape->usVertexCount;
-  __m128 *pVertices = static_cast<__m128 *>(
+  __m128 *pxmverts = static_cast<__m128 *>(
       GetMemoryManager().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
-  __m128 *pNormals = 0;
+  __m128 *pxmnorms = 0;
   if (apNormalsOut)
-    pNormals = static_cast<__m128 *>(
+    pxmnorms = static_cast<__m128 *>(
         GetMemoryManager().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
-  ApplySkinningToGeometry(apTriShape, pVertices, pNormals, apTriShapeDataAccess);
+  ApplySkinningToGeometry(apTriShape, pxmverts, pxmnorms, apTriShapeDataAccess);
   for (unsigned int i = 0; i < uivertcount; ++i) {
-    XMStoreFloat3(&apVerticesOut[i], pVertices[i]);
+    XMStoreFloat3(&apVerticesOut[i], pxmverts[i]);
     if (apNormalsOut)
-      XMStoreFloat3(&apNormalsOut[i], pNormals[i]);
+      XMStoreFloat3(&apNormalsOut[i], pxmnorms[i]);
   }
-  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pVertices);
-  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pNormals);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pxmverts);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pxmnorms);
 }
 }   // namespace ns_BSGraphics_Utility_ApplySkinningToGeometry_NiPoint3
 
@@ -6121,10 +6121,10 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& vOrigin, const __m128& v
                           bool abCull, __m128& vIntersect, float& distance,
                           float& baryU, float& baryV)
 {
-    __m128 edge1 = _mm_sub_ps(vV2, vV1);
+    __m128 vEdge1 = _mm_sub_ps(vV2, vV1);
     __m128 vEdge2 = _mm_sub_ps(vV3, vV1);
     __m128 vPt = cross3(vDir, vEdge2);
-    __m128 vdet = dot3(edge1, vPt);
+    __m128 vdet = dot3(vEdge1, vPt);
     __m128 zero = _mm_setzero_ps();
     __m128 u, v, t;
     if (_mm_cvtss_f32(vdet) >= 0.00001f) {
@@ -6132,7 +6132,7 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& vOrigin, const __m128& v
         u = dot3(vS, vPt);
         if (firstLaneSet(either(_mm_cmplt_ps(u, zero), _mm_cmplt_ps(vdet, u))))
             return false;
-        __m128 q = cross3(vS, edge1);
+        __m128 q = cross3(vS, vEdge1);
         v = dot3(vDir, q);
         if (firstLaneSet(either(_mm_cmplt_ps(v, zero), _mm_cmpgt_ps(_mm_add_ps(u, v), vdet))))
             return false;
@@ -6144,7 +6144,7 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& vOrigin, const __m128& v
         u = dot3(vS, vPt);
         if (firstLaneSet(either(_mm_cmpgt_ps(u, zero), _mm_cmpgt_ps(vdet, u))))
             return false;
-        __m128 q = cross3(vS, edge1);
+        __m128 q = cross3(vS, vEdge1);
         v = dot3(vDir, q);
         if (firstLaneSet(either(_mm_cmpgt_ps(v, zero), _mm_cmplt_ps(_mm_add_ps(u, v), vdet))))
             return false;

@@ -2551,9 +2551,9 @@ struct ShortKey
 
 uint32_t ShortKey::BSCRC32_CRC_short_BSIntToType(uint32_t aInitialValue) const
 {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, value, aInitialValue);
-    return hash;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_2(&uiCRC, value, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_short_BSIntToType
 

@@ -745,16 +745,16 @@ struct HeapBlock {
 extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlock* apBlock)
 {
     uint64_t rax = apBlock->uiMemSize;
-    uint64_t rcx = 0x1fffffffffffffffULL;
-    rax &= rcx;
-    rcx = 1;
-    if (((rax + 0xf) >> 4) > rcx) {
-        rcx = (rax + 0xf) >> 4;
+    uint64_t uismallFreeListIndex = 0x1fffffffffffffffULL;
+    rax &= uismallFreeListIndex;
+    uismallFreeListIndex = 1;
+    if (((rax + 0xf) >> 4) > uismallFreeListIndex) {
+        uismallFreeListIndex = (rax + 0xf) >> 4;
     }
-    --rcx;
-    if (rcx < 0x20) {
-        if (self->SmallFreeListsA[rcx] == apBlock) {
-            self->SmallFreeListsA[rcx] = apBlock->pNextFree;
+    --uismallFreeListIndex;
+    if (uismallFreeListIndex < 0x20) {
+        if (self->SmallFreeListsA[uismallFreeListIndex] == apBlock) {
+            self->SmallFreeListsA[uismallFreeListIndex] = apBlock->pNextFree;
         }
         HeapBlock* prev = apBlock->FreeOrUsed;
         HeapBlock* next = apBlock->pNextFree;

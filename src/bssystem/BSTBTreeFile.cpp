@@ -409,8 +409,8 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
     if (pPage)
     {
         unsigned int uicount = uiTableSize;
-        unsigned int uiMask = uicount - 1;
-        unsigned int uiIndex = (unsigned int)auiPageIndex & uiMask;
+        unsigned int uimask = uicount - 1;
+        unsigned int uiIndex = (unsigned int)auiPageIndex & uimask;
         do
         {
             PageInfo* pExisting = ppTable[uiIndex];
@@ -424,7 +424,7 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
             }
             else
             {
-                uiIndex = (uiIndex * 5 + 1) & uiMask;
+                uiIndex = (uiIndex * 5 + 1) & uimask;
             }
             --uicount;
         } while (uicount && !bResult);
@@ -464,10 +464,10 @@ public:
 // src: PC_PDB_2019 0x141b59900
 void PageInfoTable::ReleaseInfo(PageInfo*& arpPage)
 {
-    unsigned int uiFlags = arpPage->uiFlags - 1;
-    if ((uiFlags & 0x0FFFFFFFu) == 0)
+    unsigned int uiflags = arpPage->uiFlags - 1;
+    if ((uiflags & 0x0FFFFFFFu) == 0)
     {
-        if ((uiFlags & 0x10000000u) != 0)
+        if ((uiflags & 0x10000000u) != 0)
         {
             arpPage->uiFlags = 0;
             arpPage->pLeft = pAvail;
@@ -487,14 +487,14 @@ void PageInfoTable::ReleaseInfo(PageInfo*& arpPage)
                 arpPage->pLeft = arpPage->pRight = arpPage;
                 pLRU = arpPage;
             }
-            uiDirtyOnLRU += (uiFlags >> 31);
-            arpPage->uiFlags = uiFlags | 0x40000000u;
+            uiDirtyOnLRU += (uiflags >> 31);
+            arpPage->uiFlags = uiflags | 0x40000000u;
         }
         arpPage = 0;
     }
     else
     {
-        arpPage->uiFlags = uiFlags;
+        arpPage->uiFlags = uiflags;
     }
 }
 }

@@ -517,15 +517,15 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t aiEffectIndex,
 {
     owner->pEffectList.SetAt(aiEffectIndex, apEffect);
     owner->pEffectParamList.SetAt(aiEffectIndex, apParam);
-    int* rec = (int*)owner->pEffectOutput.base[aiEffectIndex];
-    if (rec == 0)
+    int* piOutputTex = (int*)owner->pEffectOutput.base[aiEffectIndex];
+    if (piOutputTex == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        rec = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        piOutputTex = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     }
-    *rec = aiOutput;
-    owner->pEffectOutput.SetAt(aiEffectIndex, rec);
+    *piOutputTex = aiOutput;
+    owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
     apEffect->iNbOutput = 1;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect

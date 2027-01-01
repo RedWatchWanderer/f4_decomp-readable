@@ -2748,22 +2748,22 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
         unsigned int uiSlot = (auiPassEnum + auiGroup) & CommandBufferPasses.uiUnknown14;
         unsigned int uichain = CommandBufferPasses.puiUnknown08[uiSlot];
         unsigned __int64 uikey = (static_cast<unsigned __int64>(auiGroup) << 32) | auiPassEnum;
-        unsigned int uiIndex = 0;
+        unsigned int uiindex = 0;
 
         if ((uichain & 0xffff0000) != 0xffff0000)
         {
-            uiIndex = uichain >> 16;
-            if (CommandBufferPassesA[uiIndex].uiUnknown08 == uikey)
-                pData = CommandBufferPassesA[uiIndex].pUnknown00;
+            uiindex = uichain >> 16;
+            if (CommandBufferPassesA[uiindex].uiUnknown08 == uikey)
+                pData = CommandBufferPassesA[uiindex].pUnknown00;
             while (!pData && (uichain & 0xffff) != 0xffff)
             {
                 uichain = CommandBufferPasses.puiUnknown08[uichain & 0xffff];
-                uiIndex = uichain >> 16;
-                if (CommandBufferPassesA[uiIndex].uiUnknown08 == uikey)
+                uiindex = uichain >> 16;
+                if (CommandBufferPassesA[uiindex].uiUnknown08 == uikey)
                 {
-                    pData = CommandBufferPassesA[uiIndex].pUnknown00;
+                    pData = CommandBufferPassesA[uiindex].pUnknown00;
                     if (!pData)
-                        pData = AllocateCommandBufferPassesData(uiIndex);
+                        pData = AllocateCommandBufferPassesData(uiindex);
                 }
             }
         }
@@ -2778,19 +2778,19 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
         }
         else
         {
-            uiIndex = CommandBufferPassesA.AddUninitialized();
-            if (uiIndex != 0xffffffff)
+            uiindex = CommandBufferPassesA.AddUninitialized();
+            if (uiindex != 0xffffffff)
             {
                 const CommandBufferPassesDataEntry kEmptyEntry = { 0, 0 };
-                new (&CommandBufferPassesA[uiIndex]) CommandBufferPassesDataEntry(kEmptyEntry);
+                new (&CommandBufferPassesA[uiindex]) CommandBufferPassesDataEntry(kEmptyEntry);
             }
-            pData = AllocateCommandBufferPassesData(uiIndex);
-            CommandBufferPassesA[uiIndex].uiUnknown08 = uikey;
-            rMap.Insert(uiIndex, CommandBufferPassesA);
+            pData = AllocateCommandBufferPassesData(uiindex);
+            CommandBufferPassesA[uiindex].uiUnknown08 = uikey;
+            rMap.Insert(uiindex, CommandBufferPassesA);
         }
 
         if (auiGroup == 0xffffffff && apPassGroup)
-            apPassGroup->usCommandBufferPasses = static_cast<unsigned short>(uiIndex);
+            apPassGroup->usCommandBufferPasses = static_cast<unsigned short>(uiindex);
     }
 
     if (pData->pCurrentBuffer != &pData->pBuffer[8192])

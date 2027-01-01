@@ -8352,27 +8352,27 @@ void std_vector_Insert_Platform(PlatformVector* self, std__Vector_const_iterator
     capacity = 0x3fffffffffffffffull - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
     if (capacity < need)
       capacity = need;
-    Platform* newvec = (Platform*)bnet_impl_Memory_s_allocator(capacity * sizeof(Platform));
-    Platform* ptr = newvec;
+    Platform* _Newvec = (Platform*)bnet_impl_Memory_s_allocator(capacity * sizeof(Platform));
+    Platform* ptr = _Newvec;
     try
     {
       PlatformAlloc al;
-      ptr = std_Uninit_move_Platform(self->first, _Where._Ptr, newvec, al, 0, ScalarPtrTag());
+      ptr = std_Uninit_move_Platform(self->first, _Where._Ptr, _Newvec, al, 0, ScalarPtrTag());
       ptr = std_Uninit_copy_Platform_Nonscalar_ptr_iterator_tag(first, last, ptr, al, ScalarPtrTag());
       std_Uninit_move_Platform(_Where._Ptr, self->last, ptr, al, 0, ScalarPtrTag());
     }
     catch (...)
     {
-      bnet_impl_detail_ToValue_ctor_helper(newvec);
+      bnet_impl_detail_ToValue_ctor_helper(_Newvec);
       throw;
     }
     count += self->last - self->first;
     if (self->first != 0)
       bnet_impl_detail_ToValue_ctor_helper(self->first);
     self->_Orphan_all();
-    self->end = newvec + capacity;
-    self->last = newvec + count;
-    self->first = newvec;
+    self->end = _Newvec + capacity;
+    self->last = _Newvec + count;
+    self->first = _Newvec;
   }
   else
   {
@@ -8397,9 +8397,9 @@ unsigned int *std_Move_bnet_Platform_bnet_Platform_BSModsManager(unsigned int *s
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
 unsigned int *std_Move_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
 {
-    size_t count = (size_t)(end - source);
-    memmove(target, source, count * sizeof(unsigned int));
-    return target + count;
+    size_t _Count = (size_t)(end - source);
+    memmove(target, source, _Count * sizeof(unsigned int));
+    return target + _Count;
 }
 
 // @f4 0x142589cb0  VC/functional:516
@@ -10115,10 +10115,10 @@ struct std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform {
 
 // src: VS2012 <vector> (insert(where, first, last))
 IntIterator std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_insert_Platform(IntIterator where, const int32_t* _First, const int32_t* _Last) {
-    ptrdiff_t offset = where.ptr - _Myfirst;
+    ptrdiff_t _Off = where.ptr - _Myfirst;
     forward_iterator_tag tag;
     std_vector_Insert_Platform(this, where.ptr, _First, _Last, tag);
-    return IntIterator(_Myfirst + offset);
+    return IntIterator(_Myfirst + _Off);
 }
 }   // namespace ns_std_vector_insert_Platform
 

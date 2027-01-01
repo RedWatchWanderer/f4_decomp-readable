@@ -44,17 +44,17 @@ void BShkNonTransformController::ConstructionInfo::ParseName()
     const char* pname = input;
     const char* first = 0;
     const char* ptargetDelim = 0;
-    const char* cursor = pname;
+    const char* ptemp = pname;
     for (;;) {
-        char ch = *cursor;
+        char ch = *ptemp;
         if (!ch) return;
-        if (ch == ':') { first = cursor; break; }
-        ++cursor;
+        if (ch == ':') { first = ptemp; break; }
+        ++ptemp;
     }
     const char* ptypeDelim = first + 1;
-    cursor = first + 1;
-    for (; *cursor; ++cursor) {
-        if (*cursor == ':') { ptargetDelim = cursor; break; }
+    ptemp = first + 1;
+    for (; *ptemp; ++ptemp) {
+        if (*ptemp == ':') { ptargetDelim = ptemp; break; }
     }
     if (first && SetString(typeText, pname, (unsigned int)(first - pname), 32))
     {

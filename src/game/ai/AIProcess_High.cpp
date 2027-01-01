@@ -11401,8 +11401,8 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
     AIProcess_Set3DUpdateFlag(process, RESET_MODEL);
     ActiveEffectList_Load(&process->pMiddleHigh->activeEffects, apLoadGameBuffer);
     ReadFormInto<MagicItem>(apLoadGameBuffer, process->pMiddleHigh->pCurrentPackageSpell);
-    uint32_t equipCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    MiddleHighUtil_LoadQueuedItems(&process->pMiddleHigh->pListItemstoEquipUnequip, equipCount, apLoadGameBuffer);
+    uint32_t uicount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    MiddleHighUtil_LoadQueuedItems(&process->pMiddleHigh->pListItemstoEquipUnequip, uicount, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pMiddleHigh->fBleedoutRate, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pMiddleHigh->fBleedoutTimer, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pMiddleHigh->fBleedoutMaxHealth, 4, 4);

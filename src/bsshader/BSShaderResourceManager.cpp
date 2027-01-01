@@ -880,13 +880,13 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
     unsigned int& aruiOldLevel, void* apUserData0, void* apUserData1)
 {
     BSGraphics::Texture* pbsgtex = apTexture->pRendererTexture;
-    unsigned int uiDesiredLevel = apTexture->DesiredDegradeLevel;
+    unsigned int uidesiredDegradeLevel = apTexture->DesiredDegradeLevel;
     unsigned int uidegradeLevel = pbsgtex->uiDegradeLevel;
     bool bresult = false;
 
-    if (uidegradeLevel > uiDesiredLevel) {
+    if (uidegradeLevel > uidesiredDegradeLevel) {
         BSGraphics::Texture* pnewbsgtex = NULL;
-        bresult = BSGraphics_gRenderer.StreamingTextureUpgrade(pbsgtex, uiDesiredLevel,
+        bresult = BSGraphics_gRenderer.StreamingTextureUpgrade(pbsgtex, uidesiredDegradeLevel,
             ((apTexture->uiFlags >> 7) & 1) != 0, pnewbsgtex,
             (BSTextureStreamer::ChunkDesc*)apUserData0,
             *(BSTextureStreamer::ChunkReadDesc*)apUserData1);
@@ -897,13 +897,13 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
         }
         if (!bresult)
             apTexture->uiFlags &= ~NiTexture::STREAMING_PENDING;
-    } else if (uidegradeLevel < uiDesiredLevel) {
-        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pbsgtex, uiDesiredLevel, false);
+    } else if (uidegradeLevel < uidesiredDegradeLevel) {
+        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pbsgtex, uidesiredDegradeLevel, false);
         if (pnewbsgtex != pbsgtex) {
             apTexture->pRendererTexture = pnewbsgtex;
             BSGraphics_gRenderer.DecRef(pbsgtex);
         }
-        bresult = pbsgtex->uiDegradeLevel == uiDesiredLevel;
+        bresult = pbsgtex->uiDegradeLevel == uidesiredDegradeLevel;
         if (!bresult)
             apTexture->uiFlags |= NiTexture::STREAMING_PENDING;
         else

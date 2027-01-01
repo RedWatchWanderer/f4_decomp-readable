@@ -3340,9 +3340,9 @@ BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* BSTScatterTableK
     BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -3368,9 +3368,9 @@ BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* BSTScatterTabl
     BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;

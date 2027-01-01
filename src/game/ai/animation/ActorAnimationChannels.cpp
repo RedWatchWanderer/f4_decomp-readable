@@ -1431,7 +1431,7 @@ private:
 template <class T, class V>
 V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arActorC)
 {
-    float fResult = 0.0f;
+    float freturnVal = 0.0f;
     bool abacceptInput = false;
     arActorC.GetGraphVariableImpl(15, abacceptInput);
     if (abacceptInput)
@@ -1439,14 +1439,14 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
         const float fcontrollerYSpeed = BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookInputY * 180.0f;
         if (NiAbs(fcontrollerYSpeed) > 1.0f)
         {
-            fResult = fcontrollerYSpeed + this->kValue;
-            if (fResult > 180.0f)
-                fResult = 180.0f;
-            else if (!(fResult >= -180.0f))
-                fResult = -180.0f;
+            freturnVal = fcontrollerYSpeed + this->kValue;
+            if (freturnVal > 180.0f)
+                freturnVal = 180.0f;
+            else if (!(freturnVal >= -180.0f))
+                freturnVal = -180.0f;
         }
     }
-    return fResult;
+    return freturnVal;
 }
 
 template class PlayerControllerYSmoothedChannel<Actor, float>;

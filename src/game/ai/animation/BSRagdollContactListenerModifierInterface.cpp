@@ -340,11 +340,11 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
     bhkNPCollisionObject* potherColObj = bhkNPCollisionObject_Getbhk_hknpBody(arOtherBody);
     BSFadeNode* pragdollFade = pragdollColObj ? BSFadeNode_FindParentFadeNode(pragdollColObj->m_pkSceneObject) : 0;
     BSFadeNode* potherFade = potherColObj ? BSFadeNode_FindParentFadeNode(potherColObj->m_pkSceneObject) : 0;
-    bool result = true;
+    bool bodiesShouldCollide = true;
     if (pragdollFade && potherFade && pragdollFade == potherFade) {
-        result = false;
+        bodiesShouldCollide = false;
     } else if (potherColObj && bhkNPCollisionObject_IsTrigger(potherColObj)) {
-        result = false;
+        bodiesShouldCollide = false;
     } else {
         TESObjectREFR* pragdollRefr = TESObjectREFR_FindReferenceFor3D(pragdollFade);
         TESObjectREFR* potherRefr = TESObjectREFR_FindReferenceFor3D(potherFade);
@@ -355,10 +355,10 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
             uint32_t h1[2]; uint32_t h2[2];
             uint32_t* p1 = (uint32_t*)TESObjectREFR_GetHandle(pragdollRefr, h1);
             uint32_t* p2 = (uint32_t*)ExtraDataList_GetItemDropper(extra2, h2);
-            result = *p2 != *p1;
+            bodiesShouldCollide = *p2 != *p1;
         }
     }
-    return result;
+    return bodiesShouldCollide;
 }
 }   // namespace ns_ShouldBodiesCollide
 
@@ -4009,9 +4009,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSyst
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -4776,20 +4776,20 @@ void hkBitFieldBase<STORAGE>::assignRange(int startBit, int numBits, int bitVal)
     const int startWord = startBit >> 5;
     const int endWord = endBit >> 5;
     const hkUint32 startMask = 0xffffffff << (startBit & 31);
-    const hkUint32 endMask = ~(0xffffffff << (endBit & 31));
+    const hkUint32 eMask = ~(0xffffffff << (endBit & 31));
     const hkUint32 c = hkUint32(-bitVal);
     hkUint32* words = m_storage.m_words.m_data;
 
     if (startWord != endWord)
     {
         words[startWord] = (words[startWord] & ~startMask) | (c & startMask);
-        if (endMask)
-            words[endWord] = (words[endWord] & ~endMask) | (c & endMask);
+        if (eMask)
+            words[endWord] = (words[endWord] & ~eMask) | (c & eMask);
         hkString::memSet4(&words[startWord + 1], c, endWord - startWord - 1);
     }
     else
     {
-        const int mask = startMask & endMask;
+        const int mask = startMask & eMask;
         if (mask)
             words[startWord] = (words[startWord] & ~mask) | (c & mask);
     }

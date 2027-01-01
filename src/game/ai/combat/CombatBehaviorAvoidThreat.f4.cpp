@@ -633,15 +633,15 @@ public:
 // src: PC_PDB_2019 0x1410e06d0
 bool CombatBehaviorContextAvoidThreat::CheckShouldUseCover() const
 {
-    bool bResult = false;
+    bool bresult = false;
     if (spThreat->GetClassType() == CombatThreatProjectile::ClassType() ||
         (spThreat->GetClassType() == CombatThreatExplosion::ClassType() &&
          ((unsigned char)(spThreat->Flags >> 2) & 1)))   // Q14: the flag read as a byte, bit 2
     {
         CombatHandlePtr<Actor> spattacker = CombatBehaviorAccessors::GetAttacker();
-        bResult = CombatCoverActorUtilities::GetCoverType(*spattacker) == COVER_LOW;
+        bresult = CombatCoverActorUtilities::GetCoverType(*spattacker) == COVER_LOW;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldUseCover
 

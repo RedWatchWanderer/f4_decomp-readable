@@ -3270,20 +3270,20 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(NiStream& kStream, un
     unsigned int uidatasize = vertexBytes;
     const unsigned int indexBytes = auiIndexCount * 2;
     ScrapHeap* pscrap = MemoryManager::Get()->GetThreadScrapHeap();
-    void* vertexData = pscrap->Allocate(vertexBytes * 2, 8);
+    void* pbuffer = pscrap->Allocate(vertexBytes * 2, 8);
     MemoryManager::AutoScrapBuffer ibbuf(indexBytes * 2, 8);
-    kStream.m_pkIstr->Read(vertexData, vertexBytes);
+    kStream.m_pkIstr->Read(pbuffer, vertexBytes);
     kStream.m_pkIstr->Read(ibbuf.pPtr, indexBytes);
     TriShape* ptrishape = new (BSGraphics_TriShapeCache_pAlloc->Allocate()) TriShape;
-    ptrishape->pVB = CreateVertexBuffer(uidatasize, vertexData, stride, auiVertexDesc);
+    ptrishape->pVB = CreateVertexBuffer(uidatasize, pbuffer, stride, auiVertexDesc);
 
     if (uidatasize && !apDynData) {
         const size_t bytes = uidatasize;
         char* pdynbuffer = static_cast<char*>(MemoryManager::Get()->Allocate(bytes, 0, false));
-        memcpy_s(pdynbuffer, bytes, vertexData, bytes);
+        memcpy_s(pdynbuffer, bytes, pbuffer, bytes);
         apDynData = pdynbuffer;
     }
-    MemoryManager::Get()->GetThreadScrapHeap()->Deallocate(vertexData);
+    MemoryManager::Get()->GetThreadScrapHeap()->Deallocate(pbuffer);
 
     BSD3DResourceCreator::BufferCreationRequest request;
     request.TypeToCreate = 1;
@@ -10875,16 +10875,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -10904,7 +10904,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = VS_CB_SCRATCH;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[12]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[12]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -11045,16 +11045,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -11074,7 +11074,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = SCRATCH_BSGraphicsRenderer;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[16]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[16]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -11130,16 +11130,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -11159,7 +11159,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = SCRATCH_BSGraphicsRenderer_2;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[17]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[17]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -11338,8 +11338,8 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* apStream) {
             BSIOStreamTraits_Read(traits, pshader->f58, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            void* bc = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), uibcSize, 8);
-            BSIOStreamTraits_Read(traits, bc, uibcSize);
+            void* pbuffer = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), uibcSize, 8);
+            BSIOStreamTraits_Read(traits, pbuffer, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f10 = constantBuffers[0];
             } else {
@@ -11358,9 +11358,9 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* apStream) {
                 pshader->f40 = 0;
                 pshader->f48 = PS_CB_SCRATCH;
             }
-            typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[15]))(BSGraphics_pDevice, bc, uibcSize, 0, &pshader->pShader);
-            ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), bc);
+            typedef void (__fastcall *CreateShaderFn)(void* dev, void* pbuffer, uint32_t sz, void* linkage, void** out);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[15]))(BSGraphics_pDevice, pbuffer, uibcSize, 0, &pshader->pShader);
+            ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), pbuffer);
         }
     }
     return pshader;
@@ -11519,16 +11519,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -11548,7 +11548,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = SCRATCH_BSGraphicsRenderer_3;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[18]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[18]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -18449,12 +18449,12 @@ unsigned __int64 BSGraphics_GetShaderDesc(ID3D11ShaderReflection* apReflect, con
 
     if (bhasattrib[7])
         bhasattrib[8] = false;
-    unsigned __int64 mask = 0xff;
+    unsigned __int64 uishaderDesc = 0xff;
     for (unsigned int attr = 0; attr < 10; ++attr) {
         if (bhasattrib[attr])
-            mask |= semantics[attr].mask;
+            uishaderDesc |= semantics[attr].mask;
     }
-    return mask;
+    return uishaderDesc;
 }
 }   // namespace ns_BSGraphics_GetShaderDesc
 
@@ -18751,7 +18751,7 @@ extern bool BSGraphics_bShaderCache_uValue_str;
 
 VertexShader* BSGraphics_CreateVertexShaderFromCache(const char* apFilename, const char* apShadername, uint32_t auiID)
 {
-    VertexShader* result = 0;
+    VertexShader* pshader = 0;
     if (BSGraphics_bShaderCache_uValue_str) {
         char pcachefilename[0x104];
         char pshaderfilename[0x104];
@@ -18775,19 +18775,19 @@ VertexShader* BSGraphics_CreateVertexShaderFromCache(const char* apFilename, con
                 uint32_t uisize = 0;
                 uint32_t uibytesRead;
                 if (ReadFile(file, &uisize, 4, &uibytesRead, 0) && uibytesRead == 4) {
-                    result = BSGraphics_AllocateUCodeBuffer(uisize);
-                    if (ReadFile(file, result, uisize, &uibytesRead, 0) && uibytesRead == uisize) {
-                        BSGraphics_pDevice->CreateVertexShader(result->code, result->length, 0, &result->shader);
+                    pshader = BSGraphics_AllocateUCodeBuffer(uisize);
+                    if (ReadFile(file, pshader, uisize, &uibytesRead, 0) && uibytesRead == uisize) {
+                        BSGraphics_pDevice->CreateVertexShader(pshader->code, pshader->length, 0, &pshader->shader);
                     } else {
-                        MemoryManager_Instance()->Deallocate(result, false);
-                        result = 0;
+                        MemoryManager_Instance()->Deallocate(pshader, false);
+                        pshader = 0;
                     }
                 }
                 CloseHandle(file);
             }
         }
     }
-    return result;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_CreateVertexShaderFromCache
 
@@ -19011,7 +19011,7 @@ extern bool BSGraphics_bShaderCache_uValue_str;
 
 HullShader* BSGraphics_CreateHullShaderFromCache(const char* apFilename, const char* apShadername, uint32_t auiID)
 {
-    HullShader* result = 0;
+    HullShader* pshader = 0;
     if (BSGraphics_bShaderCache_uValue_str) {
         char pcachefilename[0x104];
         char pshaderfilename[0x104];
@@ -19035,19 +19035,19 @@ HullShader* BSGraphics_CreateHullShaderFromCache(const char* apFilename, const c
                 uint32_t uisize = 0;
                 uint32_t uibytesRead;
                 if (ReadFile(file, &uisize, 4, &uibytesRead, 0) && uibytesRead == 4) {
-                    result = BSGraphics_AllocateUCodeBuffer(uisize);
-                    if (ReadFile(file, result, uisize, &uibytesRead, 0) && uibytesRead == uisize) {
-                        BSGraphics_pDevice->CreateHullShader(result->code, result->length, 0, &result->shader);
+                    pshader = BSGraphics_AllocateUCodeBuffer(uisize);
+                    if (ReadFile(file, pshader, uisize, &uibytesRead, 0) && uibytesRead == uisize) {
+                        BSGraphics_pDevice->CreateHullShader(pshader->code, pshader->length, 0, &pshader->shader);
                     } else {
-                        MemoryManager_Instance()->Deallocate(result, false);
-                        result = 0;
+                        MemoryManager_Instance()->Deallocate(pshader, false);
+                        pshader = 0;
                     }
                 }
                 CloseHandle(file);
             }
         }
     }
-    return result;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_CreateHullShaderFromCache
 
@@ -19279,7 +19279,7 @@ extern bool BSGraphics_bShaderCache_uValue_str;
 
 DomainShader* BSGraphics_CreateDomainShaderFromCache(const char* apFilename, const char* apShadername, uint32_t auiID)
 {
-    DomainShader* result = 0;
+    DomainShader* pshader = 0;
     if (BSGraphics_bShaderCache_uValue_str) {
         char pcachefilename[0x104];
         char pshaderfilename[0x104];
@@ -19303,19 +19303,19 @@ DomainShader* BSGraphics_CreateDomainShaderFromCache(const char* apFilename, con
                 uint32_t uisize = 0;
                 uint32_t uibytesRead;
                 if (ReadFile(file, &uisize, 4, &uibytesRead, 0) && uibytesRead == 4) {
-                    result = BSGraphics_AllocateUCodeBuffer(uisize);
-                    if (ReadFile(file, result, uisize, &uibytesRead, 0) && uibytesRead == uisize) {
-                        BSGraphics_pDevice->CreateDomainShader(result->code, result->length, 0, &result->shader);
+                    pshader = BSGraphics_AllocateUCodeBuffer(uisize);
+                    if (ReadFile(file, pshader, uisize, &uibytesRead, 0) && uibytesRead == uisize) {
+                        BSGraphics_pDevice->CreateDomainShader(pshader->code, pshader->length, 0, &pshader->shader);
                     } else {
-                        MemoryManager_Instance()->Deallocate(result, false);
-                        result = 0;
+                        MemoryManager_Instance()->Deallocate(pshader, false);
+                        pshader = 0;
                     }
                 }
                 CloseHandle(file);
             }
         }
     }
-    return result;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_CreateDomainShaderFromCache
 
@@ -22402,15 +22402,15 @@ uint32_t* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(uint8_t*);
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4_2(Object* object, uint32_t* apObj)
 {
-    uint32_t* node;
+    uint32_t* pallocedObj;
 
-    node = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(object->unknown300);
-    if (node == NULL)
+    pallocedObj = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(object->unknown300);
+    if (pallocedObj == NULL)
     {
         return false;
     }
-    *node = *apObj;
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(object->unknown080, node);
+    *pallocedObj = *apObj;
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(object->unknown080, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4_2
@@ -23906,8 +23906,8 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x2000, false, false);
-        pallocPage = static_cast<uint8_t*>(mem) + 0x1fe0;
+        void* pbase = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x2000, false, false);
+        pallocPage = static_cast<uint8_t*>(pbase) + 0x1fe0;
         BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, pallocPage);
     }
     if (pallocPage != nullptr) {
@@ -23943,14 +23943,14 @@ bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics(vo
 {
     BlockPage* pstartPage = arPool->pPageList;
     if (pstartPage != NULL) {
-        BlockPage* block = pstartPage;
+        BlockPage* pcurrPage = pstartPage;
         do {
-            uint64_t pblockStart = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(block);
+            uint64_t pblockStart = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pcurrPage);
             if (apPtr >= pblockStart && apPtr < pblockStart + 0x2000) {
-                if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(arPool, block, apPtr)) {
-                    BSSmallBlockAllocatorUtil_Pool_RemovePage(arPool, block);
+                if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(arPool, pcurrPage, apPtr)) {
+                    BSSmallBlockAllocatorUtil_Pool_RemovePage(arPool, pcurrPage);
 
-                    uint64_t start = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(block);
+                    uint64_t start = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pcurrPage);
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -23959,8 +23959,8 @@ bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics(vo
                 return true;
             }
 
-            block = block->pRight;
-        } while (block != pstartPage);
+            pcurrPage = pcurrPage->pRight;
+        } while (pcurrPage != pstartPage);
         return false;
     }
     return false;

@@ -173,10 +173,10 @@ void hkcdSimdTreeUtils::Build::splitRangeInFourSinglePass(
 	const hkReal axisValue0 = means(axisIndex);
 	const hkReal axisValue1 = (bounds.m_min(axisIndex) + axisValue0) / 2.0f;
 	const hkReal axisValue2 = (bounds.m_max(axisIndex) + axisValue0) / 2.0f;
-	Range half[2];
-	splitRange(context, range, axisIndex, axisValue0, 2, &half[0], &half[1]);
-	splitRange(context, half[0], axisIndex, axisValue1, 1, &ranges[0], &ranges[1]);
-	splitRange(context, half[1], axisIndex, axisValue2, 1, &ranges[2], &ranges[3]);
+	Range subRanges[2];
+	splitRange(context, range, axisIndex, axisValue0, 2, &subRanges[0], &subRanges[1]);
+	splitRange(context, subRanges[0], axisIndex, axisValue1, 1, &ranges[0], &ranges[1]);
+	splitRange(context, subRanges[1], axisIndex, axisValue2, 1, &ranges[2], &ranges[3]);
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_splitRangeInFourSinglePass
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

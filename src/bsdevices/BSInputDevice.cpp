@@ -281,35 +281,35 @@ char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 {
 	if (((NiBinaryStream *)arStream)->operator bool())
 	{
-		char buffer[1024];
-		buffer[0] = 0;
-		memset_2(&buffer[1], 0, 0x3ff);
+		char pbufferA[1024];
+		pbufferA[0] = 0;
+		memset_2(&pbufferA[1], 0, 0x3ff);
 
 		unsigned int uiFileLine = 1;
 		BSInputDevice_ClearButtonMap(device);
 
-		if (NiBinaryStream_GetLine(arStream, buffer, 0x400) != nullptr)
+		if (NiBinaryStream_GetLine(arStream, pbufferA, 0x400) != nullptr)
 		{
 			long long mask = 0x100002600i64;
 			do
 			{
-				unsigned char first = (unsigned char)buffer[0];
+				unsigned char first = (unsigned char)pbufferA[0];
 				if (first != 0)
 				{
 					if (first == '/')
 					{
-						if (buffer[1] == '/')
+						if (pbufferA[1] == '/')
 							goto nextLine;
 					}
 					else if (first <= 0x20 && (mask & (1i64 << first)) != 0)
 					{
 						goto nextLine;
 					}
-					BSInputDevice_ParseFileLine(device, buffer, uiFileLine);
+					BSInputDevice_ParseFileLine(device, pbufferA, uiFileLine);
 				}
 			nextLine:
 				++uiFileLine;
-			} while (NiBinaryStream_GetLine(arStream, buffer, 0x400) != nullptr);
+			} while (NiBinaryStream_GetLine(arStream, pbufferA, 0x400) != nullptr);
 		}
 		return 1;
 	}
@@ -1269,9 +1269,9 @@ BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr* BSTScatterTable
 {
     BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1307,9 +1307,9 @@ BSTScatterTableEntry_BSFixedStringCS_unsigned_int* BSTScatterTableKernel::GetNew
 {
     BSTScatterTableEntry_BSFixedStringCS_unsigned_int* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

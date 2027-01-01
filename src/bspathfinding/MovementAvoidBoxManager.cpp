@@ -208,10 +208,10 @@ bool MovementAvoidBoxManager::RemoveOperation(uint32_t aiSenderID)
         if (ops[i].senderID == aiSenderID)
             found = i;
     }
-    bool result = found != 0xffffffff;
-    if (result)
+    bool bfound = found != 0xffffffff;
+    if (bfound)
         ops.Remove(found, 1);
-    return result;
+    return bfound;
 }
 }   // namespace ns_MovementAvoidBoxManager_RemoveOperation
 

@@ -8230,9 +8230,9 @@ class hkSphere { public: __m128 m_pos; };
 // src: PC_PDB_2019 0x141826140
 template <>
 hkResult hkArrayBase<hkSphere>::_reserve(hkMemoryAllocator& alloc, int n) {
-    const int cap = getCapacity();
-    if (cap < n) {
-        int cc = (n < 2 * cap) ? 2 * cap : n;
+    const int capacity = getCapacity();
+    if (capacity < n) {
+        int cc = (n < 2 * capacity) ? 2 * capacity : n;
         return hkArrayUtil::_reserve(alloc, this, cc, sizeof(hkSphere));
     }
     return hkResult(0);

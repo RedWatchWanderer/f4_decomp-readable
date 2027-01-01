@@ -1124,14 +1124,14 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 {
 	uint32_t uiGroup = apAccumulator->eRenderMode;
 	BSShaderProperty::RenderPassArray* pPasses = apShaderProp->GetRenderPasses(apGeometry, uiGroup, apAccumulator);
-	BSRenderPass* pPass = pPasses != 0 ? pPasses->head : 0;
-	if (pPass == 0) return true;
-	while (pPass != 0)
+	BSRenderPass* ppass = pPasses != 0 ? pPasses->head : 0;
+	if (ppass == 0) return true;
+	while (ppass != 0)
 	{
-		if (pPass->passIndex != -1)
+		if (ppass->passIndex != -1)
 		{
 			BSBatchRenderer::GEOMETRY_GROUP_ENUM eGroup;
-			switch (pPass->geometryGroup)
+			switch (ppass->geometryGroup)
 			{
 			case 7:
 				eGroup = BSBatchRenderer::GEOMETRY_GROUP_OPAQUE;
@@ -1142,10 +1142,10 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 			default:
 				goto next;
 			}
-			apAccumulator->batchRenderer.RegisterPassGeometryGroup(pPass, eGroup, false);
+			apAccumulator->batchRenderer.RegisterPassGeometryGroup(ppass, eGroup, false);
 		}
 	next:
-		pPass = pPass->nextPass;
+		ppass = ppass->nextPass;
 	}
 	return true;
 }

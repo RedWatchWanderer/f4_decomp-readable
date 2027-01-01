@@ -2245,17 +2245,17 @@ template <class Visitor> void VisitChildren(NiNode* parent, const Visitor& visit
 // src: PC_PDB_2019 0x141d691e0
 bool ConnectToParent(const ConnectData& arData, const Children& arChildren)
 {
-    bool attached = DoAttach(arData, arChildren);
-    if (!attached && arData.bRec) {
+    bool bres = DoAttach(arData, arChildren);
+    if (!bres && arData.bRec) {
         ConnectData newData = arData;
         VisitChildren(arData.pParent, [&](NiAVObject* child) -> ChildVisitResult {
             newData.pParent = child->IsNode();
             if (newData.pParent)
-                attached = ConnectToParent(newData, arChildren);
-            return attached ? kDone : kVisitNext;
+                bres = ConnectToParent(newData, arChildren);
+            return bres ? kDone : kVisitNext;
         });
     }
-    return attached;
+    return bres;
 }
 }
 }   // namespace ns_BSConnectPoint_ConnectToParent
@@ -4711,7 +4711,7 @@ void NiObjectNET_SetName(NiAVObject* object, void* value);
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(NiAVObject* apAVObject, Visitor* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (BSConnectPoint_GetNewName((uint8_t*)apAVObject + 0x10, *visitor->apSuffix, visitor->newName))
             NiObjectNET_SetName(apAVObject, visitor->newName);
@@ -4719,14 +4719,14 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(NiAVObject* apAVObject, 
         if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e
 
@@ -5704,9 +5704,9 @@ BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef* BSTScatterTableKer
     BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;

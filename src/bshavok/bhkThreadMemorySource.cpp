@@ -2259,17 +2259,17 @@ void bhkThreadMemorySource::ClearFullPages(Row* apRow)
     BlockPage* pstartPage = apRow->pPageList;
     if (!pstartPage)
         return;
-    BlockPage* cur = pstartPage;
+    BlockPage* ppage = pstartPage;
     do {
-        if (cur->usFreeElem == cur->usTotalElem) {
-            BlockPage* page = cur;
+        if (ppage->usFreeElem == ppage->usTotalElem) {
+            BlockPage* page = ppage;
             BlockPage* pleftPage = page->pLeft;
-            if (cur == pleftPage) {
-                cur = 0;
+            if (ppage == pleftPage) {
+                ppage = 0;
             } else {
-                if (cur == pstartPage)
+                if (ppage == pstartPage)
                     pstartPage = pleftPage;
-                cur = cur->pRight;
+                ppage = ppage->pRight;
             }
             BlockPage* next = page->pRight;
             if (next == page) {
@@ -2291,9 +2291,9 @@ void bhkThreadMemorySource::ClearFullPages(Row* apRow)
             BlockPageAllocator_FreeBlock(this, page,
                 (BlockPage*)((((char*)page - pAllocBase) & 0xffffffffffe00000ULL) + (uintptr_t)pAllocBase));
         } else {
-            cur = cur->pRight;
+            ppage = ppage->pRight;
         }
-    } while (cur && cur != pstartPage);
+    } while (ppage && ppage != pstartPage);
 }
 }   // namespace ns_bhkThreadMemorySource_ClearFullPages
 

@@ -228,15 +228,15 @@ void BSResource_LooseFileLocation_ConvertSeparators(char* apDest, const char* ap
 {
     int c = *apSource;
     const char* read = apSource;
-    char* write = apDest;
+    char* pdest = apDest;
     while (c != 0) {
         ++read;
         if (c == '/' || c == 0x5c)
-            *write = BSResource_QPathSeparator();
+            *pdest = BSResource_QPathSeparator();
         else
-            *write = (char)c;
+            *pdest = (char)c;
         c = *read;
-        ++write;
+        ++pdest;
     }
 }
 }   // namespace ns_BSResource_LooseFileLocation_ConvertSeparators
@@ -3667,13 +3667,13 @@ template<>
 ErrorCode StreamBuffer<LooseFileSBTraits>::LockAtRead(void*& apBuffer, uint64_t& auiAvailBytes, uint64_t auiPosition)
 {
     uiFlags |= 1;
-    ErrorCode result = kOK;
+    ErrorCode eresult = kOK;
     if (uiEndPosInStream == uiStartPosInStream || auiPosition < uiStartPosInStream || auiPosition >= uiEndPosInStream) {
         uint64_t uinewpos = auiPosition - auiPosition % uiBufferSize;
         if (uinewpos < uiStartPosInStream || uinewpos >= uiEndPosInStream) {
             uint64_t uimoved = 0;
-            result = BSResource_LooseFileSBTraits_ReadAt(streamID, rStream, pBuffer, uiBufferSize, uinewpos, uimoved);
-            if (result == kOK) {
+            eresult = BSResource_LooseFileSBTraits_ReadAt(streamID, rStream, pBuffer, uiBufferSize, uinewpos, uimoved);
+            if (eresult == kOK) {
                 if (uimoved) {
                     uiStartPosInStream = uinewpos;
                     uiPosInStream = uinewpos + uimoved;
@@ -3682,19 +3682,19 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::LockAtRead(void*& apBuffer, uint64_t&
             } else {
                 int64_t delta = uinewpos - uiPosInStream;
                 if (delta) {
-                    result = BSResource_LooseFileSBTraits_MovePosition(rStream, delta, uiPosInStream);
-                    if (result != kOK)
-                        return result;
+                    eresult = BSResource_LooseFileSBTraits_MovePosition(rStream, delta, uiPosInStream);
+                    if (eresult != kOK)
+                        return eresult;
                 }
                 BSSystemFile& file = rStream;
                 BSSystemFile::ErrorCode error = file.DoRead(pBuffer, uiBufferSize, uimoved);
                 file.uiFlags = (file.uiFlags & 0x80000000u) | error;
                 switch (error) {
-                case 0: result = kOK; break;
-                case 1: result = kError3; break;
-                case 2: result = kError1; break;
-                case 4: result = kError2; break;
-                default: result = kError3; break;
+                case 0: eresult = kOK; break;
+                case 1: eresult = kError3; break;
+                case 2: eresult = kError1; break;
+                case 4: eresult = kError2; break;
+                default: eresult = kError3; break;
                 }
                 if (uimoved) {
                     uiStartPosInStream = uiPosInStream;
@@ -3704,7 +3704,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::LockAtRead(void*& apBuffer, uint64_t&
             }
         }
     }
-    if (result == kOK) {
+    if (eresult == kOK) {
         if (uiStartPosInStream < uiEndPosInStream && uiStartPosInStream <= auiPosition && auiPosition < uiEndPosInStream) {
             apBuffer = static_cast<char*>(pBuffer) + (auiPosition - uiStartPosInStream);
             auiAvailBytes = uiEndPosInStream - auiPosition;
@@ -3712,7 +3712,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::LockAtRead(void*& apBuffer, uint64_t&
             auiAvailBytes = 0;
         }
     }
-    return result;
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtRead
@@ -4144,11 +4144,11 @@ ErrorCode LooseFileAsyncBase::StartPacketAlignedBufferedRead(AsyncStream::Packet
                                                              unsigned __int64 auiOffset, const BSSystemFile& arFile,
                                                              unsigned int auiMinPacketSize) const
 {
-    unsigned __int64 uiPacketMask = auiMinPacketSize - 1ui64;
+    unsigned __int64 uipacketMask = auiMinPacketSize - 1ui64;
     apBuffer->uiDataRequestSize = (unsigned int)auiBytes;
-    unsigned __int64 uidiff = auiOffset & uiPacketMask;
+    unsigned __int64 uidiff = auiOffset & uipacketMask;
     unsigned __int64 uiactualOffset = auiOffset - uidiff;
-    unsigned __int64 uiactualBytes = (uidiff + uiPacketMask + auiBytes) & (0 - (unsigned __int64)auiMinPacketSize);
+    unsigned __int64 uiactualBytes = (uidiff + uipacketMask + auiBytes) & (0 - (unsigned __int64)auiMinPacketSize);
     apBuffer->uiResultOffset = uiactualOffset;
     apBuffer->uiDataSize = 0;
     ErrorCode eerror = RESOURCE_MEMORY_ERROR;
@@ -4445,13 +4445,13 @@ uint64_t BSSystemFileAsyncFunctor_Wait(uint64_t, uint32_t);
 
 uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t auiTransferred, uint64_t abBlock)
 {
-    const uint64_t callResult1 = BSSystemFileAsyncFunctor_Wait(self, static_cast<uint32_t>(static_cast<uint8_t>(abBlock)));
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    const uint64_t bresult = BSSystemFileAsyncFunctor_Wait(self, static_cast<uint32_t>(static_cast<uint8_t>(abBlock)));
+    if (!(static_cast<uint8_t>(bresult) == 0)) {
         *reinterpret_cast<uint64_t*>(auiTransferred) = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        return callResult1;
+        return bresult;
     }
     *reinterpret_cast<uint64_t*>(auiTransferred) = 0;
-    return callResult1;
+    return bresult;
 }
 
 // @f4 0x141b87c70  bsresource/BSResourceLooseFiles.cpp:459

@@ -465,9 +465,9 @@ bool SuspendedStack::ReadStack(const BSStorage& akStorage, const IVMSaveLoadInte
 {
     unsigned int uiStackID;
     const BSStorage::ErrorCode eError = akStorage.Read(sizeof(uiStackID), &uiStackID);
-    const unsigned int uiID = eError == BSStorage::kSuccess ? uiStackID : 0;
+    const unsigned int uistackID = eError == BSStorage::kSuccess ? uiStackID : 0;
     bool bResult = eError == BSStorage::kSuccess;
-    arbDataValid = akSaveLoadInterface.GetStackByID(uiID, pStack) && pStack.pPtr && arbDataValid;
+    arbDataValid = akSaveLoadInterface.GetStackByID(uistackID, pStack) && pStack.pPtr && arbDataValid;
     if (bResult)
     {
         bool bHasQuery;
@@ -3380,20 +3380,20 @@ public:
 bool VirtualMachine::GetProperty(const BSTSmartPointer<ObjectTypeInfo>& apObjType, const char* asPropName,
     BSTSmartPointer<ObjectTypeInfo>& apFoundObjType, PropertyTypeInfo& akProperty) const throw()
 {
-    bool found = false;
+    bool bfound = false;
     ObjectTypeInfo* objType = apObjType.get();
     if (objType) {
         akProperty = objType->GetProperty(BSFixedString(asPropName), true);
         if (akProperty.GetType().GetRawType() == TypeInfo::kNone) {
             BSTSmartPointer<ObjectTypeInfo> pparent;
             apObjType->GetParent(pparent);
-            found = GetProperty(pparent, asPropName, apFoundObjType, akProperty);
+            bfound = GetProperty(pparent, asPropName, apFoundObjType, akProperty);
         } else {
             apFoundObjType = apObjType;
-            found = true;
+            bfound = true;
         }
     }
-    return found;
+    return bfound;
 }
 }
 }
@@ -8222,10 +8222,10 @@ void BSTSmallSharedArray_ForEach_lambda_2f92f184(BSTSmallSharedArray_BSScript_In
     uint32_t count = list->uiSize;
     uint64_t* values = count > 1 ? list->data.values : &list->data.value;
 
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     for (uint32_t uiindex = 0; uiindex < list->uiSize; ++uiindex)
     {
-        if (result != 1)
+        if (eresult != 1)
             break;
 
         uint64_t masked = values[uiindex];
@@ -8235,7 +8235,7 @@ void BSTSmallSharedArray_ForEach_lambda_2f92f184(BSTSmallSharedArray_BSScript_In
         if (target == 0)
             std::_Xbad_function_call();
 
-        result = target->_Do_call(&arg);
+        eresult = target->_Do_call(&arg);
     }
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_lambda_2f92f184
@@ -8393,11 +8393,11 @@ struct BSTSmallSharedArray_BSScript_Internal_AttachedScript
 
 uint32_t BSTSmallSharedArray_BSScript_Internal_AttachedScript::BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScriptInternalVirtualMachine(ElementVisitor& arFunctor)
 {
-    AttachedScript* elements = data();
-    uint32_t result = 1;
-    for (uint32_t uiindex = 0; uiindex < uiSize && result == 1; ++uiindex)
-        result = BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(arFunctor, &elements[uiindex]);
-    return result;
+    AttachedScript* plist = data();
+    uint32_t eresult = 1;
+    for (uint32_t uiindex = 0; uiindex < uiSize && eresult == 1; ++uiindex)
+        eresult = BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(arFunctor, &plist[uiindex]);
+    return eresult;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScriptInternalVirtualMachine
 
@@ -9502,11 +9502,11 @@ struct BSTSmallSharedArray_BSScript_Internal_AttachedScript
 
 uint32_t BSTSmallSharedArray_BSScript_Internal_AttachedScript::BSTSmallSharedArray_ForEach_WriteObjectTableEntryFunctor(ElementVisitor& arFunctor)
 {
-    AttachedScript* elements = data();
-    uint32_t result = 1;
-    for (uint32_t uiindex = 0; uiindex < uiSize && result == 1; ++uiindex)
-        result = BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(arFunctor, &elements[uiindex]);
-    return result;
+    AttachedScript* plist = data();
+    uint32_t eresult = 1;
+    for (uint32_t uiindex = 0; uiindex < uiSize && eresult == 1; ++uiindex)
+        eresult = BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(arFunctor, &plist[uiindex]);
+    return eresult;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_WriteObjectTableEntryFunctor
 
@@ -9595,17 +9595,17 @@ extern "C" void BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor(BSTSmallSha
     } else {
         plist = &self->data;
     }
-    uint32_t eax = 1;
+    uint32_t eresult = 1;
     uint32_t uiindex = 0;
     if (ecx != 0) {
         do {
-            if (eax != 1) {
+            if (eresult != 1) {
                 break;
             }
             void* rdx = plist[uiindex];
             rdx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(rdx) & 0xFFFFFFFFFFFFFFFEULL);
             BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arFunctor, rdx);
-            eax = (arFunctor->bSuccess != 0) ? 1U : 0U;
+            eresult = (arFunctor->bSuccess != 0) ? 1U : 0U;
             ++uiindex;
         } while (uiindex < self->uiSize);
     }

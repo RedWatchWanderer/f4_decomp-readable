@@ -405,9 +405,9 @@ void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint
 // Returns the checksum of the 0xCC-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSWaterShaderMaterial(const void* aData, uint32_t aInitialValue, void* unused)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aData, 0xCC, aInitialValue);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(&uiCRC, aData, 0xCC, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x14288aab0

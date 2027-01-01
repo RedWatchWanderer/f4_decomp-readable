@@ -91,12 +91,12 @@ float BSNavmeshObstacleCutter::Segment::GetPosition(const NiPoint3& arPos, float
 	NiPoint3 segmentVec = Pos1 - Pos0;
 	float fsquaredLength = segmentVec.Dot(segmentVec);
 	float fdot = segmentVec.Dot(baseVec);
-	float fFactor;
+	float fposition;
 	if (fdot > 0.0f && fdot < fsquaredLength)
-		fFactor = fdot / fsquaredLength;
+		fposition = fdot / fsquaredLength;
 	else
-		fFactor = fdot <= 0.0f ? 0.0f : 1.0f;
-	NiPoint3 kPoint = Pos0 + segmentVec * fFactor;
+		fposition = fdot <= 0.0f ? 0.0f : 1.0f;
+	NiPoint3 kPoint = Pos0 + segmentVec * fposition;
 	float fX = arPos.x - kPoint.x;
 	float fY = arPos.y - kPoint.y;
 	float fZ = arPos.z - kPoint.z;
@@ -106,7 +106,7 @@ float BSNavmeshObstacleCutter::Segment::GetPosition(const NiPoint3& arPos, float
 		fZ = 0.0f;
 	if (fY * fY + fX * fX >= 25.0f || fabsf(fZ) >= 64.0f)
 		return -FLT_MAX;
-	return 1.0f - fFactor;
+	return 1.0f - fposition;
 }
 }   // namespace ns_BSNavmeshObstacleCutter_Segment_GetPosition
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

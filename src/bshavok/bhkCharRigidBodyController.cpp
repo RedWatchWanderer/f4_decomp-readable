@@ -4538,8 +4538,8 @@ hkBool32 LocalMemberSlot<bhkCharRigidBodyController, LocalEventMethod>::matchMet
     const Rep* a = (const Rep*)methodData;
     const Rep* b = (const Rep*)&m_method;
     bool sizeMatch = methodLength == sizeof(LocalEventMethod);
-    bool mm = a->p == b->p && (a->p == 0 || a->d == b->d);
-    return sizeMatch && mm;
+    bool addrMatch = a->p == b->p && (a->p == 0 || a->d == b->d);
+    return sizeMatch && addrMatch;
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkCharRigidBodyController
 

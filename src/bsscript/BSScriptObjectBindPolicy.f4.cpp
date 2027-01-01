@@ -3715,7 +3715,7 @@ namespace BSScript {
 
     // src: PC_PDB_2019 0x1426e5db0
     bool ObjectBindPolicy::ReadSingleValue(TypeInfo::RawType aeValueType, const IHandleReaderWriter& aHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& aStorage, BoundScript::SimpleValue& arValue) {
-        bool bSuccess = true;
+        bool bretVal = true;
         if (aeValueType >= TypeInfo::kNone && aeValueType <= TypeInfo::STRUCT) {
             switch (aeValueType) {
                 case TypeInfo::kNone:
@@ -3723,55 +3723,55 @@ namespace BSScript {
                     break;
                 case TypeInfo::INT: {
                     int ival = 0;
-                    bSuccess = (aStorage.Read(ival) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(ival) == BSStorageDefs::kNone);
                     arValue.FromInt(ival);
                     break;
                 }
                 case TypeInfo::FLOAT: {
                     float fval = 0.0f;
-                    bSuccess = (aStorage.Read(fval) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(fval) == BSStorageDefs::kNone);
                     arValue.FromFloat(fval);
                     break;
                 }
                 case TypeInfo::OBJECT: {
                     uint64_t hval;
-                    bSuccess = ReadObjectHandle(aStorage, aHandleReaderWriter, ausHandleVersion, hval);
+                    bretVal = ReadObjectHandle(aStorage, aHandleReaderWriter, ausHandleVersion, hval);
                     arValue.FromObjectHandle(hval);
                     break;
                 }
                 case TypeInfo::STRING: {
                     BSFixedString sval(BSFixedString::QEmptyString());
-                    bSuccess = ReadString(aStorage, sval);
+                    bretVal = ReadString(aStorage, sval);
                     arValue.FromString(sval);
                     break;
                 }
                 case TypeInfo::BOOL: {
                     uint8_t bval = 0;
-                    bSuccess = (aStorage.Read(bval) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(bval) == BSStorageDefs::kNone);
                     arValue.FromBool(bval != 0);
                     break;
                 }
                 case TypeInfo::STRUCT: {
                     uint32_t uiCount = 0;
-                    bSuccess = (aStorage.Read(uiCount) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(uiCount) == BSStorageDefs::kNone);
                     BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> elements(uiCount);
                     BSFixedString selementName;
                     BoundScript::SimpleValue elementValue;
-                    for (uint32_t uicurElement = 0; bSuccess && uicurElement < uiCount; ++uicurElement) {
-                        bSuccess = ReadPropertyValue(aStorage, aHandleReaderWriter, ausHandleVersion, selementName, elementValue);
+                    for (uint32_t uicurElement = 0; bretVal && uicurElement < uiCount; ++uicurElement) {
+                        bretVal = ReadPropertyValue(aStorage, aHandleReaderWriter, ausHandleVersion, selementName, elementValue);
                         elements.SetAt(selementName, elementValue);
                     }
                     arValue.FromStruct(elements);
                     break;
                 }
                 default:
-                    bSuccess = false;
+                    bretVal = false;
                     break;
             }
         } else {
-            bSuccess = false;
+            bretVal = false;
         }
-        return bSuccess;
+        return bretVal;
     }
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ReadSingleValue

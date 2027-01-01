@@ -515,11 +515,11 @@ int DebugText::Print(const char *apText, int aiIndex) {
   {
     BSAutoLock<BSSpinLock> guard(PrintLock);
 
-    for (unsigned i = 0; !found && i < xPrintData.size; ++i) {
-      if (xPrintData[i]->iIndex == aiIndex) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(xPrintData[i]->pTextData->pText, apText, 0);
+    for (unsigned iprintItemCt = 0; !found && iprintItemCt < xPrintData.size; ++iprintItemCt) {
+      if (xPrintData[iprintItemCt]->iIndex == aiIndex) {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(xPrintData[iprintItemCt]->pTextData->pText, apText, 0);
         found = true;
-        xPrintData[i]->eType = 0;
+        xPrintData[iprintItemCt]->eType = 0;
       }
     }
     if (!found) {

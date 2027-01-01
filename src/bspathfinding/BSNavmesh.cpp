@@ -6059,13 +6059,13 @@ void BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(BSTBTreePolicy* pool, BSTBTreeP
         uint32_t uientry = pnode->uiUsedEntries;
         if (uientry)
         {
-            BSTBTreePolicy_Node** child = pnode->pNodes;
+            BSTBTreePolicy_Node** ppcurr = pnode->pNodes;
             do
             {
-                BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(pool, *child, arFunctor, abFreeMemory);
-                ++child;
+                BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(pool, *ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
             } while (--uientry);
-            BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(pool, *child, arFunctor, abFreeMemory);
+            BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(pool, *ppcurr, arFunctor, abFreeMemory);
         }
 
         if (abFreeMemory)
@@ -10924,9 +10924,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ushort_BSTSetKeyValuePol
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -10959,9 +10959,9 @@ BSTScatterTableEntry_unsigned_short_unsigned_int* BSTScatterTableKernel_GetNewEn
 {
     BSTScatterTableEntry_unsigned_short_unsigned_int* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_short_unsigned_int* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

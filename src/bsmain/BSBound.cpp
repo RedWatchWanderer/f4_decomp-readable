@@ -144,14 +144,14 @@ void* BSBound_CreateObject()
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
-    void* value5;
+    void* pb;
     if (result2 != 0)
     {
-        value5 = BSBound_ctor(result2);
+        pb = BSBound_ctor(result2);
     }
     else
     {
-        value5 = 0;
+        pb = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -159,8 +159,8 @@ void* BSBound_CreateObject()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
-    return value5;
+    NiExtraData_SetName(pb, BSFixedString_QEmptyString_empty);
+    return pb;
 }
 }   // namespace ns_BSBound_CreateObject
 

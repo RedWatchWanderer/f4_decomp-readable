@@ -563,8 +563,8 @@ struct ScriptArrayCallbackImpl_7f4e4e03 {
 void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_7f4e4e03));
-    function->impl = new (block) ScriptArrayCallbackImpl_7f4e4e03(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_7f4e4e03));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_7f4e4e03(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_7f4e4e03
 

@@ -408,9 +408,9 @@ BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEn
 {
     BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1357,11 +1357,11 @@ struct BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256 {
 
 extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256* self, layout::NiPointer_NiAVObject* aMessage)
 {
-    layout::NiPointer_NiAVObject* rax = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->pLLQueue) + 0x1a00);
-    layout::NiPointer_NiAVObject* rdx = rax;
-    bool bresult = (rax != nullptr);
+    layout::NiPointer_NiAVObject* pmessage = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->pLLQueue) + 0x1a00);
+    layout::NiPointer_NiAVObject* rdx = pmessage;
+    bool bresult = (pmessage != nullptr);
     if (bresult) {
-        if (rax != nullptr) {
+        if (pmessage != nullptr) {
             void* val = aMessage->m_pObject;
             rdx->m_pObject = reinterpret_cast<NiAVObject*>(val);
             void* val2 = aMessage->m_pObject;

@@ -824,7 +824,7 @@ void BSAudioManager::KillAll(bool abWait, unsigned __int64 auiTimeout) {
     }
     pMessages[iMessageListIndex]->AddTail(msg);
   }
-  unsigned __int64 uiStart = GetTickCount64();
+  unsigned __int64 uistartTime = GetTickCount64();
   if (abWait) {
     while (!SoundMap.empty() || !CategoryFadeMap.empty() ||
            (pMessages[0] && !pMessages[0]->IsEmpty()) ||
@@ -835,7 +835,7 @@ void BSAudioManager::KillAll(bool abWait, unsigned __int64 auiTimeout) {
       } else {
         Sleep(1);
       }
-      if (GetTickCount64() - uiStart >= auiTimeout)
+      if (GetTickCount64() - uistartTime >= auiTimeout)
         break;
     }
   }

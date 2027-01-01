@@ -1409,12 +1409,12 @@ struct EntryDBBaseUtil
 TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
 {
     BSSafeSleep sleeper;
-    bool bDone = false;
+    bool bdone = false;
     TryFailAction eresult = TFA_NONE;
     unsigned int oldCtrl = apEntry->Ctrl.value & 0x7FFFFFFFu;
     unsigned int witness = oldCtrl;
     unsigned int state = oldCtrl & 0x70000000u;
-    while (!bDone)
+    while (!bdone)
     {
         if (oldCtrl == 0x30000000u)
         {
@@ -1422,14 +1422,14 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
             if (witness == oldCtrl)
             {
                 eresult = TFA_RELEASE;
-                bDone = true;
+                bdone = true;
             }
         }
         else if (state == 0 || state == 0x10000000u || state == 0x20000000u)
         {
             witness = apEntry->Ctrl.CompareExchange(oldCtrl, (oldCtrl & 0x7FFFFFFu) | 0x50000000u);
-            bDone = (witness == oldCtrl);
-            if (!bDone)
+            bdone = (witness == oldCtrl);
+            if (!bdone)
             {
                 sleeper.DoSleep();
             }
@@ -1437,7 +1437,7 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
         else if (state == 0x30000000u || state == 0x40000000u || state == 0x50000000u)
         {
             if (state != 0x60000000u)
-                bDone = true;
+                bdone = true;
         }
         oldCtrl = witness & 0x7FFFFFFFu;
         state = witness & 0x70000000u;
