@@ -24147,7 +24147,7 @@ BGSLocation* TESObjectREFR::GetCurrentLocation() const
     }
     TESObjectCELL* cell = GetSaveParentCell();
     if (cell && cell->GetWorldSpace()) {
-        return TESWorldSpace_GetLocationForWorldCoord(cell->GetWorldSpace(), data.Location);
+        return TESWorldSpace_GetLocationForWorldCoord(cell->worldSpace, data.Location);
     }
     return ExtraDataList_GetLocation(spExtraList);
 }

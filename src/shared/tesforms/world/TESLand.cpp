@@ -2547,7 +2547,7 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
             height = real_c5000000;
             Cell* cell = pParentCell;
             if (cell && cell->GetWorldSpace())
-                height = TESWorldSpace_GetDefaultLandHeight(cell->GetWorldSpace());
+                height = TESWorldSpace_GetDefaultLandHeight(cell->worldSpace);
         }
         else
         {
@@ -3331,7 +3331,7 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
         TESObjectCELL* cell = pParentCell;
         float height = -2048.0f;
         if (cell && cell->GetWorldSpace())
-            height = TESWorldSpace_GetDefaultLandHeight(cell->GetWorldSpace());
+            height = TESWorldSpace_GetDefaultLandHeight(cell->pWorldSpace);
         vert.z = height;
         vert.x = 0.0f;
         vert.y = 0.0f;

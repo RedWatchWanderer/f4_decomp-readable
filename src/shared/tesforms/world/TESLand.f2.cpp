@@ -1035,7 +1035,7 @@ NiPoint2 TESObjectLAND::GetMinMaxBlockHeight(int iblock)
                 fHeight = real_c5000000;
                 TESObjectCELL* pCell = pParentCell;
                 if (pCell && pCell->GetWorldSpace())
-                    fHeight = pCell->GetWorldSpace()->GetDefaultLandHeight();
+                    fHeight = pCell->pWorldSpace->GetDefaultLandHeight();
             }
             else
             {
@@ -1112,11 +1112,11 @@ NiPoint2* TESObjectLAND_GetMinMaxLandHeight(TESObjectLAND* obj, NiPoint2* out)
             float first = real_c5000000;
             Child* firstChild = obj->pParentCell;
             if (firstChild && firstChild->GetWorldSpace())
-                first = TESWorldSpace_GetDefaultLandHeight(firstChild->GetWorldSpace());
+                first = TESWorldSpace_GetDefaultLandHeight(firstChild->unkc8);
             float second = real_c5000000;
             Child* secondChild = obj->pParentCell;
             if (secondChild && secondChild->GetWorldSpace())
-                second = TESWorldSpace_GetDefaultLandHeight(secondChild->GetWorldSpace());
+                second = TESWorldSpace_GetDefaultLandHeight(secondChild->unkc8);
             NiPoint2 local;
             local.y = first;
             local.x = second;
