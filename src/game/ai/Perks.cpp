@@ -77,15 +77,13 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void Perks_dtor(Perks* self)
 
 {
-  int64_t *value1;
-
-  value1 = (int64_t *)self->pPerkRankA;
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+  int64_t *value1 = (int64_t *)self->pPerkRankA;
+  if ((value1 != nullptr) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
   value1 = (int64_t *)self->pPerkRankA;
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != nullptr) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
       *(uint32_t *)(value1 + 2) = 0;
@@ -98,12 +96,12 @@ void Perks_dtor(Perks* self)
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pTemporaryPerksA;
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+  if ((value1 != nullptr) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
   value1 = (int64_t *)self->pTemporaryPerksA;
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != nullptr) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
       *(uint32_t *)(value1 + 2) = 0;
@@ -116,12 +114,12 @@ void Perks_dtor(Perks* self)
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pPermanentPerksA;
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+  if ((value1 != nullptr) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
   value1 = (int64_t *)self->pPermanentPerksA;
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != nullptr) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
       *(uint32_t *)(value1 + 2) = 0;
@@ -133,7 +131,6 @@ void Perks_dtor(Perks* self)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  return;
 }
 }   // namespace ns_Perks_dtor
 

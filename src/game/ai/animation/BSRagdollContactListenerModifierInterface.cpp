@@ -1421,11 +1421,10 @@ void* bhkNPCollisionObject_AccessWorld(Object*);
 
 int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Object3* apArg1, Object* apArg2)
 {
-    void* tmp;
     int tmp2;
     char tmp3;
     int tmp4;
-    tmp = apArg2->spSystem;
+    void* tmp = apArg2->spSystem;
     NiRefObject* value2 = apArg2->spSystem;
     if (apArg2->spSystem != 0)
     {
@@ -1513,10 +1512,9 @@ uint64_t BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(uint6
 
 uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(lambda_79390127* self, layout::bhkNPCollisionObject* apColObj)
 {
-    uint64_t outputValue1;
     bhkPhysicsSystem* value1 = apColObj->spSystem.m_pObject;
     BSTScrapSet_bhkPhysicsSystem* value2 = self->physicsSystemSet;
-    outputValue1 = reinterpret_cast<uint64_t>(value1);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(value1);
     BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(reinterpret_cast<uint64_t>(value2), reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
     return BSVisit::Continue;
 }
@@ -1574,10 +1572,7 @@ int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(void*, void*);
 
 bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Object2* apArg1, void* arContactListenerData, Object* arbRemove)
 {
-    void* value2;
     StackObj20 tmp;
-    void* tmp2;
-    void* value;
     void* value3;
     int32_t value10;
     __int64 value4;
@@ -1587,20 +1582,19 @@ bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Obje
     (&arbRemove->m0)[0] = 0;
     int cur2;
     (&tmp.m8)[0] = arbRemove;
-    value = apArg1->releasedRagdoll;
-    value2 = (&apArg1->ap3d)[0];
+    void* value = apArg1->releasedRagdoll;
+    void* value2 = (&apArg1->ap3d)[0];
     (&tmp.m0)[0] = value;
     (&tmp.m10)[0] = arContactListenerData;
     tmp.m18 = value2;
-    tmp2 = &tmp;
+    void* tmp2 = &tmp;
     if (nullptr != (&apArg1->physicsSystemSet->Map_pRoot)[0])
     {
         value10 = (&apArg1->physicsSystemSet->Map_pRoot->uiUsedEntries)[0];
         if (0 != (&apArg1->physicsSystemSet->Map_pRoot->uiUsedEntries)[0])
         {
             value3 = apArg1->physicsSystemSet;
-            unsigned char* hoist0;
-            hoist0 = &apArg1->physicsSystemSet->Map_pRoot->m30;
+            unsigned char* hoist0 = &apArg1->physicsSystemSet->Map_pRoot->m30;
             value5 = apArg1->physicsSystemSet->Map_pRoot->uiUsedEntries;
             value6 = hoist0;
             cur = (Object5*)value6;
@@ -1613,7 +1607,7 @@ bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Obje
                     goto L_9a;
                 }
                 cur = (Object5*)(0x8 + ((uint8_t*)cur));
-                cur2 = cur2 - 1;
+                --cur2;
             } while (0 != (cur2));
             if ((&cur->m0)[0] != 0)
             {

@@ -2954,7 +2954,6 @@ bool AIProcess::IsTalking(Actor* apActor)
 
 // @f4 0x140e42180  game/ai/AIProcess_High.cpp:18279
 namespace ns_AIProcess_InitLoadGame {
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
 
@@ -3169,15 +3168,13 @@ void AIProcess::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
         if (spcurrentFurniture)
             spcurrentFurniture->IncRefCount();
-        TESObjectREFR* pArg1;
         unsigned int uiM1 = pMiddleHigh->iCurrentFurnitureMarkerId;
-        pArg1 = spcurrentFurniture;
+        TESObjectREFR* pArg1 = spcurrentFurniture;
         AIProcess_InitLoadGameFurniture(this, pactor, pArg1, uiM1);
         if (spoccupiedFurniture)
             spoccupiedFurniture->IncRefCount();
-        TESObjectREFR* pArg2;
         unsigned int uiM2 = pMiddleHigh->iOccupiedFurnitureMarkerId;
-        pArg2 = spoccupiedFurniture;
+        TESObjectREFR* pArg2 = spoccupiedFurniture;
         AIProcess_InitLoadGameFurniture(this, pactor, pArg2, uiM2);
 
         if (!spoccupiedFurniture && pactor && pactor->nInteractingState)

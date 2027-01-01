@@ -18,7 +18,7 @@ void* BSSysInfoSystemUtility_QInstance()
 {
     if ((S1_BSSysInfoSystemUtility_Win32 & 1) == 0)
     {
-        S1_BSSysInfoSystemUtility_Win32 = S1_BSSysInfoSystemUtility_Win32 | 1;
+        S1_BSSysInfoSystemUtility_Win32 |= 1;
         BSSysInfoSystemUtility_ctor(stsysInfoSystemUtility);
         atexit_atonexit(atexit_BSSysInfoSystemUtility_QInstance_stsysInfoSystemUtility);
     }

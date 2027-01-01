@@ -1419,17 +1419,10 @@ static __forceinline void Help_1(int64_t *& saved)
 
 uint64_t Actor_lambda_9a100de1_helper_func_cdecl(BSTSmartPointer_RefrInteraction* aspInteraction)
 {
-
   {
-
     {
-
-
-      RefrInteraction* saved;
-      RefrInteraction* first;
-      RefrInteraction* second;
-      first = aspInteraction->pPtr;
-      saved = aspInteraction->pPtr;
+      RefrInteraction* first = aspInteraction->pPtr;
+      RefrInteraction* saved = aspInteraction->pPtr;
       if (first != 0)
       {
         _InterlockedIncrement((long *)(&first->uiRefCount));
@@ -1444,11 +1437,10 @@ uint64_t Actor_lambda_9a100de1_helper_func_cdecl(BSTSmartPointer_RefrInteraction
           }
       }
 
-      second = aspInteraction->pPtr;
+      RefrInteraction* second = aspInteraction->pPtr;
       if (second != 0)
       {
-        int *secondCountAddr;
-        secondCountAddr = (int *)(reinterpret_cast<uint64_t*>(second) + 1);
+        int *secondCountAddr = (int *)(reinterpret_cast<uint64_t*>(second) + 1);
         if (_InterlockedDecrement((long *)secondCountAddr) == 0)
         {
           (**(code_t **)*reinterpret_cast<uint64_t*>(second))(reinterpret_cast<uint64_t*>(second), 1);
@@ -2923,10 +2915,8 @@ int Object2::Actor_lambda_e166874b_operator_call(EquippedItem* arEquippedItem)
         TaskQueueInterface_QueueReparentWeapon(TaskQueueInterface_pInstance, this->arFunctor->arActor, arEquippedItem->Item_pObject, arEquippedItem->EquipIndex, 0);
         value2 = (Object3*)value;
     }
-    int value3;
-    value3 = arEquippedItem->EquipIndex;
-    Object4* value4;
-    value4 = value2->pprocess;
+    int value3 = arEquippedItem->EquipIndex;
+    Object4* value4 = value2->pprocess;
     tmp.eEvent = 2;
     tmp.EquipIndex = value3;
     AIProcess_NotifyInventoryEvent(value4->m0, &tmp);
@@ -3492,7 +3482,6 @@ struct Type5_8
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -3669,7 +3658,7 @@ unsigned int Actor_lambda_89d643fa_operator_call(Object* apThis, EquippedItem* a
 	{
 	unsigned int v2 = p202->u18 < v1->uiinventoryCount->u0 ? p202->u18 : v1->uiinventoryCount->u0;
 	p202->u18 = v2;
-	v1->uiinventoryCount->u0 = v1->uiinventoryCount->u0 - v2;
+	v1->uiinventoryCount->u0 -= v2;
 	unsigned int u182 = arEquippedItem->EquipIndex;
 	unsigned __int64 r0 = v1->__this->V162(arEquippedItem, v2, p202);
 	Actor_AdjustArrowsInQuiver(v1->__this, r0, u182, 0);
@@ -4123,7 +4112,7 @@ int Actor_lambda_299ca26b_operator_call(Source* source, Actor* arEquippedWeapon)
         VATS* vats = BSTSingletonSDMBase_pinstanceS_VATS;
         float delta = appTimer_fDelta;
         if (vats->eMode == ::VATS::VATS_PLAYBACK && referenceHolder->__this == vats->spVATSTarget)
-            delta = delta * vats->GetUpdateMult(referenceHolder->__this);
+            delta *= vats->GetUpdateMult(referenceHolder->__this);
         flash->Update(delta, referenceHolder->__this);
     }
     return BSContainer::Continue;
@@ -5313,7 +5302,6 @@ void AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8(uint64_t arArray,
     localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable);
     BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), (value2 & ~(1u << 31)), (value1 + static_cast<uint32_t>(auiNumToAdd)), 8);
-    return;
 }
 
 // @f4 0x140dd0810  bscore/BSTScatterTable.h:606
@@ -11549,19 +11537,16 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunc
     uint64_t l28[2];
     uint64_t l18[2];
     uint8_t h8;
-    uint64_t h10;
-    uint64_t t0;
-    uint32_t result;
     uint64_t t2;
     uint64_t t3;
     uint64_t r4;
     uint64_t t5;
-    t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
+    uint64_t t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
     *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h8;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
-    h10 = (uint64_t)(l28);
+    uint64_t h10 = (uint64_t)(l28);
     h8 = (uint8_t)0x0;
-    result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_b8a506a9(t0, (uint8_t)0x2b, (uint8_t*)&h10);
+    uint32_t result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_b8a506a9(t0, (uint8_t)0x2b, (uint8_t*)&h10);
     if (result == 1 && h8 == 0 && (*(uint32_t*)(self + 0x130) & 0xe000000) != 0) {
         BGSObjectInstance_ctor_TESForm(((uint8_t*)l18), 0, 0);
         uint32_t state = (*(uint32_t*)(self + 0x130) >> 25) & 7;
@@ -11572,8 +11557,8 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunc
             ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)(uint8_t*)arFunctor), r4, BGSEquipIndex_DEFAULT);
         }
         t5 = *(uint64_t*)((uint8_t*)l18 + 0x8);
-        if ((t5 != (uint64_t)0)) {
-            if ((_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8)) == 0)) {
+        if (t5 != (uint64_t)0) {
+            if (_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8)) == 0) {
                 ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
             }
         }
@@ -15641,13 +15626,13 @@ void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t self, uint64_t arFunct
     uint64_t loopValue2 = static_cast<uint64_t>(0x1a);
     for (;;) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value321 == 0)) {
+        if (value321 != 0) {
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
             BGSBodyPart_RemoveOnCrippleArtObject(value321, value401);
         }
         loopValue1 = (loopValue1 + 8);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }
@@ -19818,12 +19803,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)aKey, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_Actor(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_Actor(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSTFreeListElem(self);

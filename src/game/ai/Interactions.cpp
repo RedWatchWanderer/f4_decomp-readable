@@ -466,7 +466,6 @@ void MountInteraction_EndMountState();
 void MountInteraction_EndInteractionFinalizeImpl(void)
 {
     MountInteraction_EndMountState();
-    return;
 }
 
 // @f4 0x140e93ea0  game/ai/Interactions.cpp:165

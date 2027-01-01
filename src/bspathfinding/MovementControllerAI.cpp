@@ -4043,7 +4043,7 @@ void BSTObjectArena_ClearFront_ObstaclePolygon(BSTObjectArena* apThis, unsigned 
 {
 	VelocityObstacle_ObstaclePolygon_dtor(apThis->pCurrHeadPos);
 	unsigned __int64 v0 = apThis->pHead;
-	apThis->pCurrHeadPos = apThis->pCurrHeadPos + 0xa8;
+	apThis->pCurrHeadPos += 0xa8;
 	if (apThis->pCurrHeadPos >= (v0 + 0x1500))
 	{
 	BSTObjectArena_RemoveHeadPage_ObstaclePolygon(apThis, (unsigned char)((unsigned char)abFreeMemory));
@@ -4080,7 +4080,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_176_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_176_Deallocate
 

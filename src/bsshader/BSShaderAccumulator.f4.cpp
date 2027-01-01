@@ -185,24 +185,22 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apSunGeometry;
     uint8_t * a3 = (uint8_t *)apCamera;
-    uint8_t *v3;
-    uint64_t v4;
     uint8_t krenderPass[96];
 
     MemoryContextScope ctx0(0x5a);
     if ((self[0x5c] != (uint8_t)0x0) || (3 <= aiTestNumber)) {
         return;
     }
-    v4 = (uint64_t)aiTestNumber;
+    uint64_t v4 = (uint64_t)aiTestNumber;
     if (self[v4 * 0x18 + 0x7c] != (uint8_t)0x0) {
         return;
     }
-    v3 = *(uint8_t **)(self + v4 * 0x18 + 0x68);
-    if (v3 == (uint8_t *)0x0) {
+    uint8_t *v3 = *(uint8_t **)(self + v4 * 0x18 + 0x68);
+    if (v3 == nullptr) {
         v3 = ((uint8_t *)(((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->CreateOcclusionQuery()));
         *(uint8_t **)(self + v4 * 0x18 + 0x68) = v3;
     }
-    if (v3 == (uint8_t *)0x0) {
+    if (v3 == nullptr) {
         *(bool *)(self + v4 * 0x18 + 0x7c) = false;
         *(uint32_t *)(self + v4 * 0x18 + 0x78) = 0;
         *(uint32_t *)(self + v4 * 0x18 + 0x70) = 0;

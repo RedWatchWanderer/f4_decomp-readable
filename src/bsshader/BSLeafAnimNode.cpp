@@ -47,7 +47,6 @@ void BSFadeNode_CopyMembers();
 void BSLeafAnimNode_CopyMembers(void)
 {
     BSFadeNode_CopyMembers();
-    return;
 }
 }   // namespace ns_BSLeafAnimNode_CopyMembers
 
@@ -57,7 +56,6 @@ void NiNode_LoadBinary();
 void BSLeafAnimNode_LoadBinary(void)
 {
     NiNode_LoadBinary();
-    return;
 }
 
 // @f4 0x1427d3960  bsshader/BSLeafAnimNode.cpp:81
@@ -66,7 +64,6 @@ void NiNode_LinkObject();
 void BSLeafAnimNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x1427d3970  bsshader/BSLeafAnimNode.cpp:93
@@ -84,7 +81,6 @@ void NiNode_SaveBinary();
 void BSLeafAnimNode_SaveBinary(void)
 {
     NiNode_SaveBinary();
-    return;
 }
 
 // @f4 0x1427d39a0  bsshader/BSLeafAnimNode.cpp:116
@@ -93,7 +89,6 @@ void NiNode_IsEqual();
 void BSLeafAnimNode_IsEqual(void)
 {
     NiNode_IsEqual();
-    return;
 }
 
 // @f4 0x1427d39b0  bsshader/BSLeafAnimNode.cpp:62

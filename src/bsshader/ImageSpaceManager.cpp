@@ -1994,28 +1994,28 @@ struct ImageSpaceManager {
 void ImageSpaceManager::ShutdownGeometry()
 {
     const uint64_t value131 = spScreenTriShape;
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         spScreenTriShape = 0;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue301 != 0)) {
+        if (atomicValue301 == 0) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint64_t value421 = spPartialScreenTriShape;
-    if (!(value421 == 0)) {
+    if (value421 != 0) {
         spPartialScreenTriShape = 0;
         const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
-        if (!(atomicValue591 != 0)) {
+        if (atomicValue591 == 0) {
             const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value421);
             reinterpret_cast<DispatchInterface_44*>(value421)->DeleteThis();
         }
     }
     const uint64_t value711 = spDynamicScreenTriShape;
-    if (!(value711 == 0)) {
+    if (value711 != 0) {
         spDynamicScreenTriShape = 0;
         const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
-        if (!(atomicValue881 != 0)) {
+        if (atomicValue881 == 0) {
             const uint64_t value941 = *reinterpret_cast<const uint64_t*>(value711);
             reinterpret_cast<DispatchInterface_61*>(value711)->DeleteThis();
         }
@@ -2050,10 +2050,10 @@ void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
     for (;;) {
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
-        if (!(value521 == 0)) {
+        if (value521 != 0) {
             const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value521);
             const uint64_t callResult641 = reinterpret_cast<ImageSpaceEffect*>(value521)->IsActive();
-            if (!(static_cast<uint8_t>(callResult641) == 0)) {
+            if (static_cast<uint8_t>(callResult641) != 0) {
                 ImageSpaceManager_iActiveEffectsCount = (ImageSpaceManager_iActiveEffectsCount + 1);
                 ImageSpaceManager_iLastEffect = loopValue1;
             }
@@ -18346,30 +18346,30 @@ void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t aDest, int32
     BSBatchRenderer_BeginPass(0, self);
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(BSGraphics_gRenderTargetManager, 0, aSrc, false);
     BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(BSGraphics_gRenderer, (uint8_t*)ImageSpaceManager_pInstance->spScreenTriShape.m_pObject->pRendererData, 0, ImageSpaceManager_pInstance->spScreenTriShape.m_pObject->TriangleCount);
-    if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
+    if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v0 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v0 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x3e0) != (uint64_t)0)) {
+    if (*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x3e0) != (uint64_t)0) {
         *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) | 1);
         *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x3e0) = (uint64_t)0;
     }
-    if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
+    if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v1 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v1 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xd0) != 1)) {
+    if (*(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xd0) != 1) {
         *(uint32_t*)((uint8_t*)(uint8_t*)v1) = (*(uint32_t*)((uint8_t*)(uint8_t*)v1) | 0x10);
         *(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xd0) = 1;
     }
-    if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
+    if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v2 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v2 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint32_t*)((uint8_t*)(uint8_t*)v2 + 0xa8) != 3)) {
+    if (*(uint32_t*)((uint8_t*)(uint8_t*)v2 + 0xa8) != 3) {
         *(uint32_t*)((uint8_t*)(uint8_t*)v2) = (*(uint32_t*)((uint8_t*)(uint8_t*)v2) | 4);
         *(uint32_t*)((uint8_t*)(uint8_t*)v2 + 0xa8) = 3;
     }
@@ -18429,13 +18429,13 @@ void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, ConstantGroup* apCons
 {
     BSGraphics_CheckCurrentThread();
     ID3D11Buffer* value261 = apConstantGroup1->pBuffer;
-    if (!(value261 == 0)) {
+    if (value261 != 0) {
         const uint64_t value611 = BSGraphics_pContext;
         const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
         reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(reinterpret_cast<uint64_t>(value261), 0);
     }
     ID3D11Buffer* value711 = apConstantGroup2->pBuffer;
-    if (!(value711 == 0)) {
+    if (value711 != 0) {
         const uint64_t value951 = BSGraphics_pContext;
         const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);
         reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(reinterpret_cast<uint64_t>(value711), 0);

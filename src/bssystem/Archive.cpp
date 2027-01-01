@@ -250,31 +250,30 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
 {
     char * a1 = (char *)apArchiveName;
     uint32_t FVar1;
-    uint8_t *v2;
     uint8_t *self;
     char pnewPath [272];
     char pnewPath2 [272];
 
-    if (((ArchiveManager_bUseArchives == '\0') || (strcpy_s(pnewPath,0x104,a1), FileFinder_pFinder == (uint8_t *)0x0)) || (FVar1 = ((uint32_t)(((FileFinder *)(FileFinder_pFinder))->Exist((char const *)(a1), pnewPath, 1, 0xffffffff))), FVar1 == 0)) {
+    if (((ArchiveManager_bUseArchives == '\0') || (strcpy_s(pnewPath,0x104,a1), FileFinder_pFinder == nullptr)) || (FVar1 = ((uint32_t)(((FileFinder *)(FileFinder_pFinder))->Exist((char const *)(a1), pnewPath, 1, 0xffffffff))), FVar1 == 0)) {
         return (Archive *)((uint8_t *)0x0);
     }
     strcpy_s(pnewPath2,0x104,pnewPath);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x260, 0, false)));
+    uint8_t *v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x260, 0, false)));
     v2 = v2 != 0 ? (uint8_t *)Archive_ctor(v2,pnewPath2,0x40000,false,abInvalidateOtherArchives) : 0;
-    if (v2 != (uint8_t *)0x0) {
+    if (v2 != nullptr) {
         if ((v2[0x4c] != (uint8_t)0x0) && (((uint8_t)v2[0x238] & 1) == 0)) {
-            if (ArchiveManager_pArchiveList == (uint8_t *)0x0) {
+            if (ArchiveManager_pArchiveList == nullptr) {
                 self = ((uint8_t *)(AllocateDefaultAlignedBytes(0x18)));
-                if (self != (uint8_t *)0x0) {
+                if (self != nullptr) {
                     BSTArrayHeapAllocator_ctor(self);
                     BSTArrayBase_ctor((uint8_t *)(self + 0x10));
                     ArchiveManager_pArchiveList = self;
                 }
                 else {
-                    ArchiveManager_pArchiveList = (uint8_t *)0x0;
+                    ArchiveManager_pArchiveList = nullptr;
                 }
             }
             BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(ArchiveManager_pArchiveList,v2);
@@ -923,8 +922,7 @@ unsigned char Archive_FindFileInDirectory(unsigned __int64, unsigned __int64, un
 unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 arDirectoryHash, unsigned __int64 arFileNameHash, Arg3* aruiDirectoryIndex, unsigned __int64 aruiFileIndex, unsigned __int64 apFileName)
 {
 	unsigned char directory = Archive_FindDirectory(auiArg0, arDirectoryHash, aruiDirectoryIndex, apFileName);
-	unsigned __int64 v0;
-	v0 = directory;
+	unsigned __int64 v0 = directory;
 	if ((unsigned char)directory)
 	{
 	unsigned char fileInDirectory = Archive_FindFileInDirectory(auiArg0, aruiDirectoryIndex->u0, arFileNameHash, aruiFileIndex, apFileName, 0);
@@ -1730,8 +1728,7 @@ public:
 char* Archive::GetFileNameForFileEntry(uint64_t apFileEntry)
 {
     uint32_t count = uiDirectories;
-    uint64_t index;
-    index = 0xFFFFFFFF;
+    uint64_t index = 0xFFFFFFFF;
     for (uint64_t i = 0; i < count; ++i) {
         BSDirectoryEntry& chunk = pDirectories[i];
         uint64_t b = chunk.pFiles;
@@ -2903,7 +2900,6 @@ void CompressedArchiveFile_StandardReadF();
 void CompressedArchiveFile_DoRead(void)
 {
     CompressedArchiveFile_StandardReadF();
-    return;
 }
 
 // @f4 0x141b5f610  bssystem/Archive.cpp:3531

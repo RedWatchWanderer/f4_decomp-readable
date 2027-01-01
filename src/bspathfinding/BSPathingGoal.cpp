@@ -12,8 +12,8 @@
 void BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarget* arTarget)
 {
     const uint32_t value1 = arTarget->eType;
-    if (!(value1 == 0)) {
-        if (!(value1 == 1)) {
+    if (value1 != 0) {
+        if (value1 != 1) {
             if (!((value1 + 0xfffffffeu) > 1)) {
                 const uint32_t value221 = *reinterpret_cast<uint32_t*>(&arTarget->Point.x);
                 *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = value221;

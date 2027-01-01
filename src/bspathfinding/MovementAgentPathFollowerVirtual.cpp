@@ -274,7 +274,7 @@ void* MovementAgentPathFollowerVirtual_GetAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -293,7 +293,7 @@ void* MovementAgentPathFollowerVirtual_QClassAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -806,7 +806,6 @@ void MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->IsPathing();
-    return;
 }
 
 // @f4 0x142542e60  bspathfinding/MovementAgentPathFollowerVirtual.cpp:609

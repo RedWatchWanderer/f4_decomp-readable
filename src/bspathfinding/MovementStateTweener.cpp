@@ -89,7 +89,7 @@ void MovementStateTweener_dtor(MovementStateTweener* apArg1)
     {
         if ((S4_MovementStateTweener & 1) == 0)
         {
-            S4_MovementStateTweener = S4_MovementStateTweener | 1;
+            S4_MovementStateTweener |= 1;
             BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
             atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
         }
@@ -114,7 +114,7 @@ void* MovementStateTweener_GetAgentType()
 {
     if ((S4_MovementStateTweener & 1) == 0)
     {
-        S4_MovementStateTweener = S4_MovementStateTweener | 1;
+        S4_MovementStateTweener |= 1;
         BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
         atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
     }
@@ -134,7 +134,7 @@ void* MovementStateTweener_QClassAgentType()
 {
     if ((S4_MovementStateTweener & 1) == 0)
     {
-        S4_MovementStateTweener = S4_MovementStateTweener | 1;
+        S4_MovementStateTweener |= 1;
         BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
         atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
     }
@@ -245,7 +245,7 @@ void MovementStateTweener_UnregisterWithController(MovementStateTweener* apArg1)
     {
         if ((S4_MovementStateTweener & 1) == 0)
         {
-            S4_MovementStateTweener = S4_MovementStateTweener | 1;
+            S4_MovementStateTweener |= 1;
             BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
             atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
         }

@@ -254,12 +254,9 @@ struct FirstPersonStateRotationView {
 void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* arRotation)
 {
     if (state->p1stPersonCameraObj) {
-        float x;
-        float y;
-        float froll;
-        y = 0.0f;
-        froll = 0.0f;
-        x = 0.0f;
+        float y = 0.0f;
+        float froll = 0.0f;
+        float x = 0.0f;
         NiMatrix3_ToEulerAnglesZXY(state->p1stPersonCameraObj->m_kWorld_m_Rotate, &x, &y, &froll);
         x += state->fSittingRotation;
         y += state->fSittingPitch;
@@ -562,7 +559,7 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
     {
         if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
         {
-            UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+            UserEvents_QTogglePOV_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
             atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
         }

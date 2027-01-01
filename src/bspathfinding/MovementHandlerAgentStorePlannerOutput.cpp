@@ -106,7 +106,7 @@ void* MovementHandlerAgentStorePlannerOutput_GetAgentType()
 {
     if ((S4_MovementHandlerAgentStorePlannerOutput & 1) == 0)
     {
-        S4_MovementHandlerAgentStorePlannerOutput = S4_MovementHandlerAgentStorePlannerOutput | 1;
+        S4_MovementHandlerAgentStorePlannerOutput |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStorePlannerOutput, "Store Planner Output");
         atexit_atonexit(atexit_MovementHandlerAgentStorePlannerOutput_QClassAgentType_typeString);
     }

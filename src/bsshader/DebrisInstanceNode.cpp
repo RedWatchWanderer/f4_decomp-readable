@@ -359,7 +359,6 @@ void NVFlex_DebrisInstanceNode_CacheWorldTransform(uint64_t);
 DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_uint64(DebrisInstanceNode* self,uint64_t key,int64_t geom)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
   BSNiNode_ctor();
@@ -377,7 +376,7 @@ DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_uint64(DebrisInstanceNode* se
   self->m_data.emissive.g = 0.0f;
   self->m_data.emissive.b = 0.0f;
   self->m_data.emissive.a = 0.0f;
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)"FLEX"));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)"FLEX"));
   NiObjectNET_SetName_2((uint64_t)(self),(uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(self));

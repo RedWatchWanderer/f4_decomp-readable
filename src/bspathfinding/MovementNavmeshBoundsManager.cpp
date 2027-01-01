@@ -495,7 +495,7 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsign
                     value10 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value11 = cur;
         }

@@ -168,7 +168,6 @@ void NiPoint3InterpController_LinkObject();
 void BSEffectShaderPropertyColorController_LinkObject(void)
 {
     NiPoint3InterpController_LinkObject();
-    return;
 }
 
 // @f4 0x1428c62b0  bsshader/BSEffectShaderPropertyColorController.cpp:67
@@ -177,7 +176,6 @@ void NiPoint3InterpController_RegisterStreamables();
 void BSEffectShaderPropertyColorController_RegisterStreamables(void)
 {
     NiPoint3InterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c62c0  bsshader/BSEffectShaderPropertyColorController.cpp:78
@@ -223,7 +221,6 @@ void NiPoint3InterpController_IsEqual();
 void BSEffectShaderPropertyColorController_IsEqual(void)
 {
     NiPoint3InterpController_IsEqual();
-    return;
 }
 
 // @f4 0x1428c6320  bsshader/BSEffectShaderPropertyColorController.cpp:24
@@ -497,7 +494,6 @@ void BSEffectShaderPropertyColorController_CreateObject();
 void CreateNS_BSEffectShaderPropertyColorController_Create(void)
 {
     BSEffectShaderPropertyColorController_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSEffectShaderPropertyColorController_Create
 

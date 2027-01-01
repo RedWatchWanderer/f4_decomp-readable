@@ -20,7 +20,7 @@ void* BSGameStreamUtility_QInstance()
 {
     if ((S1_BSGameStreamUtility_Win32 & 1) == 0)
     {
-        S1_BSGameStreamUtility_Win32 = S1_BSGameStreamUtility_Win32 | 1;
+        S1_BSGameStreamUtility_Win32 |= 1;
         gameStreamUtilityS = BSGameStreamUtility_vftable;
         atexit_atonexit(atexit_BSGameStreamUtility_QInstance_gameStreamUtilityS);
     }

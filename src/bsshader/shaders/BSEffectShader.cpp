@@ -196,7 +196,7 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurr
         RenderPassState& depth = GetRendererShadowState();
         depth.DepthStencilStateSetDepthMode(3);
     }
-    if (((material->ulFlags & (1ULL << 31)) <= 0)) {
+    if ((material->ulFlags & (1ULL << 31)) <= 0) {
         RenderPassState& depth = GetRendererShadowState();
         depth.DepthStencilStateSetDepthMode(3);
     }

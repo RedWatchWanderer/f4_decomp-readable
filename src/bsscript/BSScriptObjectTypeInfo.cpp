@@ -1803,7 +1803,7 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 bool BSScript_ObjectTypeInfo_GetNameForVariable(uint64_t self, uint64_t arOutName, uint64_t auiMemberIndex)
 {
     const uint64_t pvarInfo = BSScript_ObjectTypeInfo_GetVariableFromIndex(self, static_cast<uint32_t>(auiMemberIndex));
-    if (!(pvarInfo == 0)) {
+    if (pvarInfo != 0) {
         BSFixedString_operator_assign(arOutName, pvarInfo);
     }
     return pvarInfo != 0;
@@ -4916,9 +4916,8 @@ uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo(uint64_t self, UserFlagInfo* arItem)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = arItem->uiData;
-    outputValue1 = (value1 & 0xfffffffffffffffeULL);
+    uint64_t outputValue1 = (value1 & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -4970,9 +4969,8 @@ uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(UserFlagInfo* self)
 {
-    uint64_t uimasked;
     const uint64_t value1 = self->uiData;
-    uimasked = (value1 & 0xfffffffffffffffeULL);
+    uint64_t uimasked = (value1 & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&uimasked));
     return callResult1;
 }

@@ -646,7 +646,6 @@ void BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 void BSSystemFileStreamer_SetThreadAffinityEnabled(void)
 {
     BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
-    return;
 }
 }   // namespace ns_BSSystemFileStreamer_SetThreadAffinityEnabled
 
@@ -3731,7 +3730,6 @@ void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*&
     unsigned __int64 k = ((unsigned __int64)apInsertNode->uiPriority << 32) | apInsertNode->ArrivalID;
     bool found = false;
     BSSystemFileStreamer::ControlRequest* pparent;
-    BSSystemFileStreamer::ControlRequest* parent;
     while (true)
     {
         unsigned __int64 kn = ((unsigned __int64)pRight->uiPriority << 32) | pRight->ArrivalID;
@@ -3751,7 +3749,7 @@ void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*&
             return;
     }
 
-    parent = pparent;
+    BSSystemFileStreamer::ControlRequest* parent = pparent;
     if (!found)
     {
         BSSystemFileStreamer::ControlRequest* pcurrent = apInsertNode;
@@ -4067,8 +4065,8 @@ void BSSystemFile::ReadAt(unsigned __int64 apvBuffer, unsigned __int64 auiBytes,
 {
 	unsigned __int64 doReadAt = BSSystemFile_DoReadAt(this, apvBuffer, auiBytes, auiPos, auiRead);
 	unsigned __int64 v0 = doReadAt;
-	uiFlags = uiFlags & 0x80000000;
-	uiFlags = uiFlags | (unsigned int)v0;
+	uiFlags &= 0x80000000;
+	uiFlags |= (unsigned int)v0;
 }
 }   // namespace ns_BSSystemFile_ReadAt
 
@@ -4092,9 +4090,7 @@ void BSSystemFileStreamer_Streamer_WaitOnSignalCount(void*, uint8_t*, uint32_t, 
 
 bool BSSystemFileStreamer_Streamer_ReadAt(void* object, void* apFile, void* arID, void* apBuffer, uint64_t aSize, uint64_t aOffset, AsyncParams* arParams)
 {
-    bool bresult;
-
-    bresult = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, arParams->unknown010, &arParams->uiSignalsToWait, arParams->unknown008, arParams->bCache, arParams->pEventFlag);
+    bool bresult = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, arParams->unknown010, &arParams->uiSignalsToWait, arParams->unknown008, arParams->bCache, arParams->pEventFlag);
     if (bresult)
     {
         BSSystemFileStreamer_Streamer_WaitOnSignalCount(object, arParams->unknown010, arParams->uiSignalsToWait, arParams->bCache, arParams->pEventFlag);
@@ -6046,7 +6042,6 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
 {
     unsigned int result = 0;
     ControlRequest* pWaiting = apEntry->pWaiting;
-    ControlRequest* found;
     ControlRequest* preq = pWaiting;
 
     for (; pWaiting != nullptr; preq = pWaiting)
@@ -6064,7 +6059,7 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
     FileKey key;
     key.Offset = pageKey;
     key.FileID = fileID;
-    found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, &key);
+    ControlRequest* found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, &key);
     preq = found;
 
     while (found != nullptr)
@@ -6467,7 +6462,6 @@ _InterlockedIncrement64((__int64 *)(value2));
       BSReadWriteLock_UnlockRead((uint64_t)(value1));
     }
   }
-  return;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_UpdateFileVersion
 

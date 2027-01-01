@@ -508,7 +508,6 @@ void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop();
 void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Pop(void)
 {
     BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop();
-    return;
 }
 
 // @f4 0x142767ff0  bscore/bstlocklessqueue.h:354
@@ -626,7 +625,6 @@ void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush();
 void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Push(void)
 {
     BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Push
 

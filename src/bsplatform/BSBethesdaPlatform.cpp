@@ -509,8 +509,7 @@ void* bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void*, B
 
 void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* arg1, void* apArg3, void* apArg4)
 {
-    BSPlatform_BSTerminatedCallback* result;
-    result = (BSPlatform_BSTerminatedCallback*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
+    BSPlatform_BSTerminatedCallback* result = (BSPlatform_BSTerminatedCallback*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
     BSPlatform_BSTerminatedCallback* value4;
     if (0 != result) {
         void* value2 = (&arg1->m0)[0];
@@ -3995,7 +3994,6 @@ extern void (*bnet_impl_Memory_s_allocator)(void);
 void bnet_impl_Memory_Allocate(void)
 {
     bnet_impl_Memory_s_allocator();
-    return;
 }
 
 // @f4 0x14257a1c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
@@ -4508,7 +4506,6 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void);
 void bnet_impl_Memory_Deallocate(void)
 {
     bnet_impl_detail_ToValue_ctor_helper();
-    return;
 }
 }   // namespace ns_bnet_impl_Memory_Deallocate
 

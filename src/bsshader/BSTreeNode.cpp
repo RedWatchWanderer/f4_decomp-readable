@@ -376,7 +376,6 @@ void BSLeafAnimNode_IsEqual();
 void BSTreeNode_IsEqual(void)
 {
     BSLeafAnimNode_IsEqual();
-    return;
 }
 
 // @f4 0x1427d41d0  bsshader/BSTreeNode.cpp:75
@@ -518,7 +517,6 @@ void BSLeafAnimNode_OnVisible();
 void BSTreeNode_OnVisible(void)
 {
     BSLeafAnimNode_OnVisible();
-    return;
 }
 
 // @f4 0x1427d44c0  bsshader/BSTreeNode.cpp:207

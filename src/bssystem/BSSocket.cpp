@@ -30,7 +30,6 @@ extern void (*imp_WSACleanup)(void);
 void BSSocket_KillSDM(void)
 {
     imp_WSACleanup();
-    return;
 }
 
 // @f4 0x141b670f0  bssystem/BSSocket.cpp:85

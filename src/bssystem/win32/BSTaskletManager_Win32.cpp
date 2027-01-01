@@ -20,7 +20,7 @@ void* BSTaskletManager_QInstance()
 {
     if ((S1_BSTaskletManager_Win32 & 1) == 0)
     {
-        S1_BSTaskletManager_Win32 = S1_BSTaskletManager_Win32 | 1;
+        S1_BSTaskletManager_Win32 |= 1;
         BSWin32TaskletManager_ctor(Instance_BSTaskletManager_Win32, 6);
         atexit_atonexit(atexit_BSTaskletManager_QInstance_Instance);
     }

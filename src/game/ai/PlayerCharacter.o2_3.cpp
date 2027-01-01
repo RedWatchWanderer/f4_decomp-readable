@@ -3665,7 +3665,6 @@ void PlayerCharacter_StopPlayerCombat();
 void PlayerCharacter_StopCombat(void)
 {
     PlayerCharacter_StopPlayerCombat();
-    return;
 }
 }   // namespace ns_PlayerCharacter_StopCombat
 
@@ -5407,8 +5406,7 @@ void atexit_spContainerOwner();
 void init_spContainerOwner()
 {
     {
-        int tmp;
-        tmp = BSUntypedPointerHandle_21_5_hNull;
+        int tmp = BSUntypedPointerHandle_21_5_hNull;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp, spContainerOwner);
     }
     atexit_atonexit(atexit_spContainerOwner);

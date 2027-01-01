@@ -2363,15 +2363,14 @@ uint64_t BSStorage_PrepareStreamBuffer(uint64_t, uint32_t);
 
 void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t self, uint64_t arBuffer)
 {
-    uint16_t outputValue1;
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arBuffer + 0x18);
-    outputValue1 = static_cast<uint16_t>(0xffff);
+    uint16_t outputValue1 = static_cast<uint16_t>(0xffff);
     if ((value61 == 0) || ((*reinterpret_cast<const uint64_t*>(arBuffer + 0x10)) == 0)) {
         const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arBuffer);
         reinterpret_cast<BSStorage*>(arBuffer)->Write(2, reinterpret_cast<uintptr_t>(&outputValue1));
     } else {
         const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arBuffer, 2);
-        if (!(static_cast<uint32_t>(callResult401) != 0)) {
+        if (static_cast<uint32_t>(callResult401) == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arBuffer + 0x10);
             const uint16_t value531 = outputValue1;
             const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491 + 0x10);
@@ -5058,7 +5057,6 @@ void BSScript_Internal_CodeTasklet_Process();
 void BSScript_Internal_VMProcess(void)
 {
     BSScript_Internal_CodeTasklet_Process();
-    return;
 }
 }   // namespace ns_BSScript_Internal_VMProcess
 
@@ -5884,19 +5882,15 @@ void BSScript_FormatError_Stack(uint8_t *, char *, uint32_t, char *, uint32_t);
 
 void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *self,uint8_t *arsErrorMsgOut)
 {
-    char *v1;
-    char *v2;
-    char *v3;
     char serror [1024];
     char serrorText [1024];
 
-    v1 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)self[2] + 0x10)))->QString()));
-    v2 = ((char *)(((BSFixedString *)(self[1]))->QString()));
-    v3 = "setter";
+    char *v1 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)self[2] + 0x10)))->QString()));
+    char *v2 = ((char *)(((BSFixedString *)(self[1]))->QString()));
+    char *v3 = "setter";
     BSsprintf(serror, 0x400, (char const *)("Property %s for property %s not found on %s. Aborting call and returning None"), (*(int *)*self == 2 ? "getter" : v3), v2, v1);
     BSScript_FormatError_Stack(*(uint8_t **)self[3],serror,BSScript::ErrorLogger::ERR_ERROR,serrorText,0x400);
     BSFixedString_operator_shl(arsErrorMsgOut,serrorText);
-    return;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call
 
@@ -9164,18 +9158,13 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
 {
     bool bcontinue;
     uint8_t *v2;
-    BSTLocklessQueue_ObjMultiProdCons *ring;
-    uint32_t w;
-    uint32_t r;
-    int v3;
-    int v4;
     int v5;
 
-    ring = *(BSTLocklessQueue_ObjMultiProdCons **)(self + 0x1c80);
-    w = ring->Queued_uiQueueEnd;
-    r = ring->Queued_uiQueueStart;
-    v3 = (uint8_t)r;
-    v4 = (uint8_t)w;
+    BSTLocklessQueue_ObjMultiProdCons *ring = *(BSTLocklessQueue_ObjMultiProdCons **)(self + 0x1c80);
+    uint32_t w = ring->Queued_uiQueueEnd;
+    uint32_t r = ring->Queued_uiQueueStart;
+    int v3 = (uint8_t)r;
+    int v4 = (uint8_t)w;
     if (v4 >= v3) {
         v5 = v4 - v3;
     }
@@ -9185,8 +9174,8 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
     if (v5 != 0) {
         do {
             v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
-            if (v2 != (uint8_t *)0x0) {
-                if (*(uint8_t **)(v2 + 8) != (uint8_t *)0x0) {
+            if (v2 != nullptr) {
+                if (*(uint8_t **)(v2 + 8) != nullptr) {
                     ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(v2 + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*akFunctor));
                 }
                 bcontinue = true;
@@ -9195,12 +9184,12 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
             else {
                 bcontinue = false;
             }
-            v5 = v5 + -1;
+            --v5;
         } while ((v5 != 0) && (bcontinue));
         bcontinue = true;
-        while ((v5 != 0 && (v5 = v5 + -1, bcontinue))) {
+        while (v5 != 0 && (v5 = v5 - 1, bcontinue)) {
             v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
-            if (v2 != (uint8_t *)0x0) {
+            if (v2 != nullptr) {
                 BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
             }
             else {
@@ -9208,7 +9197,6 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
             }
         }
     }
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor
 
@@ -19823,14 +19811,13 @@ uint64_t BSScript_Object_IncRef(uint64_t);
 
 uint64_t BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor(uint64_t self, uint64_t arOther)
 {
-    uint64_t result;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arOther);
     *reinterpret_cast<uint32_t*>(self) = value101;
-    if (!(value101 != 1)) {
-        if (!(self + 0x8 == 0)) {
+    if (value101 == 1) {
+        if (self + 0x8 != 0) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
             *reinterpret_cast<uint64_t*>(self + 0x8) = (value391 & 0xfffffffffffffffeULL);
-            if (!((value391 & 0xfffffffffffffffeULL) == 0)) {
+            if ((value391 & 0xfffffffffffffffeULL) != 0) {
                 BSScript_Object_IncRef((value391 & 0xfffffffffffffffeULL));
             }
             const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
@@ -19840,7 +19827,7 @@ uint64_t BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor(uint64_t self
         const uint64_t value831 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
         *reinterpret_cast<uint64_t*>(self + 0x8) = value831;
     }
-    result = self;
+    uint64_t result = self;
     return result;
 }
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor

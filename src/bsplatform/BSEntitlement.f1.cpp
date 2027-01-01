@@ -1004,7 +1004,6 @@ int sha256_test()
 #pragma push_macro("Sigma1")
 namespace ns_sha256_compress {
 extern "C" {
-
 struct sha256_state {
     uint64_t length;
     uint32_t state[8];
@@ -1121,12 +1120,11 @@ int sha256_compress(hash_state* md, unsigned char* buf) {
     RND(S[1], S[2], S[3], S[4], S[5], S[6], S[7], S[0], 63, 0xc67178f2u);
 
     for (i = 0; i < 8; i++) {
-        md->sha256.state[i] = md->sha256.state[i] + S[i];
+        md->sha256.state[i] += S[i];
     }
 
     return 0;
 }
-
 }
 }   // namespace ns_sha256_compress
 #pragma pop_macro("Ch")
@@ -1249,7 +1247,6 @@ int sha1_test()
 // @f4 0x142642260
 namespace ns_sha1_compress {
 extern "C" {
-
 struct sha1_state {
     uint64_t length;
     uint32_t state[5];
@@ -1357,15 +1354,14 @@ int sha1_compress(hash_state* md, unsigned char* buf) {
         FF3(b, c, d, e, a, W[i++]);
     }
 
-    md->sha1.state[0] = md->sha1.state[0] + a;
-    md->sha1.state[1] = md->sha1.state[1] + b;
-    md->sha1.state[2] = md->sha1.state[2] + c;
-    md->sha1.state[3] = md->sha1.state[3] + d;
-    md->sha1.state[4] = md->sha1.state[4] + e;
+    md->sha1.state[0] += a;
+    md->sha1.state[1] += b;
+    md->sha1.state[2] += c;
+    md->sha1.state[3] += d;
+    md->sha1.state[4] += e;
 
     return 0;
 }
-
 }
 }   // namespace ns_sha1_compress
 

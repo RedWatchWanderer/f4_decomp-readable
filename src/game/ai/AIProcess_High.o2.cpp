@@ -1169,7 +1169,6 @@ void PendingHeadTrackQueue_DoLookAt(MiddleHighProcessData* apData, layout::Actor
     *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.y) = value7;
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
     *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.z) = value9;
-    return;
 }
 
 // @f4 0x140e61600  game/ai/AIProcess_High.cpp:8719
@@ -1436,9 +1435,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
 {
-    uint32_t outputValue1;
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(arData));
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value4);
@@ -2571,9 +2569,7 @@ public:
 // src: PC_PDB_2019 0x140e634a0
 bool AIProcessUtils::UpdateCanDoGreetingIdleChatter(HighProcessData* apHigh)
 {
-    bool result;
-
-    result = false;
+    bool result = false;
     if (apHigh)
     {
         if (apHigh->bHasGreetingIdleChatterTicket)
@@ -2775,12 +2771,10 @@ inline void decref_18(int * v1, uint64_t * home_8)
 bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriorityC,uint64_t arSubGraphHandle,uint64_t arSubGraphID)
 {
     int *v1;
-    char v2;
     bool v3;
-    uint64_t *spmanager;
 
-    spmanager = (uint64_t *)0x0;
-    v2 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActorC + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spmanager));
+    uint64_t *spmanager = nullptr;
+    char v2 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActorC + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spmanager));
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {
@@ -2790,7 +2784,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     }
     v3 = 0;
 LAB:
-    if (spmanager != (uint64_t *)0x0) {
+    if (spmanager != nullptr) {
         v1 = (int *)(spmanager + 1);
         decref_18(v1, spmanager);
     }
@@ -4787,17 +4781,17 @@ bool CheckShouldWarnToLeave(Actor* apOwner, Object2* apTarget)
                         if (apTarget->IsDead(0) == 0)
                         {
                             uint32_t state = apTarget->m130;
-                            state = state & 0x1e0000;
+                            state &= 0x1e0000;
                             if (state != 0x20000)
                             {
                                 if (Actor_IsKnockedOut(apTarget) == 0)
                                 {
                                     uint32_t state2 = apTarget->m_uFlags_Flags;
-                                    state2 = state2 >> 31;
+                                    state2 >>= 31;
                                     if (((uint8_t)state2 & 1) == 0)
                                     {
                                         uint32_t state3 = apTarget->m130;
-                                        state3 = state3 & 0x1e0000;
+                                        state3 &= 0x1e0000;
                                         if (state3 != 0x60000)
                                         {
                                             if (TESObjectCELL_IsActorCellOwner(cell, apTarget) == 0)
@@ -8002,9 +7996,8 @@ extern unsigned char AIProcess_PendingActorHeadData_vftable[];
 
 uint64_t AIProcess_PendingActorHeadData_ctor(uint64_t self, uint64_t apNPC, uint64_t ahActor, uint64_t abChargen, uint64_t abUpdateBodyTint, uint64_t ausUpdateFlags)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahActor);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abUpdateBodyTint))), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(AIProcess_PendingActorHeadData_vftable);
     *reinterpret_cast<uint16_t*>(self + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUpdateFlags)));
@@ -9947,29 +9940,22 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
 void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
-
 {
   uint64_t value2;
-
   uint64_t *value1 = *(uint64_t **)(self + 8);
 
-  if (value1 != (uint64_t *)0x0) {
+  if (value1 != nullptr) {
     if (*(uint32_t *)(self + 0x18) != 0) {
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
-
       do {
         (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(0));
-
         value1 += 0xd;
-
         --value2;
       } while (value2 != 0);
     }
-
     if (abFreeMemory != '\0') {
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-
     *(uint32_t *)(self + 0x18) = 0;
   }
 }
@@ -11709,7 +11695,7 @@ unsigned char Actor::ShouldAIProcessActor()
 	unsigned int v1 = iFormFlags >> 0x15;
 	if (!((unsigned char)(v1) & 1))
 	{
-	if (((unsigned char)(u2d02 >> 1) & 1))
+	if ((unsigned char)(u2d02 >> 1) & 1)
 	{
 	if (pCurrentProcess)
 	{

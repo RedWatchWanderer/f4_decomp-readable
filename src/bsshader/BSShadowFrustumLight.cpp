@@ -52,17 +52,17 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowFrustumLight_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0x40);
-    if (!(value261 == 0)) {
+    if (value261 != 0) {
         *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
         const uint32_t atomicValue431 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue431 != 0)) {
+        if (atomicValue431 == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value261);
             reinterpret_cast<NiRefObject*>(value261)->DeleteThis();
         }
     }
     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
-    if (!(value621 == 0)) {
+    if (value621 != 0) {
         const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value621);
         reinterpret_cast<BSCullingProcess*>(value621)->Invoke(1);
     }

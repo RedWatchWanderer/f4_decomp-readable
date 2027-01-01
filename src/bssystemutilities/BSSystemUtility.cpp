@@ -212,7 +212,6 @@ void BSSystemUtility_Update(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoUpdate();
-    return;
 }
 }   // namespace ns_BSSystemUtility_Update
 
@@ -233,7 +232,6 @@ void BSSystemUtility_GetUserSignedIn(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoGetUserSignedIn();
-    return;
 }
 }   // namespace ns_BSSystemUtility_GetUserSignedIn
 
@@ -255,7 +253,6 @@ void BSSystemUtility_GetUserNameA(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoGetUserName();
-    return;
 }
 }   // namespace ns_BSSystemUtility_GetUserNameA
 
@@ -278,7 +275,6 @@ void BSSystemUtility_GetUserIcon(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoGetUserIcon();
-    return;
 }
 }   // namespace ns_BSSystemUtility_GetUserIcon
 
@@ -373,7 +369,6 @@ void BSSystemUtility_DisplaySelectUserDialogAsync(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoDisplaySelectUserDialogAsync();
-    return;
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync
 
@@ -398,7 +393,6 @@ void BSSystemUtility_DisplayNoUserWarningDialog(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoDisplayNoUserWarningDialog();
-    return;
 }
 }   // namespace ns_BSSystemUtility_DisplayNoUserWarningDialog
 
@@ -425,7 +419,6 @@ void BSSystemUtility_DisplayMarketplaceDialog(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoDisplayMarketplaceDialog();
-    return;
 }
 }   // namespace ns_BSSystemUtility_DisplayMarketplaceDialog
 
@@ -453,7 +446,6 @@ void BSSystemUtility_GetAdditionalContentIsOwned(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoGetAdditionalContentIsOwned();
-    return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsOwned
 
@@ -483,7 +475,6 @@ void BSSystemUtility_GetAdditionalContentIsAvailable(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BSSystemUtility*)((__int64)(self)))->DoGetAdditionalContentIsAvailable();
-    return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable
 

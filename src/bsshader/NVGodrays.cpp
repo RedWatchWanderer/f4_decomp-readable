@@ -120,11 +120,11 @@ extern uint64_t NVGodrays_quality_settings;
 
 void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_msaaSamples)
 {
-    if (!(out_downsampleSteps == 0)) {
+    if (out_downsampleSteps != 0) {
         const uint64_t value1 = NVGodrays_quality_settings;
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
         *reinterpret_cast<uint32_t*>(out_downsampleSteps) = value2;
-        if (!(out_msaaSamples == 0)) {
+        if (out_msaaSamples != 0) {
             const uint64_t value4 = NVGodrays_quality_settings;
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + 0x4);
             *reinterpret_cast<uint32_t*>(out_msaaSamples) = value5;
@@ -132,13 +132,12 @@ void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_ms
         }
         return;
     }
-    if (!(out_msaaSamples == 0)) {
+    if (out_msaaSamples != 0) {
         const uint64_t value1 = NVGodrays_quality_settings;
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x4);
         *reinterpret_cast<uint32_t*>(out_msaaSamples) = value2;
         return;
     }
-    return;
 }
 
 // @f4 0x142878dc0  bsshader/NVGodrays.cpp:411

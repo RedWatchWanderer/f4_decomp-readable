@@ -418,9 +418,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageJump;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;

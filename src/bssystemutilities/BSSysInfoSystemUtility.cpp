@@ -34,7 +34,6 @@ void BSSysInfoSystemUtility_Initialize(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoInitialize();
-    return;
 }
 
 // @f4 0x14292cfa0  bssystemutilities/BSSysInfoSystemUtility.cpp:102

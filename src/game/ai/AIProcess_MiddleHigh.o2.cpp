@@ -990,7 +990,7 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_dtor(BSTArray_EquippedItem* apA
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }
@@ -1175,7 +1175,7 @@ void AIPerkData_dtor(uint64_t self)
     for (;;) {
         loopValue1 = (loopValue1 - 0x18);
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value361 == static_cast<uint64_t>(0))) {
+        if (value361 != static_cast<uint64_t>(0)) {
             BSTArrayHeapAllocator_Deallocate(loopValue1);
             *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
         }
@@ -3222,7 +3222,7 @@ extern "C" void* hkArray_hknpMotionCinfo_hkContainerHeapAllocator_expandOne(hkAr
         hknpMotionCinfo_ctor(item);
     }
     void* result = reinterpret_cast<uint8_t*>(self->m_data) + static_cast<int64_t>(self->m_size) * 0x70;
-    self->m_size = self->m_size + 1;
+    ++self->m_size;
     return result;
 }
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_expandOne

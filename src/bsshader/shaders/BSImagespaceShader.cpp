@@ -69,7 +69,6 @@ void BSImagespaceShader_dtor(BSImagespaceShader* self)
   BSTArrayHeapAllocator_dtor((uint64_t)(&self->VertexConstantNamesA));
   ImageSpaceEffect_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x23));
   BSShader_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSImagespaceShader_dtor
 
@@ -620,7 +619,6 @@ void BSShader_ReloadShaders();
 void BSImagespaceShader_ReloadShaders(void)
 {
     BSShader_ReloadShaders();
-    return;
 }
 
 // @f4 0x1428c8b10  bsshader/shaders/BSImagespaceShader.cpp:235

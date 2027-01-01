@@ -428,7 +428,6 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     nodeAndTangentFunctor.value2 = reinterpret_cast<uintptr_t>(&waterModifier);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
-    return;
 }
 
 // @f4 0x142558790  bspathfinding/BSPathingNodeGenerator.cpp:50

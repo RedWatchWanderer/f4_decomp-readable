@@ -23,7 +23,6 @@ void NiObject_LoadBinary();
 void BSTextureSet_LoadBinary(void)
 {
     NiObject_LoadBinary();
-    return;
 }
 }   // namespace ns_BSTextureSet_LoadBinary
 
@@ -34,7 +33,6 @@ void NiObject_LinkObject();
 void BSTextureSet_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 }   // namespace ns_BSTextureSet_LinkObject
 
@@ -45,7 +43,6 @@ void NiObject_RegisterStreamables();
 void BSTextureSet_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSTextureSet_RegisterStreamables
 
@@ -55,7 +52,6 @@ void NiObject_SaveBinary();
 void BSTextureSet_SaveBinary(void)
 {
     NiObject_SaveBinary();
-    return;
 }
 
 // @f4 0x1427bcd90  bsshader/BSShaderTextureSet.cpp:52
@@ -64,7 +60,6 @@ void NiObject_IsEqual();
 void BSTextureSet_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x1427bcda0  bsshader/BSShaderTextureSet.cpp:92
@@ -435,7 +430,6 @@ void NiObject_LinkObject();
 void BSShaderTextureSet_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 }   // namespace ns_BSShaderTextureSet_LinkObject
 
@@ -446,7 +440,6 @@ void NiObject_RegisterStreamables();
 void BSShaderTextureSet_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSShaderTextureSet_RegisterStreamables
 
@@ -694,7 +687,6 @@ void BSShaderTextureSet_CreateObject();
 void CreateNS_BSShaderTextureSet_Create(void)
 {
     BSShaderTextureSet_CreateObject();
-    return;
 }
 
 // @f4 0x1427bd4e0  bsmain/BSQueuedResourceCollection.h:216

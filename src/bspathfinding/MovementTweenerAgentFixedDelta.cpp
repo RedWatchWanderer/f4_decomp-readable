@@ -274,7 +274,7 @@ void* MovementTweenerAgentFixedDelta_GetAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }
@@ -293,7 +293,7 @@ void* MovementTweenerAgentFixedDelta_QClassAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }

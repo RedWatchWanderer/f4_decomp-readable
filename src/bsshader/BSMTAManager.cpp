@@ -307,7 +307,7 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t apBatchRenderer, u
         return callResult861;
     } else {
         const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(value461);
-        if (!(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) == 0)) {
+        if (((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) != 0) {
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021)) = apBatchRenderer;
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) + 0x8) = apRenderPass;
         }
@@ -986,7 +986,6 @@ void BSMTAManager_JobData_dtor(int64_t *self)
   }
   BSTArrayBase_dtor((uint64_t)(self + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSMTAManager_JobData_dtor
 

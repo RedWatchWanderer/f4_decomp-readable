@@ -47,13 +47,13 @@ bool MovementArbitrationAverage_float_Arbitrate(void* self, WeightedModifierVisi
                     if (weight != 0.0f)
                     {
                         arRetValue = modifier.Value + arRetValue;
-                        ftotalWeight = ftotalWeight + weight;
+                        ftotalWeight += weight;
                     }
                 } while (arVisitor.vftable->GetNext(&arVisitor, modifier));
             }
             if (ftotalWeight != 0.0f)
             {
-                arRetValue = arRetValue / ftotalWeight;
+                arRetValue /= ftotalWeight;
                 result = true;
             }
         }

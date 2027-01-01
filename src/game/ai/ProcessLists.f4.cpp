@@ -4724,11 +4724,10 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ReferenceH
 // src: PC_PDB_2019 0x140f08750
 void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
 {
-    Actor* pApActor;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hReference;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hApActorHandle;
     hApActorHandle.iBits = BSUntypedPointerHandle_21_5_hNull;
-    pApActor = (apActor->cFormType == ACHR_ID) ? static_cast<Actor*>(apActor) : nullptr;
+    Actor* pApActor = (apActor->cFormType == ACHR_ID) ? static_cast<Actor*>(apActor) : nullptr;
     if (pApActor)
     {
         hApActorHandle = pApActor->GetActorHandle();

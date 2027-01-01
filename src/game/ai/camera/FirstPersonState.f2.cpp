@@ -389,9 +389,9 @@ void FirstPersonState::FirstPersonState_CalculatePitchOffsetChaseValue() {
             if (fabsf(fdelta) > fabsf(fTargetPitchOffset - fCurrentPitchOffset)) {
                 fCurrentPitchOffset = fTargetPitchOffset;
             } else if (fTargetPitchOffset < fCurrentPitchOffset) {
-                fCurrentPitchOffset = fCurrentPitchOffset - fdelta;
+                fCurrentPitchOffset -= fdelta;
             } else {
-                fCurrentPitchOffset = fCurrentPitchOffset + fdelta;
+                fCurrentPitchOffset += fdelta;
             }
             float lag = f1stPitchOffsetMouseMaxLag_uValue_str;
             if (fCurrentPitchOffset - fTargetPitchOffset > lag) {

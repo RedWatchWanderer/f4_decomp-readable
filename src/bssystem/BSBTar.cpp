@@ -222,14 +222,12 @@ namespace
 uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
 {
     BSSystemFileStorage fileToTar;
-    uint64_t fileSize;
-    uint32_t continueWriting;
     struct { uint8_t* p; } buffer;
     uint64_t sizeToRead;
 
     BSSystemFileStorage_ctor(&fileToTar, BSFixedString_QString(&aFile.FileOnDisk), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
-    fileSize = BSSystemFileStorage_IsGood(&fileToTar) ? BSSystemFileStorage_GetSize(&fileToTar) : 0;
-    continueWriting = BSStorage_WriteString(&aBTarFile, BSFixedString_QString(&aFile.TarName), true) != BSStorageDefs::NONE ? 6 : 0;
+    uint64_t fileSize = BSSystemFileStorage_IsGood(&fileToTar) ? BSSystemFileStorage_GetSize(&fileToTar) : 0;
+    uint32_t continueWriting = BSStorage_WriteString(&aBTarFile, BSFixedString_QString(&aFile.TarName), true) != BSStorageDefs::NONE ? 6 : 0;
 
     if (continueWriting == 0)
     {

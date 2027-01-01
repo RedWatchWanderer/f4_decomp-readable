@@ -146,7 +146,7 @@ void BGSAnimationSystemUtils::InitSDM()
     }
     IAnimationClipLoaderSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
     BSAnimationGraphVariableCacheNS::InitSDM((BSFixedString const *)((uint8_t *)&AnimationVariableIDNames_BGSAnimationSystemUtils), 0x24);
-    if (BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface == (uint8_t *)0x0) {
+    if (BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface == nullptr) {
         BSIRagdollDriverSingleton_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_BSRagdollDriverInterface_QBuffer_cBuffer);
         BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface = (uint8_t *)&BSTSingletonSDMOpStaticBuffer_BSRagdollDriverInterface_QBuffer_cBuffer;
         BSTSingletonSDMOpStaticBuffer_BSRagdollDriverInterface_QBuffer_cBuffer = &BSRagdollDriverInterface_vftable;

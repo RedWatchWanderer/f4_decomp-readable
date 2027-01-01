@@ -448,7 +448,6 @@ extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 
 namespace BGSAnimationSystemUtils {
-
 // src: PC_PDB_2019 0x140f90ab0
 void ApplyActiveDynamicIdlesForLoadedActor(Actor& arActor,
                                            const BSAnimationGraphManager& arAnimationGraphManagerC) {
@@ -464,13 +463,12 @@ void ApplyActiveDynamicIdlesForLoadedActor(Actor& arActor,
         loadedDynamicIdleA.Clear(true);
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     ExtraDataList_SetSavedDynamicIdles(arActor.spExtraList, &BSFixedString_QEmptyString_empty, &loadedDynamicIdleA);
 }
-
 }
 }   // namespace ns_BGSAnimationSystemUtils_ApplyActiveDynamicIdlesForLoadedActor
 
@@ -806,10 +804,9 @@ extern "C" bool BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(Actor& se
 {
     void* vtbl = self.vtable;
     void** slot = &self.vtable;
-    void* result;
     bool ok = false;
     typedef bool (*Fn)(void*, void**);
-    result = nullptr;
+    void* result = nullptr;
     if (reinterpret_cast<Fn>(reinterpret_cast<void**>(vtbl)[4])(slot, &result)) {
         ok = RunActionOnActorHelper(&result, arActionData, arDynamicAnimationFilenameC);
     }
@@ -2443,25 +2440,19 @@ extern void AIProcess_AddSubGraphIdleManagerRoot(uint64_t, uint64_t, uint64_t, u
 
 void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaHeapAlloc(uint64_t *arIdleManagerRoots,uint64_t arMiddleHighProcess)
 {
-  uint64_t value1;
-  uint64_t value2;
-  int value3;
-  uint64_t value4;
-
-  value2 = *arIdleManagerRoots;
-  value3 = (int)arIdleManagerRoots[6];
-  value1 = value2 + 0x300;
-  value4 = arIdleManagerRoots[5];
+  uint64_t value2 = *arIdleManagerRoots;
+  int value3 = (int)arIdleManagerRoots[6];
+  uint64_t value1 = value2 + 0x300;
+  uint64_t value4 = arIdleManagerRoots[5];
   while (value3 != 0) {
-    value3 = value3 + -1;
+    --value3;
     AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(arMiddleHighProcess), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
-    value4 = value4 + 0x18;
+    value4 += 0x18;
     if ((value4 >= value1) && (value2 = *(uint64_t *)(value2 + 0x300), value2 != 0)) {
       value4 = value2;
       value1 = value2 + 0x300;
     }
   }
-  return;
 }
 }   // namespace ns_BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaHeapAlloc
 
@@ -2815,19 +2806,14 @@ extern void AIProcess_AddSubGraphIdleManagerRoot(uint64_t, uint64_t, uint64_t, u
 
 uint64_t BSTObjectArena_ForEach_SubgraphIdentifier(int64_t self,uint64_t *aFunctor)
 {
-  uint64_t value1;
-  uint64_t value2;
-  unsigned int uinumObj;
-  uint64_t value4;
-
-  value2 = *(uint64_t *)(self + 8);
-  uinumObj = *(int *)(self + 0x38);
-  value4 = *(uint64_t *)(self + 0x30);
-  value1 = value2 + 0x300;
+  uint64_t value2 = *(uint64_t *)(self + 8);
+  unsigned int uinumObj = *(int *)(self + 0x38);
+  uint64_t value4 = *(uint64_t *)(self + 0x30);
+  uint64_t value1 = value2 + 0x300;
   while (uinumObj != 0) {
-    uinumObj = uinumObj + -1;
+    --uinumObj;
     AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(*aFunctor), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
-    value4 = value4 + 0x18;
+    value4 += 0x18;
     if ((value4 >= value1) && (value2 = *(uint64_t *)(value2 + 0x300), value2 != 0)) {
       value4 = value2;
       value1 = value2 + 0x300;
@@ -4992,7 +4978,7 @@ uint64_t BSFixedString_ctor_3(uint64_t, uint64_t);
 uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(layout::BSTObjectArena_BSTTuple_BSTTuple_BSFixedString* self, uint64_t amValue)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         BSFixedString_ctor_3(callResult1, amValue);
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(amValue + 0x8);
         *reinterpret_cast<uint8_t*>(callResult1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value3));

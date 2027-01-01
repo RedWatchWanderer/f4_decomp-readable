@@ -634,9 +634,9 @@ extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
 void BSResource_PrefetchFromSystemFile(uint64_t arFile, uint64_t arPathID, uint64_t auiBytes, uint64_t auiOffset, uint64_t auiPriority)
 {
     const uint64_t callResult211 = BSSystemFileStreamer_RequestAt(arFile, arPathID, auiBytes, auiOffset, static_cast<uint32_t>(auiPriority), 0);
-    if (!(static_cast<uint8_t>(callResult211) == 0)) {
+    if (static_cast<uint8_t>(callResult211) != 0) {
         const uint8_t value541 = BSResource_bEnableSignalOnPrefetch;
-        if (!(value541 == 0)) {
+        if (value541 != 0) {
             BSSystemFileStreamer_Signal();
         } else {
             BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
@@ -2069,7 +2069,6 @@ void BSResource_LocationTraverser_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
     ((vc0*)((__int64)(a0)))->ProcessName();
-    return;
 }
 
 // @f4 0x141b85970
@@ -2678,9 +2677,9 @@ extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
 uint32_t BSResource_LooseFileStream_DoPrefetchAt(uint64_t self, uint64_t auiBytes, uint64_t auiOffset, uint64_t auiPriority)
 {
     const uint64_t callResult351 = BSSystemFileStreamer_RequestAt((self + 0x28), self + 0x38, auiBytes, auiOffset, static_cast<uint32_t>(auiPriority), 0);
-    if (!(static_cast<uint8_t>(callResult351) == 0)) {
+    if (static_cast<uint8_t>(callResult351) != 0) {
         const uint8_t value681 = BSResource_bEnableSignalOnPrefetch;
-        if (!(value681 == 0)) {
+        if (value681 != 0) {
             BSSystemFileStreamer_Signal();
         } else {
             BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
@@ -3519,7 +3518,7 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResource::LooseFileSBTraits>::F
     if (uimoved)
     {
         uiStartPosInStream = uiPosInStream;
-        uiPosInStream = uiPosInStream + uimoved;
+        uiPosInStream += uimoved;
         uiEndPosInStream = uiPosInStream;
     }
     return eResult;
@@ -4497,7 +4496,7 @@ uint64_t BSSystemFileAsyncFunctor_Wait(uint64_t, uint32_t);
 uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t auiTransferred, uint64_t abBlock)
 {
     const uint64_t callResult1 = BSSystemFileAsyncFunctor_Wait(self, static_cast<uint32_t>(static_cast<uint8_t>(abBlock)));
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         *reinterpret_cast<uint64_t*>(auiTransferred) = value2;
         return callResult1;

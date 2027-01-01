@@ -4495,15 +4495,14 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
     int64_t v3;
     uint8_t *this_00;
     uint8_t *v4;
-    int64_t *v6;
     unsigned int uisize;
 
-    v6 = *(int64_t **)(self + 0x20);
-    if (v6 != (int64_t *)0x0) {
+    int64_t *v6 = *(int64_t **)(self + 0x20);
+    if (v6 != nullptr) {
         uisize = *(int *)(self + 4);
         {
             while (uisize != 0) {
-                uisize = uisize + -1;
+                --uisize;
                 if (v6[3] != 0) {
                     v3 = *v6;
                     if (v3 != *(int64_t *)(aFunctor + 8)) {
@@ -4514,7 +4513,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                     v6[3] = 0;
                     if (*(int *)pv == 1) {
                         this_00 = *(uint8_t **)(pv + 1);
-                        if (this_00 != (uint8_t *)0x0) {
+                        if (this_00 != nullptr) {
                         interlockedDecrement = _InterlockedDecrement((long *)&*this_00);
                         if (interlockedDecrement == 0) {
                             ((BSScript::BoundScript *)(this_00))->ClearProperties();
@@ -4527,7 +4526,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                         }
                     }
                 }
-                v6 = v6 + 4;
+                v6 += 4;
             }
         }
         if (abFreeMemory) {
@@ -4545,7 +4544,6 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor
 

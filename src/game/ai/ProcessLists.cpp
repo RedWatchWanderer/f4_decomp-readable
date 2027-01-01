@@ -1017,7 +1017,6 @@ void ProcessLists_UpdateLowList(uint64_t self, uint64_t arg2)
     _InterlockedDecrement(&LowListIndex_Active);
     const uint64_t value8 = LowListIndex_EndEvent;
     static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value8)));
-    return;
 }
 }   // namespace ns_ProcessLists_UpdateLowList
 
@@ -2562,28 +2561,28 @@ extern uint64_t pPlayer;
 
 void ProcessLists_StopCombatandAlarmonActor(uint64_t self, Actor* apActor, bool bNotAlarm)
 {
-    if (!(apActor == 0)) {
+    if (apActor != 0) {
         const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_CombatManager;
         CombatManager_StopCombatWithActor(value271);
         const uint64_t value461 = TESObjectREFR_pPlayerRefr;
-        if (!(reinterpret_cast<uint64_t>(apActor) != value461)) {
+        if (reinterpret_cast<uint64_t>(apActor) == value461) {
             ProcessLists_StopCombatandAlarmonPlayerTeammates(self);
         }
         AIProcess* pprocess = apActor->pCurrentProcess;
-        if (!(pprocess == 0)) {
+        if (pprocess != 0) {
             AIProcess_SetNumberGuardsArresting(pprocess, 0);
         }
         const uint64_t value821 = pPlayer;
-        if (!(reinterpret_cast<uint64_t>(apActor) != value821)) {
+        if (reinterpret_cast<uint64_t>(apActor) == value821) {
             *reinterpret_cast<uint64_t*>(value821 + 0xcf8) = 0;
             const uint64_t value1051 = pPlayer;
             *reinterpret_cast<uint8_t*>(value1051 + 0xdff) = (*reinterpret_cast<const uint8_t*>(value1051 + 0xdff) & 0xfb);
             const uint64_t value1221 = pPlayer;
             PlayerCharacter_SetEscaping(value1221, 0, 0);
         }
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) != 0)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) == 0) {
             AIProcess* value1411 = apActor->pCurrentProcess;
-            if (!(value1411 == 0)) {
+            if (value1411 != 0) {
                 AIProcess_SetEndAlarm(value1411, 1);
             }
         }
@@ -3364,8 +3363,8 @@ void ProcessLists_ResetJobs(void)
                         value = ((NiRefObject*)ptr2)->DeleteThis();
                     }
                 }
-                cursor = cursor + 16;
-                count = count - 1;
+                cursor += 16;
+                --count;
             } while (count != 0);
         }
         *(int*)ProcessListJobs_ActorProcessDataA_iSize = 0;
@@ -3385,8 +3384,8 @@ void ProcessLists_ResetJobs(void)
                         ((VObject2*)ptr3)->DeleteThis();
                     }
                 }
-                cursor2 = cursor2 + 8;
-                count2 = count2 - 1;
+                cursor2 += 8;
+                --count2;
             } while (count2 != 0);
         }
         *(int*)ProcessListJobs_RagdollVelUpdateDataA_iSize = 0;
@@ -5063,7 +5062,6 @@ void ProcessLists_CalculateAliveActorList();
 void ProcessLists_InitLoadGame(void)
 {
     ProcessLists_CalculateAliveActorList();
-    return;
 }
 
 // @f4 0x140f0faa0  game/ai/ProcessLists.cpp:4981
@@ -6429,8 +6427,8 @@ void ProcessListJobs::Clear(bool abTF)
                 if (v4 != 0) {
                     DecRefCount((uint8_t *)(v4 + 0x20));
                 }
-                v6 = v6 + 2;
-                v7 = v7 - 1;
+                v6 += 2;
+                --v7;
             } while (v7 != 0);
         }
         if (abTF) {
@@ -6450,12 +6448,12 @@ void ProcessListJobs::Clear(bool abTF)
             v6 = (int64_t *)(ProcessListJobs_RagdollVelUpdateDataA);
             do {
                 v5 = (int64_t *)*v6;
-                if (v5 != (int64_t *)0x0) {
+                if (v5 != nullptr) {
                     v2 = v5 + 1;
                     decref_38(v2, v5);
                 }
-                v6 = v6 + 1;
-                v7 = v7 - 1;
+                ++v6;
+                --v7;
             } while (v7 != 0);
         }
         if (abTF) {
@@ -6463,7 +6461,6 @@ void ProcessListJobs::Clear(bool abTF)
         }
         ProcessListJobs_RagdollVelUpdateDataA_iSize = 0;
     }
-    return;
 }
 }   // namespace ns_ProcessListJobs_Clear
 
@@ -6977,9 +6974,9 @@ uint64_t BSClothExtraData_HasWorld(uint64_t);
 
 bool ProcessLists_lambda_6a25d20a_operator_call(lambda_6a25d20a* self, uint64_t apClothExtra)
 {
-    if (!(apClothExtra == 0)) {
+    if (apClothExtra != 0) {
         const uint64_t callResult171 = BSClothExtraData_HasWorld(apClothExtra);
-        if (!(static_cast<uint8_t>(callResult171) == 0)) {
+        if (static_cast<uint8_t>(callResult171) != 0) {
             const uint64_t value261 = reinterpret_cast<uint64_t>(self->addUpdateJob);
             *reinterpret_cast<uint8_t*>(value261) = 1;
         }
@@ -7324,17 +7321,15 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
     uint64_t h20;
     uint64_t v0;
     uint8_t* v1;
-    uint64_t t0;
-    uint64_t r2;
     uint64_t t3;
     uint64_t t4;
-    t0 = *(uint64_t*)(peffect);
-    r2 = ((BSTempEffect *)t0)->GetType();
-    if (((uint32_t)r2 == 4)) {
+    uint64_t t0 = *(uint64_t*)(peffect);
+    uint64_t r2 = ((BSTempEffect *)t0)->GetType();
+    if ((uint32_t)r2 == 4) {
         t3 = *(uint64_t*)(peffect);
-        if ((t3 != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)))) {
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0)) {
+        if (t3 != (uint64_t)0) {
+            if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self))) {
+                if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0) {
                     ((void (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30)) + 0x168))(*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30), (uint8_t)0x1);
                 }
                 *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x18) = (uint64_t)0;
@@ -7342,7 +7337,7 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
                 _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
                 DeferredDeleter_Add_BSTempEffect((uint8_t*)&h20);
                 t4 = h20;
-                if ((t4 != (uint64_t)0)) {
+                if (t4 != (uint64_t)0) {
                     ((NiRefObject *)t4)->DecRefCount();
                 }
                 *(uint8_t*)((uint8_t*)(uint8_t*)abRemove) = (uint8_t)0x1;
@@ -7370,12 +7365,12 @@ uint32_t ProcessLists_lambda_3d53259c_operator_call(lambda_3d53259c* self, layou
 {
     BSTempEffect* value131 = aspTempEffect->m_pObject;
     const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetType();
-    if (!(static_cast<uint32_t>(callResult221) != 5)) {
+    if (static_cast<uint32_t>(callResult221) == 5) {
         BSTempEffect* value331 = aspTempEffect->m_pObject;
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value331) + 0x42);
-        if (!(value361 == 0)) {
+        if (value361 != 0) {
             const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(value331)->Get3D());
-            if (!(callResult451 == 0)) {
+            if (callResult451 != 0) {
                 BSTArray* value561 = self->ar1stPersonObjects;
                 BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(value561, callResult451);
             }
@@ -8926,7 +8921,6 @@ void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Conditional
 
 // @f4 0x140f155f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c12dc436 {
-
 // src: PC_PDB_2019 0x140f155f0
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -8972,7 +8966,6 @@ public:
 
     // src: PC_PDB_2019 0x140188550
     void Remove(uint32_t index, uint32_t count);
-
 };
 
 typedef BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> EffectArray;
@@ -8999,7 +8992,7 @@ void BSTArray_ConditionalRemove_lambda_c12dc436(EffectArray* effects, const Effe
     {
         if (aFunctor(*curr))
         {
-            if ((*curr))
+            if (*curr)
                 DeferredDeleter_Add_BSTempEffect(*curr);
 
             if (abRemoveFast)
@@ -12107,7 +12100,7 @@ uint64_t GetActorsAsREFRsbyPtrFunctorFilter_BSScrapArrayAllocator_operator_call(
         return callResult261;
     } else {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(aspActor);
-        if (!(value331 == 0)) {
+        if (value331 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value331)->value);
         }
         const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self);
@@ -12367,23 +12360,22 @@ extern "C" int DetachTempEffectFunctor_operator_call(DetachTempEffectFunctor* se
 
 // @f4 0x140f192f0  game/ai/ProcessLists.cpp:363
 namespace ns_FindTempEffectFunctor_operator_call {
-
 uint64_t FindTempEffectFunctor_operator_call(uint64_t arg1, uint64_t apEffect)
 {
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         const uint32_t value211 = *reinterpret_cast<const uint32_t*>(arg1);
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(apEffect + 0x28);
-        if (!(value231 != value211)) {
+        if (value231 == value211) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apEffect;
         } else {
             const uint64_t callResult401 = reinterpret_cast<BSTempEffect*>(apEffect)->GetType();
-            if (!(static_cast<uint32_t>(callResult401) != 9)) {
+            if (static_cast<uint32_t>(callResult401) == 9) {
                 const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
                 const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apEffect + 0x38);
-                if (!(value541 != value511)) {
+                if (value541 == value511) {
                     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
                     const uint64_t value631 = *reinterpret_cast<const uint64_t*>(apEffect + 0xb8);
-                    if (!(value631 != value591)) {
+                    if (value631 == value591) {
                         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apEffect;
                     }
                 }
@@ -12462,12 +12454,12 @@ struct PushMatchingEffectsFunctor { BSTempEffect* pEffect; };   // the members u
 
 uint32_t PushMatchingEffectsFunctor_operator_call(PushMatchingEffectsFunctor* arg1, uint64_t apEffect)
 {
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
-        if (!(static_cast<uint8_t>(callResult271) == 0)) {
+        if (static_cast<uint8_t>(callResult271) != 0) {
             BSTempEffect* value401 = arg1->pEffect;
             const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(value401));
-            if (!(static_cast<uint8_t>(callResult461) == 0)) {
+            if (static_cast<uint8_t>(callResult461) != 0) {
                 reinterpret_cast<BSTempEffect*>(apEffect)->Push();
             }
         }
@@ -12490,7 +12482,7 @@ uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout
     uint32_t outputValue1;
     BSTempEffect* value131 = arg2->m_pObject;
     const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetManagerHandlesSaveLoad();
-    if (!(static_cast<uint8_t>(callResult221) == 0)) {
+    if (static_cast<uint8_t>(callResult221) != 0) {
         BSTempEffect* value321 = arg2->m_pObject;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
         const uint64_t callResult381 = (*reinterpret_cast<const MemberCallback_26*>(value351 + 0x178))(reinterpret_cast<uint64_t>(value321));
@@ -16043,7 +16035,7 @@ void atexit_ProcessListJobs_RagdollVelUpdateDataA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

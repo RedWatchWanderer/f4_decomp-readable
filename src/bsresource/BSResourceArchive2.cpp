@@ -1087,7 +1087,6 @@ void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
   }
   MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   *(uint64_t *)(self + 0x18) = 0;
-  return;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext
 
@@ -4627,7 +4626,7 @@ Manager::~Manager()
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -6055,7 +6054,7 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0xe);
-    if (!(value2 != 0)) {
+    if (value2 == 0) {
         const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x18);
         const uint64_t callResult2 = BSFixedString_dtor(value1 + 0x20);
         Page* value5 = self->pHead;
@@ -6079,7 +6078,6 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_Archive2
 
@@ -6096,9 +6094,8 @@ public:
 
 uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, uint64_t arpResult, uint64_t abWritable, uint64_t apTraverser)
 {
-    uint64_t pdummy;
-    pdummy = 0;
-    if (!(apPath == 0)) {
+    uint64_t pdummy = 0;
+    if (apPath != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<Location*>(self)->DoCreateAsyncStream(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
@@ -8601,9 +8598,8 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
 uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;

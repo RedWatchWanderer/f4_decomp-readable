@@ -59,7 +59,6 @@ void BSCacheDriveSystemUtility_Destroy(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoDestroy();
-    return;
 }
 
 // @f4 0x14292d3b0  bssystemutilities/BSCacheDriveSystemUtility.cpp:60

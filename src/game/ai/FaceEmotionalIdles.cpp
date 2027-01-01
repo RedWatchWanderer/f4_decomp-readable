@@ -379,7 +379,6 @@ void FreeRawData();
 void FaceEmotionalIdles_KillSDM(void)
 {
     FreeRawData();
-    return;
 }
 }   // namespace ns_FaceEmotionalIdles_KillSDM
 

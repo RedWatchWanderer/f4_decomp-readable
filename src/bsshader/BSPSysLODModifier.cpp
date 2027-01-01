@@ -93,7 +93,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysLODModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x1428c7d10  bsshader/BSPSysLODModifier.cpp:131
@@ -102,7 +101,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysLODModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c7d20  bsshader/BSPSysLODModifier.cpp:136
@@ -211,7 +209,6 @@ void BSPSysLODModifier_CreateObject();
 void CreateNS_BSPSysLODModifier_Create(void)
 {
     BSPSysLODModifier_CreateObject();
-    return;
 }
 
 // @f4 0x1428c80b0

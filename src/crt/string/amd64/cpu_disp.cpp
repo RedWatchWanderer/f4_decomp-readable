@@ -12,14 +12,13 @@ extern int favor;   // __favor
 extern "C" int __cdecl __isa_available_init()
 {
     int CPUID[4];
-    int FeatureInformation;
     unsigned int Family;
 
     isa_enabled = 2;
     isa_available = 1;
 
     __cpuid(CPUID, 1);
-    FeatureInformation = CPUID[2];
+    int FeatureInformation = CPUID[2];
     if (FeatureInformation & (1 << 20))
     {
         isa_available = 2;

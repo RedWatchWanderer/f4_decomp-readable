@@ -892,8 +892,7 @@ void BSScript_Internal_CodeTasklet_HandleJump(CodeTasklet* descriptor, BSBitRead
 {
     uint64_t bitCount = (&descriptor->ubJumpBitCount)[0];
     uint64_t bitPos = akArgStream->uiBitOffset;
-    uint64_t* words;
-    words = (&akArgStream->pPtr)[0];
+    uint64_t* words = (&akArgStream->pPtr)[0];
     uint64_t end = bitPos + bitCount;
     uint64_t value = *(words + 0) >> bitPos;
 
@@ -3236,7 +3235,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(BSScri
     uint32_t* p8 = self->uiarrayElementCount;
     uint32_t count = *p8;
     if (count != 0) {
-        count = count - 1;
+        --count;
     } else {
         count = 0;
     }
@@ -3370,7 +3369,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(BSScri
     uint32_t* p8 = self->uiarrayElementCount;
     uint32_t count = *p8;
     if (count != 0) {
-        count = count - 1;
+        --count;
     } else {
         count = 0;
     }
@@ -3837,7 +3836,6 @@ Object* Object::BSScriptInternalCodeTasklet_lambda_dc3cd416_ctor(void* _This, vo
 
 // @f4 0x14277c6a0  bsscript/BSScriptInternalCodeTasklet.cpp:3256
 namespace ns_BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call {
-
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_ctor(uint64_t);
 void BSFixedString_dtor(uint64_t);
@@ -3848,8 +3846,6 @@ void BSScript_TypeAsString(uint64_t, uint64_t);
 
 void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *self, uint64_t arsError)
 {
-    uint64_t string;
-    uint64_t string2;
     uint8_t value3 [8];
     uint8_t ssourceType [8];
     uint8_t serror [1024];
@@ -3859,14 +3855,13 @@ void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *self, ui
     BSFixedString_ctor((uint64_t)(value3));
     BSScript_TypeAsString((uint64_t)(self + 1), (uint64_t)(ssourceType));
     BSScript_TypeAsString((uint64_t)(self + 3), (uint64_t)(value3));
-    string = BSFixedString_QString((uint64_t)(value3));
-    string2 = BSFixedString_QString((uint64_t)(ssourceType));
+    uint64_t string = BSFixedString_QString((uint64_t)(value3));
+    uint64_t string2 = BSFixedString_QString((uint64_t)(ssourceType));
     BSsprintf_char_uint64((uint64_t)(serror), (uint64_t)(0x400), (uint64_t)("Cannot cast from %s to %s"), (uint64_t)(string2), (uint64_t)(string));
     BSScript_FormatError_Stack((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(serror), (uint64_t)(2), (uint64_t)(serrorWithStack), (uint32_t)(0x400));
     BSFixedString_operator_shl((uint64_t)(arsError), (uint64_t)(serrorWithStack));
     BSFixedString_dtor((uint64_t)(value3));
     BSFixedString_dtor((uint64_t)(ssourceType));
-    return;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call
 

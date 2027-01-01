@@ -3592,9 +3592,8 @@ public:
 void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
 {
     TESObjectLIGH* plightObj = 0;
-    bool bDefaultLight; // Q14: marks the default light object, kept for the bytes (the PDB lists no such local)
     NiPointer<NiNode> spNode;
-    bDefaultLight = false;
+    bool bDefaultLight = false;
     NiAVObject* pObject3D = Get3D(false); // Q14: the player's third-person object, kept for the bytes (the PDB lists no such local)
     {
         TESObjectLIGH** ppLight = &plightObj;
@@ -3830,7 +3829,7 @@ public:
 
     NiMatrix3& operator*=(const NiMatrix3& mat)
     {
-        *this = *this * mat;
+        *this *= mat;
         return *this;
     }
 

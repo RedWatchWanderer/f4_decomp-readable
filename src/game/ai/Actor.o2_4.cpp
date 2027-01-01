@@ -381,10 +381,8 @@ uint64_t AIProcess_ForEachEquippedItem_lambda_8c842921(uint64_t, uint8_t, uint64
 
 uint32_t AIProcess_GetEquippedWeapons(uint64_t self, BSScrapArray_EquippedWeapon* arEquippedWeaponArray)
 {
-    uint64_t outputValue1;
-    uint64_t outputValue2;
-    outputValue1 = reinterpret_cast<uint64_t>(arEquippedWeaponArray);
-    outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(arEquippedWeaponArray);
+    uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     AIProcess_ForEachEquippedItem_lambda_8c842921(self, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
     const uint32_t value4 = arEquippedWeaponArray->iSize;
     return value4;
@@ -2177,8 +2175,7 @@ void MaxSpeeds::ModifyRotationSpeeds(float afMultiplierC)
 {
     if (afMultiplierC >= 0.0f)
     {
-        float value;
-        value = afMultiplierC * m44;
+        float value = afMultiplierC * m44;
         (&m40)[0] = afMultiplierC * ((&m40)[0]);
         (&m44)[0] = value;
         m48 = afMultiplierC * m48;
@@ -2224,8 +2221,7 @@ void MaxSpeeds::ModifyTranslationSpeeds(float afMultiplier)
 {
     if (afMultiplier >= 0.0f)
     {
-        float value;
-        value = afMultiplier * m4;
+        float value = afMultiplier * m4;
         (&m0)[0] = afMultiplier * ((&m0)[0]);
         (&m4)[0] = value;
         m8 = afMultiplier * m8;
@@ -2235,7 +2231,7 @@ void MaxSpeeds::ModifyTranslationSpeeds(float afMultiplier)
         m18 = afMultiplier * m18;
         (&m1c)[0] = afMultiplier * (&m1c)[0];
         m20 = afMultiplier * m20;
-        (&m24)[0] = (&m24)[0] * afMultiplier;
+        (&m24)[0] *= afMultiplier;
         m28 = afMultiplier * m28;
         (&m2c)[0] = afMultiplier * (&m2c)[0];
         m30 = afMultiplier * m30;
@@ -7715,8 +7711,8 @@ struct ActorState
 
 void ActorState::SetInteractingState(unsigned int aeInteracting)
 {
-	uc = uc & 0xfff3ffff;
-	uc = uc | (((unsigned int)aeInteracting & 3) << 0x12);
+	uc &= 0xfff3ffff;
+	uc |= (((unsigned int)aeInteracting & 3) << 0x12);
 }
 }   // namespace ns_ActorState_SetInteractingState
 
@@ -8048,7 +8044,6 @@ void Actor_IsEquipReady();
 void Actor_ShouldHandleEquipNow(void)
 {
     Actor_IsEquipReady();
-    return;
 }
 
 // @f4 0x140df4010  game/misc/ActorUtils.h:134
@@ -8282,8 +8277,7 @@ uint64_t BSResponse_handleEventHelper(uint64_t, uint64_t, uint64_t, uint64_t, ui
 
 uint64_t BSResponse_handleEvent(uint64_t self, uint64_t arEventType, uint64_t arHandlingObject, uint64_t arParameter)
 {
-    bool bhandled;
-    bhandled = false;
+    bool bhandled = false;
     const uint64_t callResult1 = BSResponse_handleEventHelper(self, arEventType, arHandlingObject, arParameter, reinterpret_cast<uintptr_t>(&bhandled));
     return callResult1;
 }

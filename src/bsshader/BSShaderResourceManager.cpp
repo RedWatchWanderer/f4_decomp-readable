@@ -930,7 +930,6 @@ void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, layout:
     }
     BSGraphics_Renderer_FinishStreamingTextureUpgrade(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), ptex);
     apTexture->uiFlags = (apTexture->uiFlags & 0xffffffefu);
-    return;
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTextureUpgade
 

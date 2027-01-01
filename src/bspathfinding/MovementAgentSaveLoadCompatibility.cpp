@@ -1097,7 +1097,7 @@ void* MovementHandlerAgentAngleControllerLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString, "Angle Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString);
     }
@@ -1117,7 +1117,7 @@ void* MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString, "Large Delta Idle");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString);
     }
@@ -1137,7 +1137,7 @@ void* MovementHandlerAgentTranslationControllerLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString, "Translation Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString);
     }
@@ -1233,7 +1233,7 @@ void* MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString, "Angle Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString);
     }
@@ -1252,7 +1252,7 @@ void* MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString, "Large Delta Idle");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString);
     }
@@ -1272,7 +1272,7 @@ void* MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString, "Translation Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString);
     }

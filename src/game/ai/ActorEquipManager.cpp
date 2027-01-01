@@ -322,7 +322,6 @@ struct BGSObjectInstance
 
 class TBO_InstanceData
 {
-
 public:
 	virtual void V0(unsigned int);
 	volatile long uiRefCount;
@@ -338,8 +337,7 @@ void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, Actor*, unsig
 void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apActor, unsigned __int64 apSpell, unsigned __int64 apSlot)
 {
 	BGSObjectInstance kLocalm18;
-	unsigned __int64 v1;
-	v1 = apSlot;
+	unsigned __int64 v1 = apSlot;
 	if (!apSlot)
 	{
 	BGSObjectInstance_ctor_TESForm(&kLocalm18, apSpell, 0);
@@ -929,14 +927,13 @@ uint64_t ActorEquipManager_GetDesiredUnequipSlot(uint64_t self, Actor* apEquippe
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t pslot;
-    pslot = 0;
-    if (!(apEquipper == 0)) {
+    uint64_t pslot = 0;
+    if (apEquipper != 0) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(apEquipper->pCurrentProcess);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint64_t callResult1 = Actor_GetSelectedSpellPower(apEquipper);
             TESForm* value4 = arItem->pObject;
-            if (!(callResult1 != reinterpret_cast<uint64_t>(value4))) {
+            if (callResult1 == reinterpret_cast<uint64_t>(value4)) {
                 const uint64_t callResult2 = Actor_GetMagicEquipSlot(apEquipper, MagicSystem::OTHER);
                 return callResult2;
             }
@@ -1479,14 +1476,14 @@ extern uint64_t TESObjectREFR_pPlayerRefr;
 
 void ActorEquipManager_DoEquip_SpellItem_MagicEquipParams(uint64_t self, uint64_t apEquipper, uint64_t apSpell, MagicEquipParams* arParams)
 {
-    if (!(apEquipper == 0)) {
-        if (!(apSpell == 0)) {
+    if (apEquipper != 0) {
+        if (apSpell != 0) {
             const BGSEquipSlot* value261 = arParams->pEquipSlot;
-            if (!(value261 == 0)) {
+            if (value261 != 0) {
                 const uint64_t callResult371 = Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, reinterpret_cast<uint64_t>(value261));
                 Actor_SetSelectedSpell(apEquipper, static_cast<uint32_t>(callResult371), apSpell);
                 const uint64_t value551 = TESObjectREFR_pPlayerRefr;
-                if (!(apEquipper != value551)) {
+                if (apEquipper == value551) {
                     UIUtils_PlayMenuSound_char(reinterpret_cast<uintptr_t>("UIMagicSelect"));
                 }
             }

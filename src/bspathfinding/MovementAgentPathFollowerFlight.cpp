@@ -254,7 +254,7 @@ void* MovementAgentPathFollowerFlight_GetAgentType()
 {
     if ((S4_MovementAgentPathFollowerFlight & 1) == 0)
     {
-        S4_MovementAgentPathFollowerFlight = S4_MovementAgentPathFollowerFlight | 1;
+        S4_MovementAgentPathFollowerFlight |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerFlight, "Path Follower Flight");
         atexit_atonexit(atexit_MovementAgentPathFollowerFlight_QClassAgentType_typeString);
     }
@@ -274,7 +274,7 @@ void* MovementAgentPathFollowerFlight_QClassAgentType()
 {
     if ((S4_MovementAgentPathFollowerFlight & 1) == 0)
     {
-        S4_MovementAgentPathFollowerFlight = S4_MovementAgentPathFollowerFlight | 1;
+        S4_MovementAgentPathFollowerFlight |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerFlight, "Path Follower Flight");
         atexit_atonexit(atexit_MovementAgentPathFollowerFlight_QClassAgentType_typeString);
     }

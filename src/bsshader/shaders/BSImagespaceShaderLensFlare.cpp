@@ -988,7 +988,7 @@ void* BSLensFlareSpriteRenderData::GetLoadedTexture()
     if (hTexture != 0)
     {
         int hoist0 = hTexture->Ctrl & 0x70000000;
-        hoist0 = hoist0 + 0xd0000000;
+        hoist0 += 0xd0000000;
         if ((hoist0 & 0xefffffff) == 0)
         {
             NiTexture* hoist1 = hTexture->Data;
@@ -1142,7 +1142,7 @@ void atexit_BSImagespaceShaderLensFlare_SceneLights()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

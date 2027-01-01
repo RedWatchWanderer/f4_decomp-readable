@@ -58,7 +58,6 @@ void BSSystemUtilitiesStrings_Initialize(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->Destroy();
-    return;
 }
 
 // @f4 0x14292d550  bssystemutilities/BSSystemUtilitiesStrings.cpp:51

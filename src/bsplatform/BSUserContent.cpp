@@ -423,11 +423,10 @@ void BSUserContent::RemovePlatform(int aPlatform)
 {
     void* it;
     __int64 tmp2;
-    void* value3;
     void* value;
     Object3* cur;
     BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &it);
-    value3 = it;
+    void* value3 = it;
     if (it != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
     {
         value = it;
@@ -2403,7 +2402,7 @@ void BSSearchParams::ClearCategories()
                     cur->m0 = 0;
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x10);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -5195,7 +5194,7 @@ uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
+    if (value2 != value3) {
         return ((value1 * 0x4f0) + value2);
     }
     return (((value1 * 0x4f0) + 0x20) + self);
@@ -5208,7 +5207,7 @@ uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
+    if (value2 != value3) {
         return ((value1 * 0x330) + value2);
     }
     return (((value1 * 0x330) + 0x20) + self);

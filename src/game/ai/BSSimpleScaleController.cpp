@@ -230,12 +230,11 @@ void NiTimeController_SetAnimType(layout::NiTimeController* self, uint64_t eType
     self->m_uFlags.Flags = (self->m_uFlags.Flags & static_cast<uint16_t>(0xfffe));
     self->m_uFlags.Flags = (self->m_uFlags.Flags | static_cast<uint16_t>(eType));
     const uint16_t value3 = self->m_uFlags.Flags;
-    if (!(static_cast<uint32_t>(eType) != 0)) {
+    if (static_cast<uint32_t>(eType) == 0) {
         self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
         return;
     }
     self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
-    return;
 }
 
 // @f4 0x140e91c70  gamebryo/corelibs/nimain/niflags.h:33

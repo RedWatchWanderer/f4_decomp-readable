@@ -358,9 +358,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePlayIdle(Factory* factory, uint
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePlayIdle;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;

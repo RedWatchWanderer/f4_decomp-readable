@@ -309,7 +309,6 @@ void BSShaderProperty_RegisterStreamables();
 void BSEffectShaderProperty_RegisterStreamables(void)
 {
     BSShaderProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1427ca810  bsshader/shaders/BSEffectShaderProperty.cpp:163
@@ -399,7 +398,6 @@ void BSShaderProperty_IsEqual();
 void BSEffectShaderProperty_IsEqual(void)
 {
     BSShaderProperty_IsEqual();
-    return;
 }
 
 // @f4 0x1427ca9e0  bsshader/shaders/BSEffectShaderProperty.cpp:38
@@ -1225,17 +1223,17 @@ extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t callResult221 = reinterpret_cast<NiObject*>(apAVObject)->IsGeometry();
-    if (!(callResult221 == 0)) {
+    if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-        if (!(value301 == 0)) {
+        if (value301 != 0) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
-            if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
+            if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-                if (!(pprop == 0)) {
+                if (pprop != 0) {
                     const uint64_t value721 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
                     const uint32_t value761 = *reinterpret_cast<const uint32_t*>(value721 + 0x30);
-                    if (!(value761 != 0)) {
+                    if (value761 == 0) {
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -1283,17 +1281,17 @@ extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t callResult221 = reinterpret_cast<NiObject*>(apAVObject)->IsGeometry();
-    if (!(callResult221 == 0)) {
+    if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-        if (!(value301 == 0)) {
+        if (value301 != 0) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
-            if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
+            if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-                if (!(pprop == 0)) {
+                if (pprop != 0) {
                     const uint64_t value721 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
                     const uint32_t value761 = *reinterpret_cast<const uint32_t*>(value721 + 0x30);
-                    if (!(value761 != 0)) {
+                    if (value761 == 0) {
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);

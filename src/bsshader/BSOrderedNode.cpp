@@ -62,7 +62,6 @@ void NiNode_LinkObject();
 void BSOrderedNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x1428be800  bsshader/BSOrderedNode.cpp:171
@@ -350,7 +349,6 @@ void BSOrderedNode_CreateObject();
 void CreateNS_BSOrderedNode_Create(void)
 {
     BSOrderedNode_CreateObject();
-    return;
 }
 
 // @f4 0x1428bedf0

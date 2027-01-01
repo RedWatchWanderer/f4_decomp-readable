@@ -537,7 +537,6 @@ void BSShader_DeleteShaders();
 void BSShader_ReloadShaders(void)
 {
     BSShader_DeleteShaders();
-    return;
 }
 }   // namespace ns_BSShader_ReloadShaders_bool
 
@@ -1504,7 +1503,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_ComputeShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_ComputeShader
 
@@ -1555,7 +1553,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_HullShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_HullShader
 
@@ -1566,7 +1563,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_PixelShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_PixelShader
 
@@ -1577,7 +1573,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 void BSTScatterTableBase_ClearEachImpl_VertexShader(void)
 {
     BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer();
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_VertexShader
 

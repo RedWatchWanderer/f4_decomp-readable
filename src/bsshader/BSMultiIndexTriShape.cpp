@@ -66,7 +66,6 @@ void BSTriShape_ctor(uint8_t*);
 
 uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
 {
-    uint64_t t0;
     BSTriShape_ctor((uint8_t*)self);
     *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
     ((BSMultiIndexTriShape*)self)->pAltIndexBuffer = (uint64_t)0;
@@ -76,8 +75,8 @@ uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1cc) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1d4) = (uint64_t)0;
     ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
-    t0 = ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty;
+    if (t0 != (uint64_t)0) {
         ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty = (uint64_t)0;
         ((NiRefObject *)t0)->DecRefCount();
     }

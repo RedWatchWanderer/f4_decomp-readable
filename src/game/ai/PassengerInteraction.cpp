@@ -422,12 +422,11 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t pseatKeyword;
-    pseatKeyword = 0;
+    uint64_t pseatKeyword = 0;
     const uint64_t callResult241 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(arMount)->Get3D());
-    if (!(callResult241 == 0)) {
+    if (callResult241 != 0) {
         const uint64_t callResult451 = NiObjectNET_GetExtraData(callResult241, reinterpret_cast<uintptr_t>(BSConnectPoint_Parents_TagS));
-        if (!(callResult451 == 0)) {
+        if (callResult451 != 0) {
             localState1.value1 = arRider;
             localState1.value2 = reinterpret_cast<uintptr_t>(&pseatKeyword);
             BSTArray_ForEach_lambda_6e953b57(callResult451 + 0x18, reinterpret_cast<uintptr_t>(&localState1));
@@ -1175,9 +1174,8 @@ void* ExtraDataList_RemoveInteractionByRider(void*, void*);
 
 void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, BSTSmartPointer_RefrInteraction* arspInteraction)
 {
-    Object3* sptarget;
     int tmp2;
-    sptarget = 0;
+    Object3* sptarget = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m14, &sptarget);
     void* value12 = sptarget;
     if (sptarget != 0)
@@ -1285,9 +1283,7 @@ void PassengerInteraction::BeginMountState()
 {
     union { Object3* tmp2; unsigned char pad_1[4]; };
 
-    void* spactor;
-
-    spactor = 0;
+    void* spactor = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&m10, &spactor);
     tmp2 = 0;
 

@@ -1476,7 +1476,7 @@ void PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEffect)
     LocalHelperState1 localState1;
     MagicTarget_EffectActiveStatusChanged();
     localState1.value1 = apEffect;
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apEffect)->value);
     }
     localState1.value2 = 2;
@@ -2472,11 +2472,11 @@ uint64_t PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(uint64_t self,
 {
     *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(aSuppressMessages);
     *reinterpret_cast<uint8_t*>(self + 0x1) = static_cast<uint8_t>(aSuppressAudio);
-    if (!(static_cast<uint8_t>(aSuppressMessages) == 0)) {
+    if (static_cast<uint8_t>(aSuppressMessages) != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter + 1);
     }
     const uint8_t value421 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-    if (!(value421 == 0)) {
+    if (value421 != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter + 1);
     }
     return self;
@@ -2493,11 +2493,11 @@ extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageC
 void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* self)
 {
     const uint8_t value1 = self->SuppressAudio;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter - 1);
     }
     const uint8_t value361 = self->SuppressMessages;
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter - 1);
     }
 }
@@ -2658,7 +2658,6 @@ void CriticalHitEvent_NotifyOfCriticalHitEvent(uint64_t apActor, uint64_t apWeap
     localState1.value3 = static_cast<uint8_t>(abSneakAttack);
     const uint64_t callResult1 = CriticalHitEvent_QEventSource();
     BSTEventSource_CriticalHitEvent_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 
 // @f4 0x140ec2600  game/ai/PlayerCharacter.cpp:676
@@ -4564,8 +4563,7 @@ void* DeferredDeleter_Add_BSPointerHandle(void*);
 
 void PerkUtilities_RemoveGrenadeTrajectory()
 {
-    Object* spgrenadeTrajectory;
-    spgrenadeTrajectory = 0;
+    Object* spgrenadeTrajectory = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&PerkUtilities_hGrenadeTrajectory, &spgrenadeTrajectory);
     void* value7 = spgrenadeTrajectory;
     if (spgrenadeTrajectory != 0)
@@ -4712,30 +4710,28 @@ inline uint8_t * acc_0xb8_0(uint8_t *r) { return *(uint8_t * *)(r + 0xb8); }
 void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 {
     uint32_t itime;
-    uint8_t *self;
     uint8_t *v2;
 
-    self = (uint8_t *)0x0;
-    if (*(uint8_t **)(pPlayer + 0xb8) != (uint8_t *)0x0) {
+    uint8_t *self = nullptr;
+    if (*(uint8_t **)(pPlayer + 0xb8) != nullptr) {
         self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0((uint8_t *)(pPlayer))))->GetEncounterZone()));
     }
     else {
         v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
             self = ((uint8_t *)(((TESWorldSpace *)(v2))->GetEncounterZone()));
         }
     }
     if (self != apNewZone) {
         itime = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetHoursPassed();
-        if (self != (uint8_t *)0x0) {
+        if (self != nullptr) {
             ((BGSEncounterZone *)(self))->SetDetachTime(itime);
         }
-        if (apNewZone != (uint8_t *)0x0) {
+        if (apNewZone != nullptr) {
             ((BGSEncounterZone *)(apNewZone))->SetAttachTime(itime);
         }
     }
-    return;
 }
 }   // namespace ns_SetZoneAttachDetachTimes
 
@@ -4772,7 +4768,7 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, la
     uint64_t t8;
     uint8_t* effectSetting;
         v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc48_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
+    if (v0 != (uint64_t)0) {
         t0 = self->__this;
         t1 = t0->spExtraList.pPtr;
         instanceData = ExtraDataList_GetInstanceData((uint8_t*)t1);
@@ -4780,7 +4776,7 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, la
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x80));
         t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
-        if (((uint8_t)r6 != (uint8_t)0x0)) {
+        if ((uint8_t)r6 != (uint8_t)0x0) {
             t7 = arspEffect->pPtr;
             t8 = pPlayer;
             effectSetting = ActiveEffect_QEffectSetting((uint8_t*)t7);
@@ -5050,10 +5046,9 @@ BSAudioManager* BSAudioManager_QInstance();
 namespace {
  NiAVObject* FindAudioObject(NiAVObject* apObject)
 {
-    NiAVObject* pFound;
     if (apObject == 0)
         return 0;
-    pFound = apObject->IsNode();
+    NiAVObject* pFound = apObject->IsNode();
     if (pFound == 0 || *(unsigned short*)((char*)pFound + 0x132) <= 0)
         return 0;
     return **(NiAVObject***)((char*)pFound + 0x128);
@@ -5172,8 +5167,7 @@ uint64_t GetAddonLightHelper(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t localState2;
-    localState2 = static_cast<uint64_t>(0);
+    uint64_t localState2 = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     localState1.value1 = reinterpret_cast<uintptr_t>(&localState2);
     localState1.value2 = arg1;
@@ -6647,23 +6641,23 @@ uint64_t BGSInventoryItem_SumStackCounts(layout::BGSInventoryItem*);
 
 uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, layout::ContainerObject* apContObj)
 {
-    if (!(apContObj == 0)) {
+    if (apContObj != 0) {
         layout::BGSInventoryItem* value111 = self->ritem;
         TESBoundObject* value141 = apContObj->pObj;
         const uint32_t value181 = apContObj->i_count;
         value111->pObject = value141;
         layout::BGSInventoryItem_Stack* value241 = value111->spStackData.pPtr;
-        if (!(value241 == 0)) {
+        if (value241 != 0) {
             value241->uiCount = (value181 < 1) ? 1 : value181;
         }
         layout::BGSInventoryItem* value541 = self->ritem;
         const lambda_6dd04e6c* value571 = self->arFunctor;
         TESBoundObject* value611 = value541->pObject;
-        if (!(value611 == 0)) {
+        if (value611 != 0) {
             const uint64_t value691 = reinterpret_cast<uint64_t>(value571->evalidFormType);
             const uint8_t value721 = value611->cFormType;
             const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value691);
-            if (!(static_cast<uint32_t>(value721) != value771)) {
+            if (static_cast<uint32_t>(value721) == value771) {
                 const uint64_t value821 = reinterpret_cast<uint64_t>(value571->uiammoCount);
                 const uint64_t callResult891 = BGSInventoryItem_SumStackCounts(value541);
                 *reinterpret_cast<uint32_t*>(value821) = (*reinterpret_cast<const uint32_t*>(value821) + static_cast<uint32_t>(callResult891));
@@ -7926,8 +7920,8 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
             it.current - (local ? reinterpret_cast<MagicItem **>(buffer)
                                 : static_cast<MagicItem **>(heap)));
         if (size == 1) {
-          if ((local ? reinterpret_cast<MagicItem **>(buffer)
-                     : heap))
+          if (local ? reinterpret_cast<MagicItem **>(buffer)
+                     : heap)
             size = 0;
         } else {
           unsigned remaining = size - index - 1;
@@ -11180,13 +11174,11 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
 
 {
   int64_t value1;
-  uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
@@ -11203,11 +11195,11 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
             TESObjectCELL_QueueGrassData((uint64_t)(value1));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;

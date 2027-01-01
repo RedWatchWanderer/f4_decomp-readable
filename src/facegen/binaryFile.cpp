@@ -224,7 +224,6 @@ void FutBinaryFileC_write(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((FutBinaryFileC*)((__int64)(self)))->writeHeader();
-    return;
 }
 }   // namespace ns_FutBinaryFileC_write
 
@@ -245,7 +244,6 @@ void FutBinaryFileC_read(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((FutBinaryFileC*)((__int64)(self)))->readHeader();
-    return;
 }
 }   // namespace ns_FutBinaryFileC_read
 

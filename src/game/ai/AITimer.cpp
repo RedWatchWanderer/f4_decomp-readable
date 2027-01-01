@@ -87,7 +87,7 @@ extern "C" void AITimer_LoadGame(layout::AITimer* self, void* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 4, 4, 4);
     layout::AITimer* p = self;
     if (p->fStartTime < FLT_MAX && p->fStartTime > -FLT_MAX) {
-        p->fStartTime = p->fStartTime + AITimer_fTimer;
+        p->fStartTime += AITimer_fTimer;
     }
 }
 }   // namespace ns_AITimer_LoadGame

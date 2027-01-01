@@ -158,7 +158,7 @@ uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *apPath
         eresult = BSResource_MemoryFileLocation_CreateStream(self,bSResourceID,arspResult);
         if (eresult == 0) {
             *arpLocation = self;
-            if (apTraverser != (uint8_t *)0x0) {
+            if (apTraverser != nullptr) {
                 (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apTraverser + 8)))(apTraverser,apPath,self);
             }
         }
@@ -265,13 +265,11 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint32_t * BSResource_MkBuffer(unsigned __int64 aiSize,uint64_t arName)
 
 {
-  uint32_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  destination1 = (uint32_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(aiSize + 0x18),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint32_t *)0x0) {
+  uint32_t *destination1 = (uint32_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(aiSize + 0x18),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     *destination1 = 0;
     *(int64_t *)(destination1 + 2) = aiSize;
     BSFixedString_ctor_2((uint64_t)(destination1 + 4),(uint64_t)(arName));
@@ -586,7 +584,7 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             BSTScatterTableEntry* cur = phead;
             bool found = false;
             do {
-                if ((static_cast<uint8_t>(((static_cast<uint64_t>(cur->Key.uiExt) << 32) | cur->Key.uiFile) == k01) & static_cast<uint8_t>(cur->Key.uiDir == k2))) {
+                if (static_cast<uint8_t>(((static_cast<uint64_t>(cur->Key.uiExt) << 32) | cur->Key.uiFile) == k01) & static_cast<uint8_t>(cur->Key.uiDir == k2)) {
                     cur->Value = aValue;
                     found = true;
                     break;

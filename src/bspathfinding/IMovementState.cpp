@@ -1090,7 +1090,7 @@ void* NullMovementState_DoGetDefaultMovementParameters()
     if ((S4_IMovementState & 1) == 0)
     {
         defaultMovementParametersS_uiRefCount = 0;
-        S4_IMovementState = S4_IMovementState | 1;
+        S4_IMovementState |= 1;
         defaultMovementParametersS_MaxRotationSpeedMult_x = 0x3f800000;
         defaultMovementParametersS_MaxRotationSpeedMult_y = 0x3f800000;
         defaultMovementParametersS_MaxRotationSpeedMult_z = 0x3f800000;

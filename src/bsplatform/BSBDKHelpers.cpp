@@ -2964,12 +2964,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_bnet(self);
@@ -2997,12 +2995,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)aKey, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSPlatform_324(self);
@@ -4663,7 +4659,6 @@ void BSTScatterTableBase_dtor_bnet();
 void BSTScatterTable_dtor_bnet(void)
 {
     BSTScatterTableBase_dtor_bnet();
-    return;
 }
 }   // namespace ns_BSTScatterTable_dtor_bnet
 
@@ -4674,7 +4669,6 @@ void BSTScatterTableBase_dtor_BSPlatform_324();
 void BSTScatterTable_dtor_char(void)
 {
     BSTScatterTableBase_dtor_BSPlatform_324();
-    return;
 }
 }   // namespace ns_BSTScatterTable_dtor_char
 

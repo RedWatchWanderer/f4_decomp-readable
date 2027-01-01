@@ -58,9 +58,9 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
 uint64_t std_vector_operator_assign_MediaLink(uint64_t arg1, uint64_t arg2)
 {
-    if (!(arg1 == arg2)) {
+    if (arg1 != arg2) {
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1);
-        if (!(value211 == 0)) {
+        if (value211 != 0) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
             std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(arg1, value211, value361);
             const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -2645,7 +2645,7 @@ const uint16_t* std_Search_wchar_t_wchar_t_int64_int64(const uint16_t* first1, c
             if (mid2 == last2) {
                 return first1;
             }
-            if (!(*mid1 == *mid2)) {
+            if (*mid1 != *mid2) {
                 break;
             }
         }
@@ -2667,7 +2667,7 @@ const char* std_search_char_wchar_t(const char* first1, const char* last1, const
         {
             if (mid2 == last2)
                 return first1;
-            if (!(*mid1 == *mid2))
+            if (*mid1 != *mid2)
                 break;
         }
     }
@@ -3102,7 +3102,7 @@ void std_vector_int_bnet_impl_StdAllocator_int_emplace_back(std_vector_int_bnet_
 static inline unsigned char DecodeDigit(unsigned char digit, int* valid)
 {
     if (digit >= 'A' && digit <= 'Z')
-        digit = digit - 'A';
+        digit -= 'A';
     else if (digit >= 'a' && digit <= 'z')
         digit = digit - 'a' + 26;
     else if (digit >= '0' && digit <= '9')
@@ -3390,11 +3390,11 @@ int  hash_is_valid(int index);                                          // hash_
 int hmac_process(hmac_state* hmac, const unsigned char* in, unsigned long inlen)
 {
     int err;
-    if (!(hmac != NULL))
+    if (hmac == NULL)
     {
         crypt_argchk("hmac != NULL", "src\\mac\\hmac\\hmac_process.c", 30);
     }
-    if (!(in != NULL))
+    if (in == NULL)
     {
         crypt_argchk("in != NULL", "src\\mac\\hmac\\hmac_process.c", 31);
     }
@@ -3451,8 +3451,6 @@ int hash_is_valid(int hash);                                       // hash_is_va
 // src: PDB 1.10.155
 int hmac_done(hmac_state *hmac, unsigned char *out, unsigned long *outlen)
 {
-    unsigned char *buf;
-    unsigned char *hmacbuf;
     unsigned long macsize;
     unsigned long x;
     int hash;
@@ -3468,8 +3466,8 @@ int hmac_done(hmac_state *hmac, unsigned char *out, unsigned long *outlen)
         return err;
 
     macsize = hash_descriptor_2[hash].macsize;
-    buf = (unsigned char *)malloc(hash_descriptor_2[hash].blocksize);
-    hmacbuf = (unsigned char *)malloc(macsize);
+    unsigned char *buf = (unsigned char *)malloc(hash_descriptor_2[hash].blocksize);
+    unsigned char *hmacbuf = (unsigned char *)malloc(macsize);
     if (buf == NULL || hmacbuf == NULL) {
         if (buf != NULL)
             free(buf);
@@ -5388,11 +5386,11 @@ extern "C" int ctr_start(int cipher, const unsigned char* IV, const unsigned cha
 {
     int x, err;
 
-    if (!(IV != 0))
+    if (IV == 0)
         crypt_argchk("IV != NULL", "src\\modes\\ctr\\ctr_start.c", 40);
-    if (!(key != 0))
+    if (key == 0)
         crypt_argchk("key != NULL", "src\\modes\\ctr\\ctr_start.c", 41);
-    if (!(ctr != 0))
+    if (ctr == 0)
         crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_start.c", 42);
 
     /* bad param? */
@@ -5512,9 +5510,9 @@ int ctr_encrypt(const unsigned char* pt, unsigned char* ct, unsigned long len, s
 {
     int x, err;
 
-    if (!(pt != 0)) { crypt_argchk("pt != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 33); }
-    if (!(ct != 0)) { crypt_argchk("ct != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 34); }
-    if (!(ctr != 0)) { crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 35); }
+    if (pt == 0) { crypt_argchk("pt != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 33); }
+    if (ct == 0) { crypt_argchk("ct != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 34); }
+    if (ctr == 0) { crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 35); }
 
     if ((err = cipher_is_valid(ctr->cipher)) != 0) {
         return err;
@@ -5766,12 +5764,10 @@ int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetr
         0x20000000UL, 0x40000000UL, 0x80000000UL, 0x1B000000UL, 0x36000000UL
     };
 
-    int i;
     ulong32 temp, *rk;
-    ulong32 *rrk;
 
-    if (!(key != 0)) crypt_argchk("key != NULL", "src\\ciphers\\aes\\aes.c", 129);
-    if (!(skey != 0)) crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 130);
+    if (key == 0) crypt_argchk("key != NULL", "src\\ciphers\\aes\\aes.c", 129);
+    if (skey == 0) crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 130);
 
     if (keylen != 16 && keylen != 24 && keylen != 32) {
         return CRYPT_INVALID_KEYSIZE;
@@ -5783,7 +5779,7 @@ int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetr
 
     skey->rijndael.Nr = 10 + ((keylen / 8) - 2) * 2;
 
-    i = 0;
+    int i = 0;
     rk = skey->rijndael.eK;
     LOAD32H(rk[0], key);
     LOAD32H(rk[1], key + 4);
@@ -5843,7 +5839,7 @@ int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetr
     }
 
     rk = skey->rijndael.dK;
-    rrk = skey->rijndael.eK + (28 + keylen) - 4;
+    ulong32 *rrk = skey->rijndael.eK + (28 + keylen) - 4;
 
     *rk++ = *rrk++;
     *rk++ = *rrk++;
@@ -6017,7 +6013,6 @@ int rijndael_ecb_encrypt(const unsigned char* pt, unsigned char* ct, symmetric_k
 #pragma push_macro("STORE32H")
 namespace ns_rijndael_ecb_decrypt {
 extern "C" {
-
 void crypt_argchk(const char* v, const char* s, int d);
 
 extern const uint32_t rijndael_ecb_decrypt_data[256];
@@ -6043,27 +6038,25 @@ union symmetric_key {
 // src: PDB 1.10.155
 int rijndael_ecb_decrypt(const unsigned char* ct, unsigned char* pt, symmetric_key* skey) {
     uint32_t s0, s1, s2, s3, t0, t1, t2, t3;
-    const uint32_t* rk;
-    int r;
 
-    if (!(pt != 0)) {
+    if (pt == 0) {
         crypt_argchk("pt != NULL", "src\\ciphers\\aes\\aes.c", 473);
     }
-    if (!(ct != 0)) {
+    if (ct == 0) {
         crypt_argchk("ct != NULL", "src\\ciphers\\aes\\aes.c", 474);
     }
-    if (!(skey != 0)) {
+    if (skey == 0) {
         crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 475);
     }
 
-    rk = skey->rijndael.dK;
+    const uint32_t* rk = skey->rijndael.dK;
 
     LOAD32H(s0, ct);      s0 ^= rk[0];
     LOAD32H(s1, ct + 4);  s1 ^= rk[1];
     LOAD32H(s2, ct + 8);  s2 ^= rk[2];
     LOAD32H(s3, ct + 12); s3 ^= rk[3];
 
-    r = skey->rijndael.Nr >> 1;
+    int r = skey->rijndael.Nr >> 1;
     for (;;) {
         t0 = rijndael_ecb_decrypt_data[LTC_BYTE(s0, 3)] ^
              rijndael_ecb_decrypt_data_2[LTC_BYTE(s3, 2)] ^
@@ -6131,7 +6124,6 @@ int rijndael_ecb_decrypt(const unsigned char* ct, unsigned char* pt, symmetric_k
 
     return 0;
 }
-
 }
 }   // namespace ns_rijndael_ecb_decrypt
 #pragma pop_macro("LOAD32H")
@@ -7502,9 +7494,7 @@ void std_swap_bnet_ElementNode(uint64_t, uint64_t);
 void std_Med3_bnet_ElementNode_lessThanKey(int64_t argument1,int64_t argument2,int64_t argument3)
 
 {
-  int compare;
-
-  compare = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
+  int compare = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
   if (compare < 0) {
     std_swap_bnet_ElementNode((uint64_t)(argument2),(uint64_t)(argument1));
   }
@@ -7516,7 +7506,6 @@ void std_Med3_bnet_ElementNode_lessThanKey(int64_t argument1,int64_t argument2,i
       std_swap_bnet_ElementNode((uint64_t)(argument2),(uint64_t)(argument1));
     }
   }
-  return;
 }
 }   // namespace ns_std_Med3_bnet_ElementNode_lessThanKey
 
@@ -7863,11 +7852,10 @@ int64_t jReadArrayStep(uint64_t a1,uint32_t *a2,int64_t a3)
 {
     int64_t v1;
     int64_t v2;
-    int64_t v3;
     uint32_t v4;
     int home_20;
 
-    v3 = jReadFindTok(a1,&home_20);
+    int64_t v3 = jReadFindTok(a1,&home_20);
     if ((home_20 - 2U & 0xfffffff7) != 0) {
         v4 = 0xd;
         if (home_20 != 0xc) {
@@ -8266,7 +8254,6 @@ struct jReadElement {
 };
 
 namespace bnet {
-
     // A view into the reply text.
     struct StringRef {
         StringRef() {}
@@ -8296,7 +8283,6 @@ namespace bnet {
         ElementArray<ElementNode> kChildren; // 0x28
         ElementNode* pParent;               // 0x40
     };
-
 }  // namespace bnet
 
 // Orders child nodes by key (a global functor in the library).
@@ -8318,9 +8304,8 @@ static inline char* jReadSkipWhitespace(char* sp);   // jReadSkipWhitespace
 // jReadFindTok: skips whitespace and returns the type of the next token.
 inline char* jReadFindTok(char* sp, int* tokType)
 {
-    char c;
     sp = jReadSkipWhitespace(sp);
-    c = *sp;
+    char c = *sp;
     if (c == '\0') *tokType = JREAD_EOL;
     else if ((c == '"') || (c == '\'')) *tokType = JREAD_STRING;
     else if ((c >= '0') && (c <= '9')) *tokType = JREAD_NUMBER;
@@ -8655,7 +8640,6 @@ void* jReadTypeToString(int32_t index)
 
 // @f4 0x1426e0f30
 namespace ns_jRead_atof {
-
 const char* jRead_atof(const char* text, double* result)
 {
     double sign = 1.0;
@@ -8683,7 +8667,7 @@ const char* jRead_atof(const char* text, double* result)
         double divisor = base;
         while (ch >= '0' && ch <= '9') {
             value += (ch - '0') / divisor;
-            divisor = divisor * base;
+            divisor *= base;
             ++text;
             ch = static_cast<int8_t>(text[0]);
         }
@@ -8886,7 +8870,6 @@ extern "C" int hash_memory(int hash, const unsigned char* in,
                                unsigned long inlen, unsigned char* out,
                                unsigned long* outlen)
 {
-    hash_state* md;
     int err;
 
     if (in == NULL) {
@@ -8908,7 +8891,7 @@ extern "C" int hash_memory(int hash, const unsigned char* in,
         return 6;
     }
 
-    md = (hash_state*)((void* (__cdecl*)(size_t))imp_malloc)(sizeof(hash_state));
+    hash_state* md = (hash_state*)((void* (__cdecl*)(size_t))imp_malloc)(sizeof(hash_state));
     if (md == NULL) {
         return 13;
     }
@@ -8936,7 +8919,7 @@ extern "C" void crypt_argchk(const char* v, const char* s, int d);   // crypt_ar
 
 extern "C" void zeromem(volatile char* out, size_t outlen)
 {
-    if (!(out != ((void*)0)))
+    if (out == ((void*)0))
         crypt_argchk("out != ((void *)0)", "src\\misc\\zeromem.c", 26);
     while (outlen-- > 0)
         *out++ = 0;
@@ -12280,13 +12263,13 @@ uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(BSTScatterTableEntry_BSFixe
     layout::BSScript_BoundScript* value321 = aValue->pkChildScript.pPtr;
     self->Value.pkChildScript.pPtr = value321;
     layout::BSScript_BoundScript* value391 = aValue->pkChildScript.pPtr;
-    if (!(value391 == 0)) {
+    if (value391 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value391)->value);
     }
     layout::BSScript_BoundScript* value501 = aValue->pkParentScript.pPtr;
     self->Value.pkParentScript.pPtr = value501;
     layout::BSScript_BoundScript* value581 = aValue->pkParentScript.pPtr;
-    if (!(value581 == 0)) {
+    if (value581 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value581)->value);
     }
     self->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript*>(apNext);
@@ -12621,10 +12604,10 @@ int * BSTSmallSharedArray_operator_assign_BSTSmartPointer(int *self,int *arOther
       *self = *arOther;
       return self;
     }
-    if (self + 2 != (int *)0x0) {
+    if (self + 2 != nullptr) {
       *(uint64_t *)(self + 2) = *(uint64_t *)(arOther + 2);
       value1 = *(int **)(arOther + 2);
-      if (value1 != (int *)0x0) {
+      if (value1 != nullptr) {
         _InterlockedIncrement((long *)(value1));
       }
     }

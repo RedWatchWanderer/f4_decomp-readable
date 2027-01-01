@@ -1244,7 +1244,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_576_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 
 // @f4 0x1425578a0  bscore/BSTArray.inl:1452

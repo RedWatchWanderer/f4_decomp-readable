@@ -276,7 +276,7 @@ void* MovementPlannerAgentNavmeshBounds_GetAgentType()
 {
     if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0)
     {
-        S4_MovementPlannerAgentNavmeshBounds = S4_MovementPlannerAgentNavmeshBounds | 1;
+        S4_MovementPlannerAgentNavmeshBounds |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentNavmeshBounds, "NavMesh Bounds");
         atexit_atonexit(atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString);
     }
@@ -295,7 +295,7 @@ void* MovementPlannerAgentNavmeshBounds_QClassAgentType()
 {
     if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0)
     {
-        S4_MovementPlannerAgentNavmeshBounds = S4_MovementPlannerAgentNavmeshBounds | 1;
+        S4_MovementPlannerAgentNavmeshBounds |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentNavmeshBounds, "NavMesh Bounds");
         atexit_atonexit(atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString);
     }

@@ -24,8 +24,7 @@ void BSSkinnedDecalCompute_InitSDM(unsigned __int64 apStream)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
-	unsigned __int64 v0;
-	v0 = r1;
+	unsigned __int64 v0 = r1;
 	if (r1)
 	{
 	unsigned __int64 r2 = BSComputeShader_ctor(r1, "SkinnedDecalCS");

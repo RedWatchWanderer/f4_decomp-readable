@@ -164,7 +164,7 @@ void MovementAgent_RegisterSaveType(unsigned char aucSaveType, void* asAgentType
     {
         kRegisteredTypes_uiSize_MovementAgent = 0;
         kRegisteredTypes_uiLastFree_MovementAgent = 0;
-        S4_MovementAgent = S4_MovementAgent | 1u;
+        S4_MovementAgent |= 1u;
         kRegisteredTypes_pTerminator_MovementAgent = BSTScatterTableKernel_deadbeef_uchar_64;
         kRegisteredTypes_pTable_MovementAgent = 0;
         atexit_atonexit(atexit_anonymous_namespace_QRegisteredAgentTypesMap_kRegisteredTypes, asAgentType);

@@ -467,7 +467,7 @@ bool Umbra_QueryContext_isGateOpen_caller(void* a, IndexedTable* b, uint32_t* c,
         }
     }
 
-    if ((((uint8_t)(flags >> 27) & 1)) != 0)
+    if (((uint8_t)(flags >> 27) & 1) != 0)
     {
         if (Umbra_QueryContext_isGateOpen(a, b, d) == 0)
             return false;

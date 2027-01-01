@@ -103,7 +103,6 @@ void std_Adjust_heap_ConfigurationEntry(void** heap, int64_t hole, int64_t count
 {
     int64_t top = hole;
     int64_t child = hole * 2 + 2;
-    int64_t parent;
 
     while (child < count) {
         if (compare(heap[child], heap[child - 1]))
@@ -118,7 +117,7 @@ void std_Adjust_heap_ConfigurationEntry(void** heap, int64_t hole, int64_t count
         hole = count - 1;
     }
 
-    parent = (hole - 1) / 2;
+    int64_t parent = (hole - 1) / 2;
     while (top < hole && compare(heap[parent], *value)) {
         heap[hole] = heap[parent];
         hole = parent;

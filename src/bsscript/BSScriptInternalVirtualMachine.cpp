@@ -606,17 +606,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_dtor_ScriptNode(BSTArray* self)
 
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release((uint64_t)(*value1));
-        value1 = value1 + 1;
-        value2 = value2 - 1;
+        ++value1;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -624,7 +623,6 @@ void BSTArray_dtor_ScriptNode(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_dtor_ScriptNode
 
@@ -2780,7 +2778,7 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
             {
                 BSScript_Variable_Cleanup(cur);
                 cur = (uint8_t*)cur + 0x10;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -2965,7 +2963,7 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 Object* BSTPointerAndFlags_operator_assign(Object* apThis, BSTPointerAndFlags* arOther)
 {
 	unsigned __int64 uiotherValue = arOther->uiPtrAndFlagsStorage;
-	apThis->u0 = apThis->u0 & 0xfffffffffffffffe;
+	apThis->u0 &= 0xfffffffffffffffe;
 	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, uiotherValue & 0xfffffffffffffffe);
 	apThis->u0 = uiotherValue;
 	return apThis;
@@ -3480,7 +3478,7 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 Object* BSScript_Internal_AttachedScript_operator_assign(Object* apThis, BSScript_Internal_AttachedScript* apArg1)
 {
 	unsigned __int64 v0 = apArg1->uiPtrAndFlagsStorage;
-	apThis->u0 = apThis->u0 & 0xfffffffffffffffe;
+	apThis->u0 &= 0xfffffffffffffffe;
 	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, v0 & 0xfffffffffffffffe);
 	apThis->u0 = v0;
 	return apThis;
@@ -3984,7 +3982,6 @@ uint64_t BSScript_Stack_DumpDebugInfo_BSTSmartPointer(uint64_t, uint64_t, uint64
 
 uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack(uint64_t arg1, uint64_t arg2)
 {
-    uint32_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x58);
     if (value2 != 0) {
@@ -3992,7 +3989,7 @@ uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedS
     }
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1 + 0x80);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-    outputValue1 = value3;
+    uint32_t outputValue1 = value3;
     BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(value4, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2);
@@ -4724,7 +4721,6 @@ unsigned char BSScript_Internal_EventRelay_Save(void*, void*, void*);
 unsigned int BSScript_Internal_WriteEventRelayFunctor_operator_call(Object* apArg1, void* ahCObj, BSTSmartPointer_BSScript_Internal_EventRelay* akRelay)
 {
     int value;
-    int value2;
     if (apArg1->bSuccess != 0 && (apArg1->kHandleReaderWriter->WriteHandle(apArg1->rkStorage, ahCObj)) != 0)
     {
         value = 0 + 1;
@@ -4734,7 +4730,7 @@ unsigned int BSScript_Internal_WriteEventRelayFunctor_operator_call(Object* apAr
         value = 0;
     }
     apArg1->bSuccess = value;
-    value2 = 0 + 1;
+    int value2 = 0 + 1;
     if ((uint8_t)value == 0 || (BSScript_Internal_EventRelay_Save(akRelay->pPtr, apArg1->rkStorage, apArg1->kSaveLoadInterface)) == 0)
     {
         value2 = 0;
@@ -8901,7 +8897,7 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Clear(BSTAr
                     value11 = value7;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x10);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -9005,50 +9001,28 @@ void BSTArray_Clear_ObjectTypeInfo(RefCountedArray* array, bool abFreeMemory)
 // @f4 0x142763000  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ScriptNode {
 struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
-
 void BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
 void BSTArray_Clear_ScriptNode(BSTArray* self,char abFreeMemory)
-
 {
-
-  uint64_t *value1;
-
   uint64_t value2;
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
 
-  value1 = (uint64_t *)self->pBuffer;
-
-  if (value1 != (uint64_t *)0x0) {
-
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
-
       value2 = (uint64_t)self->iSize;
-
       do {
-
         BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release((uint64_t)(*value1));
-
-        value1 = value1 + 1;
-
-        value2 = value2 - 1;
-
+        ++value1;
+        --value2;
       } while (value2 != 0);
-
     }
-
     if (abFreeMemory != '\0') {
-
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-
     }
-
     self->iSize = 0;
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_Clear_ScriptNode
 
@@ -12315,7 +12289,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -13009,7 +12983,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c87d990e_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

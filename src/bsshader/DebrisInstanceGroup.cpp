@@ -729,14 +729,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 int64_t std_function_ctor_NVFlex(int64_t self,uint64_t *_Func)
 {
-    uint64_t *v1;
-
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    v1 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false))));
-    if (v1 == (uint64_t *)0x0) {
-
+    uint64_t *v1 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false))));
+    if (v1 == nullptr) {
         std::_Xbad_alloc();
     }
     *v1 = (uint64_t)(&std_Func_impl_vftable_lambda_2f6d6b02);

@@ -250,7 +250,7 @@ void* MovementPathManagerAgentAvoidBox_GetAgentType()
 {
     if ((S4_MovementPathManagerAgentAvoidBox & 1) == 0)
     {
-        S4_MovementPathManagerAgentAvoidBox = S4_MovementPathManagerAgentAvoidBox | 1;
+        S4_MovementPathManagerAgentAvoidBox |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerAgentAvoidBox, "Avoid Box");
         atexit_atonexit(atexit_MovementPathManagerAgentAvoidBox_QClassAgentType_typeString);
     }
@@ -269,7 +269,7 @@ void* MovementPathManagerAgentAvoidBox_QClassAgentType()
 {
     if ((S4_MovementPathManagerAgentAvoidBox & 1) == 0)
     {
-        S4_MovementPathManagerAgentAvoidBox = S4_MovementPathManagerAgentAvoidBox | 1;
+        S4_MovementPathManagerAgentAvoidBox |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerAgentAvoidBox, "Avoid Box");
         atexit_atonexit(atexit_MovementPathManagerAgentAvoidBox_QClassAgentType_typeString);
     }

@@ -581,13 +581,11 @@ void std_Ptr_base_HINSTANCE_Reset0(__int64, __int64, __int64);
 
 __int64 std_weak_ptr_HINSTANCE_lock(__int64 obj, __int64 obj2)
 {
-    __int64 ptr;
-    __int64 value;
     unsigned int value2;
     *(__int64*)obj2 = 0;
     *(__int64*)(obj2 + 8) = 0;
-    ptr = *(__int64*)(obj + 8);
-    value = *(__int64*)obj;
+    __int64 ptr = *(__int64*)(obj + 8);
+    __int64 value = *(__int64*)obj;
     if (ptr != 0) {
         value2 = *(int*)(ptr + 8);
         if (value2 != 0) {
@@ -2074,8 +2072,8 @@ uint64_t std_Rotate_wchar_t_int64_wchar_t(uint64_t, uint64_t, uint64_t, uint32_t
 
 uint64_t std_rotate_wchar_t(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    if (!(arg1 == arg2)) {
-        if (!(arg2 == arg3)) {
+    if (arg1 != arg2) {
+        if (arg2 != arg3) {
             std_Rotate_wchar_t_int64_wchar_t(arg1, arg2, arg3, 0, 0);
         }
     }
@@ -4614,7 +4612,6 @@ void std_vector_Tidy_MediaImageFile();
 void std_vector_dtor_MediaImageFile(void)
 {
     std_vector_Tidy_MediaImageFile();
-    return;
 }
 
 // @f4 0x142622570
@@ -5735,7 +5732,6 @@ void std_vector_Tidy_Count();
 void std_vector_dtor_Count(void)
 {
     std_vector_Tidy_Count();
-    return;
 }
 
 // @f4 0x1426269d0
@@ -7148,7 +7144,7 @@ void std_Uninit_def_fill_n_FixedString_32(uint64_t* first, uint64_t count, void*
     }
     catch (...)
     {
-        for (; last != first; last = last + 8)
+        for (; last != first; last += 8)
         {
             std_Wrap_alloc_destroy_FixedString_32(alloc, last);
         }
@@ -7438,7 +7434,7 @@ void VectorBuffer::ReserveCapacity(uint64_t count) {
         if (0x3ffffffffffffffULL - (cap >> 1) < cap) {
             cap = 0;
         } else {
-            cap = cap + (cap >> 1);
+            cap += (cap >> 1);
         }
         if (cap < needed) {
             cap = needed;
@@ -8536,7 +8532,7 @@ void std_vector_resize_FixedString_128(std_vector* self, unsigned __int64 newSiz
             std_vector_Tidy_FixedString_128(self);
             throw;
         }
-        self->_Mylast = self->_Mylast + 0xa0 * (newSize - self->size());
+        self->_Mylast += 0xa0 * (newSize - self->size());
     }
 }
 }   // namespace ns_std_vector_resize_FixedString_128
@@ -8657,7 +8653,6 @@ void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Tidy();
 void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_dtor(void)
 {
     std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Tidy();
-    return;
 }
 
 // @f4 0x142637f40
@@ -9795,36 +9790,35 @@ uint32_t sha1_done(uint64_t a0, uint64_t a1)
     uint64_t v1;
     uint32_t v2;
     uint32_t v3;
-    uint32_t t0;
     uint32_t t1;
-    if ((a0 == (uint64_t)0)) {
+    if (a0 == (uint64_t)0) {
         crypt_argchk(str_md_NULL, str_src_hashes_sha1_c, 0xc5);
         v0 = (uint64_t)0;
     } else {
         v0 = a0;
     }
-    if ((a1 == (uint64_t)0)) {
+    if (a1 == (uint64_t)0) {
         crypt_argchk(str_out_NULL, str_src_hashes_sha1_c, 0xc6);
         v1 = (uint64_t)0;
     } else {
         v1 = a1;
     }
-    t0 = *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c);
-    if ((t0 >= 0x40)) {
+    uint32_t t0 = *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c);
+    if (t0 >= 0x40) {
         return 0x10;
     } else {
         *(uint64_t*)((uint8_t*)(uint8_t*)v0) = (*(uint64_t*)((uint8_t*)(uint8_t*)v0) + (uint64_t)(t0 * 8));
         *(uint8_t*)(((uint8_t*)(uint8_t*)t0 + v0) + 0x20) = (uint8_t)0x80;
         *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + 1);
         t1 = *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c);
-        if ((t1 > 0x38)) {
-            if ((t1 < 0x40)) {
+        if (t1 > 0x38) {
+            if (t1 < 0x40) {
                 v2 = t1;
                 do {
                     *(uint8_t*)(((uint8_t*)(uint8_t*)v2 + v0) + 0x20) = (uint8_t)0x0;
                     *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + 1);
                     v2 = *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c);
-                } while ((v2 < 0x40));
+                } while (v2 < 0x40);
                 v3 = v2;
             } else {
                 v3 = t1;
@@ -9832,11 +9826,11 @@ uint32_t sha1_done(uint64_t a0, uint64_t a1)
             sha1_compress(v0, (v0 + (uint64_t)0x20));
             *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = 0;
         }
-        if ((*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) < 0x38)) {
+        if (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) < 0x38) {
             do {
                 *(uint8_t*)(((uint8_t*)(uint8_t*)*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + v0) + 0x20) = (uint8_t)0x0;
                 *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + 1);
-            } while ((*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) < 0x38));
+            } while (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) < 0x38);
         }
         *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x58) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x7);
         *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x59) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x6);
@@ -10389,7 +10383,6 @@ void std_vector_Tidy_NetworkLoop();
 void std_vector_dtor_NetworkLoop(void)
 {
     std_vector_Tidy_NetworkLoop();
-    return;
 }
 
 // @f4 0x1426472e0

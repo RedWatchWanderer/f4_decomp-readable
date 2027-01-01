@@ -352,7 +352,6 @@ void ThirdPersonState_SaveGame();
 void FurnitureCameraState_SaveGame(void)
 {
     ThirdPersonState_SaveGame();
-    return;
 }
 
 // @f4 0x141246ce0  game/ai/camera/FurnitureCameraState.cpp:88
@@ -361,7 +360,6 @@ void ThirdPersonState_LoadGame();
 void FurnitureCameraState_LoadGame(void)
 {
     ThirdPersonState_LoadGame();
-    return;
 }
 
 // @f4 0x141246cf0  game/ai/camera/FurnitureCameraState.cpp:94
@@ -370,7 +368,6 @@ void ThirdPersonState_Revert();
 void FurnitureCameraState_Revert(void)
 {
     ThirdPersonState_Revert();
-    return;
 }
 
 // @f4 0x141246d00  game/ai/camera/FurnitureCameraState.cpp:251

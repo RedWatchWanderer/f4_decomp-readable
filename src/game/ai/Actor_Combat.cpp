@@ -1967,9 +1967,9 @@ void CombatController_ChangeProcessLevel(uint8_t*, int32_t, int32_t);
 void Actor_HandleCombatProcessLevelChange(Actor* self, int32_t aeOldLevel, int32_t aeNewLevel)
 {
     CombatController* pcombatController;
-    if (((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x1) & (uint8_t)0x1) != (uint8_t)0x0)) {
-        if (((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            if ((self->pCombatController == (uint64_t)0)) {
+    if ((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x1) & (uint8_t)0x1) != (uint8_t)0x0) {
+        if ((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0) {
+            if (self->pCombatController == (uint64_t)0) {
                 return;
             } else {
                 CombatController_ChangeProcessLevel((uint8_t*)self->pCombatController, aeOldLevel, aeNewLevel);
@@ -1980,7 +1980,7 @@ void Actor_HandleCombatProcessLevelChange(Actor* self, int32_t aeOldLevel, int32
         }
     } else {
         pcombatController = self->pCombatController;
-        if ((pcombatController == (uint64_t)0)) {
+        if (pcombatController == (uint64_t)0) {
             return;
         } else {
             CombatController_ChangeProcessLevel((uint8_t*)pcombatController, aeOldLevel, aeNewLevel);
@@ -2335,8 +2335,6 @@ extern uint32_t BGSEquipIndex_INVALID;
 
 uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
 {
-    uint64_t outputValue1;
-    uint64_t outputValue2;
     const uint32_t value1 = BGSEquipIndex_INVALID;
     *reinterpret_cast<uint32_t*>(arg2) = value1;
     AIProcess* value3 = arg1->pCurrentProcess;
@@ -2347,8 +2345,8 @@ uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
     if ((value4 & 0xe000000) == 0) {
         return arg2;
     }
-    outputValue1 = arg2;
-    outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
+    uint64_t outputValue1 = arg2;
+    uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     AIProcess_ForEachEquippedItem_lambda_42b7009f(value3, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
     return arg2;
 }
@@ -3355,7 +3353,7 @@ bool Actor::IsPowerAttacking()
         }
         if (value2->m_pObject != 0)
         {
-            if ((((uint8_t)(value2->m_pObject->Data_uiFlags >> 2) & 1)) != 0)
+            if (((uint8_t)(value2->m_pObject->Data_uiFlags >> 2) & 1) != 0)
             {
                 return true;
             }
@@ -4424,7 +4422,6 @@ void Actor::Actor_HandleHealthDamage(InventoryItemOwner* apAttacker, float afDam
 
 // @f4 0x140e015c0  game/ai/Actor_Combat.cpp:3238
 namespace ns_Actor_CalculateCachedDPS {
-
 struct Actor;
 struct AIProcess;
 struct Type2_58;
@@ -4459,7 +4456,7 @@ void Actor::CalculateCachedDPS()
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
-	v1->u2c = v1->u2c | 8;
+	v1->u2c |= 8;
 	v1->f10 = fresult;
 	}
 }
@@ -5045,9 +5042,9 @@ extern "C" bool Actor_IsAttackReady(Actor* self)
     uint8_t bdisableAttackReady = 0;
     void* vt = *obj;
     typedef void (*Fn)(void*, int, uint8_t*);
-    reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1a, &battackReady);
+    reinterpret_cast<Fn>(reinterpret_cast<void**>(vt)[0x11])(obj, 0x1a, &battackReady);
     vt = *obj;
-    reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1b, &bdisableAttackReady);
+    reinterpret_cast<Fn>(reinterpret_cast<void**>(vt)[0x11])(obj, 0x1b, &bdisableAttackReady);
     if (battackReady != 0 && bdisableAttackReady == 0) {
         return true;
     }
@@ -6269,15 +6266,13 @@ uint64_t AIProcess_SetBleedoutAttacker(AIProcess*, uint64_t);
 
 void Actor_SetBleedoutAttacker(Actor* self, layout::BSPointerHandle_Actor* ahAttacker)
 {
-    uint32_t outputValue1;
     AIProcess* value1 = self->pCurrentProcess;
     if (value1 == 0) {
         return;
     }
     const uint32_t value2 = ahAttacker->iBits;
-    outputValue1 = value2;
+    uint32_t outputValue1 = value2;
     AIProcess_SetBleedoutAttacker(value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return;
 }
 
 // @f4 0x140e07980  game/ai/Actor_Combat.cpp:529
@@ -7419,12 +7414,12 @@ uint64_t BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(BGSInven
 uint32_t Actor_Combat_lambda_e687dbce_operator_call(lambda_e687dbce* self, BGSInventoryItem* arItem)
 {
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         TESBoundObject* value2 = arItem->pObject;
         GetCurrentWeaponHealthPctFunctor* value3 = self->arFunctor;
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint8_t value4 = value2->cFormType;
-            if (!(value4 != 0x2b)) {
+            if (value4 == 0x2b) {
                 BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arItem, value3);
                 const uint32_t value6 = value3->eResult;
                 return value6;
@@ -9794,15 +9789,12 @@ uint32_t Actor_ForEachAttackState_lambda_f8e9fa3a(Actor* self, uint64_t arFuncto
 {
     uint64_t l28[2];
     uint8_t h8;
-    uint64_t h10;
-    AIProcess* t0;
-    uint32_t result;
-    t0 = self->pCurrentProcess;
+    AIProcess* t0 = self->pCurrentProcess;
     *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h8;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
-    h10 = (uint64_t)(l28);
+    uint64_t h10 = (uint64_t)(l28);
     h8 = (uint8_t)0x0;
-    result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_be16747a(t0, (uint8_t)0x2b, (uint8_t*)&h10);
+    uint32_t result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_be16747a(t0, (uint8_t)0x2b, (uint8_t*)&h10);
     if (result == 1 && h8 == 0 && (*(uint32_t*)(reinterpret_cast<uint8_t*>(self) + 0x130) & 0xe000000) != 0) {
         BGSObjectInstance inst(0, 0);
         result = 0;
@@ -11074,7 +11066,7 @@ extern "C" char SweepAttackFunctor_operator_call(SweepAttackFunctor* self, void*
                 float d = CombatUtilities_GetAttackerTargetExtents_Actor(rsi, rbx);
                 float dist = CombatUtilities_CalculateMeleeDistanceSquared(rsi, rbx);
                 float limit = d + self->fAttackReach;
-                limit = limit * limit;
+                limit *= limit;
                 if (!(dist > limit)) {
                     void* r8 = self->pAttackData;
                     void* rcx = self->pAttacker;

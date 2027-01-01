@@ -189,7 +189,7 @@ void BSShaderManager::Free(bool apArg1)
             }
             auto t1 = (uint8_t*)cur;
             cur = (Object3*)(t1 + 0x8);
-            i = i + 1;
+            ++i;
         } while ((i) < 0xd);
         BSShaderManager_bInitialized = 0;
         BSShaderManager_pCurrentShaderAccumulator = 0;
@@ -536,17 +536,17 @@ public:
 void BSShaderManager_State_dtor(uint64_t self)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x1b8);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue251 != 0)) {
+        if (atomicValue251 == 0) {
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value371 == 0)) {
+    if (value371 != 0) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
-        if (!(atomicValue461 != 0)) {
+        if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value371);
             reinterpret_cast<DispatchInterface_37*>(value371)->DeleteThis();
         }
@@ -1049,26 +1049,23 @@ extern void BSMeshCombinerComputeShader_ReloadShaders(void);
 void BSShaderManager_ReloadShaders_bool(bool abClear)
 {
   int64_t *value1;
-  int64_t *value2;
-  int64_t value3;
 
   BSSystemFileStreamer_UncacheAll((uint8_t)(1));
-  value2 = (int64_t *)BSShaderManager_pspShader;
-  value3 = 0xd;
+  int64_t *value2 = (int64_t *)BSShaderManager_pspShader;
+  int64_t value3 = 0xd;
   do {
     value1 = (int64_t *)*value2;
-    if (value1 != (int64_t *)0x0) {
+    if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(abClear));
     }
-    value2 = value2 + 1;
-    value3 = value3 + -1;
+    ++value2;
+    --value3;
   } while (value3 != 0);
   ImageSpaceManager_ReloadShaders((uint64_t)(ImageSpaceManager_pInstance));
   BSDFDecals_Compute_ReloadShaders();
   BSDismemberCompute_ReloadShaders();
   BSSkinnedDecalCompute_ReloadShaders();
   BSMeshCombinerComputeShader_ReloadShaders();
-  return;
 }
 }   // namespace ns_BSShaderManager_ReloadShaders_bool
 
@@ -2173,7 +2170,6 @@ void BSTScatterTableBase_dtor_BSReloadShaderI();
 void BSTScatterTable_dtor_BSReloadShaderI(void)
 {
     BSTScatterTableBase_dtor_BSReloadShaderI();
-    return;
 }
 }   // namespace ns_BSTScatterTable_dtor_BSReloadShaderI
 
@@ -2184,7 +2180,6 @@ void BSTScatterTableBase_dtor_uint64_BSGeometry();
 void BSTScatterTable_dtor_uint64(void)
 {
     BSTScatterTableBase_dtor_uint64_BSGeometry();
-    return;
 }
 }   // namespace ns_BSTScatterTable_dtor_uint64
 
@@ -3756,7 +3751,7 @@ void atexit_BSShaderManager_InstanceGroups()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

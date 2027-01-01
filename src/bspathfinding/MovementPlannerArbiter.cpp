@@ -230,7 +230,7 @@ void* MovementPlannerArbiter_GetArbiterType()
 {
     if ((S4_MovementPlannerArbiter & 1) == 0)
     {
-        S4_MovementPlannerArbiter = S4_MovementPlannerArbiter | 1;
+        S4_MovementPlannerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerArbiter, "Planner Arbiter");
         atexit_atonexit(atexit_MovementPlannerArbiter_QClassArbiterType_typeString);
     }
@@ -250,7 +250,7 @@ void* MovementPlannerArbiter_QClassArbiterType()
 {
     if ((S4_MovementPlannerArbiter & 1) == 0)
     {
-        S4_MovementPlannerArbiter = S4_MovementPlannerArbiter | 1;
+        S4_MovementPlannerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerArbiter, "Planner Arbiter");
         atexit_atonexit(atexit_MovementPlannerArbiter_QClassArbiterType_typeString);
     }
@@ -1218,14 +1218,12 @@ static __forceinline void Help_2(Object2*& item, void* apArg2, void* apArg3)
 
 uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(BSTArray* apArg1, void* aP0, void* aP1)
 {
-    uint32_t iindex;
-
     Functor functor;
 
     (&functor.m0)[0] = BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable;
     (&functor.m8)[0] = apArg1;
     uint32_t hoist0 = (&apArg1->iAllocSize)[0];
-    iindex = BSTArrayBase_AddUninitialized(0x18 + ((uint8_t*)apArg1), &functor, hoist0, 0x80);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(0x18 + ((uint8_t*)apArg1), &functor, hoist0, 0x80);
     {
       Object2* item;
     if (0xFFFFFFFF != iindex)

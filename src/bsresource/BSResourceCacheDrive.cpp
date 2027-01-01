@@ -116,16 +116,13 @@ CacheDrive::CacheDrive(uint8_t abClearOnStartup)
 // @f4 0x141b88730  bsresource/BSResourceCacheDrive.cpp:672
 namespace ns_BSResource_CacheDrive_ctor_uint {
 bool BSResource_CacheDrive_SetupDrive(bool enable);
-
 namespace BSResource
 {
     class Location
     {
     public:
         Location() : unk08(false) {}
-
         virtual void* DeleteThis(uint32_t flags);
-
         bool unk08;  // 08
     };
 
@@ -133,22 +130,17 @@ namespace BSResource
     {
     public:
         CacheDrive(uint32_t maxSize, bool readOnly, bool enable);
-
         virtual void* DeleteThis(uint32_t flags);
-
         struct Pointer
         {
             Pointer() : object(0) {}
-
             void* object;
         };
 
         Pointer spImpl;    // 10
         uint32_t uiMinimumAsyncPacketSize;   // 18
-
         void* pPartitions;      // 20
         uint32_t uiNumPartitions;   // 28
-
         bool bAsyncSupported;       // 2C
         bool bAvailable;       // 2D
     };
@@ -330,7 +322,6 @@ static __forceinline void ReleaseThread(Impl* t, CacheDrive* h)
     h->spImpl = NULL;
     if (_InterlockedDecrement(&t->uiRefCount) == 0)
         return t->vtbl->destroy(t, 1);
-    return;
 }
 // Releases the thread held by the owner, shutting it down when it is
 // still running.  src: reasoned name
@@ -387,7 +378,6 @@ void* BSFixedString_QString(void*);
 
 void* BSResource_CacheDrive_Op_ctor(Op* apArg1, void* arPath, Location* arSource)
 {
-    void* tmp;
     apArg1->uiRefCount = 0;
     (&apArg1->m0)[0] = BSResource_CacheDrive_Op_vftable;
     apArg1->uiFileSize = 0;
@@ -398,7 +388,7 @@ void* BSResource_CacheDrive_Op_ctor(Op* apArg1, void* arPath, Location* arSource
     apArg1->pDestLocation = 0;
     apArg1->uiPriority = 0xffffffff;
     void* result2 = BSFixedString_QString(arPath);
-    tmp = 0;
+    void* tmp = 0;
     if (result2 != 0)
     {
         int errorcode = arSource->DoCreateAsyncStream(result2, &apArg1->spAsyncSource, &tmp, 0, 0);
@@ -612,15 +602,13 @@ uint64_t BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(uint64_t, 
 
 void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCtx)
 {
-    uint64_t functor;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value1 == 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
-    functor = value2;
+    uint64_t functor = value2;
     BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(value1, reinterpret_cast<uintptr_t>(&functor));
-    return;
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive
 
@@ -2766,13 +2754,11 @@ extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(uint8_t 
 uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCacheDrive,unsigned int& arPauseFlags, uint8_t *arspTask, uint32_t auiInitialTargetPriority,unsigned int& aruiCurrentPriority)
 {
     int *v1;
-    uint32_t v2;
     uint8_t * v3;
-    uint8_t * v4;
 
     *(uint8_t **)self = arCacheDrive;
     *(uint64_t *)(self + 0x10) = 0;
-    v2 = 0x40000;
+    uint32_t v2 = 0x40000;
     *(uint32_t *)(self + 0x18) = (0x40000 < *(uint32_t *)(*(int64_t *)arspTask + 0x34) ? *(uint32_t *)(*(int64_t *)arspTask + 0x34) : v2);
     *(uint64_t *)(self + 0x20) = *(uint64_t *)arspTask;
     if (*(int64_t *)arspTask != 0) {
@@ -2788,7 +2774,7 @@ uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCache
         v3 = OpenEventA(0,0,"CachePause");
     }
     *(uint8_t * *)(self + 0x38) = v3;
-    BSResource_CachePauseEvent_uiCount = BSResource_CachePauseEvent_uiCount + 1;
+    ++BSResource_CachePauseEvent_uiCount;
     if (BSResource_PauseBlockMutex_uiCount == 0) {
         v3 = CreateMutexA((uint8_t *)0x0,0,"CacheBlock");
     }
@@ -2796,16 +2782,16 @@ uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCache
         v3 = OpenMutexA(0,0,"CacheBlock");
     }
     *(uint8_t * *)(self + 0x40) = v3;
-    BSResource_PauseBlockMutex_uiCount = BSResource_PauseBlockMutex_uiCount + 1;
+    ++BSResource_PauseBlockMutex_uiCount;
     *(uint32_t **)(self + 0x48) = &arPauseFlags;
     WaitForSingleObject(*(uint8_t * *)(self + 0x40),0xffffffff);
     ((BSFixedString *)((uint8_t *)&AllocNameC_BSResourceCacheDrive))->QString();
-    v4 = VirtualAlloc((uint8_t *)0x0,(uint64_t)*(uint32_t *)(self + 0x18),0x2000,4);
+    uint8_t * v4 = VirtualAlloc((uint8_t *)0x0,(uint64_t)*(uint32_t *)(self + 0x18),0x2000,4);
     *(uint8_t * *)(self + 0x10) = v4;
-    if (v4 != (uint8_t *)0x0) {
+    if (v4 != nullptr) {
         ((BSFixedString *)((uint8_t *)&AllocNameC_BSResourceCacheDrive))->QString();
         v4 = VirtualAlloc(*(uint8_t * *)(self + 0x10),(uint64_t)*(uint32_t *)(self + 0x18),0x1000,4);
-        if (v4 != (uint8_t *)0x0) {
+        if (v4 != nullptr) {
             ((BSResource::CacheDrive::Task *)(*(uint8_t **)(self + 0x20)))->Cache(*(BSResource::CacheDrive::CacheContext *)(self));
         }
     }

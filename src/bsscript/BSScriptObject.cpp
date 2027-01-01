@@ -875,15 +875,14 @@ void BSScript_Object_Reset(uint32_t *self,unsigned int auiRemainingPropsToInit)
       value2 = self + 0xc;
       do {
         BSScript_Variable_Cleanup((uint64_t)(value2));
-        value2 = value2 + 4;
-        value3 = value3 - 1;
+        value2 += 4;
+        --value3;
       } while (value3 != 0);
     }
-    *self = *self & 0xfffffffc;
+    *self &= 0xfffffffc;
   }
   BSScript_Object_Construct((uint64_t)(self));
   *self = *self & 7 | auiRemainingPropsToInit * 8;
-  return;
 }
 }   // namespace ns_BSScript_Object_Reset
 

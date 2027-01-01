@@ -853,7 +853,6 @@ void VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges();
 void VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(void)
 {
     VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges();
-    return;
 }
 
 // @f4 0x142564d10  bscore/BSTObjectArena.h:195

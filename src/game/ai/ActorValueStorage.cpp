@@ -244,7 +244,6 @@ void ActorValueStorage_dtor(int64_t *self)
   }
   BSTArrayBase_dtor((uint64_t)(self + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 
 // @f4 0x140e25af0  game/ai/ActorValueStorage.cpp:143
@@ -686,7 +685,6 @@ void ActorValueStorage_ClearData();
 void ActorValueStorage_Revert(void)
 {
     ActorValueStorage_ClearData();
-    return;
 }
 }   // namespace ns_ActorValueStorage_Revert
 

@@ -265,57 +265,30 @@ void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_StructTypeInfo_ConstructInstanceVars(uint64_t, uint64_t);
 
 void BSScript_Struct_Reset(Struct* self)
-
 {
-
   uint32_t value1;
-
   int64_t value2;
-
   uint64_t value3;
 
-  bool value4;
-
   if (static_cast<char>(self->bConstructed) != '\0') {
-
     value1 = self->pType.pPtr->VariablesA.iSize;
-
     if (value1 != 0) {
-
       value3 = (uint64_t)value1;
-
       value2 = reinterpret_cast<int64_t>(self) + 0x20;
-
       do {
-
         BSScript_Variable_Cleanup((uint64_t)(value2));
-
-        value2 = value2 + 0x10;
-
-        value3 = value3 - 1;
-
+        value2 += 0x10;
+        --value3;
       } while (value3 != 0);
-
     }
-
     self->bConstructed = false;
-
   }
-
-  value4 = self->pType.pPtr->eLinkedValid == 3;
-
+  bool value4 = self->pType.pPtr->eLinkedValid == 3;
   self->bValid = value4;
-
   if (value4) {
-
     BSScript_StructTypeInfo_ConstructInstanceVars((uint64_t)(self->pType.pPtr),(uint64_t)(reinterpret_cast<int64_t>(self) + 0x20));
-
     self->bConstructed = true;
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSScript_Struct_Reset
 

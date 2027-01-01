@@ -72,7 +72,6 @@ void BSShader_EndTechnique();
 void BSDistantTreeShader_RestoreTechnique(void)
 {
     BSShader_EndTechnique();
-    return;
 }
 
 // @f4 0x1428899a0  bsshader/shaders/BSDistantTreeShader.cpp:206
@@ -238,7 +237,6 @@ void BSShader_DeleteShaders();
 void BSDistantTreeShader_Shutdown(void)
 {
     BSShader_DeleteShaders();
-    return;
 }
 
 // @f4 0x142889c20  bsmain/BSQueuedResourceCollection.h:216

@@ -48,19 +48,15 @@ void std_swap_bnet_ExternalIdAccountInfo(uint64_t, uint64_t);
 void std_Med3_bnet_ExternalIdAccountInfo(int64_t argument1,int64_t argument2,int64_t argument3)
 
 {
-  int value1;
-  int64_t value2;
-  int64_t value3;
-
-  value3 = *(int64_t *)(argument1 + 0x48);
+  int64_t value3 = *(int64_t *)(argument1 + 0x48);
   if (*(int64_t *)(argument1 + 0x58) == value3) {
     value3 = argument1 + 0x68;
   }
-  value2 = *(int64_t *)(argument2 + 0x48);
+  int64_t value2 = *(int64_t *)(argument2 + 0x48);
   if (*(int64_t *)(argument2 + 0x58) == value2) {
     value2 = argument2 + 0x68;
   }
-  value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
+  int value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
   if (value1 < 0) {
     std_swap_bnet_ExternalIdAccountInfo((uint64_t)(argument2),(uint64_t)(argument1));
   }
@@ -88,7 +84,6 @@ void std_Med3_bnet_ExternalIdAccountInfo(int64_t argument1,int64_t argument2,int
       std_swap_bnet_ExternalIdAccountInfo((uint64_t)(argument2),(uint64_t)(argument1));
     }
   }
-  return;
 }
 }   // namespace ns_std_Med3_bnet_ExternalIdAccountInfo
 

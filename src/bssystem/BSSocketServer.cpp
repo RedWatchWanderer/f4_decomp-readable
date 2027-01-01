@@ -43,10 +43,7 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
     uint64_t l58[3];
     uint64_t l40[7];
     uint64_t h8;
-    uint64_t r0;
-    uint64_t t1;
-    uint64_t r2;
-    r0 = socket(0x17, 1, 6);
+    uint64_t r0 = socket(0x17, 1, 6);
     *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket = r0;
     *(uint64_t*)(l40) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x8) = (uint64_t)0;
@@ -63,8 +60,8 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
     bind(*(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket, *(uint64_t*)((uint8_t*)(uint8_t*)h8 + 0x20), *(uint32_t*)((uint8_t*)(uint8_t*)h8 + 0x10));
     FreeAddrInfoW(h8);
     listen(*(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket, 1);
-    t1 = *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket;
-    r2 = accept(t1, 0, 0);
+    uint64_t t1 = *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket;
+    uint64_t r2 = accept(t1, 0, 0);
     *(uint64_t *)&((fields::BSSocketServer *)self)->Socket = r2;
 }
 }   // namespace ns_BSSocketServer_Connect

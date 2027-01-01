@@ -122,7 +122,6 @@ void NiPoint3InterpController_LinkObject();
 void BSLightingShaderPropertyColorController_LinkObject(void)
 {
     NiPoint3InterpController_LinkObject();
-    return;
 }
 
 // @f4 0x1428c5620  bsshader/BSLightingShaderPropertyColorController.cpp:67
@@ -131,7 +130,6 @@ void NiPoint3InterpController_RegisterStreamables();
 void BSLightingShaderPropertyColorController_RegisterStreamables(void)
 {
     NiPoint3InterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c5630  bsshader/BSLightingShaderPropertyColorController.cpp:78
@@ -451,7 +449,6 @@ void BSLightingShaderPropertyColorController_CreateObject();
 void CreateNS_BSLightingShaderPropertyColorController_Create(void)
 {
     BSLightingShaderPropertyColorController_CreateObject();
-    return;
 }
 
 // @f4 0x1428c5930  bsmain/BSQueuedResourceCollection.h:216

@@ -160,14 +160,12 @@ inline bool IsState3(int64_t p) { return GetState40(p) == 3; }
 bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *aName, uint8_t *arspObjectType)
 {
     int *v1;
-    uint64_t *v2;
-    bool bSScriptInternalVirtualMachine;
     char v4;
     uint32_t home_8;
     uint32_t home_18;
 
-    v2 = *(uint64_t **)arspObjectType;
-    if (v2 != (uint64_t *)0x0) {
+    uint64_t *v2 = *(uint64_t **)arspObjectType;
+    if (v2 != nullptr) {
         *(uint64_t *)arspObjectType = 0;
         v1 = (int *)(v2 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -175,7 +173,7 @@ bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *a
         }
     }
     BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), *(uint64_t *)aName, 0);
-    bSScriptInternalVirtualMachine = BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_8,aName,arspObjectType);
+    bool bSScriptInternalVirtualMachine = BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_8,aName,arspObjectType);
     bool result = false;
     if (((!bSScriptInternalVirtualMachine) || (*(int64_t *)arspObjectType == 0)) || (!IsState2Or3(*(int64_t *)arspObjectType))) {
         *(bool *)(self + 0xf0) = false;
@@ -193,7 +191,7 @@ bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *a
 LAB:
     if (!result) {
         v2 = *(uint64_t **)arspObjectType;
-        if (v2 != (uint64_t *)0x0) {
+        if (v2 != nullptr) {
             *(uint64_t *)arspObjectType = 0;
             v1 = (int *)(v2 + 1);
             if (_InterlockedDecrement((long *)&*v1) == 0) {

@@ -5243,9 +5243,9 @@ public:
 bool FindBloodDecalGeometryVisitor_operator_call(FindBloodDecalGeometryVisitor* arg1, uint64_t apAVObject)
 {
     const uint64_t pgeom = reinterpret_cast<DispatchInterface_16*>(apAVObject)->IsGeometry();
-    if (!(pgeom == 0)) {
+    if (pgeom != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(pgeom + 0x138);
-        if (!(value301 == 0)) {
+        if (value301 != 0) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301 + 0x30);
             if ((value421 & 0x4000000) > 0) {
                 arg1->pResult = reinterpret_cast<NiAVObject*>(apAVObject);
@@ -5464,13 +5464,12 @@ void BSTObjectArenaScrapAlloc_Deallocate(uint8_t*, uint8_t*);
 
 void BSTObjectArena_ClearFront_BSShaderUtil(BSTObjectArena* self, bool abFreeMemory)
 {
-    Page* t0;
     uint64_t t1;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + (uint64_t)0x1008);
-    t0 = self->pHead;
-    if ((reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100))) {
+    Page* t0 = self->pHead;
+    if (reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100));
-        if ((t0 == self->pCurr)) {
+        if (t0 == self->pCurr) {
             self->ppTail = reinterpret_cast<Page**>(reinterpret_cast<uint8_t*>(self) + 0x8);
             self->pCurrAddPos = nullptr;
             self->pCurrHeadPos = nullptr;
@@ -5478,7 +5477,7 @@ void BSTObjectArena_ClearFront_BSShaderUtil(BSTObjectArena* self, bool abFreeMem
         } else {
             self->pCurrHeadPos = reinterpret_cast<char*>(t1);
         }
-        if (((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0)) {
+        if ((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0) {
             BSTObjectArenaScrapAlloc_Deallocate(reinterpret_cast<uint8_t*>(self), (uint8_t*)t0);
         } else {
             *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) = reinterpret_cast<uint64_t>(self->pAvail);

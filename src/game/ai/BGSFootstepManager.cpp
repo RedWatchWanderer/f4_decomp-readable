@@ -66,9 +66,9 @@ extern unsigned char ValidFootstepTags_at_8[];
 uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t self, uint64_t apForm)
 {
     const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
-    if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value41 >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
-        if (!(static_cast<uint32_t>(callResult261) == 0)) {
+        if (static_cast<uint32_t>(callResult261) != 0) {
             BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
         }
     }
@@ -85,9 +85,9 @@ extern unsigned char ValidFootstepTags_at_8[];
 uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
 {
     const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
-    if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value41 >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
-        if (!(static_cast<uint32_t>(callResult261) == 0)) {
+        if (static_cast<uint32_t>(callResult261) != 0) {
             BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
         }
     }

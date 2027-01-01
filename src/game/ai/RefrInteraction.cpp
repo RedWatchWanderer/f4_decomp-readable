@@ -508,8 +508,7 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 
 bool RefrInteraction::GetActor(NiPointer_Actor* arspActor)
 {
-    Object3* tmp;
-    tmp = 0;
+    Object3* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m10, &tmp);
     if (arspActor->m_pObject != (void*)tmp)
     {
@@ -1285,29 +1284,26 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
     uint8_t * a1 = (uint8_t *)&arRef;
     struct { uint8_t *v; } w_self;
     int64_t *v1;
-    int64_t v2;
-    bool v3;
     int64_t *spint;
 
-    v2 = *(int64_t *)(a1 + 0x100);
+    int64_t v2 = *(int64_t *)(a1 + 0x100);
     w_self.v = (uint8_t *)(v2 + 0x20);
     ((BSReadWriteLock *)(w_self.v))->LockForRead();
-    v3 = ((BaseExtraList *)((uint8_t *)(v2 + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
-    if (w_self.v != (uint8_t *)0x0) {
+    bool v3 = ((BaseExtraList *)((uint8_t *)(v2 + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
+    if (w_self.v != nullptr) {
         ((BSReadWriteLock *)(w_self.v))->UnlockRead();
     }
     if (v3) {
-        spint = (int64_t *)0x0;
+        spint = nullptr;
         v3 = TESObjectREFR_GetInteraction(a1,(uint8_t *)&spint);
         if (v3) {
             (*(void (**)(int64_t *, uint64_t, bool))(*spint + 0x50))(spint,0,aDeleting);
         }
-        if (spint != (int64_t *)0x0) {
+        if (spint != nullptr) {
             v1 = spint + 1;
             decref_21(v1, spint);
         }
     }
-    return;
 }
 }   // namespace ns_RefrInteraction_Desync
 
@@ -1895,7 +1891,6 @@ void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->SyncImpl();
-    return;
 }
 
 // @f4 0x140f1dbe0  game/ai/RefrInteraction.cpp:590

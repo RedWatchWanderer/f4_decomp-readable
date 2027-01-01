@@ -423,7 +423,6 @@ void BSPrecomputedVisibility_BackgroundQuery_Query();
 void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn(void)
 {
     BSPrecomputedVisibility_BackgroundQuery_Query();
-    return;
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn
 
@@ -2406,19 +2405,18 @@ void Umbra_Query_init_Tome();
 void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome(uint8_t* self, uint8_t* apTome, uint8_t* apShadowCuller)
 {
     uint64_t l28[4];
-    int32_t newObjectCount;
     uint8_t* allocate;
     uint64_t r2;
     Umbra_Query_init_Tome();
-    newObjectCount = Umbra_Tome_getObjectCount(apTome);
-    if (((int32_t)newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030))) {
-        if ((*(uint64_t*)(self + 0x19028) != (uint64_t)0)) {
-            if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    int32_t newObjectCount = Umbra_Tome_getObjectCount(apTome);
+    if ((int32_t)newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030)) {
+        if (*(uint64_t*)(self + 0x19028) != (uint64_t)0) {
+            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)*(uint64_t*)(self + 0x19028), true);
         }
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, ((uint64_t)(int64_t)newObjectCount << (uint8_t)0x2), 0x10, true);
@@ -3278,7 +3276,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
     BSTArrayBase_dtor((uint8_t *)(self + 0x60));
     BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x50));
     w_v1.v = *(uint8_t **)(self + 0x48);
-    if (w_v1.v != (uint8_t *)0x0) {
+    if (w_v1.v != nullptr) {
         if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3288,7 +3286,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
         }
     }
     w_v1.v = *(uint8_t **)(self + 0x40);
-    if (w_v1.v != (uint8_t *)0x0) {
+    if (w_v1.v != nullptr) {
         if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3298,7 +3296,6 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
         }
     }
     IOTask_dtor(self);
-    return;
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor
 

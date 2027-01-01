@@ -48,7 +48,7 @@ void* MovementHandlerAgentDirectionPassThrough_GetAgentType()
 {
     if ((S4_MovementHandlerAgentDirectionPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentDirectionPassThrough = S4_MovementHandlerAgentDirectionPassThrough | 1;
+        S4_MovementHandlerAgentDirectionPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectionPassThrough, "Direction Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString);
     }
@@ -68,7 +68,7 @@ void* MovementHandlerAgentDirectionPassThrough_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentDirectionPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentDirectionPassThrough = S4_MovementHandlerAgentDirectionPassThrough | 1;
+        S4_MovementHandlerAgentDirectionPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectionPassThrough, "Direction Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString);
     }

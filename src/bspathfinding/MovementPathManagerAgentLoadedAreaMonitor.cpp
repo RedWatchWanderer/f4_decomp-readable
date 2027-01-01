@@ -122,7 +122,7 @@ void* MovementPathManagerAgentLoadedAreaMonitor_GetAgentType()
 {
     if ((S4_MovementPathManagerAgentLoadedAreaMonito & 1) == 0)
     {
-        S4_MovementPathManagerAgentLoadedAreaMonito = S4_MovementPathManagerAgentLoadedAreaMonito | 1;
+        S4_MovementPathManagerAgentLoadedAreaMonito |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerAgentLoadedAreaMonito, "Loaded Area Monitor");
         atexit_atonexit(atexit_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType_typeString);
     }
@@ -142,7 +142,7 @@ void* MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType()
 {
     if ((S4_MovementPathManagerAgentLoadedAreaMonito & 1) == 0)
     {
-        S4_MovementPathManagerAgentLoadedAreaMonito = S4_MovementPathManagerAgentLoadedAreaMonito | 1;
+        S4_MovementPathManagerAgentLoadedAreaMonito |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerAgentLoadedAreaMonito, "Loaded Area Monitor");
         atexit_atonexit(atexit_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType_typeString);
     }

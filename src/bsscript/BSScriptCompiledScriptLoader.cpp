@@ -374,17 +374,13 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(lambda_ad73c806* self,uint64_t arsWarning)
 
 {
-  uint64_t string;
-  uint64_t string2;
-  uint64_t string3;
   uint8_t swarningText [1024];
 
-  string = BSFixedString_QString((uint64_t)(self->newGroupInfo));
-  string2 = BSFixedString_QString((uint64_t)(&self->newGroupInfo->sGroupName));
-  string3 = BSFixedString_QString((uint64_t)(self->spropertyName));
+  uint64_t string = BSFixedString_QString((uint64_t)(self->newGroupInfo));
+  uint64_t string2 = BSFixedString_QString((uint64_t)(&self->newGroupInfo->sGroupName));
+  uint64_t string3 = BSFixedString_QString((uint64_t)(self->spropertyName));
   BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group info \"%s\" appears in a different group for object \"%s\". Ignoring second appearance"),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
-  return;
 }
 }   // namespace ns_BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call
 
@@ -8249,7 +8245,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_0ea3f818_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -8655,7 +8651,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_8e0f4ac9_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -8735,7 +8731,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b541d196_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -8788,7 +8784,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c5582e3d_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

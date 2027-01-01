@@ -220,10 +220,8 @@ void ImageSpaceEffectAmbientOcclusion_Setup(ImageSpaceEffectAmbientOcclusion* ef
         ImageSpaceTexture_SetTextureRenderTarget(pnormals, 27);
         ImageSpaceTexture_SetClampMode(pnormals, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
-    ImageShader* pshader;
-    ShaderPass* pparam;
-    pparam = NewShaderPass();
-    pshader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[165]);
+    ShaderPass* pparam = NewShaderPass();
+    ImageShader* pshader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[165]);
     pshader->enabled = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->textureCount - 1, pshader->targetCount);
     effect->passes.SetAt(0, pparam);

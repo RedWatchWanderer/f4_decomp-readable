@@ -29,7 +29,6 @@ void BSScript_Internal_VDescTable_RemoveTable();
 void BSScript_Internal_VDescTable_dtor(void)
 {
     BSScript_Internal_VDescTable_RemoveTable();
-    return;
 }
 }   // namespace ns_BSScript_Internal_VDescTable_dtor
 
@@ -189,7 +188,6 @@ namespace BSScript
             RawType eType;
         } uData;
     };
-
 }
 
 // Stand-ins for the function-local `static const BSTTuple<BSFixedString, TypeInfo> kEmpty;` in VDescTable::GetName
@@ -201,7 +199,6 @@ extern "C" void atexit_BSScript_Internal_VDescTable_QEmpty_instance();
 
 namespace BSScript
 {
-
     namespace Internal
     {
         class VDescTable
@@ -252,12 +249,11 @@ namespace BSScript
             aruiIndex = 0;
             if (pkSlots)
             {
-                unsigned int uiStart;
                 unsigned int uimask = uiSize - 1;
                 unsigned int uiCRC;
                 const char* pKey = arKey.QString();
                 BSCRC32::GenerateCRC(uiCRC, pKey, BSCRC32::FORCE_CASE_LOWER, 0);
-                uiStart = uiCRC & uimask;
+                unsigned int uiStart = uiCRC & uimask;
                 uiCRC = uiStart;
                 unsigned int uiSlotIdx = uiStart;
                 unsigned int uicurrIndex = pkSlots[uiStart].uiIndex;

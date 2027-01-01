@@ -337,7 +337,7 @@ void* MovementAgentActorState_QClassAgentType()
 {
     if ((S4_MovementAgentActorState & 1) == 0)
     {
-        S4_MovementAgentActorState = S4_MovementAgentActorState | 1;
+        S4_MovementAgentActorState |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentActorState, "Actor State");
         atexit_atonexit(atexit_MovementAgentActorState_QClassAgentType_typeString);
     }

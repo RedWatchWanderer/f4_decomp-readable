@@ -20,7 +20,7 @@ void* BSDiscBootSystemUtility_QInstance()
 {
     if ((S1_BSDiscBootSystemUtility_Win32 & 1) == 0)
     {
-        S1_BSDiscBootSystemUtility_Win32 = S1_BSDiscBootSystemUtility_Win32 | 1;
+        S1_BSDiscBootSystemUtility_Win32 |= 1;
         BSDiscBootSystemUtility_ctor(stdiscBootSystemUtility);
         atexit_atonexit(atexit_BSDiscBootSystemUtility_QInstance_stdiscBootSystemUtility);
     }

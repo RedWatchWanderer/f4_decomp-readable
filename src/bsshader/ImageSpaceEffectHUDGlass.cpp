@@ -175,7 +175,7 @@ void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
             }
             (*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)i) * 8))) = 0;
         }
-        i = i + 1;
+        ++i;
     } while ((i) < 8);
     ImageSpaceEffect_dtor(apArg1);
 }

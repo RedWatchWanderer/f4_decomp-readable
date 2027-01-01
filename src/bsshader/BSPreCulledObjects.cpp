@@ -594,15 +594,13 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSPreCulledObjects_ClearPreCulledData(bool abFreeMemory)
 
 {
-  int64_t value1;
-
   if (BSPreCulledObjects_PreCulledIDA != 0) {
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledIDA)));
     }
     BSPreCulledObjects_PreCulledIDA_iSize = 0;
   }
-  value1 = BSPreCulledObjects_pPreCulledDynamicObjectsA;
+  int64_t value1 = BSPreCulledObjects_pPreCulledDynamicObjectsA;
   if (BSPreCulledObjects_pPreCulledDynamicObjectsA != 0) {
     BSTObjectArena_dtor_BSPreCulledObjects((uint64_t)(BSPreCulledObjects_pPreCulledDynamicObjectsA));
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -641,7 +639,6 @@ void BSPreCulledObjects_ClearPreCulledData(bool abFreeMemory)
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
   BSPreCulledObjects_pPreCulledDynamicRainObjectsA = 0;
-  return;
 }
 }   // namespace ns_BSPreCulledObjects_ClearPreCulledData
 

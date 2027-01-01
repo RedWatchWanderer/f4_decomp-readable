@@ -350,33 +350,29 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
 {
     struct { uint8_t *v; } w_this_00;
     int *v1;
-    int64_t *v2;
-    uint8_t *this_01;
-    uint8_t *this_02;
-    uint64_t *v3;
 
     w_this_00.v = (uint8_t *)(self + 0x68);
     *(uint8_t ***)self = (uint8_t **)(&MovementPathManagerArbiter_vftable_MovementArbiter);
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementSetGoal);
     *(uint8_t ***)(self + 0x20) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementQueryPathingState);
     ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-    v2 = *(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = *(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface;
+    if (v2 != nullptr) {
         (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x20))(v2,&IMovementSetGoal_TypeString);
         (*(void (**)(int64_t *, uint8_t *))(**(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface + 0x20))(*(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface,&IMovementQueryPathingState_TypeString);
         *(uint64_t *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface = 0;
     }
-    if (w_this_00.v != (uint8_t *)0x0) {
+    if (w_this_00.v != nullptr) {
         ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
     }
-    this_01 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spMessageQueue_pPtr;
-    if (this_01 != (uint8_t *)0x0) {
+    uint8_t *this_01 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spMessageQueue_pPtr;
+    if (this_01 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_01) == 0) {
             BSActorPathingMessageQueue_scalar_deleting_dtor(this_01,1);
         }
     }
-    this_02 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spPath_pPtr;
-    if (this_02 != (uint8_t *)0x0) {
+    uint8_t *this_02 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spPath_pPtr;
+    if (this_02 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_02) == 0) {
             BSPathingSolution_dtor(this_02);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -385,8 +381,8 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
         }
     }
-    v3 = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
-    if (v3 != (uint64_t *)0x0) {
+    uint64_t *v3 = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
+    if (v3 != nullptr) {
         v1 = (int *)(v3 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
             delete (BSPathingRequest *)v3;
@@ -403,7 +399,6 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&IMovementSetGoal_vftable);
     IMovementInterface_dtor(self + 0x18);
     MovementArbiter_dtor(self);
-    return;
 }
 }   // namespace ns_MovementPathManagerArbiter_dtor
 
@@ -435,7 +430,7 @@ void* MovementPathManagerArbiter_GetArbiterType()
 {
     if ((S4_MovementPathManagerArbiter & 1) == 0)
     {
-        S4_MovementPathManagerArbiter = S4_MovementPathManagerArbiter | 1;
+        S4_MovementPathManagerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerArbiter, "Path Manager Arbiter");
         atexit_atonexit(atexit_MovementPathManagerArbiter_QClassArbiterType_typeString);
     }
@@ -455,7 +450,7 @@ void* MovementPathManagerArbiter_QClassArbiterType()
 {
     if ((S4_MovementPathManagerArbiter & 1) == 0)
     {
-        S4_MovementPathManagerArbiter = S4_MovementPathManagerArbiter | 1;
+        S4_MovementPathManagerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerArbiter, "Path Manager Arbiter");
         atexit_atonexit(atexit_MovementPathManagerArbiter_QClassArbiterType_typeString);
     }
@@ -583,7 +578,6 @@ void MovementPathManagerArbiter_Update();
 void MovementPathManagerArbiter_UpdateSmallDelta(void)
 {
     MovementPathManagerArbiter_Update();
-    return;
 }
 
 // @f4 0x1424ff370  bspathfinding/MovementPathManagerArbiter.cpp:264
@@ -593,7 +587,6 @@ void MovementPathManagerArbiter_Update();
 void MovementPathManagerArbiter_UpdateLargeDelta(void)
 {
     MovementPathManagerArbiter_Update();
-    return;
 }
 }   // namespace ns_MovementPathManagerArbiter_UpdateLargeDelta
 
@@ -1250,7 +1243,6 @@ void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, BSP
 
 // @f4 0x142500020  bspathfinding/MovementPathManagerArbiter.cpp:1206
 namespace ns_MovementPathManagerArbiter_LoadGame {
-
 struct BSPathingStreamRead
 {
     virtual void vf0();
@@ -1377,7 +1369,7 @@ void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSP
 
         if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
         {
-            BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
+            BSPathManager_QInstance_local_static_guard |= 1;
             BSPathManager_ctor(BSPathManager_QInstance_instance);
             atexit((void (__cdecl*)(void))(void*)atexit_BSPathManager_QInstance_instance);
         }
@@ -3296,8 +3288,8 @@ void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSPathingLocation_dtor((uint64_t)(value1));
-        value1 = value1 + 0x40;
-        value2 = value2 - 1;
+        value1 += 0x40;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -3305,7 +3297,6 @@ void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear
 

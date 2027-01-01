@@ -834,7 +834,7 @@ bhkCharacterController* Actor_GetCharController(uint64_t);
 uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbSupported)
 {
     bhkCharacterController* pcon = Actor_GetCharController(arActorC);
-    if (!(pcon == 0)) {
+    if (pcon != 0) {
         const uint32_t value2 = pcon->iFlags;
         *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
         return arbSupported;
@@ -851,7 +851,7 @@ uint64_t Actor_GetCharController(uint64_t);
 uint64_t ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbOnStairs)
 {
     const uint64_t pcon = Actor_GetCharController(arActorC);
-    if (!(pcon == 0)) {
+    if (pcon != 0) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(pcon + 0x303);
         *reinterpret_cast<uint8_t*>(arbOnStairs) = (static_cast<uint8_t>(static_cast<uint32_t>(value2)) & 1);
         return arbOnStairs;

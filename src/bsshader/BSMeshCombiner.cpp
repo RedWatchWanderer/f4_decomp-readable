@@ -2695,7 +2695,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet();
 void BSTHashMapBase_SetAtIfNotPresent_BSTriShape(void)
 {
     BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet();
-    return;
 }
 }   // namespace ns_BSTHashMapBase_SetAtIfNotPresent_BSTriShape
 

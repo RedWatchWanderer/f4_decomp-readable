@@ -164,14 +164,14 @@ float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* requested)
         prestoreMultActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[86];
         fcombatMultiplier = fCombatActionPointsRegenRateMult_uValue_str;
     } else if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[60]) {
-        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) frestoreRate = fEssentialNonCombatFatigueRate_uValue_str;
+        if (Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr) frestoreRate = fEssentialNonCombatFatigueRate_uValue_str;
         else {
             prestoreActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[89];
             prestoreMultActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[90];
             pfullActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[59];
         }
     } else if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[58]) {
-        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) frestoreRate = fEssentialNonCombatRadsRate_uValue_str;
+        if (Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr) frestoreRate = fEssentialNonCombatRadsRate_uValue_str;
         else {
             prestoreActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[87];
             prestoreMultActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[88];
@@ -212,8 +212,7 @@ typedef void (*Callback)(__int64, int, __int64, float);
 
 void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
 {
-    float f;
-    f = x;
+    float f = x;
     if (!(f <= (float)0)) {
         if (((VObject*)obj)->GetModifier(2, obj2) < (float)0) goto done;
     }
@@ -221,7 +220,6 @@ void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
     f = -(float)fabsf(f);
     done:
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, 2, obj2, f);
-    return;
 }
 
 // @f4 0x140df7140  game/ai/Actor_ActorValueOwner.cpp:433

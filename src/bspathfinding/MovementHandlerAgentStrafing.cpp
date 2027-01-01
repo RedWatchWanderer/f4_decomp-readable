@@ -70,7 +70,7 @@ void* MovementHandlerAgentStrafing_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentStrafing & 1) == 0)
     {
-        S4_MovementHandlerAgentStrafing = S4_MovementHandlerAgentStrafing | 1;
+        S4_MovementHandlerAgentStrafing |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStrafing, "Strafing Controller");
         atexit_atonexit(atexit_MovementHandlerAgentStrafing_QClassAgentType_typeString);
     }

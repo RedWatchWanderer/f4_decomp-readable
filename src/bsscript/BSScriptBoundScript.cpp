@@ -2819,7 +2819,6 @@ void BSTHashMapBase_GetAt_BoundScript(uint64_t self, ConstIterator* aWhere, uint
         return;
     }
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
-    return;
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BoundScript
 
@@ -2847,7 +2846,6 @@ void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWh
         return;
     }
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue
 
@@ -3001,14 +2999,11 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,layout::BSTBTreePolicy_EntryAccum* arAccum)
 
 {
-  int64_t value1;
-
-  value1 = self + (uint64_t)auiIndex * 8;
+  int64_t value1 = self + (uint64_t)auiIndex * 8;
   if (value1 != 0) {
     BSFixedString_ctor_2((uint64_t)(value1),(uint64_t)(arAccum));
   }
   *(uint64_t *)(self + 0x30 + (uint64_t)(auiIndex + 1) * 8) = reinterpret_cast<uint64_t>(arAccum->pNode);
-  return;
 }
 
 // @f4 0x142701960  bscore/bstbtree.h:883

@@ -1894,11 +1894,10 @@ int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint
                       uint64_t auiToAcquireIfCached)
 
 {
-  char bSTBTreeFile;
   int64_t alStack_18 [2];
 
   alStack_18[0] = 0;
-  bSTBTreeFile = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile((uint64_t)(self),(uint64_t)(alStack_18),(uint64_t)(auiPageIndex),(uint64_t)(aruiDirtyIndex),(uint64_t)(aruiCached),(uint64_t)(auiToAcquireIfCached)));
+  char bSTBTreeFile = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile((uint64_t)(self),(uint64_t)(alStack_18),(uint64_t)(auiPageIndex),(uint64_t)(aruiDirtyIndex),(uint64_t)(aruiCached),(uint64_t)(auiToAcquireIfCached)));
   if (bSTBTreeFile != '\0') {
     return ((alStack_18[0] - *(int64_t *)(self + 0x18)) / 0x18) * 0x10000 +
            *(int64_t *)(self + 0x30);

@@ -1798,7 +1798,7 @@ void PlayerCharacter::ClearLastOneHandItems()
                     }
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value10 = cur;
         }
@@ -3144,7 +3144,7 @@ unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(PlayerEvalua
 	if ((unsigned char)target)
 	{
 	unsigned int u302 = apCombatGroup->MemberArray_iSize;
-	apThis->uiTotalCombatantCount = apThis->uiTotalCombatantCount + u302;
+	apThis->uiTotalCombatantCount += u302;
 	return apCombatGroup->uiSearchCount <= 0;
 	}
 	return 0;

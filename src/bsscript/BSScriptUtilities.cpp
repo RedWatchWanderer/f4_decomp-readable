@@ -554,7 +554,7 @@ uint64_t * BSScript_Internal_ReadableStringTable_StringEntry_GetString(StringEnt
   uint64_t value2;
   uint8_t auStackX_8 [8];
 
-  if (((char *)self->pOriginalData != (char *)0x0) && (*(char *)self->pOriginalData != '\0')) {
+  if (((char *)self->pOriginalData != nullptr) && (*(char *)self->pOriginalData != '\0')) {
     length = (int)(BSFixedString_QLength((uint64_t)(&self->ConvertedString)));
     if (length == 0) {
       value2 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)(self->pOriginalData));
@@ -590,7 +590,7 @@ void StringEntry::SetStringData(void* pData)
     pOriginalData = pData;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -1933,14 +1933,14 @@ uint64_t BSTScatterTableBase_dtor_ObjectTypeInfo(uint64_t);
 void BSScript_Internal_WritableTypeTable_dtor(uint64_t self)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value101 - 0x8);
         ScrapHeap_Deallocate(value301, value101 - 0x8);
         *reinterpret_cast<uint64_t*>(self) = 0;
     }
     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value501 == 0)) {
+    if (value501 != 0) {
         BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501 - 0x8);
         ScrapHeap_Deallocate(value681, value501 - 0x8);
@@ -2668,7 +2668,6 @@ void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint64_t 
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t localState2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aSaveLoadInterface);
     const uint64_t callResult1 = reinterpret_cast<IVMSaveLoadInterface*>(aSaveLoadInterface)->GetWritableStringTable();
     const uint64_t callResult2 = BSScript_Internal_WritableTypeTable_GetStructMap(self);
@@ -2684,7 +2683,7 @@ void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint64_t 
     BSScript_Internal_WritableStringTable_AddToStringTable(callResult1, (reinterpret_cast<uint64_t>(&value6->sName)));
     layout::BSScript_StructTypeInfo* value8 = apType->pPtr;
     localState1.value1 = reinterpret_cast<uint64_t>(value8);
-    localState2 = callResult1;
+    uint64_t localState2 = callResult1;
     localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
     BSTScatterTableBase_ForEachImpl_lambda_eda8ee28((reinterpret_cast<uint64_t>(value8) + 0x40), reinterpret_cast<uintptr_t>(&localState1));
 }
@@ -2699,14 +2698,14 @@ uint64_t BSTScatterTableBase_dtor_ObjectTypeInfo(uint64_t);
 void BSScript_Internal_WritableTypeTable_Clear(uint64_t self)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value101 - 0x8);
         ScrapHeap_Deallocate(value301, value101 - 0x8);
         *reinterpret_cast<uint64_t*>(self) = 0;
     }
     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value501 == 0)) {
+    if (value501 != 0) {
         BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501 - 0x8);
         ScrapHeap_Deallocate(value681, value501 - 0x8);
@@ -4164,19 +4163,15 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BSScriptUtilities_lambda_c03fb01d_operator_call(uint64_t *self,uint8_t *arsError)
 {
-    char *v1;
     struct { char *v; } w_v2;
-    char *v3;
-    char *v4;
     char serror [1024];
 
-    v1 = ((char *)(((BSFixedString *)(self[3]))->QString()));
+    char *v1 = ((char *)(((BSFixedString *)(self[3]))->QString()));
     w_v2.v = ((char *)(((BSFixedString *)(self[2]))->QString()));
-    v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
-    v4 = "script";
+    char *v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
+    char *v4 = "script";
     BSsprintf(serror, 0x400, (char const *)("Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped."), v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
     BSFixedString_operator_shl(arsError,serror);
-    return;
 }
 }   // namespace ns_BSScriptUtilities_lambda_c03fb01d_operator_call
 
@@ -4253,19 +4248,15 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BSScriptUtilities_lambda_35d81f77_operator_call(uint64_t *self,uint8_t *arsError)
 {
-    char *v1;
     struct { char *v; } w_v2;
-    char *v3;
-    char *v4;
     char serror [1024];
 
-    v1 = ((char *)(((BSFixedString *)(self[3]))->QString()));
+    char *v1 = ((char *)(((BSFixedString *)(self[3]))->QString()));
     w_v2.v = ((char *)(((BSFixedString *)(self[2]))->QString()));
-    v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
-    v4 = "script";
+    char *v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
+    char *v4 = "script";
     BSsprintf(serror, 0x400, (char const *)("Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped."), v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
     BSFixedString_operator_shl(arsError,serror);
-    return;
 }
 }   // namespace ns_BSScriptUtilities_lambda_35d81f77_operator_call
 
@@ -4382,7 +4373,7 @@ int BSScriptUtilities_lambda_d2d5ece5_operator_call(lambda_d2d5ece5* self,uint8_
 
     *(bool *)self->bsuccess = auiIndex >= *(uint32_t *)self->auiOffset;
     if (*(char *)self->bsuccess == '\0') goto LocalLAB;
-    auiIndex = auiIndex - *(int *)self->auiOffset;
+    auiIndex -= *(int *)self->auiOffset;
     if (auiIndex < self->orderedNamesA->iSize) {
         v1 = reinterpret_cast<int64_t>(self->orderedNamesA->pBuffer);
         v2 = ((uint8_t *)&(BSFixedString::QEmptyString()));

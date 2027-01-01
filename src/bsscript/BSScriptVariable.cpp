@@ -387,7 +387,7 @@ uint64_t BSScript_Variable_AsArrayReference(uint64_t self)
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self);
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) - 0xb) <= 6)) {
         if (!(value1 < 0x12)) {
-            if (!((static_cast<uint8_t>(value1) & 1) != 0)) {
+            if ((static_cast<uint8_t>(value1) & 1) == 0) {
                 return reinterpret_cast<uintptr_t>(pInvalidArrayValueC);
             }
             return self + 0x8;
@@ -3171,7 +3171,7 @@ void init_BSScript_sInvalidStringValueC()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

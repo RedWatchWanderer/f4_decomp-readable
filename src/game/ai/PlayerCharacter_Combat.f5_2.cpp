@@ -1287,7 +1287,6 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
 
 // @f4 0x140f00900  game/ai/PlayerCharacter_Combat.cpp:1532
 namespace ns_PlayerMagnetismUtil_ActorTargetFinder_ctor {
-
 // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -1401,7 +1400,7 @@ ActorTargetFinder::ActorTargetFinder() : fBestTargetScore(FLT_MAX)
         AimingDirUp = NiPoint3_ZERO;
         fAimingPosProjUp = 0.0f;
     }
-    bIsValid = !(NiPoint3_ZERO == AimingDir);
+    bIsValid = NiPoint3_ZERO != AimingDir;
 }
 }
 }   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_ctor

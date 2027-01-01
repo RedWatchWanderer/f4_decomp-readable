@@ -5418,10 +5418,9 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg
     };
     LocalHelperState1 localState1;
     uint32_t localState2;
-    uint32_t localState3;
     const uint32_t value1 = hPlayer;
     const uint64_t value2 = reinterpret_cast<uint64_t>(arg2->pObject);
-    localState3 = value1;
+    uint32_t localState3 = value1;
     InventoryInterface_Handle_ctor_TESBoundObject(reinterpret_cast<uintptr_t>(&localState2), reinterpret_cast<uintptr_t>(&localState3), value2);
     const uint64_t value5 = pPlayer;
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x14);

@@ -597,7 +597,6 @@ void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
 void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop(void)
 {
     BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop
 
@@ -714,7 +713,6 @@ void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
 void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push(void)
 {
     BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push
 
