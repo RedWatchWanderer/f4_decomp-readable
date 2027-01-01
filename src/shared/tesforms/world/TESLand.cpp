@@ -1351,7 +1351,7 @@ void TESObjectLAND::AddTexturePercent(uint8_t acBlock, uint16_t asVertIndex, TES
         if (!(0.0f <= scale)) {
             scale = 0.0f;
         }
-        for (uint16_t itex = 0; itex < 0xc; itex = itex + 1) {
+        for (uint16_t itex = 0; itex < 0xc; ++itex) {
             float value = GetTexturePercent(acBlock, asVertIndex, itex);
             if (itex == itexindex) {
                 value = value + afPercent;

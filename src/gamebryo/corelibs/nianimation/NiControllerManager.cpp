@@ -3198,7 +3198,7 @@ extern "C" void NiControllerManager_PostLinkObject(NiControllerManager* self)
 {
     NiObject_PostLinkObject(self);
     void* pkRoot = self->m_pkTarget;
-    for (uint32_t ui = 0; ui < self->m_kSequenceArray_m_usSize; ui = ui + 1) {
+    for (uint32_t ui = 0; ui < self->m_kSequenceArray_m_usSize; ++ui) {
         void* pkSequence = self->m_kSequenceArray_m_pBase[ui];
         if (pkSequence != nullptr) {
             NiControllerSequence_StoreTargets(pkSequence, pkRoot);

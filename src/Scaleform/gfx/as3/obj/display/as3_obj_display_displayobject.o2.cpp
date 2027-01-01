@@ -296,7 +296,7 @@ void Scaleform_ArrayDH_dtor_DisplayObjectBase(Scaleform_ArrayDH* apArg1)
     unsigned __int64 value = apArg1->Data_Size;
     void* value3 = (uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    for (unsigned __int64 cur2 = value; (cur2) != 0; cur2 = cur2 - 1)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
@@ -438,7 +438,7 @@ void Scaleform_ArrayDataBase_dtor_DisplayObjectBase(Scaleform_ArrayDataBase* apA
     unsigned __int64 value = apArg1->Size;
     void* value3 = (uint8_t*)apArg1->Data + (apArg1->Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    for (unsigned __int64 cur2 = value; (cur2) != 0; cur2 = cur2 - 1)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {

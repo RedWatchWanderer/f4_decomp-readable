@@ -2152,7 +2152,7 @@ ComplexMesh::~ComplexMesh()
     unsigned __int64 value4 = this->GradientImages_Data_Size;
     void* value6 = (uint8_t*)this->GradientImages_Data_Data + (this->GradientImages_Data_Size - 1) * 8;
     Object4* cur = (Object4*)value6;
-    for (unsigned __int64 cur2 = value4; (cur2) != 0; cur2 = cur2 - 1)
+    for (unsigned __int64 cur2 = value4; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {

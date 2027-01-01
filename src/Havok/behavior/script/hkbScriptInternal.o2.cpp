@@ -24802,7 +24802,7 @@ void hkbInternal_hks_Visitor_visit_children_ResumeStack(int64_t *self,int64_t *o
 {
   int64_t value2;
 
-  for (int index = 0; index < (int)obj[1]; index = index + 1) {
+  for (int index = 0; index < (int)obj[1]; ++index) {
     value2 = (int64_t)index * 0x20 + *obj;
     ((Callback2V)(*(uint64_t *)(*self + 0x1a8)))((uint64_t)(self), (uint64_t)(value2));
     ((Callback2V)(*(uint64_t *)(*self + 0x2e0)))((uint64_t)(self), (uint64_t)(value2));

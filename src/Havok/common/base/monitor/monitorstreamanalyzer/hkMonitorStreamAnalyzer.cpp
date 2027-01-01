@@ -2122,7 +2122,7 @@ bool needsRebase(int64_t *a1,double a2,double *a3)
     char v2;
     double v5;
 
-    for (int index = 0; index < (int)a1[1]; index = index + 1) {
+    for (int index = 0; index < (int)a1[1]; ++index) {
         if (*(short *)(item_at(a1,index) + 0x90) != 2) {
             v1 = *(double *)(item_at(a1,index) + 0x70);
             if (!(v1 >= a2) && (a2 < *a3 - v1)) {

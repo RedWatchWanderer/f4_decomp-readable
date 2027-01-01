@@ -95,10 +95,10 @@ void Movement_TypeData_Read(layout::Movement_TypeData* self,int64_t *arStream)
   value1 = reinterpret_cast<int64_t>(&self->DefaultData);
 
 
-  for (int64_t value2 = 7; value2 != 0; value2 = value2 + -1) {
+  for (int64_t value2 = 7; value2 != 0; --value2) {
 
 
-    for (int64_t value3 = 4; value3 != 0; value3 = value3 + -1) {
+    for (int64_t value3 = 4; value3 != 0; --value3) {
 
       reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(value1));
 

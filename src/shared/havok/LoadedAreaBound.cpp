@@ -215,7 +215,7 @@ void LoadedAreaBound_Clear(int64_t self)
 
 {
   *(uint64_t *)&((fields::LoadedAreaBound *)self)->pCurrentCell = 0;
-  for (uint32_t i = 0; i < 6; i = i + 1) {
+  for (uint32_t i = 0; i < 6; ++i) {
     LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(i));
   }
   LoadedAreaBound_MaxExtent = NiPoint3_ZERO;

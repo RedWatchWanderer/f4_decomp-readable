@@ -21038,7 +21038,7 @@ void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
   int64_t value1;
   int64_t value2;
 
-  for (int64_t index = 0; index < 0x80; index = index + 1) {
+  for (int64_t index = 0; index < 0x80; ++index) {
     value2 = *(int64_t *)(self + index * 8);
     while (value2 != 0) {
       value1 = *(int64_t *)(value2 + 0x400);

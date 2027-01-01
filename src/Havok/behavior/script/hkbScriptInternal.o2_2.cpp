@@ -1909,7 +1909,7 @@ int hkbInternal_hks_io_lines_file(lua_State* s)
     *top = *base;
     s->top = top + 1;
     hkbInternal_HksObject* end = s->base + 1;
-    for (hkbInternal_HksObject* o = top + 1; o < end; o = o + 1)
+    for (hkbInternal_HksObject* o = top + 1; o < end; ++o)
     {
         o->t = 0;
     }

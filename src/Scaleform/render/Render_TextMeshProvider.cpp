@@ -3640,7 +3640,7 @@ void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
   if (latestFence != 0) {
     *(short *)(latestFence + 8) = *(short *)(latestFence + 8) + 1;
   }
-  for (uint64_t index = 0; index < *(uint64_t *)(self + 0x30); index = index + 1) {
+  for (uint64_t index = 0; index < *(uint64_t *)(self + 0x30); ++index) {
     Scaleform_Render_GlyphQueue_UnpinSlot((uint64_t)(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18)), (uint64_t)(latestFence));
   }
   if (latestFence != 0) {

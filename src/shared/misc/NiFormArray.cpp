@@ -333,7 +333,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
         if (apArg1 != 0)
         {
             uiMaxSize->m_pBase = (NiMalloc_uint64(((unsigned __int64)(unsigned int)apArg1) << 3, apArg1));
-            for (int cur2 = 0; ((unsigned int)(cur2)) < uiMaxSize->m_uiSize; cur2 = cur2 + 1)
+            for (int cur2 = 0; ((unsigned int)(cur2)) < uiMaxSize->m_uiSize; ++cur2)
             {
                 (*(void**)((uint8_t*)uiMaxSize->m_pBase + (((unsigned __int64)(unsigned int)cur2) * 8))) = (*(void**)((uint8_t*)pSaveBase + (((unsigned __int64)(unsigned int)cur2) * 8)));
             }

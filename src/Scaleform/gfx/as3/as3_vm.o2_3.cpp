@@ -9169,7 +9169,7 @@ void Scaleform_GFx_AS3_NamespaceSet_ForEachChild_GC(int64_t self,uint64_t prcc,C
   uint64_t value1;
 
   value1 = *(uint64_t *)(self + 0x30);
-  for (uint64_t index = 0; index < value1; index = index + 1) {
+  for (uint64_t index = 0; index < value1; ++index) {
     if (*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) != 0) {
       (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x28) + index * 8));
     }

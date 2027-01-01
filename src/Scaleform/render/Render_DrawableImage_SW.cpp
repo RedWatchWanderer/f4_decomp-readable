@@ -1506,7 +1506,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
         {
             mappedSwizzler.Swizzler->CacheScanline(&mappedSwizzler, cur);
             int value7 = apArg1->SourceRect_x1;
-            for (cur2 = value7; (cur2) < apArg1->SourceRect_x2; cur2 = cur2 + 1)
+            for (cur2 = value7; (cur2) < apArg1->SourceRect_x2; ++cur2)
             {
                 mappedSwizzler.Swizzler->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
                 apArg1->Provider->WriteNextPixel(tmp2);

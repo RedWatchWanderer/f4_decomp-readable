@@ -147,7 +147,7 @@ void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t se
   int wheelStates_m_size;
 
   wheelStates_m_size = ((fields::hknpVehicleLinearCastWheelCollide *)self)->m_wheelStates_m_size;
-  for (uint8_t index = 0; (int)(uint32_t)index < wheelStates_m_size; index = index + 1) {
+  for (uint8_t index = 0; (int)(uint32_t)index < wheelStates_m_size; ++index) {
     hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(self), (uint64_t)(vehicle), (uint64_t)(index));
   }
   return;

@@ -507,7 +507,7 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometryVerts(int64_t argument1,uin
   hkOArchive_write8u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint8_t)(0xd3));
   hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)(argument3));
   hkOArchive_write32u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)((int)argument4[1]));
-  for (int index = 0; index < (int)argument4[1]; index = index + 1) {
+  for (int index = 0; index < (int)argument4[1]; ++index) {
     hkDisplaySerializeOStream_writeQuadVector4((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)index * 0x10 + *argument4));
   }
   hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument5));

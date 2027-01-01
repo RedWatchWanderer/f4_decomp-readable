@@ -16715,7 +16715,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3normalize(XMLList* self,uint64_t 
 
   Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr((uint64_t)(result), (uint64_t)(self));
   value1 = self->List.Data.Size;
-  for (uint64_t index = 0; index < value1; index = index + 1) {
+  for (uint64_t index = 0; index < value1; ++index) {
     ((Callback0V)(*(uint64_t *)(**(int64_t **)(reinterpret_cast<int64_t>(self->List.Data.Data) + index * 8) + 0x170)))();
   }
   return;

@@ -6227,7 +6227,7 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_ForEachChild_GC(GlobalObject
 
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
   value1 = self->CTraits.Data.Size;
-  for (uint64_t index = 0; index < value1; index = index + 1) {
+  for (uint64_t index = 0; index < value1; ++index) {
     if (*(int64_t *)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8) != 0) {
       (*op)((uint64_t)(prcc), (uint64_t)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8));
     }
@@ -6563,13 +6563,13 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ForEachChild_GC(int64_t self,uint
   }
   value1 = *(uint64_t *)(self + 0x60);
   index = 0;
-  for (index2 = 0; index2 < value1; index2 = index2 + 1) {
+  for (index2 = 0; index2 < value1; ++index2) {
     if (*(int64_t *)(*(int64_t *)(self + 0x58) + index2 * 8) != 0) {
       (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x58) + index2 * 8));
     }
   }
   value1 = *(uint64_t *)(self + 0x78);
-  for (index2 = 0; index2 < value1; index2 = index2 + 1) {
+  for (index2 = 0; index2 < value1; ++index2) {
     if (*(int64_t *)(*(int64_t *)(self + 0x70) + index2 * 8) != 0) {
       (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x70) + index2 * 8));
     }
@@ -6604,7 +6604,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_ForEachChild_GC(int64_t self,uint64_
     (*op)((uint64_t)(prcc), (uint64_t)(self + 0x50));
   }
   value1 = *(uint64_t *)(self + 0x60);
-  for (uint64_t index = 0; index < value1; index = index + 1) {
+  for (uint64_t index = 0; index < value1; ++index) {
     if (*(int64_t *)(*(int64_t *)(self + 0x58) + index * 8) != 0) {
       (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x58) + index * 8));
     }
@@ -10049,7 +10049,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_GetDescendants(int64_t self,uint64_t
   int64_t *value2;
 
   value1 = *(uint64_t *)(self + 0x60);
-  for (uint64_t index = 0; index < value1; index = index + 1) {
+  for (uint64_t index = 0; index < value1; ++index) {
     value2 = *(int64_t **)(*(int64_t *)(self + 0x58) + index * 8);
     ((Scaleform::GFx::AS3::Instances::fl::XML *)value2)->GetDescendants(*(Scaleform::GFx::AS3::Instances::fl::XMLList *)list, *(const Scaleform::GFx::AS3::Multiname *)prop_name);
   }

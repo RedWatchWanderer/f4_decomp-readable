@@ -20,7 +20,7 @@ int64_t hkbGeneratorSyncInfo_ctor(int64_t self)
   *(uint64_t *)(self + 0x80) = 0;
   hkbGeneratorSyncInfo_ActiveInterval_ctor((uint64_t)(self + 0x90));
   *(uint32_t *)&((fields::hkbGeneratorSyncInfo *)self)->m_nativePlaybackSpeed = 0x3f800000;
-  for (int64_t index = 0; index < 0x10; index = index + 1) {
+  for (int64_t index = 0; index < 0x10; ++index) {
     *(uint32_t *)(self + index * 8) = 0xffffffff;
     *(uint32_t *)(self + 4 + index * 8) = 0;
   }

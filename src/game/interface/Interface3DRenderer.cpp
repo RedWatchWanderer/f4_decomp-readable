@@ -3159,7 +3159,7 @@ void BSShaderProperty_ClearRenderPasses(void*);
 
 void Renderer::DisableDisplays()
 {
-    for (unsigned int i = 0; i < spDisplayGeometryA_iSize; i = i + 1)
+    for (unsigned int i = 0; i < spDisplayGeometryA_iSize; ++i)
     {
         Object2* sub = (Object2*)((void**)spDisplayGeometryA_pBuffer)[i];
         void* psp = sub->m138;
