@@ -17382,7 +17382,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x6u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17391,7 +17391,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6u, handle);
             }
         }
@@ -17418,7 +17418,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x7fu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x7fu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17427,7 +17427,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x7fu, handle);
             }
         }
@@ -17454,7 +17454,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xfu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xfu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17463,7 +17463,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xfu, handle);
             }
         }
@@ -17490,7 +17490,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x4u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x4u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17499,7 +17499,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x4u, handle);
             }
         }
@@ -17526,7 +17526,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x80u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x80u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17535,7 +17535,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x80u, handle);
             }
         }
@@ -17562,7 +17562,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5fu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5fu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17571,7 +17571,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x5fu, handle);
             }
         }
@@ -17598,7 +17598,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x9u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x9u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17607,7 +17607,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x9u, handle);
             }
         }
@@ -17691,7 +17691,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x15u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x15u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17700,7 +17700,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x15u, handle);
             }
         }
@@ -17727,7 +17727,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x19u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x19u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17736,7 +17736,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x19u, handle);
             }
         }
@@ -17763,7 +17763,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x53u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x53u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17772,7 +17772,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x53u, handle);
             }
         }
@@ -17799,7 +17799,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xeu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xeu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17808,7 +17808,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xeu, handle);
             }
         }
@@ -18045,7 +18045,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x11u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x11u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -18054,7 +18054,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x11u, handle);
             }
         }

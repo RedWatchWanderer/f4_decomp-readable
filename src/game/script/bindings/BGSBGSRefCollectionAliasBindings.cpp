@@ -974,7 +974,7 @@ void* BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(const void* 
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa5u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xa5u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -983,7 +983,7 @@ void* BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(const void* 
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xa5u, handle);
             }
         }
