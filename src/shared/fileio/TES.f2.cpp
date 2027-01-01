@@ -266,7 +266,7 @@ public:
     char padE0[0x130 - 0xe0];
     LoadedAreaBound* spLoadedAreaBound; // 0x130 NiPointer<LoadedAreaBound>
 };
-extern TES* tes_2;
+extern TES* tes;
 
  // Is a cell inside a square of cells.
 static inline bool SquareContains(int aiMinX, int aiMinY, int aiSize, int aiX, int aiY)
@@ -406,10 +406,10 @@ void TES::HandleQueuedLoadedAreaShift()
     }
     // Q14: is the cell part of the current or the queued loaded area; the game has this test inline in the loop below
     auto IsCellInLoadedArea = [](TESObjectCELL* apCell) -> bool {
-        TES* pTES = tes_2;
+        TES* pTES = tes;
         if (pTES->pInteriorCell)
             return apCell == pTES->pInteriorCell;
-        TESWorldSpace* pWorldSpace = tes_2->pWorldSpace;
+        TESWorldSpace* pWorldSpace = tes->pWorldSpace;
         if (pWorldSpace == apCell->GetWorldSpace()) {
              int iX, iY;
             apCell->GetDataXandY(iX, iY);
@@ -813,7 +813,8 @@ extern float BSFadeNode_pfFadeOutMultiplierA_4;
 extern float BSFadeNode_pfFadeOutMultiplierA_5;
 extern float BSFadeNode_pfFadeOutMultiplierA_8;
 extern float BSFadeNode_pfFadeOutMultiplierA_10;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 
@@ -838,7 +839,7 @@ public:
 // src: PC_PDB_2019 0x1400fecc0
 void TES::InitFadeOutMultipliers()
 {
-    FadeOutMultiplierHolder* holder = (FadeOutMultiplierHolder*)pPlayer_2;
+    FadeOutMultiplierHolder* holder = (FadeOutMultiplierHolder*)pPlayer;
     float fmult = fLODFadeOutMultActors_uValue_str;
     float distant = fLODFadeOutMultItems_uValue_str;
     BSFadeNode_pfFadeOutMultiplierA_2 = distant;
@@ -1012,7 +1013,7 @@ public:
 };
 
 // The TES singleton.
-extern TES* tes_2;
+extern TES* tes;
 // Width of one exterior cell in world units.
 extern float CELL_WIDTH_FLOAT;
 
@@ -1071,7 +1072,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
                                                                  float afHalfWidth) const
 {
     BSContainer::ForEachResult eres;
-    TESObjectCELL* pInterior = tes_2->pInteriorCell;
+    TESObjectCELL* pInterior = tes->pInteriorCell;
     if (pInterior) {
         eres = arFunc(pInterior);
     } else {
@@ -1238,7 +1239,7 @@ public:
 };
 
 // The TES singleton.
-extern TES* tes_2;
+extern TES* tes;
 // Width of one exterior cell in world units.
 extern float CELL_WIDTH_FLOAT;
 
@@ -1297,7 +1298,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
                                                                  float afHalfWidth) const
 {
     BSContainer::ForEachResult eres;
-    TESObjectCELL* pInterior = tes_2->pInteriorCell;
+    TESObjectCELL* pInterior = tes->pInteriorCell;
     if (pInterior) {
         eres = arFunc(pInterior);
     } else {
@@ -1464,7 +1465,7 @@ public:
 };
 
 // The TES singleton.
-extern TES* tes_2;
+extern TES* tes;
 // Width of one exterior cell in world units.
 extern float CELL_WIDTH_FLOAT;
 
@@ -1523,7 +1524,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
                                                                  float afHalfWidth) const
 {
     BSContainer::ForEachResult eres;
-    TESObjectCELL* pInterior = tes_2->pInteriorCell;
+    TESObjectCELL* pInterior = tes->pInteriorCell;
     if (pInterior) {
         eres = arFunc(pInterior);
     } else {
@@ -1690,7 +1691,7 @@ public:
 };
 
 // The TES singleton.
-extern TES* tes_2;
+extern TES* tes;
 // Width of one exterior cell in world units.
 extern float CELL_WIDTH_FLOAT;
 
@@ -1749,7 +1750,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
                                                                  float afHalfWidth) const
 {
     BSContainer::ForEachResult eres;
-    TESObjectCELL* pInterior = tes_2->pInteriorCell;
+    TESObjectCELL* pInterior = tes->pInteriorCell;
     if (pInterior) {
         eres = arFunc(pInterior);
     } else {
@@ -1916,7 +1917,7 @@ public:
 };
 
 // The TES singleton.
-extern TES* tes_2;
+extern TES* tes;
 // Width of one exterior cell in world units.
 extern float CELL_WIDTH_FLOAT;
 
@@ -1975,7 +1976,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
                                                                  float afHalfWidth) const
 {
     BSContainer::ForEachResult eres;
-    TESObjectCELL* pInterior = tes_2->pInteriorCell;
+    TESObjectCELL* pInterior = tes->pInteriorCell;
     if (pInterior) {
         eres = arFunc(pInterior);
     } else {
@@ -2142,7 +2143,7 @@ public:
 };
 
 // The TES singleton.
-extern TES* tes_2;
+extern TES* tes;
 // Width of one exterior cell in world units.
 extern float CELL_WIDTH_FLOAT;
 
@@ -2201,7 +2202,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
                                                                  float afHalfWidth) const
 {
     BSContainer::ForEachResult eres;
-    TESObjectCELL* pInterior = tes_2->pInteriorCell;
+    TESObjectCELL* pInterior = tes->pInteriorCell;
     if (pInterior) {
         eres = arFunc(pInterior);
     } else {

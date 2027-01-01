@@ -2634,11 +2634,21 @@ void TESObjectREFR::SetEncounterZone()
 
 // @f4 0x14047f570  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:4129
 namespace ns_TESObjectREFR_GetCalcLevel_bool {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 class BGSEncounterZone;
 class TESWorldSpace;
 
 extern BGSEncounterZone* BGSEncounterZone_pNoZone;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern unsigned short ileveladjust;
 extern int iCalcLevelAdjustUp_uValue_str;
 extern unsigned short iCalcLevelAdjustDown_uValue_str;
@@ -2678,13 +2688,6 @@ public:
     unsigned short GetCalcLevel(bool abAllowShift) const;
 };
 
-static inline int FloorToInt(float f)
-{
-    float fInt = (float)(int)f;
-    if (!(f - fInt >= 0.0f))
-        fInt -= 1.0f;
-    return (int)fInt;
-}
 
 // src: PC_PDB_2019 0x14047f570
 unsigned short TESObjectREFR::GetCalcLevel(bool abAllowShift) const
@@ -2702,9 +2705,9 @@ unsigned short TESObjectREFR::GetCalcLevel(bool abAllowShift) const
     {
         TESWorldSpace* pWorld = TESObjectREFR_GetWorldSpace(const_cast<TESObjectREFR*>(this));
         if (pWorld && pWorld->pLvlDataCellA)
-            usLevel = (unsigned short)pWorld->GetDefaultLevelForCell(FloorToInt(data_Location_x) >> 12, FloorToInt(data_Location_y) >> 12);
+            usLevel = (unsigned short)pWorld->GetDefaultLevelForCell(WorldToCellCoord(data_Location_x), WorldToCellCoord(data_Location_y));
         else
-            usLevel = pPlayer_2->GetLevel();
+            usLevel = pPlayer->GetLevel();
     }
 
     if (abAllowShift)
@@ -3895,8 +3898,9 @@ struct NiRefObject
 };
 
 
-extern void* pBoundMarker;
-extern void* pRoomMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
+extern TESObjectSTAT* pRoomMarker;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* ExtraDataList_GetMultiBound(void*);
 void* ExtraDataList_SetMultiBound(void*, void*);
@@ -4196,8 +4200,9 @@ void TESObjectREFR::TESObjectREFR_GetMultiBoundRef()
 
 // @f4 0x140480b20  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2526
 namespace ns_TESObjectREFR_SetMultiBoundRef {
-extern void* pBoundMarker;
-extern void* pRoomMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
+extern TESObjectSTAT* pRoomMarker;
 
 void ExtraDataList_SetMultiBoundRef(void* arg);
 
@@ -6317,7 +6322,8 @@ struct NiRefObject
     int m_uiRefCount;
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void TESObjectREFR_GetMarkerUser(void*, void*, int, unsigned char);
 void TaskQueueInterface_QueueStopInteractingQuick(void*, void*, unsigned char, int);
@@ -8173,19 +8179,9 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_TESObjectREFR_bool(BSTScatterTable
 namespace ns_BSTScatterTableScrapAllocator_ctor_uint_bool {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_uint_bool(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint_bool
@@ -8194,19 +8190,9 @@ void* BSTScatterTableScrapAllocator_ctor_uint_bool(BSTScatterTableScrapAllocator
 namespace ns_BSTScatterTableScrapAllocator_ctor_TESObjectREFR_bool {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_TESObjectREFR_bool(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_TESObjectREFR_bool

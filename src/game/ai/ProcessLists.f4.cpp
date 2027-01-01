@@ -749,7 +749,7 @@ public:
 };
 
 extern BSSpinLock TempChangeListLock;          // TempChangeListLock
-extern PlayerCharacter* pPlayer_2;    // the player
+extern PlayerCharacter* pPlayer;    // the player
 
 class ProcessLists;
 typedef BSTObjectArena<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> RefHandleArena;
@@ -818,7 +818,7 @@ void ProcessLists::ChangeProcessLevelTempList()
 {
     BSAutoLock<BSSpinLock> kLock(TempChangeListLock);
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x70), false, 0, 0);
-    if (!pPlayer_2->IsSleepingorResting())
+    if (!pPlayer->IsSleepingorResting())
     {
         RefHandleArena refsToDeferDeleteA;
         lambda_af77669a1150b59012f88097e8934466 kTest = { this, &refsToDeferDeleteA };
@@ -975,7 +975,7 @@ public:
     BSTArray<RefHandle> TempShouldMoveArray;
     void UpdateFollowerTempList();
 };
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern void AIProcess_CreateFollowforEscort(AIProcess *self, Actor *apActor, TESPackage *apEscort);
 extern float TESPackage_GetPackageRadiusActorToRefTarget(TESPackage *self, Actor *apMobileObject, bool);
@@ -1006,7 +1006,7 @@ void ProcessLists::UpdateFollowerTempList() {
             if (ppack->PackData_cPackType == 2) {
                 if (sptarget.m_pObject->AsActor())
                     AIProcess_CreateFollowforEscort(pLeader->pCurrentProcess, pLeader, ppack);
-            } else if (sptarget.m_pObject != pPlayer_2) {
+            } else if (sptarget.m_pObject != pPlayer) {
                 if (Actor *follower = sptarget.m_pObject->AsActor())
                     Actor_AddFollower(pLeader, follower, TESPackage_GetPackageRadiusActorToRefTarget(ppack, follower, false));
             }
@@ -1127,9 +1127,9 @@ public:
     RefrHandle GetRecentActionObject() const;
 };
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern int Main_iSceneIsComplex;
-extern unsigned hPlayer_2;
+extern unsigned hPlayer;
 extern float appTimer_fDelta, fSystemTimeClock, AIProcess_fCurrentGameHour;
 extern unsigned AIProcess_iCurrentGameYear;
 extern int AIProcess_eCurrentGameMonth;
@@ -1220,9 +1220,9 @@ void ProcessLists::UpdateProcessLists() {
     if (fPlayerActionCommentTimer >= 0) fPlayerActionCommentTimer -= appTimer_fDelta;
     if (fPlayerKnockObjectCommentTimer >= 0) fPlayerKnockObjectCommentTimer -= appTimer_fDelta;
     if (!Main_iSceneIsComplex) {
-        RecentReference sprecent(pPlayer_2->GetRecentActionObject());
+        RecentReference sprecent(pPlayer->GetRecentActionObject());
         if (sprecent.ptr)
-            CommentOnPlayerAction(PlayerCharacter_GetRecentAction(pPlayer_2), sprecent.ptr, fPlayerActionCommentTimer, fPlayerKnockObjectCommentTimer);
+            CommentOnPlayerAction(PlayerCharacter_GetRecentAction(pPlayer), sprecent.ptr, fPlayerActionCommentTimer, fPlayerKnockObjectCommentTimer);
     }
     BSDoorHavokController_ReenableDoors();
     const float fSecondspassed = appTimer_fDelta;
@@ -1230,14 +1230,14 @@ void ProcessLists::UpdateProcessLists() {
     if (fSystemTimeClock > 100000.0f) fSystemTimeClock = 0;
     if (_isnan(fSystemTimeClock) || !_finite(fSystemTimeClock)) fSystemTimeClock = 0;
     {
-        WriteGuard guard = pPlayer_2->extraList->LockForWrite();
-        ExtraFollower *followers = pPlayer_2->GetExtraDataList()->GetFollowerExtra();
+        WriteGuard guard = pPlayer->extraList->LockForWrite();
+        ExtraFollower *followers = pPlayer->GetExtraDataList()->GetFollowerExtra();
         if (followers) {
-            ExtraFollower_RemoveNonFollowers(followers, *pPlayer_2);
-            if (!followers->ActorFollowerArray.size) pPlayer_2->extraList->RemoveFollowerExtra();
+            ExtraFollower_RemoveNonFollowers(followers, *pPlayer);
+            if (!followers->ActorFollowerArray.size) pPlayer->extraList->RemoveFollowerExtra();
             else {
                 for (const auto &info : followers->ActorFollowerArray) {
-                    if (info.hActor.value == hPlayer_2) continue;
+                    if (info.hActor.value == hPlayer) continue;
                     NiPointer<Actor> sptarget;
                     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(info.hActor, sptarget);
                     if (sptarget.ptr && sptarget.ptr->pCurrentProcess && Actor_GetCurrentProcessType(sptarget.ptr) != PROCESS_TYPE_HIGH) {
@@ -4222,7 +4222,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // a .data global with no name in the shared map: the invalid handle (hNull, src: PDB 1.10.155)
 extern BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
@@ -4273,7 +4273,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
         if (spactor.getPtr() && !spactor->GetDeleted())
         {
             if ((apNpc && (apNpc == spactor->GetObjectReference() || spactor->QExtra().GetLevCreaOriginalBase() == apNpc)) ||
-                (apFaction && spactor->GetActorBase()->GetFactionRank(apFaction, spactor.getPtr() == pPlayer_2.getPtr()) > -1))
+                (apFaction && spactor->GetActorBase()->GetFactionRank(apFaction, spactor.getPtr() == pPlayer.getPtr()) > -1))
             {
             if (!spactor->IsDead(false) && spactor->nLifeState != 3)
             {
@@ -4284,7 +4284,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
                 unsigned int uiLOSCount = 0;
                 if (!abPlayerCriminal)
                 {
-                    int iDetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2.getPtr(), uiLOSCount);
+                    int iDetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer.getPtr(), uiLOSCount);
                     if (static_cast<float>(iDetection) + fweight > 0.0f)
                     {
                         hresult = hactor;
@@ -4293,7 +4293,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
                 }
                 else
                 {
-                    int iDetectionLevel = spactor->RequestDetectionLevel(pPlayer_2.getPtr(), DETECTION_PRIORITY_NORMAL);
+                    int iDetectionLevel = spactor->RequestDetectionLevel(pPlayer.getPtr(), DETECTION_PRIORITY_NORMAL);
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcrim(apCrime->GetCriminal());
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(apCrime->GetCrimeTarget());
                     PackageNS::CRIME_TYPE eCrimeType = apCrime->GetCrimeType();
@@ -4819,7 +4819,7 @@ public:
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ReferenceHandleManager;
@@ -4835,8 +4835,8 @@ void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
     if (pApActor)
     {
         hApActorHandle = pApActor->GetActorHandle();
-        if (BSPointerHandleSmartPointer<ReferenceHandleManager>(pPlayer_2->GetDialogueItemTarget()) == apActor)
-            pPlayer_2->hDialogueItemTarget.iBits = BSUntypedPointerHandle_21_5_hNull;
+        if (BSPointerHandleSmartPointer<ReferenceHandleManager>(pPlayer->GetDialogueItemTarget()) == apActor)
+            pPlayer->hDialogueItemTarget.iBits = BSUntypedPointerHandle_21_5_hNull;
     }
     hReference.iBits = hApActorHandle.iBits;
     if (hApActorHandle.iBits == BSUntypedPointerHandle_21_5_hNull)
@@ -5742,7 +5742,7 @@ class PlayerCharacter : public Actor {
 public:
   bool IsActorFollowingPlayer(Actor *);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
   unsigned handle;
@@ -5908,7 +5908,7 @@ void ProcessLists::MoveActorsToJailMarker(TESObjectREFR *apDoor,
       if (!actor)
         continue;
       if (actorsmoved.Find(spactor) == ~0u &&
-          pPlayer_2->IsActorFollowingPlayer(actor) && apDoor) {
+          pPlayer->IsActorFollowingPlayer(actor) && apDoor) {
         actor->WaitforPlayerAtJailMarker(apDoor, abSetWaiting);
         Actor *first = spfirst;
         if (!first ||
@@ -6122,7 +6122,7 @@ public:
   void WarpActorAndFollowers(TESObjectREFR *, bool, bool, bool);
   bool MoveToSafePoint(bool);
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 class ProcessLists {
 public:
   char processState[0xa0];
@@ -6149,7 +6149,7 @@ void ProcessLists::MoveActorsToReference(TESObjectREFR *apMarker,
         actor->Methods().StopCombat(actor);
         actor->EvaluatePackage(true, false);
       }
-      if (actor->IsFollowing(pPlayer_2) ||
+      if (actor->IsFollowing(pPlayer) ||
           actor->ShouldEscortPlayerToRef(*apMarker) ||
           actor->GetWaitingForPlayer() > 0) {
         int before = actor->GetCurrentProcessType();
@@ -6322,7 +6322,7 @@ public:
 };
 
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 // src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the one used here)
 class ProcessLists
@@ -6371,10 +6371,10 @@ void ProcessLists::MoveFollowersOnToPlayer()
         if (spactor)
         {
             // A living follower more than 350 units away from the player is warped to the player.
-            if (!spactor->IsDead(false) && pPlayer_2->IsActorFollowingPlayer(spactor)
-                && pPlayer_2->GetDistanceSqFromReference(spactor, false, false, true) > 350.0f * 350.0f)
+            if (!spactor->IsDead(false) && pPlayer->IsActorFollowingPlayer(spactor)
+                && pPlayer->GetDistanceSqFromReference(spactor, false, false, true) > 350.0f * 350.0f)
             {
-                spactor->WarpActorAndFollowers(pPlayer_2, false, false, true);
+                spactor->WarpActorAndFollowers(pPlayer, false, false, true);
             }
         }
     }
@@ -6413,7 +6413,7 @@ class PlayerCharacter
 public:
     bool IsActorFollowingPlayer(Actor* apActor);   // src: PC_PDB_2019 0x140ea2270
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -6507,7 +6507,7 @@ void ProcessLists::UpdateFollowersPackages()
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
         if (spactor)
         {
-            if (pPlayer_2->IsActorFollowingPlayer(spactor))
+            if (pPlayer->IsActorFollowingPlayer(spactor))
                 spactor->EvaluatePackage(false, false);
         }
     }
@@ -6869,7 +6869,7 @@ extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *a
                           bool abThrottle, bool abWarning);
 extern void BSSimpleList_Crime_dtor(BSSimpleList<Crime *> *);
 extern void Crime_dtor(Crime *);
-extern unsigned MemoryManager_Instance_uiinitFence, hPlayer_2;
+extern unsigned MemoryManager_Instance_uiinitFence, hPlayer;
 extern char MemoryManager_Instance_cbuffer[];
 extern const char *sWitnessKilled_uValue_str, *sRemoveCrimeGold_uValue_str;
 
@@ -7083,7 +7083,7 @@ void ProcessLists::UpdateTheCrimeList() {
         }
         if (pcrime->pCrimeFaction && !TESFaction_GetPCAnEnemy(pcrime->pCrimeFaction) &&
             pcrime->pActorsknowofCrime.size > 0 &&
-            pcrime->hCriminal.iBits == hPlayer_2)
+            pcrime->hCriminal.iBits == hPlayer)
           TESFaction_SetPCAnEnemy(pcrime->pCrimeFaction, true, true);
         node = node->m_pkNext;
       } else {
@@ -7276,7 +7276,7 @@ public:
 
 class PlayerCharacter : public Actor {
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class ProcessLists {
 public:
@@ -7306,7 +7306,7 @@ void ProcessLists::RemoveActorInCombatFollowerFleeTargetLists(Actor* apActor)
         }
     }
     if (apActor)
-        pPlayer_2->spExtraList->RemoveFollower(apActor->GetActorHandle());
+        pPlayer->spExtraList->RemoveFollower(apActor->GetActorHandle());
 }
 }   // namespace ns_ProcessLists_RemoveActorInCombatFollowerFleeTargetLists
 
@@ -9844,10 +9844,10 @@ public:
 typedef BSTArray<BSPointerHandle<Actor> > ActorHandleArray;
 
 // src: PC_PDB_2019 (the player character)
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // src: reasoned name (the player character as a reference)
-inline TESObjectREFR* GetPlayerRef() { return pPlayer_2; }
+inline TESObjectREFR* GetPlayerRef() { return pPlayer; }
 
 // src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the ones used here)
 class ProcessLists
@@ -10396,7 +10396,7 @@ public:
   bool IsInCombatWithActor(Actor *) const;
   bool GetShouldAttackActor(Actor *, char);
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern float fHostileActorInteriorDistance_uValue_str, fHostileActorExteriorDistance_uValue_str, fHostileFlyingActorExteriorDistance_uValue_str;
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -10418,14 +10418,14 @@ public:
 // src: PC_PDB_2019 0x140f0e900
 bool ProcessLists::AreHostileActorsNear(
     BSScrapArray<ActorHandle> *apHostileActorArray) {
-  float distance = pPlayer_2->GetInterior() ? fHostileActorInteriorDistance_uValue_str : fHostileActorExteriorDistance_uValue_str;
+  float distance = pPlayer->GetInterior() ? fHostileActorInteriorDistance_uValue_str : fHostileActorExteriorDistance_uValue_str;
   float nearSquared = distance * distance;
   float flyingSquared = fHostileFlyingActorExteriorDistance_uValue_str * fHostileFlyingActorExteriorDistance_uValue_str;
   bool found = false;
   for (ActorHandle hActor : HighActorHandleArray) {
     NiPointer<Actor> spactor;
     ActorManager::GetSmartPointer(hActor, spactor);
-    if (spactor && spactor != pPlayer_2 && !spactor->IsDead(false) &&
+    if (spactor && spactor != pPlayer && !spactor->IsDead(false) &&
         !IsBitSet(spactor->iFormFlags, 11)) {
       if (spactor->pCurrentProcess) {
         BSPointerHandleSmartPointer<Actor> spcommanding(
@@ -10433,13 +10433,13 @@ bool ProcessLists::AreHostileActorsNear(
         if (spcommanding)
           spactor = spcommanding;
       }
-      float fdistSq = pPlayer_2->GetDistanceSqFromReference(spactor, false,
+      float fdistSq = pPlayer->GetDistanceSqFromReference(spactor, false,
                                                                false, true);
       if (!(fdistSq > nearSquared) ||
           (spactor->flyState && spactor->flyState != 5 &&
            !(fdistSq > flyingSquared))) {
-        if (spactor->IsInCombatWithActor(pPlayer_2) ||
-            spactor->GetShouldAttackActor(pPlayer_2, -1)) {
+        if (spactor->IsInCombatWithActor(pPlayer) ||
+            spactor->GetShouldAttackActor(pPlayer, -1)) {
           found = true;
           if (apHostileActorArray)
             apHostileActorArray->Add(hActor);
@@ -10484,7 +10484,7 @@ class Actor : public TESFormBase, public BSHandleRefObject
 public:
     void UnloadPermanentMagic() throw();
 };
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 template <class T> class NiPointer
 {
@@ -10605,8 +10605,8 @@ void ProcessLists::UnloadAllActorPermanentMagic()
         if (spactor.m_pObject)
             spactor.m_pObject->UnloadPermanentMagic();
     }
-    if (pPlayer_2)
-        pPlayer_2->UnloadPermanentMagic();
+    if (pPlayer)
+        pPlayer->UnloadPermanentMagic();
 }
 }   // namespace ns_ProcessLists_UnloadAllActorPermanentMagic
 
@@ -10692,8 +10692,8 @@ inline bool IsBitSet(unsigned flags, unsigned bit) {
 }
 
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
-extern Actor *pPlayer_2;
-extern unsigned hPlayer_2;
+extern Actor *pPlayer;
+extern unsigned hPlayer;
 extern float Calendar_GetHour(Calendar const *self);
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
 extern bool Actor_IsEscortingPlayer(Actor *self);
@@ -10737,7 +10737,7 @@ public:
 // src: PC_PDB_2019 0x140f0edf0
 void ProcessLists::ProcessHighActorsForFastTravel() {
   for (ActorHandle hactor : HighActorHandleArray) {
-    if (hactor.value != hPlayer_2) {
+    if (hactor.value != hPlayer) {
       NiPointer<Actor> spactor;
       ActorManager::GetSmartPointer(hactor, spactor);
       Actor *actor = spactor.m_pObject;
@@ -10754,7 +10754,7 @@ void ProcessLists::ProcessHighActorsForFastTravel() {
             fdelta = fhour + 24.0f - flastprocesstime;
           if (!(fdelta >= 0.05))
             fdelta = 0;
-          if (!Actor_IsEscortingPlayer(actor) && !Actor_IsFollowing_2(actor, pPlayer_2))
+          if (!Actor_IsEscortingPlayer(actor) && !Actor_IsFollowing_2(actor, pPlayer))
             Actor_Process(actor, fdelta);
         }
       }
@@ -11311,7 +11311,7 @@ public:
 
 extern BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
 extern Actor* TESObjectREFR_pPlayerRefr;                    // the player
-extern BSPointerHandle<Actor> hPlayer_2;    // the player handle
+extern BSPointerHandle<Actor> hPlayer;    // the player handle
 extern SettingT<GameSettingCollection> fSneakSoundBaseValue;
 
 // src: PC_PDB_2019 0x140f0f190
@@ -11344,7 +11344,7 @@ int ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* apActor, unsig
                     const bool bMoreFlag26 = (pActor->uiFlags >> 26) & 1;
                     const bool bFlag26 = (pActor->m_uFlags.m_uFlags >> 26) & 1;
                     const bool bMoreFlag16 = (pActor->uiFlags >> 16) & 1;
-                    if (bMoreFlag26 || bFlag26 || (bMoreFlag16 && pActor->GetCommandingActor() == hPlayer_2))
+                    if (bMoreFlag26 || bFlag26 || (bMoreFlag16 && pActor->GetCommandingActor() == hPlayer))
                         continue;
                 }
                 DetectionState* pdetectionState = pActor->RequestDetectionState(apActor, kDetectionPriorityHighest);
@@ -13503,7 +13503,7 @@ extern void BSSimpleList_RemoveHead(BSSimpleList<ObjectHandle> *self, void *apDe
 // TESObjectREFR::GetPersistFlagValue and Actor::GetProcessLevel
 extern bool TESObjectREFR_GetRefPersists(const TESObjectREFR *self);
 extern int Actor_GetProcessLevel(const Actor *self);
-extern TES *tes_2;
+extern TES *tes;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // captures of the lambda, in order
@@ -13528,7 +13528,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
     } else if (!pactor->IsIgnored() && pactor->eModelState != MODEL_STATE_QUEUED_UNLOAD &&
                !(pactor->pParentCell && pactor->pParentCell->cCellState == 2)) {
         if (pactor->IsDead(false) && !pactor->GetEssential(true) && pactor->GetRefRespawns() &&
-            !tes_2->IsCellLoaded(pactor->pParentCell, false) &&
+            !tes->IsCellLoaded(pactor->pParentCell, false) &&
             pactor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false)) {
             BGSEncounterZone *pzone = pactor->GetEncounterZone();
             if (!(pzone && (pzone->cFlags & 1))) {
@@ -14359,7 +14359,7 @@ protected:
 
 
 // a .data global with no name in the shared map: the player handle (hPlayer, src: PDB 1.10.155)
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // src: PDB 1.10.155 (the closure's member)
@@ -14369,7 +14369,7 @@ public:
     BSContainer::ForEachResult operator()(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> aspPassenger) const
     {
         const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor = aspPassenger->QActorHandle();
-        if (hActor != hPlayer_2) dependentA.Add(hActor);
+        if (hActor != hPlayer) dependentA.Add(hActor);
         return BSContainer::Continue;
     }
 
@@ -14876,7 +14876,7 @@ private:
   ActorPtr &operator=(const ActorPtr &);
 };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &, Actor *&) throw();
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
   bool empty() const { return size == 0; }
   const ActorHandle *begin() const {
@@ -14948,7 +14948,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
       current->release();
     }
   }
-  Actor* player = pPlayer_2;
+  Actor* player = pPlayer;
   float distance = (player->position - NiPoint3A(arCenter)).lengthSquared();
   if (!(distance >= afRadius * afRadius)) {
     ActorPtr selected(player);
@@ -15042,7 +15042,7 @@ public:
   }
 
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
     const ActorHandle *begin() const { return empty() ? 0 : static_cast<ActorHandle *>(data); }
@@ -15078,7 +15078,7 @@ template<> void ProcessLists::GetActorsWithinRangeOfPoint<GetClosestActorPtrFunc
                 aVisitor.consider(actor, distance);
         }
     }
-    Actor *player = pPlayer_2;
+    Actor *player = pPlayer;
     float distance = (player->position - NiPoint3A(arCenter)).lengthSquared();
     if (!(distance >= afRadius * afRadius)) {
         NiPointer<Actor> selected(player);

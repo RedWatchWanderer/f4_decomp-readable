@@ -128,7 +128,7 @@ extern float NI_TWO_PI_BGSGrassManager;
 extern float DEG_TO_RAD_BGSGrassManager;
 extern unsigned int NUM_FLOATS_PER_INSTANCE;
 extern float s_fCosTableA[512];
-extern TES *tes_2;
+extern TES *tes;
 
 struct MemoryContextScope {
     unsigned int uiPrevious;
@@ -208,10 +208,10 @@ unsigned int BGSGrassManager::CreateGrass(const CreateGrassParams &arParams)
             if (pLand->GetCoordData(&aCoordData, worldpos, 5)) {
                 pLand->GetLandData(aCoordData, fheight, landNormal, faceNormal, landColor);
             } else {
-                if (!tes_2->GetLandHeight(worldpos, fheight))
+                if (!tes->GetLandHeight(worldpos, fheight))
                     continue;
-                tes_2->GetLandNormal(worldpos, landNormal, faceNormal);
-                tes_2->GetLandColor(worldpos, landColor);
+                tes->GetLandNormal(worldpos, landNormal, faceNormal);
+                tes->GetLandColor(worldpos, landColor);
             }
 
             float fCellWaterHeight = arParams.fCellWaterHeight;

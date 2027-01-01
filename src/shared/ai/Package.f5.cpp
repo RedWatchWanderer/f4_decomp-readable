@@ -491,7 +491,7 @@ inline float GetXYDistance(const NiPoint3& a, const NiPoint3& b)
 }
 
 // src: modding-community layout (the pointer to the player character)
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 // A base object whose references are reached like heading markers.
 extern TESForm* pXMarker;
 
@@ -561,7 +561,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
         // An idle marker is reached within 10 units.
         iRadius = 10;
         bExactRadius = true;
-    } else if (iRadius <= 20 && pact && sptargref != pPlayer_2) {
+    } else if (iRadius <= 20 && pact && sptargref != pPlayer) {
         // Another actor than the player, with a small package radius: 90 units when the target sleeps, 200 when
         // this actor sits, otherwise the target's XY bound size and 20 more.
         if (pact->GetSitSleepState() == SIT_SLEEP_STATE_IS_SLEEPING) {

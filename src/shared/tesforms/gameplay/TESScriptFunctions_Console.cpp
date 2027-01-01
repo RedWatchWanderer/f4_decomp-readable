@@ -261,7 +261,8 @@ struct FormList
 };
 
 extern FormList* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool Actor_AddSpell(void* player, SpellItem* form);
@@ -279,7 +280,7 @@ bool Script_PlayerSpellBook()
         if (form)
         {
             uint32_t status = form->GetStatus();
-            if ((status & ~3u) == 0 && status != 1 && Actor_AddSpell(pPlayer_2, form))
+            if ((status & ~3u) == 0 && status != 1 && Actor_AddSpell(pPlayer, form))
                 ++added;
         }
     }
@@ -469,7 +470,7 @@ public:
     void SaveWorld(const char* fileName);  // saves the current Havok world to a file
 };
 
-extern TES* tes_2;  // the world manager
+extern TES* tes;  // the world manager
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -487,7 +488,7 @@ bool Cmd_SaveWorld_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pfileName)) {
         return false;
     }
-    tes_2->SaveWorld(pfileName);
+    tes->SaveWorld(pfileName);
     return true;
 }
 }   // namespace ns_Script_SaveWorldFunction
@@ -506,7 +507,7 @@ extern bool bBordersOn;
 
 // The singleton of the TES (world) manager and of the console log.
 class TES;
-extern TES* tes_2;
+extern TES* tes;
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -539,7 +540,7 @@ bool Script::ToggleBordersFunction(const SCRIPT_PARAMETER* apParameters, const c
                                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     bool bShow = bBordersOn ^ 1;
-    TES* pTES = tes_2;
+    TES* pTES = tes;
     if (pTES->pInteriorCell)
     {
         bBordersOn = bShow;
@@ -629,7 +630,7 @@ public:
     int iCurrentQueuedY;
     TESObjectCELL* pInteriorCell;
 };
-extern TES* tes_2;
+extern TES* tes;
 
 class Sky {
 public:
@@ -685,7 +686,7 @@ bool Script::ToggleSkyFunction(const SCRIPT_PARAMETER* apParameters, const char*
 {
     Sky::SKY_MODE emode;
     if (Sky::GetInstance()->eMode == Sky::None) {
-        TESObjectCELL* pinterior = tes_2->pInteriorCell;
+        TESObjectCELL* pinterior = tes->pInteriorCell;
         emode = Sky::Full;
         if (pinterior) {
             if (!pinterior->ShowsSky())
@@ -694,7 +695,7 @@ bool Script::ToggleSkyFunction(const SCRIPT_PARAMETER* apParameters, const char*
                 emode = Sky::InteriorSky;
         }
         Sky::GetInstance()->SetMode(emode);
-        tes_2->SetAtmosphere(pinterior);
+        tes->SetAtmosphere(pinterior);
     } else {
         emode = Sky::None;
         Sky::GetInstance()->SetMode(emode);
@@ -713,7 +714,7 @@ uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t, uint64_t);
 uint64_t TESObjectREFR_GetNoCollision(uint64_t);
 uint64_t TESObjectREFR_SetNoCollision(uint64_t, bool);
 
-extern uint64_t tes_2;
+extern uint64_t tes;
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
 extern uint8_t TES_bCollisionDisable;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -724,7 +725,7 @@ uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompile
         const uint64_t callResult171 = TESObjectREFR_GetNoCollision(apRefObject);
         TESObjectREFR_SetNoCollision(apRefObject, static_cast<uint8_t>(callResult171) == 0);
     } else {
-        const uint64_t value431 = tes_2;
+        const uint64_t value431 = tes;
         TES_ToggleCollision(value431);
         const uint8_t value791 = Script_m_bSystemOutput;
         if (!(value791 == 0)) {
@@ -1009,8 +1010,8 @@ public:
 };
 
 
-extern TES* tes_2;
-extern PlayerCharacter* pPlayer_2;
+extern TES* tes;
+extern PlayerCharacter* pPlayer;
 extern const char* sWorldDefaultWorldSpace_G_uValue_str;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern NiAVObject* BGSTerrainManager_spWaterNode;
@@ -1050,10 +1051,10 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
         return false;
     }
 
-    TESWorldSpace* pWorld = tes_2->GetWorldSpace();
+    TESWorldSpace* pWorld = tes->GetWorldSpace();
     if (!pWorld)
     {
-        pWorld = pPlayer_2->pCachedWorldSpace;
+        pWorld = pPlayer->pCachedWorldSpace;
         if (!pWorld)
         {
             pWorld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
@@ -1169,7 +1170,7 @@ struct LightingConsole {
 };
 
 extern LightingConsole* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern bool BSShaderManager_St_CharacterLightEnabled;
 extern float BSShaderManager_St_CharacterLightParams_r;
 extern float BSShaderManager_St_CharacterLightParams_g;
@@ -1228,10 +1229,10 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
         BSShaderManager_St_CharacterLightParams_g = static_cast<float>(atof(param0));
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Changed character light FILL strength from %f to %f", previous, BSShaderManager_St_CharacterLightParams_g);
     } else if (strcmp(input, "fpon") == 0) {
-        BSShaderProperty_SetFlagRecurse(pPlayer_2->methods->get3DForView(pPlayer_2, true), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
+        BSShaderProperty_SetFlagRecurse(pPlayer->methods->get3DForView(pPlayer, true), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Character light ENABLED on player first person.");
     } else if (strcmp(input, "fpoff") == 0) {
-        BSShaderProperty_SetFlagRecurse(pPlayer_2->methods->get3DForView(pPlayer_2, true), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
+        BSShaderProperty_SetFlagRecurse(pPlayer->methods->get3DForView(pPlayer, true), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Character light DISABLED on player first person.");
     }
     return true;
@@ -2920,7 +2921,7 @@ struct LocalMapPlayer
     float rotation[3];
 };
 
-extern LocalMapPlayer* pPlayer_2;
+extern LocalMapPlayer* pPlayer;
 extern float fLocalMapMinFrustumWidth_G_uValue_str;
 extern uint8_t BSGraphics_gRenderer;
 extern uint8_t BSGraphics_gRenderTargetManager;
@@ -2947,10 +2948,10 @@ bool Script_RenderLocalMap(void* apParameters, void* apCompiledParams, void* apR
     r.camera.SetExtents(&max, &min);
     r.SetupFogOfWar();
     r.camera.Reset();
-    r.camera.SetInitialPosition(pPlayer_2->rotation);
+    r.camera.SetInitialPosition(pPlayer->rotation);
     r.camera.SetExtents(&max, &min);
-    if (pPlayer_2->parentCell)
-        r.camera.SetZRotation(-TESObjectCELL_GetNorthRotation(pPlayer_2->parentCell));
+    if (pPlayer->parentCell)
+        r.camera.SetZRotation(-TESObjectCELL_GetNorthRotation(pPlayer->parentCell));
     BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
     BSGraphics_Renderer_Begin(&BSGraphics_gRenderer, 0);
     r.Render(false);
@@ -2974,7 +2975,7 @@ struct TESWorldSpace;
 struct BGSTerrainManager;
 struct PlayerCamera;
 
-extern TES* tes_2;
+extern TES* tes;
 extern SettingT<INIPrefSettingCollection> fBlockLevel0Distance;
 extern SettingT<INIPrefSettingCollection> fBlockLevel1Distance;
 extern SettingT<INIPrefSettingCollection> fBlockMaximumDistance;
@@ -3004,8 +3005,8 @@ bool Script_SetLODObjectDistanceFunction(const SCRIPT_PARAMETER* apParameters, c
         return false;
 
     BGSTerrainManager* pm = 0;
-    if (TES_GetWorldSpace(tes_2))
-        pm = TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false);
+    if (TES_GetWorldSpace(tes))
+        pm = TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes), false);
 
     if (!pm)
         return true;
@@ -3564,7 +3565,8 @@ extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned __int64 pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const void* handle, void* out);
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const void* handle, void* out);
@@ -3703,7 +3705,7 @@ bool Script::PickClosestActorFunction(
         {
             float distance = TESObjectREFR_GetDistanceSqFromReference(
                 actor,
-                reinterpret_cast<TESObjectREFR*>(pPlayer_2),
+                reinterpret_cast<TESObjectREFR*>(pPlayer),
                 false,
                 false,
                 true);
@@ -4058,7 +4060,7 @@ struct DisplayManager
     DisplayContext* context;
 };
 
-extern DisplayManager* tes_2;
+extern DisplayManager* tes;
 extern bool Atmosphere_bOverrideFogDistance;
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
@@ -4080,12 +4082,12 @@ bool Script_SetFogDepthFunction(const ScriptParameter* apParameters, const uint8
         return false;
     }
 
-    BSFogProperty* pbsfog = Atmosphere_GetFog(tes_2->context->controller);
+    BSFogProperty* pbsfog = Atmosphere_GetFog(tes->context->controller);
     if (pbsfog)
     {
         const bool bupdatedist = iminDepth == 0 && imaxDepth == 0;
         Atmosphere_bOverrideFogDistance = !bupdatedist;
-        tes_2->context->controller->bUpdateFogDistance = bupdatedist;
+        tes->context->controller->bUpdateFogDistance = bupdatedist;
         const float x = static_cast<float>(iminDepth);
         const float y = static_cast<float>(imaxDepth);
         pbsfog->fStartDistance = x;
@@ -4309,7 +4311,7 @@ public:
 extern __declspec(thread) bool Script_m_bSystemOutput;   // the console's condition output is on
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;               // the console log
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;             // the process lists
-extern Actor* pPlayer_2;                    // the player
+extern Actor* pPlayer;                    // the player
 
 // Turns AI detection on or off; turning it off clears every detection state, the player's own knowledge included.
 // src: PC_PDB_2019 0x14051da80
@@ -4321,7 +4323,7 @@ bool Script::ToggleAiDetection(const SCRIPT_PARAMETER* apParameters, const char*
         ClearDetectionStatesFunctor functor;
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(functor);
 
-        AIProcess* pProcess = pPlayer_2->pCurrentProcess;
+        AIProcess* pProcess = pPlayer->pCurrentProcess;
         if (pProcess->pHigh)
         {
             BSAutoReadLock kLock(*pProcess->QKnowledgeLock());
@@ -4960,11 +4962,11 @@ public:
     void RemoveAllGrass();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 inline TES* TES::GetSingleton()
 {
-    return tes_2;
+    return tes;
 }
 
 // The console's text log.  src: f4decomp_symbols.json (ConsoleLog::PrintLine)
@@ -5092,7 +5094,7 @@ struct Console
     virtual bool ProcessCommand(const char* text) = 0;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 bool Script_ParseParameters(const ScriptCommand* command, const uint8_t* data, uint32_t* offset,
                   ScriptTarget* target, ScriptTarget* caller, Script* script, ScriptLocals* locals,
@@ -5111,7 +5113,7 @@ bool Script_CenterOnCellFunction(const ScriptCommand* apParameters, const uint8_
 
     if (cellName[0] && cellName[1])
     {
-        PlayerCharacter_CenterOnCell(pPlayer_2, cellName, false);
+        PlayerCharacter_CenterOnCell(pPlayer, cellName, false);
     }
     else
     {
@@ -5155,7 +5157,7 @@ class TES;
 class TESWorldSpace;
 class TESObjectCELL;
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 extern TES* tes_2;              // the world/cell manager
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
 
@@ -5199,7 +5201,7 @@ bool Cmd_CenterOnExterior_Execute(const SCRIPT_PARAMETER* apParameters, const ch
     }
     TES_ResumeMasterFileLoads(tes_2);
     if (pcell) {
-        PlayerCharacter_CenterOnCell(pPlayer_2, NULL, pcell);
+        PlayerCharacter_CenterOnCell(pPlayer, NULL, pcell);
     }
     return true;
 }
@@ -5234,9 +5236,9 @@ public:
     void PlayerCharacter_CenterOnCell(void* unk, TESObjectCELL* cell);  // moves the player to the cell
 };
 
-extern TES* tes_2;              // the world manager
+extern TES* tes;              // the world manager
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -5255,7 +5257,7 @@ bool Cmd_CenterOnWorld_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     int32_t iy = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pworld, &ix, &iy) &&
         pworld && pworld->cFormType == 0x4A) {
-        tes_2->TES_CancelMasterFileLoads();
+        tes->TES_CancelMasterFileLoads();
         TESObjectCELL* pcell = pworld->TESWorldSpace_GetCellFromKey((static_cast<int16_t>(ix) << 16) | static_cast<uint16_t>(iy));
         if (!pcell) {
             pcell = pworld->TESWorldSpace_LoadCell(ix, iy);
@@ -5263,9 +5265,9 @@ bool Cmd_CenterOnWorld_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                 pcell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_NewCell(NULL, ix, iy, pworld);
             }
         }
-        tes_2->TES_ResumeMasterFileLoads();
+        tes->TES_ResumeMasterFileLoads();
         if (pcell) {
-            pPlayer_2->PlayerCharacter_CenterOnCell(NULL, pcell);
+            pPlayer->PlayerCharacter_CenterOnCell(NULL, pcell);
         }
         return true;
     }
@@ -5511,7 +5513,7 @@ struct TESActionData {
     uint32_t unk5c;                               // 0x5c
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern uint8_t TESActionData_vftable[];
@@ -5546,7 +5548,7 @@ bool Script_PlaySyncAnim(const SCRIPT_PARAMETER* apParameters, const char* apCom
         return false;
 
     inputData.fData = 0.0f;
-    ActionInput_ctor(&action, ActionInput::AP_IMPERATIVE, pOptRef ? pOptRef : pPlayer_2, 0, refA, inputData);
+    ActionInput_ctor(&action, ActionInput::AP_IMPERATIVE, pOptRef ? pOptRef : pPlayer, 0, refA, inputData);
 
     BSFixedString_ctor(&action.AnimEvent);
     BSFixedString_ctor(&action.TargetAnimEvent);
@@ -5761,7 +5763,8 @@ bool Script_OutputFixedStringTable()
 }
 
 // @f4 0x14051fc70  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9971
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 void BGSSaveLoadGame_RevertCurrentChanges(void*, int, int);
 
@@ -5819,7 +5822,7 @@ public:
 };
 
 extern DetectionDebugData* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -5845,7 +5848,7 @@ bool Script::ToggleDetectionStats(const SCRIPT_PARAMETER* apParameters, const ch
 	if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor))
 		return false;
 	if (!pactor)
-		pactor = pPlayer_2;
+		pactor = pPlayer;
 	BSTSingletonSDMBase_pinstanceS_ProcessLists->hStatsActor = GetActorHandle(pactor);
 	if (Script_m_bSystemOutput)
 		BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AI Detection stats printing is  %s", BSTSingletonSDMBase_pinstanceS_ProcessLists->bShowStats ? "On" : "Off");
@@ -5863,7 +5866,8 @@ struct SCRIPT_PARAMETER;  // src: PDB 1.10.155
 extern "C" unsigned char TESObjectREFR_RTTI_Type_Descriptor[];   // RTTI type descriptor of the reference's class
 extern "C" unsigned char Actor_RTTI_Type_Descriptor[];   // RTTI type descriptor of the actor class
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;             // g_console
-extern "C" void* pPlayer_2;             // pPlayer.m_pObject
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;             // pPlayer.m_pObject
 extern __declspec(thread) unsigned char Script_m_bSystemOutput;  // console output enabled
 
 typedef void (__fastcall* SetRefractionFn)(void* pObject, bool bOn, float amount);
@@ -5894,7 +5898,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
 
     float amount = famount[0];
     if (pObject == nullptr)
-        pObject = pPlayer_2;
+        pObject = pPlayer;
 
     // Clamp the parsed strength into [0, 1].
     if (!(amount >= 1.0f))
@@ -6645,7 +6649,7 @@ enum
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern Actor* TESObjectREFR_pPlayerRefr;            // the player
-extern TESObjectREFR* pPlayer_2;    // holds the level-up values
+extern TESObjectREFR* pPlayer;    // holds the level-up values
 
 bool Script_ParseParameters(void* paramInfo, void* scriptData, uint32_t* opcodeOffset, TESObjectREFR* thisObj,
                    void* containingObj, void* scriptObj, void* locals, ...);
@@ -6692,7 +6696,7 @@ bool Script_GetActorValueInfoFunction(void* apParameters, void* apCompiledParams
                           pactor->GetModifier(ActorValueOwner::kModifier_Damage, pinfo));
             if (pactor == TESObjectREFR_pPlayerRefr) {
                 log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                ConsoleLog_PrintLine(log, "...Level-up Value: %.2f", pPlayer_2->GetPermanentActorValue(pinfo));
+                ConsoleLog_PrintLine(log, "...Level-up Value: %.2f", pPlayer->GetPermanentActorValue(pinfo));
             }
         } else {
             ActorValueOwner* owner = apRefObject;
@@ -7412,7 +7416,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class PlayerCharacter;
 class PlayerCamera;
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // the player camera
 
 // A scene object's virtual functions up to slot 45 (vtable offset 0x168); its flags word is at +0x108 (bit 0: culled).
@@ -7626,7 +7630,7 @@ inline bool IsCulled(const NiAVObject* object)
 // The player as its virtuals class.
 inline PlayerCharacter* Player()
 {
-    return reinterpret_cast<PlayerCharacter*>(pPlayer_2);
+    return reinterpret_cast<PlayerCharacter*>(pPlayer);
 }
 
 // src: STRING "Show1stPerson" in the console command table (its execute slot points here); named the way the modding
@@ -7829,7 +7833,7 @@ public:
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern uint8_t * pSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
@@ -7897,7 +7901,7 @@ public:
     void ForEachLoadedReference(bool* displayed, void* unk);               // applies the actor node switch
 };
 
-extern TES* tes_2;      // the world manager
+extern TES* tes;      // the world manager
 extern uint32_t TESObjectCELL_iNodeCullFlags;  // one bit per cell child node kind: set while that kind is displayed
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -7948,14 +7952,14 @@ bool Cmd_ToggleCellNode_Execute(const SCRIPT_PARAMETER* apParameters, const char
         return true;
     }
     bool bval = (TESObjectCELL_iNodeCullFlags & (1u << iindex)) != 0;
-    tes_2->ShowCellNode(iindex, bval, NULL);
+    tes->ShowCellNode(iindex, bval, NULL);
     if (iindex != 0) {
         if (iindex == 6) {
             BSTSingletonSDMBase_pinstanceS_TESWaterSystem->DisplayWater(bval, false, false);
         }
     } else {
         bool actorsDisplayed = bval;
-        tes_2->ForEachLoadedReference(&actorsDisplayed, NULL);
+        tes->ForEachLoadedReference(&actorsDisplayed, NULL);
     }
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Cell %s nodes now %s.", name, bval ? "DISPLAYED" : "CULLED");
     return true;
@@ -8263,14 +8267,15 @@ bool Script_TestAllCellsFunction()
 
 // @f4 0x1405247f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9832
 namespace ns_Script_RenderTestCellFunction {
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern "C" void TESObjectCELL_RenderTestCell(void* self, uint32_t a, uint32_t b);
 extern "C" void ConsoleLog_PrintLine(void* self, const char* msg);
 
 extern "C" bool Script_RenderTestCellFunction()
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer_2) + 0xb8);
+    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer) + 0xb8);
     if (p != nullptr) {
         TESObjectCELL_RenderTestCell(p, 0, 0);
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "RenderTestCell complete. Check warnings file for more info.");
@@ -8505,7 +8510,7 @@ public:
 };
 
 // The player.
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // The console's text log.  src: f4decomp_symbols.json (ConsoleLog::PrintLine)
 class ConsoleLog {
@@ -8532,9 +8537,9 @@ public:
 // src: PC_PDB_2019 0x140524850
 bool Script::RenderTestHereFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    if (pPlayer_2->parentCell) {
-        NiPoint3 playerloc = pPlayer_2->Unk460()->m_kWorld.m_Translate;
-        TESObjectCELL::RenderTestCell(pPlayer_2->parentCell, nullptr, &playerloc);
+    if (pPlayer->parentCell) {
+        NiPoint3 playerloc = pPlayer->Unk460()->m_kWorld.m_Translate;
+        TESObjectCELL::RenderTestCell(pPlayer->parentCell, nullptr, &playerloc);
         ConsoleLog::GetSingleton()->PrintLine("RenderTestCell complete. Check warnings file for more info.");
     } else {
         ConsoleLog::GetSingleton()->PrintLine("RenderTestCell failed: no cell");
@@ -9106,7 +9111,7 @@ struct PlayerCharacter;
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId); // BSSpinLock::Lock  // src: PDB 1.10.155
 extern "C" int ShowQuestTargetsFunctor_operator_call(struct ShowQuestTargetsFunctor* apSelf, TESQuest** apKey, QuestTargetArray* apValue); // ShowQuestTargetsFunctor::operator()  // src: PDB 1.10.155
-extern "C" PlayerCharacter* pPlayer_2;                            // pPlayer  // src: PDB 1.10.155
+extern "C" PlayerCharacter* pPlayer;                            // pPlayer  // src: PDB 1.10.155
 
 struct ShowQuestTargetsFunctor
 {
@@ -9203,7 +9208,7 @@ struct QuestTargetAccess
 bool Script_ShowQuestTargetsFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer)
 {
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     QuestTargetAccess access;
     access.Enter(player->QuestTargetLock);
 
@@ -9274,7 +9279,8 @@ struct QuestTargetArray
 	uint32_t iSize;
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj, void* containingObj,
@@ -9296,7 +9302,7 @@ bool Script_MoveToQuestTargetFunction(void* apParameters, void* apCompiledParams
 	if (!pquest)
 		return true;
 	QuestTargetArray* ptargetArray;
-	if (!PlayerCharacter_GetQuestTargetArray(pPlayer_2, &pquest, &ptargetArray) || !ptargetArray || !ptargetArray->iSize)
+	if (!PlayerCharacter_GetQuestTargetArray(pPlayer, &pquest, &ptargetArray) || !ptargetArray || !ptargetArray->iSize)
 	{
 		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "No current targets");
 		return true;
@@ -9316,7 +9322,7 @@ bool Script_MoveToQuestTargetFunction(void* apParameters, void* apCompiledParams
 	TESObjectREFR* object = sptargRef;
 	if (!object)
 		return true;
-	Script_MoveToFunctionBase(pPlayer_2, object, 0.0f, 0.0f, 0.0f);
+	Script_MoveToFunctionBase(pPlayer, object, 0.0f, 0.0f, 0.0f);
 	object->handle.DecRefHandle();
 	return true;
 }
@@ -9864,7 +9870,7 @@ public:
     uint8_t byCharGenFlag;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -9882,7 +9888,7 @@ bool Script::SetInChargenFunction(const SCRIPT_PARAMETER* apParameters, const ch
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &isavingDisabled, &iwaitingDisabled, &iactivationMessageEnabled)) {
         return false;
     }
-    pPlayer_2->SetCharGenFlags(isavingDisabled != 0, iwaitingDisabled != 0, iactivationMessageEnabled != 0);
+    pPlayer->SetCharGenFlags(isavingDisabled != 0, iwaitingDisabled != 0, iactivationMessageEnabled != 0);
     return true;
 }
 }   // namespace ns_Script_SetInChargenFunction
@@ -9988,7 +9994,7 @@ struct ScriptLocals;
 struct ObjectReference;
 struct GameState;
 
-extern GameState* tes_2;
+extern GameState* tes;
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
                   uint32_t* cursor, ObjectReference* subject, ObjectReference* target,
@@ -10004,7 +10010,7 @@ bool Script_RunCellTest(const ScriptParameter* apParameters, const uint8_t* apCo
                         &ioptions))
         return false;
 
-    TES_RunCellTest(tes_2, ioptions);
+    TES_RunCellTest(tes, ioptions);
     return true;
 }
 }   // namespace ns_Script_RunCellTest
@@ -10571,7 +10577,8 @@ struct SCRIPT_PARAMETER {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" void ProcessLists_IterateMobs(void* list, MobIterOperator* functor);
 extern "C" void PlayerCharacter_ResetPlayerGreetFlag(void* player);
@@ -10601,7 +10608,7 @@ bool Script_ResetDialogueFlags(const SCRIPT_PARAMETER* apParameters, const char*
         mobDialogueFlagResetter.eType = PROCESS_TYPE_HIGH;
         ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &mobDialogueFlagResetter);
     }
-    PlayerCharacter_ResetPlayerGreetFlag(pPlayer_2);
+    PlayerCharacter_ResetPlayerGreetFlag(pPlayer);
 
     BSTArrayHeapAllocator* allocator = reinterpret_cast<BSTArrayHeapAllocator*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x7b8);
     uint32_t* count = reinterpret_cast<uint32_t*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x7c8);
@@ -10631,7 +10638,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class PlayerCharacter;
 class TESRace;
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;    // a reference whose greeting goes through the dialogue manager
 
 // The reference as an actor (form type 0x41), or NULL.
@@ -10670,7 +10677,7 @@ bool Cmd_SetRace_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
         return false;
     }
     if (!apRefObject) {
-        apRefObject = reinterpret_cast<TESObjectREFR*>(pPlayer_2);
+        apRefObject = reinterpret_cast<TESObjectREFR*>(pPlayer);
     }
     if (apRefObject) {
         Actor* pactorToRacify = AsActor(apRefObject);
@@ -14080,7 +14087,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class PlayerCharacter;
 class ExtraDataList;
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);                // finds extra data of a type
 void ExtraDataList_RemoveExtra_BSExtraData(ExtraDataList* list, BSExtraData* extra, bool unk);        // removes extra data
@@ -14103,7 +14110,7 @@ bool Cmd_AttachMod_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     }
     TESObjectREFR* ref = apRefObject;
     if (!ref) {
-        ref = reinterpret_cast<TESObjectREFR*>(pPlayer_2);
+        ref = reinterpret_cast<TESObjectREFR*>(pPlayer);
     }
     if (ref && *reinterpret_cast<void**>(reinterpret_cast<char*>(ref) + 0xE0) && pform) {
         ExtraDataList* extraList = *reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(ref) + 0x100);
@@ -14147,7 +14154,7 @@ class ExtraDataList;
 class TES;
 class TESObjectCELL;
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 extern TES* tes_2;              // the world/cell manager
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;             // the manager that resets references
 
@@ -14598,7 +14605,7 @@ bool Cmd_RemoveMod_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         return false;
     }
     if (!apRefObject) {
-        apRefObject = reinterpret_cast<TESObjectREFR*>(pPlayer_2);
+        apRefObject = reinterpret_cast<TESObjectREFR*>(pPlayer);
         if (!apRefObject) {
             return true;
         }
@@ -14715,7 +14722,7 @@ public:
     void PassTime(int32_t hours, bool unk);  // passes game time for the player
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -14735,7 +14742,7 @@ bool Cmd_PassTime_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
         return false;
     }
     if (ihours > 0) {
-        pPlayer_2->PassTime(ihours, false);
+        pPlayer->PassTime(ihours, false);
     }
     return true;
 }
@@ -15036,7 +15043,7 @@ public:
   void QueueReference(TESObjectREFR *apRef, IO_TASK_PRIORITY aePriority, bool abAllowQueueReferenceQueuing);
 };
 
-extern TES *tes_2;
+extern TES *tes;
 extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 class Script {
@@ -15058,11 +15065,11 @@ bool Script::ResetContainer(const SCRIPT_PARAMETER *apParameters, const char *ap
                        apScriptLocals, &iall))
     return false;
   if (iall == 1) {
-    tes_2->ForEachCell(resetfunc);
+    tes->ForEachCell(resetfunc);
   } else if (apRefObject) {
     apRefObject->ResetInventory(false);
     Actor *pActor = apRefObject->formType == 0x41 ? static_cast<Actor *>(apRefObject) : 0;
-    if (pActor && tes_2->IsCellLoaded(apRefObject->pParentCell, false))
+    if (pActor && tes->IsCellLoaded(apRefObject->pParentCell, false))
       BSTSingletonSDMBase_pinstanceS_ModelLoader->QueueReference(apRefObject, IO_TASK_PRIORITY_DEFAULT, false);
   }
   return true;
@@ -15099,6 +15106,16 @@ bool Cmd_SetSceneForDebug_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x14052aff0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9160
 namespace ns_Script_PreloadExterior {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 class TESWorldSpace;
 
 
@@ -15135,7 +15152,7 @@ public:
     void PreloadWorld(TESWorldSpace* pWorld, int iX, int iY, bool bImmediate);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 class Script
 {
@@ -15145,11 +15162,6 @@ public:
                                 ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
 };
 
-inline int GetCellCoord(float fValue)
-{
-    float fWhole = (float)(int)fValue;
-    return (int)(fValue - fWhole >= 0.0f ? fWhole : fWhole - 1.0f) >> 12;
-}
 
 bool Script::PreloadExterior(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams,
                              TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
@@ -15163,17 +15175,17 @@ bool Script::PreloadExterior(SCRIPT_PARAMETER const* apParameters, char const* a
         DoorTeleportData* ptel = apRefObject->GetTeleport();
         if (ptel && (pworld = ptel->GetTeleportWorldSpace()) != 0)
         {
-            icellx = GetCellCoord(ptel->GetTeleportPosition().x);
-            icelly = GetCellCoord(ptel->GetTeleportPosition().y);
+            icellx = WorldToCellCoord(ptel->GetTeleportPosition().x);
+            icelly = WorldToCellCoord(ptel->GetTeleportPosition().y);
         }
         else
         {
             pworld = apRefObject->GetWorldspace();
-            icellx = GetCellCoord(apRefObject->data.location.x);
-            icelly = GetCellCoord(apRefObject->data.location.y);
+            icellx = WorldToCellCoord(apRefObject->data.location.x);
+            icelly = WorldToCellCoord(apRefObject->data.location.y);
         }
         if (pworld)
-            tes_2->PreloadWorld(pworld, icellx, icelly, false);
+            tes->PreloadWorld(pworld, icellx, icelly, false);
     }
     return true;
 }
@@ -15513,7 +15525,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class PlayerCharacter;
 class TESTopicInfo;
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;    // a reference whose greeting goes through the dialogue manager
 extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;             // the dialogue manager
 
@@ -15542,7 +15554,7 @@ bool Cmd_GetHelloorGreeting_Execute(const SCRIPT_PARAMETER* apParameters, const 
     }
     TESTopicInfo* pinfo;
     if (refObject == TESObjectREFR_pPlayerRefr && actor) {
-        pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, actor, NULL, NULL, NULL);
+        pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer, actor, NULL, NULL, NULL);
     } else {
         pinfo = TESObjectREFR_GetTopicInfoForPlayerGreeting(refObject);
     }
@@ -16021,7 +16033,7 @@ struct DisableContext
     ~DisableContext() throw() {}
 };
 
-extern void* tes_2;
+extern TES* tes_2;
 bool Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, void*);
 int TESObjectCELL_ForEachReference_lambda_0b13e2fc(void*, void*);
 void** GridCellArray_Get(void*, uint32_t, uint32_t);
@@ -16033,7 +16045,7 @@ bool Script_DisableDistanceReferencesFunction(void* apParameters, void* apCompil
     if (apRefObject && Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fdistance))
     {
         DisableContext ctx;
-        TES* tes = (TES*)tes_2;
+        TES* tes = tes_2;
         TESObjectCELL* currentCell = tes->pInteriorCell;
         ctx.ref = (&apRefObject);
         (&ctx.distance)[0] = &fdistance;
@@ -16378,8 +16390,8 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class TES;
 class PlayerCharacter;
 
-extern TES* tes_2;              // the world/cell manager
-extern PlayerCharacter* pPlayer_2;  // the player
+extern TES* tes;              // the world/cell manager
+extern PlayerCharacter* pPlayer;  // the player
 
 // An RGBA color.
 struct HideNonOccludersColor {
@@ -16450,8 +16462,8 @@ bool Cmd_HideNonOccluders_Execute(const SCRIPT_PARAMETER* apParameters, const ch
     BSFixedString_ctor_char(&UndoTintExtraTag, "UTNT");
     HideNonOccludersInner tintgeomfunc = { &icull, &fulltint, &partialtint };
     HideNonOccludersOuter cullnonoccludersfunc = { &UndoTintExtraTag, &tintgeomfunc };
-    BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(*reinterpret_cast<NiAVObject**>(reinterpret_cast<char*>(tes_2) + 0x20), &cullnonoccludersfunc);
-    HideNonOccludersArray* objects = reinterpret_cast<HideNonOccludersArray*>(TESObjectCELL_GetPortalGraph(ParentCellOf(pPlayer_2)) + 0x58);
+    BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(*reinterpret_cast<NiAVObject**>(reinterpret_cast<char*>(tes) + 0x20), &cullnonoccludersfunc);
+    HideNonOccludersArray* objects = reinterpret_cast<HideNonOccludersArray*>(TESObjectCELL_GetPortalGraph(ParentCellOf(pPlayer)) + 0x58);
     for (NiAVObject** it = BeginOf(objects), **end = EndOf(objects); it != end; ++it) {
         BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(*it, &cullnonoccludersfunc);
     }
@@ -16897,7 +16909,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 
 class PlayerCharacter;
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // The base form class's virtual functions up to GetFormEditorID (slot 58, vtable offset 0x1D0); the earlier slots are
 // not used here.
@@ -17007,10 +17019,10 @@ bool Cmd_CommandedActivate_Execute(const SCRIPT_PARAMETER* apParameters, const c
                 return true;
             }
             Actor_SetCommandState(pactorToCommand, true, false);
-            PlayerCharacter_SetCurrentCommandTarget(pPlayer_2, pref);
-            PlayerCharacter_EvaluateAndSetCommandTypeForTarget(pPlayer_2, pref);
-            PlayerCharacter_SayCommand(pPlayer_2);
-            PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, NULL);
+            PlayerCharacter_SetCurrentCommandTarget(pPlayer, pref);
+            PlayerCharacter_EvaluateAndSetCommandTypeForTarget(pPlayer, pref);
+            PlayerCharacter_SayCommand(pPlayer);
+            PlayerCharacter_SetActorDoingPlayerCommand(pPlayer, NULL);
             result = 1.0f;
         }
     }

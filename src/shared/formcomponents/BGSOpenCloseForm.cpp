@@ -309,7 +309,7 @@ void         TESObjectREFR_Events_SendOpenCloseEvent(RefObject** target, RefObje
 extern uint8_t  FixedStrings_strOpenString;
 extern uint8_t  FixedStrings_strCloseString;
 extern bool     bAnimateDoorPhysics_uValue_str;
-extern void*    pPlayer_2;
+extern void*    pPlayer;
 extern void*    TaskQueueInterface_pInstance;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -359,7 +359,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
             }
             if (!bAnimateDoorPhysics_uValue_str && apActionRef) {
                 ItemForm* weapon = apActionRef->cFormType == 0x41 ? apActionRef : 0;
-                if (weapon && apActionRef != pPlayer_2 && Get3D() && !bsnapped && HasFlaggedProcess()) {
+                if (weapon && apActionRef != pPlayer && Get3D() && !bsnapped && HasFlaggedProcess()) {
                     if (data_pObjectReference->cFormType != 0x20 || (!(data_pObjectReference->flags & 0x10) && !TESObjectREFR_GetTeleport(this)))
                         TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, Get3D());
                 }

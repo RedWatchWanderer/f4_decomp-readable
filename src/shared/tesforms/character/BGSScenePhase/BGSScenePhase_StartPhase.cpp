@@ -64,7 +64,7 @@ struct ConditionCheckParams
     unsigned int uiExtraFormCount;
     bool bOutDispFailure;
 };
-extern TESObjectREFR* pPlayer_2; // the player
+extern TESObjectREFR* pPlayer; // the player
 class BGSScenePhase
 {
     TESCondition StartConditions;
@@ -177,7 +177,7 @@ bool BGSScenePhase::StartPhase(BGSScene* apParent, unsigned auiPhaseIndex)
     bool bStarted = false;
     if (!bActive)
     {
-        ConditionCheckParams conditionParams(pPlayer_2, 0, apParent ? apParent->pParentQuest : 0);
+        ConditionCheckParams conditionParams(pPlayer, 0, apParent ? apParent->pParentQuest : 0);
         if (StartConditions.IsTrue(conditionParams) && !bScriptEndRun)
         {
             bRunEnd = false;

@@ -336,14 +336,14 @@ template void hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkC
 // @f4 0x142afb910  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection.cpp:59
 namespace ns_init_hkbEvaluateExpressionModifierInternalStateClass {
 extern unsigned char hkbEvaluateExpressionModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbEvaluateExpressionModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbEvaluateExpressionModifierInternalStateClass()
 {
-    hkClass_ctor(hkbEvaluateExpressionModifierInternalStateClass, "hkbEvaluateExpressionModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEvaluateExpressionModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbEvaluateExpressionModifierInternalStateClass, "hkbEvaluateExpressionModifierInternalState", hkReferencedObjectClass, 32, 0, 0, 0, 0, hkbEvaluateExpressionModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbEvaluateExpressionModifierInternalStateClass
 

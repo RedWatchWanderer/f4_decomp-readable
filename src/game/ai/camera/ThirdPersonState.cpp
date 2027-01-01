@@ -311,7 +311,8 @@ struct NiAVObject
     virtual void* IsNode() = 0;
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint8_t FixedStrings_strCameraControlNode;
 
 void* ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* allocator, void* arg, uint32_t* local, uint32_t zero);
@@ -320,7 +321,7 @@ NiAVObject* BSUtilities_GetObjectByName(void* arg, void* data, bool flag1, bool 
 void ThirdPersonState::Init3D(void* ar3DRoot)
 {
     uint32_t local = 0x15;
-    void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject(pPlayer_2, ar3DRoot, &local, 0);
+    void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject(pPlayer, ar3DRoot, &local, 0);
     p3rdPersonCameraObj = created;
 
     bool enabled = true;
@@ -390,7 +391,7 @@ public:
 };
 
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern Setting fOverShoulderPosX_G;
 extern Setting fOverShoulderPosZ_G;
 extern Setting fOverShoulderCombatPosX_G;
@@ -407,7 +408,7 @@ public:
 // src: PC_PDB_2019 0x141251de0
 void ThirdPersonState::ProcessWeaponDrawnChange(bool abDrawn) {
     if (abDrawn) {
-        BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+        BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         TESObjectWEAP* weap = weapon.pObject;
         if (weap && weap->animType >= 7 && weap->animType <= 9) {
             TargetShoulderOffset = NiPoint3(fOverShoulderCombatPosX_G.uValue.f, fOverShoulderCombatAddY_G.uValue.f, fOverShoulderCombatPosZ_G.uValue.f);
@@ -1556,7 +1557,7 @@ struct ThirdPersonState { char pad00[0xc0]; NiPoint2 FreeRotation; };   // the m
 typedef int (*GetPlayerMode)(void* component);
 typedef float (*GetPlayerAngle)(void* player);
 
-extern unsigned char* pPlayer_2;
+extern unsigned char* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float DEG_360_ThirdPersonState;
 extern float DEG_180_ThirdPersonState;
@@ -1568,15 +1569,15 @@ bool PlayerCamera_QCameraEquals(void* camera, uint32_t state);
 
 // src: REASONED wraps the relative player angle before applying it to the current camera state.
 void ApplyWrappedPlayerCameraAngle(const ThirdPersonState* state) {
-    void* modeComponent = pPlayer_2 + 0x128;
+    void* modeComponent = pPlayer + 0x128;
     auto modeMethods = *static_cast<GetPlayerMode**>(modeComponent);
     if (modeMethods[36](modeComponent) != 3 || !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0)) {
         return;
     }
-    auto playerMethods = *reinterpret_cast<GetPlayerAngle**>(pPlayer_2);
-    const float playerAngle = playerMethods[199](pPlayer_2);
+    auto playerMethods = *reinterpret_cast<GetPlayerAngle**>(pPlayer);
+    const float playerAngle = playerMethods[199](pPlayer);
     float fheading = state->FreeRotation.x - playerAngle;
-    const float otherAngle = Actor_GetLooking(pPlayer_2);
+    const float otherAngle = Actor_GetLooking(pPlayer);
     const float limit = DEG_180_ThirdPersonState;
     if (fheading > limit) {
         fheading -= DEG_360_ThirdPersonState;
@@ -1584,13 +1585,13 @@ void ApplyWrappedPlayerCameraAngle(const ThirdPersonState* state) {
         fheading += DEG_360_ThirdPersonState;
     }
     PlayerCamera_SetSittingRotationPitch(BSTSingletonSDMBase_pinstanceS_PlayerCamera, fheading, otherAngle);
-    Actor_SetLooking(pPlayer_2, 0.0f);
+    Actor_SetLooking(pPlayer, 0.0f);
 }
 }   // namespace ns_ThirdPersonState_Set1stPersonSittingValues
 
 // @f4 0x141254710  game/ai/camera/ThirdPersonState.cpp:253
 namespace ns_ThirdPersonState_CameraParentUpdate {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct ThirdPersonState {
     uint8_t unk00[0x28];
@@ -1612,7 +1613,7 @@ bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* apO
 {
     void* pparent = reinterpret_cast<ThirdPersonState*>(apObj)->ptr28;
     if (pparent != nullptr) {
-        void* p = pPlayer_2;
+        void* p = pPlayer;
         void* r = reinterpret_cast<PlayerCharacter*>(p)->Get3D();
         if (apObj != r) {
             ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<NiAVObject*>(pparent));

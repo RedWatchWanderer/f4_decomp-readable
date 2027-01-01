@@ -2414,18 +2414,10 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 }   // namespace ns_BSTScatterTableBase_ctor_BSNavmesh
 
 // @f4 0x142528930  bscore/bstscraphashmap.h:32
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTScatterTableScrapAllocator_ctor_BSNavmesh(void* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* result = MemoryManager::Instance().GetThreadScrapHeap();
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }

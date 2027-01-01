@@ -145,7 +145,7 @@ public:
 };
 
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // the player
+extern NiPointer<PlayerCharacter> pPlayer;  // the player
 
 
 // src: RTTI
@@ -156,8 +156,8 @@ public:
 
 void PipboySpecialData::DoClearSink()
 {
-    if (pPlayer_2) {
-        pPlayer_2->actorValueChangedSource.UnregisterSink(this);
+    if (pPlayer) {
+        pPlayer->actorValueChangedSource.UnregisterSink(this);
     }
 }
 }   // namespace ns_PipboySpecialData_DoClearSink
@@ -276,7 +276,7 @@ struct StatsGroup {
   char dataGroup[0x98];
   PipboySpecialData sink;
 };
-extern PlayerValues *pPlayer_2;
+extern PlayerValues *pPlayer;
 extern ActorValue *PipboySpecialData_SpecialStatTypesSC[7];
 extern BSFixedString PipboySpecialData_SpecialValueKeySC, PipboySpecialData_SpecialModifierKeySC;
 extern void PipboyDataGroup_LockDataGroup(StatsGroup *);
@@ -291,10 +291,10 @@ unsigned PipboySpecialData_ProcessEvent(PipboySpecialData *sink, ActorValue *con
       PipboyDataGroup_LockDataGroup(group);
       PipboyObject *item = sink->mLock->items[i];
       ActorValue *attribute = *evt;
-      float current = pPlayer_2->values.GetActorValue(attribute);
+      float current = pPlayer->values.GetActorValue(attribute);
       item->get<PipboyScalar<int>>(PipboySpecialData_SpecialValueKeySC)
           ->set(static_cast<int>(current));
-      Actor &owner = pPlayer_2->values;
+      Actor &owner = pPlayer->values;
       float total = owner.totalModifier(attribute);
       item->get<PipboyScalar<int>>(PipboySpecialData_SpecialModifierKeySC)->set(static_cast<int>(total));
       PipboyDataGroup_UnlockDataGroup(group);
@@ -328,7 +328,7 @@ protected:
 class TESObjectREFR : public TESObjectREFRPrimary, public ActorValueOwner {};
 class Actor : public TESObjectREFR {};
 class PlayerCharacter : public Actor {};
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 class BSFixedString {
 public:
@@ -439,11 +439,11 @@ class PipboySpecialData {
 // src: PC_PDB_2019 0x140c3fea0
 void PipboySpecialData::UpdateSpecial(PipboyObject& arSpecial, const ActorValueInfo& arValueinfo)
 {
-    const float current = pPlayer_2->GetActorValue(arValueinfo);
+    const float current = pPlayer->GetActorValue(arValueinfo);
     PipboyPrimitiveValue<int>* currentEntry = arSpecial.GetPrimitiveMember<int>(PipboySpecialData_SpecialValueKeySC);
     currentEntry->SetValue(static_cast<int>(current));
 
-    const PlayerCharacter* player = pPlayer_2;
+    const PlayerCharacter* player = pPlayer;
     float modifier = player->GetActorValueModifier(kTemporary, arValueinfo);
     modifier += player->GetActorValueModifier(kPermanent, arValueinfo);
     float damage = player->GetActorValueModifier(kDamage, arValueinfo);
@@ -889,14 +889,14 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialData()
 
 // @f4 0x142a92fb0  game/interface/PipboySpecialData.cpp:83
 namespace ns_init_StatusHandler_PipboySpecialData {
-extern unsigned char StatusHandler_2[];
+extern unsigned char StatusHandler[];
 void MainStatus_RegisterForStageEvents(void*);
 void atexit_atonexit(void (*)());
 void atexit_StatusHandler_PipboySpecialData();
 
 void init_StatusHandler_PipboySpecialData()
 {
-    MainStatus_RegisterForStageEvents(StatusHandler_2);
+    MainStatus_RegisterForStageEvents(StatusHandler);
     atexit_atonexit(atexit_StatusHandler_PipboySpecialData);
 }
 }   // namespace ns_init_StatusHandler_PipboySpecialData
@@ -1064,14 +1064,14 @@ void atexit_PipboySpecialData_SpecialValueKeySC() { BSFixedString_dtor(&PipboySp
 }   // namespace ns_atexit_PipboySpecialData_SpecialValueKeySC
 
 // @f4 0x142bd4170
-extern void* StatusHandler_2;
+extern void* StatusHandler;
 extern void* MainStatusHandler_vftable_2[];
 extern void* BSTEventSink_MainStatus_StageEvent_vftable[];
 void MainStatus_UnregisterForStageEvents(void* apThis);
 
 void atexit_StatusHandler_PipboySpecialData()
 {
-	StatusHandler_2 = MainStatusHandler_vftable_2;
-	MainStatus_UnregisterForStageEvents(&StatusHandler_2);
-	StatusHandler_2 = BSTEventSink_MainStatus_StageEvent_vftable;
+	StatusHandler = MainStatusHandler_vftable_2;
+	MainStatus_UnregisterForStageEvents(&StatusHandler);
+	StatusHandler = BSTEventSink_MainStatus_StageEvent_vftable;
 }

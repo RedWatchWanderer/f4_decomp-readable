@@ -928,7 +928,8 @@ void BSResource_EntryQueue_Push_BGSTerrainChunk(BSResource_EntryQueue* queue, BS
 }   // namespace ns_BSResource_EntryQueue_Push_BGSTerrainChunk
 
 // @f4 0x14010b680  bsmain/Setting.h:1131
-extern void* SettingT_INIPrefSettingCollection_pCollection;
+class INIPrefSettingCollection;
+extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 void SettingT_INIPrefSettingCollection_InitCollection();
 
 void* SettingT_INIPrefSettingCollection_QCollection()

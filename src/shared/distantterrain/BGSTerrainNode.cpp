@@ -1693,7 +1693,7 @@ struct UnkVisibilityOwner {
     uint8_t unk00[0x58];
     void* pOverride;
 };
-extern UnkVisibilityOwner* tes_2;
+extern UnkVisibilityOwner* tes;
 
 // src: PC_PDB_2019 (class and member names)
 class BGSTerrainVisibilityData {
@@ -1742,7 +1742,7 @@ bool BGSTerrainNode::CheckNodeVisible(TESObjectCELL* apCurrentCell, bool abStric
     if (!BGSTerrainManager_bEnablePrecompVis) {
         return true;
     }
-    if (tes_2->pOverride || BGSTerrainManager_bCameraAboveMaxHeight) {
+    if (tes->pOverride || BGSTerrainManager_bCameraAboveMaxHeight) {
         return true;
     }
 

@@ -186,7 +186,7 @@ struct ActiveFormManager
     void PlayerCharacter_StopHolotape(bool value);
     void PlayerCharacter_PlayHolotape(bool value);
 };
-extern ActiveFormManager* pPlayer_2;
+extern ActiveFormManager* pPlayer;
 
 const BSFixedString& BSFixedString_QEmptyString();
 const BSFixedString& InterfaceStrings_QPipboyMenu();
@@ -226,18 +226,18 @@ Message* UseItemCommand::UseItemCommand_DoExecute()
             const BSFixedString& empty = BSFixedString_QEmptyString();
             if (BGSNote_GetNoteProgram(form) == empty && !BGSNote_GetNoteTerminal(form))
             {
-                if (pPlayer_2->PowerArmor_QActorInPowerArmor() || pPlayer_2->Unka40() == form)
+                if (pPlayer->PowerArmor_QActorInPowerArmor() || pPlayer->Unka40() == form)
                 {
-                    if (pPlayer_2->Unka40() == form && pPlayer_2->PlayerCharacter_IsHolotapePlaying(false))
+                    if (pPlayer->Unka40() == form && pPlayer->PlayerCharacter_IsHolotapePlaying(false))
                     {
-                        pPlayer_2->PlayerCharacter_PauseHolotape(false);
+                        pPlayer->PlayerCharacter_PauseHolotape(false);
                     }
                     else
                     {
-                        if (pPlayer_2->Unka40())
-                            pPlayer_2->PlayerCharacter_StopHolotape(false);
-                        pPlayer_2->Unka40() = form;
-                        pPlayer_2->PlayerCharacter_PlayHolotape(false);
+                        if (pPlayer->Unka40())
+                            pPlayer->PlayerCharacter_StopHolotape(false);
+                        pPlayer->Unka40() = form;
+                        pPlayer->PlayerCharacter_PlayHolotape(false);
                     }
                     handled = true;
                 }

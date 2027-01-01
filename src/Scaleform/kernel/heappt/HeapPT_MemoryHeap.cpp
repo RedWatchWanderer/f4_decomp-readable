@@ -71,7 +71,8 @@ struct MemoryHeapPT { char pad00[0x20]; unsigned int RefCount; };   // the membe
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
-extern "C" void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern "C" Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 
 extern "C" void Scaleform_MemoryHeapPT_AddRef(MemoryHeapPT* self)
 {
@@ -141,7 +142,8 @@ void* LookupAndDispatchGlobal(void* /*context*/, uint64_t thisPtr, void* size, v
 
 // @f4 0x142120400  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:852
 namespace ns_Scaleform_MemoryHeapPT_AllocSysDirect {
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_AllocSysDirect(void*);
 
 void Scaleform_MemoryHeapPT_AllocSysDirect()
@@ -151,7 +153,8 @@ void Scaleform_MemoryHeapPT_AllocSysDirect()
 }   // namespace ns_Scaleform_MemoryHeapPT_AllocSysDirect
 
 // @f4 0x142120410  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:189
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_ArenaIsEmpty(void*);
 
 void Scaleform_MemoryHeapPT_ArenaIsEmpty()
@@ -209,8 +212,10 @@ void AllocEngine::Scaleform_HeapPT_AllocEngine_CheckIntegrity()
 
 // @f4 0x142120440  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:86
 namespace ns_Scaleform_MemoryHeap_CleanUpPT {
-extern void* Scaleform_HeapPT_GlobalPageTable;
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class PageTable; } }
+extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_dtor(void*);
 void Scaleform_HeapPT_HeapRoot_DestroyAllArenas(void*);
 
@@ -231,7 +236,8 @@ void Scaleform_MemoryHeap_CleanUpPT()
 
 // @f4 0x142120490  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:177
 namespace ns_Scaleform_MemoryHeapPT_CreateArena {
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_CreateArena(void*);
 
 void Scaleform_MemoryHeapPT_CreateArena()
@@ -319,7 +325,8 @@ void *CreateDefaultDisplayHeap() {
 
 // @f4 0x142120670  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:183
 namespace ns_Scaleform_MemoryHeapPT_DestroyArena {
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_DestroyArena(void*);
 
 void Scaleform_MemoryHeapPT_DestroyArena()
@@ -329,7 +336,8 @@ void Scaleform_MemoryHeapPT_DestroyArena()
 }   // namespace ns_Scaleform_MemoryHeapPT_DestroyArena
 
 // @f4 0x142120770  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:856
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_FreeSysDirect(void*);
 
 void Scaleform_MemoryHeapPT_FreeSysDirect()
@@ -532,8 +540,10 @@ size_t MemoryHeapPT::Scaleform_MemoryHeapPT_GetTotalFootprint() throw()
 // @f4 0x142120c80  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:65
 namespace ns_Scaleform_MemoryHeap_InitPT {
 extern unsigned char RootMem[];
-extern void* Scaleform_HeapPT_GlobalPageTable;
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class PageTable; } }
+extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 
 void Scaleform_HeapPT_PageTable_Init(void*);
 void Scaleform_HeapPT_HeapRoot_ctor(void*, void*);
@@ -655,7 +665,8 @@ void MemoryHeapPT::Scaleform_MemoryHeapPT_VisitMem(void* visitor, uint32_t flags
 }   // namespace ns_Scaleform_MemoryHeapPT_VisitMem
 
 // @f4 0x1421210e0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:957
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_VisitSegments(void*);
 
 void Scaleform_MemoryHeapPT_VisitRootSegments()
@@ -837,8 +848,10 @@ bool Scaleform_MemoryHeapPT_dumpMemoryLeaks(DebugText* object)
 // @f4 0x142121300  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:1019
 namespace ns_Scaleform_SysAllocPaged_initHeapEngine {
 extern uint8_t RootMem[];
-extern uint64_t Scaleform_HeapPT_GlobalPageTable;
-extern uint64_t Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class PageTable; } }
+extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 extern uint64_t Scaleform_MemoryHeap_CreateRootHeapPT(uint64_t);
 extern void Scaleform_HeapPT_PageTable_Init(void);
 extern void Scaleform_HeapPT_HeapRoot_ctor(uint64_t, uint64_t);
@@ -858,8 +871,10 @@ bool Scaleform_SysAllocPaged_initHeapEngine(uint64_t self,uint64_t heapDesc)
 
 // @f4 0x142121400  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:1027
 namespace ns_Scaleform_SysAllocPaged_shutdownHeapEngine {
-extern void* Scaleform_HeapPT_GlobalPageTable;
-extern void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class PageTable; } }
+extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 
 bool Scaleform_MemoryHeap_ReleaseRootHeapPT();
 void Scaleform_HeapPT_HeapRoot_DestroyAllArenas(void* ptr);

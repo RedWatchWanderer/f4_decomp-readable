@@ -2196,14 +2196,14 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
 struct RecordDescriptor;
 
 extern RecordDescriptor scriptConsole[];
-extern RecordDescriptor scriptFunctions_2[];
+extern RecordDescriptor scriptFunctions[];
 
 RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t aeExpression)
 {
     if (aeExpression >= 0x100 && aeExpression <= 0x308)
         return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptConsole) + static_cast<int64_t>(aeExpression - 0x100) * 0x50);
     if (aeExpression >= 0x1000 && aeExpression <= 0x1331)
-        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions_2) + static_cast<int64_t>(aeExpression - 0x1000) * 0x50);
+        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions) + static_cast<int64_t>(aeExpression - 0x1000) * 0x50);
     return 0;
 }
 
@@ -3037,7 +3037,7 @@ struct SCRIPT_WORD {
     }
 };
 
-extern ScriptFunction scriptConsole[], scriptFunctions_2[];
+extern ScriptFunction scriptConsole[], scriptFunctions[];
 extern int ScriptCompiler_GetNextWord(ScriptCompileData*, SCRIPT_WORD*, const char*, unsigned*, bool, bool);
 extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData*, SCRIPT_WORD*, bool, bool);
 extern void ScriptCompiler_ScriptError(ScriptCompileData*, const char*, ...);
@@ -3085,7 +3085,7 @@ unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptComp
                 if (currentWord.eFunctionCode >= 0x100 && currentWord.eFunctionCode < 0x309)
                     function = &scriptConsole[currentWord.eFunctionCode - 0x100];
                 else if (currentWord.eFunctionCode >= 0x1000 && currentWord.eFunctionCode < 0x1332)
-                    function = &scriptFunctions_2[currentWord.eFunctionCode - 0x1000];
+                    function = &scriptFunctions[currentWord.eFunctionCode - 0x1000];
                 if (!function) {
                     ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Undefined function '%s'.", DiagnosticName(currentWord.pText).text);
                     return 0;
@@ -3144,8 +3144,8 @@ extern "C" __declspec(dllimport) int _stricmp(const char *string1, const char *s
 // flow[], scriptFunctions[] and scriptConsole[] are contiguous tables of entries:
 // each DAT_...d0 names a table, the DAT_...d8 symbols name the short-name cells the
 // loops walk.
-extern SCRIPT_FUNCTION flow_2[];
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION flow[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 extern SCRIPT_FUNCTION scriptConsole[];
 extern const char *scriptFunctions_0_pShortName[];
 extern const char *scriptFunctions_818_pShortName[];
@@ -3159,13 +3159,13 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
     int iConsole = 0;
     const char **pName;
 
-    pName = &flow_2[0].pShortName;
+    pName = &flow[0].pShortName;
     do
     {
         if (_stricmp(pName[-1], apWord->pText) == 0 || _stricmp(pName[0], apWord->pText) == 0)
         {
             apWord->cVariableType = 0x58;
-            apWord->eFunctionCode = flow_2[i].eOutput;
+            apWord->eFunctionCode = flow[i].eOutput;
             return 1;
         }
         pName += 10;
@@ -3173,13 +3173,13 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
     } while ((__int64)pName < (__int64)scriptFunctions_0_pShortName);
 
     i = 0;
-    pName = &scriptFunctions_2[0].pShortName;
+    pName = &scriptFunctions[0].pShortName;
     do
     {
         if (_stricmp(apWord->pText, pName[-1]) == 0 || _stricmp(apWord->pText, pName[0]) == 0)
         {
             apWord->cVariableType = 0x58;
-            apWord->eFunctionCode = scriptFunctions_2[i].eOutput;
+            apWord->eFunctionCode = scriptFunctions[i].eOutput;
             return 1;
         }
         pName += 10;

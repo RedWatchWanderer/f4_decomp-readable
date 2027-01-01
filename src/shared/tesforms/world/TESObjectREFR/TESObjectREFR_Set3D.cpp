@@ -369,9 +369,9 @@ extern __declspec(thread) NiAVObject* TESObjectREFR_pBackgroundLoading3D;     //
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern ShadowSceneNode* BSShaderManager_St;
-extern TES* tes_2;
+extern TES* tes;
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern Actor* pPlayer_2;   // the player
+extern Actor* pPlayer;   // the player
 extern BSFixedString FixedStrings_strGraphDeleting;
 
 class BGSInventoryList;
@@ -515,7 +515,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
             TaskQueueInterface_pInstance->QueueSSNRemoveObject(sp3D, 0);
         else if (BSFadeNode* pFadeNode = sp3D->GetFadeNode())
             BSShaderManager_St->RemoveObject(pFadeNode, true, false);
-        if (pParentCell && !tes_2->IsCellLoaded(pParentCell, true) && pParentCell->GetPortalGraph())
+        if (pParentCell && !tes->IsCellLoaded(pParentCell, true) && pParentCell->GetPortalGraph())
             pParentCell->GetPortalGraph()->DetachQAlwaysRenderChild(sp3D);
 
         if (!apObject) {
@@ -595,7 +595,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
                 BSAudioManager_QInstance().StopMovingSounds(Get3D(), 0.0f, 0);
             UpdateAddonNodeSounds(true);
         }
-        if (pActor && pActor != pPlayer_2) {
+        if (pActor && pActor != pPlayer) {
             if (pActor->pCurrentProcess)
                 pActor->pCurrentProcess->SetLightingShaderProperty(0);
             RemoveAddonNodes(sp3D->IsNode());

@@ -82,7 +82,7 @@ struct ActorMethods {
   void *(*GetCurrentScene)(Actor *);
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern const int *Procedure_Action[];
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -267,7 +267,7 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
             (process->CurrentPackage.pPackage && TESPackage_IsInterruptPackage(process->CurrentPackage.pPackage)))
           changed = false;
         else if (continuing &&
-                 pPlayer_2->pParentCell == apActor->pParentCell) {
+                 pPlayer->pParentCell == apActor->pParentCell) {
           if (AIProcess_GetProcedureIndexRunning(process))
             AIProcess_SetContinuingPackage(process, true);
           AIProcess_SetCurrentPackage(process, old, apActor);

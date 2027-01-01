@@ -225,7 +225,7 @@ public:
 };
 
 extern BSPointerHandle<TESObjectREFR> CompanionListener_CurrCompanion;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 static inline Actor* AsActor(TESObjectREFR* apRef)
 {
@@ -240,30 +240,30 @@ void CompanionListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX aInde
     if (spref) {
         switch (aIndex) {
         case 3: {
-            pPlayer_2->SetActorDoingPlayerCommand(0);
+            pPlayer->SetActorDoingPlayerCommand(0);
             Actor* pactor = AsActor(spref);
             if (pactor)
                 pactor->SetCommandState(false, false);
         }
         // fall through
         case 0:
-            pPlayer_2->ActivatePickRef();
+            pPlayer->ActivatePickRef();
             break;
         case 1: {
             Actor* pactor = AsActor(spref);
             if (pactor) {
                 pactor->SetCommandState(false, false);
                 if (pactor->pCurrentProcess && !pactor->pCurrentProcess->GetCommandPackage())
-                    pPlayer_2->pCurrentProcess->QueueDialogueToSay(pPlayer_2, (DIALOGUE_TYPE)DT_COMMANDDIALOGUE, (DIALOGUE_SUBTYPE)DST_COMMANDDIALOGUE_RELEASE, 0, pactor);
+                    pPlayer->pCurrentProcess->QueueDialogueToSay(pPlayer, (DIALOGUE_TYPE)DT_COMMANDDIALOGUE, (DIALOGUE_SUBTYPE)DST_COMMANDDIALOGUE_RELEASE, 0, pactor);
             }
             break;
         }
         case 2: {
             Actor* pactor = AsActor(spref);
-            pPlayer_2->SetActorDoingPlayerCommand(0);
+            pPlayer->SetActorDoingPlayerCommand(0);
             if (pactor) {
                 pactor->SetCommandState(false, false);
-                if (!pactor->IsTalking() && pactor->pCurrentProcess->ProcessGreet(pactor, (DIALOGUE_TYPE)DT_FAVORS, (DIALOGUE_SUBTYPE)DST_FAVOR_TRADE, pPlayer_2, 0, false, false, false, false))
+                if (!pactor->IsTalking() && pactor->pCurrentProcess->ProcessGreet(pactor, (DIALOGUE_TYPE)DT_FAVORS, (DIALOGUE_SUBTYPE)DST_FAVOR_TRADE, pPlayer, 0, false, false, false, false))
                     break;
             }
             ContainerMenu::OpenContainerMenu(*spref, (ContainerMenuMode)TEAMMATE, false);

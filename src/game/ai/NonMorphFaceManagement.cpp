@@ -18,14 +18,14 @@
 
 // @f4 0x1409c4330  game/ai/NonMorphFaceManagement.cpp:185
 namespace ns_NonMorphFaceManagement_InstanceData_dtor {
-extern bool bInitialized_3;  // whether the call is enabled
+extern bool bInitialized;  // whether the call is enabled
 
 void ReleaseInternalHandle_NMFM_InternalInstanceData(void* object);  // the call
 
-// src: reasoned name. Calls 0x1409c4a10 on the held object while bInitialized_3 is set.
+// src: reasoned name. Calls 0x1409c4a10 on the held object while bInitialized is set.
 void NonMorphFaceManagement_InstanceData_dtor(const layout::NonMorphFaceManagement_InstanceData* holder)
 {
-    if (bInitialized_3) {
+    if (bInitialized) {
         ReleaseInternalHandle_NMFM_InternalInstanceData(holder->pInstanceData);
     }
 }
@@ -43,7 +43,7 @@ void* NonMorphFaceManagement_InstanceData_ctor(layout::NonMorphFaceManagement_In
 // @f4 0x1409c4370  game/ai/NonMorphFaceManagement.cpp:199
 namespace ns_NonMorphFaceManagement_InstanceData_operator_assign {
 extern "C" void ReleaseInternalHandle_NMFM_InternalInstanceData(void* self);
-extern "C" uint8_t bInitialized_3;
+extern "C" uint8_t bInitialized;
 
 struct NonMorphFaceManagement_InstanceData {
     void* pInstanceData;
@@ -51,7 +51,7 @@ struct NonMorphFaceManagement_InstanceData {
 
 extern "C" NonMorphFaceManagement_InstanceData* NonMorphFaceManagement_InstanceData_operator_assign(NonMorphFaceManagement_InstanceData* self, NonMorphFaceManagement_InstanceData* arData)
 {
-    if (bInitialized_3 != 0) {
+    if (bInitialized != 0) {
         ReleaseInternalHandle_NMFM_InternalInstanceData(self->pInstanceData);
         self->pInstanceData = arData->pInstanceData;
         arData->pInstanceData = nullptr;
@@ -64,8 +64,8 @@ extern "C" NonMorphFaceManagement_InstanceData* NonMorphFaceManagement_InstanceD
 
 // @f4 0x1409c43d0  game/ai/NonMorphFaceManagement.cpp:158
 namespace ns_NonMorphFaceManagement_InitSDM {
-extern BSSpinLock ProtectInternalDataLock_2; // guards the one-time setup
-extern bool       bInitialized_3; // set once the setup ran
+extern BSSpinLock ProtectInternalDataLock; // guards the one-time setup
+extern bool       bInitialized; // set once the setup ran
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name); // lock
 void InitializeInternalHandleData();                                   // the setup
@@ -73,30 +73,30 @@ void InitializeInternalHandleData();                                   // the se
 // Runs the setup once, under its lock.
 void NonMorphFaceManagement_InitSDM()
 {
-    BSSpinLock_Lock(&ProtectInternalDataLock_2, NULL);
-    if (!bInitialized_3)
+    BSSpinLock_Lock(&ProtectInternalDataLock, NULL);
+    if (!bInitialized)
     {
         InitializeInternalHandleData();
-        bInitialized_3 = true;
+        bInitialized = true;
     }
-    uint32_t count = ProtectInternalDataLock_2.lockCount;
+    uint32_t count = ProtectInternalDataLock.lockCount;
     uint32_t remaining = count - 1;
     if (remaining == 0)
     {
-        ProtectInternalDataLock_2.owningThread = remaining;
+        ProtectInternalDataLock.owningThread = remaining;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&ProtectInternalDataLock_2.lockCount, remaining, count);
+        _InterlockedCompareExchange((long*)&ProtectInternalDataLock.lockCount, remaining, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&ProtectInternalDataLock_2.lockCount);
+        _InterlockedDecrement((long*)&ProtectInternalDataLock.lockCount);
     }
 }
 }   // namespace ns_NonMorphFaceManagement_InitSDM
 
 // @f4 0x1409c4430  game/ai/NonMorphFaceManagement.cpp:167
-extern BSSpinLock ProtectInternalDataLock_2;
-extern unsigned char bInitialized_3;
+extern BSSpinLock ProtectInternalDataLock;
+extern unsigned char bInitialized;
 extern unsigned char InternalStore;
 extern unsigned long long pUpdateList;
 extern unsigned long long pFreeList;
@@ -106,8 +106,8 @@ extern void NMFM_InternalInstanceData_dtor(void*);
 
 void NonMorphFaceManagement_KillSDM()
 {
-    ProtectInternalDataLock_2.Lock(0);
-    if (bInitialized_3)
+    ProtectInternalDataLock.Lock(0);
+    if (bInitialized)
     {
         ReleaseInternalHandleData();
         unsigned char* p = &InternalStore;
@@ -118,15 +118,15 @@ void NonMorphFaceManagement_KillSDM()
         }
         pUpdateList = 0;
         pFreeList = 0;
-        bInitialized_3 = 0;
+        bInitialized = 0;
     }
-    ProtectInternalDataLock_2.Unlock();
+    ProtectInternalDataLock.Unlock();
 }
 
 // @f4 0x1409c44d0  game/ai/NonMorphFaceManagement.cpp:216
 namespace ns_NonMorphFaceManagement_RequestInstanceHandle {
 // src: PDB 1.10.155
-extern bool bInitialized_3;   // `anonymous namespace'::bInitialized
+extern bool bInitialized;   // `anonymous namespace'::bInitialized
 
 void ReleaseInternalHandle_NMFM_InternalInstanceData(void* apInstanceData);   // `anonymous namespace'::ReleaseInternalHandle  // src: PDB 1.10.155
 void BSFixedString_operator_assign(BSFixedString* apDest, const BSFixedString* apSource);   // BSFixedString::operator=  // src: PDB 1.10.155
@@ -226,7 +226,7 @@ public:
 // src: PC_PDB_2019 0x1409c44d0
 void NonMorphFaceManagement::RequestInstanceHandle(InstanceData& arResult, unsigned int auiNumChannels, const BSFixedString* apChannelNames, IAnimationGraphManagerHolder& arGraphHolder)
 {
-    if (!bInitialized_3)
+    if (!bInitialized)
         return;
 
     ReleaseInternalHandle_NMFM_InternalInstanceData(arResult.pInstanceData);
@@ -271,7 +271,7 @@ typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, LipArgs>, LipDB
 class BSAnimationGraphManager;
 class BSFixedString;
 
-extern "C" bool bInitialized_3;
+extern "C" bool bInitialized;
 
 namespace NonMorphFaceManagement
 {
@@ -295,7 +295,7 @@ namespace NonMorphFaceManagement
     // src: PC_PDB_2019 0x1409c45e0
     void SpeakSound(InstanceData& arIntoInstance, const LipHandle& ahAnim, BSSoundHandle ahSound)
     {
-        if (bInitialized_3) {
+        if (bInitialized) {
             FaceInstance* pdata = arIntoInstance.pInstanceData;
             if (pdata) {
                 pdata->animation = ahAnim;
@@ -463,7 +463,7 @@ namespace
     };
 }
 
-extern BSSpinLock ProtectInternalDataLock_2;
+extern BSSpinLock ProtectInternalDataLock;
 extern NMFM_InternalInstanceData* pUpdateList;
 extern NMFM_InternalInstanceData* pFreeList;
 extern char InternalStore[0x1000];
@@ -473,7 +473,7 @@ namespace
     // src: PC_PDB_2019 0x1409c4a10
     void ReleaseInternalHandle(NMFM_InternalInstanceData* apData)
     {
-        ProtectInternalDataLock_2.Lock();
+        ProtectInternalDataLock.Lock();
 
         NMFM_InternalInstanceData* pupdate = pUpdateList;
         NMFM_InternalInstanceData* previous = 0;
@@ -504,7 +504,7 @@ namespace
             delete apData;
         }
 
-        ProtectInternalDataLock_2.Unlock();
+        ProtectInternalDataLock.Unlock();
     }
 }
 }   // namespace ns_ReleaseInternalHandle_NMFM_InternalInstanceData

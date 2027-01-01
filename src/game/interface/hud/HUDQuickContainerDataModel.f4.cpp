@@ -409,7 +409,7 @@ public:
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class PlayerCharacter : public TESObjectREFR {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 class HandleManager;
 struct HandleEntry
 {
@@ -476,7 +476,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const TESContainer
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spinventory);
         if (spinventory) {
             unsigned inventoryFormID = spinventory->iFormID;
-            unsigned playerFormID = pPlayer_2->iFormID;
+            unsigned playerFormID = pPlayer->iFormID;
             if (arEvent.uiOldContainerFormID == inventoryFormID || arEvent.uiNewContainerFormID == inventoryFormID ||
                 arEvent.uiOldContainerFormID == playerFormID || arEvent.uiNewContainerFormID == playerFormID)
                 InvInterface.QueueListUpdate();
@@ -898,7 +898,7 @@ public:
   }
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle &, NiPointer<TESObjectREFR> &) throw();
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern bool PlayerCharacter_ActivateReference(PlayerCharacter *, NiPointer<TESObjectREFR> &) throw();
 
@@ -1033,7 +1033,7 @@ void HUDQuickContainerDataModel::TakeSelectedItem() {
     const InventoryUserUIInterfaceEntry &entry = InvInterface.GetEntry(SelectedItemIndex);
     TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(entry.hInvHandle);
     if (!QuickContainerState.ContainerActivated && !NextContainerActivated) {
-      PlayerCharacter_ActivateReference(pPlayer_2, spcontainer);
+      PlayerCharacter_ActivateReference(pPlayer, spcontainer);
       NextContainerActivated = true;
     }
     if (object) {
@@ -1046,7 +1046,7 @@ void HUDQuickContainerDataModel::TakeSelectedItem() {
         DroppedStackVisitor visitor = {uicount, data};
         ForEachEntryStack(entry, visitor);
         if (uicount) {
-          pPlayer_2->methods->PickUpObject(pPlayer_2, spdroppedRef.m_pObject, uicount, true);
+          pPlayer->methods->PickUpObject(pPlayer, spdroppedRef.m_pObject, uicount, true);
           data.iNumber = uicount;
           Handle removed;
           spcontainer.m_pObject->methods->RemoveItem(spcontainer.m_pObject, &removed, data);
@@ -1057,9 +1057,9 @@ void HUDQuickContainerDataModel::TakeSelectedItem() {
           reason = 1;
         else if (actor)
           reason = 6;
-        PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, object, owner, spcontainer.m_pObject, reason);
+        PlayerCharacter_AddPlayerAddItemEvent(pPlayer, object, owner, spcontainer.m_pObject, reason);
         ChestLooted::NotifyOfChestLooted(spcontainer.m_pObject->GetHandle());
-        RemoveItemData data(object, entry.GetEntryCount(), 4, pPlayer_2);
+        RemoveItemData data(object, entry.GetEntryCount(), 4, pPlayer);
         ContainerStackVisitor visitor = {data};
         ForEachEntryStack(entry, visitor);
         if (stealing) {
@@ -1070,11 +1070,11 @@ void HUDQuickContainerDataModel::TakeSelectedItem() {
         Handle removed;
         spcontainer.m_pObject->methods->RemoveItem(spcontainer.m_pObject, &removed, data);
         object->methods->HandleRemoveItemFromContainer(object, spcontainer.m_pObject);
-        pPlayer_2->methods->PlayPickUpSound(pPlayer_2, object, true, false);
+        pPlayer->methods->PlayPickUpSound(pPlayer, object, true, false);
       }
       if (stealing && stealValue) {
         TESObjectREFR *container = spcontainer.m_pObject;
-        PlayerCharacter *player = pPlayer_2;
+        PlayerCharacter *player = pPlayer;
         Actor_StealAlarm(player, container, 0, 0, stealValue, container->GetOwner(), true);
       }
     }
@@ -3847,7 +3847,7 @@ struct NiPointer {
 };
 
 bool ResolveHandle_14000ac90(const unsigned int* handle, BSPointerHandleSmartPointer& reference);
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class BGSSoundDescriptorForm;
 struct Cached140c8e910;
@@ -3917,7 +3917,7 @@ void HUDQuickContainerDataModel::OnActivate() {
         break;
     case kWorkshop: {
         BeforeOpeningAnotherMenu();
-        const Workshop::ContextData workshopContext(*pPlayer_2);
+        const Workshop::ContextData workshopContext(*pPlayer);
         Workshop::ToggleWorkshopMode(workshopContext, container.get());
         break;
     }
@@ -3926,25 +3926,25 @@ void HUDQuickContainerDataModel::OnActivate() {
     case kWorkbench: {
         BeforeOpeningAnotherMenu();
         if (!powerArmorQuickContainerEnabled) {
-            pPlayer_2->ActivatePickRef();
+            pPlayer->ActivatePickRef();
             break;
         }
         const TESFurniture* pfurn = container && container->IsFurniture()
             ? static_cast<const TESFurniture*>(container->GetObjectReference())
             : NULL;
         if (pfurn && pfurn->IsWorkbench(NULL) && pfurn->WBData == TESFurniture::kPowerArmor)
-            pPlayer_2->DisableInputForPlayer("PowerArmorQuickContainerMenu", 0x924);
-        pPlayer_2->ActivatePickRef();
+            pPlayer->DisableInputForPlayer("PowerArmorQuickContainerMenu", 0x924);
+        pPlayer->ActivatePickRef();
         break;
     }
     case kPowerArmor:
     case kStealPowerArmor:
         if (container && !container->IsActivationBlocked()) {
-            if (!PowerArmor::ReferenceHasBattery(*container) && PowerArmor::ReferenceHasBattery(*pPlayer_2)) {
+            if (!PowerArmor::ReferenceHasBattery(*container) && PowerArmor::ReferenceHasBattery(*pPlayer)) {
                 TransferBestPowerArmorBattery(*container);
             } else {
                 BeforeOpeningAnotherMenu();
-                pPlayer_2->ActivatePickRef();
+                pPlayer->ActivatePickRef();
             }
         }
         break;

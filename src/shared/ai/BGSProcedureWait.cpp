@@ -1060,9 +1060,9 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureWaitParamTypes(void* 
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureWaitParamTypes
 
 // @f4 0x140714b90  shared/ai/BGSProcedure.h:342
-extern "C" char kProcedureWaitParamTypes_2[];
+extern "C" char kProcedureWaitParamTypes[];
 
-void* BGSProcedureTyped_QExpectedParamName_kProcedureWaitParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWaitParamTypes_2 + (unsigned __int64)i * 24); }
+void* BGSProcedureTyped_QExpectedParamName_kProcedureWaitParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWaitParamTypes + (unsigned __int64)i * 24); }
 
 // @f4 0x140714bb0  shared/ai/BGSProcedure.h:336
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWaitParamTypes {

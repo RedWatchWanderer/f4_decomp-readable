@@ -6,7 +6,8 @@
 // dynamic initializer for 'fAvoidNodeRadiusAddSC'  // src: PDB 1.10.155
 
 extern unsigned tls_index;                        // _tls_index
-extern unsigned __int64 SettingT_INISettingCollection_pCollection;                // INISettingCollection instance
+class INISettingCollection;
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;                // INISettingCollection instance
 extern unsigned char fAvoidNodeRadiusAddSC[];                 // fAvoidNodeRadiusAddSC setting
 extern "C" __declspec(thread) int etMemContextS;      // dynamic-initialization guard
 

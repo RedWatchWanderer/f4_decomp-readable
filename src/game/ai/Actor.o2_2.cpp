@@ -1728,7 +1728,7 @@ extern "C" bool IsBow(NiNode* pbone)
 namespace ns_Actor_lambda_b23d0e6b_operator_call {
 extern "C" void RefrInteraction_GetActor(void* self, void** out);
 extern "C" void TESWorldSpace_RemoveFromSky(void* self, void* ptr);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct Cls {
     void* pworld;
@@ -1747,7 +1747,7 @@ extern "C" int Actor_lambda_b23d0e6b_operator_call(Cls* self, Ref** handle)
         RefrInteraction_GetActor(obj, &local);
         void* p = local;
         if (p != nullptr) {
-            if (p != pPlayer_2) {
+            if (p != pPlayer) {
                 void* v = *reinterpret_cast<void**>(self->pworld);
                 TESWorldSpace_RemoveFromSky(v, p);
                 p = local;
@@ -1778,7 +1778,7 @@ extern "C" int Actor_lambda_b23d0e6b_operator_call(Cls* self, Ref** handle)
 namespace ns_Actor_lambda_f2f103e8_operator_call {
 extern "C" void RefrInteraction_GetActor(void* self, void** out);
 extern "C" void TESWorldSpace_AddToSky(void* self, void* ptr);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct Cls {
     void* pworld;
@@ -1797,7 +1797,7 @@ extern "C" int Actor_lambda_f2f103e8_operator_call(Cls* self, Ref** handle)
         RefrInteraction_GetActor(obj, &local);
         void* p = local;
         if (p != nullptr) {
-            if (p != pPlayer_2) {
+            if (p != pPlayer) {
                 void* v = *reinterpret_cast<void**>(self->pworld);
                 TESWorldSpace_AddToSky(v, p);
                 p = local;
@@ -2417,7 +2417,8 @@ extern "C" void TESNPC_ScaleSkinBones_BSPointerHandle(void* form, void* target, 
 
 // Releases the queued reference handle.  src: traced callee
 extern "C" void TaskQueueInterface_QueueClothScaleSkinBones(void* queue, void* source, TESObjectREFR* reference);
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // Hands the reference's target to its base form and releases the handle.
 // src: reasoned name
@@ -2915,7 +2916,8 @@ struct Object4
     void* m0; // +0x0
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueReparentWeapon(void*, void*, void*, int, unsigned char);
 void EquippedWeaponData_ReleaseSounds(void*, int) throw();
 void AIProcess_NotifyInventoryEvent(void*, void*);
@@ -7371,7 +7373,8 @@ struct Container
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 Component* TESObjectREFR_GetWorldSpace(Actor* object);
@@ -8603,7 +8606,8 @@ struct ActorInventoryEvent {
     BGSEquipIndex EquipIndex;
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueReparentWeapon(void*, void*, void*, BGSEquipIndex, bool);
 extern "C" void AIProcess_NotifyInventoryEvent(void*, void*);
 extern "C" void EquippedWeaponData_ReleaseSounds(void*, uint8_t);
@@ -9871,7 +9875,8 @@ struct LookupContext
 };
 
 // The engine object the lookup reads from.  src: reasoned name
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueAttachTorch(void* aOwner, void* aFlags, EntryType* aType, unsigned int aValue);
 

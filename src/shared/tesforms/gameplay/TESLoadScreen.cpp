@@ -531,12 +531,12 @@ void TESLoadScreen::InitItemImpl()
 }   // namespace ns_TESLoadScreen_InitItemImpl
 
 // @f4 0x1404dff40  shared/tesforms/gameplay/TESLoadScreen.cpp:219
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 void TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void TESLoadScreen_CanDisplay(unsigned __int64 auiArg0)
 {
-	TESCondition_IsTrue_TESObjectREFR(auiArg0 + 0x20, pPlayer_2, pPlayer_2);
+	TESCondition_IsTrue_TESObjectREFR(auiArg0 + 0x20, pPlayer, pPlayer);
 }
 
 // @f4 0x1404dff60  shared/tesforms/gameplay/TESLoadScreen.cpp:226

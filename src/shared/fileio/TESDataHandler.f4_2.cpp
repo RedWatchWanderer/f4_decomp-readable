@@ -375,7 +375,8 @@ void TESDataHandler_AddFormToDataHandler(DataHandler *, TESForm *);
 void *BSTSingletonImplicit_ActorValue_QInstance();
 void ActorValue_RegisterActorValues(void *);
 void ActorValue_AddHardcodedActorValuesToDataHandler();
-extern void *pCameraPathManager;
+class BGSCameraPathManager;
+extern BGSCameraPathManager* pCameraPathManager;
 void BGSCameraPathManager_CreateDefaultPath(void *);
 void BGSLocalizedString_SetString(void *, const char *);
 void BSTArray_TESForm_BSTArrayHeapAllocator_Insert_TESWorldSpace(FormArray<TESForm *> *, uint32_t, TESForm *);
@@ -385,7 +386,8 @@ extern NamedFormMap *TESForm_pAllFormsByEditorID;
 void BSReadWriteLock_LockForWrite(void *);
 void BSReadWriteLock_UnlockWrite(void *);
 void TESForm_AllFormsByEditorID_SetAt(NamedFormMap *, const char *, TESForm *);
-extern void *pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_CreateJunkContainer(void *);
 void *Sky_GetInstance();
 void Sky_SetCurrentClimate(void *, unsigned, bool);
@@ -928,7 +930,7 @@ void InitializeDefaultForms(DataHandler *handler) {
             reinterpret_cast<FormWithModel<0x90> *>(pDefLootBag)->model.Set("Clutter\\Sack01.NIF");
         pDefLootBag->Initialize();
         TESDataHandler_AddFormToDataHandler(handler, pDefLootBag);
-        PlayerCharacter_CreateJunkContainer(pPlayer_2);
+        PlayerCharacter_CreateJunkContainer(pPlayer);
     }
     pDefaultUnarmedWeapon = TESForm_GetFormByNumericID(0x1f4);
     if (!pDefaultUnarmedWeapon) {

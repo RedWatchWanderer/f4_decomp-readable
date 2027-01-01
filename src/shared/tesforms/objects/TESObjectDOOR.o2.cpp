@@ -135,7 +135,7 @@ struct WorldSpaceOwnerData {
 
 void* ResolveCachedOrCreatedData(void* apData);
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 // src: PC_PDB_2019 0x14033dd80
@@ -149,7 +149,7 @@ bool TESObjectDOOR::CanActorIgnoreLock(DoorLock* apDoorLock, Actor* apActor, TES
 
     DoorTeleportData* pdata = apDoorRef->GetTeleport();
     if (pdata) {
-        if (apActor->IsFollowing(pPlayer_2))
+        if (apActor->IsFollowing(pPlayer))
             return true;
 
         if ((uint8_t)(apActor->uiFlags >> 12) & 1) {

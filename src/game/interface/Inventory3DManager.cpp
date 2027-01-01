@@ -548,7 +548,8 @@ namespace ns_Inventory3DManager_Begin3D {
 
 extern float fInventory3DItemScreenPosX_uValue_str;
 extern float fInventory3DItemScreenPosY_uValue_str;
-extern uint64_t pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(uint8_t*, uint8_t*);
@@ -583,7 +584,7 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     }
     *(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef = (uint64_t)v0;
     TESForm_SetTemporary(v0);
-    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe0));
+    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe0));
     BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef + 0x100));
     *(uint64_t*)(self + 0x124) = (uint64_t)0;
     *(uint8_t *)&((fields::Inventory3DManager *)self)->bMouseRotation = (uint8_t)0x0;
@@ -6263,19 +6264,9 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_NiAVObject_NiNode(BSTScatterTableB
 namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_NiPointer(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer

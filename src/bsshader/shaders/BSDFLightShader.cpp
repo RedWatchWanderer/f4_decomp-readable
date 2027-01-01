@@ -412,7 +412,7 @@ extern __declspec(thread) RendererState *BSGraphics_pCurContext;
 extern __declspec(thread) DeviceContext *BSGraphics_pContext;
 extern char BSGraphics_gRenderer;
 extern void *BSShader_pCurrentVertexShader;
-static inline ShadowState &shadowState() {
+static inline ShadowState &GetRendererShadowState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->shadow : BSGraphics_pDefaultContext->shadow;
 }
 extern unsigned BSDFLightShaderMacros_GetVertexShaderID(unsigned);
@@ -427,22 +427,22 @@ bool BSDFLightShader::SetupPointLightGeometryStencil(BSLight *apLight) {
     unsigned uipsid = BSDFLightShaderMacros_GetPixelShaderID(260);
     bool bok = BSShader_BeginTechnique(this, uivsid, 0, 0, uipsid);
     if (bok) {
-        ShadowState &raster = shadowState();
+        ShadowState &raster = GetRendererShadowState();
         if (raster.cullMode != 1) {
             raster.dirty |= 4;
             raster.cullMode = 1;
         }
-        ShadowState &depth = shadowState();
+        ShadowState &depth = GetRendererShadowState();
         if (depth.depthMode) {
             depth.dirty |= 8;
             depth.depthMode = 0;
         }
-        ShadowState &write = shadowState();
+        ShadowState &write = GetRendererShadowState();
         if (write.writeMode) {
             write.dirty |= 16;
             write.writeMode = 0;
         }
-        ShadowState &blend = shadowState();
+        ShadowState &blend = GetRendererShadowState();
         if (blend.alphaMode) {
             blend.dirty |= 16;
             blend.alphaMode = 0;
@@ -453,15 +453,15 @@ bool BSDFLightShader::SetupPointLightGeometryStencil(BSLight *apLight) {
         if (pvertexGroup->pBuffer)
             BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pvertexGroup->pBuffer, 0);
         BSGraphics_CheckCurrentThread();
-        ShadowState &bindings = shadowState();
+        ShadowState &bindings = GetRendererShadowState();
         if (pvertexGroup->pBuffer != bindings.geometryConstantBuffer) {
             BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pvertexGroup->pBuffer);
             bindings.geometryConstantBuffer = pvertexGroup->pBuffer;
         }
-        shadowState().clearTexture(0);
-        shadowState().clearTexture(2);
-        shadowState().clearTexture(1);
-        shadowState().clearTexture(3);
+        GetRendererShadowState().clearTexture(0);
+        GetRendererShadowState().clearTexture(2);
+        GetRendererShadowState().clearTexture(1);
+        GetRendererShadowState().clearTexture(3);
     }
     return bok;
 }
@@ -1105,11 +1105,11 @@ struct RenderStateBlock {
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
-static inline RenderStateBlock& StateOf(RenderContext* current)
+static inline RenderStateBlock& GetRendererShadowState()
 {
     const size_t stateOffset = 0x1b70;
-    if (current)
-        return RenderField<RenderStateBlock>(current, stateOffset);
+    if (BSGraphics_pCurContext)
+        return RenderField<RenderStateBlock>(BSGraphics_pCurContext, stateOffset);
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
@@ -1121,10 +1121,10 @@ struct BSDFLightShader {
 void BSDFLightShader::RestoreGeometry()
 {
     if (!(Flags() & 0x100)) {
-        StateOf(BSGraphics_pCurContext).ClearViewAndSlot(3);
-        StateOf(BSGraphics_pCurContext).ClearViewAndSlot(4);
-        StateOf(BSGraphics_pCurContext).ClearViewAndSlot(5);
-        StateOf(BSGraphics_pCurContext).ClearView(8);
+        GetRendererShadowState().ClearViewAndSlot(3);
+        GetRendererShadowState().ClearViewAndSlot(4);
+        GetRendererShadowState().ClearViewAndSlot(5);
+        GetRendererShadowState().ClearView(8);
     }
 }
 }   // namespace ns_BSDFLightShader_RestoreGeometry

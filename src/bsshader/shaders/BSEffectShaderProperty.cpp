@@ -677,7 +677,8 @@ struct NiObject
 
 extern uint8_t BSStripParticleSystem_ms_RTTI;
 extern void* BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
-extern void* BSUtilityShader_pInstance;
+class BSUtilityShader;
+extern BSUtilityShader* BSUtilityShader_pInstance;
 
 extern "C" uint32_t BSFixedString_QLength(BSFixedString* str);
 extern "C" void* BSRenderPass_operator_new(uint64_t size);

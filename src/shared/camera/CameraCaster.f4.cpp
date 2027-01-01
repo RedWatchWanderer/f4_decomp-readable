@@ -850,7 +850,7 @@ bhkCharacterController* Actor_GetCharController(const Actor* apActor);   // Acto
 NiAVObject* AIProcess_GetHeadNode(AIProcess* apProcess);                // AIProcess::GetTorsoNode
 NiPoint3 Get3rdPersonRootOffset(const PlayerCamera* apCamera);           // PlayerCamera::Get3rdPersonRootOffset
 
-extern Actor* pPlayer_2;            // the player
+extern Actor* pPlayer;            // the player
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // PlayerCamera::pinstanceS
 extern const float fBS2HkScaleSC_CameraCaster;       // fBS2HkScaleSC
 extern const float fCameraCasterFadeSittingRadius_uValue_str;       // the torso keep-out radius
@@ -868,7 +868,7 @@ bool CameraCaster::KeepOutOfCharacter(Actor* apActor, NiPoint3& arPoint, float a
     bhkCharacterController* pcontroller = Actor_GetCharController(apActor);
     if (!pcontroller)
     {
-        pcontroller = Actor_GetCharController(pPlayer_2);
+        pcontroller = Actor_GetCharController(pPlayer);
         if (!pcontroller)
             return bResult;
     }

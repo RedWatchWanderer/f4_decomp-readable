@@ -165,7 +165,7 @@ struct SingleObjectRefrHandleArgument;
 
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern void* pPlayer_2;
+    extern void* pPlayer;
     extern void* sOnPlayerEnterVertibirdEventC;
     extern SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(SingleObjectRefrHandleArgument* self, const void* ev, void* ivm);
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
@@ -227,7 +227,7 @@ struct BasicEventHandler {
 uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = static_cast<Form*>(pPlayer_2);
+    Form* obj = static_cast<Form*>(pPlayer);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
@@ -251,7 +251,7 @@ struct GameScript_SingleActorArgument;
 
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern void* pPlayer_2;
+    extern void* pPlayer;
     extern void* sOnPlayerHealTeammateEventC;
     extern GameScript_SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(GameScript_SingleActorArgument* self, const void* ev, void* ivm);
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
@@ -313,7 +313,7 @@ struct BasicEventHandler {
 uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = static_cast<Form*>(pPlayer_2);
+    Form* obj = static_cast<Form*>(pPlayer);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     GameScript_SingleActorArgument arg;
@@ -332,7 +332,7 @@ extern "C" {
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
     extern uint8_t std_Func_impl_vftable_Callable_fun_BSScrapArray;
     extern uint8_t BSScript_ZeroFunctionArguments;
-    extern void* pPlayer_2;
+    extern void* pPlayer;
 }
 
 struct MemoryContextTracker {
@@ -376,7 +376,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerSwimmingEvent& ev, voi
     (void)source;
     (void)ev;
     MemoryContextTracker tracker(0x12);
-    Form* obj = static_cast<Form*>(pPlayer_2);
+    Form* obj = static_cast<Form*>(pPlayer);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -399,7 +399,7 @@ struct SingleObjectRefrHandleArgument;
 
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern void* pPlayer_2;
+    extern void* pPlayer;
     extern void* sOnPlayerUseWorkBenchEventC;
     extern SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(SingleObjectRefrHandleArgument* self, const void* ev, void* ivm);
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
@@ -461,7 +461,7 @@ struct BasicEventHandler {
 uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = static_cast<Form*>(pPlayer_2);
+    Form* obj = static_cast<Form*>(pPlayer);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
@@ -485,7 +485,7 @@ struct SingleObjectRefrHandleArgument;
 
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern void* pPlayer_2;
+    extern void* pPlayer;
     extern void* sOnSpeechChallengeAvailableC;
     extern SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(SingleObjectRefrHandleArgument* self, const void* ev, void* ivm);
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
@@ -547,7 +547,7 @@ struct BasicEventHandler {
 uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = static_cast<Form*>(pPlayer_2);
+    Form* obj = static_cast<Form*>(pPlayer);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     SingleObjectRefrHandleArgument arg;
@@ -1947,7 +1947,7 @@ extern "C" {
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
     extern uint8_t std_Func_impl_vftable_Callable_fun_BSScrapArray;
     extern uint8_t BSScript_ZeroFunctionArguments;
-    extern void* pPlayer_2;
+    extern void* pPlayer;
 }
 
 struct MemoryContextTracker {
@@ -1988,7 +1988,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESLoadGameEvent& ev, void* sourc
     (void)source;
     (void)ev;
     MemoryContextTracker tracker(0x12);
-    Form* obj = static_cast<Form*>(pPlayer_2);
+    Form* obj = static_cast<Form*>(pPlayer);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);

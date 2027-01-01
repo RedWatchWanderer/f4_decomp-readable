@@ -1596,7 +1596,8 @@ struct HandleArray {
     BSTArrayBase base;
 };
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* handle, Actor** out);
 void AIProcess_CheckforNewPackage(void* manager, Actor* ref, bool flag);
@@ -1655,10 +1656,10 @@ void ProcessLists::ProcessLists_Update3DAfterResting() {
                 if (ref->TryChangeSkyCellActorsProcessLevel()) {
                     j = 0;
                 }
-            } else if (ref->Get3D() && (!pparentCell || !TES_IsCellLoaded(tes_2, pparentCell, false))) {
+            } else if (ref->Get3D() && (!pparentCell || !TES_IsCellLoaded(tes, pparentCell, false))) {
                 ref->Set3D(nullptr, true);
             } else if (!ref->Get3D() && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) && pparentCell &&
-                       TES_IsCellLoaded(tes_2, pparentCell, true) && TESObjectCELL_CheckRefWants3D(pparentCell, ref)) {
+                       TES_IsCellLoaded(tes, pparentCell, true) && TESObjectCELL_CheckRefWants3D(pparentCell, ref)) {
                 TESObjectCELL_AddReference_TESObjectCELL_Reference(pparentCell, ref, false);
                 Actor_InitializeChairBedQuickPosition(ref);
                 j = 0;
@@ -2553,7 +2554,7 @@ uint64_t ProcessLists_StopCombatandAlarmonPlayerTeammates(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern uint64_t TESObjectREFR_pPlayerRefr;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 void ProcessLists_StopCombatandAlarmonActor(uint64_t self, Actor* apActor, bool bNotAlarm)
 {
@@ -2568,12 +2569,12 @@ void ProcessLists_StopCombatandAlarmonActor(uint64_t self, Actor* apActor, bool 
         if (!(pprocess == 0)) {
             AIProcess_SetNumberGuardsArresting(pprocess, 0);
         }
-        const uint64_t value821 = pPlayer_2;
+        const uint64_t value821 = pPlayer;
         if (!(reinterpret_cast<uint64_t>(apActor) != value821)) {
             *reinterpret_cast<uint64_t*>(value821 + 0xcf8) = 0;
-            const uint64_t value1051 = pPlayer_2;
+            const uint64_t value1051 = pPlayer;
             *reinterpret_cast<uint8_t*>(value1051 + 0xdff) = (*reinterpret_cast<const uint8_t*>(value1051 + 0xdff) & 0xfb);
-            const uint64_t value1221 = pPlayer_2;
+            const uint64_t value1221 = pPlayer;
             PlayerCharacter_SetEscaping(value1221, 0, 0);
         }
         if (!(static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) != 0)) {
@@ -2875,7 +2876,7 @@ void RefSlot_Clear(void* unused, LockedRef** arLock)
 namespace ns_ProcessLists_AddtoGlobalCrimeList {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -2911,7 +2912,7 @@ void ProcessLists::ProcessLists_AddtoGlobalCrimeList(Crime* apCrime)
 {
     if (!apCrime)
         return;
-    if (apCrime->hCriminal != hPlayer_2)
+    if (apCrime->hCriminal != hPlayer)
         return;
     int32_t slot = apCrime->ecrime;
     if ((uint32_t)slot > 6)
@@ -3485,7 +3486,7 @@ extern bool PlayerCamera_QCameraEquals(const PlayerCamera *, unsigned);
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float BSShaderManager_St_fTimerValues_4, fmaxFrameDifferenceINIS_ProcessLists;
 extern unsigned S49_ProcessLists;
 extern float fClothLODDistanceSqr_uValue_str, fClothTimingBudget_uValue_str;
@@ -3543,7 +3544,7 @@ void ProcessLists::UpdateClothLOD(Actor &arActor, float aActorDistSqrFromPlayer,
   if (&arActor == TESObjectREFR_pPlayerRefr && visible) {
     BSTSmartPointer_VATSCommand spcommand;
     visible =
-        pPlayer_2->methods->Is3rdPersonVisible(pPlayer_2) ||
+        pPlayer->methods->Is3rdPersonVisible(pPlayer) ||
         (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1 && VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, spcommand) &&
          spcommand.pPtr->eAction == 9);
   }
@@ -3896,7 +3897,8 @@ void ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR *apParentRef) {
 
 // @f4 0x140f0d920  game/ai/ProcessLists.cpp:4406
 namespace ns_ProcessLists_AddTempEffect {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueAddTempEffect(void*);
 
 void ProcessLists_AddTempEffect()
@@ -3907,7 +3909,8 @@ void ProcessLists_AddTempEffect()
 
 // @f4 0x140f0d940  game/ai/ProcessLists.cpp:4463
 namespace ns_ProcessLists_RemoveTempEffect {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRemoveTempEffect(void*);
 
 void ProcessLists_RemoveTempEffect()
@@ -4747,7 +4750,8 @@ struct ProcessLists
     void ProcessLists_AlertGuardsToPlayerResistingArrest(TESFaction* target);
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, TESObjectREFR** out) throw();
 void* Actor_GetCrimeTrackingFaction(TESObjectREFR* refr) throw();
@@ -4768,8 +4772,8 @@ void ProcessLists::ProcessLists_AlertGuardsToPlayerResistingArrest(TESFaction* a
         {
             if (refr->IsFlagged() && Actor_GetCrimeTrackingFaction(refr) == apFaction)
             {
-                if (Actor_RequestDetectionLevel(refr, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0)
-                    Actor_StartCombat(refr, pPlayer_2, 0);
+                if (Actor_RequestDetectionLevel(refr, pPlayer, DETECTION_PRIORITY_NORMAL) > 0)
+                    Actor_StartCombat(refr, pPlayer, 0);
             }
             NiRefObject* h = &refr->holder;
             if (((_InterlockedExchangeAdd(&h->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
@@ -4827,7 +4831,7 @@ struct ProcessLists
     void ClearCachedFactionFightReactions() const;
 };
 
-extern Actor* pPlayer_2;   // the player singleton
+extern Actor* pPlayer;   // the player singleton
 
 // BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& arHandle, BSPointerHandleSmartPointer& arSmartPointer);
@@ -4851,7 +4855,7 @@ void ProcessLists::ClearCachedFactionFightReactions() const
                 pRef->DeleteThis();
         }
     }
-    Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, false);
+    Actor_ClearCachedFactionFightReaction_bool(pPlayer, false);
 }
 }   // namespace ns_ProcessLists_ClearCachedFactionFightReactions
 
@@ -7830,7 +7834,8 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 bool Actor_GetCommandState(Actor* object);
 int Actor_RequestDetectionLevel(Actor* object, void* key, uint32_t index);
 bool Actor_ShouldSkipFallOutBehavior(Actor* object, uint32_t index);
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool CheckCanComment(void* ahHandle)
 {
@@ -7839,7 +7844,7 @@ bool CheckCanComment(void* ahHandle)
     Actor* object = spact;
     bool result;
     if (object && object->pCurrentProcess && !object->IsDead(0) && !object->IsInCombat() && !Actor_GetCommandState(object)
-        && object->kind.DoGetSitSleepState() != 7 && Actor_RequestDetectionLevel(object, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0
+        && object->kind.DoGetSitSleepState() != 7 && Actor_RequestDetectionLevel(object, pPlayer, DETECTION_PRIORITY_NORMAL) > 0
         && !(bool)((object->m_uFlags >> 26) & 1) && !object->IsTalking() && !HasOptionalByteAt10Offset570(object->pCurrentProcess)
         && !Actor_ShouldSkipFallOutBehavior(object, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) && (bool)((object->uiFlags >> 13) & 1))
         result = true;
@@ -9368,7 +9373,8 @@ struct BSTempEffect {
     virtual void Detach();  // +0x150
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueDetachTempEffect(void* manager, BSTempEffect* item);
 
 struct ItemIterator_BSTArray_ForEach_DetachTempEffectFunctor {
@@ -10927,7 +10933,7 @@ private:
   ActorPtr &operator=(const ActorPtr &);
 };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &, Actor *&) throw();
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
   bool empty() const { return size == 0; }
   const ActorHandle *begin() const {
@@ -10985,7 +10991,7 @@ void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter
       current->release();
     }
   }
-  Actor *player = pPlayer_2;
+  Actor *player = pPlayer;
   float distance = (player->position - NiPoint3A(center)).lengthSquared();
   if (!(distance >= radius * radius)) {
     ActorPtr selected(player);
@@ -11038,7 +11044,7 @@ private:
   ActorPtr &operator=(const ActorPtr &);
 };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &, Actor *&) throw();
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
   bool empty() const { return size == 0; }
   const ActorHandle *begin() const {
@@ -11105,7 +11111,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
       current->release();
     }
   }
-  Actor* player = pPlayer_2;
+  Actor* player = pPlayer;
   float distance = (player->position - NiPoint3A(arCenter)).lengthSquared();
   if (!(distance >= afRadius * afRadius)) {
     ActorPtr selected(player);
@@ -12188,7 +12194,7 @@ struct QueryResult { uint8_t unk00; };
 struct FoundRef { Topic* topic; };
 struct Sink;
 
-extern Topic* pPlayer_2;
+extern Topic* pPlayer;
 extern Topic* TESObjectREFR_pPlayerRefr;
 extern Sink* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -12237,7 +12243,7 @@ int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
                 }
                 else
                 {
-                    if (found != pPlayer_2 && found->unk300 != 0)
+                    if (found != pPlayer && found->unk300 != 0)
                     {
                         if (!Actor_ChangeProcessLevel_bool(found, &checkResult, result != 0, 0))
                         {
@@ -12351,7 +12357,8 @@ namespace ns_DetachTempEffectFunctor_operator_call {
 struct DetachTempEffectFunctor { bool bImmediate; };   // the members used here
 
 extern "C" void TaskQueueInterface_QueueDetachTempEffect(void* self);
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct Vtbl {
     uint8_t unk00[0x150];
@@ -14282,12 +14289,13 @@ void Array::BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_InitialRese
 
 // @f4 0x140f1aed0  game/ai/ProcessLists.cpp:6127
 namespace ns_ProcessListMovementInterface_IsPlayerWaiting {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_IsSleepingorResting(void*);
 
 void ProcessListMovementInterface_IsPlayerWaiting()
 {
-    PlayerCharacter_IsSleepingorResting(pPlayer_2);
+    PlayerCharacter_IsSleepingorResting(pPlayer);
 }
 }   // namespace ns_ProcessListMovementInterface_IsPlayerWaiting
 

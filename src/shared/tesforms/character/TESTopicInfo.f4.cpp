@@ -184,7 +184,8 @@ public:
     TESResponse* m_ListResponses;    // +0x48
 };
 
-extern void* TESTopic_pLastTopic;
+class TESTopic;
+extern TESTopic* TESTopic_pLastTopic;
 extern TextTable AllPromptMap_at_8;
 extern VoiceTable AllOverrideFilenameMap_at_8;
 extern const uint16_t TESQuestStage_usInvalidStageIndexC;
@@ -1929,7 +1930,7 @@ public:
     BSPointerHandle<TESObjectREFR> hActorTarget;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class BGSScenePhase
 {
@@ -2092,7 +2093,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     }
     else
     {
-        pscene->SetLastTarget(pPlayer_2);
+        pscene->SetLastTarget(pPlayer);
     }
 }
 }   // namespace ns_TESTopicInfo_StartScene

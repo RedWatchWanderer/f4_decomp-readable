@@ -171,7 +171,8 @@ void init_hkbParticleSystemEventPayloadClass()
 }
 
 // @f4 0x142b04d60  Havok/behavior/utilities/classes/reflections/hkbParticleSystemEventPayloadReflection.cpp:130
-extern void* hkbParticleSystemEventPayloadSystemTypeEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbParticleSystemEventPayloadSystemTypeEnum;
 extern void* hkbParticleSystemEventPayloadClass_Members_0_m_enum;
 
 void* init_hkbParticleSystemEventPayloadClass_Members()

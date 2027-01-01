@@ -39,8 +39,8 @@ extern "C" __declspec(dllimport) int _fmode;
 extern "C" __declspec(dllimport) int _commode;
 
 extern int managedapp;       // managedapp
-extern _PVFV* onexitbegin_2;    // __onexitbegin
-extern _PVFV* onexitend_2;    // __onexitend
+extern _PVFV* onexitbegin;    // __onexitbegin
+extern _PVFV* onexitend;    // __onexitend
 extern int fmode;       // the image's _fmode setting
 extern int commode;       // the image's _commode setting
 extern int defaultmatherr;       // __defaultmatherr
@@ -77,7 +77,7 @@ int pre_c_init()
 {
     managedapp = check_managed_app();
     __set_app_type(2);
-    onexitbegin_2 = onexitend_2 = (_PVFV*)EncodePointer((_PVFV*)(-1));
+    onexitbegin = onexitend = (_PVFV*)EncodePointer((_PVFV*)(-1));
     _fmode = fmode;
     _commode = commode;
     RTC_Initialize();

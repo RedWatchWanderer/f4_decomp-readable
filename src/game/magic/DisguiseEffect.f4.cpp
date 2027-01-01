@@ -524,7 +524,7 @@ enum DETECTION_PRIORITY // src: PC_PDB_2019 (name); the one value used here
     DETECTION_PRIORITY_NORMAL = 3
 };
 
-extern Actor* pPlayer_2; // the player
+extern Actor* pPlayer; // the player
 
 // src: PC_PDB_2019 0x140daa3a0, Actor::AddDetectionListener
 bool Actor_AddDetectionListener(Actor* apActor, Actor* apTarget, DetectionListener* apListener, DETECTION_PRIORITY aePriority);
@@ -546,7 +546,7 @@ namespace DisguiseEffect
         {
             if (!IsDead(apActor, false))
             {
-                Actor_AddDetectionListener(apActor, pPlayer_2, pListener, DETECTION_PRIORITY_NORMAL);
+                Actor_AddDetectionListener(apActor, pPlayer, pListener, DETECTION_PRIORITY_NORMAL);
             }
             return true;
         }

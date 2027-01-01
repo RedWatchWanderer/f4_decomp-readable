@@ -459,7 +459,7 @@ public:
 
 extern SettingT<GameSettingCollection> iWorkshopSettlerPopulationMax; // src: setting name
 extern TESObjectREFR* WorkshopAssignHome_DO_pForm;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 extern unsigned int Workshop_GetPopulation(const TESForm* workshop);
 extern void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* movie, Scaleform::GFx::Value* value,
@@ -507,7 +507,7 @@ bool lambda_830a8caa0c7b4d97ea59150812389743::operator()(
     if (__this->sourceWorkshop == WorkshopAssignHome_DO_pForm)
     {
         const int baseLimit = iWorkshopSettlerPopulationMax.uValue.i;
-        const ActorValueOwner& owner = pPlayer_2->GetActorValueOwner();
+        const ActorValueOwner& owner = pPlayer->GetActorValueOwner();
         const ActorValueInfo* charisma = BSTSingletonImplicit<ActorValue>::QInstance().charisma;
         if (static_cast<float>(Workshop_GetPopulation(apWorkshop)) >=
             owner.GetActorValue(*charisma) + static_cast<float>(baseLimit))

@@ -545,7 +545,7 @@ extern const char* sObjectInUse_uValue_str;
 extern const char* sFailedActivation_uValue_str;
 
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class PlayerCharacter : public Actor
 {
@@ -566,7 +566,7 @@ bool PlayerCharacter::InitiateSitSleepPackage(TESObjectREFR* apCurrentFurniture)
     bool bResult = false;
     if (!(cFlagsDFD & 0x80) && apCurrentFurniture) {
         if (apCurrentFurniture->HasFreeMarker(true)) {
-            pPlayer_2->IsPathingComplete();
+            pPlayer->IsPathingComplete();
             m_uFlags.SetBit(false, 0x10000);
             cFlagsDFD |= 0x80;
             SetPlayerControls(!(cFlagsDFE & 1) && !(cFlagsDFD & 0x80) && !(cFlagsDFE & 2));

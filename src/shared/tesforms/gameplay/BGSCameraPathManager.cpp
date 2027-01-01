@@ -210,7 +210,8 @@ void BGSCameraPathManager::CreateDefaultPath()
 }   // namespace ns_BGSCameraPathManager_CreateDefaultPath
 
 // @f4 0x1404a1f10  shared/tesforms/gameplay/BGSCameraPathManager.cpp:58
-extern void* BGSCameraPathManager_pDefaultPath;
+class BGSCameraPath;
+extern BGSCameraPath* BGSCameraPathManager_pDefaultPath;
 
 void* BGSCameraPathManager_GetDefaultPath()
 {

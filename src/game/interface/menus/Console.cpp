@@ -210,7 +210,7 @@ void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* commandI
 // @f4 0x14125bc80  game/interface/menus/Console.cpp:1708
 
 class TESQuest;
-extern void* Console_pScopeQuest;
+extern TESQuest* Console_pScopeQuest;
 
 void Console::SetScopeQuest(TESQuest* apQuest)
 {
@@ -760,7 +760,7 @@ extern uint64_t sConsoleINIFile_uValue_str;
 extern uint64_t sConsoleDefaultINIFile_uValue_str;
 extern uint64_t ConsoleMacroArray;
 extern uint32_t ConsoleMacroArray_iSize;
-extern uint64_t ConsoleHotkeyArray_2;
+extern uint64_t ConsoleHotkeyArray;
 extern uint32_t ConsoleHotkeyArray_iSize;
 extern void ReadConsoleFile_2(uint64_t, uint64_t, uint8_t);
 extern void ConsoleHotkey_dtor(uint64_t);
@@ -787,17 +787,17 @@ void ReadConsoleFiles(uint8_t *apUserName)
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleMacroArray));
     ConsoleMacroArray_iSize = 0;
   }
-  if (ConsoleHotkeyArray_2 != 0) {
+  if (ConsoleHotkeyArray != 0) {
     if (ConsoleHotkeyArray_iSize != 0) {
       value2 = (uint64_t)ConsoleHotkeyArray_iSize;
-      value3 = ConsoleHotkeyArray_2;
+      value3 = ConsoleHotkeyArray;
       do {
         ConsoleHotkey_dtor((uint64_t)(value3));
         value3 = value3 + 0x30;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleHotkeyArray_2));
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleHotkeyArray));
     ConsoleHotkeyArray_iSize = 0;
   }
   while ((apUserName != (uint8_t *)0x0 && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), value1 != '\0'))) {
@@ -854,7 +854,7 @@ struct ConsoleHotkey {
   bool hidden;
 };
 extern ConsoleList<ConsoleMacro> ConsoleMacroArray;
-extern ConsoleList<ConsoleHotkey> ConsoleHotkeyArray_2;
+extern ConsoleList<ConsoleHotkey> ConsoleHotkeyArray;
 // src: console macro and hotkey INI section names
 void WriteConsoleFile(const char *apFileName) {
   char pfileName[260];
@@ -878,17 +878,17 @@ void WriteConsoleFile(const char *apFileName) {
       }
       consoleFile.write("\r\n", 2);
     }
-    if (ConsoleHotkeyArray_2.size) {
+    if (ConsoleHotkeyArray.size) {
       char pheader[sizeof("[Hotkeys]\r\n")];
       memcpy(pheader, "[Hotkeys]\r\n", sizeof(pheader));
       consoleFile.print(pheader);
-      for (unsigned i = 0; i < ConsoleHotkeyArray_2.size; ++i) {
+      for (unsigned i = 0; i < ConsoleHotkeyArray.size; ++i) {
 
-        if (!ConsoleHotkeyArray_2[i].hidden) {
+        if (!ConsoleHotkeyArray[i].hidden) {
           char pline[1024];
           FormatTextBuffer(pline, sizeof(pline), "%s=%s\r\n",
-                           ConsoleHotkeyArray_2[i].name.c_str(),
-                           ConsoleHotkeyArray_2[i].value.c_str());
+                           ConsoleHotkeyArray[i].name.c_str(),
+                           ConsoleHotkeyArray[i].value.c_str());
           consoleFile.print(pline);
         }
       }
@@ -2331,14 +2331,14 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int result;
-    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
+    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
     } else {
@@ -2399,13 +2399,13 @@ public:
     template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x141260870
 template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     {
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
         if (interior)
@@ -4171,7 +4171,7 @@ void init_Console_spNonRefPick3D()
 
 // @f4 0x142ac70e0  game/interface/menus/Console.cpp:212
 namespace ns_init_ConsoleHotkeyArray {
-extern unsigned char ConsoleHotkeyArray_2[];
+extern unsigned char ConsoleHotkeyArray[];
 extern unsigned char ConsoleHotkeyArray_iSize[];
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -4180,7 +4180,7 @@ void atexit_ConsoleHotkeyArray();
 
 void init_ConsoleHotkeyArray()
 {
-    BSTArrayHeapAllocator_ctor(ConsoleHotkeyArray_2);
+    BSTArrayHeapAllocator_ctor(ConsoleHotkeyArray);
     BSTArrayBase_ctor(ConsoleHotkeyArray_iSize);
     atexit_atonexit(atexit_ConsoleHotkeyArray);
 }
@@ -4723,7 +4723,7 @@ void atexit_Console_spNonRefPick3D()
 
 // @f4 0x142bf0b10
 namespace ns_atexit_ConsoleHotkeyArray {
-extern BSTArrayHeapAllocator ConsoleHotkeyArray_2;
+extern BSTArrayHeapAllocator ConsoleHotkeyArray;
 extern BSTArrayBase ConsoleHotkeyArray_iSize;
 void ConsoleHotkey_dtor(void* item);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -4732,7 +4732,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 // Destroys the global array at 0x145adb468: its items (ConsoleHotkey_dtor), its block, then the base and allocator.
 void atexit_ConsoleHotkeyArray()
 {
-    char* item = static_cast<char*>(ConsoleHotkeyArray_2.data);
+    char* item = static_cast<char*>(ConsoleHotkeyArray.data);
     if (item) {
         uint32_t count = ConsoleHotkeyArray_iSize.size;
         if (count) {
@@ -4742,11 +4742,11 @@ void atexit_ConsoleHotkeyArray()
                 item += 0x30;
             } while (--n);
         }
-        ConsoleHotkeyArray_2.Deallocate();
+        ConsoleHotkeyArray.Deallocate();
         ConsoleHotkeyArray_iSize.size = 0;
     }
     BSTArrayBase_dtor(&ConsoleHotkeyArray_iSize);
-    BSTArrayHeapAllocator_dtor(&ConsoleHotkeyArray_2);
+    BSTArrayHeapAllocator_dtor(&ConsoleHotkeyArray);
 }
 }   // namespace ns_atexit_ConsoleHotkeyArray
 

@@ -106,7 +106,8 @@ void* NiStandardAllocator::Allocate(
 // @f4 0x141b40a30  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:110
 namespace ns_NiStandardAllocator_Deallocate {
 class NiStandardAllocator;
-extern void* NiStandardAllocator_ms_pkSmallAlloc;
+class NiSmallObjectAllocator;
+extern NiSmallObjectAllocator* NiStandardAllocator_ms_pkSmallAlloc;
 
 void NiSmallObjectAllocator_Deallocate(void* table, uint8_t* data, uint64_t value);
 void NiExternalAlignedFree(uint8_t* data);
@@ -440,7 +441,8 @@ bool NiStandardAllocator_VerifyAddress(const NiStandardAllocator*)
 }   // namespace ns_NiStandardAllocator_VerifyAddress
 
 // @f4 0x141b40fb0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:351
-extern void* NiStandardAllocator_ms_pkSmallAlloc;
+class NiSmallObjectAllocator;
+extern NiSmallObjectAllocator* NiStandardAllocator_ms_pkSmallAlloc;
 
 void* NiStandardAllocator_GetSmallAllocator()
 {

@@ -160,7 +160,7 @@ class PlayerCharacter : public Actor
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;              // TESObjectREFR::pPlayerRefr
-extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer
+extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer
 
 NiAVObject* AIProcess_GetHeadNode(AIProcess* process);   // src: PC_PDB_2019 (AIProcess::GetTorsoNode)
 // The constructor and the Actor members below are called by address: the shared Actor.h does not declare them, so
@@ -227,7 +227,7 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
         if (&arActor == TESObjectREFR_pPlayerRefr)
         {
             BGSObjectInstanceT<TESObjectWEAP> weap;
-            Actor_GetCurrentWeapon(pPlayer_2.m_pObject, &weap, BGSEquipIndex_DEFAULT);
+            Actor_GetCurrentWeapon(pPlayer.m_pObject, &weap, BGSEquipIndex_DEFAULT);
             if (weap.pObject != nullptr)
             {
                 const TESObjectWEAP::InstanceData* pWeaponData = static_cast<const TESObjectWEAP::InstanceData*>(weap.spInstanceData.pPtr);
@@ -697,7 +697,7 @@ extern "C" {
     extern const float real_3a83126f, real_3f000000;
     extern const float NiPoint3_INFINITY_POINT3, NiPoint3_INFINITY_POINT3_y, NiPoint3_INFINITY_POINT3_z;
     extern const char str_UIVATSCameraIn[];
-    extern Actor* pPlayer_2;
+    extern Actor* pPlayer;
     extern BSTimer appTimer;
     extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
     extern BGSCameraPathManager* pCameraPathManager;
@@ -892,7 +892,7 @@ void VATS::Update() {
             BSAutoLock<BSSpinLock> queueLock(vats->spinLock);
             if (vats->mode != VATS::None) {
                 BSTSmartPointer_VATSCommand active;
-                if (pPlayer_2->IsInSyncAnim() ||
+                if (pPlayer->IsInSyncAnim() ||
                     (VATS_GetCurrentAction(vats, &active) && active->bStranger)) {
                     BSTSmartPointer_VATSCommand head;
                     bool hasHead;
@@ -962,7 +962,7 @@ void VATS::Update() {
                     SendHUDMessage_ShowPerkVaultBoyOnHUD(BSFixedString_ctor_char(&perkMovie, "Components/VaultBoys/Perks/PerkClip_4c929.swf"), sound);
                     BSFixedString_dtor(&perkMovie);
                     float ffillCriticalCharge = 0.0f;
-                    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SET_VATS_CRIT_FILL_ON_STRANGER, pPlayer_2, &ffillCriticalCharge);
+                    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SET_VATS_CRIT_FILL_ON_STRANGER, pPlayer, &ffillCriticalCharge);
                     if (ffillCriticalCharge > 0.0f)
                         IncreaseCriticalCharge_float(0.0f, true);
                 }
@@ -1044,7 +1044,7 @@ void VATS::Update() {
         if (!VATSUtils_bWaitingForPath) {
             BSTSmartPointer_VATSCommand spnextCommand(vats->commands.size > 1 ? BSTSmartPointer_VATSCommand(vats->commands.Entries()[1]) : BSTSmartPointer_VATSCommand());
             bool chain = spnextCommand && spnextCommand->bAttemptChain &&
-                Actor_GetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT) == ATTACK_STATE_NEXT_ATTACK &&
+                Actor_GetAttackState(pPlayer, BGSEquipIndex_DEFAULT) == ATTACK_STATE_NEXT_ATTACK &&
                 target && !target->methods->isDead(target, false) &&
                 ActionPoints_IsMeleeAttackAction(spcurrentCommand->action) && spnextCommand->bExecuteAction &&
                 ActionPoints_IsMeleeAttackAction(spnextCommand->action) && !spcurrentCommand->bCriticalAttack &&
@@ -1251,7 +1251,7 @@ extern "C" void VATS_PrepareCommandQueue(VATS* vats, BSTSmartPointer_VATSCommand
     if (idx == static_cast<unsigned>(-1))
         return;
 
-    unsigned loadedAmmo = Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT);
+    unsigned loadedAmmo = Actor_GetCurrentAmmoCount(pPlayer, BGSEquipIndex_DEFAULT);
     if (loadedAmmo == 0) {
         RefHandle tgt = (*spCommand)->target;
         VATS_SetupReloadCommand(&vats->reloadCommand, &tgt, &(*spCommand)->aimAt);
@@ -1265,10 +1265,10 @@ extern "C" void VATS_PrepareCommandQueue(VATS* vats, BSTSmartPointer_VATSCommand
         return;
     }
 
-    TESAmmo* ammo = Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+    TESAmmo* ammo = Actor_GetCurrentAmmo(pPlayer, BGSEquipIndex_DEFAULT);
     unsigned totalAmmo = static_cast<unsigned>(-1);
     if (!ammo || !(ammo->flags & 2))
-        totalAmmo = TESAmmo_GetInventoryAmmoTotal(pPlayer_2, ammo);
+        totalAmmo = TESAmmo_GetInventoryAmmoTotal(pPlayer, ammo);
 
     unsigned shotsAvailable = ammo ? (totalAmmo < (*spCommand)->fireShots ? totalAmmo : (*spCommand)->fireShots) : 1;
     unsigned char origShots = (*spCommand)->fireShots;
@@ -1345,7 +1345,7 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const BST
     VATSCameraContext_UpdateCurrentCameraAction(ctx, spCommand->pPtr, (*spAttacker)->state.meleeAttackState, spFirstProjectile, spLastProjectile);
 
     BGSObjectInstanceT_TESObjectWEAP playerWeapon;
-    Actor_GetCurrentWeapon(pPlayer_2, &playerWeapon, BGSEquipIndex_DEFAULT);
+    Actor_GetCurrentWeapon(pPlayer, &playerWeapon, BGSEquipIndex_DEFAULT);
 
     if (ctx->camera && ActionPoints_IsMeleeAttackAction(ctx->cameraCommand->action)) {
         if (ctx->camera->cameraAction == BGSCameraShot::Shoot &&
@@ -1455,7 +1455,7 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const BST
                     if (ctx->pImagespaceMod && cmdTarget)
                         ctx->pImagespaceMod->target = cmdTarget->methods->get3DFirst(cmdTarget, false);
                     if (hasScope) {
-                        unsigned gs = pPlayer_2->state.gunState;
+                        unsigned gs = pPlayer->state.gunState;
                         if (gs == 6 || gs == 8) {
                             BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);
                             TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
@@ -2315,7 +2315,7 @@ namespace BSContainer
 }
 
 // src: reasoned name (the player character)
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 
 // src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
 // Q14: keeps the NiPointer as a member; derived from NiPointer, the looked-up pointer is kept in a register after
@@ -2384,7 +2384,7 @@ namespace
             {
                 float fdelay = 0.0f;
                 float fdamage = 0.0f;
-                if (!spactor->WouldSpellKill(pPlayer_2, pSpell, bSpellFlag, fdelay, fdamage, true))
+                if (!spactor->WouldSpellKill(pPlayer, pSpell, bSpellFlag, fdelay, fdamage, true))
                 {
                     // This member would survive: not all of them would die, so there is no target to pick.
                     // End the loop and stop the walk over the groups.
@@ -2398,7 +2398,7 @@ namespace
                 else
                 {
                     // Squared distance from the player to this member.
-                    __m128 vDelta = _mm_sub_ps(_mm_load_ps(&pPlayer_2->location.x),
+                    __m128 vDelta = _mm_sub_ps(_mm_load_ps(&pPlayer->location.x),
                                                _mm_load_ps(&spactor->location.x));
                     // Q14: the difference is also kept as four floats; without that copy the frame is 16 bytes
                     // smaller and the locals move to other stack slots.
@@ -3125,7 +3125,7 @@ extern SettingT<GameSettingCollection> fVATSCamTransRBStrengthCap;
 extern float appTimer_fRealTimeDelta;
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 extern BGSCameraPathManager *pCameraPathManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern BSTimer appTimer;
@@ -3223,7 +3223,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
   VATSCameraContext_UpdateCurrentCameraAction(this, *aspCurrentCommand.pPtr, aspVATSAttacker->nMeleeAttackState, aspFirstProjectile,
                 aspLastProjectile);
 
-  BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+  BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
 
   if (pCamera && ActionPoints_IsMeleeAttackAction(spCameraCommand.pPtr->eAction)) {
     if (pCamera->eCamAction == 0 && (spCameraCommand.pPtr->ucFlags1 & 8) && !(fDynamicCamCutTime < 0.0f))
@@ -3320,7 +3320,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
             pImagespaceMod->SetTarget(p3D);
           }
           if (bweaponHasScope) {
-            unsigned int uiGunState = pPlayer_2->nGunState;
+            unsigned int uiGunState = pPlayer->nGunState;
             // Only states 6 and 8 display the scope.
             if (((uiGunState - 6u) & ~2u) == 0) {
               BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);

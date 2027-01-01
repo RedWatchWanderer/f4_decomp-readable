@@ -445,7 +445,7 @@ public:
 class Actor : public ActorHead, public ActorState {
 };
 // The player.  src: reasoned
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // The confirmation box of the examine menu.  src: PC_PDB_2019 (class name)
 class ExamineConfirmMenu {
@@ -605,7 +605,7 @@ void ExamineMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         UpdateModSlotList();
         menuObj.Invoke("ExecuteQueuedActions");
     }
-    if (bQueueHide && pPlayer_2->DoGetSitSleepState() == kSitSleep_IsSitting) {
+    if (bQueueHide && pPlayer->DoGetSitSleepState() == kSitSleep_IsSitting) {
         ShutdownMenu();
         bQueueHide = false;
         bHiding = true;
@@ -2329,7 +2329,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 // The player.  src: reasoned
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // The game's inventory lists.  src: PC_PDB_2019 (namespace name)
 namespace InventoryInterface {
@@ -2441,7 +2441,7 @@ UI_MESSAGE_RESULTS ExamineMenu::ProcessMessage(UIMessage& arMessage)
     if (!bQueueHide && !bHiding && arMessage.eType == kMessage_Show) {
         IUIMessageData* messageData = arMessage.QData();
         ExamineMenuInitData* pparams = messageData ? static_cast<ExamineMenuMessageData*>(messageData)->initData : 0;
-        InventorySource = pparams ? pparams->inventorySource : pPlayer_2->GetHandle();
+        InventorySource = pparams ? pparams->inventorySource : pPlayer->GetHandle();
         InspectMode = pparams ? pparams->inspectMode : false;
         InspectingFeaturedItem = pparams ? pparams->inspectingFeaturedItem : false;
         InspectingSingleItem = pparams ? pparams->inspectingSingleItem : false;
@@ -2933,7 +2933,7 @@ public:
 struct ModelHandle {
   void *pEntry;
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern int Actor_GetSex(const Actor *);
 extern const char *TESObjectARMA_GetBipedModel(TESObjectARMA *, int);
 extern void BGSObjectInstanceExtra_CreateBaseInstanceData(const BGSObjectInstanceExtra *,
@@ -3075,7 +3075,7 @@ void ExamineMenu::ShowCurrent3D() {
         }
         BSModelDB::ArgsType args;
         TESObjectARMA *addon = (*parmorModelA)[index].pArmorAddon;
-        const char *model = TESObjectARMA_GetBipedModel(addon, Actor_GetSex(pPlayer_2));
+        const char *model = TESObjectARMA_GetBipedModel(addon, Actor_GetSex(pPlayer));
         BSModelDB_Request(model, hattachPointSource3D, args, 1);
       }
     }
@@ -9356,7 +9356,8 @@ struct ModChoiceData
 };
 
 bool BGSConstructibleObject_ListHasRequiredItems(void* owner, void* list, void* a, void* b);
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 // One rank of the visible list.
 struct RankElement
@@ -9435,8 +9436,10 @@ struct PerkSearch
     bool FavoritesManager_IsModFavorite(BGSConstructibleObject* link);
 };
 extern PerkSearch* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-extern void* nsUIUtils_pModdedObject;
-extern void* nsUIUtils_pModdedInstanceData;
+class TESBoundObject;
+extern TESBoundObject* nsUIUtils_pModdedObject;
+class TBO_InstanceData;
+extern TBO_InstanceData* nsUIUtils_pModdedInstanceData;
 
 
 struct PerkListBuilder;
@@ -9567,7 +9570,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     menu->Refresh();
     bool hasRequired = (BGSConstructibleObject_ListHasRequiredItems(entry->pRequiredItems, menu->OptimizedAutoBuildInv_mLock, 0, 0)
         && (!entry->pRecipe || !entry->pRecipe->Conditions
-            || ((ConditionList*)&entry->pRecipe->Conditions)->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)))
+            || ((ConditionList*)&entry->pRecipe->Conditions)->TESCondition_IsTrue_TESObjectREFR(pPlayer, pPlayer)))
         || looseModFound;
     {
         Value hasRequiredValue(hasRequired);

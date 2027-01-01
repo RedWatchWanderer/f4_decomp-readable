@@ -756,12 +756,12 @@ template <class T> inline void BSTGlobalEvent::Notify(const T& arEvent)
 
 extern const char* sRandomDoorTeleportFailureMessage_uValue_str;
 extern const char* sOpenWithKey_uValue_str;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TESBoundObject* pLockpick;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESImageSpaceModifier* TransitionCellExitEffect_pForm;
 extern TESImageSpaceModifier* TransitionCellEnterEffect_pForm;
-extern TES* tes_2;
+extern TES* tes;
 
 class TESObjectDOOR : public TESBoundObject
 {
@@ -819,7 +819,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         if (!pprocess)
             return false;
         if ((pprocess->GetCurrentFurniture().iBits != 0 && pactionActor->DoGetSitSleepState() != 0)
-            || (pactionActor->IsOnMount() && ptelData && (pactionActor != TESObjectREFR_pPlayerRefr || !BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(pPlayer_2->QCommandTarget()))))
+            || (pactionActor->IsOnMount() && ptelData && (pactionActor != TESObjectREFR_pPlayerRefr || !BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(pPlayer->QCommandTarget()))))
             return false;
         if (pactionActor == TESObjectREFR_pPlayerRefr)
             pactionActor->pCurrentProcess->ProcessGreet(pactionActor, DT_MISCELLANEOUS, DST_MISC_PLAYER_ACTIVATE_DOOR, apItemActivated, 0, false, false, false, false);
@@ -838,7 +838,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
                     char pkeymessage[255];
                     BSsprintf(pkeymessage, 255, pformat, plock->pKey->GetFullName());
                     SendHUDMessage::ShowHUDMessage(pkeymessage, "UILockpickingUnlock", true, true);
-                    apItemActivated->ActivateRef(pPlayer_2, 0, 1, false, false, false);
+                    apItemActivated->ActivateRef(pPlayer, 0, 1, false, false, false);
                     return true;
                 }
             }
@@ -846,7 +846,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             {
                 bool bunlocked = pactionActor->HasObjects(pLockpick, POTYPE_NONE, 1, 0, eunused);
                 if (pactionActor == TESObjectREFR_pPlayerRefr)
-                    bunlocked = pPlayer_2->TryUnlockObject(apItemActivated, false);
+                    bunlocked = pPlayer->TryUnlockObject(apItemActivated, false);
                 if (!bunlocked)
                     return false;
                 if (pextralock)
@@ -868,15 +868,15 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         BGSOpenCloseForm::HandleActivate(apItemActivated, apActionRef);
     if (!ptelData || !pactionActor)
     {
-        if (pactionActor == pPlayer_2)
+        if (pactionActor == pPlayer)
         {
             BSTGlobalEvent::Notify(PickRefStateChangedEvent());
-            if (pPlayer_2->iEscaping)
-                pPlayer_2->SetEscaping(true, false);
+            if (pPlayer->iEscaping)
+                pPlayer->SetEscaping(true, false);
         }
         return true;
     }
-    if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pactionActor) || pprocess->GetFadeState() == AIProcess::FADE_TELEPORT_OUT
+    if (pPlayer->IsSleepingorResting() || Actor_GetProcessLevel(pactionActor) || pprocess->GetFadeState() == AIProcess::FADE_TELEPORT_OUT
         || (pprocess->GetFadeState() == AIProcess::FADE_OUT && (cFlags & 2)))
     {
         TESObjectCELL* ptelcell = ptelData->GetTeleportCell();
@@ -890,7 +890,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         pactionActor->m_uFlags &= ~0x2000;
         if (pactionActor->IsEscortingPlayer())
             pactionActor->ClearPath();
-        if (ptelcell && tes_2->IsCellLoaded(ptelcell, false))
+        if (ptelcell && tes->IsCellLoaded(ptelcell, false))
         {
             apActionRef->SetAngleOnReferenceZ(ptelData->GetTeleportRotation().z);
             apActionRef->SetAngleOnReferenceX(0.0f);
@@ -900,7 +900,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     }
     if (pOpenSound)
     {
-        if (pactionActor == pPlayer_2)
+        if (pactionActor == pPlayer)
             UIUtils::PlayMenuSound(pOpenSound, true);
         else if (apItemActivated->Get3D())
         {
@@ -917,9 +917,9 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             }
         }
     }
-    if (pactionActor == pPlayer_2 && ptelData->pTransitionCell)
+    if (pactionActor == pPlayer && ptelData->pTransitionCell)
     {
-        if (pPlayer_2->pParentCell == ptelData->pTransitionCell)
+        if (pPlayer->pParentCell == ptelData->pTransitionCell)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spotherdoor(ptelData->QLinkedDoor());
             if (spotherdoor)
@@ -931,7 +931,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
                 if (!pdoor)
                     pdoor = apItemActivated;
                 NiTransform playertrans;
-                pPlayer_2->GetTransform(playertrans);
+                pPlayer->GetTransform(playertrans);
                 PLAYER_TARGET_LOC loc;
                 NiPoint3A offset; // Q14: from the door to the player, kept for the bytes (the PDB lists no such local): 4424 B with it in both blocks (exact), 4424 B with the subtraction written inside the expression in both, 524 bytes differing
                 offset.x = playertrans.m_Translate.x - pdoor->data.Location.x;
@@ -940,13 +940,13 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
                 loc.Location = spotherdoor->data.Location + deltatrans.m_Rotate * offset;
                 playertrans.m_Rotate = playertrans.m_Rotate * deltatrans.m_Rotate;
                 playertrans.m_Rotate.ToEulerAnglesXYZ(loc.Angle.x, loc.Angle.y, loc.Angle.z);
-                loc.Angle.x = pPlayer_2->GetLooking();
+                loc.Angle.x = pPlayer->GetLooking();
                 loc.pWorld = spotherdoor->GetWorldSpace();
                 if (!loc.pWorld)
                     loc.pInterior = spotherdoor->pParentCell;
                 loc.bAllowAutoSave = !ptelData->QFlag(1);
                 loc.bPreventLoadMenu = true;
-                pPlayer_2->RequestPositionPlayer(loc);
+                pPlayer->RequestPositionPlayer(loc);
                 ReleaseTransitionCell(*ptelData->pTransitionCell);
                 pdoor->RemoveTeleport();
                 if (TransitionCellExitEffect_pForm)
@@ -955,13 +955,13 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         }
         else if (BGSOpenCloseForm::GetOpenState(apItemActivated) == BGSOpenCloseForm::OBJECT_OPEN || BGSOpenCloseForm::GetOpenState(apItemActivated) == BGSOpenCloseForm::OBJECT_CLOSING)
         {
-            if (IsRefInTransitionCell(*pPlayer_2, *apItemActivated) && TransitionCellEnterEffect_pForm)
+            if (IsRefInTransitionCell(*pPlayer, *apItemActivated) && TransitionCellEnterEffect_pForm)
                 ImageSpaceModifierInstanceForm::Trigger(TransitionCellEnterEffect_pForm, 1.0f, 0);
         }
         else
             AttachTransitionCell(*apItemActivated);
     }
-    else if (pactionActor == pPlayer_2 && (ptelData->cFlags & 4))
+    else if (pactionActor == pPlayer && (ptelData->cFlags & 4))
     {
         NiPointer<TESObjectREFR> spotherdoor;
         if (cFlags & 2)
@@ -982,7 +982,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             trans.m_Rotate = rotinv * rotparent;
             trans.Invert(inv);
             NiTransform playertrans;
-            pPlayer_2->GetTransform(playertrans);
+            pPlayer->GetTransform(playertrans);
             PLAYER_TARGET_LOC loc;
             NiPoint3A offset; // Q14: as in the block above
             offset.x = playertrans.m_Translate.x - apItemActivated->data.Location.x;
@@ -991,7 +991,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             loc.Location = spotherdoor->data.Location + inv.m_Rotate * offset;
             playertrans.m_Rotate = playertrans.m_Rotate * inv.m_Rotate;
             playertrans.m_Rotate.ToEulerAnglesXYZ(loc.Angle.x, loc.Angle.y, loc.Angle.z);
-            loc.Angle.x = pPlayer_2->GetLooking();
+            loc.Angle.x = pPlayer->GetLooking();
             if (spotherdoor->GetInterior())
                 loc.pInterior = spotherdoor->pParentCell;
             else
@@ -1001,16 +1001,16 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             loc.bAllowAutoSave = !ptelData->QFlag(1);
             loc.bPreventLoadMenu = true;
             loc.bSkyTransition = true;
-            pPlayer_2->RequestPositionPlayer(loc);
+            pPlayer->RequestPositionPlayer(loc);
             BGSOpenCloseForm::SetOpenState(apItemActivated, false, true);
         }
     }
-    else if (pactionActor != pPlayer_2 && !Actor_GetProcessLevel(pactionActor) && !pprocess->GetFadeState())
+    else if (pactionActor != pPlayer && !Actor_GetProcessLevel(pactionActor) && !pprocess->GetFadeState())
         pprocess->FadeOut(pactionActor, apItemActivated, true);
-    if (pactionActor == pPlayer_2)
+    if (pactionActor == pPlayer)
     {
-        if (pPlayer_2->iEscaping)
-            pPlayer_2->SetEscaping(false, true);
+        if (pPlayer->iEscaping)
+            pPlayer->SetEscaping(false, true);
         return true;
     }
     return false;
@@ -1676,7 +1676,7 @@ extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *) throw();
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -1727,7 +1727,7 @@ public:
 void TESObjectDOOR::PlayerPullFollower() {
   ScopedMemoryContext context(102);
   HeapArray<BSPointerHandle<Actor> > followersA;
-  ProcessLists_BuildFollowerListRecursive(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, &followersA);
+  ProcessLists_BuildFollowerListRecursive(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer, &followersA);
   for (BSPointerHandle<Actor> it : followersA) {
     NiPointer<Actor> spfollower;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(it, spfollower);
@@ -2272,9 +2272,9 @@ public:
     void LoadQueuedPriority(IO_TASK_PRIORITY aePriority);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
@@ -2344,21 +2344,21 @@ void TESObjectDOOR::AttachTransitionCell(TESObjectREFR& arDoorRef)
     if (!pcell)
         return;
 
-    if (tes_2->pInteriorCell != pcell) {
-        if (!tes_2->IsCellLoaded(pcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcell, true)) {
-            tes_2->PreloadInterior(pcell);
-            pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+    if (tes->pInteriorCell != pcell) {
+        if (!tes->IsCellLoaded(pcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcell, true)) {
+            tes->PreloadInterior(pcell);
+            pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
         }
     } else {
         TESObjectCELL* ptargetcell = arDoorRef.pParentCell;
-        if (!ptargetcell || !tes_2->IsCellLoaded(ptargetcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(ptargetcell, true)) {
+        if (!ptargetcell || !tes->IsCellLoaded(ptargetcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(ptargetcell, true)) {
             if (ptargetcell && ptargetcell->IsInterior()) {
-                tes_2->PreloadInterior(ptargetcell);
-                pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+                tes->PreloadInterior(ptargetcell);
+                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
             } else if (TESWorldSpace* pworld = arDoorRef.GetWorldSpace()) {
-                tes_2->PreloadWorld(pworld, static_cast<int>(FloorCoordinate(arDoorRef.data.Location.x)) >> 12,
+                tes->PreloadWorld(pworld, static_cast<int>(FloorCoordinate(arDoorRef.data.Location.x)) >> 12,
                                             static_cast<int>(FloorCoordinate(arDoorRef.data.Location.y)) >> 12, false);
-                pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
             }
         }
     }
@@ -2846,7 +2846,7 @@ public:
     void SetLastSpaceForDoor(TESObjectDOOR* apDoor, unsigned char aucSpace);
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 namespace BSRandom
 {
@@ -2885,7 +2885,7 @@ TESObjectREFR* TESObjectDOOR::FindRandomTeleportTarget(TESObjectREFR* apStartDoo
             uint32_t uiIndex = (uint32_t)-1;
             uint32_t ifailures = 0;
             uint32_t uiBackupIndex = (uint32_t)-1;
-            uint32_t uiLastSpace = pPlayer_2->GetLastSpaceForDoor(this);
+            uint32_t uiLastSpace = pPlayer->GetLastSpaceForDoor(this);
             while (ifailures < icount && !pTarget)
             {
                 ++ifailures;
@@ -2904,7 +2904,7 @@ TESObjectREFR* TESObjectDOOR::FindRandomTeleportTarget(TESObjectREFR* apStartDoo
                 checked[uiIndex] = true;
             }
             if (uiIndex != (uint32_t)-1)
-                pPlayer_2->SetLastSpaceForDoor(this, (unsigned char)uiIndex);
+                pPlayer->SetLastSpaceForDoor(this, (unsigned char)uiIndex);
         }
     }
     return pTarget;
@@ -2975,7 +2975,8 @@ struct Arg {
     void** ptransdoor;
 };
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern bool ShouldRefMoveWithTransCell(void* item);
 extern bool TESObjectDOOR_IsRefInTransitionCell(void* item, void* a);
 extern void MoveRefToLinkedCell(void* a, void* b, void* c, void* item);

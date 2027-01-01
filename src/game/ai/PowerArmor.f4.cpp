@@ -3101,7 +3101,7 @@ public:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 namespace PowerArmor {
 TESAmmo* GetDefaultBatteryObject();
@@ -3143,7 +3143,7 @@ void PowerArmor::AddRemoveBatteryMod(Actor& arWearer, bool abAdd)
                 }
             }
             if (&arWearer == TESObjectREFR_pPlayerRefr) {
-                pref = &arWearer.GetBiped(pPlayer_2->Is3rdPersonVisible());
+                pref = &arWearer.GetBiped(pPlayer->Is3rdPersonVisible());
                 if (pref->pObject != pbiped) {
                     BipedAnim* pold = pbiped;
                     pbiped = pref->pObject;
@@ -4360,7 +4360,7 @@ class PlayerCharacter : public Actor
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;            // the player (guess)
-extern PlayerCharacter* pPlayer_2;  // the player character singleton
+extern PlayerCharacter* pPlayer;  // the player character singleton
 
 extern SettingT<GameSettingCollection> fPowerArmorPowerDrainPerSecondRunning;
 extern SettingT<INISettingCollection> PowerArmor_bPreloadPAExit;  // the INI setting bPreloadPAExit:GamePlay
@@ -4432,7 +4432,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
     {
         if (!pPreload && arWearer.UnknownVirtual468() && arWearer.HasAnimationGraphManager()
             && !(arWearer.uiUnknown0C & 0xC0000)
-            && (&arWearer != TESObjectREFR_pPlayerRefr || pPlayer_2->UnknownVirtual470()))
+            && (&arWearer != TESObjectREFR_pPlayerRefr || pPlayer->UnknownVirtual470()))
         {
             AIProcess* pproc = arWearer.pCurrentProcess;
             if (pproc && pproc->AreInitialSubGraphsLoaded(arWearer, kIOPriority7)

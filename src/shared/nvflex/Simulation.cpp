@@ -787,7 +787,8 @@ struct Simulation
     void tick(float dt);
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float NVFlex_maxSpeed;
 void NVFlex_CollisionGeometryCache_TrimTriangleMeshes(void*);
 void NVFlex_Timer_NVFlex_timer_CPU_ctor(void*, const char*);
@@ -840,7 +841,7 @@ void Simulation::tick(float dt)
     NVFlex_CollisionGeometryCache_TrimTriangleMeshes(&m580);
     NVFlex_Timer_NVFlex_timer_CPU_dtor(t2);
     if (numActive == 0) {
-        GlobalData* g = (GlobalData*)pPlayer_2;
+        GlobalData* g = (GlobalData*)pPlayer;
         NiPoint3* u = simUpper;
         u->x = g->m700;
         u->y = g->m704;

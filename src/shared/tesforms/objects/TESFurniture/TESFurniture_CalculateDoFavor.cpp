@@ -252,7 +252,7 @@ public:
     uint32_t iFurnFlags;     // +0x17c
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // src: PC_PDB_2019 0x140315e50
 COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apItemActivated, float) const
@@ -263,7 +263,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (abOwned && (iFurnFlags & 0x80000000u) > 0)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, DT_FAVORS, kSubtype_RefuseOwned, pPlayer_2, 0, false, false, true, false);
+            apActor, DT_FAVORS, kSubtype_RefuseOwned, pPlayer, 0, false, false, true, false);
     }
     else if (TESObjectACTI::GetCanInteract(*apActor, *apItemActivated) && apItemActivated->HasFreeMarker(true))
     {
@@ -291,7 +291,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (brefuse)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, DT_FAVORS, kSubtype_Refuse, pPlayer_2, 0, false, false, true, false);
+            apActor, DT_FAVORS, kSubtype_Refuse, pPlayer, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
         eResult = COMMAND_REFUSAL_IMPOSSIBLE;
     }

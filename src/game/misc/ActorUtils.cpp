@@ -310,7 +310,7 @@ struct Actor
 
 extern SelectionForm* KeywordPlayerCanStimpak_pForm;
 extern SelectionForm* StimpakObject_pForm;
-extern SelectionManager* pPlayer_2;
+extern SelectionManager* pPlayer;
 
 CheckTarget* ExtraDataList_GetInstanceData(CheckContext* context);
 bool ActorUtils_IsRobot(Actor* check);
@@ -327,7 +327,7 @@ bool Actor::ActorUtils_PlayerHasHealObjectForTargetActor()
         if (filter.dispatch->accept(&filter, candidate, target) && !ActorUtils_IsRobot(this))
         {
             SelectionForm* form = StimpakObject_pForm;
-            SelectionManager* manager = pPlayer_2;
+            SelectionManager* manager = pPlayer;
             if (form && form->dispatch->isAvailable(form) && TESObjectREFR_HasObjectId(manager, form->id, false))
             {
                 return true;
@@ -337,7 +337,7 @@ bool Actor::ActorUtils_PlayerHasHealObjectForTargetActor()
     }
     if (ActorUtils_PlayerCanRepairKit(this))
     {
-        return ActorUtils_HasRepairKits(pPlayer_2);
+        return ActorUtils_HasRepairKits(pPlayer);
     }
     return false;
 }
@@ -359,7 +359,7 @@ public:
     bool CloseEnoughForPlayerToActivate(TESObjectREFR const *) const;
 };
 
-extern uint8_t * pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 inline bool bit_26(uint32_t f) { return (f >> 26) & 1; }
 
@@ -376,9 +376,9 @@ bool ActorUtils::PlayerCanCommandHealTarget(Actor const & arActor)
     if ((v1) && ((*(uint32_t *)(a1 + 0x130) >> 0x11 & 0xf) - 7 <= 1)) {
         v1 = ((Actor *)(a1))->GetCanDoFavor(true);
         if ((v1) || (bit_26(*(uint32_t *)(a1 + 0x2d0)))) {
-            v1 = ((PlayerCharacter *)(pPlayer_2))->CloseEnoughForPlayerToActivate((TESObjectREFR const *)(a1));
+            v1 = ((PlayerCharacter *)(pPlayer))->CloseEnoughForPlayerToActivate((TESObjectREFR const *)(a1));
             if (v1) {
-                CVar2 = ((uint32_t)(((AIProcess *)(acc_0x300_1((uint8_t *)(pPlayer_2))))->QCommandType()));
+                CVar2 = ((uint32_t)(((AIProcess *)(acc_0x300_1((uint8_t *)(pPlayer))))->QCommandType()));
                 if (CVar2 == 0) {
                     return true;
                 }
@@ -702,7 +702,8 @@ bool ActorUtils_HasRepairKits(void* owner);
 
 extern void* KeywordPlayerCanStimpak_pForm;
 extern void* KeywordPlayerCanRepairKit_pForm;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* StimpakObject_pForm;
 extern void* RepairKitObject_pForm;
 
@@ -714,7 +715,7 @@ void* ActorUtils_GetHealObjectForTarget(TESObjectREFR* arActor, bool abFinish)
         void* target = ExtraDataList_GetInstanceData(arActor->spExtraList);
         if (arActor->tester.HasKeyword(firstForm, target) && !ActorUtils_IsRobot(arActor))
         {
-            if ((abFinish && ActorUtils_HasStimpaks(arActor)) || (!abFinish && ActorUtils_HasStimpaks(pPlayer_2)))
+            if ((abFinish && ActorUtils_HasStimpaks(arActor)) || (!abFinish && ActorUtils_HasStimpaks(pPlayer)))
             {
                 return StimpakObject_pForm;
             }
@@ -726,7 +727,7 @@ void* ActorUtils_GetHealObjectForTarget(TESObjectREFR* arActor, bool abFinish)
         void* target = ExtraDataList_GetInstanceData(arActor->spExtraList);
         if (arActor->tester.HasKeyword(secondForm, target) && ActorUtils_IsRobot(arActor))
         {
-            if ((abFinish && ActorUtils_HasRepairKits(arActor)) || (!abFinish && ActorUtils_HasRepairKits(pPlayer_2)))
+            if ((abFinish && ActorUtils_HasRepairKits(arActor)) || (!abFinish && ActorUtils_HasRepairKits(pPlayer)))
             {
                 return RepairKitObject_pForm;
             }
@@ -4073,18 +4074,10 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BGSDamageType(BSTScatterTableBase*
 }   // namespace ns_BSTScatterTableBase_ctor_BGSDamageType
 
 // @f4 0x140ca9540  bscore/bstscraphashmap.h:32
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTScatterTableScrapAllocator_ctor_BGSDamageType(void* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* result = MemoryManager::Instance().GetThreadScrapHeap();
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }

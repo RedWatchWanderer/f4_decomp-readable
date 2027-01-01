@@ -48,7 +48,7 @@ struct ActorMethods {
     ObjectHandle* (*DropItem)(Actor*, ObjectHandle*, const BGSObjectInstance&, void*, unsigned, const NiPoint3*, const NiPoint3*);
     static const ActorMethods& Get(Actor* actor) { return **reinterpret_cast<const ActorMethods* const*>(actor); }
 };
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern const NiPoint3 NiPoint3_ZERO;
 extern bool TESObjectREFR_CanUnequipObject(const TESObjectREFR*, const BGSObjectInstance&, const BGSEquipSlot*) throw();
 class AIProcess { public: NiNode* GetWeaponBone(const Actor&, const BipedPtr&, BGSEquipIndex) throw(); };
@@ -97,7 +97,7 @@ int lambda_1d36bcd47426e10ec8ea27afcb2c2c39::operator()(const EquippedItem& arEq
             sp3d.assign(0);
         }
         if (bdying)
-            TESObjectREFR_SetItemOwnership(__this, arEquippedItem.Item.pObject, 0, pPlayer_2->data.pObjectReference);
+            TESObjectREFR_SetItemOwnership(__this, arEquippedItem.Item.pObject, 0, pPlayer->data.pObjectReference);
         ObjectHandle handle;
         const ObjectHandle* droppedHandle = ActorMethods::Get(__this).DropItem(__this, &handle, arEquippedItem.Item, 0, 1, &point, &rotate);
         NiPointer<TESObjectREFR> spdropref = {0};

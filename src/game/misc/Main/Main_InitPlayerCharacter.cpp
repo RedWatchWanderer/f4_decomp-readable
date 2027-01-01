@@ -554,7 +554,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 // a .data global with no name in the shared map: the world root (spWorldRoot, src: PDB 1.10.155)
 extern NiPointer<SceneGraph> Main_spWorldRoot;
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders: the
@@ -573,14 +573,14 @@ void Main_InitPlayerCharacter()
 
     // Q14: the cast form, kept for the bytes (the PDB lists no such local)
     TESNPC* pNPC = dynamic_cast<TESNPC*>(TESForm::GetFormByNumericID(7));
-    pPlayer_2->SetObjectReference(pNPC);
+    pPlayer->SetObjectReference(pNPC);
 
-    pPlayer_2->SetPosition(NiPoint3(2048.0f, 2048.0f, 0.0f), true);
-    pPlayer_2->SetRotation(NiPoint3_ZERO);
-    pPlayer_2->InitItem();
+    pPlayer->SetPosition(NiPoint3(2048.0f, 2048.0f, 0.0f), true);
+    pPlayer->SetRotation(NiPoint3_ZERO);
+    pPlayer->InitItem();
 
     // Q14: the player pointer, kept for the bytes (the PDB lists no such local)
-    PlayerCharacter* pItemContainer = pPlayer_2.m_pObject;
+    PlayerCharacter* pItemContainer = pPlayer.m_pObject;
     // Q14: the actor-value singleton reference, kept for the bytes (the PDB lists no such local)
     ActorValue& actorValue = ActorValue::QInstance();
     pItemContainer->GetActorValue(*actorValue.pHEALTH);

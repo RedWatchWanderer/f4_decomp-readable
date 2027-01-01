@@ -1368,7 +1368,7 @@ struct LocalBSTFactoryManager {
 
 extern "C" {
     extern void* autoRegBGSPackageDataRef;
-    extern uint64_t kPackageDataRef2TypeName_2;
+    extern uint64_t kPackageDataRef2TypeName;
     extern const void* AutoRegisterCreator_vftable_BGSPackageDataRef[];
     void atexit_autoRegBGSPackageDataRef();
     int atexit(void (*func)(void));
@@ -1396,7 +1396,7 @@ int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataRef;
         LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
-        InsertEntry(&mgr.table, kPackageDataRef2TypeName_2, creator);
+        InsertEntry(&mgr.table, kPackageDataRef2TypeName, creator);
         autoRegBGSPackageDataRef = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataRef));
     }
     return atexit(atexit_autoRegBGSPackageDataRef);
@@ -1417,14 +1417,14 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 namespace ns_init_kPackageDataRef2TypeName {
 class BSFixedString;
 
-extern BSFixedString kPackageDataRef2TypeName_2;
+extern BSFixedString kPackageDataRef2TypeName;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_kPackageDataRef2TypeName();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_kPackageDataRef2TypeName()
 {
-    BSFixedString_ctor_char(&kPackageDataRef2TypeName_2, "SingleRef");
+    BSFixedString_ctor_char(&kPackageDataRef2TypeName, "SingleRef");
     atexit_atonexit(atexit_kPackageDataRef2TypeName);
 }
 }   // namespace ns_init_kPackageDataRef2TypeName
@@ -1486,8 +1486,8 @@ void atexit_autoRegBGSPackageDataRef()
 namespace ns_atexit_kPackageDataRef2TypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char kPackageDataRef2TypeName_2;
+extern char kPackageDataRef2TypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_kPackageDataRef2TypeName() { BSFixedString_dtor(&kPackageDataRef2TypeName_2); }
+void atexit_kPackageDataRef2TypeName() { BSFixedString_dtor(&kPackageDataRef2TypeName); }
 }   // namespace ns_atexit_kPackageDataRef2TypeName

@@ -447,6 +447,10 @@ namespace ns_CombatBehaviorSearchWander_Update {
 // The per-thread combat context.  src: reasoned name
 struct CombatContext;
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
@@ -480,11 +484,11 @@ void CombatBehaviorSearchWander::CombatBehaviorSearchWander_Update()
 {
     spPath->Update();
     if (spPath->IsDone()) {
-        CombatContext* context = CombatBehaviorController_pCurrentThread;
+        CombatContext* context = CombatBehaviorAccessors::GetThread();
         CombatBehaviorThread_SetFailed(context, true);
         CombatBehaviorThread_Ascend(context);
     } else if (!spPath->IsRunning()) {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
     }
 }
 }   // namespace ns_CombatBehaviorSearchWander_Update
@@ -576,6 +580,10 @@ namespace ns_CombatBehaviorSearchCenter_Update {
 // The per-thread combat context.  src: reasoned name
 struct CombatContext;
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
@@ -609,11 +617,11 @@ void CombatBehaviorSearchCenter::CombatBehaviorSearchCenter_Update()
 {
     spPath->Update();
     if (spPath->IsDone()) {
-        CombatContext* context = CombatBehaviorController_pCurrentThread;
+        CombatContext* context = CombatBehaviorAccessors::GetThread();
         CombatBehaviorThread_SetFailed(context, true);
         CombatBehaviorThread_Ascend(context);
     } else if (!spPath->IsRunning()) {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
     }
 }
 }   // namespace ns_CombatBehaviorSearchCenter_Update

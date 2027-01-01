@@ -142,7 +142,7 @@ public:
               const char *, const char *, const char *, const char *, bool);
 };
 extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern signed char Script_m_cButtonValue;
 extern unsigned Script_m_iButtonOwner;
 namespace SendHUDMessage {
@@ -204,7 +204,7 @@ bool Script::MessageFunction(const SCRIPT_PARAMETER *apParameters,
   const char *buttons[3] = {};
   for (BSSimpleList<MESSAGEBOX_BUTTON *> *plist = &pmessage->ButtonList;
        plist && plist->m_item && ibtncount < 3u; plist = plist->m_pkNext, ++ibtncount) {
-    if (plist->m_item->conditions.IsTrue(pPlayer_2, 0)) {
+    if (plist->m_item->conditions.IsTrue(pPlayer, 0)) {
       buttons[ibtncount] = plist->m_item->text.QString();
       empty = false;
     } else
@@ -540,7 +540,7 @@ namespace SendUIMessage {
 void SendInventoryUpdateMessage(const Unknown_Handle& arRef, const TESBoundObject* apObject);
 }
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
@@ -565,7 +565,7 @@ bool Script::AddItemFunction(const SCRIPT_PARAMETER* apParameters, const char* a
         return false;
     }
     if (!apRefObject) {
-        apRefObject = pPlayer_2;
+        apRefObject = pPlayer;
     }
     if (apRefObject && pform) {
         uint16_t icalclevel = apRefObject->GetCalcLevel();
@@ -597,7 +597,7 @@ bool Script::AddItemFunction(const SCRIPT_PARAMETER* apParameters, const char* a
             break;
         }
         apRefObject->AddCalcedObjectsToInventory(calcobjA, iSilent == 1, pAddedFrom);
-        if (apRefObject->AsActor() && apRefObject != pPlayer_2) {
+        if (apRefObject->AsActor() && apRefObject != pPlayer) {
             Actor* pActor = static_cast<Actor*>(apRefObject);
             Unknown_ForEachResult result = FOR_EACH_CONTINUE;
             for (CALCED_OBJECT* it = calcobjA.begin(), *last = calcobjA.end(); it != last; ++it) {
@@ -851,7 +851,7 @@ public:
     void CheckForQuestTargetUpdate(TESObjectREFR*);
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 namespace SendUIMessage {
     void SendInventoryUpdateMessage(const BSPointerHandle<TESObjectREFR>&, const TESBoundObject*);
@@ -885,7 +885,7 @@ bool Script::RemoveMeFunction(const SCRIPT_PARAMETER* apParameters, const char* 
         TESObjectREFR::RemoveItemData data(apRefObject->data.pObjectReference, 1, kRemoveMe,
                                            uiequippedStackIdx, pContainer, 0, 0);
         apContainer->RemoveItem(data);
-        pPlayer_2->CheckForQuestTargetUpdate(apRefObject);
+        pPlayer->CheckForQuestTargetUpdate(apRefObject);
         SendUIMessage::SendInventoryUpdateMessage(apRefObject->GetHandle(), 0);
         return false;
     }
@@ -973,7 +973,7 @@ public:
     void CheckForQuestTargetUpdate(TESObjectREFR* ref);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class Script {
 public:
@@ -988,7 +988,7 @@ bool Script::DropMeFunction(SCRIPT_PARAMETER const* apParameters, char const* ap
 
     RemoveItemData data(apRefObject->data_pObjectReference, 1, 3);
     apContainer->RemoveItem(data);
-    pPlayer_2->CheckForQuestTargetUpdate(apRefObject);
+    pPlayer->CheckForQuestTargetUpdate(apRefObject);
     return false;
 }
 }   // namespace ns_Script_DropMeFunction
@@ -1279,7 +1279,7 @@ class PlayerCharacter : public Actor
 };
 
 // src: reasoned name (the player character singleton)
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -1398,7 +1398,7 @@ bool Script::KillAllHostileFunction(const SCRIPT_PARAMETER* apParameters, const 
         // from the stack after each call.
         BSScopedHandleRef<Actor> spactor(LookupActorByHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArray[i]));
         if (spactor) {
-            if (spactor->GetHostileToActor(pPlayer_2))
+            if (spactor->GetHostileToActor(pPlayer))
                 spactor->Kill(pKiller, 0.0f, true, false);
         }
     }
@@ -2273,7 +2273,7 @@ public:
     bool IsSleepingorResting();
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 enum TOPIC_INFO_RESULT_SCRIPT { TOPIC_INFO_RESULT_SCRIPT_BEGIN, TOPIC_INFO_RESULT_SCRIPT_END };
 
@@ -2340,7 +2340,7 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
                     pactor->pCurrentProcess->ClearScriptHeadTrackTarget(pactor);
                     pactor->pCurrentProcess->SetActionHeadTrackTarget(pactor, ptarget);
                 }
-                if (!pPlayer_2->IsSleepingorResting() && pactor->GetProcessLevel() == PROCESS_TYPE_HIGH
+                if (!pPlayer->IsSleepingorResting() && pactor->GetProcessLevel() == PROCESS_TYPE_HIGH
                     && !(pactor->GetEssential(true) && (pactor->uiBoolBits & 0x1e0000) == 0xe0000)) {
                     pactor->hDialogueItemTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(ptarget);
                     pactor->pCurrentProcess->ProcessGreet(pactor, ptopic, 0, bSubtitle, false, true, true);
@@ -2702,7 +2702,7 @@ public:
   void SetWaiting(bool abVal) throw();
 };
 
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 
 class Script {
@@ -2735,9 +2735,9 @@ bool Script::StopWaitingFunction(const SCRIPT_PARAMETER *apParameters, const cha
         Actor *pTarget = 0;
         if (sptarget && sptarget->formType == 0x41)
           pTarget = static_cast<Actor *>(sptarget.m_pObject);
-        if (pTarget == pPlayer_2 && !pPlayer_2->IsPlayerFollower(pActor)) {
+        if (pTarget == pPlayer && !pPlayer->IsPlayerFollower(pActor)) {
           int iMaxFollowers = iNumberActorsAllowedToFollowPlayer_uValue_str;
-          if (pPlayer_2->GetNumberOfFollowers() > iMaxFollowers)
+          if (pPlayer->GetNumberOfFollowers() > iMaxFollowers)
             return true;
         }
         pPackage->SetWaiting(false);
@@ -2784,8 +2784,8 @@ public:
     bool IsCellLoaded(TESObjectCELL* cell, bool a2);       // whether the cell is loaded
 };
 
-extern TES* tes_2;              // the loaded world singleton
-extern TESObjectREFR* pPlayer_2;    // the player
+extern TES* tes;              // the loaded world singleton
+extern TESObjectREFR* pPlayer;    // the player
 extern __declspec(thread) uint32_t etMemContextS;   // the form type of what plays visuals on this thread
 
 // stand-in: sets the thread's visual effect form type for a scope
@@ -2808,8 +2808,8 @@ bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* apParameters, co
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &peffect, &ftime))
         return false;
     if (!apRefObject)
-        apRefObject = pPlayer_2;
-    if (tes_2->IsCellLoaded(apRefObject->pParentCell, false) && apRefObject->Get3D()) {
+        apRefObject = pPlayer;
+    if (tes->IsCellLoaded(apRefObject->pParentCell, false) && apRefObject->Get3D()) {
         ScopedVisualFormType formType(0x5c);
         if (peffect) {
             TESEffectShader* shader = peffect->m_visuals ? peffect->m_visuals->tData_pArtObject : peffect->m_hitShader;
@@ -3547,7 +3547,7 @@ extern void BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(BSAnimat
 extern void RequestIdleFunctor_ctor(RequestIdleFunctor* self, const BSFixedString& a, const BSFixedString& b, BSAnimationGraphManager* const* c);
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class Script {
 public:
@@ -3566,7 +3566,7 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
     bool bret = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                             apScriptLocals, eventNameA, animPathA);
     if (!apRefObject)
-        apRefObject = pPlayer_2;
+        apRefObject = pPlayer;
     if (bret && apRefObject) {
         if (!animPathA[0]) {
             if (!apRefObject->SendEvent(BSFixedString(eventNameA)))
@@ -3658,7 +3658,7 @@ extern void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFu
                           AnimationSystemUtils::VisithkbGraphFunctor<SetAnimationGraphVarFunctor>& arFunctor);
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class Script {
 public:
@@ -3680,7 +3680,7 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
     bool bret = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                             apScriptLocals, varNameA, varValA, varValOpt1A, varValOpt2A, varValOpt3A);
     if (!apRefObject)
-        apRefObject = pPlayer_2;
+        apRefObject = pPlayer;
     if (bret && apRefObject) {
         BSTSmartPointer_BSAnimationGraphManager spmgr;
         spmgr.pPtr = 0;
@@ -3883,8 +3883,8 @@ public:
                                                 bool abInheritRotation, NiAVObject *ap3D, bool abInterfaceEffect);
 };
 
-extern TES *tes_2;
-extern TESObjectREFR *pPlayer_2;
+extern TES *tes;
+extern TESObjectREFR *pPlayer;
 
 class Script {
 public:
@@ -3907,8 +3907,8 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
                        apScriptLocals, &peffect, &ftime, &pfacingTarget))
     return false;
   if (!apRefObject)
-    apRefObject = pPlayer_2;
-  if (tes_2->IsCellLoaded(apRefObject->pParentCell, false) && apRefObject->Get3D() && peffect) {
+    apRefObject = pPlayer;
+  if (tes->IsCellLoaded(apRefObject->pParentCell, false) && apRefObject->Get3D() && peffect) {
     MemoryContextScope context(0x5c);
     if (pfacingTarget && !(peffect->uiFlags & 1))
       pfacingTarget = 0;

@@ -491,7 +491,7 @@ extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
-extern MainState* tes_2;
+extern MainState* tes;
 extern SettingT<INISettingCollection> bEnableBorderRegion;
 extern float HALF_CELL_WIDTH_FLOAT;
 
@@ -626,8 +626,8 @@ void PlayerCharacter::SetParentCell(TESObjectCELL* apCell)
         Sky::GetInstance()->SetCurrentClimate(pClimate, false);
         BSTSingletonSDMBase_pinstanceS_BGSGrassManager->SetEnabled(pWorldSpace ? !pWorldSpace->GetNoGrass() : false);
         RefreshMapMarkerArray();
-        if (bEnableBorderRegion.uValue.b && pWorldSpace && pWorldSpace->GetHasBorderRegion() && !tes_2->bFlagC5 &&
-            !tes_2->bFlagC6 && !GetIsCommandable(false) && !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->bInRegion) {
+        if (bEnableBorderRegion.uValue.b && pWorldSpace && pWorldSpace->GetHasBorderRegion() && !tes->bFlagC5 &&
+            !tes->bFlagC6 && !GetIsCommandable(false) && !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->bInRegion) {
             TESForm* pLast = pLastKnownGoodLocation;
             if (pLast) {
                 switch (pLast->GetFormType()) {

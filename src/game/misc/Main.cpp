@@ -1206,7 +1206,8 @@ void ChunkQueue_PopFrontItem(BSTObjectArena* q, bool abFreeMemory)
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* FileFinder_pFinder;
+class FileFinder;
+extern FileFinder* FileFinder_pFinder;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
@@ -2097,7 +2098,7 @@ void* MainCullingCamera_GetCamera() { return ((Obj*)Main_spWorldRoot)->m_v; }
 // @f4 0x140d4d180  shared/misc/ScreenSplatter.h:137
 namespace ns_ScreenSplatter_GetCamera {
 class NiCamera;
-extern void* ScreenSplatter_spCamera;
+extern NiCamera* ScreenSplatter_spCamera;
 
 void* ScreenSplatter_GetCamera()
 {
@@ -8450,7 +8451,8 @@ template bool BSTCommonMessageQueue<BSPackedTask>::Push(const BSPackedTask& mess
 
 // @f4 0x140d52190  bsmain/Setting.h:1131
 namespace ns_SettingT_RegSettingCollection_QCollection {
-extern void* SettingT_RegSettingCollection_pCollection;
+class RegSettingCollection;
+extern RegSettingCollection* SettingT_RegSettingCollection_pCollection;
 void SettingT_RegSettingCollection_InitCollection();
 
 void* SettingT_RegSettingCollection_QCollection()

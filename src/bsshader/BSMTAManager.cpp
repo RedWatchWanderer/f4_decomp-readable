@@ -157,7 +157,8 @@ struct Worker {
 };
 
 extern uint32_t BSMTAManager_Mode;
-extern void* BSMTAManager_pJobList;
+namespace BSJobs { class JobList; }
+extern BSJobs::JobList* BSMTAManager_pJobList;
 extern void** BSMTAManager_CalculateBoneMatricesTasksA;
 extern uint32_t BSMTAManager_CalculateBoneMatricesTasksA_iSize;
 extern Worker BSMTAManager_JobDataA[3];
@@ -512,7 +513,8 @@ namespace ns_BSMTAManager_SubmitJobs {
 struct Job {
     char data[0x38];
 };
-extern void* BSMTAManager_pJobList;
+namespace BSJobs { class JobList; }
+extern BSJobs::JobList* BSMTAManager_pJobList;
 extern Job BSMTAManager_JobDataA[3];
 void BSMTAManager_JobFunc(void* job);
 void BSJobs_JobList_AddJob(void* pool, void (*run)(void* job), Job* job, void* extra);
@@ -537,7 +539,8 @@ extern "C" void BSGraphics_Renderer_LockForDebugGeometry(char* self);
 extern "C" void BSJobs_JobList_Wait(void* handle);
 extern "C" void* imp_WaitForSingleObjectEx;
 extern "C" void* BSMTAManager_JobDataA_0_FinishedEvent_hEvent;
-extern "C" void* BSMTAManager_pJobList;
+namespace BSJobs { class JobList; }
+extern "C" BSJobs::JobList* BSMTAManager_pJobList;
 
 extern "C" char BSGraphics_gRenderer;
 

@@ -485,6 +485,7 @@ void TESHavokUtilities_InspectHavokObjects(void* apObject, void* aiColTriCount)
 
 // @f4 0x14063bdc0  shared/havok/TEShavokUtilities.cpp:416
 namespace ns_TESHavokUtilities_Should3DRagDoll {
+class Actor;
 struct FORM;
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -528,6 +529,8 @@ namespace MagicSystem { enum CastingSource; }
 class TESFileArray;
 class TESForm
 {
+public:
+    const Actor* IsActor() const { return cFormType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0; }
 public:
     virtual ~TESForm();
     virtual void UnknownVirtual008();
@@ -640,7 +643,7 @@ bool Should3DRagDoll(const TESObjectREFR* apRef, NiAVObject* ap3D)
     bool bretval = false;
     const Actor* pactor = 0;
     if (apRef)
-        pactor = apRef->cFormType == ACHR_ID ? static_cast<const Actor*>(apRef) : 0;
+        pactor = apRef->IsActor();
     if (pactor)
     {
         if (apRef->IsDead(false) || pactor->IsKnockedOut())

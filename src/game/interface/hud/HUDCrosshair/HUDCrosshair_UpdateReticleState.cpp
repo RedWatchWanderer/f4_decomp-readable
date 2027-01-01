@@ -132,7 +132,7 @@ public:
 };
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BSFixedStringCS requestedStateStr;
 extern unsigned int S20_HUDCrosshair;
 extern "C" void atexit_nsFlashCrosshair_QCSrequestedState_requestedStateStr();
@@ -164,7 +164,7 @@ void HUDCrosshair::UpdateReticleState() throw()
             requestedState = nsFlashCrosshair::QCSDot();
             break;
         case kCrosshairMode4:
-            if (!currentCrosshairMode && pPlayer_2->IsOnMount())
+            if (!currentCrosshairMode && pPlayer->IsOnMount())
                 requestedState = nsFlashCrosshair::QCSNone();
             else
                 requestedState = nsFlashCrosshair::QCSStandard();

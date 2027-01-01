@@ -1758,11 +1758,11 @@ bool BGSProcedureFind::GetMentalOnly()
 
 // @f4 0x1406d3ad0  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFindParamTypes {
-extern const BGSProcedureParamInfo kProcedureFindParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFindParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFindParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFindParamTypes_2[iparamIndex].type;
+    return kProcedureFindParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFindParamTypes
 
@@ -1780,11 +1780,11 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataObjectList()
 
 // @f4 0x1406d3b00  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFindParamTypes {
-extern const BGSProcedureParamInfo kProcedureFindParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFindParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureFindParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFindParamTypes_2[iparamIndex].name;
+    return kProcedureFindParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFindParamTypes
 

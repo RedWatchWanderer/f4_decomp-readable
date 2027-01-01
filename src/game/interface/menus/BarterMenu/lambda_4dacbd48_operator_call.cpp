@@ -98,7 +98,7 @@ public:
 };
 
 extern TESObjectREFR *TESDataHandler_spBarterContainer;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];
 
 extern TESContainer *TESObjectREFR_HasContainer(const TESObjectREFR *self);
@@ -399,9 +399,9 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
                 TESObjectREFR *r = orig;
                 if (r->data.pObjectReference == pobj) {
                     r->spExtraList.pPtr->SetOwnership(0, false);
-                    pPlayer_2->PickUpObject(r, aQuantity, false);
+                    pPlayer->PickUpObject(r, aQuantity, false);
                 } else {
-                    RemoveItemData data(pobj, aQuantity, 2, pPlayer_2);
+                    RemoveItemData data(pobj, aQuantity, 2, pPlayer);
                     data.StackDataA.Add(0);
                     bool bfound = false;
                     StackLookup ctx = {pobj, pstack, bfound, data};

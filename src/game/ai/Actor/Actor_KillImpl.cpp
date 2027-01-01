@@ -295,7 +295,7 @@ public:
     }
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
@@ -480,7 +480,7 @@ extern void AIProcess_SetDyingFromBleedout(AIProcess*, bool), AIProcess_ClearKno
 extern bool PowerArmor_QActorInPowerArmor(Actor*);
 extern void PowerArmor_HandleKill(Actor*), TESObjectREFR_SetLinkedRef(Actor*, void*, void*);
 extern NiAVObject* TESObjectREFR_Get3D(Actor*);
-extern void *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, *BSTSingletonSDMBase_pinstanceS_PlayerCamera, *BSTSingletonSDMBase_pinstanceS_ActorEquipManager, *BSTSingletonSDMBase_pinstanceS_Calendar, *tes_2;
+extern void *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, *BSTSingletonSDMBase_pinstanceS_PlayerCamera, *BSTSingletonSDMBase_pinstanceS_ActorEquipManager, *BSTSingletonSDMBase_pinstanceS_Calendar, *tes;
 extern bool bVATSPlayerDeath_uValue_str;
 extern float fActorAlertSoundTimer_uValue_str, fDyingTimer_uValue_str;
 extern unsigned iDeathDropWeaponChance_uValue_str;
@@ -574,7 +574,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         return;
     }
     if (IsDead(false)) return;
-    if (CheckActor() && this != pPlayer_2) return;
+    if (CheckActor() && this != pPlayer) return;
     if (TESObjectREFR_GetWorldSpace(this) && Member<void*>(this, 0xb8) &&
         HasBit(Member<unsigned>(Member<void*>(this, 0xb8), 0x10), 0x2000u)) {
         TESWorldSpace_RemoveFromSky(TESObjectREFR_GetWorldSpace(this), this);
@@ -585,7 +585,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
     pState->uiStateFlags2 &= ~0x3a00u;
     Actor* originalAttacker = apAttacker;
     bool proxy = apAttacker && apAttacker == Member<Actor*>(BSTSingletonSDMBase_pinstanceS_VATS, 0xa0);
-    if (apAttacker && (HasBit(apAttacker->Flags(), 1u << 26) || proxy)) apAttacker = pPlayer_2;
+    if (apAttacker && (HasBit(apAttacker->Flags(), 1u << 26) || proxy)) apAttacker = pPlayer;
     SetCommandState(false, false);
     if (CurrentProcess()) {
         AIProcess_ForEachEquippedItem_lambda_db9b5a7e(CurrentProcess(), 0x2b, EquippedItemVisitor(UnequipFunctor()));
@@ -709,7 +709,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (playerAttacker && !playerVictim) {
             Item victim;
             BGSObjectInstance_ctor_TESForm(&victim, this, 0);
-            BGSEntryPoint_HandleEntryPoint(9, pPlayer_2, &victim, this);
+            BGSEntryPoint_HandleEntryPoint(9, pPlayer, &victim, this);
             if (Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x40) == 1) ++Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x80);
             Counted::Release(victim.spInstanceData);
         }
@@ -717,7 +717,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             if (bAggressor || Actor_ShouldAttackWithoutCrime(this, apAttacker)) Flags() &= ~4u;
             else if (Actor_GetCrimeTrackingFaction(this)) Flags() |= 4;
             if (playerAttacker) {
-                unsigned ereaction = Actor_GetFactionFightReaction(this, pPlayer_2);
+                unsigned ereaction = Actor_GetFactionFightReaction(this, pPlayer);
                 if ((ereaction == 2 || ereaction == 3) && HasBit(Member<unsigned>(this, 0x10), 0x100000u)) Flags() &= ~4u;
             }
         }
@@ -738,7 +738,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if ((State() & 0x1e0000) != 0x20000) {
             ActorPair killActorEvent = { apAttacker, this };
             BSTEventSource_ActorKill_Event_Notify(ActorKill_QEventSource(), &killActorEvent);
-            if (playerAttacker && HasBit(Flags(), 4u)) PlayerCharacter_SetIsAMurderer(pPlayer_2);
+            if (playerAttacker && HasBit(Flags(), 4u)) PlayerCharacter_SetIsAMurderer(pPlayer);
             if (!playerVictim && (!HasBit(Flags(), 1u << 26) || playerAttacker)) {
                 float fplayerDamage = CurrentProcess() ? Member<float>(CurrentProcess(), 0xa0) : 0;
                 void* syncMgr = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -750,16 +750,16 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 }
                 if (proxy || (fplayerDamage > 0 && GamePlayFormulas_ShouldRewardExperienceForKill(fplayerDamage, AVOwner()->GetBaseActorValue(Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8))))) {
                     short level = TESNPC_GetXPValue(Member<void*>(this, 0xe0), ExtraDataList_GetInstanceData(Member<void*>(this, 0x100)));
-                    float freward = GamePlayFormulas_GetExperienceReward(GamePlayFormulas::EA_KILL_NPC, PlayerCharacter_GetDifficultyLevel(pPlayer_2), static_cast<float>(level));
+                    float freward = GamePlayFormulas_GetExperienceReward(GamePlayFormulas::EA_KILL_NPC, PlayerCharacter_GetDifficultyLevel(pPlayer), static_cast<float>(level));
                     if (originalAttacker == TESObjectREFR_pPlayerRefr) {
                         Item victim;
                         BGSObjectInstance_ctor_TESForm(&victim, this, 0);
-                        BGSEntryPoint_HandleEntryPoint(0x52, pPlayer_2, &victim, &freward);
+                        BGSEntryPoint_HandleEntryPoint(0x52, pPlayer, &victim, &freward);
                         Counted::Release(victim.spInstanceData);
                     }
                     Item weapon;
-                    Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
-                    Actor_RewardExperience(pPlayer_2, freward, 0, this, weapon.pObject);
+                    Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
+                    Actor_RewardExperience(pPlayer, freward, 0, this, weapon.pObject);
                     Counted::Release(weapon.spInstanceData);
                 }
             }
@@ -820,7 +820,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 bool bQueue = true;
                 if (!playerVictim && Main_iSceneIsComplex) {
                     float fDist = fDeathSoundMaxDistance_uValue_str;
-                    if (TESObjectREFR_GetDistanceSqFromReference(this, pPlayer_2, false, false, true) > fDist * fDist)
+                    if (TESObjectREFR_GetDistanceSqFromReference(this, pPlayer, false, false, true) > fDist * fDist)
                         bQueue = false;
                 }
                 if (bQueue)
@@ -844,7 +844,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (playerVictim) {
             UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
             if (bVATSPlayerDeath_uValue_str) {
-                bool previouslyInFirstPerson = !pPlayer_2->CheckPlayer();
+                bool previouslyInFirstPerson = !pPlayer->CheckPlayer();
                 if (previouslyInFirstPerson) bhkNPCollisionObject_ResetSim(TESObjectREFR_Get3D(this), true);
                 void* spcommand = 0;
                 if (Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x40) != 1 || !VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcommand) || Member<unsigned>(spcommand, 4) != 9) {
@@ -883,7 +883,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         void* right = Member<void*>(this, 0x3f0);
         void* equipMgr2 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
         ActorEquipManager_UnequipSpell_BGSEquipSlot(equipMgr2, this, right, Actor_GetMagicEquipSlot(this, MagicSystem::RIGHT_HAND));
-        if (HasBit(uiFlags, 0x800u)) Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, true);
+        if (HasBit(uiFlags, 0x800u)) Actor_ClearCachedFactionFightReaction_bool(pPlayer, true);
         uiFlags &= ~0x800u;
         if (CurrentProcess()) {
             AIProcess_CloseEyes(CurrentProcess(), this);
@@ -892,7 +892,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             AIProcess_SetDeathTime(CurrentProcess(), time);
         }
         void* pdeadbase = ExtraDataList_GetLevCreaOriginalBase(Member<void*>(this, 0x100));
-        TES_AddDeadCount(tes_2, pdeadbase ? pdeadbase : Member<void*>(this, 0xe0), 1);
+        TES_AddDeadCount(tes, pdeadbase ? pdeadbase : Member<void*>(this, 0xe0), 1);
         if (TESObjectREFR_HasLocationRefType(this, false)) {
             BGSLocation_SetRefMetaDataFlag(Member<unsigned>(this, 0x14), SpecialRefMetaData::DEAD, true);
             if (Member<void*>(this, 0x2f8) && !Member<bool>(Member<void*>(this, 0x2f8), 0x134) && BGSLocation_IsBoss(this))

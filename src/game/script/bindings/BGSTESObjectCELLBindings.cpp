@@ -90,12 +90,12 @@ namespace ns_GameScript_mem_Cell_Reset {
 uint8_t TES_IsCellLoaded(char*, char*, uint32_t);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 void TESObjectCELL_SetDetachTime_uint(char*, uint32_t, uint32_t);
-extern char* tes_2;
+extern char* tes;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 {
-    char* value1 = tes_2;
+    char* value1 = tes;
     uint8_t result2 = TES_IsCellLoaded(value1, apSelf, 0);
     if (result2 != 0) {
         GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
@@ -2545,6 +2545,7 @@ struct BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr
 
 struct StackFrame
 {
+    ScriptValue& GetVariable(uint32_t auiIndex, uint32_t auiPageHint);
     void* rkParent;
     void* pPreviousFrame;
     void* pOwningFunction;
@@ -2557,6 +2558,7 @@ struct StackFrame
 
 uint32_t BSScript_Stack_GetPageForFrame(void* storage, StackFrame* arguments);
 ScriptValue* BSScript_Stack_GetStackFrameVariable(void* storage, StackFrame* arguments, uint32_t index, uint32_t cursor);
+inline ScriptValue& StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 ScriptObject* BSScript_TypeTraits_TESFaction_ExtractFromVariable(ScriptValue* value, VirtualMachine* machine);
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(CallContext* context, void* binding, ScriptObject* object,
     VirtualMachine* machine, uint32_t stackId, ScriptValue* result);
@@ -2568,7 +2570,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(BSScript_NativeF
     ScriptObject* p1;
     if (arStackFrame->uiSize > 0)
     {
-        ScriptValue* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
+        ScriptValue* value = &arStackFrame->GetVariable(0, uipageHint);
         p1 = BSScript_TypeTraits_TESFaction_ExtractFromVariable(value, arVM);
     }
     else
@@ -2592,6 +2594,7 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
     Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
@@ -2628,6 +2631,7 @@ public:
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 TESNPC* BSScript_TypeTraits_TESNPC_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectCELL, void, TESNPC*>::Callback callback, TESNPC* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
@@ -2640,7 +2644,7 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtua
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESNPC_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESNPC_ExtractFromVariable(&arStackFrame.GetVariable(0, uipageHint), arVM) : A1();
     return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 

@@ -134,7 +134,8 @@ namespace ns_BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer {
 
 class BGSSaveFormBuffer;
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -146,7 +147,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-extern void* appMain;
+class Main;
+extern Main* appMain;
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 
 void BGSSaveLoadGlobalData_SaveLocationData(BGSSaveFormBuffer* buffer);
@@ -193,7 +195,7 @@ bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer(uint32_t auiGlobalDa
         BGSSaveLoadGlobalData_SaveLocationData(apSaveGameBuffer);
         return true;
     case 2:
-        TES_SaveGame(tes_2, apSaveGameBuffer);
+        TES_SaveGame(tes, apSaveGameBuffer);
         return true;
     case 3:
         BGSSaveLoadGlobalData_SaveGlobals(apSaveGameBuffer);
@@ -421,7 +423,8 @@ namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSLoadGameBuffer {
 
 class BGSLoadFormBuffer;
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -433,7 +436,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-extern void* appMain;
+class Main;
+extern Main* appMain;
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 
 void BGSSaveLoadGlobalData_LoadLocationData(BGSLoadFormBuffer* buffer);
@@ -480,7 +484,7 @@ bool BGSSaveLoadGlobalData_LoadGlobalData_BGSLoadGameBuffer(uint32_t auiGlobalDa
         BGSSaveLoadGlobalData_LoadLocationData(apLoadGameBuffer);
         return true;
     case 2:
-        TES_LoadGame(tes_2, apLoadGameBuffer);
+        TES_LoadGame(tes, apLoadGameBuffer);
         return true;
     case 3:
         BGSSaveLoadGlobalData_LoadGlobals(apLoadGameBuffer);
@@ -610,7 +614,8 @@ void MenuTopicManager_FinishLoadGame(void* system, StepContext* context);
 void ProcessLists_FinishLoadTempEffects(void* system, StepContext* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
@@ -675,7 +680,8 @@ void MenuTopicManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
 void ProcessLists_FinishLoadTempEffects(void* system, BGSLoadGameBuffer* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
@@ -739,7 +745,8 @@ void MenuTopicManager_FinishLoadGame(void* system, StepContext* context);
 void ProcessLists_FinishLoadTempEffects(void* system, StepContext* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
@@ -757,7 +764,7 @@ void BGSSaveLoadGlobalData_FinishLoadGlobalDataRange(uint32_t auiStart, uint32_t
     for (uint32_t i = auiStart; i < auiEnd; ++i) {
         switch (i) {
         case 2:
-            TES_FinishLoadGame(tes_2, &loadGameBuffer);
+            TES_FinishLoadGame(tes, &loadGameBuffer);
             break;
         case 101:
             CombatManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_CombatManager, &loadGameBuffer);
@@ -822,7 +829,8 @@ void MenuTopicManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
 void ProcessLists_FinishLoadTempEffects(void* system, BGSLoadGameBuffer* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
@@ -837,7 +845,7 @@ bool BGSSaveLoadGlobalData_FinishLoadGlobalData(uint32_t auiGlobalDataType, BGSL
 {
     switch (auiGlobalDataType) {
     case 2:
-        TES_FinishLoadGame(tes_2, apLoadGameBuffer);
+        TES_FinishLoadGame(tes, apLoadGameBuffer);
         return true;
     case 101:
         CombatManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_CombatManager, apLoadGameBuffer);
@@ -936,7 +944,7 @@ namespace ns_BGSSaveLoadGlobalData_RevertGlobalData_uint {
 struct RevertContext;
 struct GlobalDataManager;
 extern void SaveGameWarning_char(const char* message, ...);
-extern GlobalDataManager* tes_2;
+extern GlobalDataManager* tes;
 extern void TES_Revert(GlobalDataManager*, RevertContext*);
 extern void BGSSaveLoadGlobalData_RevertGlobals();
 extern GlobalDataManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -991,7 +999,7 @@ extern void Explosion_Manager_Revert(GlobalDataManager*);
 bool BGSSaveLoadGlobalData_RevertGlobalData_uint(unsigned auiGlobalDataType, RevertContext* apLoadGameBuffer, bool abFullRevert) {
     switch (auiGlobalDataType) {
     case 2:
-        TES_Revert(tes_2, apLoadGameBuffer);
+        TES_Revert(tes, apLoadGameBuffer);
         return true;
     case 3:
         if (!abFullRevert) return false;
@@ -1166,8 +1174,8 @@ struct SaveLoadManager {
 
 extern const TESWorldSpace *TES_GetWorldSpace(const TES *self);
 extern const TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *self);
-extern PlayerCharacter *pPlayer_2;
-extern TES *tes_2;
+extern PlayerCharacter *pPlayer;
+extern TES *tes;
 extern SaveLoadManager *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class BGSSaveLoadGlobalData {
@@ -1177,19 +1185,19 @@ public:
 
 // src: PC_PDB_2019 0x140ce5d50
 void BGSSaveLoadGlobalData::SaveLocationData(BGSSaveGameBuffer *apSaveGameBuffer) {
-    pPlayer_2->CheckBorderRegion();
+    pPlayer->CheckBorderRegion();
     unsigned int uinextID = BSTSingletonSDMBase_pinstanceS_TESDataHandler->uiNextID;
     apSaveGameBuffer->Save(&uinextID, sizeof(uinextID));
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, reinterpret_cast<const TESForm *>(TES_GetWorldSpace(tes_2)), 0);
-    int icurrentGridX = tes_2->iCurrentGridX;
-    int icurrentGridY = tes_2->iCurrentGridY;
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, reinterpret_cast<const TESForm *>(TES_GetWorldSpace(tes)), 0);
+    int icurrentGridX = tes->iCurrentGridX;
+    int icurrentGridY = tes->iCurrentGridY;
     apSaveGameBuffer->Save(&icurrentGridX, sizeof(icurrentGridX));
     apSaveGameBuffer->Save(&icurrentGridY, sizeof(icurrentGridY));
-    const TESForm *playerLocation = reinterpret_cast<const TESForm *>(TESObjectREFR_GetWorldSpace(pPlayer_2));
+    const TESForm *playerLocation = reinterpret_cast<const TESForm *>(TESObjectREFR_GetWorldSpace(pPlayer));
     if (!playerLocation)
-        playerLocation = reinterpret_cast<const TESForm *>(pPlayer_2->pParentCell);
+        playerLocation = reinterpret_cast<const TESForm *>(pPlayer->pParentCell);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, playerLocation, 0);
-    NiPoint3 kPlayerPosition = pPlayer_2->data.Location;
+    NiPoint3 kPlayerPosition = pPlayer->data.Location;
     apSaveGameBuffer->Save(&kPlayerPosition, sizeof(kPlayerPosition));
 }
 }   // namespace ns_BGSSaveLoadGlobalData_SaveLocationData
@@ -1236,8 +1244,8 @@ struct BGSPlayerMusicChanger {
 struct LoadBuffer;
 struct DataHandler;
 struct LocationManager;
-extern TES* tes_2;
-extern TESObjectREFR* pPlayer_2;
+extern TES* tes;
+extern TESObjectREFR* pPlayer;
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern SaveGameManager* pSaveLoadGame;
 extern LocationManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
@@ -1297,62 +1305,62 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
     Position playerLocation;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &playerLocation, sizeof(playerLocation), 4);
     if (plocation && plocation->cFormType == 0x3f) {
-        if (ptesWorldSpace) TES_SetWorldSpace(tes_2, ptesWorldSpace, true);
+        if (ptesWorldSpace) TES_SetWorldSpace(tes, ptesWorldSpace, true);
         TESObjectCELL* cell = static_cast<TESObjectCELL*>(plocation);
-        if (pPlayer_2->pParentCell != cell)
-            PlayerCharacter_PositionPlayer(pPlayer_2, &playerLocation, &pPlayer_2->rotation, cell, false);
-        tes_2->iCurrentGridX = icurrentGridX;
-        tes_2->iCurrentGridY = icurrentGridY;
+        if (pPlayer->pParentCell != cell)
+            PlayerCharacter_PositionPlayer(pPlayer, &playerLocation, &pPlayer->rotation, cell, false);
+        tes->iCurrentGridX = icurrentGridX;
+        tes->iCurrentGridY = icurrentGridY;
     } else {
         if (plocation && plocation->cFormType == 0x4a) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(plocation);
             if (ptesWorldSpace) {
-                TES_SetWorldSpace(tes_2, ptesWorldSpace, true);
-                tes_2->pInteriorCell = 0;
+                TES_SetWorldSpace(tes, ptesWorldSpace, true);
+                tes->pInteriorCell = 0;
                 if (ptesWorldSpace->worldFlags & 0x40) {
-                    tes_2->iCurrentGridX = 0x7fffffff;
-                    tes_2->iCurrentGridY = 0x7fffffff;
+                    tes->iCurrentGridX = 0x7fffffff;
+                    tes->iCurrentGridY = 0x7fffffff;
                 }
             }
             if (!TESWorldSpace_GetHasBorderRegion(world) || !bEnableBorderRegion_uValue_str ||
                 (TESWorldSpace_IsPointInBorderRegion(world, &playerLocation) && TESWorldSpace_IsCoordValidForFixedWorld(world, &playerLocation))) {
-                PlayerCharacter_ClearCellsIfTargetNotLoaded(pPlayer_2, TESWorldSpace_GetCellFromKey(world,
+                PlayerCharacter_ClearCellsIfTargetNotLoaded(pPlayer, TESWorldSpace_GetCellFromKey(world,
                     (static_cast<unsigned>(icurrentGridX) << 16) | static_cast<unsigned short>(icurrentGridY)), world);
-                TES_SetWorldSpace(tes_2, world, true);
+                TES_SetWorldSpace(tes, world, true);
                 Position origin = { float(static_cast<short>(icurrentGridX) * 4096),
                     float(static_cast<short>(icurrentGridY) * 4096), 0.0f };
-                TES_UpdateCurrentGridCell(tes_2, &origin, 0, 0);
+                TES_UpdateCurrentGridCell(tes, &origin, 0, 0);
                 short x = GridCoordinate(playerLocation.x);
                 short y = GridCoordinate(playerLocation.y);
                 TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, x, y, world, false);
                 if (!cell || !TESObjectCELL_Get3D(cell)) {
-                    if (pPlayer_2->pParentCell) TESObjectCELL_RemoveReference(pPlayer_2->pParentCell, pPlayer_2);
-                    TES_LeaveInterior(tes_2, &origin);
+                    if (pPlayer->pParentCell) TESObjectCELL_RemoveReference(pPlayer->pParentCell, pPlayer);
+                    TES_LeaveInterior(tes, &origin);
                     cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, x, y, world, true);
                 }
                 if (cell) {
                     BGSPlayerMusicChanger* queue = BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance();
                     unsigned cellId = cell->iFormID;
                     unsigned handle;
-                    if (pPlayer_2 && !(pPlayer_2->m_uiRefCount & 0x3ff))
+                    if (pPlayer && !(pPlayer->m_uiRefCount & 0x3ff))
                         handle = BSUntypedPointerHandle_21_5_hNull;
                     else {
                         unsigned playerHandle;
-                        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&playerHandle, pPlayer_2);
+                        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&playerHandle, pPlayer);
                         handle = playerHandle;
                     }
                     CellEvent event = { handle, cellId, 0 };
                     queue->ProcessEvent(&event, 0);
                     pSaveLoadGame->flags |= 0x20;
-                    PlayerCharacter_PositionPlayer(pPlayer_2, &playerLocation, &pPlayer_2->rotation, cell, false);
+                    PlayerCharacter_PositionPlayer(pPlayer, &playerLocation, &pPlayer->rotation, cell, false);
                     pSaveLoadGame->flags &= ~0x20;
                     goto finished;
                 }
             }
         }
         pSaveLoadGame->flags |= 0x40;
-        if (pPlayer_2->pParentCell) TESObjectCELL_RemoveReference(pPlayer_2->pParentCell, pPlayer_2);
-        TES_ClearAllCells(tes_2, false, false);
+        if (pPlayer->pParentCell) TESObjectCELL_RemoveReference(pPlayer->pParentCell, pPlayer);
+        TES_ClearAllCells(tes, false, false);
         TESObjectREFR* pref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(strtol(sSaveGameSafeMarkerID_uValue_str, 0, 16)));
         if (pref) {
             Position start = { pref->position.x, pref->position.y, pref->position.z };
@@ -1360,11 +1368,11 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
             TESObjectCELL* cell = pref->pParentCell;
             TESWorldSpace* world = TESObjectREFR_GetWorldSpace(pref);
             if (world) {
-                PlayerCharacter_PositionPlayerExterior(pPlayer_2, &start, &rotation, world, true);
+                PlayerCharacter_PositionPlayerExterior(pPlayer, &start, &rotation, world, true);
                 goto finished;
             }
             if (cell) {
-                PlayerCharacter_PositionPlayer(pPlayer_2, &start, &rotation, cell, true);
+                PlayerCharacter_PositionPlayer(pPlayer, &start, &rotation, cell, true);
                 goto finished;
             }
         }
@@ -1376,12 +1384,12 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
             if (cell) {
                 Position rotation;
                 TESObjectCELL_GetCOCPlacementInfo(cell, &playerLocation, &rotation, true);
-                PlayerCharacter_PositionPlayer(pPlayer_2, &playerLocation, &rotation, cell, false);
+                PlayerCharacter_PositionPlayer(pPlayer, &playerLocation, &rotation, cell, false);
             }
         }
     }
 finished:
-    TES_ClearAllCells(tes_2, true, false);
+    TES_ClearAllCells(tes, true, false);
     DeferredDeleter_DeleteAll();
     NiObjectGarbage_ClearAll(0);
     BGSDynamicPersistenceManager_RunQueuedTasks(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
@@ -1572,7 +1580,7 @@ public:
   char pad[0xa0];
   BSSimpleList<ImageSpaceModifierInstance *> kActiveEffects;  // +0xa0
 };
-extern ImageSpaceManager *tes_2;
+extern ImageSpaceManager *tes;
 extern float ImageSpaceModifierInstanceForm_fCrossFadeAge;
 extern float ImageSpaceModifierInstanceForm_fCrossFadeDuration;
 
@@ -1586,7 +1594,7 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer *apSaveGameBuffer)
 {
   unsigned uicount = 0;
   unsigned uicountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-  for (BSSimpleList<ImageSpaceModifierInstance *> *plist = &tes_2->kActiveEffects; plist; plist = plist->m_pkNext) {
+  for (BSSimpleList<ImageSpaceModifierInstance *> *plist = &tes->kActiveEffects; plist; plist = plist->m_pkNext) {
     ImageSpaceModifierInstance *pmod = plist->m_item;
     if (pmod && !(pmod->uiFlags & ::ImageSpaceModifierInstance::PERMANENT)) {
       ImageSpaceModifierInstanceForm *pinstanceForm = pmod->IsForm();
@@ -2465,19 +2473,9 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_TESGlobal(BSTScatterTableBase* ent
 namespace ns_BSTScatterTableScrapAllocator_ctor_TESGlobal {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_TESGlobal(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_TESGlobal

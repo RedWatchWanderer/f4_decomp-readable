@@ -284,7 +284,7 @@ extern BGSEquipIndex BGSEquipIndex_DEFAULT;             // BGSEquipIndex::DEFAUL
 extern BSFixedStringCS StandardStr;           // the "Standard" reticle state name
 extern unsigned S22_HUDCrosshair;                  // its initialization guard
 extern BSSceneGraph* Main_spWorldRoot;             // Main::spWorldRoot's scene graph
-extern Actor* pPlayer_2;                    // the player
+extern Actor* pPlayer;                    // the player
 extern unsigned BSGraphics_gState_uiBackBufferWidth;                  // BSGraphics::gState.uiBackBufferWidth
 
 extern AimModel* Actor_GetAimModel(Actor* pActor, BGSEquipIndex equipIndex);
@@ -313,7 +313,7 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
         float fminRadius = 0.0f;
         float fmaxRadius = 0.0f;
 
-        AimModel* paimModel = Actor_GetAimModel(pPlayer_2, BGSEquipIndex_DEFAULT);
+        AimModel* paimModel = Actor_GetAimModel(pPlayer, BGSEquipIndex_DEFAULT);
 
         if (!paimModel)
             return;

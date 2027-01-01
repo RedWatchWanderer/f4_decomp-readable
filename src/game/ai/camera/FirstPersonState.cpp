@@ -160,7 +160,7 @@ struct PlayerCharacter
 
 struct CameraEffects;
 extern CameraEffects* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -184,9 +184,9 @@ struct FirstPersonState
 void FirstPersonState::FirstPersonState_Begin()
 {
     PlayerCamera_RestoreCollidedActorFade(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-    PlayerCharacter_Show1stPerson(pPlayer_2, true);
+    PlayerCharacter_Show1stPerson(pPlayer, true);
     bCameraPitchOverride = false;
-    memcpy(&LastPosition, &pPlayer_2->position, sizeof(LastPosition));
+    memcpy(&LastPosition, &pPlayer->position, sizeof(LastPosition));
 
     LastFrameSpringVelocity.Set(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
     DampeningWeight = 1.0f;
@@ -843,7 +843,7 @@ public:
 };
 
 extern NiPoint3 NiPoint3_ZERO;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern SettingT<GameSettingCollection> fVATS1stPersonOffset;
@@ -862,8 +862,8 @@ private:
 // src: PC_PDB_2019 0x141244460
 void FirstPersonState::GetGeometryOffset(NiPoint3& arOffset) const {
     arOffset = NiPoint3_ZERO;
-    if (pPlayer_2->IsWeaponDrawn()) {
-        const BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    if (pPlayer->IsWeaponDrawn()) {
+        const BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         if (weapon.pObject && p1stPersonCameraObj) {
             const BGSAimModel* aimModel = weapon.spInstanceData ? weapon.spInstanceData->aimModel : weapon.pObject->aimModel;
             if (aimModel) {
@@ -1222,16 +1222,16 @@ class PlayerCharacter : public TESObjectREFR, public MagicTarget, public ActorSt
 public:
 };
 
-extern PlayerCharacter* pPlayer_2;   // PlayerCharacter singleton
+extern PlayerCharacter* pPlayer;   // PlayerCharacter singleton
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;      // PlayerCamera singleton
 
 // src: PC_PDB_2019 0x1412447c0
 void FirstPersonState::Set3rdPersonSittingValues()
 {
-    if (pPlayer_2->GetSitSleepState() == 3) {
+    if (pPlayer->GetSitSleepState() == 3) {
         PlayerCamera* pCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         if (pCamera->IsInThirdPerson()) {
-            const float fRotation = pPlayer_2->GetHeading() + fSittingRotation;
+            const float fRotation = pPlayer->GetHeading() + fSittingRotation;
             pCamera->SetSittingRotationPitch(fRotation, fSittingPitch);
         }
     }

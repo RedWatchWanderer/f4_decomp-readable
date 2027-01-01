@@ -264,7 +264,7 @@ public:
     void UpdateISM(unsigned short ausIndex, float afStrength);
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 class TESCameraState;
 
@@ -514,7 +514,7 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
         const float fISMIndex = p3rdPersonFOVControl->m_kLocal.m_Translate.x;
         const float fISMStrength = p3rdPersonFOVControl->m_kLocal.m_Translate.y;
         static_cast<PlayerCamera*>(camera)->fFOVAnimatorAdjust = p3rdPersonFOVControl->m_kLocal.m_Translate.z;
-        pPlayer_2->UpdateISM(static_cast<unsigned short>(fISMIndex), fISMStrength);
+        pPlayer->UpdateISM(static_cast<unsigned short>(fISMIndex), fISMStrength);
     }
 
     NiPointer<NiNode> spcameraRoot;

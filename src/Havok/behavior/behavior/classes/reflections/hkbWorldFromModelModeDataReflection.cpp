@@ -31,7 +31,8 @@ void init_hkbWorldFromModelModeDataClass()
 }
 
 // @f4 0x142b023e0  Havok/behavior/behavior/classes/reflections/hkbWorldFromModelModeDataReflection.cpp:115
-extern void* hkbWorldFromModelModeDataWorldFromModelModeEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbWorldFromModelModeDataWorldFromModelModeEnum;
 extern void* hkbWorldFromModelModeDataClass_Members_3_m_enum;
 
 void* init_hkbWorldFromModelModeDataClass_Members()

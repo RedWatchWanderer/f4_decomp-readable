@@ -22,7 +22,8 @@ struct Manager
     virtual void clearTypeDefinitions() = 0;
 };
 
-extern void* hkMemoryTracker_s_singleton;
+class hkMemoryTracker;
+extern hkMemoryTracker* hkMemoryTracker_s_singleton;
 
 void hkTrackerTypeInit_registerTypes(Manager* manager);
 uint64_t hkTrackerScanCalculator_createSnapshot_2(uint64_t arg1, uint64_t arg2, uint64_t arg3);

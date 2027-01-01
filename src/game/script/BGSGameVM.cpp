@@ -6593,14 +6593,14 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_d9281a0a(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
-    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
+    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_d9281a0a(pInterior, arFunc);
     } else {
@@ -6662,13 +6662,13 @@ public:
     template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x14137a230
 template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     // Q14: End the grid callback's lifetime before visiting an individual cell.
     {
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);

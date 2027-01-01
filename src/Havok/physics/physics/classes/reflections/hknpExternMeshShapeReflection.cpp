@@ -67,14 +67,14 @@ void init_hknpExternMeshShapeClass()
 }
 
 // @f4 0x142b0e140  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:139
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpExternMeshShapeGeometryClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hknpExternMeshShapeGeometryClass()
 {
-    hkClass_ctor(hknpExternMeshShapeGeometryClass, "hknpExternMeshShapeGeometry", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hknpExternMeshShapeGeometryClass, "hknpExternMeshShapeGeometry", hkReferencedObjectClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // @f4 0x142b0e1a0  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:117

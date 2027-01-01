@@ -1058,7 +1058,7 @@ struct MemoryHeap
     virtual void Free(void* owner) = 0;
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(SharedHandle*);
 
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Destruct(Value* p)
@@ -4719,7 +4719,8 @@ struct Scaleform_GFx_AS3_CheckResult
     uint8_t Result;
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_StringBuffer_ctor_SF_String_2(StringBuffer* name, void* source);
 void Scaleform_StringBuffer_dtor(StringBuffer* name);
@@ -15846,7 +15847,8 @@ public:
     virtual void Release(RefCount*);
 };
 extern "C" {
-    extern void* Scaleform_Memory_pGlobalHeap;
+    namespace Scaleform { class MemoryHeap; }
+    extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
     void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 }
 

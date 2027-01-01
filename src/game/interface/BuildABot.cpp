@@ -2556,7 +2556,8 @@ extern unsigned char BuildABot_AnimLoadFormBuffer_cVersion;
 extern void* BuildABot_AnimLoadFormBuffer_Buffer_pBuffer;
 extern void* BuildABot_AnimLoadFormBuffer_Buffer_pScrapHeap;
 extern void* BuildABot_AnimLoadFormBuffer_iBufferSize;
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 void* BGSLoadGameBuffer_CopyBuffer(void*, void*, int);
 void* IAnimationGraphManagerHolder_SaveAnimationGraphManager(void*, void*, unsigned char);
 unsigned char BGSSaveLoadManager_GetMinorVersion(void*);
@@ -4031,7 +4032,8 @@ public:
     Arr unk18;
 };
 
-extern void* BuildABot_pModRootNode;
+namespace BuildABot { class ModTreeNode; }
+extern BuildABot::ModTreeNode* BuildABot_pModRootNode;
 
 extern void* BuildABot_FindModTreeNode_BGSMod(void*, void*, uint8_t);
 extern void BSTArrayBase_ctor(void*);
@@ -4216,7 +4218,7 @@ public:
                           TESObjectREFR* apOldContainer, const INSTANCE_FILTER* apFilter, const TESObjectREFR* apNewContainer);
 };
 
-extern TESObjectREFR* pPlayer_2;   // the player
+extern TESObjectREFR* pPlayer;   // the player
 
 // Callback state of the mod walk: finds whether the item already has this mod at this rank.
 struct HasModAtRankFunctor
@@ -4284,7 +4286,7 @@ BSContainer::ForEachResult BuildABotAddLooseModFunctor::BuildABot_lambda_1ef4ff4
             BSTSmartPointer<ExtraDataList> spExtra;
             spExtra = new ExtraDataList;
             spExtra->SetModRank(aRank);
-            pPlayer_2->AddInventoryItem((TESBoundObject*)pLooseMod, spExtra, 1, 0, 0, 0);
+            pPlayer->AddInventoryItem((TESBoundObject*)pLooseMod, spExtra, 1, 0, 0, 0);
         }
     }
     return BSContainer::Continue;
@@ -15969,7 +15971,8 @@ void* atexit_BuildABot_inputHandler()
 namespace ns_atexit_BuildABot_spInputLayer {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* BuildABot_spInputLayer;
+class BSInputEnableLayer;
+extern BSInputEnableLayer* BuildABot_spInputLayer;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);

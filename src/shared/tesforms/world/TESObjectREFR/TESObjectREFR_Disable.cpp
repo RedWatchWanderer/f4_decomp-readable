@@ -136,7 +136,7 @@ struct DialogueState {
   char state[0x34];
   bool queued;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern IStaticAvoidNodeManager *BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
@@ -166,7 +166,7 @@ static inline bool GetFlag(TESObjectREFR *self, unsigned bit) { return (self->iF
 // TESObjectREFR::Disable takes only the object. The shared class omits this virtual slot.
 // src: PC_PDB_2019 0x14040e0b0
 void Disable(TESObjectREFR *self) {
-  if (GetFlag(self, 11) || self == pPlayer_2)
+  if (GetFlag(self, 11) || self == pPlayer)
     return;
   bool hasParent = self->spExtraList.pPtr->HasExtra(0x36);
   if (!hasParent && !(self->sInGameFormFlags & 1))
@@ -232,7 +232,7 @@ void Disable(TESObjectREFR *self) {
     Actor_DestroyMovementController(pactor);
     Actor_ForceMovementControllerToNotHigh(pactor);
   }
-  PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2, self);
+  PlayerCharacter_CheckForQuestTargetUpdate(pPlayer, self);
   RefList *plist = TESObjectREFR_GetEnableStateChildList(self);
   while (plist) {
     RefList *next = plist->m_pkNext;

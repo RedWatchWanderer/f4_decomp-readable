@@ -2189,7 +2189,7 @@ struct RenderPassContext {
 extern __declspec(thread) RenderPassContext* BSGraphics_pCurContext;
 extern RenderPassContext* BSGraphics_pDefaultContext;
 
-inline RenderPassState& CurrentPassState()
+inline RenderPassState& GetRendererShadowState()
 {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -2250,7 +2250,7 @@ bool BSShaderAccumulator::RenderNormals(NiCamera* ap1stPersonCamera, float af1st
     bool bSetClearColor = false;
     bool bRenderedFirstPerson = false;
     {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.writeMode != 2) {
             state.dirty |= 16;
             state.writeMode = 2;
@@ -2281,14 +2281,14 @@ bool BSShaderAccumulator::RenderNormals(NiCamera* ap1stPersonCamera, float af1st
         BSShaderAccumulator_RenderGeometryGroup(this, 5, false);
     }
     {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.blendMode != 0) {
             state.dirty |= 16;
             state.blendMode = 0;
         }
     }
     {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.writeMode != 1) {
             state.dirty |= 16;
             state.writeMode = 1;
@@ -3058,7 +3058,8 @@ bool GetGeometryHasSegmentData(Obj* p)
 // @f4 0x14282f580  bsshader/BSShaderAccumulator.cpp:1361
 namespace ns_RenderDebugGeo_Recursive {
 extern uint32_t BSShaderManager_St_uiFrameCount;
-extern uint64_t BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
 
 struct BSShaderAccumulator {
     uint8_t unk00[0x560];

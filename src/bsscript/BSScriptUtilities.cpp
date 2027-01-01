@@ -6877,19 +6877,9 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_ctor_StructTypeInfo(BSTSca
 namespace ns_BSTScatterTableScrapAllocator_ctor_ObjectTypeInfo {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_ObjectTypeInfo(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ObjectTypeInfo
@@ -6898,19 +6888,9 @@ void* BSTScatterTableScrapAllocator_ctor_ObjectTypeInfo(BSTScatterTableScrapAllo
 namespace ns_BSTScatterTableScrapAllocator_ctor_Internal {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_Internal(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_Internal
@@ -6919,19 +6899,9 @@ void* BSTScatterTableScrapAllocator_ctor_Internal(BSTScatterTableScrapAllocator*
 namespace ns_BSTScatterTableScrapAllocator_ctor_StructTypeInfo {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_StructTypeInfo(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_StructTypeInfo

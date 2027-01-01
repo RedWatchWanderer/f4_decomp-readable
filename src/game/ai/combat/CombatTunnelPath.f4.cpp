@@ -899,7 +899,7 @@ class TES {
 public:
   unsigned GetLandMaterialType(const NiPoint3 &);
 };
-extern TES *tes_2;
+extern TES *tes;
 class BGSMaterialType : public TESForm {
 public:
   char materialState[0x5c];
@@ -1000,7 +1000,7 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
             controller && controller->QSupportMaterial()
                 ? controller->QSupportMaterial()
                 : (controller && controller->QSupportLayer() == L_GROUND
-                       ? tes_2->GetLandMaterialType(spactor->Location)
+                       ? tes->GetLandMaterialType(spactor->Location)
                        : 0);
         BGSMaterialType *pmaterial =
             ematerialType ? BGSMaterialType::GetMaterialFromID(ematerialType) : 0;

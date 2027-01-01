@@ -140,7 +140,7 @@ struct PlayerControlState_Actor_CanRun {
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerControlState_Actor_CanRun* pPlayer_2;
+extern PlayerControlState_Actor_CanRun* pPlayer;
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern const float fZKeyHeavyWeight_uValue_str;
 
@@ -162,7 +162,7 @@ bool Actor::CanRun() const
 
     if (bretVal)
     {
-        if ((IsOverEncumbered() && foverEncumberedRunAllowed == 0.0f) || (this == TESObjectREFR_pPlayerRefr && pPlayer_2->unkb48 != 0 && fZKeyHeavyWeight_uValue_str < pPlayer_2->unkb60))
+        if ((IsOverEncumbered() && foverEncumberedRunAllowed == 0.0f) || (this == TESObjectREFR_pPlayerRefr && pPlayer->unkb48 != 0 && fZKeyHeavyWeight_uValue_str < pPlayer->unkb60))
             bretVal = false;
     }
     if (bretVal)
@@ -382,7 +382,7 @@ extern const NiPoint3 &AIProcess_GetActorMountEntryPosition(AIProcess const *sel
 extern bhkCharacterController *AIProcess_GetCharController(AIProcess *self);
 extern bool bhkCharacterController_CheckGoodPos(bhkCharacterController *self, const NiPoint3 &arPosition,
                           const bhkCharacterController::CheckGoodType &arCheckType, bool abCastToPoint);
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 struct ReferenceMethods {
   void *beforeGet3D[140];
@@ -397,7 +397,7 @@ void Actor_CalculateMountPointClear(Actor *self) { // Actor::CalculateMountPoint
     NiPoint3 entryPoint = AIProcess_GetActorMountEntryPosition(GetCurrentProcess(sprider));
     bhkCharacterController *pcontroller = AIProcess_GetCharController(GetCurrentProcess(sprider));
     if (pcontroller) {
-      bhkCharacterController::CheckGoodType checkGoodType = {sprider != pPlayer_2, false, false, false, false};
+      bhkCharacterController::CheckGoodType checkGoodType = {sprider != pPlayer, false, false, false, false};
       if (bhkCharacterController_CheckGoodPos(pcontroller, entryPoint, checkGoodType, false)) {
         __declspec(align(16)) NiPoint3A entryA;
         entryA.x = entryPoint.x; entryA.y = entryPoint.y; entryA.z = entryPoint.z;
@@ -1065,7 +1065,7 @@ extern Setting fGameOutofDialogueMenuTimer;
 extern Setting bBackgroundLoadLipFiles;
 extern Setting bDialogueDelayMenuExit;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-extern NiPointer<PlayerActor> pPlayer_2;
+extern NiPointer<PlayerActor> pPlayer;
 extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -1121,7 +1121,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->ComputeCenterPoint();
 
     bool bMoreFlagsBit7 = ((uiMoreFlags >> 7) & 1) != 0;   // Q14: materialised flag bit for the challenge test (the PDB lists no such local)
-    if (!bMoreFlagsBit7 && !pPlayer_2->IsTalking() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip)
+    if (!bMoreFlagsBit7 && !pPlayer->IsTalking() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip)
     {
         bool bAudioFlagBit = ((BSAudioManager_QInstance()->uiStateFlags >> 5) & 1) != 0;   // Q14: materialised audio flag bit (the PDB lists no such local)
         if (!bAudioFlagBit)
@@ -1145,7 +1145,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         if (pItem && pItem->pInfo && pItem->pInfo->GetScene())
             goto challenge_done;
 
-        BGSScene* pScene = pPlayer_2->QScene();
+        BGSScene* pScene = pPlayer->QScene();
         if (!bUsePercent && pScene)
             pScene->uiFlags |= 0x400;
         if (pScene)
@@ -1170,7 +1170,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
     {
         pCurrentProcess->SetGreetingFlag(false);
         pCurrentProcess->ClearLipAnim(this);
-        pCurrentProcess->SetDialogHeadTrackTarget(this, pPlayer_2);
+        pCurrentProcess->SetDialogHeadTrackTarget(this, pPlayer);
 
         if (!pCurrentProcess->GetLipAnim() && !pCurrentProcess->GetLipFileFailed())
         {
@@ -1265,7 +1265,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                 fbreakdistance = fMaxRaw + QScene()->fMaxREFDistanceCenter;
             }
 
-            if ((pPlayer_2->unknownE00 & 0x20) != 0 && pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) < fNearDistance * fNearDistance && sppickRef == this && !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0xc))
+            if ((pPlayer->unknownE00 & 0x20) != 0 && pPlayer->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) < fNearDistance * fNearDistance && sppickRef == this && !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0xc))
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuSlow = true;
             else
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuSlow = false;
@@ -1285,9 +1285,9 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                     }
                     else if (sppickRef == this)
                     {
-                        if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) <= fbreakdistance * fbreakdistance)
+                        if (pPlayer->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) <= fbreakdistance * fbreakdistance)
                         {
-                            bool bweaponout = pPlayer_2->IsWeaponDrawn();   // Q14: the drawn test kept as a value for both restart-timer tests
+                            bool bweaponout = pPlayer->IsWeaponDrawn();   // Q14: the drawn test kept as a value for both restart-timer tests
                             if (bweaponout && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus == FLT_MAX)
                             {
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus = fAIDelayShowDialogueMenuonFocus.Float();
@@ -1298,8 +1298,8 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                             }
                             else
                             {
-                                pCurrentProcess->ProcessGreet(this, DT_MISCELLANEOUS, DST_MISC_WAITING_PLAYER_INPUT, pPlayer_2, 0, false, false, false, false);
-                                pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
+                                pCurrentProcess->ProcessGreet(this, DT_MISCELLANEOUS, DST_MISC_WAITING_PLAYER_INPUT, pPlayer, 0, false, false, false, false);
+                                pPlayer->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->Initialize(this, false, 0, false);
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = true;
                             }
@@ -1318,7 +1318,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
 
             if (!QScene()->GetBit(9))
             {
-                if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) > fbreakdistance * fbreakdistance)
+                if (pPlayer->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) > fbreakdistance * fbreakdistance)
                 {
                     if (!bDialogueDelayMenuExit.uValue.b)
                     {
@@ -1340,17 +1340,17 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
             MenuTopicManager* pMenu = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // Q14: the menu manager read once for the shut test and the shut call
             if (GetCurrentProcessLevel() == 0 && !pMenu->bShutMenu)
             {
-                AIProcess* pPlayerProcess = pPlayer_2->pCurrentProcess;   // Q14: the player's process read into its own local
+                AIProcess* pPlayerProcess = pPlayer->pCurrentProcess;   // Q14: the player's process read into its own local
                 if (pPlayerProcess->GetAwarePlayerTimer() < 0.0f)
                 {
                     if (pCurrentProcess)
-                        pCurrentProcess->ProcessGreet(this, DT_MISCELLANEOUS, DST_MISC_WAITING_PLAYER_INPUT, pPlayer_2, 0, false, false, false, false);
-                    pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
+                        pCurrentProcess->ProcessGreet(this, DT_MISCELLANEOUS, DST_MISC_WAITING_PLAYER_INPUT, pPlayer, 0, false, false, false, false);
+                    pPlayer->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
                 }
             }
             else
             {
-                pMenu->SpeakerShutMenu(this, pPlayer_2->QScene(), true);
+                pMenu->SpeakerShutMenu(this, pPlayer->QScene(), true);
                 AIProcess* pProcess = pCurrentProcess;   // Q14: the process read once for the test, the first read and the update
                 if (pProcess)
                     pProcess->ModAwarePlayerTimer(pProcess->GetAwarePlayerTimer() - pCurrentProcess->GetAwarePlayerTimer());
@@ -1361,16 +1361,16 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         }
         else
         {
-            if (pPlayer_2->QScene())
-                pPlayer_2->QScene()->SetPlayerWalkAway(true);
+            if (pPlayer->QScene())
+                pPlayer->QScene()->SetPlayerWalkAway(true);
         }
     }
     else
     {
-        BGSScene* pPlayerScene = pPlayer_2->QScene();
+        BGSScene* pPlayerScene = pPlayer->QScene();
         if (pPlayerScene)
         {
-            SetCurrentScene(pPlayer_2->GetCurrentScene());
+            SetCurrentScene(pPlayer->GetCurrentScene());
         }
         else if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bLeaveMenuOpen)
         {
@@ -1382,7 +1382,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
     {
         pCurrentProcess->PlayQueuedGreeting(this);
     }
-    else if (!IsTalking() && pPlayer_2->IsTalking())
+    else if (!IsTalking() && pPlayer->IsTalking())
     {
         if (pCurrentProcess && pCurrentProcess->GetPickNewIdle())
             PlayListenIdle(0);
@@ -1709,8 +1709,8 @@ public:
     BGSNote* GetCurrentHolotape() const { return pCurrHolotape; }
     static PlayerCharacter* GetSingleton();
 };
-extern PlayerCharacter* pPlayer_2;
-inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer_2; }
+extern PlayerCharacter* pPlayer;
+inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer; }
 
 struct PlayerCommand {
     const PlayerCharacter& player;
@@ -1759,8 +1759,8 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
         BSPointerHandle_TESObjectREFR htarget(hDialogueItemTarget.iBits);
         NiPointer<TESObjectREFR> spactortarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(htarget, spactortarget);
-        if (spactortarget == pPlayer_2)
-            PlayerCharacter_ResetPlayerGreetFlag(pPlayer_2);
+        if (spactortarget == pPlayer)
+            PlayerCharacter_ResetPlayerGreetFlag(pPlayer);
         if (pCurrentProcess) {
             TESPackage* ppackage = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
             if (ppackage && ppackage->PackData_cPackType == 0x1c && Flags().Test(28)) {
@@ -1785,7 +1785,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
         DialogueItem* pitem = AIProcess_GetGreetingInfo(pCurrentProcess);
         if (this == TESObjectREFR_pPlayerRefr) {
             PlayerCharacter_SpeakDoneCallback(0, true);
-            Actor* pcommanded = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+            Actor* pcommanded = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
             if (pcommanded) {
                 if (pcommanded->pCurrentProcess && pitem && pitem->pTopic->m_Data_iSubtype == 0xb) {
                     Actor_SetCommandState(pcommanded, false, false);
@@ -1797,19 +1797,19 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                     if (command.ShouldRespond()) {
                         if (!AIProcess_GetCommandState(pcommanded->pCurrentProcess)) {
                             if (!IsInCombat())
-                                AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x15), pPlayer_2, 0, false, false,
+                                AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x15), pPlayer, 0, false, false,
                                               true, false);
-                            PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, 0);
+                            PlayerCharacter_SetActorDoingPlayerCommand(pPlayer, 0);
                         } else {
                             PlayerCharacter::GetSingleton()->bSayCommandResponse = false;
-                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x12), pPlayer_2, 0, false, false, true,
+                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x12), pPlayer, 0, false, false, true,
                                           false);
                         }
                     }
                     TESObjectREFR_Events_SendCommandModeGiveCommand(spactor, target, ecommand);
                     if (target) {
                         if (TestBit(target->sInGameFormFlags, 4)) {
-                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x14), pPlayer_2, 0, false, false, true,
+                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x14), pPlayer, 0, false, false, true,
                                           false);
                             AIProcess_SetDoingCommand(pcommanded->pCurrentProcess, false);
                         } else if (TESObjectREFR_CalculateWouldDoFavor(target, pcommanded) == COMMAND_REFUSAL_NONE) {
@@ -1822,7 +1822,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                         TESObjectREFR_SetActionRef(this, pcommanded);
                     }
                     if (AIProcess_IsDoingCommand(pcommanded->pCurrentProcess))
-                        AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x13), pPlayer_2, 0, false, false, true,
+                        AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x13), pPlayer, 0, false, false, true,
                                       false);
                 }
             }
@@ -1861,18 +1861,18 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
         }
         if (cSoundCallBackSet != 3 && (!pitem || !DialogueItem_GetCurrentResponse(pitem) || pitem->bEndResponse)) {
             if (this == TESObjectREFR_pPlayerRefr) {
-                if (PlayerCharacter_QHoloTapeScene(pPlayer_2)) {
+                if (PlayerCharacter_QHoloTapeScene(pPlayer)) {
                     BGSScene* pscene = BGSNote_GetNoteScene(PlayerCharacter::GetSingleton()->GetCurrentHolotape());
                     if (abEndSceneAction)
-                        BGSScene_SetCurrentActionComplete(pscene, pPlayer_2, SCENE_ACTION_TYPE(6));
+                        BGSScene_SetCurrentActionComplete(pscene, pPlayer, SCENE_ACTION_TYPE(6));
                 } else if (abEndSceneAction) {
-                    TESObjectREFR_SetCurrentSceneActionComplete(pPlayer_2, SCENE_ACTION_TYPE(6));
+                    TESObjectREFR_SetCurrentSceneActionComplete(pPlayer, SCENE_ACTION_TYPE(6));
                 }
             }
             NiPointer<TESObjectREFR> spHeadingTarget = Resolve(Actor_GetHeadingTarget());
             if (spHeadingTarget) {
                 Actor* pactor = spHeadingTarget->cFormType == ACHR_ID ? static_cast<Actor*>(spHeadingTarget.operator->()) : 0;
-                if (pactor && pactor->pCurrentProcess && pactor != pPlayer_2) {
+                if (pactor && pactor->pCurrentProcess && pactor != pPlayer) {
                     AIProcess_SetLastGreeted(pactor->pCurrentProcess, BSUntypedPointerHandle_21_5_hNull);
                     AIProcess_ClearActionHeadTrackTarget(pactor->pCurrentProcess, pactor, true);
                 }
@@ -1894,8 +1894,8 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                 bholddefault = false;
             AIProcess_ClearActionHeadTrackTarget(pCurrentProcess, this, bholddefault);
             AIProcess_ClearDialogHeadTrackTarget(pCurrentProcess, this, bholddefault);
-            if (spactortarget == pPlayer_2)
-                PlayerCharacter_ResetPlayerGreetFlag(pPlayer_2);
+            if (spactortarget == pPlayer)
+                PlayerCharacter_ResetPlayerGreetFlag(pPlayer);
             AIProcess_CleanUpGreetingInfo(pCurrentProcess);
             AIProcess_SetSkipVoiceEndIdleStop(pCurrentProcess, false);
             if (uiMoreFlags & 1)
@@ -2053,7 +2053,7 @@ public:
 extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern TESObjectCELL *TESPackage_GetLocationCell(TESPackage *self, Actor *apActor);
 unsigned *AIProcess_GetTarget(AIProcess *self, unsigned *out);
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 class Actor : public TESObjectREFR {
 public:
@@ -2069,14 +2069,14 @@ bool Actor::IsEscorterBehind() {
         TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
         unsigned hTarget;
         SmartPtr sptarget(AIProcess_GetTarget(pCurrentProcess, &hTarget));
-        if (ppack && ppack->PackData_cPackType == 2 && sptarget.m_pObject == pPlayer_2 && sptarget.m_pObject) {
+        if (ppack && ppack->PackData_cPackType == 2 && sptarget.m_pObject == pPlayer && sptarget.m_pObject) {
             NiPoint3A toMe = data_Location - NiPoint3A(ppack->GetLocationCoord(this));
             NiPoint3A toTarget = sptarget.m_pObject->data_Location - NiPoint3A(ppack->GetLocationCoord(this));
-            TESObjectCELL *pCell = pPlayer_2->pParentCell;
+            TESObjectCELL *pCell = pPlayer->pParentCell;
             TESObjectCELL *pPlayerCell;
             if (!(pCell && (pCell->cellFlags & 1) && TESPackage_GetLocationCell(ppack, this) &&
                   (TESPackage_GetLocationCell(ppack, this)->cellFlags & 1) &&
-                  TESPackage_GetLocationCell(ppack, this) != (pPlayerCell = pPlayer_2->pParentCell))) {
+                  TESPackage_GetLocationCell(ppack, this) != (pPlayerCell = pPlayer->pParentCell))) {
                 if (toMe.Length() > toTarget.Length())
                     bResult = true;
             }
@@ -2217,7 +2217,7 @@ struct GameState {
   bool GetFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
 extern GameState *pSaveLoadGame;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern float fPlayerTeleportFadeSeconds_uValue_str;
 extern float fElevatorFadeStartTime_uValue_str;
 
@@ -2799,7 +2799,7 @@ bool Actor::MovetoHigh() {
       bForce = true;
       bMove = true;
     }
-    if (bMove && !IsFollowing(pPlayer_2))
+    if (bMove && !IsFollowing(pPlayer))
       MoveToSafePoint(bForce);
     UpdatePackageStartLocation();
     pCurrentProcess->MoveToHigh(*this);
@@ -3297,10 +3297,11 @@ inline void bhkPickData::SetSegment(__m128 origin, __m128 end) {
 }
 extern float fDetectionViewCone_uValue_str;
 extern float DEG_1_Actor, DEG_360_Actor, fBS2HkScaleSC_Actor;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern unsigned BGSEquipIndex_INVALID;
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void bhkPickData_ctor_BGSProcedureRange(bhkPickData*);
 extern Collector* SpecificItemCollector_ctor(void*, Actor*);
 extern void* AIProcess_GetCharController(Process*);
@@ -3404,7 +3405,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(this->hCurrentCombatTarget, spcurrentCombatTarget);
         Actor* retained = spcurrentCombatTarget.m_pObject;
         __m128 hkdestinations[3];
-        if (apTarget != pPlayer_2 && apTarget != retained && this != TESObjectREFR_pPlayerRefr) {
+        if (apTarget != pPlayer && apTarget != retained && this != TESObjectREFR_pPlayerRefr) {
             uinumPicks = 1;
             elocationArray[0] = 2;
             SetPhysicsPoint(hkdestinations[0], apTarget->GetPoint(2));
@@ -3423,7 +3424,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
         }
         for (unsigned i = 0; i < uinumPicks; ++i) {
             pickRes.SetSegment(hkorigin, hkdestinations[i]);
-            void* hit = TES_Pick(tes_2, &pickRes);
+            void* hit = TES_Pick(tes, &pickRes);
             Actor* actor = hit ? TESObjectREFR_FindReferenceFor3D(hit) : 0;
             if (actor == apTarget || !hit) {
                 visiblePoint = elocationArray[i];
@@ -4002,7 +4003,7 @@ public:
     bool bAiControlledPackage : 1;
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // pPlayer (src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer;  // pPlayer (src: PDB 1.10.155)
 
 extern SettingT<GameSettingCollection> fBigBumpSpeed;
 
@@ -4036,13 +4037,13 @@ BSContainer::ForEachResult Actor::OnActorCollision(const MovementMessageActorCol
 
                     NiPointer<Actor> spplayerMount;
                     if (spotherActor->IsBeingRidden())
-                        pPlayer_2->GetMount(spplayerMount);
+                        pPlayer->GetMount(spplayerMount);
 
-                    if ((spotherActor == pPlayer_2 && !pPlayer_2->bAiControlledPackage && !IsEscortingPlayer()) ||
+                    if ((spotherActor == pPlayer && !pPlayer->bAiControlledPackage && !IsEscortingPlayer()) ||
                         spotherActor == spplayerMount)
                     {
                         if ((GetMovementSpeed() >= fBigBumpSpeed.uValue.f || spotherActor->GetSprinting()) &&
-                            !IsFollowing(pPlayer_2))
+                            !IsFollowing(pPlayer))
                         {
                             pCurrentProcess->SetBumped(BUMP_TYPE_LARGE);
                             InitiateBumpReactionPackage(spotherActor, true, false);
@@ -4393,7 +4394,7 @@ protected:
 };
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // src: PC_PDB_2019 0x140db49c0
@@ -4433,8 +4434,8 @@ void Actor::DoApplyCriticalStage() {
             pCurrentProcess->ClearFaceAnimationData();
         }
         if (this == TESObjectREFR_pPlayerRefr) {
-            pPlayer_2->Get3D(true)->SetAppCulled(true);
-            pPlayer_2->Get3D(false)->SetAppCulled(true);
+            pPlayer->Get3D(true)->SetAppCulled(true);
+            pPlayer->Get3D(false)->SetAppCulled(true);
         } else {
             Set3DCulled(0, true);
         }

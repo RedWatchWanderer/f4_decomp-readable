@@ -21,7 +21,7 @@ class PlayerCharacter;
 void PlayerCharacter_OnMiscStatsLoaded(PlayerCharacter* apPlayer);
 
 // The player.  src: PC_PDB_2019 0x140eb07f0 (this of OnLoadGameCompleted)
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // The miscellaneous statistics shown in the Pip-Boy.  src: PC_PDB_2019 MiscStatManager
 namespace MiscStatManager {
@@ -48,5 +48,5 @@ void MiscStatManager::LoadGame(BGSLoadGameBuffer& arLoadGameBuffer)
             SetVal(arStatID, ivalue);
         }
     }
-    PlayerCharacter_OnMiscStatsLoaded(pPlayer_2);
+    PlayerCharacter_OnMiscStatsLoaded(pPlayer);
 }

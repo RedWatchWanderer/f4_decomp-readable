@@ -1649,7 +1649,7 @@ void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& 
 		fGravity = fGravity * 0.5f * CombatUtilities_fWorldGravity;
 		float fDeltaX = arProjectile.position.x - location.x;
 		float fDeltaY = arProjectile.position.y - location.y;
-		fDrop = (fDeltaX * fDeltaX + fDeltaY * fDeltaY) * fGravity / (projectileVelocity.x * projectileVelocity.x + projectileVelocity.y * projectileVelocity.y);
+		fDrop = (fDeltaX * fDeltaX + fDeltaY * fDeltaY) * fGravity / projectileVelocity.SqrXYLength();
 	}
 	arTrajectoryLocation.z = location.z - fDrop;
 }
@@ -1947,6 +1947,7 @@ void Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPo
 // @f4 0x1410b0090  game/ai/combat/CombatUtilities.cpp:1084
 namespace ns_CombatUtilities_CalculateProjectileTrajectory {
 struct NiPoint3 {
+    float SqrXYLength() const { return x * x + y * y; }
   float x, y, z;
   NiPoint3() {}
   NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -2013,7 +2014,7 @@ bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &arProjectileL
     if (afProjectileGravity > 0) {
       float dx = arProjectileLocation.x - hit.x, dy = arProjectileLocation.y - hit.y;
       float distanceSquared = dx * dx + dy * dy;
-      float speedSquared = arProjectileVelocity.x * arProjectileVelocity.x + arProjectileVelocity.y * arProjectileVelocity.y;
+      float speedSquared = arProjectileVelocity.SqrXYLength();
       drop = (0.5f * afProjectileGravity * CombatUtilities_fWorldGravity) * distanceSquared /
              speedSquared;
 
@@ -4978,6 +4979,15 @@ bool CombatUtilities::CheckLocationSide(NiPoint3 const& arStartLocation, NiPoint
 
 // @f4 0x1410b8920  game/ai/combat/CombatUtilities.cpp:3418
 namespace ns_CombatUtilities_GetCombatDirection {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
 float fmodf_2(float x, float y);   // fmodf
 
 extern float DEG_45_CombatUtilities;     // bucket width
@@ -4989,10 +4999,7 @@ int CombatUtilities_GetCombatDirection(float afDirection)
     if (!(a >= 0.0f))
         a += DEG_360_CombatUtilities;
     float scaled = a / DEG_45_CombatUtilities;
-    float whole = (float)(int)scaled;
-    if (!(scaled - whole >= 0.0f))
-        whole -= 1.0f;
-    return (int)whole;
+    return FloatToIntFloor(scaled);
 }
 }   // namespace ns_CombatUtilities_GetCombatDirection
 
@@ -7125,7 +7132,7 @@ public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace CombatNavmeshUtilities {
     struct CheckNavmeshLineOfSightFilter {};
@@ -7154,7 +7161,7 @@ namespace CombatNavmeshUtilities {
         bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavMesh;
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
-            float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
+            float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
             if (fZ >= fWater)
                 fZ = fWater;
@@ -7233,7 +7240,7 @@ public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace CombatNavmeshUtilities {
     struct CheckPathingLineOfSightFilter {};
@@ -7262,7 +7269,7 @@ namespace CombatNavmeshUtilities {
         bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavMesh;
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
-            float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
+            float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
             if (fZ >= fWater)
                 fZ = fWater;
@@ -7383,7 +7390,7 @@ public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace CombatNavmeshUtilities {
     class CheckStraightPathLineOfSightFilter {};
@@ -7412,7 +7419,7 @@ namespace CombatNavmeshUtilities {
         bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavMesh;
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
-            float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
+            float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
             if (fZ >= fWater)
                 fZ = fWater;

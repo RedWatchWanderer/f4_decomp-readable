@@ -1007,7 +1007,7 @@ public:
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 float Calendar_GetDaysPassedExact(unsigned __int64);
 void ProcessLists_RemoveCrimeFactionCrime(unsigned __int64, TESFaction*);
 void Actor_ClearCachedFactionFightReaction_bool(unsigned __int64, unsigned char);
@@ -1036,7 +1036,7 @@ void TESFaction::SetPCAnEnemy(bool abVal, bool abClearCrime)
 	ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
 	}
 	}
-	Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, 1);
+	Actor_ClearCachedFactionFightReaction_bool(pPlayer, 1);
 }
 }   // namespace ns_TESFaction_SetPCAnEnemy
 

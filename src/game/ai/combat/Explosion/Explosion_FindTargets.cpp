@@ -497,7 +497,7 @@ struct SmartPtr {
 bool ResolveHandle(const unsigned* handle, SmartPtr& out) throw();
 
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 
@@ -579,7 +579,7 @@ void Explosion::FindTargets()
     hknpSphereShape* pquerySphere;
     hkVector4f location;
 
-    Explosion::ExplosionTarget* pplayerEntry = AddTarget(pPlayer_2, false, true, (pPlayer_2->data_Location - this->data_Location).SqrLength());
+    Explosion::ExplosionTarget* pplayerEntry = AddTarget(pPlayer, false, true, (pPlayer->data_Location - this->data_Location).SqrLength());
 
     Actor* pownerActor;
     {
@@ -654,7 +654,7 @@ void Explosion::FindTargets()
                 bool bdynamic = (pcolObj && !pcolObj->IsTrigger()) ? !pcolObj->IsBodyStaticOrKeyframed() : false;
                 Explosion::ExplosionTarget* ptargetEntry = 0;
                 bool bvalid = true;
-                if (pref != pPlayer_2 && pref != pownerActor)
+                if (pref != pPlayer && pref != pownerActor)
                 {
                     NiPoint3A hitLocation(_mm_mul_ps(_mm_load_ps(reinterpret_cast<const float*>(&hit)), vHk2BSScaleSC_Explosion));
                     ptargetEntry = AddTarget(pref, false, bdynamic, (hitLocation - this->data_Location).SqrLength());

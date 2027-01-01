@@ -637,7 +637,7 @@ public:
 class PlayerCharacter : public Actor {
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 // stand-in: the console log
 class ConsoleLog {
@@ -656,7 +656,7 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* apParameters, const 
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &famount))
         return false;
     if (!apRefObject)
-        apRefObject = pPlayer_2;
+        apRefObject = pPlayer;
     const float capped = famount < 10.0f ? famount : 10.0f;
     famount = capped > 0.0f ? capped : 0.0f;
     Actor* pactor = dynamic_cast<Actor*>(apRefObject);
@@ -666,7 +666,7 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* apParameters, const 
         float chameleon = pactor->m_actorValueOwner.GetActorValue(value);
         const float floored = chameleon < 0.0f ? 0.0f : chameleon;
         chameleon = floored > 1.0f ? 1.0f : floored;
-        if (chameleon > 0.0f && pactor == pPlayer_2) {
+        if (chameleon > 0.0f && pactor == pPlayer) {
             pactor->SetAlpha(1.0f);
             const float high = MagicSystem_GetInvisibilityMaxRefraction();
             const float low = MagicSystem_GetInvisibilityMinRefraction();

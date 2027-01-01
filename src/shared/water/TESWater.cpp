@@ -1883,7 +1883,7 @@ private:
     TESWorldSpace* pCustomWorldSpace;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern Main* appMain;
 extern ShadowSceneNode* BSShaderManager_St;
 
@@ -1901,11 +1901,11 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
 
     TESWorldSpace* pworldSpace = pCustomWorldSpace;
     if (!pworldSpace) {
-        pworldSpace = tes_2->GetWorldSpace();
+        pworldSpace = tes->GetWorldSpace();
     }
 
     bool visible;
-    if (pfadenode && (tes_2->pInteriorCell || (pworldSpace && (pworldSpace->cFlags & TESWorldSpace::kNoSky)))) {
+    if (pfadenode && (tes->pInteriorCell || (pworldSpace && (pworldSpace->cFlags & TESWorldSpace::kNoSky)))) {
         if (pfadenode->m_pkParent) {
             BSPortalGraphEntry* pgentry = appMain->GetCameraPortalGraphEntry();
             NiNode* parent = pfadenode->m_pkParent;
@@ -2611,7 +2611,7 @@ struct PointArray : BSTArrayHeapAllocator, BSTArrayBase
 
 extern bool TESWaterSystem_bUseBulletWaterDisplacements_uValue_str;
 extern float TESWaterSystem_fWadingWaterQuadSize_uValue_str;
-extern WorldOrigin* pPlayer_2;
+extern WorldOrigin* pPlayer;
 extern PointArray ImageSpaceEffectWaterDisplacement_fDisplaceOffset;
 extern PointArray ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset;
 
@@ -2624,14 +2624,14 @@ void TESWaterSystem::AddRipple(const NiPoint3& arPosition, float afSize)
         return;
 
     NiPoint3 origin;
-    origin = NiPoint3(pPlayer_2->position.x, pPlayer_2->position.y);
+    origin = NiPoint3(pPlayer->position.x, pPlayer->position.y);
     const float deltaY = origin.y - arPosition.y;
     const float deltaX = origin.x - arPosition.x;
     if (deltaX * deltaX + deltaY * deltaY > TESWaterSystem_fWadingWaterQuadSize_uValue_str * TESWaterSystem_fWadingWaterQuadSize_uValue_str)
         return;
 
     fTimeSinceLastRipplePlaced = 0;
-    const WorldOrigin* world = pPlayer_2;
+    const WorldOrigin* world = pPlayer;
     const float startX = (arPosition.x - world->position.x - (-512.0f)) * 0.0009765625f - 0.5f;
     const float startY = (arPosition.y - world->position.y - (-512.0f)) * 0.0009765625f - 0.5f;
     const float fhalfSize = afSize * 0.5f;

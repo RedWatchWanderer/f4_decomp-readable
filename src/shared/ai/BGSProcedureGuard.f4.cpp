@@ -302,7 +302,7 @@ public:
 };
 
 extern uint64_t appTimer_uiLastTime;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: PC_PDB_2019 0x1406e2450.
 void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
@@ -342,7 +342,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
     GuardUtils_FindActorToWarn_ctor(&functor, *ractor, arContext.rParams.quest, spguardedRef,
         pmodifiedSuspicion, nullptr, pWarnOnlyArea, pWarnAndAttackArea, pAttackImmediatelyArea);
     pproc->ForEachActorKnowledge(functor);
-    if (!AIProcess_GetHostileGuard(pproc) && functor.CheckSuspicions(pPlayer_2))
+    if (!AIProcess_GetHostileGuard(pproc) && functor.CheckSuspicions(pPlayer))
         pproc->SetHostileGuard(true);
 
     if (functor.pActorToWarn) {

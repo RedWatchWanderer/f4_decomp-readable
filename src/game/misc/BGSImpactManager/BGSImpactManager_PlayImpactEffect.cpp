@@ -415,7 +415,7 @@ inline NiAVObject* Get3D(const TESObjectREFR* apRef) { return static_cast<const 
 // Value-returning test of the loaded-data flag (the listing materializes the flag in al before the branch).
 inline bool HasLoadedDataFlag(const TESObjectREFR* apRef) { return apRef->pLoadedData ? apRef->pLoadedData->GetFlag(1) : false; }
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the player reference
-extern TESObjectREFR* pPlayer_2;   // PlayerCharacter singleton
+extern TESObjectREFR* pPlayer;   // PlayerCharacter singleton
 extern const AlignedPoint NiTransform_PlayerAdjust;  // first-person offset added to the node position
 
 class TESModel {
@@ -493,7 +493,7 @@ class TES {
 public:
     TESObjectCELL* GetCellForPoint(NiPoint3 aLocation);
 };
-extern TES* tes_2;
+extern TES* tes;
 
 // The three NiPoint3A members are typed AlignedPoint because the listing stores them with movaps.
 class DECAL_CREATION_DATA {
@@ -582,7 +582,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
             NiAVObject* pnode = BSUtilities::GetObjectByName(Get3D(apRefObject), arNodeString, true, true);
             if (pnode) {
                 pickOrigin = pnode->m_kWorld.m_Translate;
-                if (apRefObject == TESObjectREFR_pPlayerRefr && !static_cast<TESObjectREFRVirtuals*>(pPlayer_2)->Is3rdPersonVisible())
+                if (apRefObject == TESObjectREFR_pPlayerRefr && !static_cast<TESObjectREFRVirtuals*>(pPlayer)->Is3rdPersonVisible())
                     pickOrigin += NiTransform_PlayerAdjust;
                 if (abApplyNodeRotation) {
                     if (abUseNodeLocalRotation)
@@ -646,7 +646,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
                     if (bGroupOne || (spCollidee && BGSDecalManager::IsValidDecalImpact(spCollidee))) {
                         TESObjectCELL* pCell = 0;
                         if (!spCollidee)
-                            pCell = tes_2->GetCellForPoint(contactPoint);
+                            pCell = tes->GetCellForPoint(contactPoint);
                         NiMatrix3 decalRot;
                         BSUtilities::GetRotationZToVectorTranspose(-contactNormal, decalRot);
                         NiMatrix3 randomZRot;

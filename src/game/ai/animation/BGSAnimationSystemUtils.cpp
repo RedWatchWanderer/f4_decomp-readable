@@ -1099,6 +1099,7 @@ bool BGSAnimationSystemUtils_UseSpeedContoursForMovementCalculations()
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper {
+class Actor;
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -1156,6 +1157,8 @@ struct TESObjectREFRVtbl {
 };
 class TESObjectREFR {
 public:
+    Actor* IsActor() { return formType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
+public:
   TESObjectREFRVtbl *vtbl;
   char pad08[0x12];
   unsigned char formType;
@@ -1206,7 +1209,7 @@ void TransformTargetLocationToCharacterWorldSpaceHelper(const hkbContext &arCont
   if (!pBehavior || !pBehavior->m_userData || !pBehavior->m_userData->pRefr)
     return;
   TESObjectREFR *pRefr = pBehavior->m_userData->pRefr;
-  Actor *pActor = pRefr->formType == 0x41 ? static_cast<Actor *>(pRefr) : 0;
+  Actor *pActor = pRefr->IsActor();
   NiTransform kTransform;
   if (pActor)
     pActor->GetActorTransform(kTransform);
@@ -1237,6 +1240,7 @@ void TransformTargetLocationToCharacterWorldSpaceHelper(const hkbContext &arCont
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace {
+class Actor;
 // Bind the shared Havok inlines to this unit's constant tables.
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -1263,6 +1267,8 @@ public:
 
 class TESObjectREFR
 {
+public:
+    const Actor* IsActor() const { return formType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0; }
 public:
     enum FormType
     {
@@ -1362,7 +1368,7 @@ void TransformWorldSpacePoseToCharacterWorldSpace(const hkbContext& arContext, h
         return;
     }
 
-    const Actor* actor = holder->formType == TESObjectREFR::kActorCharacter ? static_cast<const Actor*>(holder) : nullptr;
+    const Actor* actor = holder->IsActor();
     hkQsTransformf characterhkTransform;
     {
         NiTransform referenceTransform;
@@ -1416,6 +1422,7 @@ void TransformWorldSpacePoseToCharacterWorldSpace(const hkbContext& arContext, h
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace {
+class Actor;
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -1435,6 +1442,8 @@ public:
 
 class TESObjectREFR
 {
+public:
+    const Actor* IsActor() const { return formType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0; }
 public:
     enum FormType : unsigned char { kActor = 0x41 };
 
@@ -1528,7 +1537,7 @@ void TransformCharacterWorldSpacePoseToWorldSpace(const hkbContext& arContext, h
     {
         __declspec(align(16)) NiTransform referenceTransform;
         referenceTransform.m_fScale = 1.0f;
-        const Actor* actor = holder->formType == TESObjectREFR::kActor ? static_cast<const Actor*>(holder) : nullptr;
+        const Actor* actor = holder->IsActor();
         if (actor) {
             actor->GetActorTransform(referenceTransform);
         } else {
@@ -6532,7 +6541,8 @@ void Anonymous_namespace_BSRagdollDriverInterfaceSDMBase::KillSDM()
 // @f4 0x140f99920  game/ai/animation/BSAlignBoneModifierInterface.h:71
 namespace ns_BSAlignBoneModifierInterface_KillSDM {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
-extern "C" uint64_t BSIAlignBoneModifierSingleton_pInstanceS;
+class BSIAlignBoneModifierSingleton;
+extern "C" BSIAlignBoneModifierSingleton* BSIAlignBoneModifierSingleton_pInstanceS;
 
 extern "C" void BSAlignBoneModifierInterface_KillSDM()
 {
@@ -6577,7 +6587,8 @@ struct BSLookAtModifierInterface {
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;  // the cached result
-extern void* BSILookAtModifierSingleton_pInstanceS;        // a pointer cleared with it
+class BSILookAtModifierSingleton;
+extern BSILookAtModifierSingleton* BSILookAtModifierSingleton_pInstanceS;        // a pointer cleared with it
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
@@ -6595,7 +6606,8 @@ void BSLookAtModifierInterface_KillSDM()
 // @f4 0x140f999e0  game/ai/animation/BSPassByTargetTriggerModifierInterface.h:67
 namespace ns_BSPassByTargetTriggerModifierInterface_KillSDM {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
-extern "C" uint64_t BSIPassByTargetTriggerModifierSingleton_pInstanceS;
+class BSIPassByTargetTriggerModifierSingleton;
+extern "C" BSIPassByTargetTriggerModifierSingleton* BSIPassByTargetTriggerModifierSingleton_pInstanceS;
 
 extern "C" void BSPassByTargetTriggerModifierInterface_KillSDM()
 {

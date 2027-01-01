@@ -1257,7 +1257,8 @@ struct Object6
 };
 
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void* Actor_GetCharController(void*);
 BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
@@ -1505,7 +1506,8 @@ BSContainer::ForEachResult lambda_dbc67aaad4fa36487a8649231cc60bc6::operator()(
 
 // @f4 0x1409c6930  game/ai/PassengerInteraction.cpp:114
 namespace ns_PassengerInteraction_lambda_0511b069_operator_call {
-extern void* TaskQueueInterface_pInstance;  // the target
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;  // the target
 
 void TaskQueueInterface_QueueNodeAttach(void* target, void* first, void* second, bool flag1, bool flag2);  // the call
 

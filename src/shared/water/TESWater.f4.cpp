@@ -1080,7 +1080,7 @@ struct WaterCamera
     NiPoint2 position;  // D0
 };
 
-extern WaterCamera* pPlayer_2;
+extern WaterCamera* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 
 NiRefObject* TESWaterSystem_CreateDisplacementGeometry(void* manager, NiPoint3* position);
@@ -1105,9 +1105,9 @@ TESWaterDisplacement::TESWaterDisplacement(float magnitude, void* owner, BSWater
 {
     this->spWaterMaterial = source;
     NiPoint3 pos(0.0f, 0.0f, 0.0f);
-    if (pPlayer_2)
+    if (pPlayer)
     {
-        NiPoint2 cameraPosition = pPlayer_2->position;
+        NiPoint2 cameraPosition = pPlayer->position;
         pos.x = cameraPosition.x;
         pos.y = cameraPosition.y;
         pos.z = this->fHeight;
@@ -1628,7 +1628,7 @@ extern "C" {
     extern unsigned int TESWaterSystem_uMaxExteriorWaterReflections_uValue_str;
     extern unsigned int TESWaterSystem_uMaxInteriorWaterReflections_uValue_str;
     extern float TESWaterSystem_fWadingWaterQuadSize_uValue_str;
-    extern TES* tes_2;
+    extern TES* tes;
     extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
     extern BGSWaterAudio* BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
     extern unsigned char BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer_cBuffer[256];
@@ -1710,7 +1710,7 @@ TESWaterSystem::TESWaterSystem()
 
     if (!spWaterRoot) {
         spWaterRoot = new NiNode(0);
-        tes_2->pObjRoot->AttachChild(spWaterRoot, true);
+        tes->pObjRoot->AttachChild(spWaterRoot, true);
         BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(spWaterRoot);
     }
 

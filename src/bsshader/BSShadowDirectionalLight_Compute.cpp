@@ -8,7 +8,8 @@
 
 // @f4 0x14286db50  bsshader/BSShadowDirectionalLight_Compute.cpp:169
 namespace ns_BSShadowDirectionalLight_Compute_ReloadShaders {
-extern void* BSShadowDirectionalLight_Compute_pSDSMCS;
+class BSComputeShader;
+extern BSComputeShader* BSShadowDirectionalLight_Compute_pSDSMCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
 void BSShadowDirectionalLight_Compute_ReloadShaders()

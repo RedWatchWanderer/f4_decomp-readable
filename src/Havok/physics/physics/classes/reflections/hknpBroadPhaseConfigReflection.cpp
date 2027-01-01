@@ -61,14 +61,14 @@ void* getVtablehknpDefaultBroadPhaseConfig()
 }   // namespace ns_getVtablehknpDefaultBroadPhaseConfig
 
 // @f4 0x142b0db70  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:102
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpBroadPhaseConfigClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hknpBroadPhaseConfigClass()
 {
-    hkClass_ctor(hknpBroadPhaseConfigClass, "hknpBroadPhaseConfig", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hknpBroadPhaseConfigClass, "hknpBroadPhaseConfig", hkReferencedObjectClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // @f4 0x142b0dbd0  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:58

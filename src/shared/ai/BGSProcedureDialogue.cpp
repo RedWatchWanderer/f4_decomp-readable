@@ -656,8 +656,8 @@ public:
 };
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-extern PlayerCharacter *pPlayer_2;
-extern unsigned hPlayer_2;
+extern PlayerCharacter *pPlayer;
+extern unsigned hPlayer;
 template <class T> class NiPointer {
 public:
   NiPointer() : m_pObject(0) {}
@@ -771,8 +771,8 @@ void BGSProcedureDialogueExecState::ProcessHigh(
     arContext.SetNodeSucceeded();
     return;
   }
-  if (hInitiatingActor.iBits != hPlayer_2 &&
-      hTargetActor.iBits != hPlayer_2) {
+  if (hInitiatingActor.iBits != hPlayer &&
+      hTargetActor.iBits != hPlayer) {
     bool finish = false;
     if (fEventWaitTimer < 0)
       finish = true;
@@ -796,17 +796,17 @@ void BGSProcedureDialogueExecState::ProcessHigh(
     ractor->pCurrentProcess->SetTalkingtoPC(true);
     TESTopicInfo *info = 0;
     if (!TopicSelection.IsForceGreet())
-      info = TopicSelection.GetTopicInfo(ractor, pPlayer_2,
+      info = TopicSelection.GetTopicInfo(ractor, pPlayer,
                                          bdispositionFailure);
     ractor->pCurrentProcess->SetTalkingtoPC(false);
-    if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && !pPlayer_2->bSayingHello &&
-        !pPlayer_2->IsImportantConversationRunning() &&
-        !pPlayer_2->bGreetingPlayer) {
+    if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && !pPlayer->bSayingHello &&
+        !pPlayer->IsImportantConversationRunning() &&
+        !pPlayer->bGreetingPlayer) {
       ractor->methods()->EndDialogue(ractor);
       BSFadeNode *pfn = ractor->methods()->Get3D(ractor)
                              ? ractor->methods()->Get3D(ractor)->GetFadeNode()
                              : 0;
-      if ((!ractor->IsKnockedOut() && pPlayer_2->GetCanForceGreet() &&
+      if ((!ractor->IsKnockedOut() && pPlayer->GetCanForceGreet() &&
            pfn && pfn->IsFullyVisible()) ||
           ractor->GetGhost()) {
         bCompleted = true;
@@ -1471,11 +1471,11 @@ void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataTopic()
 }   // namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataTopic
 
 // @f4 0x1406c9320  shared/ai/BGSProcedure.h:354
-extern const BGSProcedureParamInfo kProcedureDialogueParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureDialogueParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDialogueParamTypes(const void*, uint32_t index)
 {
-    return kProcedureDialogueParamTypes_2[index].type;
+    return kProcedureDialogueParamTypes[index].type;
 }
 
 // @f4 0x1406c9340  game/ai/PlayerCharacter.h:801
@@ -1543,11 +1543,11 @@ bool BSFadeNode::IsFullyVisible() const
 
 // @f4 0x1406c9390  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes {
-extern const BGSProcedureParamInfo kProcedureDialogueParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureDialogueParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureDialogueParamTypes_2[iparamIndex].name;
+    return kProcedureDialogueParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes
 

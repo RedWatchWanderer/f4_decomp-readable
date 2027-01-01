@@ -1022,7 +1022,7 @@ public:
     QUEST_DATA data;                    // 0xf0
 };
 
-extern const ObjectRefHandle hPlayer_2;                        // the player's handle
+extern const ObjectRefHandle hPlayer;                        // the player's handle
 
 // @f4-second-body 0x1405f3840
 inline ObjectRefHandle TESQuest::DoGetAliasedRef(unsigned int auiAliasID) const
@@ -1030,7 +1030,7 @@ inline ObjectRefHandle TESQuest::DoGetAliasedRef(unsigned int auiAliasID) const
     ObjectRefHandle hresult(BSUntypedPointerHandle_21_5_hNull);
     if (auiAliasID == 0xfffffffe)
     {
-        hresult = hPlayer_2;
+        hresult = hPlayer;
     }
     else
     {

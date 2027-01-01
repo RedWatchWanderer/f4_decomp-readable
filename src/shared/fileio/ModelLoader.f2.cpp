@@ -118,7 +118,7 @@ class TES {
 public:
     void AttachModel(TESObjectREFR*, TESObjectCELL*, QueuedReference*, bool, NiAVObject*);
 };
-extern TES* tes_2;
+extern TES* tes;
 class Main { public: char threadState[0x40]; unsigned mainThreadID; };
 extern Main* appMain;
 extern __declspec(thread) unsigned etMemContextS;
@@ -177,7 +177,7 @@ void QueuedReference::AttachDistant3D(NiNode* apNode)
         unsigned mainThreadID = appMain->mainThreadID;
         if (mainThreadID == GetCurrentThreadId()) {
             spref->Set3DSimple(apNode, true);
-            tes_2->AttachModel(spref, spref->pParentCell, 0, false, 0);
+            tes->AttachModel(spref, spref->pParentCell, 0, false, 0);
             spref->SetHasTemp3D(true);
         } else {
             AutoMemoryContext context(0x56);

@@ -291,7 +291,8 @@ BSTriShape* BSTriShape_ctor(BSTriShape* apThis)
 // @f4 0x141bb6680  gamebryo/corelibs/nimain/BSTriShape.cpp:47
 namespace ns_BSTriShape_dtor {
 extern "C" void* BSTriShape_vftable;
-extern "C" void* IRendererResourceManager_pInstance;
+class IRendererResourceManager;
+extern "C" IRendererResourceManager* IRendererResourceManager_pInstance;
 extern "C" void BSGeometry_SetRendererData(void* self, void* ptr);
 extern "C" void BSGeometry_dtor(void* self);
 

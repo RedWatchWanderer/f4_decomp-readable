@@ -221,7 +221,7 @@ public:
     BGSMaterialType* GetMaterial(const NiPoint3&);
 };
 
-extern TES* tes_2; // tes
+extern TES* tes; // tes
 
 class ActionInput
 {
@@ -320,7 +320,7 @@ void CombatTunnelPathController::ExitTunnel(Actor* apActor, CombatPath* apPath)
         BSPathingLocation exitLocation(spPath->pNodes[exitIndex].location);
         pathIndex = exitIndex + 1;
 
-        BGSMaterialType* material = tes_2->GetMaterial(*spPath->QLastLocation());
+        BGSMaterialType* material = tes->GetMaterial(*spPath->QLastLocation());
         if (material != 0 && material->QCanTunnel())
         {
             apActor->SetPosition(*spPath->QLastLocation(), true);

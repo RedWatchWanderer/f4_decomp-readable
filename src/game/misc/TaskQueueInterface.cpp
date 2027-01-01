@@ -408,7 +408,7 @@ struct SCRIPT_FUNCTION {
   char rest[0x50 - 0x30];
 };
 
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 extern bool TaskQueueInterface_bActive;
 extern unsigned int TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
@@ -452,10 +452,10 @@ void TaskQueueInterface::QueueScriptFunctionCall(unsigned int aeFunc, TESObjectR
   va_list argList;
   va_start(argList, apRefObject);
   int iSlot = 3;
-  int iCount = scriptFunctions_2[aeFunc - 0x1000].paramCount;
+  int iCount = scriptFunctions[aeFunc - 0x1000].paramCount;
   for (int i = 0; i < iCount; ++i) {
     if (iSlot < 16) {
-      switch (scriptFunctions_2[aeFunc - 0x1000].parameters[i].paramType) {
+      switch (scriptFunctions[aeFunc - 0x1000].parameters[i].paramType) {
       case 1:
       case 8:
         task.pTaskDataA[iSlot++].iValue = va_arg(argList, int);

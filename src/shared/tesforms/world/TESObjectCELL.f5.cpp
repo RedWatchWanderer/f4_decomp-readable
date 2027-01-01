@@ -283,7 +283,7 @@ namespace CELLJobs {
 }
 
 extern CELLJobs::AnimatedRefJobData* CELLJobs_AnimatedRefJobDataA;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern BSFixedString maxStrC;
 extern uint32_t S20_TESObjectCELL;
 extern BSFixedString minStrC;
@@ -322,7 +322,7 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
         TESObjectREFR_FinishDeferredTransChangeCallback();
     }
 
-    if (!TESObjectREFR_GetInterior(pPlayer_2)) {
+    if (!TESObjectREFR_GetInterior(pPlayer)) {
         NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(p3d);
         if (pManager) {
             if ((S20_TESObjectCELL & 1) == 0) {

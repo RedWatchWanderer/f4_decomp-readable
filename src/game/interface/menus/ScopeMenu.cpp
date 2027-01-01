@@ -94,14 +94,14 @@ uint32_t BSInputEnableLayer_DecRef(char*);
 void GameMenuBase_dtor(char*);
 extern char ScopeMenu_vftable_SWFToCodeFunctionHandler[];
 extern char ScopeMenu_vftable_BSInputEventUser[];
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenu_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
-    char* value1 = pPlayer_2;
+    char* value1 = pPlayer;
     *((value1 + 0xE01)) &= 0xF7;
     char* result2 = Interface3D_Renderer_GetByName((self + 0x48));
     if (result2 != 0) {
@@ -342,7 +342,7 @@ public:
 } // namespace ScopeMenuUtil
 using ScopeMenuUtil::FadeCallback;
 extern void ScopeMenuUtil_FadeCallback_Disable(FadeCallback *) throw();
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -423,9 +423,9 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       break;
     case kShow:
       if (pmessageData) {
-        bWasIn3rdPerson = pPlayer_2->methods->IsThirdPerson(pPlayer_2);
+        bWasIn3rdPerson = pPlayer->methods->IsThirdPerson(pPlayer);
         BGSObjectInstanceT<TESObjectWEAP> weapon =
-            pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+            pPlayer->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         BGSZoomData *zoom = weapon.pObject
                              ? (weapon.spInstanceData ? weapon.spInstanceData->zoom
                                                     : weapon.pObject->zoom)
@@ -546,7 +546,7 @@ extern "C" void* ImageSpaceModifierInstanceForm_Trigger(void*, float, void*);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" void* TaskQueueInterface_pInstance;
 extern "C" int BGSEquipIndex_DEFAULT;
-extern "C" Object7* pPlayer_2;
+extern "C" Object7* pPlayer;
 
 void ScopeMenu::OnEnteringFade()
 {
@@ -567,7 +567,7 @@ void ScopeMenu::OnEnteringFade()
         result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
     result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
-    result4 = Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
+    result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject != 0)
     {
         if (weapon.spInstanceData != 0)
@@ -607,7 +607,7 @@ L_82:
             }
         }
     }
-    pPlayer_2->me01 |= 4;
+    pPlayer->me01 |= 4;
     if (weapon.spInstanceData != 0)
     {
         Object2* value12 = weapon.spInstanceData;
@@ -625,7 +625,7 @@ namespace ns_ScopeMenu_OnExitingFade {
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern uint64_t TaskQueueInterface_pInstance;
 bool PlayerCamera_QCameraEquals(uint8_t*, uint32_t);
 bool UI_GetMenuOpen_BSFixedString(uint8_t*, uint8_t*);
@@ -653,7 +653,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
         vATSMenu = InterfaceStrings_QVATSMenu();
         bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
         if (((uint8_t)bSFixedString == (uint8_t)0x0)) {
-            t5 = pPlayer_2;
+            t5 = pPlayer;
             r7 = ((PlayerCharacter *)t5)->IsDead(false);
             if (((uint8_t)r7 == (uint8_t)0x0)) {
                 if ((*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0)) {
@@ -672,7 +672,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe01) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe01) & (uint8_t)0xfb);
+    *(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
 }
 }   // namespace ns_ScopeMenu_OnExitingFade
 
@@ -1212,7 +1212,7 @@ struct BGSObjectInstanceT_TESObjectWEAP
 extern "C" {
 extern int8_t BSFadeNode_bMeshLODEnabled;
 extern int32_t BGSEquipIndex_DEFAULT;
-extern Object2_140bb8340* pPlayer_2;
+extern Object2_140bb8340* pPlayer;
 extern Object3_140bb8340* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern float fScopeExitingFadeOutSec_uValue_str;
 extern float fScopeEnteringFadeOutSec_uValue_str;
@@ -1250,7 +1250,7 @@ void FadeCallback::Transition(int32_t aeTargetState)
             bFadeInterrupted = 1;
         {
             BGSObjectInstanceT_TESObjectWEAP weap;
-            Actor_GetCurrentWeapon(pPlayer_2, &weap, BGSEquipIndex_DEFAULT);
+            Actor_GetCurrentWeapon(pPlayer, &weap, BGSEquipIndex_DEFAULT);
             float ffadeTime;
             if (weap.pObject != 0)
             {

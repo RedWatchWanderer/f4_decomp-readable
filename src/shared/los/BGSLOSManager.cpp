@@ -15,7 +15,8 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-extern uint64_t BGSLOSManager_pInstance;
+class BGSLOSManager;
+extern BGSLOSManager* BGSLOSManager_pInstance;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSLOSManager;
 
 void BGSLOSManager_dtor(uint64_t self)

@@ -258,7 +258,7 @@ extern void PowerArmor_AddRemoveBatteryMod(Actor &arWearer, bool abAdd);
 extern BGSSoundDescriptorForm *PowerArmor_GetBatteryCriticalSound();
 extern void Actor_ForceUpdateCachedMovementType(Actor *self);
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 extern float fPowerArmorLowBatterySoundThreshold_uValue_str;
 
@@ -295,7 +295,7 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
                     apActor->avOwner.ModActorValue(2, modInfo, full * fbatteryHealth - full);
                 }
                 if (apActor == TESObjectREFR_pPlayerRefr) {
-                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(pfirstBattery->pObject), 0, 0, REMOVE_TYPE_CONSUMED);
+                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer, reinterpret_cast<TESObject *>(pfirstBattery->pObject), 0, 0, REMOVE_TYPE_CONSUMED);
                     if (PowerArmor_GetBatteryAutoLoadSound())
                         PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryAutoLoadSound());
                     if (PowerArmor_GetBatteryMaximumSound())

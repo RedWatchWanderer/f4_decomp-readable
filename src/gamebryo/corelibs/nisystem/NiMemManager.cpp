@@ -33,7 +33,8 @@ void *NiMemManager_ctor(NiMemManager* object) {
 }
 
 // @f4 0x141b3f420  gamebryo/corelibs/nisystem/NiStaticDataManager.inl:16
-extern void* NiStaticDataManager_ms_pkInitOptions;
+class NiInitOptions;
+extern NiInitOptions* NiStaticDataManager_ms_pkInitOptions;
 
 void* NiStaticDataManager_GetInitOptions()
 {

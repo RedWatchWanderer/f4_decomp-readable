@@ -40,9 +40,9 @@ class Actor {
 public:
     TESActorBase* GetActorBase() const;
 };
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 static inline TESSpellList* GetPlayerSpellList() {
-    TESActorBase* base = pPlayer_2->GetActorBase();
+    TESActorBase* base = pPlayer->GetActorBase();
     return base ? &base->spellList : 0;
 }
 

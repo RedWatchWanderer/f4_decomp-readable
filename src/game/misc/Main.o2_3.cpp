@@ -116,7 +116,8 @@ extern char BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_QBuffer_cBuffe
 extern char cBuffer_8_Main;
 extern char cBuffer_24_Main;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
-extern void* SettingT_RegSettingCollection_pCollection;
+class RegSettingCollection;
+extern RegSettingCollection* SettingT_RegSettingCollection_pCollection;
 
 extern bool bAutoloadDLC_uValue_str;
 extern bool bInvalidateOlderFiles_uValue_str;
@@ -164,7 +165,8 @@ extern char SystemUtilityDialogIdleCallback;
 extern bool bEnableFileStreamer_uValue_str;
 extern int iFileLogging_uValue_str;
 extern void* sBasePathS_uValue_str;
-extern void* FileFinder_pFinder;
+class FileFinder;
+extern FileFinder* FileFinder_pFinder;
 extern bool bEnableFileCaching_uValue_str;
 extern void* sEssentialFileCacheList_uValue_str;
 extern void* sUnessentialFileCacheList_uValue_str;
@@ -203,18 +205,20 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 extern char BSTSingletonSDMOpStaticBuffer_BSThreadStagesManager_QBuffer_cBuffer;
 extern bool bDynamicObjectQueryManager_uValue_str;
 extern bool bMultiThreadedAccumulation_uValue_str;
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern const char* sStartingCell_uValue_str;
 extern const char* sStartingWorld_uValue_str;
 extern const char* sStartingCellX_uValue_str;
 extern const char* sStartingCellY_uValue_str;
-extern void* pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 
 struct Flags940_FUN {
     char unk000[0x940];
     bool unk940;
 };
-extern Flags940_FUN* pPlayer_2;
+extern Flags940_FUN* pPlayer;
 extern bool bPipboyCompanionEnabled_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
@@ -643,7 +647,7 @@ bool Main_StartUp()
     BSMTAManager_InitSDM();
     BSMTAManager_SetEnabled(bMultiThreadedAccumulation_uValue_str);
     Main_SetActive(appMain, true);
-    TES_ShowLoadingMenu(tes_2, 0, 0, true);
+    TES_ShowLoadingMenu(tes, 0, 0, true);
     nsButtonBarMenu_ShowMenu();
     BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 
@@ -656,11 +660,11 @@ bool Main_StartUp()
     bool startGame = true;
     if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
         Main_InitGameData();
-        IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
+        IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_VERY_LOW);
         SendState(2);
 
         if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
-            if (!pPlayer_2->unk940) {
+            if (!pPlayer->unk940) {
                 void* pstartcell = 0;
                 startGame = Main_InitStartCell(&pstartcell);
                 if (!startGame) {
@@ -695,7 +699,7 @@ bool Main_StartUp()
         } else {
             StreamingInstallMenu_OpenStreamingInstallMenu();
         }
-        TES_HideLoadingMenu(tes_2, 0, 0, -1.0f, false);
+        TES_HideLoadingMenu(tes, 0, 0, -1.0f, false);
     }
     MoviePlayer_WaitForSequenceToEnd(pMoviePlayer);
     NVFlex_Initialize();
@@ -728,8 +732,9 @@ public:
     static void Run();
 };
 extern Main* appMain;
-extern TES* tes_2;
-extern void* spcameraPath;
+extern TES* tes;
+class NiNode;
+extern NiNode* spcameraPath;
 extern bool bAlwaysActive_uValue_str;
 extern bool Main_bGameDataLoaded;
 extern BSIdleInputWatcher* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
@@ -743,7 +748,7 @@ void Main::Run()
         appMain->Run_WindowsMessageLoop();
         HWND hActive = appMain->hWnd;
         if (GetActiveWindow() != hActive
-            && !(tes_2 && (tes_2->bFlagA || tes_2->bFlagB))
+            && !(tes && (tes->bFlagA || tes->bFlagB))
             && !spcameraPath && !bAlwaysActive_uValue_str)
         {
             if (!blostFocus)
@@ -817,7 +822,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern uint8_t BSGraphics_gRenderTargetManager;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
-extern Provider* pPlayer_2;
+extern Provider* pPlayer;
 extern NiPointer<BSSceneGraph> Main_spWorldRoot;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern FloatTriple NiPoint3_ZERO;
@@ -829,7 +834,8 @@ extern uint32_t S48_Main;
 extern HighActorCuller cullHA;
 extern uint8_t atexit_Main_Swap_cullHA;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern void* pMoviePlayer;
+class MoviePlayer;
+extern MoviePlayer* pMoviePlayer;
 extern bool Main_bGameSystemsShouldUpdate;
 extern bool bTakeScreenShots;
 extern uint32_t iFrameNumber;
@@ -905,13 +911,13 @@ void Main::Swap()
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, surface + 3, surface, false);
 
     bool bscreenshot = MenuControls_IsScreenshotQueued(BSTSingletonSDMBase_pinstanceS_MenuControls);
-    if (Main_bGameSystemsShouldUpdate && pPlayer_2 && pPlayer_2->vtable->unk460(pPlayer_2) != 0)
+    if (Main_bGameSystemsShouldUpdate && pPlayer && pPlayer->vtable->unk460(pPlayer) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ScrapHeap_SetKeepPages(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->GetThreadScrapHeap());
         HUDMenuUtils_CacheWorldToScreenMatrix(Main_spWorldRoot->unk140);
-        FloatTriple* tint = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) ? &pPlayer_2->color : &NiPoint3_ZERO;
+        FloatTriple* tint = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) ? &pPlayer->color : &NiPoint3_ZERO;
         NiTransform_PlayerAdjust = tint->x;
         NiTransform_PlayerAdjust_y = tint->y;
         NiTransform_PlayerAdjust_z = tint->z;
@@ -1105,7 +1111,7 @@ struct Player
     uint8_t unkC0[0x10];
     float   position[3];         // +0xd0
 };
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 extern TESObjectCELL* plastchecked;
 
 struct RenderCamera
@@ -1127,7 +1133,7 @@ struct IOManager
     uint8_t unk00[0x1430];
     volatile long uiQueuedCount;             // +0x1430
 };
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 class TESObjectCELL;
 struct TES
@@ -1332,7 +1338,7 @@ void Main::OnIdle()
             BSPrecomputedVisibility_MultiCellVisibilityData_Update(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, true);
             BSPrecomputedVisibility_MultiCellVisibilityData_TrySwapTomes(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData);
         }
-        else if (!Actor_IsOnFlyingMount(pPlayer_2))
+        else if (!Actor_IsOnFlyingMount(pPlayer))
         {
             if (bwaitingonfreezeframe)
             {
@@ -1340,7 +1346,7 @@ void Main::OnIdle()
                 {
                     LoadingMenu_bSetToSpinnerOnly_S = true;
                     TES_ShowLoadingMenu(tes_2, 0, true, true);
-                    IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_LOW);
+                    IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_LOW);
                     TES_HideLoadingMenu(tes_2, 0, 0, -1.0f, true);
                     bwaitingonfreezeframe = false;
                     bFreezeFrameForced = false;
@@ -1348,7 +1354,7 @@ void Main::OnIdle()
             }
             else
             {
-                TESObjectCELL* pcell = pPlayer_2->pParentCell;
+                TESObjectCELL* pcell = pPlayer->pParentCell;
                 if (pcell && pcell != plastchecked && !(pcell->cellFlags & 1))
                 {
                     if (!TESObjectCELL_HasLoadedCombinedObjects(pcell) || (!BSPreCulledObjects_QTempDisabled() && !BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, pcell->iFormID)))
@@ -1363,7 +1369,7 @@ void Main::OnIdle()
         BGSDynamicPersistenceManager_DemoteQueuedActors(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
         BGSSaveLoadManager_UpdateQueuedTasks(pSaveLoadManager);
         Main_UpdateComplexCount();
-        PlayerCharacter_UpdateMainThread(pPlayer_2);
+        PlayerCharacter_UpdateMainThread(pPlayer);
     }
 
     if (bEnableFileCaching_uValue_str)
@@ -1376,7 +1382,7 @@ void Main::OnIdle()
              && !(ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, ui->GetMenuOpen(InterfaceStrings_QMainMenu()))
              && !(ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, ui->GetMenuOpen(InterfaceStrings_QLoadingMenu()))))
         {
-            long queuedTasks = pIOManager_2->uiQueuedCount;
+            long queuedTasks = pIOManager->uiQueuedCount;
             if (queuedTasks == 0)
             {
                 if (bInMenuMode)
@@ -1433,7 +1439,7 @@ void Main::OnIdle()
             GameVM_Update(BSTSingletonSDMBase_pinstanceS_GameVM, 0.0f);
             GameVM_UpdateTasklets(BSTSingletonSDMBase_pinstanceS_GameVM, 0.0f);
             CombatManager_UpdateMainThread(BSTSingletonSDMBase_pinstanceS_CombatManager, true);
-            Actor_UpdateMagic(pPlayer_2, 0.0f);
+            Actor_UpdateMagic(pPlayer, 0.0f);
             Main_OnIdle_UpdateIOManager(this);
         }
         BSInputDeviceManager_PollInputDevices(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager, appTimer_fRealTimeDelta);
@@ -1460,7 +1466,7 @@ void Main::OnIdle()
         SendHUDMessage_ShowHUDMessage("Hitched from shader compile", 0, true, true);
     }
     if (!bInMenuMode && !bFreezeTime && !UpdateCurrentGridCell_PlayerOnFlyingMount())
-        TES_UpdateCurrentGridCell(tes_2, pPlayer_2->position, true, 0);
+        TES_UpdateCurrentGridCell(tes_2, pPlayer->position, true, 0);
 
     BSThreadStagesManager_SetThreadStage(0);
     BSThreadStagesManager_SetThreadStage(1);
@@ -1542,7 +1548,7 @@ void Main::OnIdle()
         }
         BSMusicManager_Update();
         TESAudio_DoUpdates();
-        BGSAudioMonitors_Update((pPlayer_2 && Actor_IsPowerAttacking(pPlayer_2)) ? fAudioRumblePowerAttackAdj_uValue_str : 0.0f);
+        BGSAudioMonitors_Update((pPlayer && Actor_IsPowerAttacking(pPlayer)) ? fAudioRumblePowerAttackAdj_uValue_str : 0.0f);
         if (Main_bGameSystemsShouldUpdate)
         {
             Main_OnIdle_UpdatePathingAndNavMesh(this, 0);
@@ -1552,7 +1558,7 @@ void Main::OnIdle()
         TaskQueueInterface_ProcessQueues(TaskQueueInterface_pInstance, fTaskQueueBudgetMS_uValue_str * 0.5f, 8);
         ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (ui->GetMenuOpen(InterfaceStrings_QRaceSexMenu()))
-            BSFaceGenNiNode_UpdateAllChildrenMorphData(((void* (*)(Player*))pPlayer_2->vtbl[129])(pPlayer_2), true);
+            BSFaceGenNiNode_UpdateAllChildrenMorphData(((void* (*)(Player*))pPlayer->vtbl[129])(pPlayer), true);
     }
 
     ScrapHeap_ClearKeepPages(GetMemoryManager()->GetThreadScrapHeap());
@@ -1584,8 +1590,9 @@ void BSShaderUtil_SetCameraFOV_BSSceneGraph(void* self, float value, unsigned ch
 
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern void* Main_spWorldRoot;
-extern void* pPlayer_2;
+class SceneGraph;
+extern SceneGraph* Main_spWorldRoot;
+extern void* pPlayer;
 extern unsigned char bPauseMenuDrawOptimization_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char bFreezeFrameForced;
@@ -1603,7 +1610,7 @@ extern "C" void Main_LaunchVisibilityQueries() {
 
     if (!BSPreCulledObjects_QEnabled()) return;
     {
-        void* obj = pPlayer_2;
+        void* obj = pPlayer;
         if (!obj) return;
         void* result = ((PlayerCharacter *)obj)->Get3D();
         if (!result) return;
@@ -1673,7 +1680,7 @@ public:
 	void PreloadDefaultModels();
 	void PreloadForms();
 };
-extern TES* tes_2;
+extern TES* tes;
 
 class ProcessLists
 {
@@ -1972,7 +1979,7 @@ public:
 
 	void ApplyDifficultyForNewGame();
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 extern BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent[];
@@ -1996,15 +2003,15 @@ void Main::DoBeforeNewOrLoad()
 	InitGameDataThread_WaitFinished();
 	if (!Main_pSky || !Main_pSky->pRoot)
 		InitSky();
-	tes_2->PreloadAddonNodes();
-	tes_2->PreloadDefaultModels();
-	tes_2->PreloadForms();
+	tes->PreloadAddonNodes();
+	tes->PreloadDefaultModels();
+	tes->PreloadForms();
 	BSTSingletonSDMBase_pinstanceS_ProcessLists->ChangeProcessLevelTempList();
 	BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
 	BSTSingletonSDMBase_pinstanceS_GameVM->FinalizeScriptLoad();
-	pPlayer_2->CastPermanentMagic(true, true);
-	pPlayer_2->FUN_869();
-	pPlayer_2->ApplyDifficultyForNewGame();
+	pPlayer->CastPermanentMagic(true, true);
+	pPlayer->FUN_869();
+	pPlayer->ApplyDifficultyForNewGame();
 	DoBeforeNewOrLoadCompletedEvent kEvent = {};
 	if (!BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent)
 		BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = reinterpret_cast<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>*>(BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent)->BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -2125,7 +2132,8 @@ void Main::SetActive(bool abValue)
 // @f4 0x140d3c6b0  game/misc/Main.cpp:6801
 namespace ns_Main_WorldRootCamera {
 class NiCamera;
-extern "C" void* Main_spWorldRoot;
+class SceneGraph;
+extern "C" SceneGraph* Main_spWorldRoot;
 struct Obj {
     char m_pad_0[0x140];
     void* m_v;
@@ -2149,7 +2157,8 @@ void* Main_MenuRootCamera() { return ((Obj*)Main_spMenuRoot)->m_v; }
 // @f4 0x140d3c6f0  game/misc/Main.cpp:6806
 namespace ns_Main_MenuRootCamera3D {
 class NiCamera;
-extern "C" void* Main_sp3DMenuRoot;
+class SceneGraph;
+extern "C" SceneGraph* Main_sp3DMenuRoot;
 struct Obj {
     char m_pad_0[0x140];
     void* m_v;
@@ -3033,8 +3042,9 @@ extern float NiPoint3_ZERO_z;
 extern uint32_t uGridsToLoad_uValue_str;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern TES* tes_2;
-extern PlayerCharacter* pPlayer_2;
-extern void* pIOManager_2;
+extern PlayerCharacter* pPlayer;
+class IOManager;
+extern IOManager* pIOManager;
 
 BGSDefaultObjectManager& BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void TES_LoadInterior(TES* tes, TESObjectCELL* cell, const NiPoint3* pos);
@@ -3115,7 +3125,7 @@ void Main_InitPlayerStart(TESObjectCELL* apStartCell)
         else
             loc.pInterior = nullptr;
 
-        pPlayer_2->RequestPositionPlayer(loc);
+        pPlayer->RequestPositionPlayer(loc);
         PositionPlayerJob_Run();
         goto finish;
     }
@@ -3131,11 +3141,11 @@ interior:
         goto finish;
 
     TES_LoadInterior(tes_2, startloc, &pos);
-    TESObjectCELL_AddReference_TESObjectCELL_Reference(startloc, pPlayer_2, false);
-    IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
+    TESObjectCELL_AddReference_TESObjectCELL_Reference(startloc, pPlayer, false);
+    IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_VERY_LOW);
 
 finish:
-    TESObjectREFR_InitScripts(pPlayer_2);
+    TESObjectREFR_InitScripts(pPlayer);
     PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
 }
 
@@ -3387,7 +3397,7 @@ extern BGSSaveLoadManager *pSaveLoadManager;
 extern MenuControls *BSTSingletonSDMBase_pinstanceS_MenuControls;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool Main_bSaveDataMenuPauseActive, bPauseOnAltTab_uValue_str;
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern BSThreadStagesManager *BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 extern const BSFixedString MainMenu_UserSignEventFS,MainMenu_RefreshUserNameAndIconFS;
 extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_BSPlatform;
@@ -3429,7 +3439,7 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
     case BSSystemUtility::Shutdown:
         AppResourceCaching_Exit();
         BGSMoviePlayer::Destroy();
-        while (pIOManager_2 && pIOManager_2->bTasksPaused) pIOManager_2->Resume();
+        while (pIOManager && pIOManager->bTasksPaused) pIOManager->Resume();
         BSAudioManager_QInstance().Shutdown();
         BSAwardsSystemUtility_QInstance().Shutdown();
         BSSaveDataSystemUtility::QInstance().Shutdown();

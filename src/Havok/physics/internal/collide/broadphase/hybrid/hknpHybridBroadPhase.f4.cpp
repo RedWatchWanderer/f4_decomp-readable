@@ -467,6 +467,7 @@ namespace ns_hknpHybridBroadPhase_checkConsistency {
 extern unsigned long hkMonitorStream_m_instance;
 class hkMonitorStream {
     struct TimerCommand {
+    void setTime() { m_time0 = static_cast<unsigned int>(__rdtsc()); }
         const char *m_command;
         unsigned m_time0, m_time1;
     };
@@ -479,7 +480,7 @@ class hkMonitorStream {
         if (m_end < m_capacityMinus16) {
             TimerCommand *command = reinterpret_cast<TimerCommand *>(m_end);
             command->m_command = label;
-            command->m_time0 = static_cast<unsigned>(__rdtsc());
+            command->setTime();
             m_end = reinterpret_cast<char *>(command + 1);
         }
     }
@@ -2619,6 +2620,7 @@ public:
 
     struct TimerCommand : public Command
     {
+    void setTime() { m_time0 = static_cast<unsigned int>(__rdtsc()); }
         hkUint32 m_time0;
         hkUint32 m_time1;
     };
@@ -2647,7 +2649,7 @@ public:
         {
             hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(m_streamPtr->getEnd());
             h->m_commandAndMonitor = "Et";
-            h->m_time0 = (unsigned int)__rdtsc();
+            h->setTime();
             m_streamPtr->setEnd(reinterpret_cast<char*>(h + 1));
         }
     }
@@ -2915,7 +2917,7 @@ public:
         {
             hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(timerStream->getEnd());
             h->m_commandAndMonitor = "TtGetClosestPoints";
-            h->m_time0 = (unsigned int)__rdtsc();
+            h->setTime();
             timerStream->setEnd(reinterpret_cast<char*>(h + 1));
         }
         hkTimeFunctionHelper timerHelper(timerStream);
@@ -7287,6 +7289,7 @@ public:
 
     struct TimerCommand : public Command
     {
+    void setTime() { m_time0 = static_cast<unsigned int>(__rdtsc()); }
         hkUint32 m_time0;
         hkUint32 m_time1;
     };
@@ -7315,7 +7318,7 @@ public:
         {
             hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(m_streamPtr->getEnd());
             h->m_commandAndMonitor = "Et";
-            h->m_time0 = (unsigned int)__rdtsc();
+            h->setTime();
             m_streamPtr->setEnd(reinterpret_cast<char*>(h + 1));
         }
     }
@@ -7557,7 +7560,7 @@ public:
         {
             hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(_timerStreamPtr246->getEnd());
             h->m_commandAndMonitor = "TtGetClosestPoints";
-            h->m_time0 = (unsigned int)__rdtsc();
+            h->setTime();
             _timerStreamPtr246->setEnd(reinterpret_cast<char*>(h + 1));
         }
         hkTimeFunctionHelper timerHelper(_timerStreamPtr246);
@@ -7865,6 +7868,7 @@ public:
 
     struct TimerCommand : public Command
     {
+    void setTime() { m_time0 = static_cast<unsigned int>(__rdtsc()); }
         hkUint32 m_time0;
         hkUint32 m_time1;
     };
@@ -7893,7 +7897,7 @@ public:
         {
             hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(m_streamPtr->getEnd());
             h->m_commandAndMonitor = "Et";
-            h->m_time0 = (unsigned int)__rdtsc();
+            h->setTime();
             m_streamPtr->setEnd(reinterpret_cast<char*>(h + 1));
         }
     }
@@ -8136,7 +8140,7 @@ public:
         {
             hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(_timerStreamPtr->getEnd());
             h->m_commandAndMonitor = "TtQueryPoint";
-            h->m_time0 = (unsigned int)__rdtsc();
+            h->setTime();
             _timerStreamPtr->setEnd(reinterpret_cast<char*>(h + 1));
         }
         hkTimeFunctionHelper timerHelper(_timerStreamPtr);

@@ -428,7 +428,8 @@ namespace ns_PipboyMapMenu_CheckFastTravel {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-extern unsigned __int64 pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer_2;
 
 // src: PDB 1.10.155
 struct TravelMarkerFunctor
@@ -525,7 +526,7 @@ struct PlayerMarkerOwner
     uint32_t playerMarkerHandle;
 };
 
-extern PlayerMarkerOwner* pPlayer_2;
+extern PlayerMarkerOwner* pPlayer;
 
 namespace Scaleform
 {
@@ -623,7 +624,7 @@ void PipboyMapMenu::CheckPlayerMarker()
     guard.Enter(0x44);
 
     Scaleform::GFx::Value hasPlayerMarker;
-    hasPlayerMarker.SetBoolean(pPlayer_2->playerMarkerHandle != BSUntypedPointerHandle_21_5_hNull);
+    hasPlayerMarker.SetBoolean(pPlayer->playerMarkerHandle != BSUntypedPointerHandle_21_5_hNull);
     MapPageObj.Invoke("HasSetPlayerMarker", 0, &hasPlayerMarker, 1);
 
     hasPlayerMarker.ReleaseManaged();
@@ -948,12 +949,13 @@ void PipboyMapMenu::CheckForMapTexturesLoaded()
 
 // @f4 0x140b88100  game/interface/menus/PipboyMapMenu.cpp:972
 namespace ns_PipboyMapMenu_ClearPlayerMarker {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_RemovePlayerMapMarker(void*);
 
 void PipboyMapMenu_ClearPlayerMarker()
 {
-    PlayerCharacter_RemovePlayerMapMarker(pPlayer_2);
+    PlayerCharacter_RemovePlayerMapMarker(pPlayer);
 }
 }   // namespace ns_PipboyMapMenu_ClearPlayerMarker
 
@@ -1130,7 +1132,7 @@ private:
 };
 
 class PlayerCharacter : public TESObjectREFR {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern SettingT<INISettingCollection> fLocalMapLoadedAreaRadius;
 extern SettingT<INISettingCollection> fLocalMapLoadedAreaRadius_Interior;
 extern SettingT<INISettingCollection> fLocalCompanionMapRatio;
@@ -1141,17 +1143,17 @@ namespace nsPipboy_LocalMap {
 // src: PC_PDB_2019 0x140b88aa0
 void GetLoadedAreaExtents(NiPoint3& arMinExtent, NiPoint3& arMaxExtent, bool abIsCompanion)
 {
-    NiPoint3 playerLoc = pPlayer_2->GetPosition();
+    NiPoint3 playerLoc = pPlayer->GetPosition();
     float fguessRadius;
-    if (pPlayer_2->GetInterior()) {
+    if (pPlayer->GetInterior()) {
         fguessRadius = abIsCompanion ? fLocalCompanionMapRatio.uValue.f * fLocalCompanionMapLoadedAreaRadius_Interior.uValue.f
                               : fLocalMapLoadedAreaRadius_Interior.uValue.f;
     } else {
         fguessRadius = abIsCompanion ? fLocalCompanionMapLoadedAreaRadius.uValue.f * fLocalCompanionMapRatio.uValue.f
                               : fLocalMapLoadedAreaRadius.uValue.f;
     }
-    if (pPlayer_2->GetWorldspace() && !pPlayer_2->GetWorldspace()->HasOwnMapData())
-        pPlayer_2->GetWorldspace()->AdjustMapMarkerCoord(playerLoc, false);
+    if (pPlayer->GetWorldspace() && !pPlayer->GetWorldspace()->HasOwnMapData())
+        pPlayer->GetWorldspace()->AdjustMapMarkerCoord(playerLoc, false);
 
     arMinExtent.x = playerLoc.x - fguessRadius;
     arMinExtent.y = playerLoc.y - fguessRadius;
@@ -1198,7 +1200,8 @@ struct Object4
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern unsigned char MemoryManager_Instance_cbuffer[];
-    extern void* pPlayer_2;
+    class PlayerCharacter;
+    extern PlayerCharacter* pPlayer;
     extern float fLocalCompanionMapRatio_uValue_str;
     extern float fLocalCompanionMapMinFrustumWidth_Interior_G_uValue_str;
     extern float fLocalMapMinFrustumWidth_Interior_G_uValue_str;
@@ -1240,7 +1243,7 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     {
         pmapRenderer = 0;
     }
-    if (TESObjectREFR_GetInterior(pPlayer_2))
+    if (TESObjectREFR_GetInterior(pPlayer))
     {
         if (abIsCompanion)
         {
@@ -1262,16 +1265,16 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
             minFrustum = fLocalMapMinFrustumWidth_G_uValue_str;
         }
     }
-    Object3* player = (Object3*)pPlayer_2;
+    Object3* player = (Object3*)pPlayer;
     playerLoc.x = player->md0;
     playerLoc.y = player->md4;
     playerLoc.z = player->md8;
-    void* worldspace = TESObjectREFR_GetWorldSpace(pPlayer_2);
+    void* worldspace = TESObjectREFR_GetWorldSpace(pPlayer);
     if (worldspace != 0)
     {
-        if ((((Object4*)TESObjectREFR_GetWorldSpace(pPlayer_2))->m88 & 0x40) == 0)
+        if ((((Object4*)TESObjectREFR_GetWorldSpace(pPlayer))->m88 & 0x40) == 0)
         {
-            TESWorldSpace_AdjustMapMarkerCoord(TESObjectREFR_GetWorldSpace(pPlayer_2), &playerLoc, false);
+            TESWorldSpace_AdjustMapMarkerCoord(TESObjectREFR_GetWorldSpace(pPlayer), &playerLoc, false);
         }
     }
     auto t1 = (uint8_t*)pmapRenderer;
@@ -1279,7 +1282,7 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     LocalMapCamera_SetMinFrustum((uint8_t*)pmapRenderer + 0x1a0, minFrustum, minFrustum * 0.5625f);
     nsPipboy_LocalMap_GetLoadedAreaExtents_bool(&minExtent, &maxExtent, abIsCompanion);
     LocalMapCamera_SetExtents((uint8_t*)pmapRenderer + 0x1a0, &maxExtent, &minExtent);
-    Object4* __restrict playerObj = (Object4*)pPlayer_2;
+    Object4* __restrict playerObj = (Object4*)pPlayer;
     if (playerObj->mb8 != 0)
     {
         float rot = TESObjectCELL_GetNorthRotation(playerObj->mb8);
@@ -1327,7 +1330,8 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t nsPipboy_LocalMap_RendererLock;
 extern long nsPipboy_LocalMap_RendererLock_uiLockCount;
-extern void* nsPipboy_LocalMap_pMapRenderer;
+class LocalMapRenderer;
+extern LocalMapRenderer* nsPipboy_LocalMap_pMapRenderer;
 void BSSpinLock_Lock(void*, int);
 void LocalMapRenderer_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1378,7 +1382,8 @@ struct CallbackTarget
 
 extern "C" uint32_t nsPipboy_LocalMap_RendererLock;
 extern "C" uint32_t nsPipboy_LocalMap_RendererLock_uiLockCount;
-extern "C" void* nsPipboy_LocalMap_pMapRenderer;
+class LocalMapRenderer;
+extern "C" LocalMapRenderer* nsPipboy_LocalMap_pMapRenderer;
 extern "C" uint32_t S23_PipboyMapMenu;
 extern "C" FixedString localMapTextureID;
 extern "C" CallbackTarget atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID;

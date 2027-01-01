@@ -1663,14 +1663,14 @@ void* target(void* self, uint32_t flags) {
 // @f4 0x142b133f0  Havok/physics/internal/classes/reflections/InternalhknpCompressedMeshShapeInternalsReflection.cpp:85
 namespace ns_init_hknpCompressedMeshShapeDataClass {
 extern unsigned char hknpCompressedMeshShapeDataClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpCompressedMeshShapeDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpCompressedMeshShapeDataClass()
 {
-    hkClass_ctor(hknpCompressedMeshShapeDataClass, "hknpCompressedMeshShapeData", hkReferencedObjectClass_2, 208, 0, 0, 0, 0, hknpCompressedMeshShapeDataClass_Members, 2, 0, 0, 0, 0);
+    hkClass_ctor(hknpCompressedMeshShapeDataClass, "hknpCompressedMeshShapeData", hkReferencedObjectClass, 208, 0, 0, 0, 0, hknpCompressedMeshShapeDataClass_Members, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hknpCompressedMeshShapeDataClass
 

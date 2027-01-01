@@ -12,12 +12,12 @@ void* hkpParametricCurve_staticClass()
 }
 
 // @f4 0x142affc20  Havok/physics/constraint/classes/reflections/hkpParametricCurveReflection.cpp:53
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkpParametricCurveClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hkpParametricCurveClass()
 {
-    hkClass_ctor(hkpParametricCurveClass, "hkpParametricCurve", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hkpParametricCurveClass, "hkpParametricCurve", hkReferencedObjectClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }

@@ -400,7 +400,7 @@ public:
 extern const char* sImpossibleLock_uValue_str;
 extern const char* sOutOfLockpicks_uValue_str;
 extern TESBoundObject* pLockpick;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern TESObjectREFR* LockpickingMenu_pLockTarget_S;
 extern LOCK_LEVEL LockpickingMenu_eLockLevel_S;
@@ -430,8 +430,8 @@ void LockpickingMenu::OpenLockpickingMenu(TESObjectREFR* apLockedRef)
         }
         else
         {
-            if (pPlayer_2->GetInventoryObjectCount(pLockpick) != 0 ||
-                (pKey && pPlayer_2->GetInventoryObjectCount(pKey) != 0))
+            if (pPlayer->GetInventoryObjectCount(pLockpick) != 0 ||
+                (pKey && pPlayer->GetInventoryObjectCount(pKey) != 0))
             {
                 LockpickingMenu_pLockTarget_S = apLockedRef;
                 UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -582,7 +582,7 @@ class LockpickingMenu : public GameMenuBase {
     void Init3DElements();
 };
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern unsigned TESObjectREFR_GetInventoryObjectCount(const TESObjectREFR *, const TESBoundObject *);
 // Demand takes the handle and the options by address. Its error code is unused.
 extern int BSModelDB_Demand_BSResource(const char *, BSResource_RHandleType &, const BSModelDB_DBTraits_ArgsType &);
@@ -616,7 +616,7 @@ void LockpickingMenu::Init3DElements() {
         return;
     TESBoundObject *key = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().skeletonKey;
     BSModelDB_DBTraits_ArgsType dbArgs;
-    const char *path = key && TESObjectREFR_GetInventoryObjectCount(pPlayer_2, key)
+    const char *path = key && TESObjectREFR_GetInventoryObjectCount(pPlayer, key)
                            ? "Interface/Lockpicking/LockPickSkeletonKey01.nif"
                            : "Interface/Lockpicking/LockPick01.nif";
     BSModelDB_Demand_BSResource(path, hPickModel, dbArgs);
@@ -782,7 +782,7 @@ protected:
 extern Setting* pLockLevelNames[];
 extern int LockpickingMenu_eLockLevel_S;
 // The player, and the bobby pin.
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern TESBoundObject* pLockpick;
 
 // Tells the menu the lock's level name and how many bobby pins the player has.  src: PC_PDB_2019 0x14129d3f0
@@ -790,7 +790,7 @@ void LockpickingMenu::SendLockInfoToMenu()
 {
     Scaleform::GFx::Value params[2];
     params[0].SetString(pLockLevelNames[LockpickingMenu_eLockLevel_S]->uValue.str);
-    params[1].SetUInt(pPlayer_2->GetInventoryObjectCount(pLockpick));
+    params[1].SetUInt(pPlayer->GetInventoryObjectCount(pLockpick));
     menuObj.Invoke("SetLockInfo", 0, params, 2);
 }
 }   // namespace ns_LockpickingMenu_SendLockInfoToMenu
@@ -988,13 +988,13 @@ BSTEventSource<LocksPicked::Event>* LocksPicked_QEventSource();
 void TESObjectREFR_UnLock(TESObjectREFR* apRef);
 
 extern TESObjectREFR* LockpickingMenu_pLockTarget_S;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern LOCK_LEVEL LockpickingMenu_eLockLevel_S;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 inline PlayerCharacter* PlayerCharacter::GetSingleton()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 
 inline UIMessageQueue* UIMessageQueue::GetSingleton()

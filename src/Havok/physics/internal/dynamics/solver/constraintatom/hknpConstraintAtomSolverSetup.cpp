@@ -90,6 +90,7 @@ namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_sortReactivated {
 // Timer stream (Havok hkMonitorStream), per-thread slot hkMonitorStream_m_instance.
 struct hkMonitorStreamCommand
 {
+    void setTime() { m_time0 = static_cast<unsigned int>(__rdtsc()); }
     const char* m_commandAndMonitor;
     unsigned int m_time0;
     unsigned int m_time1;
@@ -156,7 +157,7 @@ static inline void beginTimer(const char* name)
     if (cmd < (hkMonitorStreamCommand*)stream->m_capacity)
     {
         cmd->m_commandAndMonitor = name;
-        cmd->m_time0 = (unsigned int)__rdtsc();
+        cmd->setTime();
         stream->m_end = cmd + 1;
     }
 }

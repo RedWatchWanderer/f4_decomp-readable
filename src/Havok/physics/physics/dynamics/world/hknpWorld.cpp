@@ -17549,7 +17549,7 @@ MotionId hknpWorldEx::hknpWorldEx_allocateMotion()
 namespace ns_hknpMotionUtil_calculateBodyTransform {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern const hkUint32 hkPackedUnitVector_m_offset_2[4];
+extern const hkUint32 hkPackedUnitVector_m_offset[4];
 
 typedef hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint32, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> hknpMotionId;
@@ -17592,7 +17592,7 @@ public:
         hkIntVector iv32;
         iv32.setCombineHead16To32(iv16, zero);
         hkIntVector packedOffset;
-        packedOffset.load<4>(hkPackedUnitVector_m_offset_2);
+        packedOffset.load<4>(hkPackedUnitVector_m_offset);
         iv32.setAddU32(iv32, packedOffset);
         hkVector4f v;
         iv32.convertS32ToF32(v);
@@ -17642,7 +17642,7 @@ void hknpMotionUtil::_calculateBodyTransform(const hknpBody& body, const hkVecto
     hkQuaternionf motionToBody;
     body.unpackMotionToBodyRotation(&motionToBody.m_vec);
 
-    // Q14: Unpack m_motionToBodyRotation against hkPackedUnitVector_m_offset_2 (hkPackedUnitVector_m_offset is unmapped),
+    // Q14: Unpack m_motionToBodyRotation against hkPackedUnitVector_m_offset (hkPackedUnitVector_m_offset is unmapped),
     // extract local COM by value, and finalize through an inlined helper with a local hkRotationf so codegen
     // matches the game's xmm4/xmm3/xmm7 allocation and paddd/mulps operand order.
     hkVector4f localCom = body.getLocalCenterOfMass();

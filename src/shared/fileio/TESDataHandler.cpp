@@ -1187,24 +1187,26 @@ uint32_t TESDataHandler::GetCellCount()
 
 // @f4 0x140113420  shared/fileio/TESDataHandler.cpp:2269
 namespace ns_TESDataHandler_GetCellFromWorldCoord {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 struct Obj;
 
 
 void TESDataHandler_GetCellFromCellCoord(Obj* self, int a, int b, uint64_t c, uint8_t flag);
 
-static inline int Cell(float v)
-{
-    int i = (int)v;
-    float f = (float)i;
-    if (!(v - f >= 0.0f))
-        f -= 1.0f;
-    return (int)f >> 12;
-}
 
 void TESDataHandler_GetCellFromWorldCoord(Obj* self, float afX, float afY, uint64_t apWorldSpace, bool abCreateCell)
 {
-    int iCellX = Cell(afX);
-    int iCellY = Cell(afY);
+    int iCellX = WorldToCellCoord(afX);
+    int iCellY = WorldToCellCoord(afY);
     TESDataHandler_GetCellFromCellCoord(self, iCellX, iCellY, apWorldSpace, abCreateCell);
 }
 }   // namespace ns_TESDataHandler_GetCellFromWorldCoord
@@ -1398,7 +1400,7 @@ public:
     TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
 };
 
-extern "C" TES* tes_2;
+extern "C" TES* tes;
 extern "C" __declspec(thread) bool TESDataHandler_bSaveLoad;
 
 class TESDataHandler
@@ -1417,7 +1419,7 @@ static inline int FastFloorInt(float afVal)
 // src: PC_PDB_2019 0x140114ad0
 TESObjectCELL* TESDataHandler::SelectCell(NiPoint3& location, bool* cellCreated, TESWorldSpace* apWorldSpace)
 {
-    TESWorldSpace* pWS = apWorldSpace ? apWorldSpace : tes_2->GetWorldSpace();
+    TESWorldSpace* pWS = apWorldSpace ? apWorldSpace : tes->GetWorldSpace();
 
     if (cellCreated)
         *cellCreated = false;
@@ -1728,7 +1730,7 @@ public:
 class BGSHazard;
 class TESWorldSpace;
 class PlayerCharacter;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern NiPoint3 NiPoint3_ZERO;
 template<int Bits, int Age> class BSUntypedPointerHandle {
@@ -1788,7 +1790,7 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateHazardAtLocation(TESBoundOb
             short y = static_cast<short>(static_cast<int>(FloorToFloat(aLocation.y)) >> 12);
             pnewparent = TESWorldSpace_GetCellFromKey(apWorld, (static_cast<unsigned>(x) << 16) | static_cast<unsigned short>(y));
             if (!pnewparent)
-                TESObjectREFR_GetWorldSpace(pPlayer_2);
+                TESObjectREFR_GetWorldSpace(pPlayer);
         } else {
             pnewparent = apInterior;
         }
@@ -1902,7 +1904,8 @@ namespace ns_TESDataHandler_GetNextID {
 // TESDataHandler::GetNextID  // src: PC_PDB_2019 0x140115740
 
 extern "C" BSSpinLock NextIDLock;
-extern "C" void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 
 void* TESForm_GetFormByNumericID(unsigned int aId);
 bool BGSSaveLoadGame_IsFormIDInUse(void* apGame, unsigned int aId);
@@ -2460,7 +2463,7 @@ int TESDataHandler::TESDataHandler_CountCheckedFiles(int type)
 
 // @f4 0x140117d00  shared/fileio/TESDataHandler.cpp:3695
 namespace ns_TESDataHandler_CheckModsLoaded {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(void* self, void** out);
 
 
@@ -2468,7 +2471,7 @@ extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, bool fla
 {
     uint8_t result = 0;
     if (flag) {
-        void* rax = pPlayer_2;
+        void* rax = pPlayer;
         if (rax != nullptr && (*(reinterpret_cast<uint8_t*>(rax) + 0xe02) & 0x40) != 0) {
             return 1;
         }
@@ -3940,14 +3943,18 @@ extern "C" void InitJL_DoTemplateActorBaseCopy(void*);
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_Calendar_QBuffer_cBuffer;
-extern void* pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 extern void* InitJL_spInitJL;
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-extern void* pCameraPathManager;
-extern void* pLastLoadedCell;
+class BGSCameraPathManager;
+extern BGSCameraPathManager* pCameraPathManager;
+class TESObjectCELL;
+extern TESObjectCELL* pLastLoadedCell;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -4004,7 +4011,7 @@ void TESDataHandler::InitAllForms()
         void* value = ((Player*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance())->unkD0;
         TESObjectLAND_GetDefaultTexture()->pMaterialType = value;
     }
-    IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
+    IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_VERY_LOW);
 
     {
         FormRange range(pFormArrayA[0x50]);
@@ -4064,7 +4071,7 @@ void TESDataHandler::InitAllForms()
     BSJobs_JobList_AddJob(InitJL_spInitJL, InitJL_DoInits, 0x68, "InitsJob");
     BSJobs_JobList_InsertSyncPoint(InitJL_spInitJL, BSJobs::SYNC_SIGNAL);
     BSJobs_JobList_AddJob(InitJL_spInitJL, InitJL_DoInitAV, 0, "InitAV");
-    if (TES_GetNavMeshInfoMap(tes_2))
+    if (TES_GetNavMeshInfoMap(tes))
         BSJobs_JobList_AddJob(InitJL_spInitJL, InitJL_DoGetNVInfoMap, 0, "GetNVInfoMap");
     BSJobs_JobList_InsertSyncPoint(InitJL_spInitJL, BSJobs::SYNC_SYNCHRONIZE);
     BSJobs_JobList_AddJob(InitJL_spInitJL, InitJL_DoTemplateActorBaseCopy, 0, "TemplateActorBC");
@@ -5430,13 +5437,13 @@ int TESDataHandler_lambda_dbd4a933_helper_func_cdecl(void* arCell)
 
 // @f4 0x14011ec40  shared/fileio/TESDataHandler.cpp:5387
 namespace ns_TESDataHandler_lambda_48af346b_operator_call {
-extern "C" layout::TES* tes_2;
+extern "C" layout::TES* tes;
 extern "C" void TESObjectCELL_AttachToWorld(void* self, void* arg);
 extern "C" void TESObjectCELL_AttachModels(void* self, bool flag);
 
 extern "C" int TESDataHandler_lambda_48af346b_operator_call(void* self, void* arCell)
 {
-    layout::TES* p = tes_2;
+    layout::TES* p = tes;
     void* q = p->pObjRoot;
     TESObjectCELL_AttachToWorld(arCell, q);
     TESObjectCELL_AttachModels(arCell, true);
@@ -5449,11 +5456,11 @@ namespace ns_TESDataHandler_lambda_48af346b_helper_func_cdecl {
 uint64_t TESObjectCELL_AttachToWorld(uint64_t, NiNode*);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
 
-extern layout::TES* tes_2;
+extern layout::TES* tes;
 
 uint32_t TESDataHandler_lambda_48af346b_helper_func_cdecl(uint64_t arCell)
 {
-    layout::TES* value1 = tes_2;
+    layout::TES* value1 = tes;
     NiNode* value2 = value1->pObjRoot;
     TESObjectCELL_AttachToWorld(arCell, value2);
     TESObjectCELL_AttachModels(arCell, 1);
@@ -7088,7 +7095,7 @@ uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apSt
 
 // @f4 0x1401208c0  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_48af346b {
-extern uint64_t tes_2;
+extern uint64_t tes;
 uint64_t GridCellArray_Get(uint64_t, uint32_t, uint32_t);
 void TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
 void TESObjectCELL_AttachModels(uint64_t, uint8_t);
@@ -7116,7 +7123,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t
               if (apStartCell != value1) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_AttachToWorld((uint64_t)(value1),(uint64_t)(*(uint64_t *)(tes_2 + 0x20)));
+            TESObjectCELL_AttachToWorld((uint64_t)(value1),(uint64_t)(*(uint64_t *)(tes + 0x20)));
             TESObjectCELL_AttachModels((uint64_t)(value1),(uint8_t)(1));
           }
 finish:
@@ -7941,7 +7948,7 @@ private:
 
 // tes (src: PDB 1.10.155), the game's TES instance: a global the shared map does not name, read through its
 // placeholder
-extern TES* tes_2;
+extern TES* tes;
 
 // The instance is written as its explicit specialization; the body is the template's: the interior cell when one is
 // loaded, else every attached cell of the grid and then the sky cell when it is attached, passed to the functor while
@@ -7951,7 +7958,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleAdder>(const ObstacleA
                                                                   TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pinterior = tes_2->GetInterior();
+    TESObjectCELL* pinterior = tes->GetInterior();
     if (pinterior)
     {
         result = arFunc(*pinterior);
@@ -8066,7 +8073,7 @@ private:
 
 // tes (src: PDB 1.10.155), the game's TES instance: a global the shared map does not name, read through its
 // placeholder
-extern TES* tes_2;
+extern TES* tes;
 
 // The instance is written as its explicit specialization; the body is the template's: the interior cell when one is
 // loaded, else every attached cell of the grid and then the sky cell when it is attached, passed to the functor while
@@ -8076,7 +8083,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleRemover>(const Obstacl
                                                                     TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pinterior = tes_2->GetInterior();
+    TESObjectCELL* pinterior = tes->GetInterior();
     if (pinterior)
     {
         result = arFunc(*pinterior);
@@ -8130,11 +8137,11 @@ public:
     template<class F> ForEachResult ForEachLoadedCell(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell)
 {
-    apCell->AttachToWorld(tes_2->pObjRoot);
+    apCell->AttachToWorld(tes->pObjRoot);
     apCell->AttachModels(true);
     return BSContainer::Continue;
 }
@@ -8143,7 +8150,7 @@ static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell)
 template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    if (TESObjectCELL* interior = tes_2->pInteriorCell) {
+    if (TESObjectCELL* interior = tes->pInteriorCell) {
         result = VisitCell(interior);
     } else {
         ForEachResult r = pGridCellA->ForEachAttachedCell(arFunc);
@@ -8209,13 +8216,13 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: public PC_PDB_2019 0x1401214e0 TES::ForEachLoadedCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_75764778(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* cell = tes_2->pInteriorCell;
+    TESObjectCELL* cell = tes->pInteriorCell;
     if (cell)
         result = arFunc(cell);
     else
@@ -8282,13 +8289,13 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: public PC_PDB_2019 0x1401214e0 TES::ForEachLoadedCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_dbd4a933(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* cell = tes_2->pInteriorCell;
+    TESObjectCELL* cell = tes->pInteriorCell;
     if (cell)
         result = arFunc(cell);
     else
@@ -10676,17 +10683,9 @@ struct BSTScatterTableScrapAllocator
     void* pThreadScrapHeap;
 };
 
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(NodePool* pool);
-
 BSTScatterTableScrapAllocator* BSTScatterTableScrapAllocator_ctor_char(BSTScatterTableScrapAllocator* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    object->pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    object->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return object;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_char
@@ -15377,14 +15376,15 @@ void InitJL::DoExtInit(void*)
 
 // @f4 0x140128350  shared/fileio/TESDataHandler.cpp:587
 namespace ns_InitJL_DoGetNVInfoMap {
-extern void* tes_2;
+class TES;
+extern TES* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 void TESForm_InitItem(void*);
 
 void InitJL_DoGetNVInfoMap()
 {
-    TESForm_InitItem(TES_GetNavMeshInfoMap(tes_2));
+    TESForm_InitItem(TES_GetNavMeshInfoMap(tes));
 }
 }   // namespace ns_InitJL_DoGetNVInfoMap
 

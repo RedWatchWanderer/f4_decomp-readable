@@ -98,7 +98,7 @@ struct TerrainManager;
 extern NiPoint3 NiPoint3_ZERO;
 extern NiPoint2 NiPoint2_ZERO;
 extern NiColorA NiColorA_BLACK;
-extern TES *tes_2;
+extern TES *tes;
 extern NiTexture *BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 extern WorldSpace *TES_GetWorldSpace(TES *);
 extern TerrainManager *TESWorldSpace_GetTerrainManager(WorldSpace *, bool);
@@ -112,8 +112,8 @@ void TESObjectLAND::InitDistantTextureBlending() {
   kcellcenter.x = (this->pLoadedData->iCellX + 0.5f) * 4096.0f;
   kcellcenter.y = (this->pLoadedData->iCellY + 0.5f) * 4096.0f;
   TerrainManager *pterrainManager =
-      TES_GetWorldSpace(tes_2)
-          ? TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false)
+      TES_GetWorldSpace(tes)
+          ? TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes), false)
           : 0;
   TerrainTile *pchunk = pterrainManager ? BGSTerrainManager_GetChunkForPoint(pterrainManager, kcellcenter, 0) : 0;
   NiTexture *pdiffuse = pchunk ? BGSTerrainChunk_GetTexture(pchunk, BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE) : 0;

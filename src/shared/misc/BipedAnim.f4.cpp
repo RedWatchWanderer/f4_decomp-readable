@@ -2262,7 +2262,7 @@ class PlayerCharacter : public Actor
 public:
     bool Is1stPersonBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& arspBiped);
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class AIProcess
 {
@@ -2618,10 +2618,10 @@ void BipedAnim::LoadBipedParts()
 
     Actor* pActor = spactorRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
     bool bFirstPerson;
-    if (spactorRef == pPlayer_2 && pPlayer_2->Is1stPersonBiped(spthis))
+    if (spactorRef == pPlayer && pPlayer->Is1stPersonBiped(spthis))
     {
         bFirstPerson = true;
-        if (pPlayer_2->ucPlayerFlags & 0x20)
+        if (pPlayer->ucPlayerFlags & 0x20)
         {
             RemoveAllParts();
             return;
@@ -2773,7 +2773,7 @@ void BipedAnim::LoadBipedParts()
                                             {
                                                 pAttached = pNode;
                                                 AttachToParent(pRoot, pNode, 0, spthis, (BIPED_OBJECT)n);
-                                                if (spactorRef != TESObjectREFR::pPlayerRefr || (pPlayer_2->unknown470() ^ bFirstPerson) != 0)
+                                                if (spactorRef != TESObjectREFR::pPlayerRefr || (pPlayer->unknown470() ^ bFirstPerson) != 0)
                                                     TESObjectREFR_AddMasterParticleAddonNodes(pNode, false);
                                                 if (n >= 32 && (n <= 39 || (unsigned int)(n - 41) <= 2) && pActor->pCurrentProcess)
                                                     pActor->pCurrentProcess->ForceWeaponDrawnSheathed(spthis, pActor, (BIPED_OBJECT)n);
@@ -3518,7 +3518,7 @@ class PlayerCharacter : public TESObjectREFR
 };
 
 // src: reasoned name (the player character)
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // src: reasoned name (set while the biped keeps its current parts)
 extern bool bSkipRemovePart;
 
@@ -3648,8 +3648,8 @@ void BipedAnim::SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon
                         RemovePart(&object[eboWeapon], true);
                     // The weapon's own model, or its first-person model on the player's bipeds.
                     TESModel* pModel = static_cast<TESObjectWEAP*>(arWeapon.pObject);
-                    if (pPlayer_2->GetBiped(true).pObject == this ||
-                        pPlayer_2->GetBiped(false).pObject == this) {
+                    if (pPlayer->GetBiped(true).pObject == this ||
+                        pPlayer->GetBiped(false).pObject == this) {
                         TESModel* pFirstPerson = static_cast<TESObjectWEAP*>(arWeapon.pObject)->p1stPersonModel;
                         if (pFirstPerson)
                             pModel = pFirstPerson;
@@ -4540,7 +4540,7 @@ public:
 extern ShadowSceneNode* BSShaderManager_St;
 extern bool bSkipRemovePart;
 extern PlayerCharacter* pPlayer_2;
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 
 // src: PC_PDB_2019 0x1401c12c0
 void BipedAnim::RemoveBipedTorch(BGSEquipIndex aEquipIndex)
@@ -4560,7 +4560,7 @@ void BipedAnim::RemoveBipedTorch(BGSEquipIndex aEquipIndex)
     }
     if (!bSkipRemovePart)
         RemovePart(&object[slot], true);
-    if (hActorRef.uiHandle == hPlayer_2.uiHandle)
+    if (hActorRef.uiHandle == hPlayer.uiHandle)
     {
         BSTSmartPointer<BipedAnim> spthis(this);
         PlayerCharacter* pPlayer = pPlayer_2;

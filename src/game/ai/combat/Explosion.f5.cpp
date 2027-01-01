@@ -919,7 +919,7 @@ class Explosion : public TESObjectREFR
 extern NiMatrix3 NiMatrix3_IDENTITY;
 extern NiPoint3 NiPoint3_ZERO;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern void *BSTSingletonSDMBase_pinstanceS_VATS;
 extern float DEG_90_Explosion, DEG_360_Explosion;
 extern const float DEG_TO_RAD_Explosion, fMagicUnitsPerFoot_uValue_str;
@@ -956,12 +956,12 @@ Explosion::Explosion(SpawnExplosionData &arData)
         if ((arData.pOwnerRef && arData.pOwnerRef == TESObjectREFR_pPlayerRefr) ||
             (arData.pSpawnRef && arData.pSpawnRef == TESObjectREFR_pPlayerRefr))
         {
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyExplosionScale, pPlayer_2, &arData.fScale);
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyExplosionScale, pPlayer, &arData.fScale);
             NiPointer<Projectile> projectile = arData.pSpawnRef ? arData.pSpawnRef->IsProjectile() : 0;
             // The owning context of this configuration flag is not yet identified.
             if (*reinterpret_cast<const unsigned int *>(static_cast<const char *>(BSTSingletonSDMBase_pinstanceS_VATS) + 64) != 0 &&
                 projectile && projectile->QFlag37())
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyProjectileExplosionDamage, pPlayer_2,
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyProjectileExplosionDamage, pPlayer,
                                                 &fDamageMult);
         }
         fInnerRadius = static_cast<BGSExplosion *>(this->data.pObjectReference)->data.innerRadius * arData.fScale;

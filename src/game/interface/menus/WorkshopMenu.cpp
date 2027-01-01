@@ -327,7 +327,7 @@ struct WorkshopMenu
     void ResetOnInput();
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char Workshop_bMenuModeFlag;
 extern unsigned int Workshop_hPlacementItem;
@@ -340,7 +340,7 @@ void Workshop_CancelActiveEdit(void*);
 void WorkshopMenu::ResetOnInput()
 {
 	Localm38 workshopContext;
-	Workshop_ContextData_ctor(&workshopContext, pPlayer_2);
+	Workshop_ContextData_ctor(&workshopContext, pPlayer);
 	unsigned char newItemMode = Workshop_QNewItemMode();
 	if ((unsigned char)newItemMode)
 	{
@@ -416,7 +416,7 @@ namespace Workshop
 }
 
 extern unsigned short Workshop_uiCurrentRow;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > Workshop_hPlacementItem;
 extern bool Workshop_bEditMode;
 
@@ -429,7 +429,7 @@ void WorkshopMenu::CheckAndSetItemForPlacement()
         return;
     if (pnode && pnode->pForm && !(Workshop::GetBudgetFraction() >= 1.0f))
     {
-        Workshop::ContextData workshopContext(*pPlayer_2);
+        Workshop::ContextData workshopContext(*pPlayer);
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hPlacementItem, spref);
         unsigned int uiCount;
@@ -7902,7 +7902,7 @@ struct PromptManager
     ActorState pending;  // 0x128
 };
 
-extern PromptManager* pPlayer_2;
+extern PromptManager* pPlayer;
 
 struct WorkshopMenuPromptRequest;
 
@@ -7911,7 +7911,7 @@ bool Workshop_GetPlayerInPlayableArea(WorkshopMenuPromptRequest* request);
 // The workshop prompt may open when the base check passes and nothing is pending.
 bool nsWorkshopMenu_WorkshopMenuPromptRequest_Continue(WorkshopMenuPromptRequest* request)
 {
-    return Workshop_GetPlayerInPlayableArea(request) && pPlayer_2->pending.DoGetSitSleepState() == 0;
+    return Workshop_GetPlayerInPlayableArea(request) && pPlayer->pending.DoGetSitSleepState() == 0;
 }
 }   // namespace ns_nsWorkshopMenu_WorkshopMenuPromptRequest_Continue
 
@@ -8426,7 +8426,7 @@ struct WorkshopContext;
 struct WorkshopMenuSystem;
 
 extern PromptState* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern WorkshopContext* pPlayer_2;
+extern WorkshopContext* pPlayer;
 extern WorkshopMenuSystem* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 enum WorkshopPromptEvent : unsigned char {
@@ -8441,7 +8441,7 @@ extern void PlayerControls_ClearTogglePOV(WorkshopMenuSystem*);
 void nsWorkshopMenu_WorkshopMenuPromptRequest_onPromptPressed(void*)
 {
     if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 1)) {
-        PlayerCharacter_StopDialogueCamera(pPlayer_2, 0, 0);
+        PlayerCharacter_StopDialogueCamera(pPlayer, 0, 0);
         WorkshopPromptEvent status = kWorkshopPromptRequested;
         Workshop_StartNearbyWorkshop(&status);
         PlayerControls_ClearTogglePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls);

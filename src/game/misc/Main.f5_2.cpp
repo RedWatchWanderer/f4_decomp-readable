@@ -210,7 +210,7 @@ public:
     T* operator->() const { return m_pObject; }
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 // Out-parameter declared as raw Actor*& so spactor stays enregistered in rbx without cross-TU escape (same-header GetSmartPointer does not retain &spOut).
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& aHandle, Actor*& apOut);
 extern const NiPoint3& TESObjectREFR_GetMultiBoundHalfExtent(Actor* self);
@@ -358,7 +358,7 @@ BSContainer::ForEachResult Main_lambda_774c3124_operator_call(const HighActorSor
     NiPointer<Actor> spactor(pRawActor);
     if (spactor && spactor->Get3D() && !spactor->Get3D()->QAppCulled()) {
         __declspec(align(16)) NiPoint3A distVectorC;
-        __m128 vDelta = _mm_sub_ps(_mm_load_ps(&pPlayer_2->location.x), _mm_load_ps(&spactor->location.x));
+        __m128 vDelta = _mm_sub_ps(_mm_load_ps(&pPlayer->location.x), _mm_load_ps(&spactor->location.x));
         _mm_store_ps(&distVectorC.x, vDelta);
         __m128 vSq = _mm_mul_ps(vDelta, vDelta);
         __m128 vTmp = _mm_shuffle_ps(vSq, vSq, 0x99);
@@ -759,11 +759,11 @@ extern bool Precipitation_bRainOcclusion;
 extern float Precipitation_fCurrentCubeSize;
 extern NiPoint3 Precipitation_kRainDirection;
 extern Sky* Main_pSky;
-extern TES* tes_2;
+extern TES* tes;
 extern SceneGraph* Main_spWorldRoot;
 extern BSTriShape* Main_spSkyRoot;
 extern NiNode* Main_spWeatherRoot;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float BSDFCompositeShader_DirectionalFogPower;
 extern const float fDirectionalFogPower_uValue_str;
 extern float BSWaterShader_DirectionalFogPower;
@@ -802,15 +802,15 @@ void Main::DrawWorld_PreRender(int auiDestination)
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get1stPersonCameraPosition(firstPersonLoc);
 
     bool bfirstPersonInWorld = false;
-    pPlayer_2->GetGraphVariableBool(0x11, bfirstPersonInWorld);
+    pPlayer->GetGraphVariableBool(0x11, bfirstPersonInWorld);
 
-    bool bUpdateCameraFOV = !(reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(true))->m_uFlags & 1) &&
+    bool bUpdateCameraFOV = !(reinterpret_cast<NiAVObject*>(pPlayer->Get3D(true))->m_uFlags & 1) &&
                             !UI::QInstance()->GetMenuOpen(InterfaceStrings::QMainMenu()) &&
                             !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3);
 
     bool bShadows;
     if (!static_cast<bool>((TESObjectCELL_iNodeCullFlags >> 11) & 1) &&
-        (!tes_2->pInteriorCell || static_cast<bool>((tes_2->pInteriorCell->sCellFlags >> 1) & 1) ||
+        (!tes->pInteriorCell || static_cast<bool>((tes->pInteriorCell->sCellFlags >> 1) & 1) ||
          UI::QInstance()->GetMenuOpen(InterfaceStrings::QMapMenu()))) {
         bShadows = true;
     } else {
@@ -821,14 +821,14 @@ void Main::DrawWorld_PreRender(int auiDestination)
         BSTSingletonSDMBase_pinstanceS_TESWaterSystem->HideAllDisplacementWater();
     }
 
-    bool bSky = (!tes_2->pInteriorCell &&
-                 !(tes_2->GetWorldSpace() && tes_2->GetWorldSpace()->GetNoSky()) &&
+    bool bSky = (!tes->pInteriorCell &&
+                 !(tes->GetWorldSpace() && tes->GetWorldSpace()->GetNoSky()) &&
                  Sky::GetInstance()->eMode != ::Sky::SM_NONE) ||
-                (tes_2->pInteriorCell && static_cast<bool>((tes_2->pInteriorCell->sCellFlags >> 8) & 1) &&
-                 static_cast<bool>((tes_2->pInteriorCell->sCellFlags >> 11) & 1));
+                (tes->pInteriorCell && static_cast<bool>((tes->pInteriorCell->sCellFlags >> 8) & 1) &&
+                 static_cast<bool>((tes->pInteriorCell->sCellFlags >> 11) & 1));
 
     bool anyActorsVisible;
-    NiAVObject* pPlayer3D = reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(false));
+    NiAVObject* pPlayer3D = reinterpret_cast<NiAVObject*>(pPlayer->Get3D(false));
     if (pPlayer3D && !static_cast<bool>(pPlayer3D->m_uFlags & 1) && !static_cast<bool>((pPlayer3D->m_uFlags >> 39) & 1)) {
         anyActorsVisible = true;
     } else {
@@ -852,10 +852,10 @@ void Main::DrawWorld_PreRender(int auiDestination)
     DrawWorld::SetSunQueryGeom(Main_spSkyRoot);
     DrawWorld::SetWeatherRoot(Main_spWeatherRoot);
     DrawWorld::SetPathingDebugZBiasRoot(Main_pSky->pSun->pSunBaseNode);
-    DrawWorld::Set1stPerson(reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(true)));
+    DrawWorld::Set1stPerson(reinterpret_cast<NiAVObject*>(pPlayer->Get3D(true)));
     NiNode* pCellRoot = 0;
-    if (tes_2->pInteriorCell)
-        pCellRoot = tes_2->pInteriorCell->Get3D();
+    if (tes->pInteriorCell)
+        pCellRoot = tes->pInteriorCell->Get3D();
     DrawWorld::SetCombatDebugRoot(reinterpret_cast<NiAVObject*>(pCellRoot));
     DrawWorld::SetWaterRoot(reinterpret_cast<NiAVObject*>(BSTSingletonSDMBase_pinstanceS_TESWaterSystem->GetWaterRoot()));
     DrawWorld::SetScreenSplatterRoot(reinterpret_cast<NiAVObject*>(ScreenSplatter_spRoot));
@@ -875,7 +875,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     DrawWorld::SetWaterEnable(BSTSingletonSDMBase_pinstanceS_VATS->eMode != 1);
     DrawWorld::SetRenderingMenuBG(bRenderingMenuBG);
     DrawWorld::SetShadows(bShadows);
-    DrawWorld::SetFixedWorld(tes_2->GetWorldSpace() && (tes_2->GetWorldSpace()->cFlags & 0x40));
+    DrawWorld::SetFixedWorld(tes->GetWorldSpace() && (tes->GetWorldSpace()->cFlags & 0x40));
     DrawWorld_SetShadows(bSky);
     bool bScreenSplatter;
     if (!ScreenSplatter_spRoot)
@@ -1141,7 +1141,7 @@ struct NearbyActorList
 };
 
 // src: reasoned name (the player character)
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 // src: reasoned name (the smallest distance kept)
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -1182,7 +1182,7 @@ BSContainer::ForEachResult lambda_774c312478e3f5808debc6c3e76528a0::operator()(B
         if (spref->Get3D() && !((uint8_t)(spref->Get3D()->flags >> 39) & 1))
         {
             // Squared distance from the player to the actor.
-            __m128 distVectorC = _mm_sub_ps(_mm_load_ps(&pPlayer_2->location.x),
+            __m128 distVectorC = _mm_sub_ps(_mm_load_ps(&pPlayer->location.x),
                                             _mm_load_ps(&spref->location.x));
             // Q14: the difference is also kept as four floats; without that copy the frame shrinks.
             __declspec(align(16)) float afDelta[4];

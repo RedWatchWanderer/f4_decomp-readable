@@ -136,9 +136,9 @@ struct COORD_DATA {
 };
 
 extern BGSDefaultObject Workshop_MaterialTypeTerrain;
-extern TES *tes_2;
+extern TES *tes;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
 struct HandleEntry {
@@ -231,18 +231,18 @@ struct WorldReadLock {
 };
 
 static __forceinline unsigned GetPlacementMaterial(const NiPoint3 &pos) {
-  TESObjectCELL *ground = tes_2->pInteriorCell;
+  TESObjectCELL *ground = tes->pInteriorCell;
   bool interior = ground != 0;
   if (!interior) {
     TESDataHandler *handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    ground = TESDataHandler_GetCellFromWorldCoord(handler, pos.x, pos.y, TES_GetWorldSpace(tes_2), false);
+    ground = TESDataHandler_GetCellFromWorldCoord(handler, pos.x, pos.y, TES_GetWorldSpace(tes), false);
   }
 
   unsigned material = 0;
   if (!ground)
     return 0;
-  if (Actor_IsPointDeepUnderWater(pPlayer_2, pos, ground, 0) > 0.0f) {
-    LOADED_REF_DATA *loaded = pPlayer_2->pLoadedData;
+  if (Actor_IsPointDeepUnderWater(pPlayer, pos, ground, 0) > 0.0f) {
+    LOADED_REF_DATA *loaded = pPlayer->pLoadedData;
     material = loaded && loaded->pCurrentWaterType && loaded->pCurrentWaterType->pMaterialType
                    ? loaded->pCurrentWaterType->pMaterialType->uiMaterialID
                    : Workshop_GetDefaultWaterMaterialID();
@@ -254,7 +254,7 @@ static __forceinline unsigned GetPlacementMaterial(const NiPoint3 &pos) {
       CFilter filter(0x60000);
       bhkPickData pd(filter, kfrom, kto);
       pd.CustomCollideLayers = 0x2220e;
-      if (TES_Pick(tes_2, pd) && bhkPickData_HasHit(&pd)) {
+      if (TES_Pick(tes, pd) && bhkPickData_HasHit(&pd)) {
         material = bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->m_shape, pd.npResult_m_hitBodyInfo_m_shapeKey);
         hitWithoutMaterial = !material;
       }
@@ -287,7 +287,7 @@ bool Workshop::IsLocationValid(const TESObjectREFR *apRefr) {
     if (spworkshop) {
       bvalid = Workshop_IsReferenceWithinBuildableArea(*spworkshop, *apRefr);
       Workshop_InternalPlacementStatus = bvalid ? Workshop_InternalPlacementStatus : 7;
-      TESObjectCELL *pparentCell = TES_GetCellForPoint(tes_2, pos);
+      TESObjectCELL *pparentCell = TES_GetCellForPoint(tes, pos);
       if (bvalid && pparentCell) {
         int restriction = Workshop_GetPlacementRestrictions(*apRefr);
         if (restriction != 3) {

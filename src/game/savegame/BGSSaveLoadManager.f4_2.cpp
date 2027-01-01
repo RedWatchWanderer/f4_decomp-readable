@@ -73,7 +73,7 @@ extern void BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager *self, c
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern BGSSaveLoadGame *pSaveLoadGame;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern char pLoadGameMissingContentFileName[260];
 extern int iLoadGameMissingContentDeviceID;
 extern unsigned uiLoadGameMissingContentOutputStats;
@@ -369,7 +369,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
       BGSSaveLoadManager_GetFullPath(this, apFileName, pfullPath, false);
       BGSSaveLoadStatsMap_OutputSaveLoadStats(pfullPath, auiOutputStats);
     }
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6 && _strnicmp(pfileNameCopy, "Exitsave", 8) == 0) {
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == 6 && _strnicmp(pfileNameCopy, "Exitsave", 8) == 0) {
       char pdeletefile[MAX_PATH];
       strcpy_s(pdeletefile, pfileNameCopy);
       BSFixedString_operator_shl(&SavefileNameToDelete, pdeletefile);

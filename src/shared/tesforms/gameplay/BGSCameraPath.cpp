@@ -1488,7 +1488,8 @@ public:
     void* pPrevPath;                 // 0x50
 };
 
-extern void* pCameraPathManager;
+class BGSCameraPathManager;
+extern BGSCameraPathManager* pCameraPathManager;
 NiFormArray* BGSCameraPathManager_GetRootPathArray(void* owner);
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(NiFormArray* array);
 

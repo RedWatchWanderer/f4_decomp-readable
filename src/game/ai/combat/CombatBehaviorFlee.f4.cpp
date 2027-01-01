@@ -1555,7 +1555,7 @@ public:
     static void AddFleeAvoidNodes(CombatPath* apPath, float afDistance);
 };
 
-extern "C" char* pPlayer_2;
+extern "C" char* pPlayer;
 extern "C" unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 class CombatBehaviorFleeBase {
@@ -1597,7 +1597,7 @@ void CombatBehaviorFleeToCover::Enter()
     CombatPathingGoalPolicyFindCover findCoverGoal(spCoverSearch);
     if (spattacker.pObject->IsPlayerTeammate()) {
         spCoverSearch->SetSearchArea(new CombatPathingSearchArea(CombatMathUtilities::GenericShape(
-            CombatMathUtilities::Sphere(reinterpret_cast<const float*>(pPlayer_2 + 0xd0),
+            CombatMathUtilities::Sphere(reinterpret_cast<const float*>(pPlayer + 0xd0),
                                         fCombatHidePlayerTeammateDistanceMax.uValue.f))));
     }
 

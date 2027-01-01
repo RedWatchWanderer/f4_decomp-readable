@@ -196,7 +196,7 @@ extern "C" {
     extern float Sky_GetSunsetBegin_fcache;
     extern float Sky_GetSunriseEnd_fcache;
     extern const NiColor NiColor_BLACK;
-    extern TES* tes_2;
+    extern TES* tes;
 }
 
 // src: PC_PDB_2019 0x14064cb40
@@ -287,7 +287,7 @@ void Sky::GetGodraysSettings(NVGodrays::MediumSettings* apMedium, NVGodrays::Pos
     memcpy(&apMedium->fScatterFwdPhase, &uZeroPhase, sizeof(uZeroPhase));
     apPost->fIntensity = 0.0f;
 
-    TESObjectCELL* pCell = tes_2->pInteriorCell;
+    TESObjectCELL* pCell = tes->pInteriorCell;
     if (pCell && eMode != SM_FULL) {
         BGSGodRays* pgodrayData = pCell->GetGodRays();
         if (pgodrayData) {
@@ -453,7 +453,7 @@ public:
     void ClearTextures();
 };
 
-extern WorldCellState* tes_2;
+extern WorldCellState* tes;
 extern BSLensFlareRenderData* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
 
 // src: PC_PDB_2019 0x14064d320
@@ -539,7 +539,7 @@ private:
 void Sky::SetMode(SKY_MODE aeNewMode)
 {
     if (pPrecip) {
-        if (tes_2->pInteriorCell && 0.0f == fLastExtWetness) {
+        if (tes->pInteriorCell && 0.0f == fLastExtWetness) {
             fLastExtWetness = pPrecip->PrevWetness;
         } else {
             pPrecip->PrevWetness = fLastExtWetness;
@@ -706,7 +706,7 @@ struct DataHandlerHolder {
 struct Sky;
 
 extern PauseStateHolder* pSaveLoadGame;
-extern RegionQueryHolder* tes_2;
+extern RegionQueryHolder* tes;
 extern DefaultRegionHolder* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern DataHandlerHolder* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern float fWeatherTransMax_uValue_str;
@@ -809,8 +809,8 @@ void Sky::UpdateWeather() {
     TESWeather* nextWeather = nullptr;
     if (shouldUpdate) {
         TESRegion* region = nullptr;
-        if (tes_2->unk58) {
-            region = TESObjectCELL_GetSkyRegion(tes_2->unk58);
+        if (tes->unk58) {
+            region = TESObjectCELL_GetSkyRegion(tes->unk58);
         }
         if (!region) {
             region = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->defaultRegion;
@@ -1008,12 +1008,12 @@ extern float BGSLightingTemplate_GetDataFogHighDensityScale(BGSLightingTemplate 
 extern void Sky_UpdateFogFromTemplate(Sky *self);
 
 class TES;
-extern TES *tes_2;
+extern TES *tes;
 class TES {
 public:
   char pad00[0x58];
   TESObjectCELL *pInteriorCell;
-  static TES *GetSingleton() { return tes_2; }
+  static TES *GetSingleton() { return tes; }
   TESObjectCELL *GetInteriorCell() const { return pInteriorCell; }
 };
 
@@ -1193,7 +1193,7 @@ void Sky::UpdateFog() {
   } else if (eMode == 1 || eMode == 2) {
     if (Sky_GetCurrentRoomLightingTemplate(this) || Sky_GetPreviousRoomLightingTemplate(this) || TestFlag(23)) {
       Sky_UpdateFogFromTemplate(this);
-    } else if (tes_2 && tes_2->pInteriorCell) {
+    } else if (tes && tes->pInteriorCell) {
       float ffar = TESObjectCELL_GetDataFogFarPlane(INTERIOR_CELL);
       if (!(ffar > 0.0f) || ffar > 163840.0f)
         ffar = 163840.0f;
@@ -1418,7 +1418,7 @@ extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 extern uint8_t SkySound_ucThunderCount;
 extern bool bCleanList;
 extern WeatherSoundState* pSaveLoadGame;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern uint64_t appTimer_uiLastTime;
 
 // src: PC_PDB_2019 0x140650510
@@ -1572,7 +1572,7 @@ void Sky::UpdateSound()
                                         MagicItem* pspell = pCurrentWeather->CheckApplySpell(
                                             TESWeather::kLightning, volume);
                                         if (pspell) {
-                                            TESObjectREFR* target = pPlayer_2;
+                                            TESObjectREFR* target = pPlayer;
                                             TESObjectREFR_QuickRelease_MagicItem(target, pspell, target, 0);
                                         }
                                     }
@@ -2289,7 +2289,7 @@ public:
   char reference[0x110];
   char magicTarget;
 };
-extern Player *pPlayer_2;
+extern Player *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern bool Sky_EffectsEnabled;
 extern bool MagicTarget_IsSpellTarget(void *, MagicItem *);
@@ -2330,13 +2330,13 @@ void Sky::UpdateEffects() {
     spCurrentReferenceEffect.clear();
     if (pCurrentWeather) {
       MagicItem *pspell = pCurrentWeather->spell;
-      if (pspell && !MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, pspell))
-        TESObjectREFR_QuickRelease_MagicItem(pPlayer_2, pspell, pPlayer_2, 0);
+      if (pspell && !MagicTarget_IsSpellTarget(&pPlayer->magicTarget, pspell))
+        TESObjectREFR_QuickRelease_MagicItem(pPlayer, pspell, pPlayer, 0);
     }
     if (pLastWeather) {
       MagicItem *pspell = pLastWeather->spell;
-      if (pspell && MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, pspell))
-        MagicTarget_Dispel_BSPointerHandle(&pPlayer_2->magicTarget, pspell,
+      if (pspell && MagicTarget_IsSpellTarget(&pPlayer->magicTarget, pspell))
+        MagicTarget_Dispel_BSPointerHandle(&pPlayer->magicTarget, pspell,
                       BSPointerHandle_Actor(BSUntypedPointerHandle_21_5_hNull), 0);
     }
   }
@@ -2623,7 +2623,7 @@ class Actor : public TESObjectREFR {
 class PlayerCharacter : public Actor {
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -2782,8 +2782,8 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
             data.bInLastWeather = false;
         }
         float falpha = (1.0f - fCurrentWeatherPct) * fLastAlpha + fCurrentWeatherPct * fCurrentAlpha;
-        float fDeltaY = spskyStaticRef->data.location.y - pPlayer_2->data.location.y;
-        float fDeltaX = spskyStaticRef->data.location.x - pPlayer_2->data.location.x;
+        float fDeltaY = spskyStaticRef->data.location.y - pPlayer->data.location.y;
+        float fDeltaX = spskyStaticRef->data.location.x - pPlayer->data.location.x;
         float fDistanceSquared = fDeltaY * fDeltaY;
         fDistanceSquared += fDeltaX * fDeltaX;
         float fDistance = sqrtf(fDistanceSquared);

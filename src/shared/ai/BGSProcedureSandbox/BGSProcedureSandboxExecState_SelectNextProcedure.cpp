@@ -303,7 +303,7 @@ extern SettingT<GameSettingCollection> fSandBoxSearchRadius;
 extern SettingT<GameSettingCollection> fSandBoxInterMarkerMinDist;
 extern SettingT<GameSettingCollection> fSceneFillerMinDistFromPlayer;
 extern SettingT<GameSettingCollection> fSceneFillerMaxDistFromPlayer;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;   // the player's handle (hPlayer)
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;   // the player's handle (hPlayer)
 // src: PC_PDB_2019 0x1406f72b0
 unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) const
 {
@@ -418,7 +418,7 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
             if (bSceneFiller)
             {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spplayer;
-                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hPlayer_2, spplayer);
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hPlayer, spplayer);
                 float fdist = sptarget->GetDistanceFromReference(spplayer, false, false);
                 if (fdist >= fSceneFillerMinDistFromPlayer.Float() && !(fdist > fSceneFillerMaxDistFromPlayer.Float()))
                     iScore += (int)(fSceneFillerMaxDistFromPlayer.Float() + fSceneFillerMinDistFromPlayer.Float() - fdist);

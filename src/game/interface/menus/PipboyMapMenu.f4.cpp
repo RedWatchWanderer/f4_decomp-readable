@@ -799,7 +799,7 @@ public:
 
 extern TESForm* Workshop_WorkshopLocationShareResourcesKeyword_pForm;
 extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // Q14: the checked keyword cast of the default-object form (form type 4)
@@ -870,7 +870,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                 TESObjectREFR* pUnlinkedMarker = spUnlinkedMarker;
                 if (pUnlinkedMarker)
                 {
-                unsigned int playerHandle = hPlayer_2;
+                unsigned int playerHandle = hPlayer;
                 PathingLockData playerLockData(&playerHandle, true);
                 TeleportPath retPath;
                 Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1984,7 +1984,7 @@ public:
     void SetPlayerMarker(float x, float y);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140b88120
 void PipboyMapMenu::SetPlayerMarker(float afMapX, float afMapY) {
@@ -1996,10 +1996,10 @@ void PipboyMapMenu::SetPlayerMarker(float afMapX, float afMapY) {
     }
     TESForm* pmarkerSpace;
     if (showingLocalMap) {
-        if (pPlayer_2->GetWorldspace()) {
-            pmarkerSpace = pPlayer_2->GetWorldspace();
+        if (pPlayer->GetWorldspace()) {
+            pmarkerSpace = pPlayer->GetWorldspace();
         } else {
-            pmarkerSpace = pPlayer_2->parentCell;
+            pmarkerSpace = pPlayer->parentCell;
         }
     } else {
         pmarkerSpace = WorldCameraMode::DetermineMapWorld();
@@ -2009,7 +2009,7 @@ void PipboyMapMenu::SetPlayerMarker(float afMapX, float afMapY) {
         if (!showingLocalMap && (static_cast<TESWorldSpace*>(pmarkerSpace)->worldFlags & 0x40) == 0) {
             static_cast<TESWorldSpace*>(pmarkerSpace)->AdjustMapMarkerCoord(markerMapCoord, true);
         }
-        pPlayer_2->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
+        pPlayer->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
     }
 }
 }   // namespace ns_PipboyMapMenu_SetPlayerMarker

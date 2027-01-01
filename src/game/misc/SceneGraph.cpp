@@ -89,7 +89,7 @@ public:
     Sky* pSky;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 // BSSceneGraph's fNoLODFarDistance INI settings (value members): Max, Min, Pct.
 extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
@@ -125,7 +125,7 @@ float SceneGraph::GetFarDistance()
     else
     {
         bool bNoScale;
-        if (tes_2 && tes_2->GetWorldSpace() && !tes_2->GetWorldSpace()->GetTerrainManager(false)->pRootNode)
+        if (tes && tes->GetWorldSpace() && !tes->GetWorldSpace()->GetTerrainManager(false)->pRootNode)
         {
             ffar = BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
             bNoScale = false;
@@ -135,9 +135,9 @@ float SceneGraph::GetFarDistance()
             ffar = 353840.0f;
             bNoScale = true;
         }
-        if (tes_2 && tes_2->pInteriorCell && tes_2->pSky->eMode == 1)
+        if (tes && tes->pInteriorCell && tes->pSky->eMode == 1)
         {
-            const float finteriorDist = tes_2->pInteriorCell->GetDataClipDist();
+            const float finteriorDist = tes->pInteriorCell->GetDataClipDist();
             if (finteriorDist > 0.0f && !(finteriorDist >= ffar)) // Q14: negated test keeps the original compare order
                 ffar = finteriorDist;
         }

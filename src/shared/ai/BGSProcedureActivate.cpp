@@ -2878,11 +2878,11 @@ unsigned char TESPackage::GetMustComplete() const
 
 // @f4 0x1406c7e40  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes {
-extern const BGSProcedureParamInfo kProcedureActivateParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureActivateParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureActivateParamTypes_2[iparamIndex].type;
+    return kProcedureActivateParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes
 
@@ -2952,11 +2952,11 @@ void BSPathingSolution::BSPathingSolution_MakeSplineForNodes(uint32_t auiFirstNo
 
 // @f4 0x1406c7fb0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureActivateParamTypes {
-extern const BGSProcedureParamInfo kProcedureActivateParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureActivateParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureActivateParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureActivateParamTypes_2[iparamIndex].name;
+    return kProcedureActivateParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureActivateParamTypes
 

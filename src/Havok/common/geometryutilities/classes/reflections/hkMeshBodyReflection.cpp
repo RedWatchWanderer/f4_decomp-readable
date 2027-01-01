@@ -9,7 +9,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkMeshBodyClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassEnum const hkMeshBodyEnums[];
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
@@ -23,5 +23,5 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkMeshBody"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkMeshBody()
 {
-    hkClass_ctor(&hkMeshBodyClass, "hkMeshBody", &hkReferencedObjectClass_2, 0x10, 0, 0, hkMeshBodyEnums, 1, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(&hkMeshBodyClass, "hkMeshBody", &hkReferencedObjectClass, 0x10, 0, 0, hkMeshBodyEnums, 1, 0, 0, 0, 0, 0, 0);
 }

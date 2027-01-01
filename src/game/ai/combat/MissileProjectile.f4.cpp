@@ -87,7 +87,7 @@ struct TargetingSystem {
   ObjectRefHandle hTarget;
 };
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern TargetingSystem *pPlayer_2;
+extern TargetingSystem *pPlayer;
 extern BGSProjectile *Projectile_GetProjectileBase(Projectile const *self);
 extern bool Actor_IsInActiveCombat(Actor const *self);
 
@@ -120,7 +120,7 @@ MissileProjectile::MissileProjectile(const ProjectileLaunchData &arLaunchData)
                        : 0;
     ObjectRefHandle target;
     if (arLaunchData.pShooter == TESObjectREFR_pPlayerRefr)
-      target = pPlayer_2->hTarget;
+      target = pPlayer->hTarget;
     else if (pshooter && Actor_IsInActiveCombat(pshooter))
       target = pshooter->hCurrentCombatTarget;
     else

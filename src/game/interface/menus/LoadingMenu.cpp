@@ -593,16 +593,16 @@ void TES_ShowLoadingMenu(char*, char*, uint32_t, uint32_t);
 void Main_Run_WindowsMessageLoop(char*);
 void TES_HideLoadingMenu(char*, uint32_t, uint32_t, float, uint8_t);
 extern char* appMain;
-extern char* tes_2;
-extern char* pPlayer_2;
+extern char* tes;
+extern char* pPlayer;
 extern uint8_t LoadingMenu_bTestingLoadingMenu_S;
 extern void* imp_Sleep;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LoadingMenu_StartTestingLoadingMenu()
 {
-    char* value1 = pPlayer_2;
-    char* value2 = tes_2;
+    char* value1 = pPlayer;
+    char* value2 = tes;
     LoadingMenu_bTestingLoadingMenu_S = 1;
     char* value3 = *reinterpret_cast<char**>((value1 + 0xCC8));
     TES_ShowLoadingMenu(value2, value3, 0, 0);
@@ -619,7 +619,7 @@ void LoadingMenu_StartTestingLoadingMenu()
             continue;
         }
     }
-    char* value10 = tes_2;
+    char* value10 = tes;
     float value11 = -1.0f;
     TES_HideLoadingMenu(value10, 0, 0, value11, 0x0);
 }

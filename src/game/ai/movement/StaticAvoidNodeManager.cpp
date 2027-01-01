@@ -153,7 +153,7 @@ class TES {
 public:
     NavMeshInfoMap* GetNavMeshInfoMap();
 };
-extern TES* tes_2;
+extern TES* tes;
 namespace BSCRC32 { void GenerateCRC(uint32_t&, uint64_t, uint32_t); }
 
 template<class K, class V, class S> struct BSTScatterTableEntry {
@@ -237,7 +237,7 @@ public:
 BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetachEvent& arEvent, BSTEventSource<CellAttachDetachEvent>*)
 {
     if (arEvent.eType == CellAttachDetachEvent::kDetach) {
-        const BSTArray<BSNavmeshInfo*>* pmeshesInCell = tes_2->GetNavMeshInfoMap()->FindNavMeshInfoForCell(&arEvent.rCell);
+        const BSTArray<BSNavmeshInfo*>* pmeshesInCell = tes->GetNavMeshInfoMap()->FindNavMeshInfoForCell(&arEvent.rCell);
         if (pmeshesInCell) {
             StaticAvoidNodeArray* pignore;
             for (uint32_t i = 0; i < pmeshesInCell->size; ++i) {

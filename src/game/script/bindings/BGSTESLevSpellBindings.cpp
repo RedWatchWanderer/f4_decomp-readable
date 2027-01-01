@@ -573,6 +573,8 @@ public:
 
 class StackFrame {
 public:
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
+public:
     Stack* rkParent;
     void* pPreviousFrame;
     void* pOwningFunction;
@@ -589,6 +591,7 @@ public:
 extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
 TESForm* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(BSScript::Variable& baseValue, void* callback, TESForm* arg1, unsigned int arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
@@ -621,8 +624,8 @@ bool BSScript::NativeFunction2<TESLevSpell, void, TESForm*, unsigned int>::Marsh
     const BSScript::StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    TESForm* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
-    uint32_t p2 = 1 < arStackFrame.uiSize ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : 0u;
+    TESForm* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(&arStackFrame.GetVariable(0, uipageHint), arVM) : nullptr;
+    uint32_t p2 = 1 < arStackFrame.uiSize ? UnpackUInt(&arStackFrame.GetVariable(1, uipageHint)) : 0u;
     return BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevSpell

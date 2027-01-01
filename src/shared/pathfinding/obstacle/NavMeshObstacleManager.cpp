@@ -3516,7 +3516,7 @@ public:
     TESObjectCELL* GetCurrentCell();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: f4decomp_symbols.json
 class BSPathing {
@@ -3588,7 +3588,7 @@ inline uint32_t CellKey(int16_t aX, int16_t aY)
 // cells of the 3x3 block around the obstacle whose bounds overlap the obstacle's.  src: PC_PDB_2019 0x14075d420
 void GetCellListForObstacle(const NiPointer_BSNavmeshObstacleData& apData, Unknown_CellArray& arReturnCellArray)
 {
-    TESObjectCELL* pCurrentCell = tes_2->GetCurrentCell();
+    TESObjectCELL* pCurrentCell = tes->GetCurrentCell();
     if (pCurrentCell) {
         if (pCurrentCell->sCellFlags & 1) {
             Unknown_Functor functor;

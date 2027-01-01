@@ -483,7 +483,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // a .data float with no name in the shared map, read as the second argument of the scope drain calculation
 extern float appTimer_fDelta;
@@ -498,14 +498,14 @@ public:
 void ScopeMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
     GameMenuBase::AdvanceMovie(afTimeDelta, auiTime);
-    if (pPlayer_2->QSteadyingWeapon())
+    if (pPlayer->QSteadyingWeapon())
     {
-        pPlayer_2->ModActorValue(AVM_DAMAGE, pPlayer_2->GetActionCostActorValue(),
-            CombatFormulas::CalcScopeSteadyActionPointDrain(*pPlayer_2, appTimer_fDelta));
-        if (pPlayer_2->GetActorValue(pPlayer_2->GetActionCostActorValue()) <= 0.0f)
+        pPlayer->ModActorValue(AVM_DAMAGE, pPlayer->GetActionCostActorValue(),
+            CombatFormulas::CalcScopeSteadyActionPointDrain(*pPlayer, appTimer_fDelta));
+        if (pPlayer->GetActorValue(pPlayer->GetActionCostActorValue()) <= 0.0f)
         {
-            pPlayer_2->HeavyBreath(DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND, false);
-            pPlayer_2->SetSteadyingWeapon(false);
+            pPlayer->HeavyBreath(DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND, false);
+            pPlayer->SetSteadyingWeapon(false);
         }
     }
 }

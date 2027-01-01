@@ -327,7 +327,7 @@ bool HasRepairKits(const TESObjectREFR& ref);
 
 void* TESObjectREFR_HasContainer(TESObjectREFR* ref);   // TESObjectREFR::HasContainer
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 extern SettingT<GameSettingCollection> sHUDCommandAttack;
@@ -357,7 +357,7 @@ const char* GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TESObjectRE
 const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TESObjectREFR* apTarget)
 {
     const char* ptext = 0;
-    Actor* pactor = pPlayer_2->GetActorDoingPlayerCommand();
+    Actor* pactor = pPlayer->GetActorDoingPlayerCommand();
 
     switch (aeCommandType) {
     case COMMAND_ATTACK:
@@ -424,7 +424,7 @@ const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TE
         ptext = sHUDCommandStay.uValue.str;
         break;
     case COMMAND_HEAL:
-        if (ActorUtils::PlayerCanRepairKit(*apTarget) && ActorUtils::HasRepairKits(*pPlayer_2))
+        if (ActorUtils::PlayerCanRepairKit(*apTarget) && ActorUtils::HasRepairKits(*pPlayer))
             ptext = sRepair.uValue.str;
         else
             ptext = sHUDCommandHeal.uValue.str;

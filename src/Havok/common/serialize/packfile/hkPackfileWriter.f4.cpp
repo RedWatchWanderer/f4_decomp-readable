@@ -253,7 +253,7 @@ public:
 };
 // The class descriptions the writer always knows.  src: reasoned (the addresses the code inserts)
 extern const hkClass hkClassEnumClass;
-extern const hkClass hkClassMemberClass_2;
+extern const hkClass hkClassMemberClass;
 extern const hkClass hkClassClass;
 // Writes an object graph as a packfile.  src: PC_PDB_2019 0x1417c6360 (class, field names and types)
 class hkPackfileWriter : public hkReferencedObject {
@@ -300,7 +300,7 @@ hkPackfileWriter::hkPackfileWriter(const Options& options)
       m_startOptions(options)
 {
     m_knownObjects.insert(&hkClassEnumClass, -1);
-    m_knownObjects.insert(&hkClassMemberClass_2, -1);
+    m_knownObjects.insert(&hkClassMemberClass, -1);
     m_knownObjects.insert(&hkClassClass, -1);
 }
 }   // namespace ns_hkPackfileWriter_ctor

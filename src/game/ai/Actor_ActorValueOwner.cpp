@@ -653,7 +653,7 @@ struct GameSettings
 
 extern GameSettings* pSaveLoadGame;
 extern Actor* TESObjectREFR_pPlayerRefr;            // player
-extern PlayerCharacter* pPlayer_2;  // player singleton
+extern PlayerCharacter* pPlayer;  // player singleton
 
 // src: PC_PDB_2019 0x140df6bc0
 void Actor::InventoryWeightModified(Actor* apActor, float afOriginalValue, float afNewValue)
@@ -664,7 +664,7 @@ void Actor::InventoryWeightModified(Actor* apActor, float afOriginalValue, float
     {
         uint32_t carryWeight = (uint32_t)apActor->GetMaxCarryWeight();
         if ((uint32_t)afOriginalValue <= carryWeight && (uint32_t)afNewValue > carryWeight)
-            pPlayer_2->CheckOverEncumbered(true);
+            pPlayer->CheckOverEncumbered(true);
     }
 }
 }   // namespace ns_Actor_InventoryWeightModified
@@ -851,7 +851,7 @@ private:
 };
 
 extern "C" BGSSaveLoadGame* pSaveLoadGame;
-extern "C" Actor* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // src: PC_PDB_2019 0x140df6ef0
 float Actor::GetBaseActorValue(const ActorValueInfo& info) const
@@ -1272,8 +1272,8 @@ namespace TESAudio {
 void UpdatePlayerHeartbeatSound(float);
 }
 
-extern "C" Actor* TESObjectREFR_pPlayerRefr;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" const float fEssentialCompanionDeathTime_uValue_str;
 extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*);
 extern "C" void AIProcess_SetEssentialDownTimer(AIProcess*, float);
@@ -1302,7 +1302,7 @@ void Actor::HealthModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo,
     if (apActor == TESObjectREFR_pPlayerRefr && fpermanentHealth > 0.0f) {
         const float healthRatio = (afOriginalValue + afDelta) / fpermanentHealth;
         TESAudio::UpdatePlayerHeartbeatSound(healthRatio);
-        pPlayer_2->UpdateLowHealthIMod(healthRatio);
+        pPlayer->UpdateLowHealthIMod(healthRatio);
     }
     apActor->NotifyOfActorValueChanged(arInfo);
 }
@@ -1451,14 +1451,14 @@ namespace ns_Actor_ExperienceModifiedCallback {
 void PlayerCharacter_OnExperienceModified(char*, float, float);
 void Actor_NotifyOfActorValueChanged(char*, char*);
 extern char* TESObjectREFR_pPlayerRefr;
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ExperienceModifiedCallback(char* apActor, char* arInfo, float afOriginalValue, float afDelta)
 {
     char* value1 = TESObjectREFR_pPlayerRefr;
     if (apActor == value1) {
-        char* value2 = pPlayer_2;
+        char* value2 = pPlayer;
         PlayerCharacter_OnExperienceModified(value2, afOriginalValue, afDelta);
     }
     Actor_NotifyOfActorValueChanged(apActor, arInfo);
@@ -1681,7 +1681,7 @@ public:
 class PlayerCharacter : public Actor
 {};
 
-extern "C" PlayerCharacter* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -3093,7 +3093,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern BGSKeyword* MobilityInjuredRight_pForm;
 extern BGSKeyword* MobilityInjuredLeft_pForm;
 extern BGSKeyword* ActionLegsHeal_pForm;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance();                             // ActorValue::QInstance  // src: PDB 1.10.155
 void ActionInput_dtor(ActionInput* pInput);                 // ActionInput::~ActionInput  // src: PDB 1.10.155
@@ -3130,11 +3130,11 @@ void MobilityConditionModified(Actor* apActor, const ActorValueInfo* arInfo, boo
         return;
 
     if (apActor == TESObjectREFR_pPlayerRefr
-        && Actor_GetMobilityCrippled(pPlayer_2)
-        && Actor_GetWantSprinting(pPlayer_2))
+        && Actor_GetMobilityCrippled(pPlayer)
+        && Actor_GetWantSprinting(pPlayer))
     {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SPRINT_STOP, ::ActionInput::AP_TRY);
-        PlayerCharacter_ToggleControllerSprint(pPlayer_2);
+        PlayerCharacter_ToggleControllerSprint(pPlayer);
     }
 
     const BGSKeyword* injuredKeywords[2];

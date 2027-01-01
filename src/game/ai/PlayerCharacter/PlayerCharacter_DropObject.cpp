@@ -904,7 +904,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // Drops the object: into the cell's loot bag when there is one, otherwise onto the floor, adjusting
 // the equipped ammo along the way; the dropped reference's handle is returned.
@@ -943,9 +943,9 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
     {
         if (!spobjREFR->GetHasOwner())
         {
-            TESObjectCELL* pOwnerCell = pPlayer_2->pParentCell; // Q14: the player's parent cell, kept for the bytes (the PDB lists no such local); 1233 B with it (exact), 1233 B without it with 2 bytes differing
+            TESObjectCELL* pOwnerCell = pPlayer->pParentCell; // Q14: the player's parent cell, kept for the bytes (the PDB lists no such local); 1233 B with it (exact), 1233 B without it with 2 bytes differing
             if (pOwnerCell->GetOwner())
-                spobjREFR->SetOwner(pPlayer_2->GetNPC());
+                spobjREFR->SetOwner(pPlayer->GetNPC());
         }
 
 
@@ -997,10 +997,10 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
             spobjREFR->SetCenterOnCreation(true);
         }
 
-        if (!pPlayer_2->IsDead(false))
+        if (!pPlayer->IsDead(false))
             PlayPickUpSound(static_cast<TESBoundObject*>(arObject.pObject), false, false);
 
-        AddPlayerRemoveItemEvent(static_cast<TESObject*>(arObject.pObject), spobjREFR.getPtr(), pPlayer_2.getPtr(),
+        AddPlayerRemoveItemEvent(static_cast<TESObject*>(arObject.pObject), spobjREFR.getPtr(), pPlayer.getPtr(),
                                  REMOVE_TYPE_DROPPED);
     }
 

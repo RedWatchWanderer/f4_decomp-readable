@@ -34,7 +34,7 @@ public:
 };
 
 extern const char* PipboyStatsData_DefaultConditionKeySC;
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 
 void* ScatterTableFindValue(Owner* owner, const uint64_t& key);
 
@@ -53,7 +53,7 @@ void PipboyStatsData::UpdateEntry(const ActorValueInfo& arActorValue)
 {
     const BSFixedString& key = GetKeyByActorValue(arActorValue);
     if (key.pData != PipboyStatsData_DefaultConditionKeySC) {
-        float fValue = pPlayer_2->avOwner.GetActorValue(arActorValue);
+        float fValue = pPlayer->avOwner.GetActorValue(arActorValue);
         PipboyValue* member = (PipboyValue*)ScatterTableFindValue(rPlayerStatsObject, *(const uint64_t*)&key);
         if (member->value != fValue) {
             member->value = fValue;

@@ -64,8 +64,8 @@ public:
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern TES* tes_2;
-extern TESForm* pPlayer_2;
+extern TES* tes;
+extern TESForm* pPlayer;
 
 // Change flags for a form. src: PC_PDB_2019 class BGSChangeFlags (size 4)
 class BGSChangeFlags
@@ -300,7 +300,7 @@ public:
 protected:
     __forceinline bool HandleUnrevertibleChanges(TESForm*& arpForm, BGSChangeFlags aiUnrevertibleChanges, bool abRevertOnly)
     {
-        if (arpForm == pPlayer_2)
+        if (arpForm == pPlayer)
             return true;
         TESObjectREFR* pRef = arpForm->IsReference();
         if (pRef && (aiUnrevertibleChanges.iFlags & 0xe) != 0)
@@ -370,7 +370,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* apNewChangesMa
                 if (pref && !pref->GetPermanentlyPersistent() && changes.iChangeFlags.CheckFlags(0x2000000))
                 {
                     TESObjectCELL* pParentCell = pref->pParentCell;
-                    if (!pParentCell || !tes_2->IsCellLoaded(pParentCell, false))
+                    if (!pParentCell || !tes->IsCellLoaded(pParentCell, false))
                     {
                         DeleteForm(pref);
                         pChangesMap->RemoveChanges(iformID);
@@ -412,7 +412,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* apNewChangesMa
                         TESObjectCELL* pcell = 0;
                         TESWorldSpace* pworld = 0;
                         refData.GetOriginalLocationCellAndWorld(pcell, pworld);
-                        if (pcell && tes_2->IsCellLoaded(pcell, false))
+                        if (pcell && tes->IsCellLoaded(pcell, false))
                             ReconstructForms.AddReference(pcell, iformID, 0x10000);
                         apOldFormIDMap->Swap(FormIDMap);
                     }

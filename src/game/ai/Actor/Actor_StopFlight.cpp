@@ -76,7 +76,7 @@ public:
   bool DoAction(BGSActionData &);
 };
 extern ActorMediator *BSTSingletonSDMBase_pinstanceS_ActorMediator;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 template <class T> class NiPointer {
 public:
@@ -232,6 +232,6 @@ void StopFlight(Actor *actor, bool abImmediate) {
     }
   }
   BSTSingletonSDMBase_pinstanceS_ActorMediator->DoAction(actionData);
-  if (Actor_IsBeingRiddenBy(actor, pPlayer_2))
+  if (Actor_IsBeingRiddenBy(actor, pPlayer))
     VertibirdMenu_OnEndFastTravel();
 }

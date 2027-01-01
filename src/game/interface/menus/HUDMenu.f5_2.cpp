@@ -640,7 +640,7 @@ private:
     bool bInitialized;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
@@ -671,7 +671,7 @@ const BSFixedString& QfHUD_RadsCounterTens();  // QfHUD_RadsCounterTens
 
 void PowerArmorGeometry::UpdatePowerArmorHUD()
 {
-    bool visible = pPlayer_2->GetRace() == PowerArmor::GetPowerArmorRace() && ValidHUDModes.bCanBeVisible;
+    bool visible = pPlayer->GetRace() == PowerArmor::GetPowerArmorRace() && ValidHUDModes.bCanBeVisible;
     bool curFirstPerson = BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0);
     if (bPrevShouldBeVisible != visible || bPrevIsFirstPerson != curFirstPerson)
     {
@@ -710,7 +710,7 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
                 if (pPlane)
                     pPlane->SetAppCulled(cullDashAndPlane);
                 spPADashDials->SetAppCulled(false);
-                pPADashLightSpot->SetAppCulled(!pPlayer_2->IsPipboyLightOn());
+                pPADashLightSpot->SetAppCulled(!pPlayer->IsPipboyLightOn());
                 UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 queue->AddMessage(InterfaceStrings::QPowerArmorHUDMenu(), UI_MESSAGE_TYPE_SHOW);
                 bQueueInit = false;
@@ -728,7 +728,7 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
     }
 
     PowerArmorGeometry* instance = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
-    if (pPlayer_2->GetRace() != PowerArmor::GetPowerArmorRace() || !instance->ValidHUDModes.bCanBeVisible)
+    if (pPlayer->GetRace() != PowerArmor::GetPowerArmorRace() || !instance->ValidHUDModes.bCanBeVisible)
         return;
 
     float fcompassAngle = RAD_TO_DEG_HUDMenu * BSTSingletonSDMBase_pinstanceS_PlayerCamera->fHeading;
@@ -741,7 +741,7 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
     SetGraphVariable(QfHUD_HPDial(), HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(*BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH) * 0.01f);
     SetGraphVariable(QfHUD_PowerDial(), HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(*BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS) * 0.01f);
 
-    PlayerCharacter* radsOwner = pPlayer_2;
+    PlayerCharacter* radsOwner = pPlayer;
     float powerDivisor = fLethalRads_uValue_str;
     const ActorValueInfo& rads = *BSTSingletonImplicit<ActorValue>::QInstance().pRADS;
     float maxPower = radsOwner->GetActorValue(rads) / powerDivisor;
@@ -751,7 +751,7 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
         maxPower = 0.0f;
     SetGraphVariable(QfHUD_MaxPowerDial(), 1.0f - maxPower);
 
-    PlayerCharacter* fatigueOwner = pPlayer_2;
+    PlayerCharacter* fatigueOwner = pPlayer;
     float fatigueDivisor = fLethalFatigue_uValue_str;
     const ActorValueInfo& fatigueInfo = *BSTSingletonImplicit<ActorValue>::QInstance().pFATIGUE;
     float fatigue = fatigueOwner->GetActorValue(fatigueInfo) / fatigueDivisor;
@@ -762,8 +762,8 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
     SetGraphVariable(QfHUD_FatigueDial(), 1.0f - fatigue);
 
     const ActorValueInfo& ppowerArmorInfoBattery = *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
-    float current = pPlayer_2->GetActorValue(ppowerArmorInfoBattery);
-    float available = [](PlayerCharacter* owner, const ActorValueInfo& info) { return owner->GetActorValue(info) - owner->GetModifier(AVM_DAMAGE, info); }(pPlayer_2, ppowerArmorInfoBattery);
+    float current = pPlayer->GetActorValue(ppowerArmorInfoBattery);
+    float available = [](PlayerCharacter* owner, const ActorValueInfo& info) { return owner->GetActorValue(info) - owner->GetModifier(AVM_DAMAGE, info); }(pPlayer, ppowerArmorInfoBattery);
     float capacity = PowerArmor_fNewBatteryCapacity_uValue_str;
     SetGraphVariable(QfHUD_RadioDial(), current / capacity);
     float level = available / capacity;
@@ -790,7 +790,7 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
             spot->SetAppCulled(!on);
     }
 
-    PlayerCharacter* inventoryOwner = pPlayer_2;
+    PlayerCharacter* inventoryOwner = pPlayer;
     uint32_t fusionCoreCount = inventoryOwner->GetInventoryObjectCount(PowerArmor::GetDefaultBatteryObject());
     if (fusionCoreCount == 0)
     {
@@ -1002,7 +1002,7 @@ extern unsigned char atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRe
 
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;     // screen width
 extern unsigned int BSGraphics_gState_uiBackBufferHeight;     // screen height
-extern PlayerCharacter* pPlayer_2; // the player
+extern PlayerCharacter* pPlayer; // the player
 
 extern float fUIPowerArmorGeometry_TranslateX_uValue_str;            // wide dash dial offset
 extern float fUIPowerArmorGeometry_TranslateY_uValue_str;
@@ -1079,7 +1079,7 @@ void PowerArmorGeometry::InitializePAHUDGeom()
     NiUpdateData data;
     ProcessForwardableRequest(pDashDials, &data);
 
-    pPADashLightSpot->SetAppCulled(pPlayer_2->IsPipboyLightOn());
+    pPADashLightSpot->SetAppCulled(pPlayer->IsPipboyLightOn());
     pPADashLightScope->SetAppCulled(true);
     pPADashLightAux->SetAppCulled(true);
 

@@ -13,8 +13,9 @@ void cleanupLoadedObjecthkClassMember()
 }
 
 // @f4 0x142ae31a0  Havok/common/base/classes/reflections/hkClassMemberReflection.cpp:126
-extern void* hkClassMemberFlagValuesEnum;
-extern void* hkClassMemberTypeEnum;
+class hkClassEnum;
+extern hkClassEnum* hkClassMemberFlagValuesEnum;
+extern hkClassEnum* hkClassMemberTypeEnum;
 extern void* hkClassMember_Members_3_m_enum;
 extern void* hkClassMember_Members_4_m_enum;
 extern void* hkClassMember_Members_6_m_enum;

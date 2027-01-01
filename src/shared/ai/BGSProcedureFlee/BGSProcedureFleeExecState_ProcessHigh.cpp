@@ -633,7 +633,7 @@ extern float fAIDistanceRadiusMinLocation_uValue_str;
 extern float fFleeDistanceInterior_uValue_str;
 extern float fFleeDistanceExterior_uValue_str;
 extern float real_3e800000;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern BSFixedString IMovementQueryPathFollowing_TypeString;
 
 
@@ -762,7 +762,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
             if (bUseDynamicGoalLocation)
             {
                 RefSmartPointer spfleeDest(QRefFleeTo());
-                if (spfleeDest == pPlayer_2)
+                if (spfleeDest == pPlayer)
                     hRefFleeTo = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(0);
                 else if (!spfleeDest)
                 {
@@ -784,7 +784,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
         RefSmartPointer spfleeDest(QRefFleeTo());
         if (spteleportDoor)
             BuildPath(arContext, abRideHorse);
-        else if (spfleeDest == pPlayer_2)
+        else if (spfleeDest == pPlayer)
             hRefFleeTo = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(0);
         else if (!spfleeDest || spRequest || rActor.GetDistanceSqFromReference(spfleeDest, false, false, true) <= fFleeDestinationRadius * fFleeDestinationRadius)
         {

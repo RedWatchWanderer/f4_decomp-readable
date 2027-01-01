@@ -786,7 +786,7 @@ extern ActorValueInfo* pModLimbConditionActorValuesA[6];
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern uint64_t PowerArmor_EventHandlerInstance;
 extern uint64_t PowerArmor_EventHandlerInstance_at_8;
 extern uint64_t PowerArmor_EventHandlerInstance_at_10;
@@ -968,7 +968,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             if (pCamNode) {
                 cameraTransform = pCamNode->m_kLocal;
                 static BSFixedString camTarget("CamTarget");
-                NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer_2->Get3D_460(), camTarget, true, true);
+                NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer->Get3D_460(), camTarget, true, true);
                 if (pTarget) {
                     cameraTargetTransform = pTarget->m_kLocal;
                 }
@@ -998,8 +998,8 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
                 spref->ReenableInputForPlayer();
             }
 
-            if (pPlayer_2->GetLastUsedPowerArmor() == apArmorFurniture->GetHandle()) {
-                pPlayer_2->RemoveLastUsedPowerArmor();
+            if (pPlayer->GetLastUsedPowerArmor() == apArmorFurniture->GetHandle()) {
+                pPlayer->RemoveLastUsedPowerArmor();
             }
 
             arWearer.spExtraList->SetPowerArmorState(2);
@@ -1009,7 +1009,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
                 if (pcameraNode) {
                     pcameraNode->m_kLocal = cameraTransform;
                     static BSFixedString camTarget("CamTarget");
-                    NiAVObject* ptargetBone = BSUtilities::GetObjectByName(pPlayer_2->Get3D_460(), camTarget, true, true);
+                    NiAVObject* ptargetBone = BSUtilities::GetObjectByName(pPlayer->Get3D_460(), camTarget, true, true);
                     if (ptargetBone) {
                         ptargetBone->m_kLocal = cameraTargetTransform;
                     }
@@ -1033,8 +1033,8 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
     if (&arWearer == TESObjectREFR_pPlayerRefr) {
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->SetInputDeviceLightState(static_cast<INPUT_DEVICE_LIGHT_STATE>(DEVICE_LIGHT_STATE_POWER_ARMOR), true);
         ImageSpaceEffectModMenu_UsePowerArmorColor = true;
-        if (pPlayer_2->IsPipboyLightOn()) {
-            pPlayer_2->TogglePipboyLight();
+        if (pPlayer->IsPipboyLightOn()) {
+            pPlayer->TogglePipboyLight();
         }
     } else if (arWearer.pCombatController) {
         arWearer.pCombatController->UpdateCurrentCombatStyle();

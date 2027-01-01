@@ -383,7 +383,7 @@ struct PlayerPositionHolder
     NiPoint3 unknown700;
 };
 
-extern PlayerPositionHolder* pPlayer_2;   // pPlayer_2
+extern PlayerPositionHolder* pPlayer;   // pPlayer
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: SetSize, Clear, ConstructDefaultItems,
 // DestructItems and their parameters); a private stand-in until include/ has the element template
@@ -567,7 +567,7 @@ void Simulation::updateInstances(float dt)
 
     float maxDistSq = killRadius * killRadius;   // Q14: the squared kill radius, kept for the bytes (the PDB lists no such local)
     int maxActiveParticles = static_cast<int>(static_cast<float>(maxParticles) * 0.9f);   // Q14: the active-particle ceiling for keeping instances, kept for the bytes (the PDB lists no such local)
-    NiPoint3 playerPos = pPlayer_2->unknown700;   // Q14: the player position copied out before the loop, kept for the bytes (the PDB lists no such local)
+    NiPoint3 playerPos = pPlayer->unknown700;   // Q14: the player position copied out before the loop, kept for the bytes (the PDB lists no such local)
     unsigned int compactIdx = 0;
     unsigned int keptNext = 0;
 

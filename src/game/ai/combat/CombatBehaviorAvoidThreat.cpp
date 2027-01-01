@@ -5338,6 +5338,10 @@ struct CombatBehaviorThread {
 
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatNewThreatEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegateBase* request, CombatBehaviorThread* context, char* item);
@@ -5347,7 +5351,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegateBase* requ
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatNewThreatEvent(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegateBase delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatNewThreatEvent;
@@ -6576,6 +6580,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatNewThreatEvent {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -6606,7 +6614,7 @@ extern uint32_t CombatEventT_CombatNewThreatEvent_uiEventID;  // the event's id
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatNewThreatEvent(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -6658,6 +6666,10 @@ namespace ns_CombatBehaviorWaitForEvent_CombatNewThreatEvent_dtor {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -6694,7 +6706,7 @@ extern uint32_t CombatEventT_CombatNewThreatEvent_uiEventID;  // the event's id
 void CombatBehaviorWaitForEvent_CombatNewThreatEvent_dtor(HeldEventObject1* whole)
 {
     EventObjectHeldPart* part = whole->Part();
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* state = CombatBehaviorAccessors::GetThread();
     HeldEventObject1* object = static_cast<HeldEventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
     EventObjectHandle handle;
@@ -6738,6 +6750,10 @@ struct TrackedEvent
 };
 
 extern __declspec(thread) ThreadContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static ThreadContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern uint32_t CombatEventT_CombatNewThreatEvent_uiEventID;
 
 EventValue* CombatPtr_ctor_CombatBehaviorThread(EventValue* result, ThreadContext* context, const void* value);
@@ -6746,7 +6762,7 @@ void CombatEventSource_Unregister(EventTable* table, uint32_t eventID, const Eve
 void CombatBehaviorWaitForEventBase_dtor_CombatNewThreatEvent(TrackedEvent* event)
 {
     const uint8_t* tag = &event->eventTag;
-    ThreadContext* thread = CombatBehaviorController_pCurrentThread;
+    ThreadContext* thread = CombatBehaviorAccessors::GetThread();
     const void* value = tag ? tag - offsetof(TrackedEvent, eventTag) : 0;
 
     EventTable* table = thread->GetGroup()->GetTable();
@@ -9380,11 +9396,15 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 const CombatPtr& CombatPtr_ctor_CombatBehaviorThread(CombatPtr* listener, CombatBehaviorThread* thread, CombatBehaviorWaitForEvent<CombatNewThreatEvent>* behavior);
 
 inline NewThreatListener::~NewThreatListener()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* thread = CombatBehaviorAccessors::GetThread();
     CombatBehaviorWaitForEvent<CombatNewThreatEvent>* behavior = static_cast<CombatBehaviorWaitForEvent<CombatNewThreatEvent>*>(this);
     CombatEventSource* source = thread->events->pCombatController;
     CombatPtr listener;
@@ -10085,6 +10105,7 @@ public:
     void Fail();
 };
 struct CombatState {
+    void ClearAborted() { flags &= ~8u; }
     char behaviorData[0x148];
     unsigned state;
     unsigned previousState;
@@ -10098,7 +10119,7 @@ template<> void CombatBehaviorContext<CombatBehaviorContextAvoidThreat>::Abort()
     if (current->state == 2 && (static_cast<unsigned char>(current->flags >> 3) & 1) &&
         (!current->parent || current->parent->state != 2)) {
         current->state = 0;
-        current->flags &= ~8u;
+        current->ClearAborted();
     }
     Fail();
 }

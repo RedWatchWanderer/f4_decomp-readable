@@ -2256,9 +2256,10 @@ struct TypeInfo {
     uint8_t unk1a;
 };
 
-extern void* pDoorMarker;
-extern void* pTravelMarker;
-extern void* pSplineEndpointMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pDoorMarker;
+extern TESObjectSTAT* pTravelMarker;
+extern TESObjectSTAT* pSplineEndpointMarker;
 
 void TESObjectCELL_CellRefLockEnter(Object* obj);
 void TESObjectCELL_CellRefLockLeave(Object* obj);
@@ -3402,7 +3403,7 @@ struct BSTTuple {
 };
 struct BSPointerHandleSmartPointer { TESObjectREFR* m_pObject; };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSTTuple* block, BSPointerHandleSmartPointer* result);
 extern "C" Secondary* TESForm_GetFormByNumericID(uint32_t code);
@@ -3425,7 +3426,7 @@ int TESObjectCELL_Reference_lambda_929c5b2e_operator_call(void* unused, BSTTuple
     BSPointerHandleSmartPointer target = spref;
     if (target.m_pObject != 0)
     {
-        if (TES_IsCellLoaded(tes_2, valid, 0))
+        if (TES_IsCellLoaded(tes, valid, 0))
         {
             if (((void* (*)(TESObjectREFR*))target.m_pObject->vtable[140])(target.m_pObject) != 0)
             {

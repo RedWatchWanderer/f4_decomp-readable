@@ -708,7 +708,8 @@ void TESAudio_ClearAcousticSpace(BGSAcousticSpace* apSpace)
 namespace ns_TESAudio_QCurrentAcousticSpace {
 extern long SpaceLock;
 extern long SpaceLock_uiLockCount;
-extern void* pCurrentSpace;
+class BGSAcousticSpace;
+extern BGSAcousticSpace* pCurrentSpace;
 
 void BSSpinLock_Lock(long*, int);
 
@@ -1225,7 +1226,7 @@ extern "C" {
     extern BSSimpleList<uint32_t>* TESAudio_DuckingMgmt_ActiveDuckingTypes_pTable;        // bucket array
     extern uint32_t TESAudio_DuckingMgmt_ActiveDuckingTypes_uiSize;                       // bucket count
     extern BSSimpleList<uint32_t>* TESAudio_DuckingMgmt_ActiveDuckingTypes_pTerminator;        // chain terminator
-    extern PlayerCharacter* pPlayer_2;               // player character
+    extern PlayerCharacter* pPlayer;               // player character
 }
 
 namespace TESAudio {
@@ -1264,7 +1265,7 @@ void UpdateCategoryDucking() // src: PC_PDB_2019 0x140c8df00
 
     TESAudio_DuckingMgmt_DuckingLock.UnlockRead();
 
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     bool holo = false;
     if (player) {
         const BGSScene* pholotapeScene = player->QHoloTapeScene();
@@ -1646,7 +1647,8 @@ void TESAudio_StopPlayerHeartbeatSound()
 namespace ns_TESAudio_SaveGame {
 class BGSSaveGameBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
-extern void* pNoActivationSound;
+class BGSSoundDescriptorForm;
+extern BGSSoundDescriptorForm* pNoActivationSound;
 
 void TESAudio_ScriptedMusicState_SaveGame(void*, void*);
 void TESAudio_SnapshotSaveGame(void*);
@@ -4705,7 +4707,7 @@ extern bool TESAudio_lambda_b8ce1088_operator_call(Foo *, TESObjectREFR *);
 extern float TESAudio_lambda_804b1305_operator_call(Bar *, void *);
 
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern BSISoundCategory HighlightSpeech, NonHighlightSpeech;
 extern unsigned short TESAudio_VoiceCategoryMgmt_VoiceCategoryChangeFadeMS;
 
@@ -4787,7 +4789,7 @@ int lambda_26f296d4447897fe0edbd042418c4ea5::operator()(BSTSmartPointer_TESAudio
         } else if (arEntry->b19 && TESAudio_lambda_b8ce1088_operator_call(&foo, spspeaker)) {
           ++nE;
           voice = true;
-          if (pPlayer_2->IsFlagged()) {
+          if (pPlayer->IsFlagged()) {
             category = &HighlightSpeech;
             setCategory = true;
           } else {
@@ -5315,7 +5317,8 @@ struct Packet
 };
 
 extern char NonHighlightSpeech;
-extern void* NonDialogSubCategory_pNonDialogVoiceCategory;
+class BSISoundCategory;
+extern BSISoundCategory* NonDialogSubCategory_pNonDialogVoiceCategory;
 
 void BSSoundCategoryHandle_ctor(Packet* packet, const void* source);
 void BSSoundCategoryHandle_FadeTo(Packet* packet, bool flag, uint16_t a, uint16_t b);
@@ -9825,19 +9828,9 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 namespace ns_BSTScatterTableScrapAllocator_ctor_BGSScene {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_BGSScene(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSScene

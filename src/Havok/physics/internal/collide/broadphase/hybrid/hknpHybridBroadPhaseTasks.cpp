@@ -1116,7 +1116,7 @@ struct Elem {
 };
 
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkInplaceArray_hkTaskGraph_Dependency_56_hkContainerTempAllocator_dtor
 
 // @f4 0x14191c3f0

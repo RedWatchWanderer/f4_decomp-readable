@@ -145,7 +145,7 @@ namespace GameScript {
 void LogFormError(const TESForm* form, const char* message, BSScript::IVirtualMachine* vm, unsigned int stackId, BSScript::ErrorLogger::Severity severity);
 }
 
-extern TES* tes_2;
+extern TES* tes;
 
 static int CellCoord(float value)
 {
@@ -168,10 +168,10 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsi
         ppreloadint = apSelf->pParentCell;
     }
     if (ppreloadint && (ppreloadint->flags & 1)) {
-        tes_2->PreloadInterior(ppreloadint);
+        tes->PreloadInterior(ppreloadint);
         return;
     }
-    if (tes_2->pInteriorCell) {
+    if (tes->pInteriorCell) {
         TESWorldSpace* pworld = 0;
         int icellx = 0;
         int icelly = 0;
@@ -187,7 +187,7 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsi
             icelly = CellCoord(apSelf->location.y);
         }
         if (pworld) {
-            tes_2->PreloadWorld(pworld, icellx, icelly, false);
+            tes->PreloadWorld(pworld, icellx, icelly, false);
         } else {
             GameScript::LogFormError((const TESForm*)apSelf, "Could not find a valid worldspace to preload.", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }

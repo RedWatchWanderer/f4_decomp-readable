@@ -909,7 +909,8 @@ extern "C" bool Hazard_CheckInit3D(void* self);
 extern "C" void TaskQueueInterface_QueueUpdateHazardLight(void* queue, void* hazard, float delta);
 extern "C" void Hazard_Kill(void* self);
 extern "C" void Hazard_FindTargets(void* self);
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 union HazardFlags {
     uint32_t raw;
@@ -1729,7 +1730,8 @@ struct Hazard;
 void TESObjectLIGH_Update_NiPointer(void* handler, TimedTarget** target, Hazard* controller, float delta);
 void TaskQueueInterface_QueueDetachHazardLight(void* manager, Hazard* controller);
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // Owner object: only the handler pointer at +0xE0 is used here.
 struct ControllerOwner {
@@ -1896,8 +1898,10 @@ extern __m128 hkVector4fComparison_maskToComparison_8_Hazard;
 extern __m128 hkVector4fComparison_maskToComparison_16_Hazard;
 extern float fHazardDropMaxDistance_uValue_str;
 extern float fHk2BSScaleSC_Hazard;
-extern void* tes_2;
-extern void* TaskQueueInterface_pInstance;
+class TES;
+extern TES* tes;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void* TES_AttachModel(void*, Hazard*, Hazard*, int, bool, void*);
 void* TES_Pick(void*, void*);
@@ -1963,7 +1967,7 @@ void Hazard::HandleInitializeHazard3D()
         PickData pd;
         bhkPickData_ctor_NiPoint3(&pd, 0x60000, &from, &to);
         pd.CustomCollideLayers = 0x22802;
-        TES_Pick(tes_2, &pd);
+        TES_Pick(tes, &pd);
         if (bhkPickData_HasHit(&pd))
         {
             __m128 hit = *(const __m128*)((const uint8_t*)&pd + 0x60);
@@ -1986,7 +1990,7 @@ void Hazard::HandleInitializeHazard3D()
             ReleaseRef(pd.spCastWorld);
         }
     }
-    TES_AttachModel(tes_2, this, cell, 0, false, 0);
+    TES_AttachModel(tes, this, cell, 0, false, 0);
     TaskQueueInterface_QueueAttachHazardLight(TaskQueueInterface_pInstance, this);
     if (((uint8_t)(pSaveLoadGame->m360 >> 1) & 1) == 0)
     {
@@ -2112,7 +2116,7 @@ struct Hazard
 
 extern float fBSUnitsPerFoot_uValue_str;
 extern QueryManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern QuerySink hPlayer_2;
+extern QuerySink hPlayer;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t& handle, Reference** reference) throw();
 QueryFlags* BGSHazard_GetData(QueryTemplate* queryTemplate);
@@ -2159,7 +2163,7 @@ void Hazard::FindTargets()
     FindTargetsHighProcessVisitor visitor(this);
     if ((BGSHazard_GetData(pHazard)->flags & 1) == 0)
         ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, visitor);
-    FindTargetsHighProcessVisitor_operator_call(visitor, &hPlayer_2);
+    FindTargetsHighProcessVisitor_operator_call(visitor, &hPlayer);
 }
 }   // namespace ns_Hazard_FindTargets
 
@@ -2308,7 +2312,7 @@ public:
     void QueueInitializeHazard3D(Hazard* pHazard);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 namespace BSModelDB
@@ -2496,7 +2500,7 @@ bool Hazard::CheckInit3D()
             return false;
         Load3D(false);
     }
-    if (!pparentCell || !tes_2->IsCellLoaded(pparentCell, false))
+    if (!pparentCell || !tes->IsCellLoaded(pparentCell, false))
         return false;
 
     bool bInited = IsFlagSet(2);

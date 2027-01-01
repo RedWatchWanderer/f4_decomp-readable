@@ -773,7 +773,7 @@ class PlayerCharacter : public Actor
 };
 
 // pPlayer (src: PDB 1.10.155), the player character, a global the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 class TESCameraState;
 
@@ -844,7 +844,7 @@ bool PlayerCamera::GetCameraPosition(NiPoint3& arPosition, bool abAddPlayerPos)
         {
             Get1stPersonCameraPosition(arPosition);
             if (abAddPlayerPos)
-                arPosition += pPlayer_2->data.Location;
+                arPosition += pPlayer->data.Location;
             bfound = true;
         }
         else if (spCameraRoot)
@@ -1373,7 +1373,7 @@ class PlayerCharacter : public Actor {
 public:
   void Show1stPerson(bool abFirstPerson) throw();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 template <class T> class NiPointer {
 public:
@@ -1492,7 +1492,7 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
       if (spactor.m_pObject && spactor.m_pObject->actorState.interactingState != 2)
         PushState(CS_FIRSTPERSON);
     } else {
-      pPlayer_2->Show1stPerson(false);
+      pPlayer->Show1stPerson(false);
       pstate->bPathTo = TESFurniture_IsThirdOnly(*apFurnitureREFR);
       PushState(CS_FURNITURE);
     }
@@ -1542,7 +1542,7 @@ public:
   AIProcess *pCurrentProcess;
 };
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 template <class T> class NiPointer {
 public:
@@ -1688,11 +1688,11 @@ void PlayerCamera::StopFurnitureMode(bool abOnFurnitureEnter) {
     if (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
             hCameraTarget, spcameraTarget)) {
       NiPointer<Actor> playerMount;
-      if (spcameraTarget.ptr != pPlayer_2 &&
-          Actor_GetMount(pPlayer_2, playerMount) &&
+      if (spcameraTarget.ptr != pPlayer &&
+          Actor_GetMount(pPlayer, playerMount) &&
           spcameraTarget.ptr == playerMount.ptr) {
-        spcameraTarget.Set(pPlayer_2);
-        SetCameraTarget(pPlayer_2);
+        spcameraTarget.Set(pPlayer);
+        SetCameraTarget(pPlayer);
         SetCameraOverride(false);
       }
       if (spcameraTarget.ptr->pCurrentProcess) {
@@ -2140,7 +2140,7 @@ public:
     bool bAllowAutoVanityMode;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // The length of the camera transition into animated mode.
 extern unsigned int iAnimatedTransitionMillis_G_uValue_str;
 
@@ -2159,7 +2159,7 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
     if (spCurrentState && spCurrentState == CameraStatesA[3])
         return;
 
-    NiAVObject* pRoot = pPlayer_2->Get3D(false);
+    NiAVObject* pRoot = pPlayer->Get3D(false);
     NiAVObject* pBone = pRoot ? BSUtilities::GetObjectByName(pRoot, BSFixedString(arAnimatedBone), true, true) : 0;
     if (pBone)
     {

@@ -203,14 +203,14 @@ hkxAnimatedVector* hkxAnimatedVector_scalar_deleting_dtor(hkxAnimatedVector* apA
 // @f4 0x142aeabd0  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:61
 namespace ns_init_hkxAnimatedVectorClass {
 extern unsigned char hkxAnimatedVectorClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkxAnimatedVectorClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkxAnimatedVectorClass()
 {
-    hkClass_ctor(hkxAnimatedVectorClass, "hkxAnimatedVector", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkxAnimatedVectorClass_Members, 2, 0, 0, 0, 2);
+    hkClass_ctor(hkxAnimatedVectorClass, "hkxAnimatedVector", hkReferencedObjectClass, 40, 0, 0, 0, 0, hkxAnimatedVectorClass_Members, 2, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hkxAnimatedVectorClass
 

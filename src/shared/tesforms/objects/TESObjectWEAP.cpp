@@ -1325,11 +1325,11 @@ class TESBoundObject;
 // src: PC_PDB_2019 0x140349710
 void WeaponUtils_FillInstanceAnimationTimes(void* obj, void* data);
 struct Globals { uint8_t pad[0x10]; volatile uint32_t flags; };
-extern Globals* pPlayer_2;
+extern Globals* pPlayer;
 struct InstanceData { void PostApplyMods(const void* apObj); };
 void InstanceData::PostApplyMods(const void* apObj)
 {
-    auto f = pPlayer_2->flags;
+    auto f = pPlayer->flags;
     if ((((unsigned char)(f >> 3)) & 1) && apObj)
         WeaponUtils_FillInstanceAnimationTimes((void*)apObj, this);
 }

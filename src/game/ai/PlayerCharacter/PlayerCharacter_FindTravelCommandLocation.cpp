@@ -378,7 +378,7 @@ public:
 
   ObjectRefHandle FindTravelCommandLocation();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 static __forceinline void HavokToWorld(NiPoint3 &arOut, const hkVector4f &arVector) {
   float fX = arVector.getComponent(0).getReal();
@@ -409,7 +409,7 @@ static inline void GetWorldDirection(const NiCamera &camera, NiPoint3 &dir) {
 // src: PC_PDB_2019 0x140eb6810
 ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
   BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(hCommandWaitMarker);
-  Actor *pActor = ResolveActor(pPlayer_2->hActorDoingPlayerCommand);
+  Actor *pActor = ResolveActor(pPlayer->hActorDoingPlayerCommand);
   if (pActor) {
     NiPoint3 origin(NiPoint3_ZERO);
     NiPoint3 dir;
@@ -426,9 +426,9 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
       }
     }
 
-    bhkPickData pickData(CFilter((pPlayer_2->Actor_GetCollisionFilter().GetGroup() << 16) | 0x29), origin, dir,
+    bhkPickData pickData(CFilter((pPlayer->Actor_GetCollisionFilter().GetGroup() << 16) | 0x29), origin, dir,
                          5000.0f);
-    TESObjectCELL *pParent = pPlayer_2->pParentCell;
+    TESObjectCELL *pParent = pPlayer->pParentCell;
     NiAVObject *pobjHit = pParent->Pick(pickData);
     if (pobjHit) {
       NiPoint3 targetLocation(NiPoint3_ZERO);

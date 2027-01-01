@@ -229,7 +229,7 @@ public:
     bool bShowAdd, bShowDrop;
   };
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 namespace TESObjectREFR_Events {
 void SendOnPlayerModArmorWeapon(TESBoundObject *, BGSMod::Attachment::Mod *);
@@ -486,10 +486,10 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
   const BGSInventoryItem *inventoryItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
   char quickkey = inventoryItem->GetQuickkeyIndex(entry.usStackIndexA.data()[0]);
   TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(entry.hInvHandle);
-  bool bequipped = TESObjectREFR_IsObjectStackEquipped(pPlayer_2, object, entry.usStackIndexA.data()[0]);
+  bool bequipped = TESObjectREFR_IsObjectStackEquipped(pPlayer, object, entry.usStackIndexA.data()[0]);
   if (bequipped) {
     BGSObjectInstance instance(object, 0);
-    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, 1, 0, 0xffffffff, false, false,
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(reinterpret_cast<Actor *>(pPlayer), instance, 1, 0, 0xffffffff, false, false,
                                  true, false, 0);
   }
   BGSInventoryItem::CheckStackIDFunctor comparefunc(entry.usStackIndexA.data()[0]);
@@ -533,7 +533,7 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
                                   static_cast<int8_t>(looseMod ? looseModRank.GetInt() : rank.GetInt()), quickkey);
     if (entry.GetIsFavorite())
       entry.SetQuickkeyIndex(-2);
-    TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(pPlayer_2, object, comparefunc,
+    TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(pPlayer, object, comparefunc,
                   reinterpret_cast<BGSInventoryItem::StackDataWriteFunctor &>(writefunc),
                   &BGSInventoryList::StandardObjectCompareCallbackFn, false);
     if (aOwnerIsWorkbench) {
@@ -560,7 +560,7 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
 
   if (bequipped) {
     BGSObjectInstance instance(object, 0);
-    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, entry.usStackIndexA.data()[0], 1, 0,
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(reinterpret_cast<Actor *>(pPlayer), instance, entry.usStackIndexA.data()[0], 1, 0,
                                false, false, true, false, false);
   }
   bQueueItemHighlight = true;

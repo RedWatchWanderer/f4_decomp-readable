@@ -1107,7 +1107,8 @@ void Scaleform_HashSetBase_dtor_GlyphParamHash(Scaleform_HashSetBase* owner)
 
 // @f4 0x142432460  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_VectorGlyphShape {
-extern "C" unsigned __int64 Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Value held by a hash-set entry; the ref-counted object begins 0x10 bytes in.
 struct MeshProvider_RCImpl {
@@ -1209,7 +1210,8 @@ void Scaleform_ListAllocBase_dtor_GlyphNode(ListAllocBase* self)
 namespace ns_Scaleform_ListAllocBase_dtor_GlyphSlot {
 struct Scaleform_ListAllocBase { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
 
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_ListAllocBase_dtor_GlyphSlot(Scaleform_ListAllocBase* self)
 {
@@ -1276,7 +1278,8 @@ namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor {
 struct PageType { char pad00[0x1fc0]; PageType* pNext; };   // the members used here
 struct Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75 { PageType* FirstPage; };   // the members used here
 
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor(Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75* self)
 {
@@ -1299,7 +1302,8 @@ extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor
 namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor {
 struct Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75 { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
 
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor(Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75* self)
 {
@@ -1653,7 +1657,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern LocalHandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Fence_Release(void* object);
 
@@ -2553,7 +2558,8 @@ extern "C" void* Scaleform_Render_FontCacheHandleManager_vftable;
 extern "C" void Scaleform_Render_FontCacheHandleManager_DestroyAllFonts(void* self);
 extern "C" void Scaleform_Lock_dtor(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct FontCacheHandleManager {
     void* vtable;
@@ -3062,7 +3068,8 @@ public:
 };
 
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_Clear_VectorGlyphShape(Table** self)
 {
@@ -9039,7 +9046,8 @@ namespace ns_Scaleform_ListAllocBase_freeMem_GlyphNode {
 struct PageType { char pad00[0x1fc0]; PageType* pNext; };   // the members used here
 struct Scaleform_ListAllocBase { PageType* FirstPage; };   // the members used here
 
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(Scaleform_ListAllocBase* self)
 {
@@ -9062,7 +9070,8 @@ extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(Scaleform_ListAllocBas
 namespace ns_Scaleform_ListAllocBase_freeMem_GlyphSlot {
 struct Scaleform_ListAllocBase { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
 
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_ListAllocBase_freeMem_GlyphSlot(Scaleform_ListAllocBase* self)
 {

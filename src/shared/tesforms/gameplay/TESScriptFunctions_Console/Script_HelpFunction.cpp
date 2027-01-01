@@ -71,7 +71,7 @@ public:
 
 
 extern SCRIPT_FUNCTION scriptConsole[];
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -303,7 +303,7 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
         }
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----SCRIPT FUNCTIONS--------------------");
         for (unsigned i = 0; i < 0x332; ++i) {
-            const SCRIPT_FUNCTION* func = &scriptFunctions_2[i];
+            const SCRIPT_FUNCTION* func = &scriptFunctions[i];
             if (!helpSearchString[0] || BSstristr(func->pHelpString, helpSearchString) ||
                 BSstristr(func->pFunctionName, helpSearchString) || BSstristr(func->pShortName, helpSearchString)) {
                 const char* help = func->pHelpString;

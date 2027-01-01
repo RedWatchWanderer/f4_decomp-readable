@@ -78,7 +78,7 @@ extern void AIProcess_SetGreetingTimer(AIProcess* self, float greetingTimer);
 extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *self, class Actor * apActor, int aeType, int aeSubtype, class TESObjectREFR * apTarget, class BGSDialogueBranch * apBranch, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
 
 extern void AIProcess_SetTarget(AIProcess* self, Actor* apActor, BSPointerHandle_TESObjectREFR ahRef);
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -96,32 +96,32 @@ public:
 bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, TESBoundObject*, int)
 {
     bool activated = false;
-    if (apItemActivated && !(AIProcess_GetGreetingTimer(pPlayer_2->GetCurrentProcess()) > 0.0f)) {
+    if (apItemActivated && !(AIProcess_GetGreetingTimer(pPlayer->GetCurrentProcess()) > 0.0f)) {
         apItemActivated->ops->StopCurrentDialogue(apItemActivated, false);
         unsigned handle = BSUntypedPointerHandle_21_5_hNull;
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spactor);
         int subtype = 0x58;
-        TESTopicInfo* pgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, apItemActivated, 0, 0, 0);
+        TESTopicInfo* pgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer, apItemActivated, 0, 0, 0);
         if (pgreetinfo) {
             subtype = 0x76;
-            TESTopicInfo* pnpcgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, apItemActivated, pPlayer_2, 0, 0, 0);
+            TESTopicInfo* pnpcgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, apItemActivated, pPlayer, 0, 0, 0);
             if (pnpcgreetinfo && pnpcgreetinfo->pParentTopic->pOwnerQuest->data_ucPriority > pgreetinfo->pParentTopic->pOwnerQuest->data_ucPriority)
                 subtype = 0x58;
         }
-        AIProcess* process = pPlayer_2->GetCurrentProcess();
-        PlayerCharacter* player = pPlayer_2;
+        AIProcess* process = pPlayer->GetCurrentProcess();
+        PlayerCharacter* player = pPlayer;
         AIProcess_SetTarget(process, player, apItemActivated->GetHandle());
-        AIProcess_SetGreetingTimer(pPlayer_2->GetCurrentProcess(), 2.0f);
+        AIProcess_SetGreetingTimer(pPlayer->GetCurrentProcess(), 2.0f);
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->b3rdPersonCameraReady = true;
-        if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !AIProcess_ProcessGreet_DIALOGUE_TYPE(pPlayer_2->GetCurrentProcess(), pPlayer_2, DT_MISCELLANEOUS, subtype, apItemActivated, 0, false, false, false, false)) {
+        if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !AIProcess_ProcessGreet_DIALOGUE_TYPE(pPlayer->GetCurrentProcess(), pPlayer, DT_MISCELLANEOUS, subtype, apItemActivated, 0, false, false, false, false)) {
             apItemActivated->ops->SetDialogueWithPlayer(apItemActivated, true, false, 0);
             activated = true;
         } else {
-            PlayerCharacter* speaker = pPlayer_2;
+            PlayerCharacter* speaker = pPlayer;
             speaker->hDialogueItemTarget = apItemActivated->GetHandle();
             apItemActivated->ops->StopCurrentDialogue(apItemActivated, false);
-            pPlayer_2->dialogueFlags |= 0x40;
+            pPlayer->dialogueFlags |= 0x40;
         }
     }
     return activated;

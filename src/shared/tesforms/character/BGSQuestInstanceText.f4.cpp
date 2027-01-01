@@ -578,7 +578,7 @@ public:
 };
 
 extern BSFixedString PlayerLabel;   // "Player"
-extern Actor* pPlayer_2;          // the player
+extern Actor* pPlayer;          // the player
 
 namespace BSContainer
 {
@@ -660,7 +660,7 @@ struct InstanceDataParserFunc
     {
         if (arName.pData == PlayerLabel.pData)
         {
-            arpNPC = pPlayer_2->GetNPC();
+            arpNPC = pPlayer->GetNPC();
         }
         else if (pTextData)
         {

@@ -504,7 +504,7 @@ struct GameMainState {
 
 extern "C" {
     extern GameMainState* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-    extern PlayerCharacter* pPlayer_2;
+    extern PlayerCharacter* pPlayer;
     bool BGSScene_QPlayerDialogueScene(const BGSScene* apScene);
 }
 
@@ -605,7 +605,7 @@ void BGSScene::StartOrEndScene() {
         }
 
         if (HasPlayerDialogueFlag()) {
-            pPlayer_2->kPlayerState.ucDialogueFlags |= 0x80;
+            pPlayer->kPlayerState.ucDialogueFlags |= 0x80;
         }
         return;
     }
@@ -646,11 +646,11 @@ void BGSScene::StartOrEndScene() {
         return;
     }
 
-    if (this == pPlayer_2->QHoloTapeScene()) {
+    if (this == pPlayer->QHoloTapeScene()) {
         return;
     }
 
-    if (pPlayer_2->GetCurrentScene() && pPlayer_2->GetCurrentScene() != this) {
+    if (pPlayer->GetCurrentScene() && pPlayer->GetCurrentScene() != this) {
         return;
     }
 
@@ -1310,7 +1310,7 @@ public:
   bool bLeaveMenuOpen;
   void SpeakerShutMenu(TESObjectREFR *, BGSScene *, bool);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern bool bRandomscenerunning;
@@ -1341,14 +1341,14 @@ void BGSScene::SetSceneActive(bool abFlag) {
         return;
     } else if (wait && !m_uFlags.GetBit(3))
       return;
-    if (this == pPlayer_2->QHoloTapeScene()) {
-      pPlayer_2->EnableRadio(true);
-      pPlayer_2->PlayHoloTapeSound(false);
+    if (this == pPlayer->QHoloTapeScene()) {
+      pPlayer->EnableRadio(true);
+      pPlayer->PlayHoloTapeSound(false);
     }
     if (bRandomscenerunning && m_uFlags.GetBit(5))
       bRandomscenerunning = false;
     if (testSceneBit(12))
-      pPlayer_2->playerFlags &= ~0x80;
+      pPlayer->playerFlags &= ~0x80;
     StopAllActions();
     for (unsigned i = 0; i < PhasesA.size; ++i)
       PhasesA[i]->Revert(0);
@@ -1373,10 +1373,10 @@ void BGSScene::SetSceneActive(bool abFlag) {
     if (testSceneBit(1))
       pParentQuest->SetEnabled(false);
     m_uFlags.SetBit(9, false);
-    PlayerCharacter *player = pPlayer_2;
+    PlayerCharacter *player = pPlayer;
     if ((player->GetCurrentScene() ? player->GetCurrentScene()
                                    : player->pAllowDialogueCameraScene) == this)
-      pPlayer_2->pAllowDialogueCameraScene = 0;
+      pPlayer->pAllowDialogueCameraScene = 0;
     m_uFlags.SetBit(Stopping, false);
   } else if (!bactive && abFlag) {
     AddChange(0x80000000);
@@ -2396,7 +2396,7 @@ public:
     uint64_t uiUnknownDF8;
     uint8_t ucUnknownE00;   // +0xE00 flag bits (meaning unknown)
 };
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 // src: PC_PDB_2019 0x14058e930
 void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -2464,7 +2464,7 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             RefManager::GetSmartPointer(BSPointerHandle<TESObjectREFR>(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker), spspeaker);
             if (spspeaker && spspeaker->UnknownVirtual2E0() == this)
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu = true;
-            pPlayer_2->ucUnknownE00 &= ~0x40;
+            pPlayer->ucUnknownE00 &= ~0x40;
         }
     }
 }
@@ -2626,7 +2626,7 @@ public:
 };
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;             // MenuTopicManager::pinstanceS
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 (BGSScene: its TESForm base is at 0)
 class BGSScene : public TESForm
@@ -2688,7 +2688,7 @@ void BGSScene::SetPlayerWalkAway(bool abFlag)
         BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pManager->GetSpeaker()));
         if (spref && spref->GetCurrentScene() == this)
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu = true;
-        pPlayer_2->GetStateFlagsE00() &= ~0x40;
+        pPlayer->GetStateFlagsE00() &= ~0x40;
     } else {
         // A scene the player may not walk away from never keeps the walk-away flag.
         m_uFlags &= ~0x200u;
@@ -3234,7 +3234,7 @@ class BGSBaseAlias { public: char aliasData[0x1c]; unsigned uiFlags;
 struct DialogueCameraState { char state[0x4c]; bool active; };
 extern DialogueCameraState* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern bool BGSScene_QPlayerDialogueScene(const BGSScene*);
 
 extern bool PlayerCamera_QCameraEquals(PlayerCamera const *self, unsigned int auiState);
@@ -3285,7 +3285,7 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
             Actor* pact = spref.m_pObject->formType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
             if (!pact || pact->AddingToOrRemovingFromScene.TryLock()) {
                 if (bAdd) {
-                    BGSScene* pplayerScene = pPlayer_2->Dispatch()->GetCurrentScene(pPlayer_2);
+                    BGSScene* pplayerScene = pPlayer->Dispatch()->GetCurrentScene(pPlayer);
                     if (pplayerScene && pplayerScene->dialogueScene() &&
                         (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) && !pScene->ignoresAction(spref.m_pObject))
                         BGSScene_EvaluateOutsideActorAction(pScene, spref.m_pObject, ACTOR_ACTION_PLAYER_DIALOGUE, false);
@@ -3763,7 +3763,8 @@ bool   BGSScene_GetSceneActorFlagValue(BGSScene* group, int index, int mode);
 BGSScene* PlayerCharacter_QHoloTapeScene(void* manager);
 int    Actor_GetProcessLevel(TESObjectREFR* actor);
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 static inline bool IsLocked(GroupMember* member)
 {
@@ -3861,8 +3862,8 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(BGSScene_CanActorsRunSceneFu
                         bool flag5 = parent ? BGSScene_QPlayerDialogueScene(parent) : (bool)((pactorscene->uiFlags >> 5) & 1);
                         if (flag5 && GroupFlag6(pactorscene, parent)) {
                             pactorscene->m_uFlags |= 0x400004;
-                        } else if (request->pScene != PlayerCharacter_QHoloTapeScene(pPlayer_2)
-                                   && pactorscene != PlayerCharacter_QHoloTapeScene(pPlayer_2)) {
+                        } else if (request->pScene != PlayerCharacter_QHoloTapeScene(pPlayer)
+                                   && pactorscene != PlayerCharacter_QHoloTapeScene(pPlayer)) {
                             pactorscene->m_uFlags |= 0x100000;
                         }
                         actor->SetCurrentScene(0);

@@ -530,7 +530,7 @@ extern void BSUIMessageData_SendUIMessage(BSFixedString const &arMenuName, int a
 extern void *QModeChangeSource();
 extern void BSTEventSource_VATSEvents_ModeChange_Notify(void *self, void *arEvent);
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern BGSPerk *VATSMysteriousStrangerPerk_pForm;
 extern BGSSoundCategorySnapshot *VATSMysteriousStrangerSoundCategorySnapshot_pForm;
@@ -559,7 +559,7 @@ void VATS::SetupSightedCommand(
     ObjectRefHandle ahTarget, const NiPointer<NiAVObject> &aspAimObj) {
   VATSCommand *command = aspSightCommand.pPtr;
   const ObjectRefHandle &target = ObjectRefHandle(ahTarget);
-  pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+  pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
   command->eAction = ActionPoints::ACTION_SIGHTED_ENTER;
   command->hTarget = target;
   unsigned char &executionFlags = command->executionFlags;
@@ -577,7 +577,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
     return;
   switch (aeMode) {
   case VATS_PLAYBACK: {
-    spVATSAttacker = pPlayer_2;
+    spVATSAttacker = pPlayer;
     iKillCount = 0;
     fVATSPlaybackTimer = fVATSCommandTimer = 0;
     fCastingAfterKillDelay = fVATSCastingAfterKillDelay_uValue_str;
@@ -596,13 +596,13 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
     TESObjectREFR_Events_RegisterForDeath(&deathSink);
     if (!bVATSCriticalDeathPlayback_uValue_str)
       TESObjectREFR_Events_RegisterForHit(&hitSink);
-    if (Actor_GetPerkRank(pPlayer_2, VATSMysteriousStrangerPerk_pForm) && CommandsA.size &&
+    if (Actor_GetPerkRank(pPlayer, VATSMysteriousStrangerPerk_pForm) && CommandsA.size &&
         ActionPoints_IsAttackAction(CommandsA[0]->eAction) && VATSStrangerChance_pForm) {
       const float chance = VATSStrangerChance_pForm->value;
       if (!(BSRandom_Float0To1() > chance) && spStranger) {
         bWantsStranger = true;
         TESObjectREFR_Enable(spStranger, true);
-        Actor *player = pPlayer_2;
+        Actor *player = pPlayer;
         Actor *stranger = spStranger;
         TESObjectCELL *cell = player->pParentCell;
         TESWorldSpace *world = TESObjectREFR_GetWorldSpace(player);
@@ -612,7 +612,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
         spStranger->GetMethods().StopCombat(spStranger);
       }
     }
-    if (CommandsA.size && Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT) && CommandsA[0]->eAction == 4 &&
+    if (CommandsA.size && Actor_GetCurrentAmmoCount(pPlayer, BGSEquipIndex_DEFAULT) && CommandsA[0]->eAction == 4 &&
         !(CommandsA[0]->flags & 1)) {
       NiPointer<NiAVObject> spaimAtObj;
       ObjectRefHandle target;
@@ -644,7 +644,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
     spLastProjectile = 0;
     PlayerControls_ForceReleaseHeldStateHandlers(BSTSingletonSDMBase_pinstanceS_PlayerControls);
     SendHUDMessage_PopHudMode(HUDMode_QVATSPlayback());
-    Actor_PerformAction_uint(pPlayer_2, 39, 0);
+    Actor_PerformAction_uint(pPlayer, 39, 0);
     TESObjectWEAP_UnregisterWeaponFiredEvent(this);
     Projectile_Manager_UnregisterForProjectileCreated(BSTSingletonSDMBase_pinstanceS_Projectile, &projectileBeginSink);
     TESObjectREFR_Events_UnregisterForDeath(&deathSink);
@@ -1052,7 +1052,7 @@ inline Actor* TESObjectREFR::AsActor() throw()
 }
 
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 extern bool Actor_IsOnMount(const Actor*) throw();
 extern bhkCharacterController* Actor_GetCharController(const Actor*) throw();
@@ -1150,7 +1150,7 @@ extern float PlayerControls_GetRightAttackHeldSeconds(PlayerControls*) throw();
 extern float CombatFormulas_CalcArrowPower(float, float) throw();
 inline float GetAttackPower(const BGSObjectInstanceT<TESObjectWEAP>& weapon) throw() {
     PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_PlayerControls;
-    float speed = CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, weapon, BGSEquipIndex_DEFAULT);
+    float speed = CombatFormulas_CalcWeaponAnimationSpeed(pPlayer, weapon, BGSEquipIndex_DEFAULT);
     return CombatFormulas_CalcArrowPower(PlayerControls_GetRightAttackHeldSeconds(controls), speed);
 }
 extern Actor* Actor_FindMeleeTarget(Actor*, const BGSObjectInstanceT<TESObjectWEAP>&) throw();
@@ -1159,22 +1159,22 @@ extern void VATS_InitializeCommand(VATSCommand&, BSPointerHandle<TESObjectREFR>,
 // src: PC_PDB_2019 0x140fe10d0
 void VATS::ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget)
 {
-    if (eMode || bVATSDisable.uValue.b || Actor_IsOnMount(pPlayer_2))
+    if (eMode || bVATSDisable.uValue.b || Actor_IsOnMount(pPlayer))
         return;
-    bhkCharacterController* controller = Actor_GetCharController(pPlayer_2);
+    bhkCharacterController* controller = Actor_GetCharController(pPlayer);
     if (!controller || !controller->HasFlag(8) || spPredictionProjectile)
         return;
-    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     if ((!weapon.pObject || static_cast<unsigned int>(weapon.pObject->type + 1) <= 7) && !abForceVATS)
         return;
 
     Actor* target = 0;
     if (!abForceVATS) {
         NiPointer<Actor> sppickRef;
-        if (CombatManager_CountCombatants(BSTSingletonSDMBase_pinstanceS_CombatManager, pPlayer_2) <= 1 || bVATSMultipleCombatants.uValue.b) {
+        if (CombatManager_CountCombatants(BSTSingletonSDMBase_pinstanceS_CombatManager, pPlayer) <= 1 || bVATSMultipleCombatants.uValue.b) {
             if (weapon.pObject && weapon.pObject->type >= 7 && weapon.pObject->type <= 9) {
                 bool viewPick = false;
-                PlayerCharacter_GetAutoAimActor(pPlayer_2, sppickRef);
+                PlayerCharacter_GetAutoAimActor(pPlayer, sppickRef);
                 if (!sppickRef) {
                     BSPointerHandle<TESObjectREFR> hviewPickRef = BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef();
                     if (hviewPickRef) {
@@ -1186,23 +1186,23 @@ void VATS::ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget)
                         spviewPickRef->DecRef();
                     }
                     if (!sppickRef) {
-                        TESAmmo* pcurrentAmmo = Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+                        TESAmmo* pcurrentAmmo = Actor_GetCurrentAmmo(pPlayer, BGSEquipIndex_DEFAULT);
                         BGSProjectile* pprojectileBase = TESObjectWEAP_GetProjectile(weapon.pObject, pcurrentAmmo, weapon.spInstanceData);
                         float fprojectileRange = pprojectileBase ? Clamp(pprojectileBase->Data_fRange, 0.0f, 10000.0f) : 0.0f;
-                        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, fprojectileRange, true);
-                        PlayerCharacter_GetAutoAimActor(pPlayer_2, sppickRef);
-                        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, false);
+                        PlayerCharacter_UpdateAutoAimActor(pPlayer, fprojectileRange, true);
+                        PlayerCharacter_GetAutoAimActor(pPlayer, sppickRef);
+                        PlayerCharacter_UpdateAutoAimActor(pPlayer, 0.0f, false);
                     }
                 }
                 if (sppickRef && !sppickRef->IsDead(false) &&
                     (!TESObjectWEAP_IsVariablePowerWeapon(weapon.pObject, weapon.spInstanceData) ||
                      GetAttackPower(weapon) >= 0.8f) &&
                     ((!Actor_IsDeferredKill(sppickRef) && CalculateProbableKillShot(sppickRef->AsActor())) || bVATSAllowNoKill.uValue.b) &&
-                    (DoVATSRangedKillCamera(pPlayer_2, sppickRef, weapon.pObject) || !bVATSRangedSelective.uValue.b) &&
+                    (DoVATSRangedKillCamera(pPlayer, sppickRef, weapon.pObject) || !bVATSRangedSelective.uValue.b) &&
                     (viewPick || PredictHit(sppickRef.ptr) || bVATSIgnoreProjectileTest.uValue.b))
                     target = sppickRef->AsActor();
             } else {
-                Actor* meleeTarget = Actor_FindMeleeTarget(pPlayer_2, weapon);
+                Actor* meleeTarget = Actor_FindMeleeTarget(pPlayer, weapon);
                 if (meleeTarget && CalculateProbableKillShot(meleeTarget))
                     target = meleeTarget;
             }
@@ -1360,7 +1360,7 @@ extern RefHandle& TESObjectREFR_GetHandle(TESObjectREFR* self, RefHandle& result
 extern BGSObjectInstanceT<TESObjectWEAP>& Actor_GetCurrentWeapon(const Actor* self, BGSObjectInstanceT<TESObjectWEAP>& result, BGSEquipIndex aEquipIndex);
 
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 extern bool Actor_IsOnMount(const Actor*);
 extern bhkCharacterController* Actor_GetCharController(const Actor*);
@@ -1530,13 +1530,13 @@ public:
 // src: PC_PDB_2019 0x140fe15b0
 void VATS::ProcessSpell(ActorMagicCaster& arCaster)
 {
-    if (eMode != ::VATS::VATS_MODE_NONE || bVATSDisable.uValue.b || Actor_IsOnMount(pPlayer_2))
+    if (eMode != ::VATS::VATS_MODE_NONE || bVATSDisable.uValue.b || Actor_IsOnMount(pPlayer))
         return;
-    bhkCharacterController* pController = Actor_GetCharController(pPlayer_2);
+    bhkCharacterController* pController = Actor_GetCharController(pPlayer);
     if (!pController || !pController->HasFlag(8) || spPredictionProjectile || !arCaster.pCurrentSpell)
         return;
 
-    bool bDualCast = Actor_GetIsDualCasting(pPlayer_2);
+    bool bDualCast = Actor_GetIsDualCasting(pPlayer);
     MagicItem* pSpell = arCaster.pCurrentSpell;
     NiPointer<Actor> sppickRef;
     int eType = 0;
@@ -1544,7 +1544,7 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
         eType = 1;
     else if (pSpell->GetCastingType() == 2 && pSpell->GetDelivery() == 2)
         eType = 2;
-    PlayerCharacter_GetAutoAimActor(pPlayer_2, sppickRef);
+    PlayerCharacter_GetAutoAimActor(pPlayer, sppickRef);
 
     Actor* pTarget;
     if (eType == 1) {
@@ -1553,20 +1553,20 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
                 pTarget = sppickRef;
             } else {
                 IdentifyNearestCombatantFunctor functor;
-                CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pPlayer_2);
+                CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pPlayer);
                 pTarget = functor.spNearest;
             }
         } else if (sppickRef) {
             WouldKillAllCombatantsAlreadyHaveTargetFunctor functor(pSpell, bDualCast);
-            CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pPlayer_2);
+            CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pPlayer);
             pTarget = functor.bWouldKillAll ? sppickRef : nullptr;
         } else {
             WouldKillAllCombatantsIdentifyNearestTargetFunctor functor(pSpell, bDualCast);
-            CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pPlayer_2);
+            CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pPlayer);
             pTarget = functor.bWouldKillAll ? functor.spNearest.m_pObject : 0;
         }
     } else {
-        if (CombatManager_CountCombatants(BSTSingletonSDMBase_pinstanceS_CombatManager, pPlayer_2) > 1 && !bVATSMultipleCombatants.uValue.b)
+        if (CombatManager_CountCombatants(BSTSingletonSDMBase_pinstanceS_CombatManager, pPlayer) > 1 && !bVATSMultipleCombatants.uValue.b)
             return;
         float fRange;
         EffectSetting* pEffect = MagicItem_GetAVEffect(pSpell);
@@ -1589,9 +1589,9 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
                 bViewPick = sppickRef != 0;
             }
             if (!sppickRef) {
-                PlayerCharacter_UpdateAutoAimActor(pPlayer_2, fRange, false);
-                PlayerCharacter_GetAutoAimActor(pPlayer_2, sppickRef);
-                PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, false);
+                PlayerCharacter_UpdateAutoAimActor(pPlayer, fRange, false);
+                PlayerCharacter_GetAutoAimActor(pPlayer, sppickRef);
+                PlayerCharacter_UpdateAutoAimActor(pPlayer, 0.0f, false);
             }
         }
         float fdelay = 0.0f;
@@ -1600,17 +1600,17 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
             return;
         if (IsDead(sppickRef))
             return;
-        if ((Actor_IsDeferredKill(sppickRef) || !Actor_WouldSpellKill(sppickRef, pPlayer_2, pSpell, bDualCast, fdelay, fdamage, false) || fdelay > 0.0f)
+        if ((Actor_IsDeferredKill(sppickRef) || !Actor_WouldSpellKill(sppickRef, pPlayer, pSpell, bDualCast, fdelay, fdamage, false) || fdelay > 0.0f)
             && !bVATSAllowNoKill.uValue.b)
             return;
-        if (!DoVATSRangedKillCamera(pPlayer_2, sppickRef, 0) && bVATSRangedSelective.uValue.b)
+        if (!DoVATSRangedKillCamera(pPlayer, sppickRef, 0) && bVATSRangedSelective.uValue.b)
             return;
         if (eType == 2) {
             Actor* pActor = AsActor(sppickRef);
             if (!pActor)
                 sppickRef = 0;
             else if (fdamage > GetValue(pActor, *ActorValue::QInstance().pHEALTH) * 2.0f
-                || Distance(pPlayer_2->data.Location, sppickRef->data.Location) > fRange)
+                || Distance(pPlayer->data.Location, sppickRef->data.Location) > fRange)
                 sppickRef = 0;
         } else if (eType == 0 && !bViewPick) {
             Actor* target = sppickRef;
@@ -1628,7 +1628,7 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
         const RefHandle& hTarget = TESObjectREFR_GetHandle(pTarget, handle);
         {
             BGSObjectInstanceT<TESObjectWEAP> weapon;
-            Actor_GetCurrentWeapon(pPlayer_2, weapon, BGSEquipIndex_DEFAULT);
+            Actor_GetCurrentWeapon(pPlayer, weapon, BGSEquipIndex_DEFAULT);
         }
         spCommand->eAction = 3;
         spCommand->hTarget = hTarget;
@@ -1769,7 +1769,7 @@ public:
 // src: reasoned name (the camera path manager)
 extern BGSCameraPathManager* pCameraPathManager;
 // src: reasoned name (the player's reference, the source of the camera path)
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 
 
@@ -1808,7 +1808,7 @@ void VATS::DoVATSPlayback(VATSCommand& arCommand, bool abForce)
     // Q14: the looked-up pointer is copied into a holder that keeps it as a member and owns the release; a holder
     // derived from the pointer, or one owning pointer handed straight to the lookup, compiles to different code.
     BSScopedHandleRef<TESObjectREFR> sptarget(LookupRefByHandle(arCommand.hTarget));
-    if (abForce || pCameraPathManager->GetCameraPathToPlay(pPlayer_2, sptarget, fmaxtime)) {
+    if (abForce || pCameraPathManager->GetCameraPathToPlay(pPlayer, sptarget, fmaxtime)) {
         // Queue the command and start playback.
         CommandsA.push_back(&arCommand);
         SetMode(VATS_PLAYBACK);
@@ -1873,14 +1873,14 @@ public:
   unsigned actorState;
   bool HasState(unsigned bit) const { return ((actorState >> bit) & 1) != 0; }
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSTimer appTimer;
 extern bool VATS_GetCurrentAction(const VATS *, void *);
 extern void VATS_ClearCommandList(VATS *);
 extern void BSTimer_SetGlobalTimeMultiplier(BSTimer *, float, bool);
 extern void BSTArray_Remove_VATSCommand(void *, unsigned, unsigned);
 
-extern unsigned hPlayer_2;
+extern unsigned hPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void VATS_SetMode(VATS *, int);
 
@@ -1893,7 +1893,7 @@ void VATS::InitPlayerDeath() {
     if (CommandsA.size && CommandsA[0].ptr->eAction == 9) canQuit = false;
     if (canQuit) {
       CommandPtr spcurrCommand;
-      if (pPlayer_2->HasState(21) ||
+      if (pPlayer->HasState(21) ||
           (VATS_GetCurrentAction(this, &spcurrCommand) && spcurrCommand.ptr->bStranger)) {
         CommandPtr command;
         bool haveAction;
@@ -1922,7 +1922,7 @@ void VATS::InitPlayerDeath() {
   }
   CommandPtr deathCommand(new VATSCommand);
   deathCommand.ptr->eAction = 9;
-  deathCommand.ptr->hTarget = hPlayer_2;
+  deathCommand.ptr->hTarget = hPlayer;
   CommandsA.Append(deathCommand);
   VATS_SetMode(this, ::VATS::VATS_PLAYBACK);
   BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartPlayerDeathCamera();
@@ -1993,7 +1993,7 @@ public:
   unsigned actorState;
   bool HasState(unsigned bit) const { return ((actorState >> bit) & 1) != 0; }
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSTimer appTimer;
 extern bool VATS_GetCurrentAction(const VATS *, void *);
 extern void VATS_ClearCommandList(VATS *);
@@ -2011,7 +2011,7 @@ void VATS::QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback,
     canQuit = false;
   if (canQuit) {
     CommandPtr spcurrCommand;
-    if (abFinishCommandPlayback || pPlayer_2->HasState(21) ||
+    if (abFinishCommandPlayback || pPlayer->HasState(21) ||
         (VATS_GetCurrentAction(this, &spcurrCommand) &&
          (spcurrCommand.pPtr->playbackFlags & 1))) {
       CommandPtr command;
@@ -2609,11 +2609,11 @@ public:
 };
 
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 class PlayerCharacter : public Actor
 {
 public:
-    static PlayerCharacter* GetSingleton() { return pPlayer_2; }
+    static PlayerCharacter* GetSingleton() { return pPlayer; }
 };
 
 class UI;
@@ -2793,7 +2793,7 @@ extern SettingT<INISettingCollection> bVATSCriticalDeathPlayback;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;                  // UI::pinstanceS (unbound in the map)
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;        // the default equip index
 extern Actor* TESObjectREFR_pPlayerRefr;               // guess: the player actor
-extern PlayerCharacter* pPlayer_2;     // the player character singleton
+extern PlayerCharacter* pPlayer;     // the player character singleton
 
 class VATS : public BSTSingletonSDM<VATS, BSTSingletonSDMOpStaticBuffer>,
              public BSTEventSink<WeaponFiredEvent>,
@@ -2930,7 +2930,7 @@ public:
   unsigned char cFlags;
   bool IsPlayable() const { return ((cFlags >> 1) & 1) == 0; }
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 class ObjectRefHandle {
@@ -3030,7 +3030,7 @@ void VATS::PrepareCommandQueue(CommandPtr &aspCommand) {
   unsigned uicommandIndex = FindCommand(CommandsA, aspCommand);
   if (uicommandIndex == ~0u)
     return;
-  unsigned loaded = GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT);
+  unsigned loaded = GetCurrentAmmoCount(pPlayer, BGSEquipIndex_DEFAULT);
   if (!loaded) {
     SetupReloadCommand(spReloadCommand, aspCommand->hTarget,
                        aspCommand->spAimAtObj);
@@ -3042,10 +3042,10 @@ void VATS::PrepareCommandQueue(CommandPtr &aspCommand) {
     }
     aspCommand = spReloadCommand;
   } else {
-    TESAmmo *ammo = GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+    TESAmmo *ammo = GetCurrentAmmo(pPlayer, BGSEquipIndex_DEFAULT);
     unsigned available = ~0u;
     if (!ammo || ammo->IsPlayable())
-      available = GetInventoryAmmoTotal(*pPlayer_2, ammo);
+      available = GetInventoryAmmoTotal(*pPlayer, ammo);
     unsigned shots =
         ammo ? Minimum(available, unsigned(aspCommand->ucFireShots)) : 1;
     int originalShots = aspCommand->ucFireShots;
@@ -5319,7 +5319,7 @@ class PlayerCharacter : public Actor {
 // src: PC_PDB_2019 0x14034c870
 void* ResolveOverrideWithFallbacks(const void* form, const void* fallback, const void* instanceData);
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 namespace VATSUtils {
@@ -5333,11 +5333,11 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
     aspProjectile = 0;
 
     TESAmmo* pcurrentAmmo = 0;
-    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     if (weapon.pObject) {
         TESObjectWEAP* weaponForm = static_cast<TESObjectWEAP*>(weapon.pObject);
         if (weaponForm->WeaponData_eType >= 7 && weaponForm->WeaponData_eType <= 9) {
-            pcurrentAmmo = pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+            pcurrentAmmo = pPlayer->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
         }
     }
     if (weapon.pObject) {
@@ -5346,7 +5346,7 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
             BGSProjectile::BGSProjectileFlags eprojectileMotionType = static_cast<BGSProjectile::BGSProjectileFlags>(projectileBase->Data_iFlags & BGSProjectile::kTypeMask);
             if (eprojectileMotionType == BGSProjectile::kTypeArrow || eprojectileMotionType == BGSProjectile::kTypeBeam) {
                 ProjectileLaunchData data;
-                data.pShooter = pPlayer_2;
+                data.pShooter = pPlayer;
                 data.pProjectileBase = projectileBase;
                 data.bAutoAim = true;
                 data.FromWeapon = weapon;
@@ -5511,7 +5511,7 @@ public:
   NiPoint3 m_kWorld_m_Translate;
 };
 class Actor : public TESObjectREFR {};
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern unsigned BGSEquipIndex_DEFAULT;
 extern void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR *, float, NiPoint3 &);
 extern NiAVObject *Actor_GetFireNode(const Actor *, unsigned);
@@ -5526,7 +5526,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
                                   NiPointer<TESObjectREFR> &aspCollidedRef) {
   float ftimeUntilImpact = 0;
   if (arProjectile.GetProjectileBase()->IsBeamLike()) {
-    NiPoint3 ptfrom = pPlayer_2->location;
+    NiPoint3 ptfrom = pPlayer->location;
     if (!(ptfrom.z >= arProjectile.location.z))
       ptfrom.z = arProjectile.location.z;
     arProjectile.Move(ptfrom, arProjectile.location);
@@ -5554,7 +5554,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
     if (aspCollidedRef.pObject) {
       arProjectile.RemoveImpacts();
       if (arProjectile.GetProjectileBase()->IsBeamLike()) {
-        NiAVObject *pfireObject = Actor_GetFireNode(pPlayer_2, BGSEquipIndex_DEFAULT);
+        NiAVObject *pfireObject = Actor_GetFireNode(pPlayer, BGSEquipIndex_DEFAULT);
         if (pfireObject) {
           NiPoint3 testLocFrom3rdP = pfireObject->m_kWorld_m_Translate;
           NiPoint3 targetLoc = NiPoint3_ZERO;
@@ -5564,7 +5564,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
                              : 0;
           if (ptargetactor) {
             NiPoint3 location;
-            int elosLoc = Actor_RequestLOSLocation(pPlayer_2, ptargetactor, DETECTION_PRIORITY_NORMAL);
+            int elosLoc = Actor_RequestLOSLocation(pPlayer, ptargetactor, DETECTION_PRIORITY_NORMAL);
             targetLoc =
                 *(*reinterpret_cast<ActorMethods **>(ptargetactor))
                      ->GetLOSLocation(ptargetactor, &location, elosLoc);
@@ -5694,7 +5694,7 @@ public:
 };
 
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 namespace
 {
@@ -5721,7 +5721,7 @@ BSContainer::ForEachResult WouldKillAllCombatantsAlreadyHaveTargetFunctor::opera
         {
             float fdelay = 0.0f;
             float fdamage = 0.0f;
-            if (!spactor->WouldSpellKill(pPlayer_2, pSpell, bFlag, fdelay, fdamage, true))
+            if (!spactor->WouldSpellKill(pPlayer, pSpell, bFlag, fdelay, fdamage, true))
             {
                 bResult = false;
                 i = apGroup->MemberArray.size;

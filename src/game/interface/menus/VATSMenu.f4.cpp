@@ -418,7 +418,7 @@ public:
     unsigned int GetCurrentAmmoCount(BGSEquipIndex index) const;
 };
 // The player.  src: reasoned
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // The game's default objects.  src: PC_PDB_2019 (enum name)
 enum DEFAULT_OBJECT {
@@ -548,14 +548,14 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
             result = UIMR_IGNORE;
         } else {
             VATSMenuPrivate_PotentialTargets.Clear(true);
-            pPlayer_2->PerformAction(0x6f, 0);
-            BGSObjectInstanceT<TESObjectWEAP> playerWeap = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-            if (pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT) && pPlayer_2->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT) == 0
+            pPlayer->PerformAction(0x6f, 0);
+            BGSObjectInstanceT<TESObjectWEAP> playerWeap = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+            if (pPlayer->GetCurrentAmmo(BGSEquipIndex_DEFAULT) && pPlayer->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT) == 0
                 && playerWeap.object
                 && !(playerWeap.spInstanceData.pPtr
                         ? static_cast<bool>((static_cast<TESObjectWEAP::InstanceData*>(playerWeap.spInstanceData.pPtr)->flags >> 3) & 1)
                         : static_cast<bool>((playerWeap.object->flags >> 3) & 1))
-                && !TESAmmo::GetReloadsWithAmmoRef(pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT))) {
+                && !TESAmmo::GetReloadsWithAmmoRef(pPlayer->GetCurrentAmmo(BGSEquipIndex_DEFAULT))) {
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kDefaultObject_ActionReload, ActionInput::AP_TRY);
             }
         }
@@ -899,7 +899,7 @@ public:
   struct : BSTArrayHeapAllocator, BSTArrayBase {
   } HighActorHandleArray;
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -953,22 +953,22 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ACTION_POINTS), true);
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ENEMY_HEALTH), true);
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(CRIT), true);
-    pPlayer_2->flags &= ~1;
-    pPlayer_2->flags &= ~2;
+    pPlayer->flags &= ~1;
+    pPlayer->flags &= ~2;
     {
-      Actor *player = pPlayer_2;
+      Actor *player = pPlayer;
       float mult = fVATSTimeMultTargetSelect_uValue_str;
       ActorValueInfo &info =
           *BSTSingletonImplicit<ActorValue>::QInstance().pAP_RATE_MULT;
       player->values.SetBaseActorValue(info, mult * 100.0f);
     }
     BSTSingletonSDMBase_pinstanceS_PlayerControls->bAutoMove = false;
-    if (((pPlayer_2->state.weaponFlags >> 1) & 7) != 3)
-      pPlayer_2->Draw(true);
+    if (((pPlayer->state.weaponFlags >> 1) & 7) != 3)
+      pPlayer->Draw(true);
     break;
   case STATE_TARGET_SELECT: {
     BSTSingletonSDMBase_pinstanceS_PlayerControls->ForceReleaseHeldStateHandlers();
-    pPlayer_2->StopAttack(BGSEquipIndex_INVALID);
+    pPlayer->StopAttack(BGSEquipIndex_INVALID);
     ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     for (unsigned i = 0; i < lists->HighActorHandleArray.size; ++i) {
       BSPointerHandleSmartPointer<Actor> actor(
@@ -992,12 +992,12 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ACTION_POINTS), false);
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ENEMY_HEALTH), false);
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(CRIT), false);
-    pPlayer_2->flags |= 1;
-    pPlayer_2->flags |= 2;
-    pPlayer_2->state.methods->SetInIronSightsImpl(&pPlayer_2->state,
+    pPlayer->flags |= 1;
+    pPlayer->flags |= 2;
+    pPlayer->state.methods->SetInIronSightsImpl(&pPlayer->state,
                                                       false);
     {
-      Actor *player = pPlayer_2;
+      Actor *player = pPlayer;
       ActorValueInfo &info =
           *BSTSingletonImplicit<ActorValue>::QInstance().pAP_RATE_MULT;
       player->values.SetBaseActorValue(info, fActionPointRestoreMult);
@@ -1572,7 +1572,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned etMemContextS;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern const ActorValueInfo &Actor_GetActionCostActorValue(const Actor *);
 struct VATS {
   char state[0x2c8];
@@ -1610,9 +1610,9 @@ void VatsMenuObj::RefreshActionPointMeter() {
                     sizeof(HUDActionPointData), 0, false);
   HUDActionPointData *phudData = storage ? new (storage) HUDActionPointData : 0;
   HUDActionPointData *message = phudData;
-  Actor *player = pPlayer_2;
+  Actor *player = pPlayer;
   float ftotalActionPoints = player->values.GetPermanentActorValue(Actor_GetActionCostActorValue(player));
-  player = pPlayer_2;
+  player = pPlayer;
   float fremainingActionPoints = player->values.GetActorValue(Actor_GetActionCostActorValue(player));
   if (ftotalActionPoints > 0) {
     if (eStateIndex != ::VATSMenuPrivate::STATE_PLAYBACK) {
@@ -4563,7 +4563,7 @@ public:
     unsigned short group;
 };
 class PlayerCharacterFilter;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 struct BSTSmartPointerIntrusiveRefCount {
     template<class T>
@@ -4703,7 +4703,7 @@ void VATSMenu_lambda_4aff7326_operator_call(VATSTargetLambda* self, TESObjectREF
         else
             raycastTo = arTarget->data_Location;
         hknpRayCastQuery raycastInput(self->raycastFrom, raycastTo.ToHavok());
-        raycastInput.m_filterData.m_collisionFilterInfo = pPlayer_2->GetCollisionFilter().group << 16;
+        raycastInput.m_filterData.m_collisionFilterInfo = pPlayer->GetCollisionFilter().group << 16;
         bhkCollisionQueryRequest req(raycastInput, 1);
         req.flag = 0;
         req.CustomCollideLayers = 0x28026616;

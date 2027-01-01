@@ -180,7 +180,7 @@ public:
   bool DoGuidedRanging(BGSProcessContext &arContext) const;
 };
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern float fAIRangeWaypointVelocityFactor_uValue_str, appTimer_fDelta, fRangingSearchDistanceSC_uValue_str, fRangingRetainCurrentWaypointTimeoutSC_uValue_str,
     fRangingGoalRadiusSC_uValue_str;
 extern float real_3c23d70a;
@@ -218,7 +218,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
   if (pleader) {
     Actor *ractor = &arContext.rParams.rProcessingActor;
     if (BGSProcedureRangeExecState_ShouldIdle(&state) &&
-        (pleader != pPlayer_2 || !IsPlayerInDialogue())) {
+        (pleader != pPlayer || !IsPlayerInDialogue())) {
       guided = false;
     } else {
       NiPoint3 actorPos = ractor->data.Location;

@@ -212,11 +212,11 @@ struct RenderStateBlock {
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
-static inline RenderStateBlock& StateOf(RenderContext* current)
+static inline RenderStateBlock& GetRendererShadowState()
 {
     const size_t stateOffset = 0x1b70;
-    if (current)
-        return RenderField<RenderStateBlock>(current, stateOffset);
+    if (BSGraphics_pCurContext)
+        return RenderField<RenderStateBlock>(BSGraphics_pCurContext, stateOffset);
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
@@ -229,23 +229,23 @@ void BSShader_EndTechnique(BSFaceCustomizationShader* shader);
 void BSFaceCustomizationShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.ModeC8() != 0) {
             state.Dirty() |= 0x10;
             state.ModeC8() = 0;
         }
     }
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.BlendMode() != 3) {
             state.Dirty() |= 4;
             state.BlendMode() = 3;
         }
     }
-    StateOf(BSGraphics_pCurContext).ClearView(0);
-    StateOf(BSGraphics_pCurContext).ClearView(1);
-    StateOf(BSGraphics_pCurContext).ClearView(2);
-    StateOf(BSGraphics_pCurContext).ClearView(3);
+    GetRendererShadowState().ClearView(0);
+    GetRendererShadowState().ClearView(1);
+    GetRendererShadowState().ClearView(2);
+    GetRendererShadowState().ClearView(3);
     BSShader_EndTechnique(this);
 }
 }   // namespace ns_BSFaceCustomizationShader_RestoreTechnique

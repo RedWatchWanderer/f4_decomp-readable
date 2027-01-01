@@ -473,8 +473,9 @@ namespace InventoryInterface {
 }
 void BGSInventoryItemEvent_NotifyOfItemStackUpdated(ObjectRefHandle&, InventoryInterface::Handle);
 
-extern Obj TESObjectREFR_pPlayerRefr;  // pPlayerRefr@TESObjectREFR
-extern Obj BSTSingletonSDMBase_pinstanceS_TESWaterSystem, BSTSingletonSDMBase_pinstanceS_BGSDecalManager, pPlayer_2, BSTSingletonSDMBase_pinstanceS_ProcessLists, BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // pPlayerRefr@TESObjectREFR
+extern Obj BSTSingletonSDMBase_pinstanceS_TESWaterSystem, BSTSingletonSDMBase_pinstanceS_BGSDecalManager, pPlayer, BSTSingletonSDMBase_pinstanceS_ProcessLists, BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern U8 g_vectorfConstants_2_m128_f32_0[], BSLightingShaderProperty_ms_RTTI[], BSGrassShaderProperty_ms_RTTI[];
 extern U32 BSUntypedPointerHandle_21_5_hNull;
 
@@ -1277,7 +1278,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		}
 		break;
 	}
-	case 69: PlayerCharacter_DoShow1stPerson(pPlayer_2,arTask.pTaskDataA[1].bData); break;
+	case 69: PlayerCharacter_DoShow1stPerson(pPlayer,arTask.pTaskDataA[1].bData); break;
 	case 70: {
 		Obj actor = arTask.pTaskDataA[1].pData;
 		if (actor) {
@@ -1340,10 +1341,10 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 				if (!topic || field<U8>(topic,0x1a)!=0x4f)
 					topic = 0;
 			}
-			if (BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller,DT_MISCELLANEOUS,DST_MISC_GREETING,pPlayer_2,spactor,0,0,0) &&
+			if (BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller,DT_MISCELLANEOUS,DST_MISC_GREETING,pPlayer,spactor,0,0,0) &&
 					(!topic || field<U16>(field<Obj>(topic,0x20),0x32)==0x58)) {
-				Obj process = field<Obj>(pPlayer_2,0x300);
-				if (!AIProcess_ProcessGreet_DIALOGUE_TYPE(process,pPlayer_2,DT_MISCELLANEOUS,DST_MISC_GREETING,spactor,0,false,false,false,false))
+				Obj process = field<Obj>(pPlayer,0x300);
+				if (!AIProcess_ProcessGreet_DIALOGUE_TYPE(process,pPlayer,DT_MISCELLANEOUS,DST_MISC_GREETING,spactor,0,false,false,false,false))
 					Actor_StartGreetingPlayer(spactor,topic,false);
 			} else Actor_StartGreetingPlayer(spactor,0,false);
 		}
@@ -1354,8 +1355,8 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		ActorPtr sptarget(ActorHandle(arTask.pTaskDataA[2].uiData));
 		bool bpreferredTarget = arTask.pTaskDataA[3].bData;
 		if (spactor && sptarget) {
-			if (sptarget==TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
-				PlayerCharacter_InterruptSleep(pPlayer_2);
+			if (sptarget==TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting(pPlayer)) {
+				PlayerCharacter_InterruptSleep(pPlayer);
 				ProcessLists_RemoveActorFromTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists,spactor);
 			}
 			bool change = false;
@@ -1479,8 +1480,8 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 91:
-		if (pPlayer_2) {
-			Obj pplayerGeom = vcall<0x458, Obj>(pPlayer_2,arTask.pTaskDataA[1].bData);
+		if (pPlayer) {
+			Obj pplayerGeom = vcall<0x458, Obj>(pPlayer,arTask.pTaskDataA[1].bData);
 			if (pplayerGeom) vcall<0x168, void>(pplayerGeom,arTask.pTaskDataA[2].bData);
 		}
 		break;
@@ -1519,7 +1520,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		}
 		break;
 	}
-	case 100: PlayerCharacter_PassTime(pPlayer_2,100,arTask.pTaskDataA[1].bData); break;
+	case 100: PlayerCharacter_PassTime(pPlayer,100,arTask.pTaskDataA[1].bData); break;
 	case 101:
 		if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager,0x100) && PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,arTask.pTaskDataA[1].uiData,ActionInput::AP_TRY))
 			PipboyManager_OnPipboyOpenAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager);
@@ -1529,7 +1530,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,DO_ACTION_PIPBOY_CLOSE,ActionInput::AP_TRY)) PipboyManager_OnPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		else PipboyManager_OnPipboyCloseAnimFailed(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		break;
-	case 103: PlayerCharacter_TogglePipboyLight(pPlayer_2); break;
+	case 103: PlayerCharacter_TogglePipboyLight(pPlayer); break;
 	case 104: VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_VATS,arTask.pTaskDataA[1].fData,arTask.pTaskDataA[2].fData); break;
 	case 105: LooksMenu_ThrowPick(); break;
 	case 106: {

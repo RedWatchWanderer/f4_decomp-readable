@@ -1486,7 +1486,7 @@ struct CellExtraDataQuery {
 };
 
 extern bool BSTaskThread_sDoPauseSleep;
-extern ExteriorCellServices* tes_2;
+extern ExteriorCellServices* tes;
 extern CellLoadSettings* pSaveLoadGame;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern CellLoadState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -1542,7 +1542,7 @@ void TES::LoadCell(TESObjectCELL* cell)
         const ScopedMemoryContext memoryContext(cellMemoryContext);
 
         if (!(cell->cellFlags & TESObjectCELL::kInterior)) {
-            GridCellArray_ReleaseCell(tes_2->loadManager);
+            GridCellArray_ReleaseCell(tes->loadManager);
         }
 
         bool ballowChanges = false;
@@ -2082,7 +2082,7 @@ extern TESBoundObject* pXMarker;
 extern TESBoundObject* pXMarkerHeading;
 extern TESBoundObject* pMapMarker;
 extern TESBoundObject* pSplineEndpointMarker; // Workshop wire base.
-extern TES* tes_2;
+extern TES* tes;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern const NiPoint3 NiPoint3_ZERO; // Zero position.
 
@@ -2244,7 +2244,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             if (!pretref->IsLeveledCreature() && TESObjectREFR_HasContainer(pretref))
                 pretref->InitInventoryIfRequired(false);
         } else {
-            if (tes_2->IsCellLoaded(pnewparent, false)) {
+            if (tes->IsCellLoaded(pnewparent, false)) {
                 TESBoundObject* base = arData.pObject;
                 if (base == pBoundMarker || base == pPlaneMarker || base == pDoorMarker || base == pTravelMarker ||
                     base == pXMarker || base == pXMarkerHeading || base == pMapMarker)
@@ -3484,10 +3484,10 @@ extern void TESFullName_ClearSparseFullNames(); // full names: clear the sparse 
 extern GameVM *BSTSingletonSDMBase_pinstanceS_GameVM;
 extern bool TaskQueueInterface_bActive;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern TES *tes_2;
+extern TES *tes;
 extern MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-extern NiPointer<PlayerCharacter> pPlayer_2;
-extern ObjectRefHandle hPlayer_2; // the player's handle
+extern NiPointer<PlayerCharacter> pPlayer;
+extern ObjectRefHandle hPlayer; // the player's handle
 extern void *BGSEncounterZone_pNoZone;
 extern void *pDefaultWater;
 extern FormArray<NamedEntry *> *BGSDefaultObject_pAllObjectsA;
@@ -3539,10 +3539,10 @@ bool TESDataHandler::ClearData() {
   CleanUpBadForms();
   {
     MemoryContextScope tesScope(0x56);
-    tes_2->ClearAllCells(false, false);
-    tes_2->pWorldSpace = 0;
+    tes->ClearAllCells(false, false);
+    tes->pWorldSpace = 0;
     BSSimpleList<NiPointer<ImageSpaceModifierInstance> > &list =
-        tes_2->listActiveImageSpaceModifiers;
+        tes->listActiveImageSpaceModifiers;
     while (list.m_pkNext) {
       BSSimpleList<NiPointer<ImageSpaceModifierInstance> > *pnext =
           list.m_pkNext->m_pkNext;
@@ -3557,12 +3557,12 @@ bool TESDataHandler::ClearData() {
       list.m_pkNext = pnext;
     }
     list.m_item.Reset();
-    tes_2->ClearTransitionCells();
+    tes->ClearTransitionCells();
     if (BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData)
       BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData);
   }
   DeferredDeleter_DeleteAll();
-  pPlayer_2.m_pObject->RemovePlayerMapMarker();
+  pPlayer.m_pObject->RemovePlayerMapMarker();
   TESQuest_DestroyAliasTestCharacter();
   TESQuest_ClearConditionalAliasStateData();
   TESNPC_FreeDefaultNPC();
@@ -3602,8 +3602,8 @@ bool TESDataHandler::ClearData() {
     BSTSingletonSDMBase_pinstanceS_PlayerRegionState->~PlayerRegionState();
     BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
   }
-  BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ObjectRefHandle(hPlayer_2));
-  pPlayer_2.Reset();
+  BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ObjectRefHandle(hPlayer));
+  pPlayer.Reset();
   if (!appMain->bKeepCreatedObjects) {
     if (BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager) {
       BGSCreatedObjectManager_dtor(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager);
@@ -3621,8 +3621,8 @@ bool TESDataHandler::ClearData() {
     NavMeshObstacleManager_ClearAllObstacles(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager);
   BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance().ClearData();
   BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance().ClearData();
-  if (tes_2->GetNavMeshInfoMap())
-    tes_2->SetNavMeshInfoMap(0);
+  if (tes->GetNavMeshInfoMap())
+    tes->SetNavMeshInfoMap(0);
   if (appMain && appMain->bKeepIdleForms)
     TESIdleManager_DestroyRootIdleArrayForms(BSTSingletonSDMBase_pinstanceS_TESIdleManager);
   else

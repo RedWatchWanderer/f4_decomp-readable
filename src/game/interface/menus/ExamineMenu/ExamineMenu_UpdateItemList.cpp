@@ -10,7 +10,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "types/BGSInventoryItem.h"
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -374,7 +374,7 @@ struct ScopedGFxValue : Scaleform::GFx::Value
 void ExamineMenu::UpdateItemList(int aiIndexToSelect)
 {
     PlayerRefHandle hplayerRef;
-    TESObjectREFR_GetHandle(pPlayer_2, &hplayerRef);
+    TESObjectREFR_GetHandle(pPlayer, &hplayerRef);
 
     ScopedGFxValue entryListVal;
     ScopedGFxValue newItemObj;

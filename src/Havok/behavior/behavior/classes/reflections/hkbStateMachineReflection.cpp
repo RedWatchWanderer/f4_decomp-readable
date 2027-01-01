@@ -522,13 +522,13 @@ void init_hkbStateMachineTimeIntervalClass()
 namespace ns_init_hkbStateMachineTransitionInfoArrayClass {
 extern unsigned char hkbStateMachine_TransitionInfoArrayClass_Members[];
 extern unsigned char hkbStateMachineTransitionInfoArrayClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbStateMachineTransitionInfoArrayClass()
 {
-    hkClass_ctor(hkbStateMachineTransitionInfoArrayClass, "hkbStateMachineTransitionInfoArray", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbStateMachine_TransitionInfoArrayClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(hkbStateMachineTransitionInfoArrayClass, "hkbStateMachineTransitionInfoArray", hkReferencedObjectClass, 40, 0, 0, 0, 0, hkbStateMachine_TransitionInfoArrayClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbStateMachineTransitionInfoArrayClass
 

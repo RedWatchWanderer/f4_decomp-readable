@@ -148,7 +148,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // checker binds only placeholders.
 
 extern unsigned char hkbGetUpModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbGetUpModifierInternalStateClass[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -158,7 +158,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkbGetUpModifierInternalStateClass()
 {
-    hkClass_ctor(hkbGetUpModifierInternalStateClass, "hkbGetUpModifierInternalState", hkReferencedObjectClass_2, 32,
+    hkClass_ctor(hkbGetUpModifierInternalStateClass, "hkbGetUpModifierInternalState", hkReferencedObjectClass, 32,
                   0, 0, 0, 0, hkbGetUpModifierInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
 

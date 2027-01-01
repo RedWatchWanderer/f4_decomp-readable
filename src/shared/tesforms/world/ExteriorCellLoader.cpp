@@ -368,7 +368,7 @@ public:
     virtual void Run();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern TES* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 0x140391590
@@ -386,7 +386,7 @@ void CellLoaderTask::Run()
         CellData.pCell->QueueReferences(!CellData.bFull3D);
         if ((CellData.pCell->flags & 1) == 0)
         {
-            Sky* pSky = tes_2->pSky;
+            Sky* pSky = tes->pSky;
             if (pSky->eMode <= ::Sky::SM_INTERIOR)
             {
                 NiPoint3 loc(static_cast<float>(CellData.iX), static_cast<float>(CellData.iY), 0.0f);
@@ -424,7 +424,8 @@ void CellLoaderTask::Run()
 
 // @f4 0x140391690  shared/tesforms/world/ExteriorCellLoader.cpp:182
 extern "C" {
-    extern void* pIOManager_2;
+    class IOManager;
+    extern IOManager* pIOManager;
     extern void IOManager_AddPostProcessTask(void* rcx, void* rdx);
 }
 
@@ -440,7 +441,7 @@ extern "C" void CellLoaderTask_Finish(CellLoaderTask_Finish_Object* self)
     long desired = 3;
     if (_InterlockedCompareExchange(&self->CellData_uiState, desired, expected) == expected)
     {
-        void* arg_rcx = pIOManager_2;
+        void* arg_rcx = pIOManager;
         void* arg_rdx = self;
         IOManager_AddPostProcessTask(arg_rcx, arg_rdx);
     }
@@ -452,7 +453,8 @@ namespace ns_CellLoaderTask_PostProcess {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 // Global queue used by the reschedule path.  src: reasoned name
-extern "C" void* pIOManager_2;
+class IOManager;
+extern "C" IOManager* pIOManager;
 
 // Tells whether the object passes the filter.  src: reasoned name
 bool ModelLoader_IsFileQueuedForCell(void* filter, void* object, uint8_t mode);
@@ -505,7 +507,7 @@ void CellLoaderTask_PostProcess(CellLoaderTask* self)
                     self->iKey = ((uint64_t)stage << 56) +
                                      (self->iKey & 0x00ffffffffffffffULL);
                 }
-                IOManager_AddPostProcessTask(pIOManager_2, self);
+                IOManager_AddPostProcessTask(pIOManager, self);
                 return;
             }
         }
@@ -554,7 +556,7 @@ struct TESObjectCELL
 	unsigned __int64 spExtraList;
 };
 
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void ExteriorCellLoader_RemoveCell_uint(unsigned __int64, unsigned int);
 void ExtraDataList_RemoveExtra_uchar(unsigned __int64, unsigned char);
@@ -583,7 +585,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 	}
 	if (pcell)
 	{
-	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, pcell, 0);
+	unsigned char cellLoaded = TES_IsCellLoaded(tes, pcell, 0);
 	if ((unsigned char)cellLoaded)
 	{
 	TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell);
@@ -735,7 +737,8 @@ bool CellLoaderTask_GetCanAttach_Task::CellLoaderTask_GetCanAttach()
 
 // @f4 0x140391990  shared/tesforms/world/ExteriorCellLoader.cpp:224
 extern "C" {
-    extern void* pIOManager_2;
+    class IOManager;
+    extern IOManager* pIOManager;
     extern void IOManager_TryCancelTask(void* rcx, void* rdx, uint32_t r8);
 }
 
@@ -751,7 +754,7 @@ extern "C" void CellLoaderTask_CancelAuxLoad(CellLoaderTask_CancelAuxLoad_Object
 
     if (rdx != nullptr)
     {
-        void* rcx_param = pIOManager_2;
+        void* rcx_param = pIOManager;
         IOManager_TryCancelTask(rcx_param, rdx, 0);
     }
 }
@@ -1046,7 +1049,8 @@ int ExteriorCellLoader_QueuedCellCount(Obj* self) { return self->QueuedCellMap_u
 
 // @f4 0x140392f90  shared/tesforms/world/ExteriorCellLoader.cpp:618
 namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells {
-extern "C" void* pIOManager_2;
+class IOManager;
+extern "C" IOManager* pIOManager;
 extern "C" void  IOManager_LoadQueuedPriority(void* a, uint32_t b);
 
 // src: reasoned name
@@ -1062,7 +1066,7 @@ struct ExteriorCellLoader
 void ExteriorCellLoader::FinishLoadingAllQueuedCells()
 {
     while ((QueuedCellMap_uiSize - QueuedCellMap_uiFree) != 0)
-        IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_CRITICAL);
+        IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_CRITICAL);
 }
 }   // namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells
 
@@ -1202,7 +1206,7 @@ public:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSAutoWater* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 extern bool TESWaterSystem_bUseWater_uValue_str;
-extern LandBorderSettings* tes_2;
+extern LandBorderSettings* tes;
 
 class ExteriorCellLoader
 {
@@ -1239,7 +1243,7 @@ void ExteriorCellLoader::LoadCellData(CELL_LOAD_DATA& arCellData)
     if (pLand)
     {
         pLand->LoadVertices(true, true);
-        pLand->DrawLandBorder(tes_2->bLandBorder, 0);
+        pLand->DrawLandBorder(tes->bLandBorder, 0);
     }
 
     if (arCellData.pCell->bAutoWaterLoaded)
@@ -1360,7 +1364,7 @@ public:
     void AttachLoadedCell(TESObjectCELL* apCell, bool abPreload);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern CellAttachState* pLoadedReferenceCollection;
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_67051cf4(void* pTable, CellAttachFunctor** ppFunctor);
 
@@ -1374,11 +1378,11 @@ void ExteriorCellLoader::AttachLoadedCell(TESObjectCELL* apCell, bool abPreload)
         return;
 
     if (abPreload)
-        tes_2->AddToPreloadedExtCellBuffer(*apCell);
+        tes->AddToPreloadedExtCellBuffer(*apCell);
     else
-        tes_2->AddToBuffer(apCell);
+        tes->AddToBuffer(apCell);
 
-    GridCell* pgrid = tes_2->GetGridCellForCell(apCell);
+    GridCell* pgrid = tes->GetGridCellForCell(apCell);
     if (pgrid && !pgrid->pCell)
         pgrid->pCell = apCell;
 
@@ -1460,7 +1464,8 @@ struct CellLoaderTask
 
 extern void IOManager_CancelTask(void* manager, CellLoaderTask* task, void* callback);
 
-extern void* pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 
 struct CellLoaderEntry;
 
@@ -1564,7 +1569,7 @@ void ExteriorCellLoader::ClearData()
             CellLoaderValue& value = entry->value;
             if (value.next)
             {
-                IOManager_CancelTask(pIOManager_2, value.task, 0);
+                IOManager_CancelTask(pIOManager, value.task, 0);
                 CellLoaderTask* task = value.task;
                 value.next = 0;
                 if (task)
@@ -1591,7 +1596,8 @@ namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call {
 struct CellLoaderTask { char pad00[0x68]; layout::NiPointer_QueuedFile spAuxLoadTask; };   // the members used here
 struct NiPointer_CellLoaderTask { CellLoaderTask* m_pObject; };   // the members used here
 
-extern "C" void* pIOManager_2;
+class IOManager;
+extern "C" IOManager* pIOManager;
 extern "C" bool IOManager_TryCancelTask(void* self, void* ptr, int flag);
 
 extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void* parameter0, NiPointer_CellLoaderTask* arspTask, bool* arbRemove)
@@ -1599,9 +1605,9 @@ extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void
     CellLoaderTask* v = arspTask->m_pObject;
     void* p = v->spAuxLoadTask.m_pObject;
     if (p != nullptr) {
-        IOManager_TryCancelTask(pIOManager_2, p, 0);
+        IOManager_TryCancelTask(pIOManager, p, 0);
     }
-    bool r = IOManager_TryCancelTask(pIOManager_2, arspTask->m_pObject, 0);
+    bool r = IOManager_TryCancelTask(pIOManager, arspTask->m_pObject, 0);
     *arbRemove = r;
     return BSContainer::Continue;
 }
@@ -1612,7 +1618,8 @@ namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl {
 struct CellLoaderTask { char pad00[0x68]; layout::NiPointer_QueuedFile spAuxLoadTask; };   // the members used here
 struct NiPointer_CellLoaderTask { CellLoaderTask* m_pObject; };   // the members used here
 
-extern void *pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 extern bool IOManager_TryCancelTask(void *manager, void *task, bool wait);
 // src: reasoned — processes a task dependency and records the task's completion
 // result.
@@ -1621,8 +1628,8 @@ uint32_t RecordTaskCompletion(void *context, NiPointer_CellLoaderTask* arspTask,
   void *dependency =
       arspTask->m_pObject->spAuxLoadTask.m_pObject;
   if (dependency)
-    IOManager_TryCancelTask(pIOManager_2, dependency, false);
-  *arbRemove = IOManager_TryCancelTask(pIOManager_2, arspTask->m_pObject, false);
+    IOManager_TryCancelTask(pIOManager, dependency, false);
+  *arbRemove = IOManager_TryCancelTask(pIOManager, arspTask->m_pObject, false);
   return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl
@@ -1636,12 +1643,12 @@ struct Arg2
 	unsigned __int64 m_pObject;
 };
 
-extern unsigned __int64 pIOManager_2;
+extern unsigned __int64 pIOManager;
 void IOManager_CancelTask(unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned int ExteriorCellLoader_lambda_390961f0_operator_call(void*, void*, Arg2* arspTask)
 {
-	IOManager_CancelTask(pIOManager_2, arspTask->m_pObject, 0);
+	IOManager_CancelTask(pIOManager, arspTask->m_pObject, 0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_operator_call
@@ -1655,12 +1662,12 @@ struct Arg1
 	unsigned __int64 m_pObject;
 };
 
-extern unsigned __int64 pIOManager_2;
+extern unsigned __int64 pIOManager;
 void IOManager_CancelTask(unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned int ExteriorCellLoader_lambda_390961f0_helper_func_cdecl(void*, Arg1* arspTask)
 {
-	IOManager_CancelTask(pIOManager_2, arspTask->m_pObject, 0);
+	IOManager_CancelTask(pIOManager, arspTask->m_pObject, 0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_helper_func_cdecl
@@ -2175,14 +2182,14 @@ struct ObjectTable {
 };
 struct ResourceManager;
 struct TaskContext;
-extern ResourceManager *pIOManager_2;
+extern ResourceManager *pIOManager;
 extern bool IOManager_TryCancelTask(ResourceManager *, CellLoaderTask *, TaskContext *);
 struct LoadTaskVisitor {
   bool operator()(BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask &entry) const {
     NiPointer_CellLoaderTask &object = entry.Value;
     if (object.m_pObject->spAuxLoadTask)
-      IOManager_TryCancelTask(pIOManager_2, object.m_pObject->spAuxLoadTask, 0);
-    return IOManager_TryCancelTask(pIOManager_2, object.m_pObject, 0);
+      IOManager_TryCancelTask(pIOManager, object.m_pObject->spAuxLoadTask, 0);
+    return IOManager_TryCancelTask(pIOManager, object.m_pObject, 0);
   }
 };
 void BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask(ObjectTable *table, const LoadTaskVisitor &aFunctor) {
@@ -2498,7 +2505,8 @@ public:
     volatile long iRefCount;
 };
 
-extern LocalIOManager* pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 
 class CellLoaderTask : public LocalIOTask
 {
@@ -2533,7 +2541,7 @@ struct CancelFunctor
 {
     void operator()(const unsigned int& auiKey, NiPointer<CellLoaderTask>& aspTask) const
     {
-        pIOManager_2->CancelTask(aspTask, 0);
+        pIOManager->CancelTask(aspTask, 0);
     }
 };
 

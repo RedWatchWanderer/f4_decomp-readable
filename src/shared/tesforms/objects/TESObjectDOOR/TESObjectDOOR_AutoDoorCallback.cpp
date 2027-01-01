@@ -110,7 +110,7 @@ extern RolloverSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoL
 extern GlobalEvents *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern const char *sNotAllowedToUseAutoDoorsWhileonHorse_uValue_str;
 extern float fAutoDoorFadeSecs_uValue_str;
 extern bool Actor_IsOnMount(const PlayerCharacter *) throw();
@@ -141,10 +141,10 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
   door->IncRefCount();
   if (door->pObjectReference->cFormType == DOOR_ID && !(door->TestFlag(23)) &&
       !door->GetInaccessible()) {
-    if (abThresholdEntered && Actor_IsOnMount(pPlayer_2)) {
+    if (abThresholdEntered && Actor_IsOnMount(pPlayer)) {
       SendHUDMessage_ShowHUDMessage(sNotAllowedToUseAutoDoorsWhileonHorse_uValue_str, 0, true, true);
-    } else if (pPlayer_2->pCurrentProcess &&
-               AIProcess_GetFadeState(pPlayer_2->pCurrentProcess) != AIProcess::FADE_TELEPORT_OUT &&
+    } else if (pPlayer->pCurrentProcess &&
+               AIProcess_GetFadeState(pPlayer->pCurrentProcess) != AIProcess::FADE_TELEPORT_OUT &&
                (BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2) ||
                 !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x40))) {
       bool bshowDoorName = false;
@@ -155,8 +155,8 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
       } else if (abThresholdEntered && auiThreshold == 1) {
         ObjectRefHandle href;
         TESObjectREFR_GetHandle(door, &href);
-        pPlayer_2->SetBusyActivatingTeleportDoor();
-        pPlayer_2->DisableInputForPlayer("BusyActivatingTeleportAutoDoor",
+        pPlayer->SetBusyActivatingTeleportDoor();
+        pPlayer->DisableInputForPlayer("BusyActivatingTeleportAutoDoor",
                                              0x924);
         if (ptele && ((ptele->cFlags & 4) || (ptele->cFlags & 2))) {
           AutoDoorFadeCallback localcall(href);

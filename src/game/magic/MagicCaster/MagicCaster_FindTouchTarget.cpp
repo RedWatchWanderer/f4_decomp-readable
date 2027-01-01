@@ -110,7 +110,7 @@ public:
   BSTArray<ActorHandle> highActorHandles;
 };
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;
 class CombatUtilities {
 public:
   static float CalculateMeleeDistanceSquared(const Actor *, const Actor *);
@@ -184,15 +184,15 @@ MagicTarget *MagicCaster::FindTouchTarget() throw() {
   if (spdesiredTarget.ptr)
     result = spdesiredTarget.ptr->GetMagicTarget();
   else if (caster && caster == TESObjectREFR_pPlayerRefr) {
-    Actor *player = pPlayer_2;
+    Actor *player = pPlayer;
     float reach = player->GetReach() * player->GetScale();
-    Actor *target = CombatUtilities::GetFacingTarget(pPlayer_2, reach, 0);
+    Actor *target = CombatUtilities::GetFacingTarget(pPlayer, reach, 0);
     if (target)
       result = target->GetMagicTarget();
   } else {
     Actor *pclosestTarget = 0;
     float fclosestDelta = FLT_MAX;
-    CheckPotentialTouchTarget(pPlayer_2, &pclosestTarget, &fclosestDelta);
+    CheckPotentialTouchTarget(pPlayer, &pclosestTarget, &fclosestDelta);
     for (unsigned i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size; ++i) {
       NiPointer<Actor> sptargetActor;
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(

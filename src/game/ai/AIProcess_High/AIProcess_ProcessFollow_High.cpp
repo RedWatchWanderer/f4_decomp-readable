@@ -454,10 +454,10 @@ public:
 
 class TES;
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern TES* tes_2;
+extern TES* tes;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern Setting fAIDistanceRadiusMinLocation;
 extern Setting fAIMoveDistanceToRecalcFollowPath;
@@ -588,7 +588,7 @@ static __forceinline bool IsWaitingOnOwnedCell(AIProcess* self, TESPackage* apPa
 // Q14: our helper; the early-return shape is chosen for the bytes.
 static inline float GetFollowRadius(TESPackage* apPackage, Actor* apActor, TESObjectREFR* apTarget)
 {
-    if (apTarget == pPlayer_2 || apPackage->pPackTarg) {
+    if (apTarget == pPlayer || apPackage->pPackTarg) {
         float fradius = TESPackage_GetPackageRadiusActorToRefTarget(apPackage, apActor, false);
         if (fradius >= 1.0f) {
             return fradius;
@@ -605,8 +605,8 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     if (!pPack || ((pPack->PackData.iPackFlags >> 16) & 1)) {
         return;
     }
-    if (PlayerCharacter_IsActorFollowingPlayer(pPlayer_2, apActor)) {
-        PlayerCharacter* pplayer = pPlayer_2;
+    if (PlayerCharacter_IsActorFollowingPlayer(pPlayer, apActor)) {
+        PlayerCharacter* pplayer = pPlayer;
         TaskQueueInterface* ptaskQueue = TaskQueueInterface_pInstance;
         float fintendedDistance = TESPackage_GetPackageRadiusActorToRefTarget(pPack, apActor, false);
         ptaskQueue->QueueAddFollower(pplayer->Actor_GetActorHandle(), static_cast<FollowActor*>(apActor)->Actor_GetActorHandle(), fintendedDistance);
@@ -665,7 +665,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             return;
         }
         if (Actor_GetProcessLevel(ptarget) == PROCESS_TYPE_LOW && !ptarget->IsDead(false) && !IsDisabled(ptarget) && ptarget != apActor
-            && ptarget != pPlayer_2 && !(ptarget->Get3D() && (ptarget->nVisFlags & 7) == 7)
+            && ptarget != pPlayer && !(ptarget->Get3D() && (ptarget->nVisFlags & 7) == 7)
             && !(static_cast<FollowActor*>(apActor)->Get3D() && (apActor->nVisFlags & 7) == 7)) {
             TESObjectCELL* pcell = ptarget->pParentCell;
             Actor_WarpActorAndFollowers_NiPoint3(apActor, ptarget->data.Location, ptarget->data.Angle.z, 0.0f, pcell, TESObjectREFR_GetWorldSpace(ptarget), true, true, true);
@@ -675,7 +675,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
 
     bool bwait = false;
     if (IsWaitingOnOwnedCell(self, pPack, apActor)) {
-        AIProcess_SetActionHeadTrackTarget(self, apActor, pPlayer_2);
+        AIProcess_SetActionHeadTrackTarget(self, apActor, pPlayer);
         if (AsActor(sptarget) && Actor_RequestLOS(apActor, AsActor(sptarget), DETECTION_PRIORITY_NORMAL)) {
             Actor_IsPathingComplete(apActor);
             return;
@@ -740,7 +740,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         float fextraRadius = pcombat ? 0.0f : 50.0f;
         float fstartRadius = AiFormulas_GetFollowRadiusStartMoving(fbaseRadius);
 
-        if (sptarg && sptarg == pPlayer_2) {
+        if (sptarg && sptarg == pPlayer) {
             ExtraFollowerSwimBreadcrumbs* pextraCrumbs = ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs(apActor->spExtraList.pPtr);
             if (pextraCrumbs) {
                 apActor->AddChange(0x80000000);
@@ -782,7 +782,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                     bpathingToBreadcrumbs = true;
                     if (Actor_IsPathingComplete(apActor)) {
                         BSTSmartPointer<NavMesh> spnavMesh;
-                        BSNavmeshInfo* pcrumbInfo = TES_GetNavMeshInfoMap(tes_2)->infoMap.GetNavmeshInfo(pcrumb->StartNavMeshID);
+                        BSNavmeshInfo* pcrumbInfo = TES_GetNavMeshInfoMap(tes)->infoMap.GetNavmeshInfo(pcrumb->StartNavMeshID);
                         if (pcrumbInfo) {
                             BSNavmesh* pnav = pcrumbInfo->pNavMesh;
                             if (pnav) {
@@ -942,15 +942,15 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         }
     }
 
-    if (!bpathingToBreadcrumbs && fdistFromTargetSq < fstopRadius * fstopRadius && (sptarget != pPlayer_2 || Actor_RequestLOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
+    if (!bpathingToBreadcrumbs && fdistFromTargetSq < fstopRadius * fstopRadius && (sptarget != pPlayer || Actor_RequestLOS(apActor, pPlayer, DETECTION_PRIORITY_NORMAL))
         && !Actor_IsPathingComplete(apActor) && !Actor_GetTurning(apActor)) {
         AIProcess* pProcess = nullptr;
         if (Actor_GetProcessLevel(apActor) == PROCESS_TYPE_HIGH) {
             pProcess = apActor->pCurrentProcess;
         }
         if (Actor_IsContinuingPackageforPC(apActor) && pProcess) {
-            TESTopicInfo* pgreeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_TIME_TO_GO, apActor, pPlayer_2, nullptr, nullptr, nullptr);
-            apActor->hDialogueItemTarget.iBits = pPlayer_2->GetHandle().iBits;
+            TESTopicInfo* pgreeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_TIME_TO_GO, apActor, pPlayer, nullptr, nullptr, nullptr);
+            apActor->hDialogueItemTarget.iBits = pPlayer->GetHandle().iBits;
             if (pgreeting || QGreetingFlag(self)) {
                 TESTopic* ptopic = nullptr;
                 if (pgreeting) {

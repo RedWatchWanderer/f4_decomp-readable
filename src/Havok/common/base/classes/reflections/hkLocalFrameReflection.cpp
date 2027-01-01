@@ -321,7 +321,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkLocalFrameClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
 // attributes, flags, version).
@@ -334,7 +334,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkLocalFrame"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkLocalFrame()
 {
-    hkClass_ctor(&hkLocalFrameClass, "hkLocalFrame", &hkReferencedObjectClass_2, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(&hkLocalFrameClass, "hkLocalFrame", &hkReferencedObjectClass, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkLocalFrameClass
 
@@ -345,7 +345,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkLocalFrameGroupClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassMember const hkLocalFrameGroup_Members[];
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
@@ -359,7 +359,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkLocalFrameGroup"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkLocalFrameGroup()
 {
-    hkClass_ctor(&hkLocalFrameGroupClass, "hkLocalFrameGroup", &hkReferencedObjectClass_2, 0x18, 0, 0,
+    hkClass_ctor(&hkLocalFrameGroupClass, "hkLocalFrameGroup", &hkReferencedObjectClass, 0x18, 0, 0,
                   0, 0, hkLocalFrameGroup_Members, 1, 0, 0, 0, 0);
 }
 

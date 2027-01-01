@@ -333,7 +333,7 @@ public:
     uint8_t unk0000[0x1420];
     uint32_t iIOManagerThreadID;  // +0x1420
 };
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 class BGSSaveLoadGame
 {
@@ -374,7 +374,7 @@ void TESQuest::LoadAllChildData()
     if (GetChildDataLoaded())
         return;
 
-    const bool bpaused = pIOManager_2->PauseIfOtherThread();
+    const bool bpaused = pIOManager->PauseIfOtherThread();
 
     const bool boldval = TESDataHandler_bSaveLoad;
     TESDataHandler_bSaveLoad = true;
@@ -409,7 +409,7 @@ void TESQuest::LoadAllChildData()
     TESDataHandler_bSaveLoad = boldval;
     data.usFlags |= 0x8000;
     if (bpaused)
-        pIOManager_2->Resume();
+        pIOManager->Resume();
 }
 }   // namespace ns_TESQuest_LoadAllChildData
 

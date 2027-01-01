@@ -2993,7 +2993,8 @@ struct BSPointerHandle_TESObjectREFR
 extern const CompareVtable BGSInventoryItem_CheckStackIDFunctor_vftable;  // stack index functor table
 extern const void* const SetPoisonFunctor_vftable;              // poison writer table
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;                   // null handle bits
-extern void* TaskQueueInterface_pInstance;                          // task queue
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;                          // task queue
 
 void BGSInventoryItem_WriteStackData(BGSInventoryItem* a_this, BSTSmartPointer_BGSInventoryItem_Stack* a_stack, SetPoisonFunctor* a_writeFunc);
 void BGSInventoryItem_MergeStacks(BGSInventoryItem* a_this);
@@ -3107,7 +3108,8 @@ struct StackDataCompareFunctor
 extern uint64_t BGSInventoryItem_CheckStackIDFunctor_vftable;
 extern uint64_t SetEnchantmentFunctor_vftable;
 extern int BSUntypedPointerHandle_21_5_hNull;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void BGSInventoryItem_WriteStackData(Item*, BSTSmartPointer_BGSInventoryItem_Stack*, WriteFunctor*);
 void BGSInventoryItem_MergeStacks(Item*);

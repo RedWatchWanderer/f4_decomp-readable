@@ -1280,7 +1280,7 @@ public:
 extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 __forceinline ConsoleLog *GetLog() { return BSTSingletonSDMBase_pinstanceS_ConsoleLog; }
 
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern ObjectHandle Console_hPickRef;
 
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER *arg0, const char *arg1,
@@ -1328,7 +1328,7 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
     if (sptarget.m_pObject) {
       if (sptarget.m_pObject->IsFurniture()) {
         ReferencePointer spplacedref(
-            ScriptUtil_PlaceAtMeFunctionBase_int(pPlayer_2, pitem, 1, 0, 0, 1.0f, false));
+            ScriptUtil_PlaceAtMeFunctionBase_int(pPlayer, pitem, 1, 0, 0, 1.0f, false));
         if (spplacedref.m_pObject) {
           Actor *actor = spplacedref.m_pObject->formType == 0x41
                              ? static_cast<Actor *>(spplacedref.m_pObject)
@@ -1475,7 +1475,7 @@ public:
   char pad2[0x8];
   TESForm *pInteriorCell;
 };
-extern TES *tes_2;
+extern TES *tes;
 extern TESWorldSpace *TES_GetWorldSpace(const TES *);
 
 struct MemoryManager {
@@ -1544,15 +1544,15 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
     return false;
   }
   if (!input.data[0]) {
-    if (tes_2->pInteriorCell) {
+    if (tes->pInteriorCell) {
       FormatTextBuffer(input.data, 512, "%s-INT-%s.txt", "TexDump",
-                       tes_2->pInteriorCell->methods->GetFormEditorID(
-                           tes_2->pInteriorCell));
+                       tes->pInteriorCell->methods->GetFormEditorID(
+                           tes->pInteriorCell));
     } else {
-      TESWorldSpace *pworld = TES_GetWorldSpace(tes_2);
+      TESWorldSpace *pworld = TES_GetWorldSpace(tes);
       if (pworld) {
-        int y = tes_2->iCurrentGridY;
-        int x = tes_2->iCurrentGridX;
+        int y = tes->iCurrentGridY;
+        int x = tes->iCurrentGridX;
         FormatTextBuffer(input.data, 512, "%s-%s.%i.%i.txt", "TexDump",
                          pworld->methods->GetFormEditorID(pworld), x, y);
       } else {
@@ -2743,7 +2743,7 @@ public:
 	template<class A, class B> unsigned int Add(A a, B b);
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 typedef BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR> >, BSScrapArrayAllocator> DistArray;
 
@@ -2760,7 +2760,7 @@ int Lambda::TESScriptFunctions_Console_lambda_209a4227_operator_call(BSPointerHa
 	BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spactor);
 	if (spactor)
 	{
-		sortedActorArray->Add(spactor->GetDistanceSqFromReference(pPlayer_2, false, false, true), ahActor);
+		sortedActorArray->Add(spactor->GetDistanceSqFromReference(pPlayer, false, false, true), ahActor);
 	}
 	return BSContainer::Continue;
 }
@@ -4459,7 +4459,8 @@ struct TESObjectCELL {
     int ForEachReference();
 };
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern bool TES_IsCellLoaded(void* a, void* b, uint32_t c);
 extern void ModelLoader_QueueReference(void* a, TESObjectREFR* item, uint32_t b, uint32_t c);
@@ -4471,7 +4472,7 @@ int TESObjectCELL::ForEachReference() {
         if (item) {
             item->Call588(0);
             TESObjectREFR* checked = (item->cFormType == ACHR_ID) ? item : 0;
-            if (checked && TES_IsCellLoaded(tes_2, item->pParentCell, 0)) {
+            if (checked && TES_IsCellLoaded(tes, item->pParentCell, 0)) {
                 ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, item, IO_TASK_PRIORITY_HIGH, 0);
             }
         }

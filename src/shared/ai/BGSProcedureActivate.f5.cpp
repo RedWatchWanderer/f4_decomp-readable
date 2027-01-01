@@ -742,7 +742,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern RefrHandle BSUntypedPointerHandle_21_5_hNull;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern char IMovementQueryPathingState_TypeString[];
 
 extern const IAIWorldLocation* BGSAIWorldLocationPointRadius_Allocate(const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, float); // BGSAIWorldLocationPointRadius::Allocate
@@ -1262,7 +1262,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
           ActorState_DoSetMoveMode(&pactor->actorState, 0x80);
         }
       } else {
-        if (!(sptarget && sptarget == pPlayer_2 && !bPathFailed) ||
+        if (!(sptarget && sptarget == pPlayer && !bPathFailed) ||
           AIProcess_CanForceGreet(AsActor(sptarget)->pCurrentProcess, pactor)) {
           if (bPathFailed || bIsPathing) {
             if (!TESObjectREFR_IsFurniture(sptarget)) {

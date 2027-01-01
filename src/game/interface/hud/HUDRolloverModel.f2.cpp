@@ -192,7 +192,8 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
 }
 
 // @f4 0x140aba4b0  game/interface/hud/HUDRolloverModel.cpp:304
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void* BSTCachedCalculation_lambda_d824e8ea_operator_call(void* arg);
 void BGSEntryPoint_HandleEntryPoint(int code, void* data, void* out, float* result);
@@ -215,7 +216,7 @@ bool HUDRolloverModel_lambda_235c8588_operator_call(Holder* holder)
     {
         void* data = BSTCachedCalculation_lambda_d824e8ea_operator_call(cache->source);
         float result = 0.0f;
-        BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer_2, data, &result);
+        BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer, data, &result);
         cache->value = result;
         if (!cache->valid)
             cache->valid = true;

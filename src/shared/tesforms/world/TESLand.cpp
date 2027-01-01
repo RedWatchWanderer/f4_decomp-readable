@@ -2874,7 +2874,7 @@ void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
 // @f4 0x1403a5f60  shared/tesforms/world/TESLand.cpp:605
 namespace ns_TESObjectLAND_GetDefaultTexture {
 class TESLandTexture;
-extern void* pDefText;
+extern TESLandTexture* pDefText;
 
 void* TESObjectLAND_GetDefaultTexture()
 {

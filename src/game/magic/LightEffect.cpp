@@ -441,7 +441,7 @@ public:
 	virtual unsigned int GetDelivery();
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 void LightEffect_DetachLight();
 Result1* MagicTarget_GetTargetAsActor(unsigned __int64);
 void LightEffect_AttachBestLightEffect(void*);
@@ -463,7 +463,7 @@ void LightEffect_Finish(LightEffect* apThis)
 	unsigned int r3 = apThis->pSpell->GetDelivery();
 	if ((unsigned int)r3)
 	{
-	PlayerCharacter_SetLightTarget(pPlayer_2, 0);
+	PlayerCharacter_SetLightTarget(pPlayer, 0);
 	return;
 	}
 }
@@ -872,7 +872,7 @@ struct PlayerCharacter {
     BSPointerHandle hLightTarget;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // MagicTarget::GetTargetAsActor
 LocalActor* MagicTarget_GetTargetAsActor(LocalMagicTarget* self) throw();
@@ -886,7 +886,7 @@ void PlayerCharacter_SetLightTarget(PlayerCharacter* self, LocalActor* actor) th
 bool CheckLightTarget(CheckTargetArgs& arArgs) {
     LocalActor* ptarget = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
     if (ptarget && (*(MagicItemVtbl**)arArgs.pSpell)->GetLightType(arArgs.pSpell)) {
-        BSPointerHandle handle = pPlayer_2->hLightTarget;
+        BSPointerHandle handle = pPlayer->hLightTarget;
         LocalNiPointer<LocalActor> spcurrentLightTarget;
         {
             LocalActor* pRaw = 0;
@@ -897,7 +897,7 @@ bool CheckLightTarget(CheckTargetArgs& arArgs) {
             MagicTarget_Dispel_EffectArchetypes(&spcurrentLightTarget.m_pObject->magicTarget, EffectArchetypes::LIGHT, arArgs.pCaster);
         }
         if (spcurrentLightTarget.m_pObject != ptarget) {
-            PlayerCharacter_SetLightTarget(pPlayer_2, ptarget);
+            PlayerCharacter_SetLightTarget(pPlayer, ptarget);
         }
     }
     return ptarget != 0;

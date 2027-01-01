@@ -983,6 +983,8 @@ public:
 
 class StackFrame {
 public:
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
+public:
     Stack* rkParent;
     void* pPreviousFrame;
     void* pOwningFunction;
@@ -999,6 +1001,7 @@ public:
 extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
 TESImageSpaceModifier* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(BSScript::Variable& baseValue, void* callback, TESImageSpaceModifier* arg1, float arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
@@ -1031,8 +1034,8 @@ bool BSScript::NativeFunction2<TESImageSpaceModifier, void, TESImageSpaceModifie
     const BSScript::StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    TESImageSpaceModifier* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
-    float p2 = 1 < arStackFrame.uiSize ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : 0.0f;
+    TESImageSpaceModifier* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(&arStackFrame.GetVariable(0, uipageHint), arVM) : nullptr;
+    float p2 = 1 < arStackFrame.uiSize ? UnpackFloat(&arStackFrame.GetVariable(1, uipageHint)) : 0.0f;
     return BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESImageSpaceModifier

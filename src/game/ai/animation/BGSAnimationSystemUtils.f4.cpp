@@ -208,11 +208,16 @@ extern UnkAnimationSingleton* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifier
 extern UnkAnimationSingleton* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;
 extern UnkAnimationSingleton* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
 extern UnkAnimationSingleton* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface;
-extern void* BSIDirectAtModifierSingleton_pInstanceS;
-extern void* BSIAlignBoneModifierSingleton_pInstanceS;
-extern void* BSILookAtModifierSingleton_pInstanceS;
-extern void* BSIPassByTargetTriggerModifierSingleton_pInstanceS;
-extern void* BSIRagdollDriverSingleton_pInstanceS;
+class BSIDirectAtModifierSingleton;
+extern BSIDirectAtModifierSingleton* BSIDirectAtModifierSingleton_pInstanceS;
+class BSIAlignBoneModifierSingleton;
+extern BSIAlignBoneModifierSingleton* BSIAlignBoneModifierSingleton_pInstanceS;
+class BSILookAtModifierSingleton;
+extern BSILookAtModifierSingleton* BSILookAtModifierSingleton_pInstanceS;
+class BSIPassByTargetTriggerModifierSingleton;
+extern BSIPassByTargetTriggerModifierSingleton* BSIPassByTargetTriggerModifierSingleton_pInstanceS;
+class BSIRagdollDriverSingleton;
+extern BSIRagdollDriverSingleton* BSIRagdollDriverSingleton_pInstanceS;
 
 namespace BGSAnimationSystemUtils {
 
@@ -1787,7 +1792,7 @@ class Actor : public TESObjectREFR {};
 
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class BGSKeyword {
 public:
@@ -1887,7 +1892,7 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
                 -1,
                 false,
                 0,
-                &arActor == pPlayer_2 && !pPlayer_2->IsInThirdPerson());
+                &arActor == pPlayer && !pPlayer->IsInThirdPerson());
             BSFixedString animFullFilePath(animOutPath.Get());
             if (RunActionOnActorHelper(spmanager, arActionData, animFullFilePath)) {
                 arDynamicAnimationFilename = animFullFilePath;

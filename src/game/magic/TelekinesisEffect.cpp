@@ -403,7 +403,7 @@ public:
     int iBodyId;   // +0x18
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" const float fMagicTelekinesisDualCastDamageMult_uValue_str;
 extern "C" const float fMagicTelekinesisDamageMult_uValue_str;
 extern "C" float bhkCharacterController_fMinHurtfulMass;
@@ -440,18 +440,18 @@ public:
 BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(const hkRefPtr<hknpBSMouseSpringAction>& arSpringAction) const
 {
     if (arSpringAction->iBodyId != 0x7fffffff) {
-        hknpWorld* pWorld = pPlayer_2->GetParentCell()->GetbhkWorld()->spWorldNP;
+        hknpWorld* pWorld = pPlayer->GetParentCell()->GetbhkWorld()->spWorldNP;
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pWorld->getBody(arSpringAction->iBodyId));
         if (pcolObj) {
             float fdamageMult = static_cast<bool>((rEffect.uiFlags >> 12) & 1) ? fMagicTelekinesisDualCastDamageMult_uValue_str : fMagicTelekinesisDamageMult_uValue_str;
-            BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x18, pPlayer_2, &fdamageMult);
+            BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x18, pPlayer, &fdamageMult);
             TESHavokUtilities::SetTelekinesisObject(pcolObj, fdamageMult);
             if (rEffect.bThrow) {
                 const float fMinMass = bhkCharacterController_fMinHurtfulMass;
                 if (!(pcolObj->GetMass() >= fMinMass))
                     TESHavokUtilities::PushTemporaryMass(pcolObj, bhkCharacterController_fMinHurtfulMass);
                 NiMatrix3 rot;
-                rot.FromEulerAnglesZXY(pPlayer_2->kAngle.z, pPlayer_2->kAngle.x, pPlayer_2->kAngle.y);
+                rot.FromEulerAnglesZXY(pPlayer->kAngle.z, pPlayer->kAngle.x, pPlayer->kAngle.y);
                 const float fScale = fMagicTelekinesisThrow_uValue_str + rEffect.fForce;
                 float afDir[3];
                 for (int i = 0; i < 3; ++i)
@@ -470,7 +470,7 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
                 pcolObj->ApplyLinearImpulse(impulseHK);
                 BGSSoundDescriptorForm* psoundform = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pTelekinesisReleaseSound;
                 if (psoundform)
-                    pPlayer_2->PlayASound(*psoundform, true);
+                    pPlayer->PlayASound(*psoundform, true);
             }
             else
                 pcolObj->SetLinearVelocity(hkVector4f::getZero());
@@ -910,7 +910,7 @@ bool Object::PlayerCharacter_HasMouseSprings()
 
 // @f4 0x140c8a370  game/magic/TelekinesisEffect.cpp:430
 namespace ns_TelekinesisEffect_RemoveSpring {
-extern void* __restrict pPlayer_2;
+extern void* __restrict pPlayer;
 uint64_t TelekinesisEffect_RemoveSpringFunctor_operator_call(int64_t * a1, int64_t * __restrict a2) throw();
 void PlayerCharacter_DestroyMouseSprings(void*) throw();
 struct Spring;
@@ -954,7 +954,7 @@ void TelekinesisEffect_RemoveSpring(uint64_t a1)
 
         Spring** end;
         int64_t self = a1;
-        union { Manager* manager; unsigned char pad_1[4]; }; manager = (Manager*)pPlayer_2;
+        union { Manager* manager; unsigned char pad_1[4]; }; manager = (Manager*)pPlayer;
 
         Spring** current = (&manager->springs)[0].begin();
 
@@ -971,7 +971,7 @@ void TelekinesisEffect_RemoveSpring(uint64_t a1)
             } while (current != end);
         }
     }
-    return PlayerCharacter_DestroyMouseSprings(pPlayer_2);
+    return PlayerCharacter_DestroyMouseSprings(pPlayer);
 }
 }   // namespace ns_TelekinesisEffect_RemoveSpring
 
@@ -980,7 +980,7 @@ namespace ns_TelekinesisEffect_Start {
 class TelekinesisSource;
 class PlayerCharacter;
 extern TelekinesisSource* BSTSingletonSDMBase_pinstanceS_ViewCaster;     // the source the handle comes from
-extern PlayerCharacter* pPlayer_2;       // the player character (modding community: PlayerCharacter singleton)
+extern PlayerCharacter* pPlayer;       // the player character (modding community: PlayerCharacter singleton)
 
 // src: reasoned layout from this function: the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance gives (a pointer at +0x728)
 struct TelekinesisState {
@@ -1013,7 +1013,7 @@ void TelekinesisEffect_Start(TelekinesisEffect* effect)
         if (TelekinesisEffect_CreateSpring(effect)) {
             TelekinesisState* state = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
             if (state->unk728) {
-                Actor_PlayASound(pPlayer_2, &handle, state->unk728, true);
+                Actor_PlayASound(pPlayer, &handle, state->unk728, true);
             }
             effect->bFirstUpdate = false;
             return;

@@ -5671,7 +5671,8 @@ void BSGraphics_Renderer_DecRef_IndexBuffer(Object* owner, Object* apIB)
 
 // @f4 0x141d0d940  bsgraphics/win32/BSGraphicsRenderer.cpp:4568
 namespace ns_BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer {
-extern void* BSGraphics_pImmediateContext;
+class ID3D11DeviceContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferUAV(int, void*);
 
@@ -5684,7 +5685,8 @@ void BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(void* apArg1, unsigned int 
 
 // @f4 0x141d0d980  bsgraphics/win32/BSGraphicsRenderer.cpp:4580
 namespace ns_BSGraphics_Renderer_CSSetBufferSR_VertexBuffer {
-extern void* BSGraphics_pImmediateContext;
+class ID3D11DeviceContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferSR(int, void*);
 
@@ -5697,7 +5699,8 @@ void BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(void* apArg1, unsigned int a
 
 // @f4 0x141d0d9c0  bsgraphics/win32/BSGraphicsRenderer.cpp:4644
 namespace ns_BSGraphics_Renderer_VSSetBufferSR_VertexBuffer {
-extern void* BSGraphics_pImmediateContext;
+class ID3D11DeviceContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
@@ -5710,7 +5713,8 @@ void BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(void* apArg1, unsigned int a
 
 // @f4 0x141d0da00  bsgraphics/win32/BSGraphicsRenderer.cpp:4656
 namespace ns_BSGraphics_Renderer_VSSetBufferSR_IndexBuffer {
-extern void* BSGraphics_pImmediateContext;
+class ID3D11DeviceContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
@@ -5723,7 +5727,8 @@ void BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(void* apArg1, unsigned int aS
 
 // @f4 0x141d0da40  bsgraphics/win32/BSGraphicsRenderer.cpp:4668
 namespace ns_BSGraphics_Renderer_VSSetBufferSR_ByteBuffer {
-extern void* BSGraphics_pImmediateContext;
+class ID3D11DeviceContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
@@ -5930,7 +5935,8 @@ void BSGraphics_Renderer_ClearBufferUAVSRV_VertexBuffer(void* source, VertexBuff
 
 // @f4 0x141d0dc20  bsgraphics/win32/BSGraphicsRenderer.cpp:4620
 namespace ns_BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer {
-extern void* BSGraphics_pImmediateContext;
+class ID3D11DeviceContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferUAV(int, void*);
 
@@ -5943,7 +5949,8 @@ void BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(void* apArg1, unsigned int a
 
 // @f4 0x141d0dc60  bsgraphics/win32/BSGraphicsRenderer.cpp:4632
 namespace ns_BSGraphics_Renderer_CSSetBufferSR_IndexBuffer {
-extern void* BSGraphics_pImmediateContext;
+class ID3D11DeviceContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferSR(int, void*);
 
@@ -5958,7 +5965,8 @@ void BSGraphics_Renderer_CSSetBufferSR_IndexBuffer(void* apArg1, unsigned int aS
 namespace ns_BSGraphics_Renderer_CreateBufferSR_IndexBuffer {
 // BSGraphics_Renderer_CreateBufferSR_IndexBuffer: 16 bytes.
 // src: disasm analysis - global pointer chain tail call
-extern "C" void* BSGraphics_pData;
+namespace BSGraphics { class RendererData; }
+extern "C" BSGraphics::RendererData* BSGraphics_pData;
 extern "C" void BSD3DResourceCreator_AddSRVToCreate_Buffer(void*);
 
 void BSGraphics_Renderer_CreateBufferSR_IndexBuffer(void)
@@ -6478,7 +6486,8 @@ public:
 extern "C" __declspec(thread) void* BSGraphics_pContext;
 extern "C" __declspec(thread) void* BSGraphics_pCurContext;
 extern "C" unsigned char pnullview_BSGraphicsRenderer_5;
-extern "C" void* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern "C" BSGraphics::Context* BSGraphics_pDefaultContext;
 extern "C" __declspec(dllimport) unsigned long WaitForSingleObjectEx(void* handle, unsigned long wait, unsigned long alertable);
 
 void BSGraphics::Renderer::CSSetStructuredBufferSR(unsigned int auiSlot, BSGraphics::StructuredBuffer* apBuffer)
@@ -8123,7 +8132,7 @@ namespace BSGraphics
 }
 
 extern unsigned int BSGraphics_gState_uiFrameCount;
-extern void* BSGraphics_pDevice;
+extern ID3D11Device* BSGraphics_pDevice;
 extern "C" __declspec(dllimport) size_t __stdcall mbstowcs(wchar_t*, const char*, size_t);
 extern "C" void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(void*);
 
@@ -17847,7 +17856,8 @@ public:
 // The default argument when no object is supplied.  src: reasoned name
 extern "C" uint8_t pnullview_BSGraphicsRenderer[];
 // The default target object.  src: reasoned name
-extern "C" void* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern "C" BSGraphics::Context* BSGraphics_pDefaultContext;
 
 // Thread-local state at .tls offsets 0xb18 and 0xb20.  src: reasoned name
 extern "C" __declspec(thread) TlsObject* BSGraphics_pContext;
@@ -17966,7 +17976,8 @@ namespace ns_BSGraphics_VSSetBufferSR {
 extern unsigned tls_index;                  // thread-local storage index  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pContext;  // device context bound to this thread  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pCurContext;  // renderer context bound to this thread  // src: PDB 1.10.155
-extern void* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
 extern void* pnullview_BSGraphicsRenderer_3;                     // null shader-resource view  // src: PDB 1.10.155
 
 struct D3D11DeviceContextVtbl
@@ -18023,7 +18034,8 @@ void BSGraphics_VSSetBufferSR(unsigned int aSlot, Buffer* apBuffer)
 namespace ns_BSGraphics_ClearBufferUAVSRV {
 extern "C" void BSD3DResourceCreator_AddSRVToRelease_Buffer(void* self, void* obj);
 extern "C" void BSD3DResourceCreator_AddUAVToRelease_Buffer(void* self, void* obj);
-extern "C" void* BSGraphics_pData;
+namespace BSGraphics { class RendererData; }
+extern "C" BSGraphics::RendererData* BSGraphics_pData;
 
 struct Buffer {
     uint8_t unk00[0x3c];
@@ -23079,6 +23091,7 @@ struct RendererData {
 extern __declspec(thread) RendererData* BSGraphics_pCurContext;
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 extern RendererData* BSGraphics_pDefaultContext;
+inline RendererShadowState& GetRendererShadowState() { return BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState; }
 
 class Renderer {
 public:
@@ -23089,7 +23102,7 @@ public:
 void Renderer::ApplyConstantGroupVS(ConstantGroup* apConstantGroup, ConstantGroupLevel aeLevel)
 {
     // Q14: Select the shadow-state reference rather than the enclosing data pointer.
-    RendererShadowState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    RendererShadowState& rshadowState = GetRendererShadowState();
     if (aeLevel >= CachedGroupCount || apConstantGroup->pBuffer != rshadowState.pVertexConstantBuffer[aeLevel]) {
         BSGraphics_pContext->VSSetConstantBuffers(aeLevel, 1, &apConstantGroup->pBuffer);
         if (aeLevel < CachedGroupCount)
@@ -25259,7 +25272,8 @@ struct Renderer {
 } // namespace BSGraphics
 
 extern __declspec(thread) void* BSGraphics_pCurContext;
-extern void* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
 
 // src: shared symbol map (PDB)
 void BSGraphics::Renderer::RasterStateSetFillMode(RasterStateFillMode aeMode)

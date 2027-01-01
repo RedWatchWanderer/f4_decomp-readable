@@ -135,11 +135,11 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 
 // @f4 0x140274b10  shared/nvflex/utility.cpp:202
 extern "C" layout::bhkWorld* TESObjectCELL_GetbhkWorld(void* self);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 extern "C" void* NVFlex_getHavokWorld()
 {
-    void* global = pPlayer_2;
+    void* global = pPlayer;
     if (global == nullptr) {
         return nullptr;
     }

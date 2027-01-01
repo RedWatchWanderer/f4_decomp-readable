@@ -284,7 +284,7 @@ extern float fAIDistanceRadiusMinLocation_uValue_str;
 extern float AITimer_fTimer;
 extern int iFramesBetweenClosePointRequests_uValue_str;
 extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
-extern TES *tes_2;
+extern TES *tes;
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // src: PC_PDB_2019 0x140715650
@@ -341,7 +341,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
                 if (!BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
                     return;
                 if (bSwim)
-                    pointB.z = BSRandom::Float(tes_2->GetWaterHeight(pointB), pointB.z);
+                    pointB.z = BSRandom::Float(tes->GetWaterHeight(pointB), pointB.z);
                 ScopedMemoryTag tag;
                 spPathRequest = new PathingRequest;
                 {

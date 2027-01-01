@@ -893,7 +893,7 @@ public:
                                        bool recurse, bool compareInterned);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const BSFixedString FixedStrings_strProjectileNode;
 extern const float DEG_1_CombatUtilities;
 extern const float RAD_TO_DEG_CombatUtilities;
@@ -937,16 +937,16 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR
     bool withinStrikeAngle = false;
     TargetActor targetActor;
 
-    if (apAttacker == pPlayer_2 && !apAttacker->IsOnMount())
+    if (apAttacker == pPlayer && !apAttacker->IsOnMount())
     {
         float heading = 0.0f;
         float pitch = 0.0f;
-        NiAVObject* pprojectile3D = BSUtilities::GetObjectByName(pPlayer_2->Get3D(false),
+        NiAVObject* pprojectile3D = BSUtilities::GetObjectByName(pPlayer->Get3D(false),
                                                             FixedStrings_strProjectileNode, true, true);
-        pPlayer_2->ApplyAutoAimActor(nullptr, pprojectile3D, heading, pitch, nullptr,
+        pPlayer->ApplyAutoAimActor(nullptr, pprojectile3D, heading, pitch, nullptr,
                                          1.17549435e-38f, 1.17549435e-38f);
         NiPointer<Actor> spautoAimActor;
-        pPlayer_2->GetAutoAimActor(spautoAimActor);
+        pPlayer->GetAutoAimActor(spautoAimActor);
         if (spautoAimActor)
             fdeltaHeading = heading;
     }
@@ -1045,6 +1045,7 @@ bool CombatUtilities::IsTargetWithinFiringArc(Actor* apAttacker, const NiPoint3&
 
 // @f4 0x1410b2450  game/ai/combat/CombatUtilities.cpp:1660
 namespace ns_CombatUtilities_CalculateAnticipatedLocationSimple {
+struct Actor;
 extern __m128 DirectX_g_XMInfinity;
 extern __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMOne;
@@ -1124,6 +1125,7 @@ struct ReferenceMethods {
   void (*GetLinearVelocity)(const TESObjectREFR *, NiPoint3 &);
 };
 struct TESObjectREFR {
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
   const ReferenceMethods *methods;
   char formData[0x1a - 8];
   unsigned char cFormType;
@@ -1143,7 +1145,7 @@ void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* apRef, fl
     NiPoint3A velocity;
     apRef->methods->GetLinearVelocity(apRef, velocity);
     const Actor *pactor =
-        apRef->cFormType == 0x41 ? static_cast<const Actor *>(apRef) : 0;
+        apRef->IsActor();
     float frotationSpeed =
         pactor && pactor->process ? -pactor->process->AIProcess_GetHeadingRotationSpeed() : 0.0f;
     float speedSquared = velocity.squaredLength();

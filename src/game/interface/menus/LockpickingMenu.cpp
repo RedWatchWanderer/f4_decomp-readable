@@ -678,8 +678,9 @@ DefaultObjectList* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 struct PickPlayer;
 
-extern PickPlayer* pPlayer_2;
-extern void* pLockpick;
+extern PickPlayer* pPlayer;
+class TESObjectMISC;
+extern TESObjectMISC* pLockpick;
 extern void* sOutOfLockpicks_uValue_str;
 
 int TESObjectREFR_GetInventoryObjectCount(PickPlayer* a_player, void* a_item);
@@ -710,7 +711,7 @@ struct LockpickingMenu
 void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
 {
     void* pskeletonKey = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->alternatePick;
-    if (TESObjectREFR_GetInventoryObjectCount(pPlayer_2, pLockpick) || (pskeletonKey && TESObjectREFR_GetInventoryObjectCount(pPlayer_2, pskeletonKey))) {
+    if (TESObjectREFR_GetInventoryObjectCount(pPlayer, pLockpick) || (pskeletonKey && TESObjectREFR_GetInventoryObjectCount(pPlayer, pskeletonKey))) {
         LockpickingMenu_PlayAnimation(pPickAnimManager, pPickIntroAnim);
         UIUtils_PlayMenuSound_char("UILockpickingEnter");
         return;

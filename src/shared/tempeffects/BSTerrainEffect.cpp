@@ -72,7 +72,8 @@ bool BSTerrainEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight {
 struct BoneAdjustment { char pad00[0x30]; NiAVObject* pBone; float fZOffset; };   // the members used here
 
-extern "C" void* tes_2;
+class TES;
+extern "C" TES* tes;
 extern "C" void TES_GetLandHeight(void* a, void* b, float* out);
 
 extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(BoneAdjustment* self, float value)
@@ -80,7 +81,7 @@ extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(BoneAdjustment* self
     BoneAdjustment* p = self;
     void* rdx = p->pBone;
     float result;
-    TES_GetLandHeight(tes_2, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &result);
+    TES_GetLandHeight(tes, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &result);
     p->fZOffset = result - value;
 }
 }   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight
@@ -139,7 +140,7 @@ public:
     TESObjectCELL* GetCellForPoint(NiPoint3 pt) throw();
 };
 
-extern "C" { extern TES* tes_2; }
+extern "C" { extern TES* tes; }
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -194,7 +195,7 @@ bool BSTerrainEffect::SetupTerrainEffect(char const* apEffectName, RefrHandle ah
                 Orientation.FromRotation(m);
 
                 Position = localRefr.m_pObject->m_position;
-                TESObjectCELL* cell = tes_2->GetCellForPoint(Position);
+                TESObjectCELL* cell = tes->GetCellForPoint(Position);
                 uiPhysGroup = auiPhysWorldCollisionGroup;
                 pCell = cell;
                 BeginEffect();
@@ -402,7 +403,7 @@ private:
 };
 
 extern const __m128 DirectX_g_XMIdentityR3;
-extern void* tes_2;
+extern TES* tes;
 void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
 {
     NiNode* view = this->spModel;
@@ -431,7 +432,7 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
     for (BoneAdjustment* p = adjustment; p != end; ++p) {
         BoneAdjustment* adjustment = p;
         float height;
-        static_cast<TES*>(tes_2)->GetLandHeight(adjustment->pBone->m_kWorld_m_Translate, height);
+        tes->GetLandHeight(adjustment->pBone->m_kWorld_m_Translate, height);
         adjustment->fZOffset = height - fbaseHeight;
         adjustment->SampleOrientation(worldToSkin);
     }

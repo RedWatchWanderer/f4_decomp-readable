@@ -375,7 +375,7 @@ public:
 };
 
 // The player's handle.
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 
 template <class T>
 class BSTSmartPointer
@@ -552,7 +552,7 @@ void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef
                     return;
                 }
             }
-            spQueued = new QueuedAnimationObject(apTESAnimObject, (ahRef == hPlayer_2) ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_VERY_HIGH);
+            spQueued = new QueuedAnimationObject(apTESAnimObject, (ahRef == hPlayer) ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_VERY_HIGH);
             AnimationObject* pObject = new AnimationObject(ahRef, apTESAnimObject, spQueued);
             Objects.Add(pObject);
         }
@@ -1007,7 +1007,7 @@ class BGSAddonNode;
 
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 class AnimationObjects
     : public BSTSingletonSDM<AnimationObjects, BSTSingletonSDMOpStaticBuffer> {
@@ -1046,7 +1046,7 @@ void AnimationObjects::ReleaseAnimationObjectForRef(
         }
     }
 
-    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData && ahRef.iHandle == hPlayer_2 && bRemoved) {
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData && ahRef.iHandle == hPlayer && bRemoved) {
         BSInputEnableLayer* pLayer = pInputEnableLayer.pObject;
         if (pLayer) {
             pInputEnableLayer.pObject = 0;

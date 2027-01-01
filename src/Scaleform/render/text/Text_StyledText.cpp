@@ -2094,7 +2094,8 @@ struct Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat
     Scaleform_Render_Text_ParagraphFormat* pObject;
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_ParagraphFormat_dtor(RefCountedBlock*);
 
 Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat* Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText_3(Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat* handle, Scaleform_Render_Text_ParagraphFormat* psrc)
@@ -2207,7 +2208,8 @@ struct Scaleform_Ptr_Scaleform_Render_Text_TextFormat
     Scaleform_Render_Text_TextFormat* pObject;
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_TextFormat_dtor(RefCountedBlock*);
 
 Scaleform_Ptr_Scaleform_Render_Text_TextFormat* Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText_3(Scaleform_Ptr_Scaleform_Render_Text_TextFormat* handle, Scaleform_Render_Text_TextFormat* psrc)
@@ -3871,7 +3873,8 @@ struct Paragraph
     uint64_t FormatInfo_Ranges_Data_Size;
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_TextFormat(void* sub);
 void Scaleform_Render_Text_ParagraphFormat_dtor(RefCountedBlock*);
@@ -7098,7 +7101,7 @@ struct TextBuffer {
     wchar_t* CreatePosition(Allocator* allocator, unsigned __int64 pos, unsigned __int64 length);
 };
 
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void memmove_2(unsigned __int64, unsigned __int64, unsigned __int64);
 
 // Scaleform::Render::Text::Paragraph::TextBuffer::CreatePosition  // src: PC_PDB_2019 0x14227a350
@@ -7642,7 +7645,8 @@ void* Scaleform_Render_Text_Paragraph_GetCharactersIterator(void* apArg1, void* 
 }
 
 // @f4 0x14227aa20  Scaleform/render/text/Text_StyledText.cpp:1482
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_String_ctor_StringBuffer(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_dtor(uint64_t);
@@ -7661,7 +7665,8 @@ uint64_t Scaleform_Render_Text_StyledText_GetHtml(uint64_t argument1,uint64_t ar
 }
 
 // @f4 0x14227aa80  Scaleform/render/text/Text_StyledText.cpp:1488
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_dtor(uint64_t);
 extern void Scaleform_String_operator_assign_StringBuffer(uint64_t, uint64_t);
@@ -9647,7 +9652,8 @@ public:
     void InsertString(Allocator*, wchar_t const*, unsigned __int64, unsigned __int64, TextFormat const*);
 };
 
-extern "C" void* const Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Paragraph::InsertString(Allocator* pallocator, wchar_t const* pstr,
                              unsigned __int64 pos, unsigned __int64 length,

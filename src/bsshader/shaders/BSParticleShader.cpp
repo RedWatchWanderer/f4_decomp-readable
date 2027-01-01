@@ -488,7 +488,7 @@ struct BSParticleShader {
 extern const void* const BSParticleShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSParticleShader@@6BBSReloadShaderI@@@
 extern const void* const BSParticleShader_vftable_BSReloadShaderI[];
-extern void* BSParticleShader_pInstance;
+extern BSParticleShader* BSParticleShader_pInstance;
 void BSShader_DeleteShaders(void* object);
 void BSShader_dtor(void* object);
 

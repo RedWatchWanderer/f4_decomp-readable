@@ -2368,7 +2368,7 @@ class TES {
 public:
     void CreateTextureImage(const char *, NiPointer<NiTexture> &, bool, bool, bool);
 };
-extern TES *tes_2;
+extern TES *tes;
 // The call passes the editor ID directly to the rvalue overload.
 extern void NiObjectNET_SetName(NiObjectNET *, BSFixedString &&);
 
@@ -2446,7 +2446,7 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
                 if (ptexSet) {
                     if (tex && tex->TextureName.QLength()) {
                         const char *pbaseTexName = tex->TextureName.QString();
-                        tes_2->CreateTextureImage(pbaseTexName, sptexBase, false, false, true);
+                        tes->CreateTextureImage(pbaseTexName, sptexBase, false, false, true);
                         if (sptexBase)
                             prop->SetDiffuseTexture(sptexBase);
                     }
@@ -4302,7 +4302,7 @@ public:
     BGSCharacterTint::Entries* pTintingData;   // 0xd00
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 extern float BSFaceGenUtils_fGeneticBlendFactorSkinTone_uValue_str;    // the share of the first NPC's skin tone (0.5)
 
 namespace BSFaceGenUtils
@@ -4314,15 +4314,15 @@ namespace BSFaceGenUtils
 NiColor BSFaceGenUtils::GetBlendedSkinTone(const TESNPC& arNPC1, const TESNPC& arNPC2)
 {
     BGSCharacterTint::Entries ktintEntries1;
-    if (&arNPC1 == pPlayer_2->GetNPC())
-        ktintEntries1.CopyFrom(*pPlayer_2->pTintingData);
+    if (&arNPC1 == pPlayer->GetNPC())
+        ktintEntries1.CopyFrom(*pPlayer->pTintingData);
     else if (arNPC1.pTintingData)
         ktintEntries1.CopyFrom(*arNPC1.pTintingData);
     ktintEntries1.MakeContiguous(arNPC1.GetTintingTemplate());
 
     BGSCharacterTint::Entries ktintEntries2;
-    if (&arNPC2 == pPlayer_2->GetNPC())
-        ktintEntries2.CopyFrom(*pPlayer_2->pTintingData);
+    if (&arNPC2 == pPlayer->GetNPC())
+        ktintEntries2.CopyFrom(*pPlayer->pTintingData);
     else if (arNPC2.pTintingData)
         ktintEntries2.CopyFrom(*arNPC2.pTintingData);
     ktintEntries2.MakeContiguous(arNPC2.GetTintingTemplate());

@@ -102,7 +102,7 @@ public:
   void SuspendReferenceTempEffects(TESObjectREFR *apReference);
 };
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 // The initial scene query calls the reference implementation directly.
 extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
 // The process tests the reset flag as a 32-bit mask.
@@ -251,14 +251,14 @@ void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
   NiAVObject *pobj = TESObjectREFR_Get3D(apRef);
   Actor *pactor = apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
   int remaining = 1;
-  if (apRef == pPlayer_2)
+  if (apRef == pPlayer)
     remaining = 2;
   do {
     bool firstPerson = false;
-    ReferenceView player(pPlayer_2);
+    ReferenceView player(pPlayer);
     if (apRef == player.ref && remaining == 1) {
       pbiped = player.GetBipedForView();
-      pobj = ReferenceView(pPlayer_2).Get3D(true);
+      pobj = ReferenceView(pPlayer).Get3D(true);
       firstPerson = true;
     }
     BSModelDB::ModelHandle hpart[12];

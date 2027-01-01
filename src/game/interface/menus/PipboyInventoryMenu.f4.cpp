@@ -664,7 +664,7 @@ public:
 };
 
 class PlayerCharacter : public TESObjectREFR {};
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 namespace InventoryInterface {
 class Handle {
@@ -710,7 +710,7 @@ bool PipboyInventoryMenu::ExamineCurrentItem(int itemIndex)
         const unsigned uistackID = static_cast<const PipboyPrimitiveValue<unsigned>*>((*stacks)[0])->value;
         if (BGSInventoryInterface::IsValidHandle(handleID)) {
             InventoryInterface::Handle inventoryHandle(handleID);
-            ExamineMenu::ShowInspectMenu(pPlayer_2->GetHandle(), inventoryHandle, uistackID, false, false, true);
+            ExamineMenu::ShowInspectMenu(pPlayer->GetHandle(), inventoryHandle, uistackID, false, false, true);
             return true;
         }
         return false;
@@ -1484,7 +1484,7 @@ void SendStatUpdateEvent(const BSFixedString& stat);
 }
 
 extern "C" bool MiscStatManager_SetStat(unsigned int category, const BSFixedString& stat, const char* label, int delta, bool track);
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern BGSListForm* FutureRetroHolotapes_DO_pForm;
@@ -1507,7 +1507,7 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int uistackID,
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
     {
         const InventoryInterface::Handle handle(handleID);
-        bsuccess = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, uistackID, nullptr, true, false);
+        bsuccess = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer, handle, uistackID, nullptr, true, false);
     }
     if (bsuccess) {
         TESBoundObject* pobj = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
@@ -1590,7 +1590,7 @@ class Unknown_Key;
 class Unknown;
 extern Unknown_Key PipboyInventoryData_PaperdollKeySC;
 extern Unknown_Key PipboyInventoryData_IsPowerArmorItemKeySC;
-extern Unknown* pPlayer_2;
+extern Unknown* pPlayer;
 PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(Unknown_Owner* owner, Unknown_Key* key);
 PipboyPrimitiveValue_bool* PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(Unknown_Owner* owner, Unknown_Key* key);
 bool PowerArmor_QActorInPowerArmor(Unknown* object);
@@ -1608,7 +1608,7 @@ void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owne
         PipboyArray* ppaperdollSection = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(pitemDataEntry, &PipboyInventoryData_PaperdollKeySC);
         PipboyPrimitiveValue_bool* state = PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(pitemDataEntry, &PipboyInventoryData_IsPowerArmorItemKeySC);
         bool inverted = state->Value;
-        bool blocked = (!inverted && PowerArmor_QActorInPowerArmor(pPlayer_2)) || (inverted && !PowerArmor_QActorInPowerArmor(pPlayer_2));
+        bool blocked = (!inverted && PowerArmor_QActorInPowerArmor(pPlayer)) || (inverted && !PowerArmor_QActorInPowerArmor(pPlayer));
         if (ppaperdollSection) {
             for (uint32_t index = 0; index < ReadValue28(ppaperdollSection); ++index) {
                 Value value(ppaperdollSection->Elements_pBuffer[index]->unk18 && !blocked);
@@ -1842,7 +1842,7 @@ public:
     virtual void ObjectMethod108();
     virtual ObjectRefHandle RemoveItem(RemoveItemData& arData);
 };
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class TESObjectBOOK : public TESBoundObject {
 public:
@@ -1872,10 +1872,10 @@ bool PipboyInventoryMenu::ReadItem(TESBoundObject* apObj, unsigned int aHandleID
         arItemWasConsumed = false;
         return true;
     }
-    if (pBook->Read(pPlayer_2)) {
+    if (pBook->Read(pPlayer)) {
         PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
         RemoveItemData data(pBook);
-        pPlayer_2->RemoveItem(data);
+        pPlayer->RemoveItem(data);
         arItemWasConsumed = true;
         return true;
     }

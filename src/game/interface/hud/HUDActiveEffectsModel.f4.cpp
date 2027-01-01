@@ -373,7 +373,7 @@ public:
 
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 namespace PlayerActiveEffectChanged
 {
@@ -430,10 +430,10 @@ inline BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmar
 
 void HUDActiveEffectsModel::PopulateActiveEffects()
 {
-    if (pPlayer_2)
+    if (pPlayer)
     {
         AddActiveRadiationEffectsVisit addActiveRadiationEffectsFunc = { this };
-        pPlayer_2->ForEachActiveEffect(addActiveRadiationEffectsFunc);
+        pPlayer->ForEachActiveEffect(addActiveRadiationEffectsFunc);
     }
 }
 }   // namespace ns_HUDActiveEffectsModel_PopulateActiveEffects

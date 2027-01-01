@@ -459,7 +459,7 @@ public:
     TESWorldSpace* pCachedWorldSpace;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class TESWorldSpace
 {
@@ -555,9 +555,9 @@ void InPlayerWorldSpaceFunctor::MapMarker_lambda_4960f988_operator_call(BSPointe
 {
     NiPointer<TESObjectREFR> spcheckRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahHandle, spcheckRef);
-    TESWorldSpace* ptestWorld2 = pPlayer_2->GetWorldspace();
+    TESWorldSpace* ptestWorld2 = pPlayer->GetWorldspace();
     if (!ptestWorld2)
-        ptestWorld2 = pPlayer_2->pCachedWorldSpace;
+        ptestWorld2 = pPlayer->pCachedWorldSpace;
     while (spcheckRef.m_pObject && !matchingParents && ptestWorld2)
     {
         TESWorldSpace* ptestWorld1 = spcheckRef.m_pObject->GetWorldspace();

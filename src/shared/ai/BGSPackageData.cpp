@@ -1760,7 +1760,7 @@ struct BSTFactoryManager {
   }
 };
 extern BSTFactoryManager *BSTSingletonImplicit_QInstance_IPackageData();
-extern const char *kPackageDataRefTypeName_2, *kPackageDataIntTypeName, *kPackageDataFloatTypeName,
+extern const char *kPackageDataRefTypeName, *kPackageDataIntTypeName, *kPackageDataFloatTypeName,
     *kPackageDataBoolTypeName;
 struct ValueList {
   void *state[4];
@@ -1773,7 +1773,7 @@ void UnitTestBGSPackageDataFactory() {
   ValueList PackageDataList;
   PackageDataList.BGSPackageDataList_ctor();
   ValueInterface *value = 0;
-  BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataRefTypeName_2, value);
+  BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataRefTypeName, value);
   ReferenceValue *plocData = static_cast<ReferenceValue *>(value);
   PackageDataList.BGSPackageDataList_Add(static_cast<ValueInterface *>(plocData), 255);
   ValueInterface *integer = 0;
@@ -6482,12 +6482,12 @@ const BSFixedString& BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHa
 
 // @f4 0x1406ae020  shared/ai/BGSNamedPackageData.h:383
 namespace ns_BGSPackageDataBasicTemplate_QTypeS_IAITarget {
-extern void* kPackageDataRefTypeName_2;
+extern void* kPackageDataRefTypeName;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fa8.
 void* BGSPackageDataBasicTemplate_QTypeS_IAITarget()
 {
-    return &kPackageDataRefTypeName_2;
+    return &kPackageDataRefTypeName;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_QTypeS_IAITarget
 
@@ -7188,7 +7188,7 @@ struct LocalBSTFactoryManager {
 
 extern "C" {
     extern void* autoRegBGSPackageDataRefOLD;
-    extern uint64_t kPackageDataRefTypeName_2;
+    extern uint64_t kPackageDataRefTypeName;
     extern const void* AutoRegisterCreator_vftable_BGSPackageDataRefOLD[];
     void atexit_autoRegBGSPackageDataRefOLD();
     int atexit(void (*func)(void));
@@ -7216,7 +7216,7 @@ int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataRefOLD;
         LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
-        InsertEntry(&mgr.table, kPackageDataRefTypeName_2, creator);
+        InsertEntry(&mgr.table, kPackageDataRefTypeName, creator);
         autoRegBGSPackageDataRefOLD = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataRefOLD));
     }
     return atexit(atexit_autoRegBGSPackageDataRefOLD);
@@ -7237,7 +7237,7 @@ struct LocalBSTFactoryManager {
 
 extern "C" {
     extern void* autoRegBGSPackageDataTargetSelector;
-    extern uint64_t kPackageDataTargetSelectorTypeName_2;
+    extern uint64_t kPackageDataTargetSelectorTypeName;
     extern const void* AutoRegisterCreator_vftable_BGSPackageDataTargetSelector[];
     void atexit_autoRegBGSPackageDataTargetSelector();
     int atexit(void (*func)(void));
@@ -7265,7 +7265,7 @@ int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataTargetSelector;
         LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
-        InsertEntry(&mgr.table, kPackageDataTargetSelectorTypeName_2, creator);
+        InsertEntry(&mgr.table, kPackageDataTargetSelectorTypeName, creator);
         autoRegBGSPackageDataTargetSelector = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataTargetSelector));
     }
     return atexit(atexit_autoRegBGSPackageDataTargetSelector);
@@ -7363,14 +7363,14 @@ void init_kPackageDataLocationWrapperTypeName()
 
 // @f4 0x142a568f0  shared/ai/BGSPackageData.cpp:45
 namespace ns_init_kPackageDataRefTypeName {
-extern unsigned char kPackageDataRefTypeName_2[];
+extern unsigned char kPackageDataRefTypeName[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_kPackageDataRefTypeName();
 
 void init_kPackageDataRefTypeName()
 {
-    BSFixedString_ctor_char(kPackageDataRefTypeName_2, "Ref");
+    BSFixedString_ctor_char(kPackageDataRefTypeName, "Ref");
     atexit_atonexit(atexit_kPackageDataRefTypeName);
 }
 }   // namespace ns_init_kPackageDataRefTypeName
@@ -7379,14 +7379,14 @@ void init_kPackageDataRefTypeName()
 namespace ns_init_kPackageDataTargetSelectorTypeName {
 class BSFixedString;
 
-extern BSFixedString kPackageDataTargetSelectorTypeName_2;
+extern BSFixedString kPackageDataTargetSelectorTypeName;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_kPackageDataTargetSelectorTypeName();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_kPackageDataTargetSelectorTypeName()
 {
-    BSFixedString_ctor_char(&kPackageDataTargetSelectorTypeName_2, "TargetSelector");
+    BSFixedString_ctor_char(&kPackageDataTargetSelectorTypeName, "TargetSelector");
     atexit_atonexit(atexit_kPackageDataTargetSelectorTypeName);
 }
 }   // namespace ns_init_kPackageDataTargetSelectorTypeName
@@ -7631,18 +7631,18 @@ void atexit_kPackageDataLocationWrapperTypeName() { BSFixedString_dtor(&kPackage
 namespace ns_atexit_kPackageDataRefTypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char kPackageDataRefTypeName_2;
+extern char kPackageDataRefTypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_kPackageDataRefTypeName() { BSFixedString_dtor(&kPackageDataRefTypeName_2); }
+void atexit_kPackageDataRefTypeName() { BSFixedString_dtor(&kPackageDataRefTypeName); }
 }   // namespace ns_atexit_kPackageDataRefTypeName
 
 // @f4 0x142bb85e0
 namespace ns_atexit_kPackageDataTargetSelectorTypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char kPackageDataTargetSelectorTypeName_2;
+extern char kPackageDataTargetSelectorTypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_kPackageDataTargetSelectorTypeName() { BSFixedString_dtor(&kPackageDataTargetSelectorTypeName_2); }
+void atexit_kPackageDataTargetSelectorTypeName() { BSFixedString_dtor(&kPackageDataTargetSelectorTypeName); }
 }   // namespace ns_atexit_kPackageDataTargetSelectorTypeName

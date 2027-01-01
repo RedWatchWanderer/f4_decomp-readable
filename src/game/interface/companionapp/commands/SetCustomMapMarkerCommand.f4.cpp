@@ -31,7 +31,7 @@ public:
     void SetPlayerMapMarker(const NiPoint3&, TESForm*);
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 class WorldCameraMode {
 public:
@@ -91,10 +91,10 @@ const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
 {
     TESForm* pmarkerSpace;
     if (isLocalMap) {
-        if (pPlayer_2->GetWorldspace())
-            pmarkerSpace = pPlayer_2->GetWorldspace();
+        if (pPlayer->GetWorldspace())
+            pmarkerSpace = pPlayer->GetWorldspace();
         else
-            pmarkerSpace = pPlayer_2->parentCell;
+            pmarkerSpace = pPlayer->parentCell;
     } else {
         pmarkerSpace = WorldCameraMode::DetermineMapWorld();
     }
@@ -102,7 +102,7 @@ const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
         NiPoint3 markerMapCoord = { fPositionX, fPositionY, 0.0f };
         if (!isLocalMap && !(static_cast<TESWorldSpace*>(pmarkerSpace)->worldFlags & TESWorldSpace::kNoMapCoordinateAdjustment))
             static_cast<TESWorldSpace*>(pmarkerSpace)->AdjustMapMarkerCoord(markerMapCoord, true);
-        pPlayer_2->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
+        pPlayer->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
     }
     void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PipboyCommandResult), 0, false);
     return storage ? new (storage) PipboyCommandResult(commandID, true, false) : nullptr;

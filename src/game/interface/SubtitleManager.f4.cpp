@@ -67,7 +67,7 @@ public:
 };
 
 extern SpeakerHandle BSUntypedPointerHandle_21_5_hNull;   // the null handle
-extern SpeakerHandle hPlayer_2;   // the player's handle
+extern SpeakerHandle hPlayer;   // the player's handle
 
 static SpeakerHandle GetHandle(TESObjectREFR* speaker)
 {
@@ -184,7 +184,7 @@ public:
     }
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class MenuTopicManager {
 public:
@@ -247,12 +247,12 @@ void SubtitleManager::ShowSubtitle(TESObjectREFR* apSpeaker, const BSFixedString
             shouldShow = false;
             if (!bDialogueSubtitles_G.uValue.b)
                 return;
-            if (hPlayer_2.iBits == hspeaker.iBits) {
+            if (hPlayer.iBits == hspeaker.iBits) {
                 shouldShow = true;
-            } else if (pPlayer_2->GetCurrentScene()) {
-                TESQuest* pquest = pPlayer_2->GetCurrentScene()->ParentQuest();
+            } else if (pPlayer->GetCurrentScene()) {
+                TESQuest* pquest = pPlayer->GetCurrentScene()->ParentQuest();
                 SceneSpeakerTest kFunctor = { shouldShow, pquest, hspeaker };
-                BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390(&pPlayer_2->GetCurrentScene()->GetActors(), kFunctor);
+                BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390(&pPlayer->GetCurrentScene()->GetActors(), kFunctor);
             } else {
                 shouldShow = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->CurrentSpeaker().iBits == hspeaker.iBits;
             }
@@ -480,7 +480,7 @@ template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {}
 extern BSReadWriteLock nsSubtitleMgr_SubtitleLock;
 
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 template <class T>
 class NiPointer
@@ -639,7 +639,7 @@ void SubtitleManager::ApplyDistanceCheck()
         }
         if (!removeSpeaker) {
             if (speaker)
-                iter.pEntry->distanceSquared = speaker->GetWorldLocation().GetDistanceSquared(pPlayer_2->GetWorldLocation());
+                iter.pEntry->distanceSquared = speaker->GetWorldLocation().GetDistanceSquared(pPlayer->GetWorldLocation());
             else
                 iter.pEntry->distanceSquared = FLT_MAX;
             ++iter;

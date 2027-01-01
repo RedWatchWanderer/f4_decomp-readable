@@ -186,7 +186,7 @@ namespace {
 void GenerateProjectionMatrix(const NiTransform &aObjectWorldTrans, XMMATRIX &arOutProjection, bool abModelSpace);
 }
 
-static inline RendererState &CurrentState() {
+static inline RendererState &GetRendererShadowState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 static inline void MapGroup(ConstantGroup *group) {
@@ -344,7 +344,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     }
 
     if (pprop->GetFlag(36)) {
-        RendererState &state = CurrentState();
+        RendererState &state = GetRendererShadowState();
         if (state.depthBias != 0) {
             state.dirty |= 8;
             state.depthBias = 0;
@@ -357,7 +357,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         BSFadeNode *pFadeNode = pprop->fadeNode;
         float ffadealpha = apCurrentPass->IsSingleLevel() ? pFadeNode->fMeshLODFadeAmount : pFadeNode->fCurrentFade;
         unsigned int uiref = static_cast<unsigned char>(static_cast<unsigned int>(ffadealpha * 31.0f));
-        RendererState &state = CurrentState();
+        RendererState &state = GetRendererShadowState();
         if (state.stencilMode != 11 || state.stencilRef != uiref) {
             state.dirty |= 4;
             state.stencilMode = 11;
@@ -365,14 +365,14 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         }
     }
     if (!pprop->GetFlag(32)) {
-        RendererState &state = CurrentState();
+        RendererState &state = GetRendererShadowState();
         if (state.alphaBlendWrite != 1) {
             state.dirty |= 4;
             state.alphaBlendWrite = 1;
         }
     }
     if (!pprop->GetFlag(31)) {
-        RendererState &state = CurrentState();
+        RendererState &state = GetRendererShadowState();
         if (state.alphaBlendWrite != 0) {
             state.dirty |= 4;
             state.alphaBlendWrite = 0;
@@ -385,7 +385,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     if (pPerGeometryPS->pBuffer)
         BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pPerGeometryPS->pBuffer, 0);
     BSGraphics::CheckCurrentThread();
-    RendererState &bindings = CurrentState();
+    RendererState &bindings = GetRendererShadowState();
     if (pPerGeometryVS->pBuffer != bindings.vertexConstants) {
         BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pPerGeometryVS->pBuffer);
         bindings.vertexConstants = pPerGeometryVS->pBuffer;

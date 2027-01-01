@@ -2675,7 +2675,7 @@ public:
 };
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint32_t BipedAnim_lambda_bb9b499b_operator_call(lambda_bb9b499b* self, uint64_t apObj)
 {
@@ -2694,7 +2694,7 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(lambda_bb9b499b* self, uint64_t
                 outputValue1 = callResult251;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult251)->value);
                 const uint64_t value781 = reinterpret_cast<uint64_t>(self->bfirstPerson);
-                const uint64_t value821 = pPlayer_2;
+                const uint64_t value821 = pPlayer;
                 const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value781);
                 PlayerCharacter_RemovePlayerLight(value821, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
                 const uint64_t value1031 = outputValue1;

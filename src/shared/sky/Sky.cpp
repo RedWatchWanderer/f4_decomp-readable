@@ -758,7 +758,7 @@ struct LocalType
 	unsigned __int64 u2f8;
 };
 
-extern Type* pPlayer_2;
+extern Type* pPlayer;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern LocalType* BSShaderManager_St;
 unsigned char MagicTarget_IsSpellTarget(void*, unsigned __int64);
@@ -779,11 +779,11 @@ void Sky::ResetWeather()
 	unsigned __int64 udb82 = p502->udb8;
 	if (udb82)
 	{
-	unsigned char spellTarget = MagicTarget_IsSpellTarget(&pPlayer_2->k110, udb82);
+	unsigned char spellTarget = MagicTarget_IsSpellTarget(&pPlayer->k110, udb82);
 	if ((unsigned char)spellTarget)
 	{
 	kLocal8.u0 = BSUntypedPointerHandle_21_5_hNull;
-	MagicTarget_Dispel_BSPointerHandle(&pPlayer_2->k110, udb82, &kLocal8, 0);
+	MagicTarget_Dispel_BSPointerHandle(&pPlayer->k110, udb82, &kLocal8, 0);
 	}
 	}
 	}
@@ -1407,7 +1407,7 @@ struct Holder {
     void* fallback;
 };
 
-extern Player* tes_2;
+extern Player* tes;
 extern Holder* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 void* TESObjectCELL_GetSkyRegion(void* source);
 int32_t TESRegion_GetWeatherOfType(void* target, uint32_t value);
@@ -1416,7 +1416,7 @@ int32_t TESWeatherList_GetWeatherOfType(TESWeatherList* target, uint32_t value);
 int32_t Sky::FindWeatherOfType(uint32_t auiFlagNum)
 {
     void* found = 0;
-    void* source = tes_2->source;
+    void* source = tes->source;
     if (source)
         found = TESObjectCELL_GetSkyRegion(source);
     if (!found)
@@ -1455,7 +1455,7 @@ public:
                            NiColor& fogNear, NiColor& fogFar, NiColor& fogHighNear, NiColor& fogHighFar);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 Sky* Sky_GetInstance();
 void BGSLightingTemplate_GetDataDirectionalColor(const BGSLightingTemplate* lighting, NiColor& color);
 void BGSLightingTemplate_GetDataAmbientColor(const BGSLightingTemplate* lighting, NiColor& color);
@@ -1481,13 +1481,13 @@ void Sky::GetLightingColors(BGSLightingTemplate* apTemplate, NiColor& arDirColor
         BGSLightingTemplate_GetDataFogColorFar(apTemplate, arFogColorFar);
         BGSLightingTemplate_GetDataFogColorHighNear(apTemplate, arFogColorHighNear);
         BGSLightingTemplate_GetDataFogColorHighFar(apTemplate, arFogColorHighFar);
-    } else if (TESObjectCELL* cell = tes_2->interiorCell) {
+    } else if (TESObjectCELL* cell = tes->interiorCell) {
         TESObjectCELL_GetDataDirectionalColor(cell, arDirColor);
-        TESObjectCELL_GetDataAmbientColor(tes_2->interiorCell, arAmbientColor);
-        TESObjectCELL_GetDataFogNearColor(tes_2->interiorCell, arFogColorNear);
-        TESObjectCELL_GetDataFogFarColor(tes_2->interiorCell, arFogColorFar);
-        TESObjectCELL_GetDataFogHighNearColor(tes_2->interiorCell, arFogColorHighNear);
-        TESObjectCELL_GetDataFogHighFarColor(tes_2->interiorCell, arFogColorHighFar);
+        TESObjectCELL_GetDataAmbientColor(tes->interiorCell, arAmbientColor);
+        TESObjectCELL_GetDataFogNearColor(tes->interiorCell, arFogColorNear);
+        TESObjectCELL_GetDataFogFarColor(tes->interiorCell, arFogColorFar);
+        TESObjectCELL_GetDataFogHighNearColor(tes->interiorCell, arFogColorHighNear);
+        TESObjectCELL_GetDataFogHighFarColor(tes->interiorCell, arFogColorHighFar);
     } else if (pExtLightingOverride) {
         BGSLightingTemplate_GetDataDirectionalColor(pExtLightingOverride, arDirColor);
         BGSLightingTemplate_GetDataAmbientColor(pExtLightingOverride, arAmbientColor);
@@ -1531,7 +1531,7 @@ public:
     TESObjectCELL* GetInteriorCell() const { return interiorCell; }
 };
 
-extern "C" TES* tes_2;
+extern "C" TES* tes;
 
 extern "C" float BGSLightingTemplate_GetDataFogNearPlane(BGSLightingTemplate*);
 extern "C" float BGSLightingTemplate_GetDataFogFarPlane(BGSLightingTemplate*);
@@ -1618,17 +1618,17 @@ void Sky::GetFogValuesFromTemplate(BGSLightingTemplate* apTemplate, float& afFog
         afFogClamp = BGSLightingTemplate_GetDataFogClamp(apTemplate);
         afFogHighDensityScale = BGSLightingTemplate_GetDataFogHighDensityScale(apTemplate);
     }
-    else if (TESObjectCELL* pInteriorCell = tes_2->GetInteriorCell())
+    else if (TESObjectCELL* pInteriorCell = tes->GetInteriorCell())
     {
         afFogNear = pInteriorCell->GetDataFogNearPlane();
-        afFogFar = tes_2->GetInteriorCell()->GetDataFogFarPlane();
-        afFogHeightMid = tes_2->GetInteriorCell()->GetDataFogHeightMid();
-        afFogHeightRange = tes_2->GetInteriorCell()->GetDataFogHeightRange();
-        afFogFarHeightMid = tes_2->GetInteriorCell()->GetDataFogFarHeightMid();
-        afFogFarHeightRange = tes_2->GetInteriorCell()->GetDataFogFarHeightRange();
-        afFogPower = tes_2->GetInteriorCell()->GetDataFogPower();
-        afFogClamp = tes_2->GetInteriorCell()->GetDataFogClamp();
-        afFogHighDensityScale = tes_2->GetInteriorCell()->GetDataFogHighDensityScale();
+        afFogFar = tes->GetInteriorCell()->GetDataFogFarPlane();
+        afFogHeightMid = tes->GetInteriorCell()->GetDataFogHeightMid();
+        afFogHeightRange = tes->GetInteriorCell()->GetDataFogHeightRange();
+        afFogFarHeightMid = tes->GetInteriorCell()->GetDataFogFarHeightMid();
+        afFogFarHeightRange = tes->GetInteriorCell()->GetDataFogFarHeightRange();
+        afFogPower = tes->GetInteriorCell()->GetDataFogPower();
+        afFogClamp = tes->GetInteriorCell()->GetDataFogClamp();
+        afFogHighDensityScale = tes->GetInteriorCell()->GetDataFogHighDensityScale();
     }
     else if (pExtLightingOverride)
     {
@@ -1718,7 +1718,7 @@ struct Scene {
     char sceneState[0x58];
     Cell* cell;
 };
-extern Scene* tes_2;
+extern Scene* tes;
 
 struct AmbientPalette {
     AmbientColor directional[3][2];
@@ -1739,7 +1739,7 @@ struct Sky {
     void readPower(float& out, LightingTemplate* source) const {
         if (source) out = BGSLightingTemplate_GetDataAmbientFresnel(source);
         else if (pExtLightingOverride) out = BGSLightingTemplate_GetDataAmbientFresnel(pExtLightingOverride);
-        else if (tes_2->cell) out = TESObjectCELL_GetDataAmbientFresnel(tes_2->cell);
+        else if (tes->cell) out = TESObjectCELL_GetDataAmbientFresnel(tes->cell);
     }
 };
 void Sky_GetDirectionalAmbientColorsFromTemplate(Sky* state, LightingTemplate* apTemplate0,
@@ -1752,19 +1752,19 @@ void Sky_GetDirectionalAmbientColorsFromTemplate(Sky* state, LightingTemplate* a
         unsigned isSpecular = uicolorIndex == 6;
         AmbientColor& rresultColor = isSpecular ? arSpecularTint : aColors[uiaxis][uisign];
         const AmbientColor& rworldSkyColor = isSpecular ? state->current.specular : state->current.directional[uiaxis][uisign];
-        if (!apTemplate0 && !state->pExtLightingOverride && !tes_2->cell)
+        if (!apTemplate0 && !state->pExtLightingOverride && !tes->cell)
             rresultColor = rworldSkyColor;
         else {
             unsigned packed = 0;
             if (apTemplate0) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(apTemplate0, uicolorIndex);
             else if (state->pExtLightingOverride) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(state->pExtLightingOverride, uicolorIndex);
-            else if (tes_2->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes_2->cell, uicolorIndex);
+            else if (tes->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes->cell, uicolorIndex);
             rresultColor.setPacked(packed);
         }
-        if (afBlend > 0 && (apTemplate1 || tes_2->cell || state->usesPrevious())) {
+        if (afBlend > 0 && (apTemplate1 || tes->cell || state->usesPrevious())) {
             AmbientColor start;
             unsigned packed = 0;
-            if (!(apTemplate1 || tes_2->cell || state->usesPrevious()))
+            if (!(apTemplate1 || tes->cell || state->usesPrevious()))
                 start = rworldSkyColor;
             else if (state->usesPrevious()) {
                 if (uicolorIndex == 6) start = state->previous.specular;
@@ -1772,20 +1772,20 @@ void Sky_GetDirectionalAmbientColorsFromTemplate(Sky* state, LightingTemplate* a
             } else {
                 if (apTemplate1) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(apTemplate1, uicolorIndex);
                 else if (state->pExtLightingOverride) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(state->pExtLightingOverride, uicolorIndex);
-                else if (tes_2->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes_2->cell, uicolorIndex);
+                else if (tes->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes->cell, uicolorIndex);
                 start.setPacked(packed);
             }
             rresultColor = start + (rresultColor - start) * afBlend;
         }
     }
     arSpecularFresnel = 1.0f;
-    if (!apTemplate0 && !state->pExtLightingOverride && !tes_2->cell)
+    if (!apTemplate0 && !state->pExtLightingOverride && !tes->cell)
         arSpecularFresnel = state->current.power;
     else
         state->readPower(arSpecularFresnel, apTemplate0);
-    if (afBlend > 0 && (apTemplate1 || tes_2->cell || state->usesPrevious())) {
+    if (afBlend > 0 && (apTemplate1 || tes->cell || state->usesPrevious())) {
         float start = 1.0f;
-        if (!(apTemplate1 || tes_2->cell || state->usesPrevious()))
+        if (!(apTemplate1 || tes->cell || state->usesPrevious()))
             start = state->current.power;
         else if (state->usesPrevious())
             start = state->previous.power;
@@ -1800,12 +1800,12 @@ void Sky_GetDirectionalAmbientColorsFromTemplate(Sky* state, LightingTemplate* a
 namespace ns_Sky_GetRegionForWeather {
 uint64_t TESObjectCELL_GetSkyRegion(TESObjectCELL*);
 
-extern layout::TES* tes_2;
+extern layout::TES* tes;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
 uint64_t Sky_GetRegionForWeather()
 {
-    layout::TES* value1 = tes_2;
+    layout::TES* value1 = tes;
     TESObjectCELL* value2 = value1->pInteriorCell;
     if (value2 == 0) {
         const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerRegionState;

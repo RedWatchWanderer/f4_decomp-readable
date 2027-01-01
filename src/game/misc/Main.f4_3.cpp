@@ -373,9 +373,10 @@ public:
 
 extern BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_BGSFootstepManager;
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
-extern void* Main_pLandLOD;
-extern void* Main_pObjectLOD;
-extern void* Main_pWaterLOD;
+class NiNode;
+extern NiNode* Main_pLandLOD;
+extern NiNode* Main_pObjectLOD;
+extern NiNode* Main_pWaterLOD;
 extern NiPointer<NiRefObject> Main_spWorldRoot;
 extern NiPointer<NiRefObject> Main_spSkyRoot;
 extern NiPointer<NiRefObject> Main_spWeatherRoot;

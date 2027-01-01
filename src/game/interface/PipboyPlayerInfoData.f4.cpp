@@ -971,7 +971,7 @@ public:
 class PlayerCharacter : public Actor
 {
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 class PipboyValue
@@ -1078,12 +1078,12 @@ void PipboyPlayerInfoData::FillWeaponData()
 {
     BSScrapArray<BSTTuple<unsigned int, float> > DamageValuesPerType;
     CollectDamageInfo kCollect(DamageValuesPerType);
-    BGSInventoryList* pInventory = pPlayer_2->pInventoryList;
+    BGSInventoryList* pInventory = pPlayer->pInventoryList;
     if (pInventory)
         pInventory->ForEachItem(kCollect);
     if (DamageValuesPerType.size == 0)
     {
-        DamageValuesPerType.emplace_back(1u, CombatFormulas::GetWeaponDisplayDamage(pPlayer_2->GetUnarmedWeapon(), 0, 1.0f));
+        DamageValuesPerType.emplace_back(1u, CombatFormulas::GetWeaponDisplayDamage(pPlayer->GetUnarmedWeapon(), 0, 1.0f));
     }
 
     LockDataGroup();
@@ -1486,7 +1486,7 @@ public:
 class PlayerCharacter : public Actor
 {
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class PipboyValue
 {
@@ -1623,7 +1623,7 @@ void PipboyPlayerInfoData::FillArmorData()
     ResistInfoArray SlotResistanceValues[9];
     {
         CollectSlotResistances kCollectSlots(SlotResistanceValues);
-        BGSInventoryList* pInventory = pPlayer_2->pInventoryList;
+        BGSInventoryList* pInventory = pPlayer->pInventoryList;
         if (pInventory)
             pInventory->ForEachActiveItem(kCollectSlots);
     }

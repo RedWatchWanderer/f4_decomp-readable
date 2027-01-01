@@ -42,7 +42,7 @@ struct UIState {
     unsigned numPausesGame;
 };
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern UIState *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MainState *pSaveLoadGame;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -287,7 +287,7 @@ void ModelLoader::QueueReference(TESObjectREFR *apRef, IO_TASK_PRIORITY aePriori
         bool delay = false;
         if (abAllowQueueReferenceQueuing) {
             unsigned thread = GetCurrentThreadId();
-            delay = (thread != IOManager_GetThreadID(pIOManager_2) || (apRef->cFormType == 0x41 ? apRef : 0)) &&
+            delay = (thread != IOManager_GetThreadID(pIOManager) || (apRef->cFormType == 0x41 ? apRef : 0)) &&
                     !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->numPausesGame > 0);
         }
         if (delay)

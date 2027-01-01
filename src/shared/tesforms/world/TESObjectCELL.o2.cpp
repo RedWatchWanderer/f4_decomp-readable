@@ -1110,14 +1110,14 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_9d229b4f(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pskyCell = tes_2->pInteriorCell;
+    TESObjectCELL* pskyCell = tes->pInteriorCell;
     if (pskyCell)
         result = TESObjectCELL_lambda_9d229b4f_operator_call(arFunc, pskyCell);
     else
@@ -4713,19 +4713,9 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_bhkPhysicsSystem(BSTScatterTableBa
 namespace ns_BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR
@@ -4734,19 +4724,9 @@ void* BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR(BSTScatterTableScr
 namespace ns_BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem
@@ -12086,7 +12066,8 @@ void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext(v
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext
 
 // @f4 0x1403db210  shared/tesforms/world/BGSEncounterZone.h:141
-extern void* BGSEncounterZone_pNoZone;
+class BGSEncounterZone;
+extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 
 void* BGSEncounterZone_GetNoZone()
 {

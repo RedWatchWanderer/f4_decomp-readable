@@ -713,7 +713,7 @@ struct PlayerUpdateEventSourceHolder
     BSTEventSource<PlayerUpdateEvent> playerUpdateEventSource; // 10  src: reasoned name
 };
 
-extern PlayerReference* pPlayer_2;
+extern PlayerReference* pPlayer;
 extern EquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern PerkPointEventSourceHolder* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
 extern PlayerUpdateEventSourceHolder* BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent;
@@ -752,14 +752,14 @@ public:
 // src: PC_PDB_2019 0x140c3bb60
 void PipboyPlayerInfoData::DoClearSink()
 {
-    if (pPlayer_2)
+    if (pPlayer)
     {
-        pPlayer_2->actorValueChangedEventSource.UnregisterSink(this);
-        pPlayer_2->perkEntryUpdatedEventSource.UnregisterSink(this);
-        pPlayer_2->UnregisterInventoryEventSink(this);
-        if (pPlayer_2->inventoryRef)
+        pPlayer->actorValueChangedEventSource.UnregisterSink(this);
+        pPlayer->perkEntryUpdatedEventSource.UnregisterSink(this);
+        pPlayer->UnregisterInventoryEventSink(this);
+        if (pPlayer->inventoryRef)
         {
-            pPlayer_2->inventoryRef->UnregisterInventoryEventSink(this);
+            pPlayer->inventoryRef->UnregisterInventoryEventSink(this);
         }
     }
     PlayerCharacterQuestEvent_UnregisterSink(this);
@@ -1230,8 +1230,8 @@ public:
     TESObjectREFR* linkedInventory;
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
-extern "C" ObjectRefHandle hPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
+extern "C" ObjectRefHandle hPlayer;
 
 class TESObject {
     unsigned char formState[0x1a];
@@ -1292,7 +1292,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryListEv
     BSTEventSource<BGSInventoryListEvent::Event>*)
 {
     typedef BGSInventoryListEvent::Event Event;
-    if (arEvent.hOwner == hPlayer_2) {
+    if (arEvent.hOwner == hPlayer) {
         if (arEvent.ChangeType >= Event::kObjectChange) {
             if (arEvent.ChangeType == Event::kObjectChange) {
                 UpdateCarryWeightData();
@@ -1310,7 +1310,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryListEv
                 UpdateGoldData();
             UpdateCarryWeightData();
         }
-    } else if (pPlayer_2->linkedInventory && arEvent.hOwner == pPlayer_2->linkedInventory->GetHandle() &&
+    } else if (pPlayer->linkedInventory && arEvent.hOwner == pPlayer->linkedInventory->GetHandle() &&
         arEvent.ChangeType == Event::kObjectChange) {
         UpdateCarryWeightData();
     }
@@ -1324,12 +1324,12 @@ uint64_t PipboyPlayerInfoData_FillArmorData(uint64_t, uint64_t);
 uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
 uint64_t PipboyPlayerInfoData_FillWeaponData(uint64_t, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t self, uint64_t arEvent)
 {
     uint32_t result;
-    const uint64_t value41 = pPlayer_2;
+    const uint64_t value41 = pPlayer;
     const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
     if (!(value111 != value41)) {
         const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arEvent + 0x8);
@@ -1357,11 +1357,11 @@ uint64_t PipboyPlayerInfoData_FillArmorData(uint64_t);
 uint64_t PipboyPlayerInfoData_FillWeaponData(uint64_t);
 uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value41 = hPlayer_2;
+    const uint32_t value41 = hPlayer;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arEvent);
     if (!(value101 != value41)) {
         PipboyDataGroup_LockDataGroup(self - 0xc0);
@@ -1533,7 +1533,7 @@ struct Event {
     uint8_t hItem[4];      // 04
 };
 
-extern uint32_t hPlayer_2;              // the player's form ID
+extern uint32_t hPlayer;              // the player's form ID
 extern PipboyFormList* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;       // the list the entry is looked up in
 BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(PipboyFormList* list, const void* key);    // finds the entry
 bool TESContainer_IsGold(TESObject* form);                                 // whether the form is a special item
@@ -1546,7 +1546,7 @@ void PipboyPlayerInfoData_UpdateCarryWeightData(PipboyPlayerInfoData* data);    
 // For the player's events, runs the update for the entry's kind, then the common update. Continues the chain (0).
 uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, const Event* arEvent)
 {
-    if (arEvent->hOwner == hPlayer_2) {
+    if (arEvent->hOwner == hPlayer) {
         BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEvent->hItem);
         if (pitem) {
             if (TESContainer_IsGold(pitem->pObject)) {
@@ -1606,7 +1606,7 @@ struct BSFixedString {
 };
 extern BSFixedString PipboyPlayerInfoData_GoldKeySC;
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 struct PipboyValue {
     virtual ~PipboyValue();
@@ -1658,7 +1658,7 @@ public:
 void PipboyPlayerInfoData::UpdateGoldData()
 {
     PipboyDataGroup_LockDataGroup();
-    TESObjectREFR* player = pPlayer_2;
+    TESObjectREFR* player = pPlayer;
     PipboyValue* v = 0;
     Entry* e = rPlayerInfoObject.members.Find(PipboyPlayerInfoData_GoldKeySC);
     if (e) v = e->value;

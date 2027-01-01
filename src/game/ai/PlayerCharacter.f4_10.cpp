@@ -197,7 +197,7 @@ public:
   void AddPlayerAction(PLAYER_ACTION, TESObjectREFR *);
   void EvaluateAndSetCommandTypeForTarget(TESObjectREFR *);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 namespace UIUtils {
 void PlayMenuSound(const char *);
 }
@@ -240,7 +240,7 @@ void PlayerCharacter::UpdatePickRef() {
     case Door: {
       REFR_LOCK *plock = picked->GetLock();
       if (plock && (plock->cFlags & 1) &&
-          !picked->IsAnOwner(pPlayer_2, true, false))
+          !picked->IsAnOwner(pPlayer, true, false))
         AddPlayerAction(PickLock, picked);
       break;
     }
@@ -252,7 +252,7 @@ void PlayerCharacter::UpdatePickRef() {
   }
   EvaluateAndSetCommandTypeForTarget(picked);
   bool distanceChanged =
-      wasClose != pPlayer_2->ObjectCloseEnoughToPickUp(picked);
+      wasClose != pPlayer->ObjectCloseEnoughToPickUp(picked);
   PickRefUpdateEvent updateEvent;
   updateEvent.Handle = newData.hActivatePickRef;
   updateEvent.HasChanged =

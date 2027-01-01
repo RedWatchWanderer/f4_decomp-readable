@@ -1013,7 +1013,7 @@ private:
 // The player as a reference: the constructor of PlayerCharacter stores the new object here.
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 // src: modding-community layout (the pointer to the player character)
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140fb9db0
 void GrenadeProjectile::Track()
@@ -1025,7 +1025,7 @@ void GrenadeProjectile::Track()
         BSScopedHandleRef<TESObjectREFR> spshooter(LookupRefByHandle(GetShooterHandle()));
         // A rune the player cast is handed to the player character, which keeps the list of the player's runes.
         if (spshooter && spshooter == TESObjectREFR_pPlayerRefr)
-            pPlayer_2->TrackRune(this);
+            pPlayer->TrackRune(this);
     }
 }
 }   // namespace ns_GrenadeProjectile_Track
@@ -1202,8 +1202,8 @@ public:
     IMovementState actorState;   // Actor's ActorState base at 0x128
 };
 
-extern unsigned int hPlayer_2;       // the player's handle
-extern PlayerCharacter* pPlayer_2;   // the player
+extern unsigned int hPlayer;       // the player's handle
+extern PlayerCharacter* pPlayer;   // the player
 
 class Projectile
 {
@@ -1255,24 +1255,24 @@ void GrenadeProjectile::Handle3DLoaded()
     }
     uiFlags |= 0x8000;
 
-    if (hShooter == hPlayer_2 && WeaponSource && pParentCell && pParentCell->GetHavokWorld()) {
+    if (hShooter == hPlayer && WeaponSource && pParentCell && pParentCell->GetHavokWorld()) {
         CFilter filter;
         hknpAllHitsCollector collector;
         GetCollisionFilter(filter);
 
         // NiPoint3A is 16-byte aligned in the game (OBJ_REFR is 0x30 in the PDB); the kit header does not say so yet
         __declspec(align(16)) NiPoint3A offset;
-        offset.z = pPlayer_2->actorState.DoGetLookingHeight();
+        offset.z = pPlayer->actorState.DoGetLookingHeight();
         offset.x = 0.0f;
         offset.y = 0.0f;
         __declspec(align(16)) NiPoint3A start;
-        start = pPlayer_2->data.Location;
+        start = pPlayer->data.Location;
         start += offset;
 
         bhkPickData pd(filter, start, data.Location);
         pd.pnpCollector = &collector;
         pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
-        if (pPlayer_2->GetParentCell()->GetHavokWorld()->PickObject(pd)) {
+        if (pPlayer->GetParentCell()->GetHavokWorld()->PickObject(pd)) {
             ProcessTargetPick(pd, this);
         }
     }

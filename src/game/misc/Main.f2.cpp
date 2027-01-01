@@ -181,7 +181,7 @@ struct Main {
   bool bInMenuMode, bInDialog;
   void OnIdle_UpdateSky() const;
 };
-extern TES *tes_2;
+extern TES *tes;
 extern SceneGraph *Main_spWorldRoot;
 extern Effects *ImageSpaceManager_pInstance;
 extern bool ImageSpaceEffectSunbeams_bEnabled;
@@ -194,14 +194,14 @@ void DrawWorld_SetGodraySettings(const NVGodrays::MediumSettings *,
 
 // src: PC_PDB_2019 0x140d3a0a0
 void Main::OnIdle_UpdateSky() const {
-  if ((bInMenuMode && !bInDialog) || bFreezeTime || !tes_2 ||
-      !tes_2->pSky)
+  if ((bInMenuMode && !bInDialog) || bFreezeTime || !tes ||
+      !tes->pSky)
     return;
   ImageSpaceEffectSunbeams *psunbeams = ImageSpaceManager_pInstance->effects->sunEffect;
-  if (ImageSpaceEffectSunbeams_bEnabled && !tes_2->pInteriorCell &&
-      tes_2->pSky->pSun) {
+  if (ImageSpaceEffectSunbeams_bEnabled && !tes->pInteriorCell &&
+      tes->pSky->pSun) {
     NiPoint3 sunpos =
-        tes_2->pSky->pSun->spSunGlareNode->m_kWorld.m_Translate;
+        tes->pSky->pSun->spSunGlareNode->m_kWorld.m_Translate;
     NiPoint2 tpos;
     Main_spWorldRoot->camera->WorldPtToScreenPt(sunpos, tpos.x, tpos.y, 0.00001f);
     if (tpos.x >= 0 && tpos.x <= 1 && tpos.y >= 0 && tpos.y <= 1) {
@@ -211,7 +211,7 @@ void Main::OnIdle_UpdateSky() const {
           ImageSpaceEffectSunbeams_fIntensity = 1;
       }
       ImageSpaceEffectSunbeams_SunPos = tpos;
-      ImageSpaceEffectSunbeams_GlareColor = tes_2->pSky->SkyColor[15];
+      ImageSpaceEffectSunbeams_GlareColor = tes->pSky->SkyColor[15];
       psunbeams->bIsActive = true;
     } else {
       if (ImageSpaceEffectSunbeams_fIntensity > 0) {
@@ -225,11 +225,11 @@ void Main::OnIdle_UpdateSky() const {
         psunbeams->bIsActive = true;
     }
   }
-  tes_2->pSky->Update(Main_fFrameAnimTime);
+  tes->pSky->Update(Main_fFrameAnimTime);
   if (NVGodrays_IsEnabled()) {
     NVGodrays::MediumSettings mediumSettings;
     NVGodrays::PostprocessSettings postSettings;
-    tes_2->pSky->GetGodraysSettings(&mediumSettings, &postSettings);
+    tes->pSky->GetGodraysSettings(&mediumSettings, &postSettings);
     DrawWorld_SetGodraySettings(&mediumSettings, &postSettings);
   }
 }

@@ -12,6 +12,7 @@
 #include "types/BSNavmeshMath.h"
 #include "BSPathingLocation.h"
 #include "types/ScrapHeap.h"
+inline float NiPoint3::SqrLength() const { return x * x + y * y + z * z; }
 
 // @f4 0x142563480  bspathfinding/VelocityObstacle.cpp:125
 namespace ns_VelocityObstacle_Polygon_AddVertex {
@@ -272,7 +273,7 @@ namespace VelocityObstacle
 bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arActorPos, const NiPoint3& arVector, float& arfRetFirstIntersection, float& arfRetLastIntersection) const
 {
     bool bClear = false;
-    if (arVector.x * arVector.x + arVector.y * arVector.y + arVector.z * arVector.z > 0.010000001f)
+    if (arVector.SqrLength() > 0.010000001f)
     {
         const NiPoint3 kRelative = arActorPos + arVector - SphereData.Velocity - arActorPos;
         bClear = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.Center, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;

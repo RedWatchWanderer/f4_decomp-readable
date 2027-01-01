@@ -168,7 +168,7 @@ namespace AIProcessPriv {
 bool EvaluateReferenceforAcquire(TESObjectREFR *apRef, __int64 aiData);
 }
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fAIAcquireObjectDistance_uValue_str;
@@ -323,7 +323,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
           }
           self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(apPackage);
         }
-        bool breserve = apActor != pPlayer_2 && TESPackage_GetShouldReserveTarget(apPackage);
+        bool breserve = apActor != pPlayer && TESPackage_GetShouldReserveTarget(apPackage);
         while (!IsListEmpty(self->ObjectList)) {
           self->pAcquireObject = self->ObjectList.m_item;
           BSSimpleList_ObjectstoAcquire_Remove(&self->ObjectList, self->pAcquireObject, 0, 0);

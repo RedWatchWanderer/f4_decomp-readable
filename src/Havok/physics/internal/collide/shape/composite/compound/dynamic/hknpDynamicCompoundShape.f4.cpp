@@ -2204,6 +2204,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -2219,7 +2220,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -2248,6 +2249,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;
     hkInt32 m_size;
 
@@ -2260,7 +2265,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };

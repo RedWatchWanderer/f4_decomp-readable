@@ -1047,7 +1047,7 @@ public:
     NiAVObject* Pick(bhkPickData& arPickData);   // src: PC_PDB_2019 0x1400fbe70
 };
 
-extern TES* tes_2;   // the TES singleton
+extern TES* tes;   // the TES singleton
 
 // src: PC_PDB_2019 (TESObjectREFR; only the slot this function calls is named, the others keep their index)
 
@@ -1084,7 +1084,7 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
         kPickFilter.uiFilter = (kViewerFilter.GetSystemGroup() << 16) | 0x29;   // the viewer's system group, layer 41 (line of sight)
 
         __declspec(align(16)) bhkPickData pickData(kPickFilter, startPosition, targetPosition);
-        NiAVObject* pHit = tes_2->Pick(pickData);
+        NiAVObject* pHit = tes->Pick(pickData);
         TESObjectREFR* sphitref = TESObjectREFR::FindReferenceFor3D(pHit);
         if (sphitref == apTargetRefr)
         {

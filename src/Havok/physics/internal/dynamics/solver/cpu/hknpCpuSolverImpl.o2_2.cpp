@@ -16,6 +16,7 @@ extern "C" {
 extern unsigned long hkMonitorStream_m_instance;
 
 struct ProfileEvent {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
     const void* m_name;      // +0x00
     unsigned int m_ticks;    // +0x08
 };
@@ -73,7 +74,7 @@ void hknpAddActiveBodyPairsProcess(hknpSolverData const* solverData, hknpDeactiv
     if (monitorStream->m_current < monitorStream->m_end) {
         ProfileEvent* h = monitorStream->m_current;
         h->m_name = "TtAddActiveBodyPairs";
-        h->m_ticks = (unsigned int)__rdtsc();
+        h->setTime();
         monitorStream->m_current = h + 1;
     }
 
@@ -92,7 +93,7 @@ void hknpAddActiveBodyPairsProcess(hknpSolverData const* solverData, hknpDeactiv
     if (monitorStream->m_current < monitorStream->m_end) {
         ProfileEvent* h = monitorStream->m_current;
         h->m_name = "Et";
-        h->m_ticks = (unsigned int)__rdtsc();
+        h->setTime();
         monitorStream->m_current = h + 1;
     }
 }

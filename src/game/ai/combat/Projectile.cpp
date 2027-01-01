@@ -1018,7 +1018,8 @@ struct Projectile
 };
 
 extern Mgr* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 bool TESDataHandler_IsFormIDCreated(Mgr* mgr, uint32_t id);
 bool TESObjectREFR_GetRefPersists(Projectile* obj);
@@ -4254,6 +4255,7 @@ BGSMaterialType* Projectile_GetMaterialAtImpact_hknpCollisionResult(
 // @f4 0x140fd1da0  game/ai/combat/Projectile.cpp:2416
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Projectile_GetMaterialAtImpact_CFilter {
+class Actor;
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class BGSMaterialType;
@@ -4346,6 +4348,8 @@ const unsigned char kFormTypeActor = 0x41;
 class TESObjectREFR
 {
 public:
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
+public:
     char cData00[0x1a];
     unsigned char cFormType;        // 0x1a
     char cData1B[0xb8 - 0x1b];
@@ -4380,7 +4384,7 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(TESObjectREFR* apTargetRef, con
     bhkWorld* pphysicsWorld = 0;
     if (apTargetRef)
     {
-        Actor* ptargetActor = apTargetRef->cFormType == kFormTypeActor ? static_cast<Actor*>(apTargetRef) : 0;
+        Actor* ptargetActor = apTargetRef->IsActor();
         if (ptargetActor)
         {
             if (aeDamagedLimb == BGSBodyPartDefs::LIMB_NONE)
@@ -5029,9 +5033,10 @@ struct NiUpdateData
 };
 
 extern GlobalSettings* pSaveLoadGame;
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern float fCellAppTime;
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* object, void* form, void* data);
@@ -5114,7 +5119,7 @@ void Projectile::Do3DLoaded()
 
     if (!Bit64(this->flags260, 1))
     {
-        TES_AttachModel(tes_2, this, this->pParentCell, 0, false, p3D);
+        TES_AttachModel(tes, this, this->pParentCell, 0, false, p3D);
         reinterpret_cast<VoidFn>(this->vtable[0x740 / 8])(this);
         reinterpret_cast<VoidFn>(this->vtable[0x668 / 8])(this);
     }
@@ -5170,7 +5175,7 @@ void Projectile::Do3DLoaded()
     if (!bloadingSaveGame)
     {
         Projectile_TestProjectileInTriggerZone(this);
-        if (this->hShooter_iBits == hPlayer_2 && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
+        if (this->hShooter_iBits == hPlayer && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
             Projectile_AimProjectile(this);
         reinterpret_cast<VoidFn>(this->vtable[0x738 / 8])(this);
         if (this->flags260 & 1)
@@ -5469,7 +5474,7 @@ public:
 };
 
 extern const unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TESAmmo* AmmoJunkJet_DO_pForm;
 
 class bhkNPCollisionObject;
@@ -5899,9 +5904,11 @@ extern "C" bool TES_IsCellLoaded(void* pManager, void* pObject, bool bFlag);
 extern "C" void TaskQueueInterface_QueueProjectile3DLoaded(void* pManager, void* pObject);
 
 // The sound manager.  src: data in the executable
-extern "C" void* tes_2;
+class TES;
+extern "C" TES* tes;
 // The sound starter.  src: data in the executable
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // The object that owns the sound state.  src: reasoned name
 class TESObjectCELL;
@@ -5944,7 +5951,7 @@ bool Projectile::Check3DLoaded()
     if (pParticles != NULL && !BSMagicShaderParticles_QReady(pParticles))
         return false;
 
-    if (!TES_IsCellLoaded(tes_2, pParentCell, true))
+    if (!TES_IsCellLoaded(tes, pParentCell, true))
         return false;
 
     uint8_t bit2a = (uint8_t)(uiFlags >> 0x2a) & 1;

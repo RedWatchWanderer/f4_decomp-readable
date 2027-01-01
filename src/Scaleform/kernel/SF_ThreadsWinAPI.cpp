@@ -212,7 +212,7 @@ namespace ns_Scaleform_Mutex_ctor {
 extern "C" void Scaleform_Waitable_ctor(void* self, bool multiWait);  // Scaleform::Waitable::Waitable  // src: PDB 1.10.155
 
 // The engine's global heap object (Scaleform::Memory::pGlobalHeap).
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // `vftable' of the Scaleform::Mutex / Scaleform::AcquireInterface subobject
 extern const unsigned char Scaleform_Mutex_vftable_Waitable[];
@@ -501,7 +501,7 @@ struct Object {
     uint64_t unk38;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Lock_ctor(Object* object, int arg);
 
@@ -581,7 +581,8 @@ struct Table {
     Slot slots[1];
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_Thread(Table** self)
 {
@@ -664,7 +665,7 @@ extern "C" __declspec(dllimport) int CloseHandle(void *hObject);
 extern const unsigned char Scaleform_Mutex_vftable_Waitable[];
 extern const unsigned char Scaleform_Mutex_vftable_AcquireInterface[];
 extern const unsigned char Scaleform_AcquireInterface_vftable[];
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform__Waitable
 {
@@ -1597,7 +1598,8 @@ struct WaitConditionImpl
     EventPoolEntry* GetNewEvent();
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 EventPoolEntry* WaitConditionImpl::GetNewEvent()
 {

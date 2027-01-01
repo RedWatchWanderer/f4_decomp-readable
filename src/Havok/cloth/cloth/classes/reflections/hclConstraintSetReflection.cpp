@@ -8,7 +8,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hclConstraintSetClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern const hkClassMember hclConstraintSet_Members;
 extern const hkClassEnum hclConstraintSetEnums;
 
@@ -20,6 +20,6 @@ hkClass* hkClass_ctor(hkClass* descriptor, const char* name, const hkClass* pare
 
 void init_hclConstraintSetClass()
 {
-    hkClass_ctor(&hclConstraintSetClass, "hclConstraintSet", &hkReferencedObjectClass_2,
+    hkClass_ctor(&hclConstraintSetClass, "hclConstraintSet", &hkReferencedObjectClass,
                   0x20, 0, 0, &hclConstraintSetEnums, 1, &hclConstraintSet_Members, 2, 0, 0, 0, 0);
 }

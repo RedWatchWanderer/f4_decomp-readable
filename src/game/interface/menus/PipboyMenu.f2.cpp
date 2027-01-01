@@ -786,7 +786,7 @@ BSPCGamepadDeviceHandler* BSInputDeviceManager_QGamepad(BSInputDeviceManager* ap
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern BSTSmartPointer<BSInputEnableLayer> spInputLayer_2;
+extern BSTSmartPointer<BSInputEnableLayer> spInputLayer;
 
 // The function-local strings "Select" and "ZoomIn", their guards and their atexit destructors.
 extern BSFixedString UserEvents_QSelect_SelectStr;
@@ -811,8 +811,8 @@ void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
         if (apEvent->QJustPressed() && !bIsRemoteControl)
         {
             BSTSingletonSDMBase_pinstanceS_PipboyManager->StartExamineMode();
-            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer_2, "Pipboy Examine Mode Input Layer");
-            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(spInputLayer_2->uiLayerID, 0x200, false, UserEvents::SENDER_ID_PIPBOY);
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer, "Pipboy Examine Mode Input Layer");
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(spInputLayer->uiLayerID, 0x200, false, UserEvents::SENDER_ID_PIPBOY);
         }
         else if (apEvent->QReleased())
         {
@@ -826,7 +826,7 @@ void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
             else
             {
                 BSTSingletonSDMBase_pinstanceS_PipboyManager->StopExamineMode();
-                spInputLayer_2.Release();
+                spInputLayer.Release();
             }
         }
         apEvent->eHandled = HANDLED_RESULT_STOP;

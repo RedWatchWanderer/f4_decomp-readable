@@ -941,11 +941,11 @@ bool BGSProcedureSay_GetMentalOnly(const BGSProcedureSay*)
 
 // @f4 0x1406feb40  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes {
-extern const BGSProcedureParamInfo kProcedureSayParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureSayParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureSayParamTypes_2[iparamIndex].type;
+    return kProcedureSayParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes
 
@@ -1003,11 +1003,11 @@ void TESObjectREFR::TESObjectREFR_GetSayToTopic()
 
 // @f4 0x1406feb70  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes {
-extern const BGSProcedureParamInfo kProcedureSayParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureSayParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureSayParamTypes_2[iparamIndex].name;
+    return kProcedureSayParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes
 

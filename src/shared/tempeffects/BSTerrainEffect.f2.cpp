@@ -46,7 +46,7 @@ struct __declspec(align(16)) NiMatrix3 {
 
 extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO;
 struct Terrain;
-extern Terrain* tes_2;
+extern Terrain* tes;
 bool TES_GetLandNormal(Terrain*, const NiPoint3&, NiPoint3&, NiPoint3&);
 struct NiAVObject {
     char transformData[160];
@@ -61,7 +61,7 @@ void NiMatrix3_MakeRotation_utility(NiMatrix3*, float, float, float, float);
 
 void BoneAdjustment::SampleOrientation(const NiMatrix3& arWorldToSkin) {
     NiPoint3 sampleNormal, sampleFaceNormal;
-    TES_GetLandNormal(tes_2, pBone->m_kWorld_m_Translate, sampleNormal, sampleFaceNormal);
+    TES_GetLandNormal(tes, pBone->m_kWorld_m_Translate, sampleNormal, sampleFaceNormal);
     NiPoint3 direction = arWorldToSkin.rotate(sampleFaceNormal);
     NiPoint3 axis = direction.cross(NiPoint3_UNIT_Z);
     axis.unitize();

@@ -360,7 +360,7 @@ public:
 };
 
 // The TES singleton pointer (a data global with no name in the shared map).
-extern TES* tes_2;
+extern TES* tes;
 
 class CombatUtilities
 {
@@ -385,7 +385,7 @@ bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarg
     icolFilter.uiFilter = (icolFilter.uiFilter & ~127u) | (aiCollisionLayer & 127);
     pickData.npCastQuery.m_filterData_m_collisionFilterInfo = icolFilter.uiFilter;
     pickData.SetStartEnd(arAttackerLOSLocation, arTargetLOSLocation);
-    NiAVObject* pobjHit = tes_2->Pick(pickData);
+    NiAVObject* pobjHit = tes->Pick(pickData);
     if (!pobjHit) {
         bresult = true;
     } else {
@@ -883,7 +883,7 @@ struct CollisionGroups {
   }
 };
 extern CollisionGroups *BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
-extern TES *tes_2;
+extern TES *tes;
 // src: PC_PDB_2019 0x1410b8e40
 bool CalculateLOSInternal(Actor *apActor, const NiPoint3 &arStartLocation,
                           const NiPoint3 &arEndLocation,
@@ -899,7 +899,7 @@ bool CalculateLOSInternal(Actor *apActor, const NiPoint3 &arStartLocation,
   pickData.npCastQuery.m_filterData.m_collisionFilterInfo = group << 16;
   pickData.SetStartEnd(arStartLocation, arEndLocation);
   pickData.CustomCollideLayers = auiLayerFlags;
-  NiAVObject *pobjHit = tes_2->Pick(pickData);
+  NiAVObject *pobjHit = tes->Pick(pickData);
   if (pobjHit) {
     if (apRefHit)
       *apRefHit = TESObjectREFR::FindReferenceFor3D(pobjHit);

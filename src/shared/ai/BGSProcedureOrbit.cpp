@@ -2015,20 +2015,20 @@ void BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Destroy(void*, IProcedure* a
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ebdc0  shared/ai/BGSProcedure.h:354
-extern const BGSProcedureParamInfo kProcedureOrbitParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureOrbitParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureOrbitParamTypes(const void*, uint32_t index)
 {
-    return kProcedureOrbitParamTypes_2[index].type;
+    return kProcedureOrbitParamTypes[index].type;
 }
 
 // @f4 0x1406ebde0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes {
-extern const BGSProcedureParamInfo kProcedureOrbitParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureOrbitParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureOrbitParamTypes_2[iparamIndex].name;
+    return kProcedureOrbitParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes
 

@@ -582,7 +582,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer
+extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;   // Pathing singleton instance
 extern BSFixedString IMovementQueryPathingState_TypeString;   // IMovementQueryPathingState::TypeString
 extern SettingT<GameSettingCollection> fFollowerSpacingAtTeleportDoors;
@@ -600,7 +600,7 @@ void Actor::WarpFollowers(const NiPoint3& aLocation, float afAngle, float afPitc
     if (uiFollowerCount == 0)
         return;
 
-    bool bIgnoreVisibility = abMoveFollowersEvenIfVisible || pPlayer_2->IsSleepingorResting();
+    bool bIgnoreVisibility = abMoveFollowersEvenIfVisible || pPlayer->IsSleepingorResting();
     float fSpacing = abUseFollowerSpacing ? fFollowerSpacingAtTeleportDoors.Float() : 0.0f;
 
     float fRadius = GetRadius();
@@ -657,9 +657,9 @@ void Actor::WarpFollowers(const NiPoint3& aLocation, float afAngle, float afPitc
             continue;
         if (follower->IsWaiting())
             continue;
-        if (pPlayer_2->bTravelUseDoor)
+        if (pPlayer->bTravelUseDoor)
             continue;
-        if (!bIgnoreVisibility && follower != pPlayer_2)
+        if (!bIgnoreVisibility && follower != pPlayer)
         {
             if (follower->Get3D() && (follower->nVisFlags & 7) == 7)
                 continue;

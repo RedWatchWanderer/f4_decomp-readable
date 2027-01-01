@@ -123,7 +123,7 @@ class TopicManager
 };
 extern TopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern unsigned LipSynchAnimDB_LipVoiceID_uiExt;
@@ -355,7 +355,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
                       apSoundFile);
         BSSoundHandle_SetOutputModel(&aSoundHand, apOutputModel ? apOutputModel->getModel() : 0);
         TESAudio_CategorizeVoice(*actor, aSoundHand, scene, greeting ? greeting->pTopic : 0, apOutputModel);
-        NiAVObject *node = bisPlayer                   ? PlayerCharacter_GetVoiceFollowNode(pPlayer_2)
+        NiAVObject *node = bisPlayer                   ? PlayerCharacter_GetVoiceFollowNode(pPlayer)
                            : actor->pCurrentProcess ? AIProcess_GetHeadNode(actor->pCurrentProcess)
                                                     : 0;
         BSSoundHandle_SetObjectToFollow(&aSoundHand, node ? node : get3D(actor));

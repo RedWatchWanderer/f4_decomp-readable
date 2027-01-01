@@ -2500,7 +2500,7 @@ class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKe
 class BGSKeywordForm { public: static BGSKeywordForm* GetFormAsKeywordForm(TESForm*); IKeywordFormBase* Keywords() { return reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<char*>(this)+8); } };
 namespace AttachReference { struct Event { Actor* rActor; }; void SendEvent(Event&); }
 extern BGSKeyword* DogmeatCanNotCarryKeyword_pForm;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern int GetExtraDataStackCount(const void*);
 class AttachReferenceHandler { protected: virtual bool executeHandler(Actor&,const BSFixedString&); };
 // src: PC_PDB_2019 0x140f6ef40
@@ -2513,7 +2513,7 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
             BGSKeyword* keyword=DogmeatCanNotCarryKeyword_pForm;
             BGSKeywordForm* pkeywordForm=BGSKeywordForm::GetFormAsKeywordForm(pref->Base());
             BGSObjectInstance refInstance(pref,pref->Extras()->GetInstanceData());
-            if (pPlayer_2->HasInventoryItem(refInstance)) { pproc->SetCurrentRetrieveTarget(0,&arActor); return true; }
+            if (pPlayer->HasInventoryItem(refInstance)) { pproc->SetCurrentRetrieveTarget(0,&arActor); return true; }
             if (keyword && pkeywordForm) {
                 TBO_InstanceData* data=pref->Extras()->GetInstanceData();
                 if (pkeywordForm->Keywords()->HasKeyword(keyword,data)) return true;
@@ -2606,7 +2606,7 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESForm* StimpakObject_pForm;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -2621,10 +2621,10 @@ protected:
 bool UseStimpakHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
     if (&arActor == TESObjectREFR_pPlayerRefr) {
-        AIProcess* const pProcess = pPlayer_2->pCurrentProcess;
+        AIProcess* const pProcess = pPlayer->pCurrentProcess;
         if (pProcess->QCommandType() == COMMAND_TYPE_HEAL) {
-            if (pPlayer_2->GetActorDoingPlayerCommand())
-                return pPlayer_2->FinishCommandHealTarget();
+            if (pPlayer->GetActorDoingPlayerCommand())
+                return pPlayer->FinishCommandHealTarget();
         }
     }
 
@@ -3673,14 +3673,14 @@ public:
 // src: reasoned name (the player as a reference)
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 // src: reasoned name (the player character singleton)
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // src: reasoned name (the equip index of the weapon in the hands)
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 // src: reasoned name (the iron sights event of an actor sighted through the current weapon of the player)
 inline BGSIronSights MakeIronSights(Actor* apActor)
 {
-    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     return BGSIronSights(apActor, weapon.pObject);
 }
 
@@ -3724,7 +3724,7 @@ void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayloa
         arActor.SetSighted(true);
         if (&arActor == TESObjectREFR_pPlayerRefr) {
             arActor.StopCurrentDialogue(false);
-            NiPointer<Actor> spfound(LookupActorByHandle(pPlayer_2->GetAutoAimActorSimple()));
+            NiPointer<Actor> spfound(LookupActorByHandle(pPlayer->GetAutoAimActorSimple()));
             if (spfound) {
                 BSScopedHandleRef<Actor> spactor(spfound);
                 BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(MakeIronSights(spactor));

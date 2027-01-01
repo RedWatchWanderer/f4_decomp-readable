@@ -279,7 +279,7 @@ struct Position
 };
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern ZeroVector* pPlayer_2;
+extern ZeroVector* pPlayer;
 
 bool TESCamera_GetCameraRoot(PlayerCamera*, CameraNode**) throw();
 
@@ -308,7 +308,7 @@ void GetPlayerAimPos(Position* out, void* unused1)
         p[2] = node->z;
     }
     else
-        out->value = pPlayer_2->value;
+        out->value = pPlayer->value;
 }
 
 // @f4 0x140845060  bsmain/BSQueuedResourceCollection.h:216

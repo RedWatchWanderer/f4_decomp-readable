@@ -912,7 +912,8 @@ bool BSAudioManager::SyncedPlaybackManager::HandleStop(BSGameSound& arSound) {
 
 // @f4 0x141ac9a70  bsaudio/BSAudioManager.cpp:1095
 namespace ns_BSAudioManager_QInstance {
-extern void* tManagerInstanceS;
+class BSAudioManager;
+extern BSAudioManager* tManagerInstanceS;
 
 void* BSAudioManager_QInstance()
 {
@@ -922,7 +923,8 @@ void* BSAudioManager_QInstance()
 
 // @f4 0x141ac9a80  bsaudio/BSAudioManager.cpp:1102
 namespace ns_BSAudioManager_QPlatformInstance {
-extern void* tPlatformInstanceS;
+class BSAudio;
+extern BSAudio* tPlatformInstanceS;
 
 void* BSAudioManager_QPlatformInstance()
 {
@@ -932,8 +934,10 @@ void* BSAudioManager_QPlatformInstance()
 
 // @f4 0x141ac9a90  bsaudio/BSAudioManager.cpp:1109
 namespace ns_BSAudioManager_QInitialized {
-extern void* tManagerInstanceS;
-extern void* tPlatformInstanceS;
+class BSAudioManager;
+extern BSAudioManager* tManagerInstanceS;
+class BSAudio;
+extern BSAudio* tPlatformInstanceS;
 
 bool BSAudioManager_QInitialized()
 {
@@ -2863,7 +2867,8 @@ void BSAudioManager_OrientListener(BSAudioManager* object, void* arFront, void* 
 
 // @f4 0x141acceb0  bsaudio/BSAudioManager.cpp:2428
 namespace ns_BSAudioManager_GetListenerPosition {
-extern void* tPlatformInstanceS;
+class BSAudio;
+extern BSAudio* tPlatformInstanceS;
 void BSAudio_GetListenerPosition(void*);
 
 void BSAudioManager_GetListenerPosition()
@@ -2874,7 +2879,8 @@ void BSAudioManager_GetListenerPosition()
 
 // @f4 0x141acced0  bsaudio/BSAudioManager.cpp:2435
 namespace ns_BSAudioManager_GetListenerFront {
-extern void* tPlatformInstanceS;
+class BSAudio;
+extern BSAudio* tPlatformInstanceS;
 void BSAudio_GetListenerFront(void*);
 
 void BSAudioManager_GetListenerFront()
@@ -2885,7 +2891,8 @@ void BSAudioManager_GetListenerFront()
 
 // @f4 0x141accef0  bsaudio/BSAudioManager.cpp:2442
 namespace ns_BSAudioManager_GetListenerTop {
-extern void* tPlatformInstanceS;
+class BSAudio;
+extern BSAudio* tPlatformInstanceS;
 void BSAudio_GetListenerTop(void*);
 
 void BSAudioManager_GetListenerTop()
@@ -2897,7 +2904,8 @@ void BSAudioManager_GetListenerTop()
 // @f4 0x141accf70  bsaudio/BSAudioManager.cpp:2459
 namespace ns_BSAudioManager_GetListenerDistanceSq {
 class BSAudioManager;
-extern "C" void* tPlatformInstanceS;
+class BSAudio;
+extern "C" BSAudio* tPlatformInstanceS;
 extern "C" float* BSAudio_GetListenerPosition(void* self);
 
 extern "C" float BSAudioManager_GetListenerDistanceSq(const BSAudioManager* self, NiPoint3* arEmitterPosition)

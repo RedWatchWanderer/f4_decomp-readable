@@ -1167,7 +1167,7 @@ public:
     int playerField;                              // +0xbc0
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class AIProcess {
 public:
@@ -1188,8 +1188,8 @@ void AIProcess::ClearOccupiedFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState
     if (TESObjectREFR* pFurniture = spoccupiedFurniture)
         pFurniture->SetMarkerUsed(pMiddleHigh->iOccupiedFurnitureMarkerId, arActor, false, true);
 
-    if (reinterpret_cast<PlayerCharacter*>(&arActor) == pPlayer_2)
-        pPlayer_2->playerField = 0;
+    if (reinterpret_cast<PlayerCharacter*>(&arActor) == pPlayer)
+        pPlayer->playerField = 0;
 
     pMiddleHigh->bFurnitureAnimationPlayed = false;
     pMiddleHigh->hOccupiedFurniture.iBits = 0;
@@ -2421,7 +2421,7 @@ public:
     BGSKeyword* scaleKeyword;
 };
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
-extern TES* tes_2;
+extern TES* tes;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern bool AIProcess_QAggroRadiusStarted(const AIProcess*);
 extern class TESPackage * AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
@@ -2485,7 +2485,7 @@ bool AIProcess::SitOrSleep(Actor& arActor) {
         case 1:
         case 5: {
             Actor_ClearPath(&arActor);
-            int epriority = TES_GetCellPriority(tes_2, arActor.pParentCell, 0);
+            int epriority = TES_GetCellPriority(tes, arActor.pParentCell, 0);
             if (BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(arActor, pMiddleHigh->SubGraphHandleA + 5, &epriority) &&
                 PlayFurnitureAnimation(*this, arActor, *furniture, pMiddleHigh->FurniturePathPoint,
                               pMiddleHigh->fFurnitureAngle, pMiddleHigh->pFurnitureIdle, pMiddleHigh->CurrentFurnitureSubgraphID)) {
@@ -3356,7 +3356,7 @@ private:
 };
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool bhkWorld_bAddBipedWhenKeyframed;
 
 namespace TESFurnitureEvent {
@@ -3579,7 +3579,7 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
 
     const bool exitingFurniture = wasOccupied && !bisDownC;
     if (furniture.get() && ((ecurrentSitSleepStateC == SIT_SLEEP_NORMAL && state != SIT_SLEEP_NORMAL) || exitingFurniture)) {
-        if (actor != TESObjectREFR_pPlayerRefr || pPlayer_2->AllowsFurnitureEvents()) {
+        if (actor != TESObjectREFR_pPlayerRefr || pPlayer->AllowsFurnitureEvents()) {
             if (exitingFurniture)
                 TESObjectREFR_Events::SendExitFurniture(furniture, NiPointer<TESObjectREFR>(actor));
             else
@@ -5061,7 +5061,7 @@ class NiNode;
 class bhkCharacterController;
 
 // The player reference (src: PDB 1.10.155): a .data global the shared map does not name.
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 // The escort wait distances (src: PDB 1.10.155): the interior and exterior settings' values, .data globals the shared map does not name.
 extern float fAIEscortWaitDistanceInterior_uValue_str;
 // The x-marker form (src: PDB 1.10.155): a .data global the shared map does not name.
@@ -5487,7 +5487,7 @@ public:
     void UnequipItems(Actor*, const BSScrapArray<EquippedItem>&, bool);
 };
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern bool bAllowShadowcasterNPCLights_uValue_str;
 extern float appTimer_fDelta;
 
@@ -5558,7 +5558,7 @@ void AIProcess::ComputeShouldUseTorch(Actor* apActor) {
         return;
 
     if (!Actor_IsInSittingSleepingState(apActor, false) && !(pMiddleHigh && pMiddleHigh->pFurnitureIdle) &&
-        (!Actor_IsSneaking(pPlayer_2) || !Actor_IsFollowing_2(apActor, pPlayer_2))) {
+        (!Actor_IsSneaking(pPlayer) || !Actor_IsFollowing_2(apActor, pPlayer))) {
         if (reinterpret_cast<ActorSceneAccess*>(apActor)->methods->CheckTorchState(apActor) ||
             Actor_IsInSittingSleepingState(apActor, false))
             return;
@@ -5601,10 +5601,10 @@ void AIProcess::ComputeShouldUseTorch(Actor* apActor) {
         UnequipTorch visitor = {apActor};
         torchArray.ForEach(visitor);
 
-        Actor* player = pPlayer_2;
+        Actor* player = pPlayer;
         if (player->nStance == 1 &&
             (!ActorState_DoGetMoveModeBits(player, 0x400) || PowerArmor::QActorInPowerArmor(*player)) &&
-            !Actor_IsOnMount(player) && Actor_IsFollowing_2(apActor, pPlayer_2))
+            !Actor_IsOnMount(player) && Actor_IsFollowing_2(apActor, pPlayer))
             TESObjectREFR_ShowDefaultOffAddonLights(GetActor3D(apActor) ? GetActor3D(apActor)->AsNode() : 0, false, false);
     }
 }
@@ -6460,9 +6460,9 @@ public:
     void Deallocate(void*, bool);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float appTimer_fDelta;
 extern const PROCEDURE* const Procedure_Action[];
@@ -6569,10 +6569,10 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor)
         if (pMiddleHigh)
             pMiddleHigh->usUpdate3DModel = 0;
         TESObjectCELL* pcell = apActor->parentCell;
-        if (pcell && tes_2->IsCellLoaded(pcell, false)) {
+        if (pcell && tes->IsCellLoaded(pcell, false)) {
             apActor->Set3D(nullptr, true);
             ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            loader->QueueReference(apActor, tes_2->GetCellPriority(pcell, nullptr), false);
+            loader->QueueReference(apActor, tes->GetCellPriority(pcell, nullptr), false);
         }
         return;
     }
@@ -6642,7 +6642,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor)
             NiPointer<TESObjectREFR> resolvedTarget;
             RefrHandleManager::GetSmartPointer(hTarget, resolvedTarget);
             const ResolvedReference target(resolvedTarget.get());
-            if (target.get() != pPlayer_2)
+            if (target.get() != pPlayer)
                 CreateFollowforEscort(apActor, pPack);
             AddToProcedureIndexRunning(apActor, 1);
             break;
@@ -6676,9 +6676,9 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor)
                     if (!(distanceSquared > radius * radius * 0.25f))
                         AddToProcedureIndexRunning(apActor, 1);
                 }
-            } else if (!pPlayer_2->IsPlayerFollower(apActor)) {
+            } else if (!pPlayer->IsPlayerFollower(apActor)) {
                 const int followerLimit = iNumberActorsAllowedToFollowPlayer.uValue.i;
-                if (pPlayer_2->GetNumberOfFollowers() < followerLimit)
+                if (pPlayer->GetNumberOfFollowers() < followerLimit)
                     pPack->SetWaiting(false);
             }
             break;
@@ -7084,7 +7084,7 @@ private:
 };
 
 extern "C" const PROCEDURE* const Procedure_Action[];
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" bool TESObjectREFR_GetRefPersists(const TESForm* form);
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);
@@ -7211,7 +7211,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     if (!reference) {
                         AddToProcedureIndexRunning(apActor, 1);
                     } else {
-                        if (reference->AsActor() && reference != pPlayer_2 && package->PackData_cPackType == TESPackage::kEscortPackage)
+                        if (reference->AsActor() && reference != pPlayer && package->PackData_cPackType == TESPackage::kEscortPackage)
                             CreateFollowforEscort(apActor, CurrentPackage_pPackage);
                     }
                     ProcessActivateOneHour(apActor);
@@ -8155,7 +8155,7 @@ inline const Actor* TESForm::IsActor() const
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 // The frame-time delta (src: PDB 1.10.155: the delta of the global timer at 0x145b5b6c0) and the trespass
 // warning timer setting's value (src: PDB 1.10.155: fAITrespassWarningTimer at 0x14371b490, its float value).
 extern float appTimer_fDelta;
@@ -8253,9 +8253,9 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
     BGSArrestEvent arrestevent(apActor, pTargetActor, pLocation, icrimetype);
     BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(BGSArrestEvent_uiIndex, &arrestevent);
 
-    if (pTargetActor == pPlayer_2)
+    if (pTargetActor == pPlayer)
     {
-        if (pPlayer_2->GetCrimeGoldValue(apActor->GetCrimeTrackingFaction()) == 0)
+        if (pPlayer->GetCrimeGoldValue(apActor->GetCrimeTrackingFaction()) == 0)
         {
             apActor->EndInterruptPackage(false);
             return;
@@ -8270,10 +8270,10 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
         return;
     }
 
-    if (pTargetActor == pPlayer_2 && pPlayer_2->IsSleepingorResting() &&
-        !pPlayer_2->bTransporting)
+    if (pTargetActor == pPlayer && pPlayer->IsSleepingorResting() &&
+        !pPlayer->bTransporting)
     {
-        pPlayer_2->InterruptSleep();
+        pPlayer->InterruptSleep();
         return;
     }
 
@@ -8282,11 +8282,11 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
         TESFaction* pfaction = apActor->GetCrimeTrackingFaction();
         if (pfaction)
             pfaction->SetPCAnEnemy(true, true);
-        EnterCombat(apActor, pPlayer_2, 0);
+        EnterCombat(apActor, pPlayer, 0);
         return;
     }
 
-    if (!apActor->Request360LOS(pPlayer_2, DETECTION_PRIORITY_NORMAL))
+    if (!apActor->Request360LOS(pPlayer, DETECTION_PRIORITY_NORMAL))
         return;
 
     if (palarmpack->bForceGreet || QTalkingtoPC())
@@ -8305,7 +8305,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
             return;
         }
         MenuTopicManager* pMenuTopicManager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // Q14: the menu topic manager, kept for the bytes (the PDB lists no such local); 1409 B with it, 1406 B without
-        pMenuTopicManager->SpeakerShutMenu(pActorInDialogue, pPlayer_2->GetCurrentScene(), true);
+        pMenuTopicManager->SpeakerShutMenu(pActorInDialogue, pPlayer->GetCurrentScene(), true);
         return;
     }
 
@@ -8319,8 +8319,8 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
     if (!bMoreFlag)
         return;
     apActor->GetCrimeTrackingFaction()->SetPCAnEnemy(false, false);
-    pPlayer_2->pCurrentProcess->SetEndAlarm(true);
-    BSTSingletonSDMBase_pinstanceS_CombatManager->StopCombatWithActor(pPlayer_2);
+    pPlayer->pCurrentProcess->SetEndAlarm(true);
+    BSTSingletonSDMBase_pinstanceS_CombatManager->StopCombatWithActor(pPlayer);
     palarmpack->bForceGreet = true;
 }
 }   // namespace ns_AIProcess_ProcessPursue_MiddleHigh

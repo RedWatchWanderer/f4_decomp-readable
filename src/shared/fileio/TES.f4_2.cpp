@@ -207,7 +207,7 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* BSRangeNode_pVisibilityChangedCB;
-extern Renderer_pPlayer_2* pPlayer_2;
+extern Renderer_pPlayer_2* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern uint32_t iInteriorBufferSize_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
@@ -215,7 +215,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 extern void* BSShaderManager_St[5];
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
-extern GridCellArray* pIOManager_2;
+extern GridCellArray* pIOManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern Array_TES_dtor* BGSDefaultObject_pAllObjectsA;
 
@@ -274,7 +274,7 @@ TES::~TES()
         ExteriorCellLoader_Release();
         saved.Restore();
     }
-    pPlayer_2->vtbl->SetState(pPlayer_2, 0, true);
+    pPlayer->vtbl->SetState(pPlayer, 0, true);
     pObjFog = 0;
     pObjLight = 0;
     pSky = 0;
@@ -339,16 +339,16 @@ TES::~TES()
         }
         saved.Restore();
     }
-    IOManager_Pause(pIOManager_2);
+    IOManager_Pause(pIOManager);
     {
         ContextSave_TES_dtor saved(0xe);
         if (BSTSingletonSDMBase_pinstanceS_ModelLoader) {
             ModelLoader_dtor(BSTSingletonSDMBase_pinstanceS_ModelLoader);
             BSTSingletonSDMBase_pinstanceS_ModelLoader = 0;
         }
-        if (pIOManager_2)
-            pIOManager_2->DeleteSelf(1);
-        pIOManager_2 = 0;
+        if (pIOManager)
+            pIOManager->DeleteSelf(1);
+        pIOManager = 0;
         saved.Restore();
     }
     if (pGridCellA)

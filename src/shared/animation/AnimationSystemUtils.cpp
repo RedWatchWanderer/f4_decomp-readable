@@ -2165,7 +2165,8 @@ struct Object2
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
-extern void* spQueuedAnimationTextData;
+namespace BShkbHkxDB { class QueuedHandles; }
+extern BShkbHkxDB::QueuedHandles* spQueuedAnimationTextData;
 unsigned char AnimationClipDataSingleton_ContainsSubgraphAndOffsetData(void*, void*);
 unsigned char AnimationClipDataSingleton_QueueSubgraphAndOffsetData(void*, void*, void*);
 
@@ -3384,7 +3385,8 @@ struct Object3
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
-extern void* spQueuedAnimationTextData;
+namespace BShkbHkxDB { class QueuedHandles; }
+extern BShkbHkxDB::QueuedHandles* spQueuedAnimationTextData;
 unsigned char AnimationClipDataSingleton_ContainsSubgraphAndOffsetData(void*, void*);
 unsigned char AnimationClipDataSingleton_QueueSubgraphAndOffsetData(void*, void*, void*);
 
@@ -4983,7 +4985,8 @@ struct BGSGamebryoSequenceGeneratorHolderSingleton
 };
 
 extern BGSGamebryoSequenceGeneratorHolderSingleton* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
-extern void* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
+class IGamebryoSequenceGeneratorHolderSingleton;
+extern IGamebryoSequenceGeneratorHolderSingleton* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 
 void BGSGamebryoSequenceGeneratorHolderSingleton_KillSDM()
 {
@@ -5008,7 +5011,8 @@ struct BSLimbIKModifierUtility {
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;  // the cached result
-extern void* BSILimbIKModifierSingleton_pInstanceS;        // a pointer cleared with it
+class BSILimbIKModifierSingleton;
+extern BSILimbIKModifierSingleton* BSILimbIKModifierSingleton_pInstanceS;        // a pointer cleared with it
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
@@ -5034,7 +5038,8 @@ struct BSiStateTaggingListenerSingleton {
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;  // the cached result
-extern void* IiStateTaggingListenerSingleton_pInstance;        // a pointer cleared with it
+class IiStateTaggingListenerSingleton;
+extern IiStateTaggingListenerSingleton* IiStateTaggingListenerSingleton_pInstance;        // a pointer cleared with it
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.

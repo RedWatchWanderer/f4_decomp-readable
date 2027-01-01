@@ -6323,6 +6323,7 @@ void** BSResource_REntryCache_Search_BSStaticTriShapeDB(void* self, const void* 
 // BSResource::ID: file, extension and directory identifiers. // src: PDB 1.10.155
 struct ID
 {
+    uint64_t QFileAndExt() const { return (static_cast<uint64_t>(uiExt) << 32) | uiFile; }
     unsigned int uiFile;
     unsigned int uiExt;
     unsigned int uiDir;
@@ -6348,8 +6349,8 @@ BSResource_Entry* BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(v
     if (pentry == nullptr || (void*)pentry == BSResource_REntryCache_deadbeef_BSStaticTriShapeDB)
         return nullptr;
 
-    bool sameFile = ((uint64_t)pentry->NameID.uiExt << 32 | pentry->NameID.uiFile) ==
-                    ((uint64_t)id->uiExt << 32 | id->uiFile);
+    bool sameFile = pentry->NameID.QFileAndExt() ==
+                    id->QFileAndExt();
     bool sameDir = pentry->NameID.uiDir == id->uiDir;
     if ((sameFile & sameDir) == 0)
         return nullptr;

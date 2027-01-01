@@ -267,7 +267,7 @@ public:
   BipedAnim **GetBiped() throw() { return methods->GetBiped(this); }
 };
 class PlayerCharacter;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 
 namespace BGSBodyPartDefs {
@@ -310,7 +310,7 @@ void ExtraDismemberedLimbs::Dismember(TESObjectREFR *apRef,
     } else if (apRef) {
       Actor *pactor =
           apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
-      if (pactor && apRef != reinterpret_cast<TESObjectREFR *>(pPlayer_2)) {
+      if (pactor && apRef != reinterpret_cast<TESObjectREFR *>(pPlayer)) {
         BipedAnim_BuildObjectArray(*pactor->GetBiped(), pdismemberedLimb->Objects);
         if (index) {
           for (int i = index - 1; i >= 0; --i) {

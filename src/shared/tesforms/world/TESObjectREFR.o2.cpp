@@ -12149,7 +12149,8 @@ struct Context {
 };
 
 extern char BSConnectPoint_ChildOrigin_TagS;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 Info* NiObjectNET_GetExtraData(NiAVObject* node, const char* name);
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t flags, const uint8_t* data, uint8_t value);

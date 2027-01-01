@@ -153,14 +153,14 @@ void init_hkbVariableBindingSetBindingClass()
 // @f4 0x142ae9400  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:193
 extern unsigned char hkbVariableBindingSet_Default[];
 extern unsigned char hkbVariableBindingSet_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbVariableBindingSetClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbVariableBindingSetClass()
 {
-    hkClass_ctor(hkbVariableBindingSetClass, "hkbVariableBindingSet", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbVariableBindingSet_Members, 4, hkbVariableBindingSet_Default, 0, 0, 2);
+    hkClass_ctor(hkbVariableBindingSetClass, "hkbVariableBindingSet", hkReferencedObjectClass, 40, 0, 0, 0, 0, hkbVariableBindingSet_Members, 4, hkbVariableBindingSet_Default, 0, 0, 2);
 }
 
 // @f4 0x142ae9470  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:235

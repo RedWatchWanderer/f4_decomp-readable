@@ -915,7 +915,7 @@ public:
     BGSInventoryList* pInventoryList;
 };
 
-extern TESObjectREFR* pPlayer_2;   // the player
+extern TESObjectREFR* pPlayer;   // the player
 
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 void TESObjectREFR_RemoveTemporaryInventoryItems(TESObjectREFR* apRef);              // TESObjectREFR::RemoveTemporaryInventoryItems
@@ -928,7 +928,7 @@ struct AddTemporaryArmorFunctor
         if (arItem.pObject->cFormType == TESBoundObject::FORM_TYPE_ARMO)
         {
             BGSInventoryItem kItem(arItem);
-            pPlayer_2->AddTemporaryInventoryItem(kItem);
+            pPlayer->AddTemporaryInventoryItem(kItem);
         }
         return BSContainer::Continue;
     }
@@ -958,7 +958,7 @@ public:
 // src: PC_PDB_2019 0x140ba4040
 void PowerArmorModMenu::AddTemporaryItemsToPlayer()
 {
-    TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer_2);
+    TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer);
     TESObjectREFR* parmorRef = spWorkbenchRef;
     if (parmorRef)
     {

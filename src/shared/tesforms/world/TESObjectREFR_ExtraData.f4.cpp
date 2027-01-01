@@ -1939,7 +1939,7 @@ public:
   static int GetFormValue(const TESForm *, const TBO_InstanceData *);
 };
 extern BGSKeyword *PowerArmor_GetFurnitureKeyword();
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern int iCrimeStealDontCareValue_uValue_str;
 enum OwnerFormType {
@@ -2041,18 +2041,18 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
         }
       }
       if (!result &&
-          (apTestOwner == pPlayer_2->GetActorDoingPlayerCommand() ||
+          (apTestOwner == pPlayer->GetActorDoingPlayerCommand() ||
            apTestOwner->IsPlayerTeammate())) {
-        if (pownership == pPlayer_2->GetNPC())
+        if (pownership == pPlayer->GetNPC())
           goto owned;
         else {
-          PlayerCharacter *player = pPlayer_2;
+          PlayerCharacter *player = pPlayer;
           if (player->IsFriendAnOwner(pownership, GetValue()))
             goto owned;
         }
       }
       if (!result && apTestOwner == TESObjectREFR_pPlayerRefr && pfac) {
-        PlayerCharacter *player = pPlayer_2;
+        PlayerCharacter *player = pPlayer;
         result = player->IsFriendAnOwner(pownership, GetValue());
       }
     }

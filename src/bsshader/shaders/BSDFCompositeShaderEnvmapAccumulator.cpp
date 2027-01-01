@@ -306,7 +306,8 @@ namespace BSDFCompositeShaderEnvmapAccumulator
 }   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_CopyPendingTexturesToArray
 
 // @f4 0x14289cc80  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:258
-extern void* BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
+namespace BSGraphics { class Texture; }
+extern BSGraphics::Texture* BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 
 void* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray()
 {

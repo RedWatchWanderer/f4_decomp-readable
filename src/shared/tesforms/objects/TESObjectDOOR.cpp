@@ -734,7 +734,7 @@ struct LockLevelEntry {
 extern const char* sOpen_uValue_str;
 extern const char* sClose_uValue_str;
 extern const char* sUnlock_uValue_str;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern LockLevelEntry* pLockLevelNames[];
 
 bool TESObjectREFR_GetInaccessible(const TESObjectREFR* refr);
@@ -778,7 +778,7 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
         }
 
         bool blocked = plock != 0 && (plock->cFlags & 1) != 0
-            && !TESObjectDOOR_CanActorIgnoreLock(apItemActivated, pPlayer_2, true, true);
+            && !TESObjectDOOR_CanActorIgnoreLock(apItemActivated, pPlayer, true, true);
         int elevel = plock ? REFR_LOCK_GetLockLevel(plock, apItemActivated) : 9;
 
         if (ptele) {
@@ -795,7 +795,7 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
                             BGSLocalizedString_QString((const BSFixedString *)(&teleName)), label);
                     } else {
                         const char* lockText;
-                        if (plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->iFormID, true))
+                        if (plock->pKey && TESObjectREFR_HasObjectId(pPlayer, plock->pKey->iFormID, true))
                             lockText = BGSLocalizedString_QString(&plock->pKey->strFullName);
                         else
                             lockText = pLockLevelNames[elevel]->label;
@@ -816,7 +816,7 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n[%s]", TESObjectREFR_GetDisplayFullName(apItemActivated), label);
                 } else {
                     const char* lockText;
-                    if (plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->iFormID, true))
+                    if (plock->pKey && TESObjectREFR_HasObjectId(pPlayer, plock->pKey->iFormID, true))
                         lockText = BGSLocalizedString_QString(&plock->pKey->strFullName);
                     else
                         lockText = pLockLevelNames[elevel]->label;
@@ -1047,7 +1047,7 @@ struct WorldState {
 };
 extern WorldState *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern bool bStaticWasInInterior;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern __declspec(thread) unsigned etMemContextS;
 
 struct AutoMemContext {
@@ -1072,11 +1072,11 @@ void TESObjectDOOR::HandlePlayerTeleport(
   TESObjectREFR *spdoorref = resolved.m_pObject;
   if (spdoorref) {
     if (spdoorref->data_pObjectReference == this) {
-      if (!pPlayer_2->GetInterior() &&
-          !pPlayer_2->GetWorldspace()->CantTravelFrom())
-        pPlayer_2->currentProcess->SetDoorActivated(ahActivatedDoor, false);
-      pPlayer_2->bTransporting = true;
-      pPlayer_2->HaveFollowersRecheckPackages();
+      if (!pPlayer->GetInterior() &&
+          !pPlayer->GetWorldspace()->CantTravelFrom())
+        pPlayer->currentProcess->SetDoorActivated(ahActivatedDoor, false);
+      pPlayer->bTransporting = true;
+      pPlayer->HaveFollowersRecheckPackages();
       ClearQuickContainerEvent event = {};
       if (!BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent)
         BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent =
@@ -1103,11 +1103,11 @@ void TESObjectDOOR::HandlePlayerTeleport(
         loc.bSkyTransition = sky;
         loc.bPreventLoadMenu = prevent;
         loc.bAllowAutoSave = prevent ^ true;
-        pPlayer_2->RequestPositionPlayer(loc);
-        bStaticWasInInterior = pPlayer_2->pParentCell &&
-                        pPlayer_2->pParentCell->IsInterior();
+        pPlayer->RequestPositionPlayer(loc);
+        bStaticWasInInterior = pPlayer->pParentCell &&
+                        pPlayer->pParentCell->IsInterior();
       }
-      pPlayer_2->bTransporting = false;
+      pPlayer->bTransporting = false;
     }
   }
 }
@@ -1174,7 +1174,7 @@ public:
     TESRace* pRace;
     bool HasObjects(TESBoundObject*, PACKAGE_OBJECT_TYPE, int, unsigned, PACKAGE_OBJECT_TYPE&) const;
 };
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern TESBoundObject* pLockpick;
 
 class TESObjectDOOR {
@@ -1193,7 +1193,7 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
         eUseItem = COMMAND_REFUSAL_IMPOSSIBLE;
     } else if (pLock && (pLock->cFlags & 1)) {
         if (abOwned && afMoralityMult > 2.0f) {
-            apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseOwned, pPlayer_2, 0, false, false, true, false);
+            apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseOwned, pPlayer, 0, false, false, true, false);
             eUseItem = COMMAND_REFUSAL_MORAL;
             goto done;
         }
@@ -1210,11 +1210,11 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
             }
         }
         eUseItem = COMMAND_REFUSAL_IMPOSSIBLE;
-        apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
+        apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
     } else if (pTel) {
         eUseItem = COMMAND_REFUSAL_ANY;
-        apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
+        apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
     }
 done:
@@ -1391,7 +1391,7 @@ struct TESBoundObject
 	unsigned int iFormFlags;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned __int64 TESObjectREFR_GetTeleport(TESObjectREFR*);
 unsigned char PlayerCharacter_IsSleepingorResting(unsigned __int64);
 void TESObjectREFR_PlayOneShotSoundAtRef(TESObjectREFR*, unsigned __int64);
@@ -1410,7 +1410,7 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, TESObjectREFR* apItemActivate
 	{
 	if (apThis->u50)
 	{
-	unsigned char sleepingorResting = PlayerCharacter_IsSleepingorResting(pPlayer_2);
+	unsigned char sleepingorResting = PlayerCharacter_IsSleepingorResting(pPlayer);
 	if (!(unsigned char)sleepingorResting)
 	{
 	TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, apThis->u50);
@@ -1443,7 +1443,8 @@ class TESObjectREFR;
 extern "C" void* TESObjectREFR_GetTeleport(void* self);
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void TESObjectREFR_PlayOneShotSoundAtRef(void* self, void* arg);
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 class BGSTransform;
 struct TESObjectDOOR {
@@ -1458,7 +1459,7 @@ extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, TESObjectREF
     }
     if (self->PreviewTransform_pTransform != nullptr && apItemActivated != nullptr) {
         if (TESObjectREFR_GetTeleport(apItemActivated) == nullptr) {
-            if (!PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
+            if (!PlayerCharacter_IsSleepingorResting(pPlayer)) {
                 TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, self->PreviewTransform_pTransform);
             }
         }
@@ -1507,13 +1508,14 @@ extern "C" void TESObjectDOOR_CanActorOpenDoor(TESObjectREFR* apDoorRef, Actor* 
 namespace ns_TESObjectDOOR_RequestTransitionCell {
 extern uint32_t ExtraDataList_IncTransCellCount(void *data);
 extern void TES_PreloadInterior(void *manager, void *object);
-extern void *tes_2;
+class TES;
+extern TES* tes;
 // src: reasoned — sends objects without a data count to the current manager.
 void DispatchObjectWithoutData(layout::TESObjectCELL* arCell) {
   void *data =
       arCell->spExtraList.pPtr;
   if (!ExtraDataList_IncTransCellCount(data))
-    TES_PreloadInterior(tes_2, arCell);
+    TES_PreloadInterior(tes, arCell);
 }
 }   // namespace ns_TESObjectDOOR_RequestTransitionCell
 
@@ -1540,7 +1542,7 @@ struct ObjectProcessor
     void TES_RemoveCellFromInteriorBuffer(TESObjectCELL* a_object);
 };
 
-extern ObjectProcessor* tes_2;
+extern ObjectProcessor* tes;
 
 struct TESObjectCELL
 {
@@ -1553,7 +1555,7 @@ struct TESObjectCELL
 void TESObjectCELL::TESObjectDOOR_ReleaseTransitionCell()
 {
     if (ExtraDataList_DecTransCellCount(spExtraList) == 0 && !(static_cast<unsigned char>(pSaveLoadGame->flags >> 1) & 1)) {
-        tes_2->TES_RemoveCellFromInteriorBuffer(this);
+        tes->TES_RemoveCellFromInteriorBuffer(this);
     }
 }
 }   // namespace ns_TESObjectDOOR_ReleaseTransitionCell
@@ -2926,7 +2928,8 @@ namespace ns_TESObjectDOOR_lambda_789b5c97_operator_call {
 extern "C" bool ShouldRefMoveWithTransCell(void* self);
 extern "C" bool TESObjectDOOR_IsRefInTransitionCell(void* self, void* a);
 extern "C" void MoveRefToLinkedCell(void* a, void* b, void* c, void* d);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 struct Cls {
     void** apItemActivated;

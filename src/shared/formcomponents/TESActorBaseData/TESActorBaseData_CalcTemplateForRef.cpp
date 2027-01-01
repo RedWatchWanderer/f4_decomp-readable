@@ -707,7 +707,8 @@ struct ACTOR_BASE_DATA
 // TESForm::ReserveUnloadedFormID (a static member the shared TESForm header does not declare)
 void TESForm_ReserveUnloadedFormID(unsigned int auiFormID);
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 extern TESActorBase* FallBackLeveledActorBase_pForm;
 

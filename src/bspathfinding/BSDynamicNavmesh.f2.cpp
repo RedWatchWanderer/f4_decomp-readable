@@ -174,7 +174,7 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 
 
 class TES { public: TESObjectCELL* GetCurrentCell(); };
-extern TES* tes_2;
+extern TES* tes;
 class BSNavmeshMath {
 public:
     static void ClosestPointBetweenSegments(
@@ -219,8 +219,8 @@ bool AreEdgesConnectable(const BSFastNavmeshEdgeHandle& arEdgeA, const BSFastNav
                     NiPoint3 dirA;
                     dirA = vertPosA1 - vertPosA0;
                     dirA.Unitize();
-                    if ((-dirA).Dot(dirB) >= 0.70710677f && tes_2) {
-                        TESObjectCELL* pcurrentCell = tes_2->GetCurrentCell();
+                    if ((-dirA).Dot(dirB) >= 0.70710677f && tes) {
+                        TESObjectCELL* pcurrentCell = tes->GetCurrentCell();
                         if (pcurrentCell) {
                             bhkWorld* pphysicsWorld = pcurrentCell->GetbhkWorld();
                             if (DoPhysicsTrace(pphysicsWorld, vertPosA0, vertPosA1, vertPosB0, vertPosB1))

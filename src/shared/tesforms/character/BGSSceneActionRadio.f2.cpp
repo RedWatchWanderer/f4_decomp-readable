@@ -118,9 +118,9 @@ public:
 template <class T> NiPointer<T>::NiPointer(ObjectHandle &h) throw() : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-extern unsigned hPlayer_2;
+extern unsigned hPlayer;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern MenuTopicManager *pPlayer_2;
+extern MenuTopicManager *pPlayer;
 extern float appTimer_fDelta;
 extern bool RadioManager_GetIsAnyoneListening(class TESObjectREFR &arTransmitterRef) throw();
 extern bool RadioManager_GetIsSceneSoundPlayingNow(unsigned int auiSceneID,
@@ -193,7 +193,7 @@ void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
   ObjectHandle hquestRef = apParentScene->pParentQuest->GetAliasedRef(iActorID);
   NiPointer<TESObjectREFR> spref(hquestRef);
   TESObjectREFR *ref = spref.m_pObject;
-  if (hquestRef.value == hPlayer_2 || (ref && RadioManager_GetIsAnyoneListening(*ref))) {
+  if (hquestRef.value == hPlayer || (ref && RadioManager_GetIsAnyoneListening(*ref))) {
     if (!apParentScene->flag(7)) {
       BGSSoundDescriptorForm *sound = pSound ? pSound : pTopicSound;
       if (ref && sound && !bSoundDone &&
@@ -223,7 +223,7 @@ void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
         fSoundDuration =
             float(RadioManager_GetSceneSoundDuration(apParentScene->formID, *ref)) * 0.001f;
       else if (fFailTimer > 1.0f && !static_cast<unsigned char>(BSSoundHandle_IsValid(
-                                        &pPlayer_2->dialogueSound)))
+                                        &pPlayer->dialogueSound)))
         fSoundDuration = 0.0f;
       else
         fFailTimer += appTimer_fDelta;
@@ -238,7 +238,7 @@ void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
   }
   if (ref &&
       !static_cast<unsigned char>(
-          BSSoundHandle_IsValid(&pPlayer_2->dialogueSound)) &&
+          BSSoundHandle_IsValid(&pPlayer->dialogueSound)) &&
       (uiSoundID == ~0u || bSoundDone)) {
     if (ExtraDataList_GetSayToExtra(ref->spExtraList))
       TESObjectREFR_UpdateSoundCallBack(ref, true);

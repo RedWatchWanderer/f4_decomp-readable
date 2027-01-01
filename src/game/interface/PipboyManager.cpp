@@ -571,7 +571,8 @@ extern unsigned char strholotapeLoaded[];
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSFixedString_QEmptyString_empty;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void* BSstristr_BGSModelMaterialSwap(void*, const char*);
 void* BSFixedString_QEmptyString();
 BSFixedString* BGSNote_GetNoteProgram(void*);
@@ -725,7 +726,7 @@ extern Object2 BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern Registry atexit_BSFixedString_QEmptyString_empty_address;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern GlobalState* pPlayer_2;
+extern GlobalState* pPlayer;
 
 bool PowerArmor_QActorInPowerArmor(void* object);
 void BSFixedString_operator_assign(void* target, void* value);
@@ -739,7 +740,7 @@ void PipboyManager_OnPipboyOpenAnim(PipboyManager* object);
 
 void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAnimType, bool abNoAnim)
 {
-    bool bnoAnim = abNoAnim || PowerArmor_QActorInPowerArmor(pPlayer_2) != 0;
+    bool bnoAnim = abNoAnim || PowerArmor_QActorInPowerArmor(pPlayer) != 0;
     if (bPipboyOpening == 0)
     {
         bPipboyOpening = !bnoAnim;
@@ -758,7 +759,7 @@ void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAn
         PipboyManager_StartAnimationGraphListening(this);
 
         if (!bnoAnim)
-            pPlayer_2->unk48.NotifyAnimationGraphImpl(astrAnimType);
+            pPlayer->unk48.NotifyAnimationGraphImpl(astrAnimType);
 
         PipboyManager_OnPipboyOpenAnim(this);
     }
@@ -928,7 +929,7 @@ public:
 // src: RTTI
 class PlayerCharacter : public TESObjectREFR {};
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 // src: PC_PDB_2019 0x140c1f420
@@ -993,7 +994,7 @@ void PipboyManager::OnPipboyOpenAnimFailed() {
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopPipboyMode();
 
     {
-        PlayerCharacter& player = *pPlayer_2;
+        PlayerCharacter& player = *pPlayer;
         AnimationGraphManagerPtr graphManager;
         const IAnimationGraphManagerHolder::Dispatch* dispatch = player.animationGraphHolder.vtable;
         const IAnimationGraphManagerHolder& holder = player.animationGraphHolder;
@@ -1098,7 +1099,7 @@ public:
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool PipboyManager_bPipboyZoomedIn;  // Whether the Pip-Boy opening action was started.
@@ -1128,7 +1129,7 @@ void PipboyManager::OnPipboyOpened()
         if (!ui->GetMenuOpen(InterfaceStrings::QPipboyMenu())) {
             PlayPipboyCloseAnim(false);
         } else if (strOpenAnimEvent == BSFixedString::QEmptyString()) {
-            pPlayer_2->PlayHolotape(pHolotapeToLoad);
+            pPlayer->PlayHolotape(pHolotapeToLoad);
         }
     } else if (strMenuToOpen == InterfaceStrings::QPipboyHolotapeMenu()) {
         HolotapeMenu_ShowHolotapeInPipboy(pHolotapeToLoad->GetNoteProgram());
@@ -1223,7 +1224,8 @@ namespace ns_PipboyManager_AddMenuToPipboy {
 const BSFixedString& InterfaceStrings_QPipboyMenu();                                // PipboyMenu's MENU_NAME ("PipboyMenu")
 void BSFixedString_operator_assign(BSFixedString* a_this, const BSFixedString& a_rhs);  // BSFixedString assignment
 bool PowerArmor_QActorInPowerArmor(void* a_actor);                                  // state test on the actor below
-extern void* pPlayer_2;                                         // the player character
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;                                         // the player character
 
 // The object being pointed at the Pip-Boy menu; only what this function needs.
 class IMenu
@@ -1263,7 +1265,7 @@ public:
 void PipboyMenuTargetHelper::Setup(IMenu* arMenu, const void* aStandardVP, const void* aPowerArmorVP)
 {
     BSFixedString_operator_assign(&arMenu->CustomRendererName, InterfaceStrings_QPipboyMenu());
-    const void* rviewportRect = PowerArmor_QActorInPowerArmor(pPlayer_2) ? aPowerArmorVP : aStandardVP;
+    const void* rviewportRect = PowerArmor_QActorInPowerArmor(pPlayer) ? aPowerArmorVP : aStandardVP;
     arMenu->SetViewportRect(rviewportRect);
 }
 }   // namespace ns_PipboyManager_AddMenuToPipboy
@@ -1296,7 +1298,8 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void InventoryInterface_Handle_operator_assign(void*, void*);
 extern "C" bool PowerArmor_QActorInPowerArmor(void*);
 extern "C" Object2* WorkbenchMenuBase_InitParams_ctor(void*);
@@ -1316,7 +1319,7 @@ void PipboyManager::LowerPipboy(int aeReason)
         eLoweringReason = aeReason;
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         bool bResult = true;
-        if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer_2))
+        if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer))
         {
             bResult = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_INSPECT, ActionInput::AP_TRY);
         }
@@ -1361,7 +1364,8 @@ void PipboyManager::LowerPipboy(int aeReason)
 // @f4 0x140c1f950  game/interface/PipboyManager.cpp:735
 namespace ns_PipboyManager_RaisePipboy {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 // Two sets of four integer settings passed to MenuCursor_SetCursorConstraintsRaw.
@@ -1404,14 +1408,14 @@ void PipboyManager::PipboyManager_RaisePipboy()
     if (prenderer)
         Interface3D_Renderer_Enable(prenderer, 0);
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
-        if (PowerArmor_QActorInPowerArmor(pPlayer_2))
+        if (PowerArmor_QActorInPowerArmor(pPlayer))
             MenuCursor_SetCursorConstraintsRaw(BSTSingletonSDMBase_pinstanceS_MenuCursor, uPipboyConstraintTLX_PowerArmor_uValue_str, uPipboyConstraintTLY_PowerArmor_uValue_str, uPipboyConstraintWidth_PowerArmor_uValue_str, uPipboyConstraintHeight_PowerArmor_uValue_str);
         else
             MenuCursor_SetCursorConstraintsRaw(BSTSingletonSDMBase_pinstanceS_MenuCursor, uPipboyConstraintTLX_uValue_str, uPipboyConstraintTLY_uValue_str, uPipboyConstraintWidth_uValue_str, uPipboyConstraintHeight_uValue_str);
     } else {
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
-    if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer_2)) {
+    if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer)) {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY, ActionInput::AP_TRY);
         return;
     }
@@ -1427,7 +1431,7 @@ extern unsigned __int64 strpipboyClosed;   // the interned "pipboyClosed" handle
 extern unsigned S6_PipboyManager;           // its one-time-initialization guard
 extern unsigned __int64 strForceClose;   // "forceClose" handle  // src: PDB 1.10.155
 extern unsigned __int64 strPowerArmorClose;   // "powerArmorClose" handle  // src: PDB 1.10.155
-extern unsigned __int64 pPlayer_2;   // the player actor
+extern unsigned __int64 pPlayer;   // the player actor
 extern unsigned __int64 TaskQueueInterface_pInstance;   // task queue instance
 
 void BSFixedString_ctor_char(unsigned __int64 self, unsigned __int64 text);   // BSFixedString::BSFixedString  // src: PDB 1.10.155
@@ -1468,7 +1472,7 @@ void PipboyManager::PlayPipboyCloseAnim(bool abNoAnim)
 		}
 		else
 		{
-			if (PowerArmor_QActorInPowerArmor(pPlayer_2))
+			if (PowerArmor_QActorInPowerArmor(pPlayer))
 				BSFixedString_operator_assign((unsigned __int64)&strCloseAnimEvent, (unsigned __int64)&strPowerArmorClose);
 			else
 				BSFixedString_operator_assign((unsigned __int64)&strCloseAnimEvent, (unsigned __int64)&strpipboyClosed);
@@ -1541,7 +1545,7 @@ extern "C" {
     uint32_t PlayerCharacter_GetDifficultyLevel(PlayerCharacter* g);
     void PipboyManager_OnPipboyClosed(PipboyManager* self);
     extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-    extern PlayerCharacter* pPlayer_2;
+    extern PlayerCharacter* pPlayer;
     extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
     extern uint8_t strPipboyInputMagnitude[];
     extern uint8_t strPipboyIMod[];
@@ -1572,12 +1576,12 @@ void match(PipboyManager* self) {
     }
     if (flag) {
         if (self->_WasPipboyLightActive) {
-            PlayerCharacter_ShowPipboyLight(pPlayer_2, 1, 0);
+            PlayerCharacter_ShowPipboyLight(pPlayer, 1, 0);
             self->_WasPipboyLightActive = 0;
         }
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         Inventory3DManager_End3D(self->m40);
-        IAnimationGraphManagerHolder_SetGraphVariable_float((char*)pPlayer_2 + 0x48, strPipboyInputMagnitude, 0.0f);
+        IAnimationGraphManagerHolder_SetGraphVariable_float((char*)pPlayer + 0x48, strPipboyInputMagnitude, 0.0f);
         ImageSpaceModifierInstanceForm_Stop_BSFixedString(strPipboyIMod);
         ImageSpaceEffectFullScreenBlur_bDisable = 0;
         ImageSpaceEffectRadialBlur_bDisable = 0;
@@ -1589,11 +1593,11 @@ void match(PipboyManager* self) {
         self->_WasMotionBlurActive = 0;
     }
     typedef bool (*VFn7F0)(PlayerCharacter*);
-    if (!((VFn7F0)pPlayer_2->vtbl[0x7f0 / 8])(pPlayer_2) &&
+    if (!((VFn7F0)pPlayer->vtbl[0x7f0 / 8])(pPlayer) &&
         bSaveOnPause_uValue_str != 0 &&
         self->FastTravelLocation == BSUntypedPointerHandle_21_5_hNull) {
         uint64_t diff = appTimer_uiLastTime - uiAutoSaveTime;
-        if ((float)diff * 0.000016666667f > fAutosaveEveryXMins_uValue_str && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6) {
+        if ((float)diff * 0.000016666667f > fAutosaveEveryXMins_uValue_str && PlayerCharacter_GetDifficultyLevel(pPlayer) != 6) {
             self->bAutoSaveOnClose = 1;
         }
     }
@@ -1701,7 +1705,7 @@ void BGSObjectInstance_ctor_TESForm(void*, char*, uint32_t);
 void ActorEquipManager_EquipObject(char*, char*, void*, uint32_t, uint32_t, uint64_t, uint8_t, uint8_t, uint8_t, uint8_t, uint8_t);
 extern char* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern char* StimpakObject_pForm;
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_PlayItemAnimOnClose(layout::PipboyManager* self)
@@ -1713,7 +1717,7 @@ void PipboyManager_PlayItemAnimOnClose(layout::PipboyManager* self)
     Local60 out1;
     TESBoundObject* value1 = self->pItemAnimOnClose;
     if (value1 != 0) {
-        char* value2 = pPlayer_2;
+        char* value2 = pPlayer;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x300));
         uint8_t result4 = AIProcess_FindSpecialIdletoPlay(value3, value2, DO_ACTION_ACTIVATE, value1, 0x0);
         if (result4 == 0) {
@@ -1721,7 +1725,7 @@ void PipboyManager_PlayItemAnimOnClose(layout::PipboyManager* self)
             char* value6 = StimpakObject_pForm;
             if (reinterpret_cast<char*>(value5) != value6) {
                 BGSObjectInstance_ctor_TESForm(&out1, reinterpret_cast<char*>(value5), 0);
-                char* value8 = pPlayer_2;
+                char* value8 = pPlayer;
                 char* value9 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
                 ActorEquipManager_EquipObject(value9, value8, &out1, 0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0);
                 char* value11 = out1.f8;
@@ -2242,7 +2246,7 @@ class PlayerCharacter : public Actor {
     bool IsPipboyLightOn() const;
     void ShowPipboyLight(bool, bool);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 namespace PowerArmor {
 bool QActorInPowerArmor(const Actor &);
 }
@@ -2344,17 +2348,17 @@ void PipboyManager::InitPipboy() throw() {
     MemoryContext context(0x42);
     if (IsActive())
         return;
-    if (pPlayer_2->currentProcess)
-        pPlayer_2->currentProcess->SetWeaponBonesCulled(*pPlayer_2, true, kDefaultCull);
-    pPlayer_2->ClearAttackStates();
-    if (pPlayer_2->GetProcess()->QCommandType() == kPipboyCommand)
-        pPlayer_2->currentProcess->SetCommandType(kNoCommand);
-    if (PowerArmor::QActorInPowerArmor(*pPlayer_2))
+    if (pPlayer->currentProcess)
+        pPlayer->currentProcess->SetWeaponBonesCulled(*pPlayer, true, kDefaultCull);
+    pPlayer->ClearAttackStates();
+    if (pPlayer->GetProcess()->QCommandType() == kPipboyCommand)
+        pPlayer->currentProcess->SetCommandType(kNoCommand);
+    if (PowerArmor::QActorInPowerArmor(*pPlayer))
         UIUtils::PlayPipboySound("UIPipBoyAccessPowerArmorUp");
     const BSISoundDescriptor *sound = BGSAudio::GetSoundDescriptor("UIPipBoyHumLP");
     BSAudioManager_QInstance().GetSoundHandle(hPipboyHumSound, *sound, 0, 0, 0);
     hPipboyHumSound.FadeInPlay(BSAudioUtil::ClampFadeTimeSeconds(fPipboyLoopFadeTimeSeconds.uValue.f));
-    bool powerArmor = PowerArmor::QActorInPowerArmor(*pPlayer_2);
+    bool powerArmor = PowerArmor::QActorInPowerArmor(*pPlayer);
     _3DModelManager.Begin3D();
     NiPoint3 itemLoc(powerArmor ? fPipboy3DItemPAScreenPosX.uValue.f : fPipboy3DItemScreenPosX.uValue.f,
                      powerArmor ? fPipboy3DItemPAScreenPosY.uValue.f : fPipboy3DItemScreenPosY.uValue.f,
@@ -2369,15 +2373,15 @@ void PipboyManager::InitPipboy() throw() {
     ImageSpaceEffect *motionBlur = ImageSpaceManager_pInstance->pEffectList_m_pBase[10];
     _WasMotionBlurActive = motionBlur->methods->IsActive(motionBlur);
     ImageSpaceManager_pInstance->pEffectList_m_pBase[10]->bIsActive = false;
-    if (!(pPlayer_2->flags & 2))
+    if (!(pPlayer->flags & 2))
         ImageSpaceModifierInstanceForm::Trigger(strPipboyIMod);
-    ImageSpaceEffectPipboyScreen_bPowerArmorPipboy = PowerArmor::QActorInPowerArmor(*pPlayer_2);
+    ImageSpaceEffectPipboyScreen_bPowerArmorPipboy = PowerArmor::QActorInPowerArmor(*pPlayer);
     ImageSpaceEffectTemporalAA_MaskS = ImageSpaceEffectPipboyScreen_bPowerArmorPipboy ? 3 : 1;
     BSGraphics_RenderTargetManager_SetEnableDynamicResolution(&BSGraphics_gRenderTargetManager, false);
     ++ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;
     EnablePipboyShader();
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
-        if (PowerArmor::QActorInPowerArmor(*pPlayer_2))
+        if (PowerArmor::QActorInPowerArmor(*pPlayer))
             BSTSingletonSDMBase_pinstanceS_MenuCursor->SetCursorConstraintsRaw(
                 uPipboyConstraintTLX_PowerArmor.uValue.u, uPipboyConstraintTLY_PowerArmor.uValue.u,
                 uPipboyConstraintWidth_PowerArmor.uValue.u, uPipboyConstraintHeight_PowerArmor.uValue.u);
@@ -2388,9 +2392,9 @@ void PipboyManager::InitPipboy() throw() {
     } else
         BSTSingletonSDMBase_pinstanceS_MenuCursor->ClearConstraints();
     _WasPipboyLightActive =
-        PowerArmor::QActorInPowerArmor(*pPlayer_2) ? false : pPlayer_2->IsPipboyLightOn();
+        PowerArmor::QActorInPowerArmor(*pPlayer) ? false : pPlayer->IsPipboyLightOn();
     if (_WasPipboyLightActive)
-        pPlayer_2->ShowPipboyLight(false, true);
+        pPlayer->ShowPipboyLight(false, true);
     bPipboyActive.SetValueIfDifferent(true);
 }
 }   // namespace ns_PipboyManager_InitPipboy
@@ -2413,13 +2417,14 @@ bool PipboyManager_GetLoadMenuImmediate(char* self, char* arMenuName)
 
 // @f4 0x140c21220  game/interface/PipboyManager.cpp:338
 namespace ns_PipboyManager_GetAnimationsAllowed {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 uint8_t PowerArmor_QActorInPowerArmor(void*);
 
 bool PipboyManager_GetAnimationsAllowed()
 {
-    return PowerArmor_QActorInPowerArmor(pPlayer_2) == 0;
+    return PowerArmor_QActorInPowerArmor(pPlayer) == 0;
 }
 }   // namespace ns_PipboyManager_GetAnimationsAllowed
 
@@ -2485,7 +2490,7 @@ extern float fPipboyScreenEmitIntensityPA_uValue_str;
 extern float BSShaderManager_St_fPipboyScreenEmitIntensity;
 extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry; // PowerArmorGeometry singleton instance
 extern BSFixedString standardScreenGeomName; // standardScreenGeomName
-extern PlayerCharacter* pPlayer_2; // player reference handle
+extern PlayerCharacter* pPlayer; // player reference handle
 
 bool PowerArmor_QActorInPowerArmor(PlayerCharacter* player); // PowerArmor::QActorInPowerArmor
 Renderer* Interface3D_Renderer_Create(const BSFixedString* name, int uidp, double depth, bool enabled); // Renderer::Create
@@ -2509,7 +2514,7 @@ const BSFixedString* InterfaceStrings_QPipboyMenu(); // InterfaceStrings::QPipbo
 
 void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
 {
-    bool bpowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
+    bool bpowerArmor = PowerArmor_QActorInPowerArmor(pPlayer);
     const BSFixedString* menuName = InterfaceStrings_QPipboyMenu();
     Renderer* prenderer = Interface3D_Renderer_GetByName(menuName);
     if (prenderer == nullptr) {
@@ -2540,7 +2545,7 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
         Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer, Interface3D::SM_SCREEN_ATTACHED, BSFixedString_QString(&standardScreenGeomName), nullptr);
     } else {
         PipboyManager_RefreshPipboyRenderSurface(this);
-        PlayerCharacter* player = pPlayer_2;
+        PlayerCharacter* player = pPlayer;
         NiAVObject* player3D = (NiAVObject *)((::PlayerCharacter *)player)->Get3D(); // Get3D // src: PDB 1.10.155
         Interface3D_Renderer_MainScreen_SetWorldAttached3D(prenderer, player3D);
         PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
@@ -2606,7 +2611,8 @@ void PipboyManager_DisablePipboyShader(char* self)
 
 // @f4 0x140c214c0  game/interface/PipboyManager.cpp:757
 namespace ns_PipboyManager_ProcessLoweringReason {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 bool PowerArmor_QActorInPowerArmor(void* value);
@@ -2626,7 +2632,7 @@ struct PipboyManager
 
 void PipboyManager::ProcessLoweringReason()
 {
-    if ((eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer_2)) || PowerArmor_QActorInPowerArmor(pPlayer_2))
+    if ((eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer)) || PowerArmor_QActorInPowerArmor(pPlayer))
     {
         void* created = InterfaceStrings_QPipboyMenu();
         void* prenderer = Interface3D_Renderer_GetByName(created);
@@ -2655,7 +2661,7 @@ void PipboyManager::ProcessLoweringReason()
 // @f4 0x140c21630  game/interface/PipboyManager.cpp:1235
 namespace ns_PipboyManager_UpdateCursorConstraint {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern unsigned int uPipboyConstraintHeight_PowerArmor_uValue_str;
 extern unsigned int uPipboyConstraintWidth_PowerArmor_uValue_str;
@@ -2678,7 +2684,7 @@ void PipboyManager_UpdateCursorConstraint(void*, bool abEnable)
 	if ((unsigned char)usingGamepad)
 	{
 	unsigned __int64 v0 = usingGamepad;
-	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
+	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer);
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
 	if ((unsigned char)actorInPowerArmor)
 	{
@@ -2706,14 +2712,14 @@ struct PipboyManager
     unsigned char ShouldAnimateLowering();
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
 
 unsigned char PipboyManager::ShouldAnimateLowering()
 {
 	if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID)
 	{
-	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
+	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer);
 	unsigned __int64 v0 = actorInPowerArmor;
 	if (!(unsigned char)v0)
 	{
@@ -2766,7 +2772,7 @@ struct PlayerCharacter : public TESObjectREFR, public IAnimationGraphManagerHold
 {
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 inline void Listen(PipboyManager* apManager, bool abListen, PlayerCharacter* apPlayer, BSAnimationGraphManager*& spmanager)
 {
@@ -2784,7 +2790,7 @@ public:
 void PipboyManager::PipboyManager_StartAnimationGraphListening()
 {
     BSAnimationGraphManager* spmanager = 0;
-    Listen(this, true, pPlayer_2, spmanager);
+    Listen(this, true, pPlayer, spmanager);
     if (BSAnimationGraphManager* p = spmanager)
     {
         if (_InterlockedDecrement(&p->uiRefCount) == 0)
@@ -2835,7 +2841,7 @@ struct PlayerCharacter : public TESObjectREFR, public IAnimationGraphManagerHold
 {
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 inline void Listen(PipboyManager* apManager, bool abListen, PlayerCharacter* apPlayer, BSAnimationGraphManager*& spmanager)
 {
@@ -2853,7 +2859,7 @@ public:
 void PipboyManager::PipboyManager_StopAnimationGraphListening()
 {
     BSAnimationGraphManager* spmanager = 0;
-    Listen(this, false, pPlayer_2, spmanager);
+    Listen(this, false, pPlayer, spmanager);
     if (BSAnimationGraphManager* p = spmanager)
     {
         if (_InterlockedDecrement(&p->uiRefCount) == 0)

@@ -145,7 +145,7 @@ class hkCustomAttributes;
 struct hkClassInterface;
 
 extern hkClass hkbCombineTransformsModifierInternalStateClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern const hkClassMember hkbCombineTransformsModifierInternalStateClass_Members;
 
 hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent,
@@ -156,7 +156,7 @@ hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent,
 
 void init_hkbCombineTransformsModifierInternalStateClass() {
     hkClass_ctor(&hkbCombineTransformsModifierInternalStateClass, "hkbCombineTransformsModifierInternalState",
-        &hkReferencedObjectClass_2, 0x30, 0, 0, 0, 0, &hkbCombineTransformsModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
+        &hkReferencedObjectClass, 0x30, 0, 0, 0, 0, &hkbCombineTransformsModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
 
 // @f4 0x142afa720  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:99

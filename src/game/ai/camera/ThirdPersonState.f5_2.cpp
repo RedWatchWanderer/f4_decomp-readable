@@ -363,7 +363,7 @@ public:
     ActorState kActorState;   // 0x128 (the ActorState base)
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 class PlayerControls {
 public:
@@ -604,7 +604,7 @@ void __cdecl atexit_ThirdPersonState_Update_camTarget();
 void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
 {
     if (bShow3rdPersonModel) {
-        pPlayer_2->Show1stPerson(false);
+        pPlayer->Show1stPerson(false);
         bShow3rdPersonModel = false;
     }
 
@@ -690,10 +690,10 @@ void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
         const float fISMIndex = p3rdPersonFOVControl->m_kLocal.m_Translate.x;
         const float fISMStrength = p3rdPersonFOVControl->m_kLocal.m_Translate.y;
         static_cast<PlayerCamera*>(camera)->fFOVAnimatorAdjust = p3rdPersonFOVControl->m_kLocal.m_Translate.z;
-        pPlayer_2->UpdateISM(static_cast<unsigned short>(fISMIndex), fISMStrength);
+        pPlayer->UpdateISM(static_cast<unsigned short>(fISMIndex), fISMStrength);
     }
 
-    const bool bInIronSights = pPlayer_2->kActorState.nGunState == 6 || pPlayer_2->kActorState.nGunState == 8;
+    const bool bInIronSights = pPlayer->kActorState.nGunState == 6 || pPlayer->kActorState.nGunState == 8;
     if (bInIronSights != bIronSights && !PlayerCamera::GetSingleton()->bTrailerCameraMode) {
         bIronSights = bInIronSights;
         if (bInIronSights) {
@@ -711,7 +711,7 @@ void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
             FreeRotation = NiPoint2_ZERO;
         } else {
             PlayerCamera::GetSingleton()->SetFOVAdjust(0.0f, f3rdPersonAimFOVAnimateSec.uValue.f);
-            ProcessWeaponDrawnChange(static_cast<WEAPON_STATE>(pPlayer_2->kActorState.nWeaponState) >= 3);
+            ProcessWeaponDrawnChange(static_cast<WEAPON_STATE>(pPlayer->kActorState.nWeaponState) >= 3);
             fTargetZoomOffset = fSavedZoomOffset;
         }
     }

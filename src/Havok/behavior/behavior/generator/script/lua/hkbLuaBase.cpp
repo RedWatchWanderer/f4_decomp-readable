@@ -1026,7 +1026,7 @@ class hkaSkeleton;
 
 
 // The identity transform.  src: Havok (hkQsTransformf::getIdentity)
-extern const hkQsTransformf hkQsTransformf_identityStorage_2;
+extern const hkQsTransformf hkQsTransformf_identityStorage;
 
 // src: Havok (hkbGeneratorOutput)
 class hkbGeneratorOutput
@@ -1113,7 +1113,7 @@ int hkbLuaBase::hklua_hkbGetBoneLocalSpace(hkbInternal::lua_State* L)
     }
     else
     {
-        hkQsTransform_push(L, hkQsTransformf_identityStorage_2);
+        hkQsTransform_push(L, hkQsTransformf_identityStorage);
     }
     return 1;
 }
@@ -1329,7 +1329,7 @@ class hkaSkeleton;
 
 
 // The identity transform.  src: Havok (hkQsTransformf::getIdentity)
-extern const hkQsTransformf hkQsTransformf_identityStorage_2;
+extern const hkQsTransformf hkQsTransformf_identityStorage;
 
 // src: Havok (hkbGeneratorOutput)
 class hkbGeneratorOutput
@@ -1424,7 +1424,7 @@ int hkbLuaBase::hklua_hkbGetOldBoneLocalSpace(hkbInternal::lua_State* L)
     }
     else
     {
-        hkQsTransform_push(L, hkQsTransformf_identityStorage_2);
+        hkQsTransform_push(L, hkQsTransformf_identityStorage);
     }
     return 1;
 }
@@ -1445,7 +1445,7 @@ class hkaSkeleton;
 
 
 // The identity transform.  src: Havok (hkQsTransformf::getIdentity)
-extern const hkQsTransformf hkQsTransformf_identityStorage_2;
+extern const hkQsTransformf hkQsTransformf_identityStorage;
 
 // src: Havok (hkbGeneratorOutput)
 class hkbGeneratorOutput
@@ -1546,7 +1546,7 @@ int hkbLuaBase::hklua_hkbGetOldBoneModelSpace(hkbInternal::lua_State* L)
     }
     else
     {
-        hkQsTransform_push(L, hkQsTransformf_identityStorage_2);
+        hkQsTransform_push(L, hkQsTransformf_identityStorage);
     }
     return 1;
 }
@@ -5093,7 +5093,7 @@ private:
 };
 
 extern const __m128 hkVector4fComparison_maskToComparison_28_hkbLuaBase;
-extern const unsigned char hkVector4Comparison_maskToLastIndex_2[];
+extern const unsigned char hkVector4Comparison_maskToLastIndex[];
 
 // src: PC_PDB_2019 0x1419fdcf0
 int hkbLuaBase::hkVector4_getMajorAxis3(hkbInternal::lua_State* L)
@@ -5110,7 +5110,7 @@ int hkbLuaBase::hkVector4_getMajorAxis3(hkbInternal::lua_State* L)
     largest = _mm_max_ps(axes[2], largest);
     __m128 major = _mm_and_ps(_mm_cmple_ps(largest, absValues), hkVector4fComparison_maskToComparison_28_hkbLuaBase);
     int index = _mm_movemask_ps(major);
-    int_push(L, hkVector4Comparison_maskToLastIndex_2[index]);
+    int_push(L, hkVector4Comparison_maskToLastIndex[index]);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_getMajorAxis3

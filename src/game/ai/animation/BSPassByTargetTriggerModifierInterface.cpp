@@ -107,7 +107,7 @@ struct PassByReference {
     NiRefObject handleRef;  // 20
 };
 
-extern PassByReference* pPlayer_2;  // the player's reference
+extern PassByReference* pPlayer;  // the player's reference
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
 struct NiPointer_Actor {
@@ -171,7 +171,7 @@ bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTrigger
         if (form) {
             NiPointer_Actor reference;
             if (Actor_GetRider(form, reference)) {
-                result = reference.m_pObject != pPlayer_2;
+                result = reference.m_pObject != pPlayer;
             }
         }
     }

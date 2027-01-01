@@ -221,7 +221,7 @@ public:
 
 extern "C"
 {
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 }
 
 template <class K, class V>
@@ -314,16 +314,16 @@ void BSSubBehaviorGraphSingleton::RemoveSubGraph(const SubgraphHandle& arHandleC
             if (--spData->usUseCount == 0)
             {
                 if (!spData->bFinishedLoading)
-                    pIOManager_2->CancelTask(spData.m_pObject, nullptr);
+                    pIOManager->CancelTask(spData.m_pObject, nullptr);
 
                 SubBehaviorMap.Remove(arHandleC);
                 SubBehaviorIDSetA.Add(spData->ucID);
 
-                if (pIOManager_2 != nullptr)
+                if (pIOManager != nullptr)
                 {
                     NiPointer<BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask> spdeleter(
                         new BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask(spData));
-                    pIOManager_2->AddTask(spdeleter.m_pObject);
+                    pIOManager->AddTask(spdeleter.m_pObject);
                 }
                 else
                 {

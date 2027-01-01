@@ -266,7 +266,7 @@ public:
     static void AddPendingDisabledReference(TESObjectREFR* reference, bool enable);
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern float appTimer_fDelta;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern SettingT<GameSettingCollection> fActorTeleportFadeSeconds;
@@ -342,7 +342,7 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
         float alphaStep;
         if (afFadeDuration != 0.0f) {
             alphaStep = appTimer_fDelta / afFadeDuration;
-        } else if (apActor == pPlayer_2) {
+        } else if (apActor == pPlayer) {
             alphaStep = appTimer_fDelta / fPlayerTeleportFadeSeconds.uValue.f;
         } else if (HasOptionalByteAt8Offset4A1(reinterpret_cast<const unsigned char* const*>(this)) &&
                    pHigh->fadeState == kFadeAndDelete) {
@@ -367,7 +367,7 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
                 }
             }
         } else if (fadeState == kTeleportFadeOut) {
-            if (apActor == pPlayer_2) {
+            if (apActor == pPlayer) {
                 pHigh->fadeAlpha = 1.0f;
                 TESObjectREFR* ptempref = pHigh->fadeActivateRef;
                 pHigh->fadeActivateRef = nullptr;
@@ -387,7 +387,7 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
                     apActor->ClearMovementBlockedPackage();
                     ptempref->ActivateRef(apActor, nullptr, 1, false, false, false);
                 }
-                if (apActor != pPlayer_2 && apActor->GetDesiredProcessLevel() != kHighProcess) {
+                if (apActor != pPlayer && apActor->GetDesiredProcessLevel() != kHighProcess) {
                     if (pHigh) {
                         pHigh->fadeState = kNoFade;
                     }
@@ -827,8 +827,8 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 typedef BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> RefManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern Actor *pPlayer_2;
-extern RefHandle hPlayer_2;
+extern Actor *pPlayer;
+extern RefHandle hPlayer;
 
 template<class T>
 inline BSPointerHandle<T, BSUntypedPointerHandle<21,5> > MakeHandle(T *object) {
@@ -897,7 +897,7 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
     bool bobjTarget = etype == 1;
     EscortActorPackageData *data = static_cast<EscortActorPackageData *>(GetInstanceDataThatIsRunning());
     TESBoundObject *ptype = PackageTarget_GetTargObject(ptarg);
-    ActorHandle player = MakeHandle(pPlayer_2);
+    ActorHandle player = MakeHandle(pPlayer);
     BSSimpleList<ActorHandle> *node = &data->EscortedActors;
     while (node && node->m_item.iBits != player.iBits) node = node->m_pkNext;
     bool escortPlayer = node != 0;
@@ -912,14 +912,14 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
         TESObjectREFR *ref = sptarget;
         if (!ref) {
             if (!single) break;
-            if (escortPlayer) SetTarget(apActor,hPlayer_2);
+            if (escortPlayer) SetTarget(apActor,hPlayer);
             Actor_IsPathingComplete(apActor);
             AddToProcedureIndexRunning(apActor,1);
             return;
         }
         Actor *actor = ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
         if (actor) {
-            if (ref != pPlayer_2) {
+            if (ref != pPlayer) {
                 CreateFollowforEscort(apActor,package);
                 EscortActorPackageData *running = static_cast<EscortActorPackageData *>(GetInstanceDataThatIsRunning());
                 ActorHandle hescortedActor = MakeHandle(ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0);
@@ -927,7 +927,7 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
             } else { escortPlayer = true; --itotalFollowersNeeded; }
         }
     }
-    if (escortPlayer) SetTarget(apActor,hPlayer_2);
+    if (escortPlayer) SetTarget(apActor,hPlayer);
     RefManager::GetSmartPointer(hTarget,sptarget);
     if (itotalFollowersNeeded > 0) itotalFollowersNeeded -= data->GetNumEscortedActorsOfType(apActor,ptype);
     float start = (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) ? pMiddleHigh->RunOncePackage : CurrentPackage).fPackageStartTime;
@@ -1805,8 +1805,8 @@ public:
     static void CalculateClosestProjectileLocation(const Projectile& arProjectile, const NiPoint3& arPoint, float afSpeed, NiPoint3& arLocation);
 };
 
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;   // player actor handle
-extern Actor* pPlayer_2;                                                   // player actor
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;   // player actor handle
+extern Actor* pPlayer;                                                   // player actor
 extern float fAggroRadiusViolatedCheckProjectileTime_uValue_str;                                                    // aggro projectile lookahead time
 
 void Actor_ForceDetectEvent(Actor* apThis, Actor& arTarget, DETECTION_TYPE aeType, NiPoint3& arLocation);
@@ -1825,7 +1825,7 @@ public:
 // src: PC_PDB_2019 0x140e65170
 bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspProjectile) const
 {
-    if (aspProjectile && aspProjectile->hShooter == hPlayer_2)
+    if (aspProjectile && aspProjectile->hShooter == hPlayer)
     {
         NiPoint3 projectileLocation;
         CombatUtilities::CalculateClosestProjectileLocation(*aspProjectile, (*ppTarget)->data.Location, fAggroRadiusViolatedCheckProjectileTime_uValue_str, projectileLocation);
@@ -1842,7 +1842,7 @@ bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspP
 
         if (fDistSq < (*fdistance) * (*fdistance))
         {
-            Actor_ForceDetectEvent(*ppTarget, *pPlayer_2, DETECTION_TYPE_SOUND, projectileLocation);
+            Actor_ForceDetectEvent(*ppTarget, *pPlayer, DETECTION_TYPE_SOUND, projectileLocation);
             *bviolated = true;
         }
     }

@@ -1067,7 +1067,7 @@ namespace ns_init_hkbEventPayloadClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbEventPayloadClass[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -1077,7 +1077,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkbEventPayloadClass()
 {
-    hkClass_ctor(hkbEventPayloadClass, "hkbEventPayload", hkReferencedObjectClass_2, 16,
+    hkClass_ctor(hkbEventPayloadClass, "hkbEventPayload", hkReferencedObjectClass, 16,
                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbEventPayloadClass

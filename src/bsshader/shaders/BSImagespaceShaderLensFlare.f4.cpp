@@ -396,7 +396,7 @@ extern void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam *, un
 extern void ImageSpaceShaderParam_SetPixelConstant(ImageSpaceShaderParam *, unsigned, const FlareVector &);
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, WriteMode;
 extern float BSImagespaceShaderLensFlare_WeatherColor, BSImagespaceShaderLensFlare_WeatherColor_g, BSImagespaceShaderLensFlare_WeatherColor_b;
-extern float InfluencedColor, InfluencedColor_g, InfluencedColor_b, fAlpha_2;
+extern float InfluencedColor, InfluencedColor_g, InfluencedColor_b, fAlpha;
 extern FlareVector VisScales[4][4];
 
 void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteData &arSpriteData,
@@ -429,11 +429,11 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
     green = 1.0f;
     red = 1.0f;
   }
-  float redOut = arSpriteData.fOpacity * arSpriteData.Color_r * gain * fAlpha_2 * red *
+  float redOut = arSpriteData.fOpacity * arSpriteData.Color_r * gain * fAlpha * red *
                  InfluencedColor;
-  float greenOut = arSpriteData.fOpacity * arSpriteData.Color_g * gain * fAlpha_2 *
+  float greenOut = arSpriteData.fOpacity * arSpriteData.Color_g * gain * fAlpha *
                    green * InfluencedColor_g;
-  float blueOut = arSpriteData.fOpacity * arSpriteData.Color_b * gain * fAlpha_2 *
+  float blueOut = arSpriteData.fOpacity * arSpriteData.Color_b * gain * fAlpha *
                   blue * InfluencedColor_b;
   ImageSpaceShaderParam_SetPixelConstant_2(&Param, 0, redOut, greenOut, blueOut,
                 arSpriteData.uiFlags & ::BSLensFlareSpriteData::SHRINKS ? 1.0f : 0.0f);

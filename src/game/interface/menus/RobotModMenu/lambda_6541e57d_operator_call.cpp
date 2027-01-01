@@ -32,7 +32,7 @@ extern int BuildABot_SelectionDirectionalExcludedMods_uiSize;
 extern uint8_t * BuildABot_SelectionDirectionalExcludedMods_pTerminator;
 extern int64_t BuildABot_SelectionDirectionalExcludedMods_pTable;
 extern int64_t BuildABot_pCurrentModNode;
-extern uint8_t * pPlayer_2;
+extern uint8_t * pPlayer;
 extern uint64_t nsUIUtils_pModdedObject;
 extern uint64_t nsUIUtils_pModdedInstanceData;
 
@@ -56,7 +56,7 @@ void RobotModMenu_lambda_6541e57d_operator_call(int64_t *self,uint8_t *apMod)
     if (apMod != (uint8_t *)0x0) {
         v3 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(apMod))));
         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)*self + 0x218)))(*self);
-        ConditionCheckParams_ctor_TESForm(params,pPlayer_2,pPlayer_2,(uint8_t *)0x0);
+        ConditionCheckParams_ctor_TESForm(params,pPlayer,pPlayer,(uint8_t *)0x0);
         v1 = ((::TESCondition *)((uint8_t *)(v3 + 0x58)))->IsTrueForAllButFunction(*(::ConditionCheckParams *)(params), 0x11c0);
         if (v1) {
             ::BSCRC32::GenerateCRC(*(unsigned int *)(home_10), (uint64_t)apMod, 0);

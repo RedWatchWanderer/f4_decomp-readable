@@ -72,14 +72,14 @@ const void* BGSProcedureRangeExecState::hknpArrayAction_staticClass() const
 namespace ns_init_hknpActionClass {
 extern unsigned char hknpActionEnums[];
 extern unsigned char hknpActionClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpActionClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpActionClass()
 {
-    hkClass_ctor(hknpActionClass, "hknpAction", hkReferencedObjectClass_2, 24, 0, 0, hknpActionEnums, 1, hknpActionClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hknpActionClass, "hknpAction", hkReferencedObjectClass, 24, 0, 0, hknpActionEnums, 1, hknpActionClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hknpActionClass
 

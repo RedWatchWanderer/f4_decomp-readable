@@ -197,13 +197,13 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x142afdac0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:61
 extern unsigned char hkbManualSelectorGeneratorInternalStateClass_Members[];
 extern unsigned char hkbManualSelectorGeneratorInternalStateClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbManualSelectorGeneratorInternalStateClass()
 {
-    hkClass_ctor(hkbManualSelectorGeneratorInternalStateClass, "hkbManualSelectorGeneratorInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbManualSelectorGeneratorInternalStateClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(hkbManualSelectorGeneratorInternalStateClass, "hkbManualSelectorGeneratorInternalState", hkReferencedObjectClass, 40, 0, 0, 0, 0, hkbManualSelectorGeneratorInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
 
 // @f4 0x142afdb30  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:103

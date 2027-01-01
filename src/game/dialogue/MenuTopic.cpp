@@ -436,7 +436,7 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
 
 // @f4 0x140ca2830  game/dialogue/MenuTopic.cpp:385
 namespace ns_MenuTopicManager_ProcessEvent_PositionPlayerEvent {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" void MenuTopicManager_SpeakerShutMenu(void* self, int edx, void* r8, bool r9);
 
 struct MenuTopicManager {
@@ -447,7 +447,7 @@ struct MenuTopicManager {
 extern "C" int MenuTopicManager_ProcessEvent_PositionPlayerEvent(MenuTopicManager* self, int* arEvent)
 {
     if (self->b45 == 0 && *arEvent == 0) {
-        void* p = pPlayer_2;
+        void* p = pPlayer;
         void* result = reinterpret_cast<PlayerCharacter*>(p)->GetCurrentScene();
         MenuTopicManager_SpeakerShutMenu(reinterpret_cast<uint8_t*>(self) - 8, 0, result, true);
     }
@@ -639,7 +639,7 @@ namespace DialogueMenuUtils {
 void OpenMenu();
 void HideButtons();
 } // namespace DialogueMenuUtils
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 template <class T> class NiPointer {
 public:
   NiPointer() : m_pObject(0) {}
@@ -757,7 +757,7 @@ public:
                   TESTopicInfo *apGreetingInfo,
                   bool abSkipSpeakGreeting) throw();
   void DisableInput() {
-    BGSScene *scene = pPlayer_2->CurrentScene();
+    BGSScene *scene = pPlayer->CurrentScene();
     if (scene)
       scene->uiFlags &= ~0x400u;
     bCanSkip = false;
@@ -775,9 +775,9 @@ bool MenuTopicManager::Initialize(TESObjectREFR *apSpeaker, bool abForceGreet,
   ReferenceHandles::GetSmartPointer(hSpeaker, spcurrentspeaker);
   Actor *pactor = apSpeaker ? apSpeaker->AsActor() : 0;
   if (!IsCraftingMenuOpen()) {
-    if (pPlayer_2->GetActorDoingPlayerCommand() &&
-        apSpeaker != pPlayer_2->GetActorDoingPlayerCommand())
-      pPlayer_2->GetActorDoingPlayerCommand()->SetCommandState(false,
+    if (pPlayer->GetActorDoingPlayerCommand() &&
+        apSpeaker != pPlayer->GetActorDoingPlayerCommand())
+      pPlayer->GetActorDoingPlayerCommand()->SetCommandState(false,
                                                                    false);
     if (abForceGreet || (pactor && pactor->TestFlag(12)))
       b3rdPersonCameraReady = true;
@@ -799,19 +799,19 @@ bool MenuTopicManager::Initialize(TESObjectREFR *apSpeaker, bool abForceGreet,
       bNeedEnterDialogueAction = true;
     fNotInMenuTimer = 0;
     fRestartMenuOnFocus = FLT_MAX;
-    if (pPlayer_2->GetWeaponState() == 3)
-      pPlayer_2->ChangeGunState(kLowered);
+    if (pPlayer->GetWeaponState() == 3)
+      pPlayer->ChangeGunState(kLowered);
     DialogueMenuUtils::OpenMenu();
     bMenuOpen = true;
-    pPlayer_2->pCurrentProcess->ClearQueueofGreetings();
-    pPlayer_2->SetLastDialogueInput(kNoResponse);
+    pPlayer->pCurrentProcess->ClearQueueofGreetings();
+    pPlayer->SetLastDialogueInput(kNoResponse);
     fNotInMenuTimer = 0;
     fRestartMenuOnFocus = FLT_MAX;
     fMenuStart = 0;
     ComputeCenterPoint();
     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->DisableInput();
     if (bForceCameraRotationonStart)
-      pPlayer_2->StartDialogueRotation(apSpeaker, true);
+      pPlayer->StartDialogueRotation(apSpeaker, true);
     bForceCameraRotationonStart = false;
     return true;
   }

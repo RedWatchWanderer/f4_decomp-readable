@@ -130,7 +130,7 @@ void BuildABot_CollectModsUnderNode(const ModTreeNode* apNode, BSScrapArray<ModA
 extern unsigned char BuildABot_bModSlotListDirty;
 extern volatile int BuildABot_SelectionExcludedMods_uiSize;
 extern int BuildABot_SelectionExcludedMods_uiFree;
-extern void* BuildABot_pPreviousMod;
+extern BGSMod::Attachment::Mod* BuildABot_pPreviousMod;
 extern bool BuildABot_PreviousModSet;
 extern TBO_InstanceData* BuildABot_spOriginalInstanceData;
 extern BSTArray<void*, BSTArrayHeapAllocator> BuildABot_ModAndIdxRemovedFromCurrentNodeA;

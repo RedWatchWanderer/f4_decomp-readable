@@ -295,7 +295,7 @@ namespace ns_PipboyInventoryMenu_HandleInventoryUpdate {
 // The engine's global object; the member at +0x300 is the one this code drives.
 // src: reasoned name
 
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 
 extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(void* subsystem);
 extern "C" void AIProcess_Set3DUpdateFlag(void* subsystem, uint32_t mode);
@@ -304,12 +304,12 @@ extern "C" void AIProcess_Update3dModel(void* subsystem, Actor* owner, bool flag
 // Flushes the subsystem when it still has pending work.  src: reasoned name
 void PipboyInventoryMenu_HandleInventoryUpdate()
 {
-    void* subsystem = pPlayer_2->pCurrentProcess;
+    void* subsystem = pPlayer->pCurrentProcess;
     if (AIProcess_GetAll3DUpdateFlags(subsystem) == 0)
         return;
 
-    AIProcess_Set3DUpdateFlag(pPlayer_2->pCurrentProcess, RESET_SCALE);
-    AIProcess_Update3dModel(pPlayer_2->pCurrentProcess, pPlayer_2, true);
+    AIProcess_Set3DUpdateFlag(pPlayer->pCurrentProcess, RESET_SCALE);
+    AIProcess_Update3dModel(pPlayer->pCurrentProcess, pPlayer, true);
 }
 }   // namespace ns_PipboyInventoryMenu_HandleInventoryUpdate
 
@@ -994,7 +994,7 @@ namespace ns_PipboyInventoryMenu_PlayHolotape {
 class TESBoundObject;
 struct GlobalState;
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern GlobalState* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 bool PlayerCharacter_IsHolotapePlaying(void* manager, int arg);
@@ -1010,18 +1010,18 @@ struct PlayerCharacter {
 
 void PipboyInventoryMenu_PlayHolotape(TESBoundObject* pobj)
 {
-    PlayerCharacter* manager = (PlayerCharacter*)pPlayer_2;
+    PlayerCharacter* manager = (PlayerCharacter*)pPlayer;
     void* current = manager->pCurrHolotape;
 
     if (current == pobj) {
         if (PlayerCharacter_IsHolotapePlaying(manager, 0)) {
-            manager = (PlayerCharacter*)pPlayer_2;
+            manager = (PlayerCharacter*)pPlayer;
             if (pobj == manager->pCurrHolotape) {
                 PlayerCharacter_PauseHolotape(manager, 0);
                 return;
             }
             PlayerCharacter_StopHolotape(manager, 0);
-            ((PlayerCharacter*)pPlayer_2)->pCurrHolotape = 0;
+            ((PlayerCharacter*)pPlayer)->pCurrHolotape = 0;
             return;
         }
         PipboyManager_PlayPipboyLoadHolotapeAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, pobj, true);
@@ -1030,10 +1030,10 @@ void PipboyInventoryMenu_PlayHolotape(TESBoundObject* pobj)
 
     if (current) {
         PlayerCharacter_PlayHoloTapeSound(manager, 0);
-        PlayerCharacter_StopHolotape(pPlayer_2, 0);
+        PlayerCharacter_StopHolotape(pPlayer, 0);
     }
     PipboyManager_PlayPipboyLoadHolotapeAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, pobj, false);
-    ((PlayerCharacter*)pPlayer_2)->pCurrHolotape = pobj;
+    ((PlayerCharacter*)pPlayer)->pCurrHolotape = pobj;
 }
 }   // namespace ns_PipboyInventoryMenu_PlayHolotape
 

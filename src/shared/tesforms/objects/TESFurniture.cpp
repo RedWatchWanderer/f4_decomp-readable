@@ -3466,7 +3466,7 @@ extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESFurniture(void* se
 // @f4 0x140319160  shared/tesforms/objects/TESFurniture.cpp:975
 namespace ns_ServeJailTimeCallback_operator_call {
 extern "C" {
-    extern void* pPlayer_2;
+    extern void* pPlayer;
 }
 
 extern "C" void ServeJailTimeCallback_operator_call(void* rcx, uint8_t flag);
@@ -3475,10 +3475,10 @@ extern "C" void ServeJailTimeCallback_operator_call(void* rcx, uint8_t acButtonP
 {
     if (acButtonPressed == 0)
     {
-        void** vtable = *reinterpret_cast<void***>(pPlayer_2);
+        void** vtable = *reinterpret_cast<void***>(pPlayer);
         typedef void (*Func)(void*);
         Func f = reinterpret_cast<Func>(vtable[0x6D8 / 8]);
-        f(pPlayer_2);
+        f(pPlayer);
     }
 }
 }   // namespace ns_ServeJailTimeCallback_operator_call

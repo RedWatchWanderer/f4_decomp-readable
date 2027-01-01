@@ -87,14 +87,14 @@ public:
 };
 
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern SettingT<GameSettingCollection> fLethalRads;
 
 namespace nsStatsMenuUtils {
     // src: PC_PDB_2019 0x140bc4ba0
     bool ShowConditionBoyIrradiated()
     {
-        const PlayerCharacter* player = pPlayer_2;
+        const PlayerCharacter* player = pPlayer;
         const float lethalRads = fLethalRads.uValue.f;
         const float currentRads = player->GetActorValueOwner().GetActorValue(BSTSingletonImplicit<ActorValue>::QInstance().GetRads());
         return currentRads >= lethalRads * 0.6f;

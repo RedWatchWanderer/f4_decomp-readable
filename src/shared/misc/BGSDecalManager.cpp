@@ -736,7 +736,8 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* apRoot, bool abSkinnedNod
 
 // @f4 0x140181c00  shared/misc/BGSDecalManager.cpp:1484
 namespace ns_BGSDecalManager_RemoveDecal_bool {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRemoveDecal(void*);
 
 void BGSDecalManager_RemoveDecal_bool()

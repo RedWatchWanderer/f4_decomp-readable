@@ -156,7 +156,7 @@ private:
 };
 
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140d77690
 void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
@@ -175,7 +175,7 @@ void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
         }
     }
     if (NiAVObject* p3d = Get3D()) {
-        if (p3d != pPlayer_2->Get3D(true))
+        if (p3d != pPlayer->Get3D(true))
             p3d->m_kLocal_m_Translate = arPos;
     }
 }
@@ -1030,9 +1030,9 @@ class PlayerCharacter : public Actor {
 public:
     static PlayerCharacter* GetSingleton();
 };
-extern PlayerCharacter* pPlayer_2;
-inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer_2; }
-extern TES* tes_2;
+extern PlayerCharacter* pPlayer;
+inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer; }
+extern TES* tes;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -1124,7 +1124,7 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
 
     if (checkCell && !GetRefPersists()) {
         TESObjectCELL* cell = pParentCell;
-        if (!(cell && (cell->cCellState == TESObjectCELL::CS_LOADINGDATA || tes_2->IsCellLoaded(cell, false)))) {
+        if (!(cell && (cell->cCellState == TESObjectCELL::CS_LOADINGDATA || tes->IsCellLoaded(cell, false)))) {
             if (!CheckSummonedActor(true) && pParentCell) {
                 DispelPermanentMagic(true, true, true, true, false);
                 Dispel(false);

@@ -108,7 +108,8 @@ namespace BSCRC32
 
 // The distant tree type table (meaning reasoned from the bounds test: an entry count and a data pointer).
 extern unsigned int BGSDistantTreeBlock_TreeTypes_iSize;
-extern void* BGSDistantTreeBlock_spAtlasTexture;
+class NiTexture;
+extern NiTexture* BGSDistantTreeBlock_spAtlasTexture;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

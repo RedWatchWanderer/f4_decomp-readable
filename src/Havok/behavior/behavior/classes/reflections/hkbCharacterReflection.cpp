@@ -59,14 +59,14 @@ void* getVtablehkbCharacter()
 // @f4 0x142afa120  Havok/behavior/behavior/classes/reflections/hkbCharacterReflection.cpp:120
 extern unsigned char hkbCharacter_Members[];
 extern unsigned char hkbCharacterEnums[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterClass()
 {
-    hkClass_ctor(hkbCharacterClass, "hkbCharacter", hkReferencedObjectClass_2, 216, 0, 0, hkbCharacterEnums, 1, hkbCharacter_Members, 25, 0, 0, 0, 4);
+    hkClass_ctor(hkbCharacterClass, "hkbCharacter", hkReferencedObjectClass, 216, 0, 0, hkbCharacterEnums, 1, hkbCharacter_Members, 25, 0, 0, 0, 4);
 }
 
 // @f4 0x142afa1a0  Havok/behavior/behavior/classes/reflections/hkbCharacterReflection.cpp:162

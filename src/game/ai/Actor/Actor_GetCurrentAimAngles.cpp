@@ -9,7 +9,7 @@ public:
 };
 
 extern uint8_t * TESObjectREFR_pPlayerRefr;
-extern int64_t * pPlayer_2;
+extern int64_t * pPlayer;
 
 // src: PC_PDB_2019 0x140db6de0
 bool Actor::GetCurrentAimAngles(float & arfHeading, float & arfLooking) const
@@ -21,7 +21,7 @@ bool Actor::GetCurrentAimAngles(float & arfHeading, float & arfLooking) const
     float v2;
 
     if (self == TESObjectREFR_pPlayerRefr) {
-        v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*pPlayer_2 + 0x470)))(pPlayer_2));
+        v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*pPlayer + 0x470)))(pPlayer));
         if (v1 == '\0') {
             *a1 = 0.0f;
             v2 = ((::Actor *)(self))->GetLooking();

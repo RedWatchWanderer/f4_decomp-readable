@@ -1,7 +1,6 @@
 #include "f4_common.h"
 // This unit's copy of the integer vector constant table.
-#define g_intVectorConstants g_intVectorConstants_2
-extern "C" { extern __declspec(align(16)) const unsigned int g_intVectorConstants_2[][4]; }
+extern "C" { extern __declspec(align(16)) const unsigned int g_intVectorConstants[][4]; }
 #include "hkPlanarPrelude.h"
 
 class hkgpConvexHull

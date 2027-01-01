@@ -46,7 +46,7 @@ struct BGSAwakeSoundData {
     unsigned eState;
     BGSAwakeSoundData() : uiSoundFormID(0), fVolume(1.0f), eState(0) {}
 };
-extern TES* tes_2;
+extern TES* tes;
 extern unsigned short uAwakeSoundTransitionTimeMS_uValue_str;
 extern class NiAVObject * TESObjectREFR_Get3D(TESObjectREFR const *self);
 extern bool TES_IsCellLoaded(TES *self, class TESObjectCELL * apCell, bool abIgnorebuffered);
@@ -77,7 +77,7 @@ void ActorSounds::UpdateAwakeSound(Actor& arActor)
     const BGSSoundDescriptorForm* pdesiredSound = 0;
     unsigned uidesiredID = 0;
     NiAVObject* p3d = TESObjectREFR_Get3D(&arActor);
-    if (p3d && TES_IsCellLoaded(tes_2, arActor.pParentCell, true)) {
+    if (p3d && TES_IsCellLoaded(tes, arActor.pParentCell, true)) {
         const TESNPC* pnpc = static_cast<const TESNPC*>(arActor.data.pObjectReference);
         if (pnpc) {
             const CreatureSounds* pcreatureSounds = pnpc->GetEffectiveCreatureSounds();

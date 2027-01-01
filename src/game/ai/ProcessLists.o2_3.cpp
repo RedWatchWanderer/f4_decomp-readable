@@ -8,6 +8,7 @@
 #include <new>
 #include <Windows.h>
 #include "enums/BSContainer.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140f19450  game/ai/ProcessLists.cpp:2470
 // Visitor over references: for each actor other than the player that has a process, is not disabled or deleted and
@@ -23,6 +24,8 @@ public:
 
 class TESObjectREFR  // src: RTTI
 {
+public:
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 public:
 	virtual void Unk000();
 
@@ -442,7 +445,7 @@ public:
 	uint32_t uiFlags;     // 43C
 };
 
-extern Actor* pPlayer_2;  // the player
+extern Actor* pPlayer;  // the player
 
 struct ProcessRefreshVisitor
 {
@@ -454,10 +457,10 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 	TESObjectREFR* ref = *aspRef;
 	if (!ref)
 		return BSContainer::Continue;
-	Actor* actor = ref->cFormType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
-	if (actor && actor != pPlayer_2 && actor->pCurrentProcess && !actor->IsDeleted() &&
+	Actor* actor = ref->IsActor();
+	if (actor && actor != pPlayer && actor->pCurrentProcess && !actor->IsDeleted() &&
 	    !actor->IsDisabled() && !actor->IsInCombat() && !actor->IsDead(true)) {
-		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer_2)) {
+		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer)) {
 			AIProcess* pprocess = actor->pCurrentProcess;
 			if (!actor->IsRefreshPending() && pprocess->GetFurnitureIndex() == -1)
 				pprocess->InitActorAnimPose(actor);

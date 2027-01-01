@@ -1499,7 +1499,7 @@ extern "C" void IAnimationGraphManagerLoadingTask_dtor(void* self)
 }
 
 // @f4 0x14081e770  shared/animation/IAnimationGraphManagerHolder.cpp:818
-extern "C" void* pIOManager_2;
+extern "C" void* pIOManager;
 extern "C" void IOManager_CancelTask(void* self, void* obj, uint32_t flags);
 
 struct IAnimationGraphManagerLoadingTask_CancelLoadingTask_Struct {
@@ -1511,7 +1511,7 @@ extern "C" void IAnimationGraphManagerLoadingTask_CancelLoadingTask(IAnimationGr
 {
     if (self->uiState == 0) {
         if (_InterlockedCompareExchange(&self->uiState, 4, 0) == 0) {
-            IOManager_CancelTask(pIOManager_2, self, 0);
+            IOManager_CancelTask(pIOManager, self, 0);
             return;
         }
     }

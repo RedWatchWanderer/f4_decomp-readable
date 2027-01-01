@@ -3480,7 +3480,8 @@ struct VisitedObject {
     void* unk10;
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TESObjectREFR_RemoveAddonNodes(VisitedObject* object);
 void TaskQueueInterface_QueueNodeDetach(void* manager, VisitedObject* object);

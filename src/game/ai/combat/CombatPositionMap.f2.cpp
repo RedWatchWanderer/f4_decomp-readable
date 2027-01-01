@@ -97,7 +97,7 @@ public:
 };
 extern float fCombatPositionLOFMinimumRange_uValue_str;
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern CameraAim *pPlayer_2;
+extern CameraAim *pPlayer;
 extern NiPoint3 NiPoint3_ZERO;
 extern float CombatUtilities_CalculateAttackRange(Actor *, TESObjectREFR *);
 extern bool CombatController_IsFighting(const CombatController *);
@@ -126,7 +126,7 @@ bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
   lofLocation = NiPoint3_ZERO;
   if (apActor == TESObjectREFR_pPlayerRefr &&
       static_cast<int>(apActor->actorState.weaponState) >= 3)
-    lofLocation = pPlayer_2->target;
+    lofLocation = pPlayer->target;
   else if (!apActor->pCombatController ||
            !CombatState_GetTargetLastVisibleLocation(apActor->pCombatController->pCombatState, lofLocation))
     return false;

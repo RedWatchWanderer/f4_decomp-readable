@@ -61,7 +61,7 @@ extern int BSsprintf_char_uint64(char* apDest, unsigned __int64 auiSize, char co
 extern bool AIProcess_TransitionToExpression(AIProcess* self, class Actor& arActor,
                           class BSFixedString const& arExpression); // AIProcess::TransitionToExpression
 extern bool AIProcess_EnterCombat_Low(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly); // EnterCombat_Low
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern const char* sexName_1;
 extern SettingT<GameSettingCollection> fReEquipArmorTime;
@@ -76,13 +76,13 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
         ACTOR_ASSISTANCE assistance = Actor_GetActorAggression(apActor);
         FIGHT_REACTION efactionFight = Actor_GetFactionFightReaction(apActor, apTarget);
         bool balreadyInCombat = (*reinterpret_cast<ActorVTable**>(apActor))->IsInCombat(apActor);
-        if (!(apTarget && TestFlag(apTarget->uiFlags, 15)) && apTarget == pPlayer_2 &&
+        if (!(apTarget && TestFlag(apTarget->uiFlags, 15)) && apTarget == pPlayer &&
             TestFlag(*reinterpret_cast<const unsigned*>(apActor->m_uFlags), 30) && Actor_IsAlarmed(apActor) &&
-            !(pPlayer_2 == apTarget && (Actor_IsPlayerResistingArrest(apActor) || pPlayer_2->bEscaping)) &&
+            !(pPlayer == apTarget && (Actor_IsPlayerResistingArrest(apActor) || pPlayer->bEscaping)) &&
             !(assistance >= 1 && efactionFight == 1))
         {
-            if (!Actor_IsAlarmed(apActor) && pPlayer_2->pResistArrestCrime)
-                Actor_InitiateAlarm(apActor, pPlayer_2->pResistArrestCrime, 0, true, 0);
+            if (!Actor_IsAlarmed(apActor) && pPlayer->pResistArrestCrime)
+                Actor_InitiateAlarm(apActor, pPlayer->pResistArrestCrime, 0, true, 0);
         }
         else
         {
@@ -101,7 +101,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
                 if (apTarget)
                     bplayertarget = apTarget == TESObjectREFR_pPlayerRefr;
                 else if (apAlly)
-                    bplayertarget = Actor_IsInCombatWithActor(apAlly, pPlayer_2);
+                    bplayertarget = Actor_IsInCombatWithActor(apAlly, pPlayer);
                 if (bplayertarget && Actor_GetActorBase(apActor)->ai.HasAnAggroRadius())
                     Actor_SetAngryAtPlayer(apActor, true);
                 if (!balreadyInCombat)

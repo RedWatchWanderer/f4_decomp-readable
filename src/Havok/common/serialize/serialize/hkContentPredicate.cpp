@@ -18,7 +18,7 @@ struct hkContentPredicate
     void* m_next; // +0x18
 };
 
-extern void* hkContentPredicate_m_head;
+extern hkContentPredicate* hkContentPredicate_m_head;
 
 hkContentPredicate* hkContentPredicate_ctor(hkContentPredicate* apArg1, unsigned short id, void* predicateName, void* func)
 {
@@ -32,7 +32,8 @@ hkContentPredicate* hkContentPredicate_ctor(hkContentPredicate* apArg1, unsigned
 }   // namespace ns_hkContentPredicate_ctor
 
 // @f4 0x1417facb0  Havok/common/serialize/serialize/hkContentPredicate.cpp:21
-extern uint64_t hkContentPredicate_m_head;
+class hkContentPredicate;
+extern hkContentPredicate* hkContentPredicate_m_head;
 
 short * hkContentPredicate_findPredicate(short id)
 {

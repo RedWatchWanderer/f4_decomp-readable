@@ -221,7 +221,7 @@ public:
   unsigned GetThreadID() const;
   void InstallSystemTask(IOSystemTask *);
 };
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 
 namespace BSResource {
 namespace Archive2 {
@@ -475,10 +475,10 @@ BSResource::ErrorCode RequestPreload(unsigned aFormID, int aCellX, int aCellY, T
     if (status == BSResource::kNotExist) {
       NiPointer<LoadTask> sptask(new LoadTask(static_cast<CellHandle &&>(h), aFormID, aePriority));
       const unsigned thread = GetCurrentThreadId();
-      if (pIOManager_2->GetThreadID() != thread) {
+      if (pIOManager->GetThreadID() != thread) {
         if (!BGSCombinedCellGeometryDB_spPreloadTaskInstance) {
           BGSCombinedCellGeometryDB_spPreloadTaskInstance = new PreloadTask;
-          pIOManager_2->InstallSystemTask(BGSCombinedCellGeometryDB_spPreloadTaskInstance);
+          pIOManager->InstallSystemTask(BGSCombinedCellGeometryDB_spPreloadTaskInstance);
         }
         BGSCombinedCellGeometryDB_spPreloadTaskInstance->AddRequest(cellKey, sptask);
       } else {

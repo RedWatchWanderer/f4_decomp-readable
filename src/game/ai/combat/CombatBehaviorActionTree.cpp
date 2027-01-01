@@ -3473,10 +3473,14 @@ public:
 
 // Current behavior thread; no published name for this TLS variable.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: PC_PDB_2019 0x1410de670
 template <> void CombatBehaviorContext<CombatBehaviorEquipContext>::Abort() {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->state() == CombatBehaviorThread::Aborted && pthread->flags().abortDuringUpdate() && (!pthread->parent() || pthread->parent()->state() != CombatBehaviorThread::Aborted)) {
             pthread->state() = CombatBehaviorThread::Normal;
             pthread->flags().clearAbort();

@@ -264,7 +264,7 @@ struct CritMeterSource {
     uint8_t pad000[0xd48];
     uint32_t starCount;   // +D48
 };
-extern CritMeterSource* pPlayer_2;
+extern CritMeterSource* pPlayer;
 // The number of stars the meter can show.  src: reasoned
 extern uint32_t iHUDElementDisplayTimeShort_uValue_str;
 
@@ -284,7 +284,7 @@ HUDCriticalMeter::HUDCriticalMeter(const Scaleform::GFx::Value& arFlashObject, c
 {
     SetLabel("$CRIT", false);
     displayState = 1;
-    currentValue = pPlayer_2->starCount;
+    currentValue = pPlayer->starCount;
     maxValue = iHUDElementDisplayTimeShort_uValue_str;
     ShaderFXObjectsA.Add(&CritMeterStars_mc);
 }

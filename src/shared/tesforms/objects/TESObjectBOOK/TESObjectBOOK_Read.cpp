@@ -158,7 +158,7 @@ public:
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern SettingT<GameSettingCollection> sSpellAdded;
 extern SettingT<GameSettingCollection> sAlreadyKnown;
 
@@ -175,8 +175,8 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             if (TeachesSkill() && pinfo)
             {
                 float fdelta = 1.0f;
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_BOOK_ACTOR_VALUE_BONUS, pPlayer_2, &fdelta);
-                pPlayer_2->ModActorValue(ACTOR_VALUE_MODIFIER_PERMANENT, *pinfo, fdelta);
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_BOOK_ACTOR_VALUE_BONUS, pPlayer, &fdelta);
+                pPlayer->ModActorValue(ACTOR_VALUE_MODIFIER_PERMANENT, *pinfo, fdelta);
                 SetDoesNotTeach();
                 AddChange(0x20);
                 btaught = true;
@@ -186,7 +186,7 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
                 SpellItem* pSpell = Data.uTeaches.pSpell;
                 if (pSpell)
                 {
-                    btaught = pPlayer_2->AddSpell(pSpell);
+                    btaught = pPlayer->AddSpell(pSpell);
                     if (btaught)
                     {
                         const char* pAdded = sSpellAdded.uValue.str;
@@ -204,9 +204,9 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
                 BGSPerk* pperk = Data.uTeaches.pPerk;
                 if (pperk)
                 {
-                    unsigned char ucRank = pPlayer_2->GetPerkRank(pperk);
-                    pPlayer_2->AddPerk(pperk, 0);
-                    btaught = ucRank != pPlayer_2->GetPerkRank(pperk);
+                    unsigned char ucRank = pPlayer->GetPerkRank(pperk);
+                    pPlayer->AddPerk(pperk, 0);
+                    btaught = ucRank != pPlayer->GetPerkRank(pperk);
                 }
             }
             BooksRead::Event kEvent(this, btaught && TeachesSkill(), btaught && TeachesPerk());

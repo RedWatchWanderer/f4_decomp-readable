@@ -268,14 +268,14 @@ void* target(void* self, uint32_t flags) {
 namespace ns_init_hkbAssetBundleClass {
 extern unsigned char hkbAssetBundleEnums[];
 extern unsigned char hkbAssetBundleClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbAssetBundleClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbAssetBundleClass()
 {
-    hkClass_ctor(hkbAssetBundleClass, "hkbAssetBundle", hkReferencedObjectClass_2, 48, 0, 0, hkbAssetBundleEnums, 1, hkbAssetBundleClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(hkbAssetBundleClass, "hkbAssetBundle", hkReferencedObjectClass, 48, 0, 0, hkbAssetBundleEnums, 1, hkbAssetBundleClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbAssetBundleClass
 

@@ -37,7 +37,7 @@ struct EmotionalStateData
 };
 
 extern unsigned char* pRawData; // pRawData
-extern EmotionalStateData state_2; // state
+extern EmotionalStateData state; // state
 
 namespace {
 enum StateMachineResult { kError = -1, kSuccess = 0 };
@@ -67,7 +67,7 @@ StateMachineResult SetupStateMachineData(unsigned char* apData, unsigned int aui
                 }
 
                 pRawData = apData;
-                state_2 = building;
+                state = building;
                 result = kSuccess;
             }
         }

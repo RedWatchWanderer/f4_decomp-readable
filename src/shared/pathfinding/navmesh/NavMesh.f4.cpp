@@ -303,7 +303,7 @@ public:
     NavMeshInfoMap* GetNavMeshInfoMap();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 class NavMesh {
     unsigned char meshState[0x210];
@@ -321,7 +321,7 @@ bool NavMesh::UpdateNavMeshInfo()
         NavMeshInfo* pnavInfo = storage ? new (storage) NavMeshInfo : nullptr;
         pnavInfo->CreateFromNavMesh(*this);
         pnavInfo->SetNavMesh(this);
-        tes_2->GetNavMeshInfoMap()->AddNavMeshInfo(pnavInfo);
+        tes->GetNavMeshInfoMap()->AddNavMeshInfo(pnavInfo);
         pNavmeshInfo = pnavInfo;
     } else {
         pNavmeshInfo->CreateFromNavMesh(*this);
@@ -606,7 +606,7 @@ public:
     NavMeshInfoMap* GetNavMeshInfoMap();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
@@ -621,7 +621,7 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
         return;
 
     BSTArray<BSNavmeshInfo*> connectedInfos;
-    tes_2->GetNavMeshInfoMap()->InfoMap.GetConnectedNavmeshInfos(apNavmesh->QNavmeshInfo(), connectedInfos);
+    tes->GetNavMeshInfoMap()->InfoMap.GetConnectedNavmeshInfos(apNavmesh->QNavmeshInfo(), connectedInfos);
 
     for (uint16_t i = 0; i < apNavmesh->ExtraEdgeInfo.size; ++i) {
         BSNavmeshEdgeExtraInfo& edge = apNavmesh->ExtraEdgeInfo[i];

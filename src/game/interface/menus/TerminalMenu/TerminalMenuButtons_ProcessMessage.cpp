@@ -198,7 +198,8 @@ public:
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
 };
 
-extern void* TerminalMenuUtils_spTerminalRef;
+class TESObjectREFR;
+extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 extern bool TerminalMenuUtils_bHolotapeButtonVisible;
 extern bool TerminalMenuUtils_bHolotapeButtonEnabled;
 

@@ -80,14 +80,14 @@ void * hkbHandle::operator new(unsigned __int64, void * arg1)
 // @f4 0x142afd0a0  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:128
 extern unsigned char hkbHandleClass_Members[];
 extern unsigned char hkbHandle_Default[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbHandleClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbHandleClass()
 {
-    hkClass_ctor(hkbHandleClass, "hkbHandle", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbHandleClass_Members, 4, hkbHandle_Default, 0, 0, 2);
+    hkClass_ctor(hkbHandleClass, "hkbHandle", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbHandleClass_Members, 4, hkbHandle_Default, 0, 0, 2);
 }
 
 // @f4 0x142afd110  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:170

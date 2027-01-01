@@ -395,7 +395,8 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 namespace ns_MainMenu_OpenMainMenu {
 extern "C" uint8_t nsMainMenu_bInitialLoad;
 extern "C" uint8_t LoadingMenu_bLoadingToMainMenu_S;
-extern "C" void* StartMenuBase_pMenu_S;
+class StartMenuBase;
+extern "C" StartMenuBase* StartMenuBase_pMenu_S;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QMainMenu();
 extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
@@ -417,7 +418,8 @@ extern "C" void MainMenu_OpenMainMenu(bool abInitialMainMenu)
 extern bool nsMainMenu_bInitialLoad;
 extern uint8_t MainMenu_bShowIntroBink;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern void* StartMenuBase_pMenu_S;
+class StartMenuBase;
+extern StartMenuBase* StartMenuBase_pMenu_S;
 extern bool LoadingMenu_bLoadingToMainMenu_S;
 
 void* InterfaceStrings_QMainMenu();
@@ -684,7 +686,7 @@ extern uint8_t Main_bGameSystemsShouldUpdate;
 extern uint8_t EyeTrackingService_bLookAtCamera;
 extern uint8_t MainMenu_bNewGameSelected;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 extern void* pSaveLoadManager;
 
 void Main_DoBeforeNewOrLoad(MainMenu* screen);
@@ -704,7 +706,7 @@ void MainMenu::StartNewGame()
     if (form && form->cFormType == 0x50) {
         uint8_t flag = 0;
         if (TESQuest_EnsureQuestStarted(form, &flag, true)) {
-            Player* player = pPlayer_2;
+            Player* player = pPlayer;
             player->flagged = TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0);
             BGSSaveLoadManager_CreateNewPlayerID(pSaveLoadManager);
             SendHUDMessage_ShowHUD();
@@ -898,7 +900,7 @@ struct BSTOptional_DifficultyLevel { char pad00[0x4]; bool hasValue; char pad05[
 struct MainMenu { char pad00[0x1f8]; BSTOptional_DifficultyLevel CurrentDisplayDifficultyLevel; };   // the members used here
 
 void PlayerCharacter_SetDifficultyLevel(char*, uint32_t, uint32_t, uint32_t);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_SaveSettings_Derived(MainMenu* self)
@@ -906,7 +908,7 @@ void MainMenu_SaveSettings_Derived(MainMenu* self)
     uint8_t value1 = self->CurrentDisplayDifficultyLevel.hasValue;
     if (value1 != 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->CurrentDisplayDifficultyLevel);
-        char* value3 = pPlayer_2;
+        char* value3 = pPlayer;
         PlayerCharacter_SetDifficultyLevel(value3, value2, 0, 0);
         uint8_t value5 = self->CurrentDisplayDifficultyLevel.hasValue;
         if (value5 != 0) {
@@ -1032,7 +1034,8 @@ namespace ns_MainMenu_CheckSaveDevice {
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-extern uint64_t pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern uint8_t str_empty[];
 extern uint8_t nsMainMenu_DeviceSelectCallback_vftable[];
 extern uint8_t str_SaveGameDeviceError[];

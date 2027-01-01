@@ -316,14 +316,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x142ae5290  Havok/behavior/behavior/classes/reflections/hkbCharacterStringDataReflection.cpp:128
 namespace ns_init_hkbCharacterStringDataClass {
 extern unsigned char hkbCharacterStringDataClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterStringDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterStringDataClass()
 {
-    hkClass_ctor(hkbCharacterStringDataClass, "hkbCharacterStringData", hkReferencedObjectClass_2, 224, 0, 0, 0, 0, hkbCharacterStringDataClass_Members, 16, 0, 0, 0, 9);
+    hkClass_ctor(hkbCharacterStringDataClass, "hkbCharacterStringData", hkReferencedObjectClass, 224, 0, 0, 0, 0, hkbCharacterStringDataClass_Members, 16, 0, 0, 0, 9);
 }
 }   // namespace ns_init_hkbCharacterStringDataClass
 

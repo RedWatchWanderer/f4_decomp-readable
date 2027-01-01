@@ -1231,7 +1231,7 @@ namespace ns_TESLeveledList_CalculateCurrentForm {
 struct INSTANCE_FILTER;
 
 
-extern Actor* pPlayer_2; // PlayerCharacter singleton
+extern Actor* pPlayer; // PlayerCharacter singleton
 
 namespace BSRandom {
 unsigned int UnsignedInt(unsigned int auiMax);                       // 0x141b12c80
@@ -1417,7 +1417,7 @@ void TESLeveledList::CalculateCurrentForm(
     {
         int itargetlevel = iMaxLevel;
         unsigned int uiEpicRoll = BSRandom::UnsignedInt(100);
-        unsigned short usplayerLevel = pPlayer_2->GetLevel();
+        unsigned short usplayerLevel = pPlayer->GetLevel();
 
         if (!abEpicLoot) {
             TESGlobal* pSpecial = GetSpecialGlobal();

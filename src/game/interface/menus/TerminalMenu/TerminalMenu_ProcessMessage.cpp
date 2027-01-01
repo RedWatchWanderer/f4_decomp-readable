@@ -361,7 +361,7 @@ extern bool UIUtils_GetRefractionOffset(float& aX, float& aY); // UIUtils::GetRe
 extern Scaleform::GFx::Movie* TerminalMenuUtils_pHolotapeMovie;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern MenuReference<TESObjectREFR>* TerminalMenuUtils_spTerminalRef;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern void* TerminalMenuUtils_pDefaultTerminalObj;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -441,8 +441,8 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
         unsigned short ustapeuniqueID;
         BGSNote* pHolotape = TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(htaperef, uitapebaseID, ustapeuniqueID);
         if (pHolotape) {
-            if (PlayerCharacter_IsHolotapePlaying(pPlayer_2, pHolotape))
-                PlayerCharacter_StopHolotape(pPlayer_2, pHolotape);
+            if (PlayerCharacter_IsHolotapePlaying(pPlayer, pHolotape))
+                PlayerCharacter_StopHolotape(pPlayer, pHolotape);
             if (TerminalMenuUtils_spTerminalRef) {
                 if (!bAutoEjectHolotapeOnExit) {
                     QuestHolotapeFunctor kFunctor = { this };
@@ -459,7 +459,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     }
                 }
                 if (bAutoEjectHolotapeOnExit) {
-                    RemoveItemData data(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer_2);
+                    RemoveItemData data(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer);
                     data.StackDataA.Add(0);
                     ObjectRefHandle hDropped;
                     TerminalMenuUtils_spTerminalRef->RemoveItem(&hDropped, &data);
@@ -469,11 +469,11 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
         for (NiPointer<NiAVObject> spObject : CulledObjectsA)
             spObject->SetAppCulled(false);
         if (TerminalMenuUtils_spTerminalRef) {
-            AIProcess* pProcess = pPlayer_2->pCurrentProcess;
+            AIProcess* pProcess = pPlayer->pCurrentProcess;
             ObjectRefHandle hTerminal;
             ObjectRefHandle hFurniture;
             if (pProcess && *AIProcess_GetOccupiedFurniture(pProcess, &hFurniture) == *TESObjectREFR_GetHandle(TerminalMenuUtils_spTerminalRef, &hTerminal))
-                TESFurniture_Activate(reinterpret_cast<TESFurniture*>(TerminalMenuUtils_spTerminalRef->data.pObjectReference), TerminalMenuUtils_spTerminalRef, pPlayer_2, 0, 0);
+                TESFurniture_Activate(reinterpret_cast<TESFurniture*>(TerminalMenuUtils_spTerminalRef->data.pObjectReference), TerminalMenuUtils_spTerminalRef, pPlayer, 0, 0);
         } else if (TerminalMenuUtils_pDefaultTerminalObj) {
             PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, true);
         } else if (!GetUI()->GetMenuOpen(InterfaceStrings_QPipboyMenu())) {
@@ -518,7 +518,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     if (removeData.pObject) {
                         UIUtils_PlayMenuSound_char("UITerminalHolotapeIn");
                         ObjectRefHandle hDropped;
-                        pPlayer_2->RemoveItem(&hDropped, &removeData);
+                        pPlayer->RemoveItem(&hDropped, &removeData);
                         HolotapeMenuItemHandler_SetActiveHolotape(&TerminalMenuUtils_holotapeMenuItemHandler, reinterpret_cast<BGSNote*>(removeData.pObject));
                         bAutoEjectHolotapeOnExit = true;
                         TerminalMenu_SetMode(this, 6);
@@ -562,8 +562,8 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     if (TerminalMenuUtils_spTerminalRef) {
                         pobj = TerminalMenuUtils_spTerminalRef->GetCurrent3D();
                         pCamera = Main_spWorldRoot->pCamera;
-                    } else if (!PowerArmor_QActorInPowerArmor(*pPlayer_2)) {
-                        pobj = pPlayer_2->Get3D(true);
+                    } else if (!PowerArmor_QActorInPowerArmor(*pPlayer)) {
+                        pobj = pPlayer->Get3D(true);
                         fScreenThickness = fPipboyScreenGlassDepth_uValue_str;
                         fRefractStrength = fPipboyScreenGlassRefractStrength_uValue_str;
                         bFirstPerson = true;

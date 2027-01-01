@@ -7293,7 +7293,7 @@ extern ObjectRefHandle Workshop_hPlacementItem;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern unsigned short Workshop_uiCurrentRow;
 extern bool Workshop_bActiveEdit;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: PC_PDB_2019 0x14023d050
 void Workshop::RequestStoreCallback::operator()(char acButtonPressed)
@@ -7331,7 +7331,7 @@ void Workshop::RequestStoreCallback::operator()(char acButtonPressed)
         if (GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, column) &&
             GetAvailableCount(total, Workshop_uiCurrentRow, column) && total != 0 &&
             (Workshop_hPlacementItem == BSUntypedPointerHandle_21_5_hNull || !Workshop_bActiveEdit)) {
-            const ContextData workshopContext(*pPlayer_2);
+            const ContextData workshopContext(*pPlayer);
             ToggleEditMode(workshopContext);
         }
         if (currentRef) {

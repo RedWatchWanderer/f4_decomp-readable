@@ -200,7 +200,7 @@ MovementAvoidanceManager::~MovementAvoidanceManager() throw()
 namespace ns_MovementAvoidanceManager_Update {
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_ProcessLists[];
-extern unsigned char hPlayer_2[];
+extern unsigned char hPlayer[];
 void BSSpinLock_Lock(__int64, int);
 void BSTArray_CopyTo_IMovementAvoidanceManager(__int64, __int64);
 unsigned char CollectHighActorsAvoidanceData_operator_call(__int64, __int64);
@@ -289,7 +289,7 @@ void MovementAvoidanceManager_Update(__int64 self)
             if (v1044 < (unsigned int)*(int*)((char*)(v1042) + 80)) goto LocalL;
         }
     }
-    v1063 = (unsigned int)((int)(*(int*)hPlayer_2));
+    v1063 = (unsigned int)((int)(*(int*)hPlayer));
     v1064 = (__int64)((__int64)&v_lh1);
     v1065 = (__int64)((__int64)&collectAvoidanceData);
     v_lh1 = (int)(v1063);
@@ -1563,7 +1563,7 @@ extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const __m128 DirectX_g_XMInfinity;
 extern float fActorAvoidanceDialogRadiusMult_uValue_str;
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 extern AvoidanceManagerVirtuals* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle* handle, NiPointer_Actor* out);
@@ -1636,7 +1636,7 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
         manager->GetAvoidancePriority(actorID, actorHeightC, speed, priority);
         if (Actor_IsQuadruped(actor) != 0)
             data.ActorRadius = ActorUtils_GetActorBoundLocation(actor, &data.Location);
-        bool isPlayer = ahActor.iBits == hPlayer_2;
+        bool isPlayer = ahActor.iBits == hPlayer;
         bool expandedRadius = ((actor->uiMoreFlags >> 3) & 1) != 0;
         if (expandedRadius || (isPlayer && Actor_IsinDialogue(actor) != 0))
         {
@@ -1649,7 +1649,7 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
             {
                 NiPointer_Actor spPlayer;
                 spPlayer.m_pObject = nullptr;
-                BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((ActorHandle*)&hPlayer_2, &spPlayer);
+                BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((ActorHandle*)&hPlayer, &spPlayer);
                 Actor* player = spPlayer.m_pObject;
                 if (player != nullptr)
                 {

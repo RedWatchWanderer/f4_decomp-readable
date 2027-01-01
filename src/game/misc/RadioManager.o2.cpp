@@ -1149,14 +1149,14 @@ void init_RadioStateLock()
 
 // @f4 0x142a9bb60  game/misc/RadioManager.cpp:349
 namespace ns_init_RangeInfoCache {
-extern unsigned char RangeInfoCache_2[];
+extern unsigned char RangeInfoCache[];
 void StaticObjectCache_RangeInfo_256_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_RangeInfoCache();
 
 void init_RangeInfoCache()
 {
-    StaticObjectCache_RangeInfo_256_ctor(RangeInfoCache_2);
+    StaticObjectCache_RangeInfo_256_ctor(RangeInfoCache);
     atexit_atonexit(atexit_RangeInfoCache);
 }
 }   // namespace ns_init_RangeInfoCache
@@ -1394,12 +1394,12 @@ namespace
     };
 }
 
-extern StaticObjectCache<SceneChannel, 32> SceneChannelCache_2;
+extern StaticObjectCache<SceneChannel, 32> SceneChannelCache;
 
 // Q14: compiler-generated initialization written by hand
 void init_SceneChannelCache()
 {
-    SceneChannel* pChannel = SceneChannelCache_2.m_entries;
+    SceneChannel* pChannel = SceneChannelCache.m_entries;
     for (int iIndex = 0x1f; iIndex-- >= 0; )
     {
         pChannel->table.uiSize = 0;
@@ -1413,7 +1413,7 @@ void init_SceneChannelCache()
         pChannel->bActive = false;
         ++pChannel;
     }
-    SceneChannelCache_2.m_uiInUseMask = 0;
+    SceneChannelCache.m_uiInUseMask = 0;
     atexit(&atexit_SceneChannelCache);
 }
 }   // namespace ns_init_SceneChannelCache
@@ -1812,10 +1812,10 @@ void atexit_PlayerFreqsMap() { BSTScatterTableBase_dtor_float_int(&PlayerFreqsMa
 namespace ns_atexit_RangeInfoCache {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char RangeInfoCache_2;
+extern char RangeInfoCache;
 void StaticObjectCache_RangeInfo_256_dtor(void *object);
 
-void atexit_RangeInfoCache() { StaticObjectCache_RangeInfo_256_dtor(&RangeInfoCache_2); }
+void atexit_RangeInfoCache() { StaticObjectCache_RangeInfo_256_dtor(&RangeInfoCache); }
 }   // namespace ns_atexit_RangeInfoCache
 
 // @f4 0x142bd7b20
@@ -1888,10 +1888,10 @@ void atexit_RepeaterMap() { BSTScatterTableBase_dtor_RepeaterData(&RepeaterMap_a
 namespace ns_atexit_SceneChannelCache {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char SceneChannelCache_2;
+extern char SceneChannelCache;
 void StaticObjectCache_SceneChannel_32_dtor(void *object);
 
-void atexit_SceneChannelCache() { StaticObjectCache_SceneChannel_32_dtor(&SceneChannelCache_2); }
+void atexit_SceneChannelCache() { StaticObjectCache_SceneChannel_32_dtor(&SceneChannelCache); }
 }   // namespace ns_atexit_SceneChannelCache
 
 // @f4 0x142bd7be0

@@ -109,7 +109,7 @@ struct BSLightingShader
 	Member128_Object k128;
 };
 
-extern unsigned __int64 BSLightingShader_pInstance;
+extern BSLightingShader* BSLightingShader_pInstance;
 extern void* BSLightingShader_vftable_NiRefObject[];
 extern void* BSLightingShader_vftable_BSReloadShaderI[];
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void*);
@@ -882,11 +882,11 @@ struct RenderStateBlock {
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
-static inline RenderStateBlock& StateOf(RenderContext* current)
+static inline RenderStateBlock& GetRendererShadowState()
 {
     const size_t stateOffset = 0x1b70;
-    if (current)
-        return RenderField<RenderStateBlock>(current, stateOffset);
+    if (BSGraphics_pCurContext)
+        return RenderField<RenderStateBlock>(BSGraphics_pCurContext, stateOffset);
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
@@ -907,26 +907,26 @@ void BSLightingShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
     LightingMaterial* pprop = apCurrentPass->Material();
     if (!((pprop->Flags() & 0x100000000ull) > 0) && apCurrentPass->Mode() != 3)
-        StateOf(BSGraphics_pCurContext).SetBlendMode(3);
+        GetRendererShadowState().SetBlendMode(3);
     if (!((pprop->Flags() & 0x80000000ull) > 0))
-        StateOf(BSGraphics_pCurContext).SetBlendMode(3);
+        GetRendererShadowState().SetBlendMode(3);
     if ((pprop->Flags() & 0x1000000000ull) > 0) {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.ModeBc() != 1) {
             state.Dirty() |= 8;
             state.ModeBc() = 1;
         }
     }
     if (apCurrentPass->Mode() == 10) {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.StateAc() != 0 || state.StateB4() != 0xff) {
             state.Dirty() |= 4;
             state.StateAc() = 0;
             state.StateB4() = 0xff;
         }
     }
-    StateOf(BSGraphics_pCurContext).ClearViewAndSlot(14);
-    StateOf(BSGraphics_pCurContext).ClearViewAndSlot(8);
+    GetRendererShadowState().ClearViewAndSlot(14);
+    GetRendererShadowState().ClearViewAndSlot(8);
 }
 }   // namespace ns_BSLightingShader_RestoreGeometry
 
@@ -2243,7 +2243,7 @@ struct BSLightingShader {
 extern const void* const BSLightingShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSLightingShader@@6BBSReloadShaderI@@@
 extern const void* const BSLightingShader_vftable_BSReloadShaderI[];
-extern void* BSLightingShader_pInstance;
+extern BSLightingShader* BSLightingShader_pInstance;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void* object);
 void BSShader_dtor(void* object);
 

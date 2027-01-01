@@ -419,7 +419,7 @@ public:
     BGSNote* pCurrHolotape;   // 0xa40
 };
 
-extern PlayerCharacter* pPlayer_2;                    // the player singleton
+extern PlayerCharacter* pPlayer;                    // the player singleton
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;                      // the player reference
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;                  // ActorEquipManager singleton
 extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;       // BGSDynamicPersistenceManager singleton
@@ -532,11 +532,11 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
         if (pInventoryList) {
             bool bplayer = this == TESObjectREFR_pPlayerRefr;
             if (bplayer) {
-                if (arData.pObject == reinterpret_cast<TESBoundObject*>(pPlayer_2->pCurrHolotape)) {
-                    pPlayer_2->StopHolotape(0);
-                    pPlayer_2->pCurrHolotape = 0;
+                if (arData.pObject == reinterpret_cast<TESBoundObject*>(pPlayer->pCurrHolotape)) {
+                    pPlayer->StopHolotape(0);
+                    pPlayer->pCurrHolotape = 0;
                 }
-                pPlayer_2->OnInventoryItemRemoved(arData);
+                pPlayer->OnInventoryItemRemoved(arData);
             }
             BSAutoWriteLock lock(pInventoryList->RWLock);
             BGSInventoryItem* pitem = GetInventoryItem(arData.pObject);
@@ -632,14 +632,14 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                             }
                             ExtraDataList_SetOwnership(spextra, powner, false);
                         } else if (bplayer && arData.eReason == IRR_STORE_IN_TEAMMATE && !ExtraDataList_GetOwner(spextra)) {
-                            ExtraDataList_SetOwnership(spextra, Actor_GetNPC(pPlayer_2), false);
+                            ExtraDataList_SetOwnership(spextra, Actor_GetNPC(pPlayer), false);
                         } else if (arData.eReason == IRR_SELLING) {
                             ExtraDataList_RemoveOwnership(spextra);
                             unsigned int uicontainerID = 0;
                             unsigned short usuniqueID = 0;
                             ExtraDataList_GetUniqueID(spextra, usuniqueID, uicontainerID);
                             if (usuniqueID) {
-                                TESObjectREFR_Events_SendSellEvent(GetSmartPointer(GetHandle(pPlayer_2)), uicontainerID, usuniqueID);
+                                TESObjectREFR_Events_SendSellEvent(GetSmartPointer(GetHandle(pPlayer)), uicontainerID, usuniqueID);
                             }
                         }
                         arData.pOtherContainer->AddObjectToContainer(arData.pObject, spextra, uinumber, this, arData.eReason);

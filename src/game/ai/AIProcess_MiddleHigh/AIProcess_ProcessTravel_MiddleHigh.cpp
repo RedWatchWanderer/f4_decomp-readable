@@ -191,7 +191,7 @@ extern void BSFaceGenAnimationData_SetDead(BSFaceGenAnimationData *self, bool ab
 extern int PackageLocation_GetLocType(PackageLocation const *self);
 extern void AIProcess_ForEachEquippedItem_lambda_18ba0da5(AIProcess *self, unsigned char aSlot, const EquippedItemCollector &arFunctor);
 extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
 
 extern bool TESObjectREFR_IsFurniture(const TESObjectREFR *);
@@ -316,7 +316,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
   }
     if (pref && TESObjectREFR_IsFurniture(pref)) {
       if (state != 3 && state != 7) {
-        if (PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
+        if (PlayerCharacter_IsSleepingorResting(pPlayer)) {
           ObjectHandle handle;
           AIProcess_SetFurniture(self, *apActor, TESObjectREFR_GetHandle(pref, &handle));
           AIProcess_CalculateFurnitureEntryPointandAnimation(self, *apActor, false);

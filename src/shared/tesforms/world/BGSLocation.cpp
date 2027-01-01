@@ -3406,7 +3406,8 @@ struct QueuedPromoteLocationReferencesTask { char pad00[0x78]; BGSLocation* pLoc
 struct lambda_6abf1cb5 { QueuedPromoteLocationReferencesTask* __this; };   // the members used here
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-extern uint64_t pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 uint64_t TESForm_GetFormByNumericID(uint64_t);
 void BGSSaveLoadGame_LoadCreatedReference(uint64_t, uint64_t);
 void BGSDynamicPersistenceManager_PromoteReference(uint64_t, uint64_t, uint64_t);
@@ -5259,7 +5260,8 @@ struct Holder
     void* pLocation;
 };
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);

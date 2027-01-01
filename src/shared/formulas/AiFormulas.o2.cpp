@@ -306,7 +306,8 @@ namespace ns_AiFormulas_GetSpeechChallangeXP {
 extern float fAVDCharismaXPEasy_uValue_str;
 extern float fAVDCharismaXPMedium_uValue_str;
 extern float fAVDCharismaXPHard_uValue_str;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 class TBO_InstanceData
 {
@@ -349,7 +350,7 @@ float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
         break;
     }
     BGSObjectInstance instance(apRefTarget, 0);
-    BGSEntryPoint_HandleEntryPoint(0x79, pPlayer_2, &instance, &value);
+    BGSEntryPoint_HandleEntryPoint(0x79, pPlayer, &instance, &value);
     return value;
 }
 }   // namespace ns_AiFormulas_GetSpeechChallangeXP

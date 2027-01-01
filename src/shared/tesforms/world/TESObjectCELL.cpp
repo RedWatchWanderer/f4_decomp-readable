@@ -1354,7 +1354,7 @@ struct TESObjectCELL
     void* GetLocation();
 };
 
-extern void* BGSEncounterZone_pNoZone;
+extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 
 BGSEncounterZone* TESObjectCELL_CalculateEncounterZone(TESObjectCELL* owner);
 void* ExtraDataList_GetLocation(void* arg);
@@ -1892,7 +1892,7 @@ public:
     }
 };
 extern "C" PlayerCharacter* TESObjectREFR_pPlayerRefr;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 class TESObjectCELL {
 public:
     TESForm* GetOwner() const;
@@ -1907,7 +1907,7 @@ public:
 bool TESObjectCELL::IsActorTrespassing(TESObjectREFR* apActor)
 {
     bool bretval = false;
-    if ((apActor != TESObjectREFR_pPlayerRefr || pPlayer_2->ReportsCrime()) &&
+    if ((apActor != TESObjectREFR_pPlayerRefr || pPlayer->ReportsCrime()) &&
         GetOwner() && !IsPublicArea() && !IsHandChanged())
         bretval = !IsActorCellOwner(apActor);
     return bretval;
@@ -1974,7 +1974,7 @@ struct TESActorBase : TESForm
 struct CharacterState;
 struct PlayerData;
 
-extern PlayerData* pPlayer_2;
+extern PlayerData* pPlayer;
 TESActorBase* Actor_GetActorBase(PlayerData* data);
 CharacterState* Actor_GetNPC(PlayerData* data);
 int32_t BGSRelationship_GetRelationshipFavorPointsValue(CharacterState* state, TESForm* actorBase);
@@ -1989,8 +1989,8 @@ bool TESObjectCELL_CheckOwnership(TESActorBase* apActorBase, TESForm* apOwner, i
         if (apOwner->cFormType == NPC__ID)
         {
             if (apOwner == apActorBase ||
-                (apActorBase == Actor_GetActorBase(pPlayer_2) &&
-                    BGSRelationship_GetRelationshipFavorPointsValue(Actor_GetNPC(pPlayer_2), apOwner) > 0))
+                (apActorBase == Actor_GetActorBase(pPlayer) &&
+                    BGSRelationship_GetRelationshipFavorPointsValue(Actor_GetNPC(pPlayer), apOwner) > 0))
             {
                 bretval = true;
             }
@@ -2002,7 +2002,7 @@ bool TESObjectCELL_CheckOwnership(TESActorBase* apActorBase, TESForm* apOwner, i
             {
                 bretval = true;
             }
-            else if (apActorBase == Actor_GetActorBase(pPlayer_2) && PlayerCharacter_GetOwnerFactionFriendshipValue(pPlayer_2, faction) > 0)
+            else if (apActorBase == Actor_GetActorBase(pPlayer) && PlayerCharacter_GetOwnerFactionFriendshipValue(pPlayer, faction) > 0)
             {
                 bretval = true;
             }
@@ -4106,7 +4106,7 @@ struct World {
     unsigned char worldState[0x98];
     Sky* sky;
 };
-extern World* tes_2;
+extern World* tes;
 extern NiColor NiColor_BLACK;
 extern void Sky_GetDirectionalAmbientColorsFromTemplate(Sky*, BGSLightingTemplate*, unsigned, float, NiColor*, NiColor*, float*);
 
@@ -4114,7 +4114,7 @@ void TESObjectCELL::GetDataDirectionalAmbientColors(NiColor* aDAColors, NiColor&
     if ((cellFlags & 1) && interior) {
         const InteriorData* data = interior;
         if ((data->inherit & 1) && pLightingTemplate) {
-            Sky_GetDirectionalAmbientColorsFromTemplate(tes_2->sky, pLightingTemplate, 0, 0.0f, aDAColors, &arAmbSpecTint, &arFresnel);
+            Sky_GetDirectionalAmbientColorsFromTemplate(tes->sky, pLightingTemplate, 0, 0.0f, aDAColors, &arAmbSpecTint, &arFresnel);
             return;
         }
         for (unsigned i = 0; i < 6; ++i)
@@ -5960,7 +5960,7 @@ struct LocalSky
     void*   unk58; // 0x58
 };
 
-extern LocalSky* tes_2;
+extern LocalSky* tes;
 
 struct TESObjectCELL;
 
@@ -5991,7 +5991,7 @@ void TESObjectCELL::TESObjectCELL_QueueCombinedObjectArt()
     MemoryContextScope scope(0x67);
     if (bUseCombinedObjects_uValue_str)
     {
-        uint32_t mode = ((flags & 1) || tes_2->unk58) ? 3 : 1;
+        uint32_t mode = ((flags & 1) || tes->unk58) ? 3 : 1;
         BGSCombinedCellGeometryDB_UpdateRequest(&pLoadedData->hCombinedGeometry, &pLoadedData->spCombinedGeometryTask, this, mode);
     }
     if (!pLoadedData->hCombinedGeometry)
@@ -6158,7 +6158,7 @@ public:
     bool IsCellLoaded(TESObjectCELL* apCell, bool abIgnoreBuffered);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // Element storage of the combined-object array (stand-in for the engine's array template).
 template <class T>
@@ -6294,7 +6294,7 @@ public:
 // src: PC_PDB_2019 0x1403b46b0
 void TESObjectCELL::RegisterCombinedObjectVisibility()
 {
-    if (!tes_2->IsCellLoaded(this, true))
+    if (!tes->IsCellLoaded(this, true))
         return;
     if (pLoadedData->bCombinedObjectsRegistered || !pLoadedData->PreCombinedA.size)
         return;
@@ -6964,7 +6964,7 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
@@ -7065,7 +7065,7 @@ bool TESObjectCELL::GetWaterHeight(
         kFunctor.arHeight = &arHeight;
         kFunctor.aphOutWaterRef = &aphOutWaterRef;
 
-        TES* pTES = tes_2;
+        TES* pTES = tes;
         TESObjectCELL* pInterior = pTES->pInteriorCell;
         if (pInterior) {
             if (pInterior != this && pInterior->pLoadedData) {
@@ -8369,7 +8369,7 @@ void* ExtraDataList_GetInstanceData(const void* apExtra);
 void* ExtraDataList_GetLinkedRef(const void* apExtra, void* apKeyword, bool abFlag);
 DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR* apRef);
 
-extern uint8_t* pPlayer_2;
+extern uint8_t* pPlayer;
 extern void* Skip3DLoadOnVertibird_DO_pForm;
 extern void* EMSystemTurfLink_DO_pForm;
 
@@ -8389,11 +8389,11 @@ bool TESObjectCELL_CheckRefWants3D(const TESObjectCELL* apCell, const TESObjectR
                 break;
             }
         } else if (TESContainer_ContainerCanHoldForm(apRef->data_pObjectReference)) {
-            bretval = !((pPlayer_2[0xe00] >> 4) & 1);
+            bretval = !((pPlayer[0xe00] >> 4) & 1);
         } else {
             bretval = !(apCell && TESObjectCELL_IsCombinedObjectRef(apCell, *apRef));
         }
-        if (bretval && (pPlayer_2[0xe00] & 0x10)) {
+        if (bretval && (pPlayer[0xe00] & 0x10)) {
             void* pInstance = ExtraDataList_GetInstanceData(apRef->spExtraList);
             bretval = !(apRef->keywordBase.unk00(Skip3DLoadOnVertibird_DO_pForm, pInstance)
                 || ExtraDataList_GetLinkedRef(apRef->spExtraList, EMSystemTurfLink_DO_pForm, false)
@@ -9820,7 +9820,7 @@ public:
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
 class IOManager;
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 class QueuedFile {
 public:
   virtual ~QueuedFile();
@@ -9862,7 +9862,7 @@ void TESObjectCELL::ClearReference3D() throw() {
   if (pLoadedData) {
     BSResource_RHandleType_operator_assign_Data(&pLoadedData->hCombinedGeometry, 0);
     if (pLoadedData->spCombinedGeometryTask) {
-      IOManager_CancelTask(pIOManager_2, pLoadedData->spCombinedGeometryTask, 0);
+      IOManager_CancelTask(pIOManager, pLoadedData->spCombinedGeometryTask, 0);
       QueuedFile *task = pLoadedData->spCombinedGeometryTask;
       if (task) {
         pLoadedData->spCombinedGeometryTask = 0;
@@ -12078,7 +12078,7 @@ public:
   char pad00[0x68];
   TESObjectCELL **pInteriorBuffer;
 };
-extern TES *tes_2;
+extern TES *tes;
 extern unsigned int TES_GetExteriorBufferSize(TES const *self); // TES::GetInteriorBufferSize
 
 
@@ -12127,8 +12127,8 @@ private:
 
 // src: PC_PDB_2019 0x1403be790
 void TESObjectCELL::SkipVisibleDistantFadeForLoadedCells() {
-  for (unsigned i = 0; i < TES_GetExteriorBufferSize(tes_2); ++i) {
-    TESObjectCELL *pcell = tes_2->pInteriorBuffer[i];
+  for (unsigned i = 0; i < TES_GetExteriorBufferSize(tes); ++i) {
+    TESObjectCELL *pcell = tes->pInteriorBuffer[i];
     if (pcell) {
       pcell->pLoadedData->uiVisibleDistantFadeInTime = 0;
       pcell->pLoadedData->iQueuedDistantRefCount = 0;
@@ -13164,7 +13164,7 @@ struct TESObjectCELL {
     unsigned char flags;
     ExtraData* spExtraList;
 };
-extern TES* tes_2;
+extern TES* tes;
 extern CellTable* TES_GetWorldSpace(TES*);
 extern VisibilityMask* TESObjectCELL_GetIntSeenSection(Grid*, unsigned char, unsigned char, bool);
 extern void SeenData_GetPosForCoord(const NiPoint3*, bool, unsigned*, unsigned*);
@@ -13180,7 +13180,7 @@ static inline int CellCoordinate(float value) {
 }
 unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
     unsigned iretval = 0;
-    Grid* grid = tes_2->pInteriorCell;
+    Grid* grid = tes->pInteriorCell;
     if (grid) {
         int cellX = (static_cast<int>(aCoord.x) - 2048) >> 12;
         int cellY = (static_cast<int>(aCoord.y) - 2048) >> 12;
@@ -13220,7 +13220,7 @@ unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
         } else if (centerMask && SeenData_IsSeenBitTrue(centerMask, x + 1, y + 1))
             ++iretval;
     } else {
-        CellTable* pworld = TES_GetWorldSpace(tes_2);
+        CellTable* pworld = TES_GetWorldSpace(tes);
         if (pworld) {
             int cellX = CellCoordinate(aCoord.x);
             int cellY = CellCoordinate(aCoord.y);
@@ -17541,7 +17541,8 @@ extern "C" void QueueCellReference(void* apCell, layout::NiPointer_TESObjectREFR
 // @f4 0x1403c7b90  shared/tesforms/world/TESObjectCELL.cpp:560
 namespace ns_CELLJobs_RunMPS {
 extern "C" float Main_fFrameAnimTime;
-extern "C" void* BSParticleSystemManager_spInstance;
+class BSParticleSystemManager;
+extern "C" BSParticleSystemManager* BSParticleSystemManager_spInstance;
 extern "C" void BSParticleSystemManager_UpdateChild(void* a, void* b, uint32_t c);
 
 extern "C" void CELLJobs_RunMPS(uint32_t apData)
@@ -19269,7 +19270,8 @@ struct lambda_4406c6e1 { int* aeAsProxyForNode; bool* abCull; };   // the member
 
 extern "C" bool TESObjectREFR_IsMarker(void* apRef);
 extern "C" void* ExtraDataList_GetPrimitive(void* apList);
-extern const void* pPlaneMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pPlaneMarker;
 
 typedef void* (__fastcall* PFN_460)(void*);
 typedef void (__fastcall* PFN_168)(void*, unsigned char);
@@ -19737,6 +19739,16 @@ int lambda_e34f493e14e947691d8305b3f5562f5b::operator()(TESObjectREFR* apRef) co
 
 // @f4 0x1403cad10  shared/tesforms/world/TESObjectCELL.cpp:15269
 namespace ns_TESObjectCELL_lambda_47e2fdd8_operator_call {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 namespace BSContainer
 {
 	enum ForEachResult
@@ -19791,13 +19803,6 @@ public:
 	EXTERIOR_DATA* pCellDataExterior;
 };
 
-inline int FloorToInt(float v)
-{
-	float r = (float)(int)v;
-	if (!(v - r >= 0.0f))
-		r -= 1.0f;
-	return (int)r;
-}
 
 struct InnerLambda;
 BSContainer::ForEachResult TESObjectCELL_lambda_40eac6fc_operator_call(const InnerLambda* lambda, TESObjectREFR* apRef);
@@ -19814,8 +19819,8 @@ BSContainer::ForEachResult TESObjectCELL_lambda_47e2fdd8_operator_call(const Cel
 {
 	if (apRef)
 	{
-		int icellx = FloorToInt(apRef->data_Location_x) >> 12;
-		int icelly = FloorToInt(apRef->data_Location_y) >> 12;
+		int icellx = WorldToCellCoord(apRef->data_Location_x);
+		int icelly = WorldToCellCoord(apRef->data_Location_y);
 		if (icellx == captures->__this->GetDataX() && icelly == captures->__this->GetDataY())
 			TESObjectCELL_lambda_40eac6fc_operator_call(captures->collectrefsfunc, apRef);
 	}

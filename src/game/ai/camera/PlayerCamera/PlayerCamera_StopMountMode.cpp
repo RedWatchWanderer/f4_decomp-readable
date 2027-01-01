@@ -188,7 +188,7 @@ struct PlayerPointer {
     Actor* pPlayer;   // 0x0
 };
 extern PlayerPointer pPlayer_2;
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern SettingT<INISettingCollection> bDisableAutoVanityMode_G;
 extern SettingT<INISettingCollection> iHorseTransitionMillis_G;
@@ -250,7 +250,7 @@ void PlayerCamera::StopMountMode() {
                     if (!bFlag && pPlayer_2->spExtraList.pPtr->HasType(0xa9)) {
                         ActorHandle hMount;
                         if (hCameraTarget.iBits == Actor_GetMountHandle(pPlayer_2, &hMount)->iBits) {
-                            hCameraTarget.iBits = hPlayer_2;
+                            hCameraTarget.iBits = hPlayer;
                         }
                     }
                     SetState(PopState());

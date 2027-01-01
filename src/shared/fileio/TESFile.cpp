@@ -173,7 +173,8 @@ struct SaveState
     bool    ready;               // +0x100d
 };
 extern SaveState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* FileFinder_pFinder;
+class FileFinder;
+extern FileFinder* FileFinder_pFinder;
 int  FileFinder_Exist(void* archives, const char* path, void* a, void* b, int c);
 int  BSSystemFile_DeleteFileA(const char* path);
 

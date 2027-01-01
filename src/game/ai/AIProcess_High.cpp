@@ -1345,7 +1345,7 @@ struct NiRefObject
 };
 
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* Actor_Kill(void*, void*, float, unsigned char, unsigned char);
 void* SandmanKill_NotifyOfSandmanKill();
@@ -1366,7 +1366,7 @@ void AIProcess::CallVampireFeedAttack(Actor* apActor)
             void* value2 = (sptarget->cFormType == 0x41 ? sptarget : 0);
             void* value3 = sptarget;
             Actor_Kill((sptarget->cFormType == 0x41 ? sptarget : 0), apActor, 0.0f, 1, 0);
-            if (apActor == pPlayer_2)
+            if (apActor == pPlayer)
             {
                 SandmanKill_NotifyOfSandmanKill();
             }
@@ -1427,8 +1427,8 @@ class PlayerCamera {
 public:
   void StopTempForced3rdPerson();
 };
-extern PlayerCharacter *pPlayer_2;
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern PlayerCharacter *pPlayer;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 namespace CorpseEaten {
 void NotifyOfCorpseEaten();
@@ -1577,22 +1577,22 @@ void AIProcess::ProcessCannibal(Actor *apActor) throw() {
       }
     } else if (pHigh && pHigh->bPickNewIdle) {
       AddToProcedureIndexRunning(apActor, 1);
-      pPlayer_2->ReenableInputForPlayer();
+      pPlayer->ReenableInputForPlayer();
       if (pactor) {
         if (!pactor->GetEditorDead()) {
           pactor->AttackAlarm(apActor, false);
           pactor->pCurrentProcess->SetRunOncePackage(0, pactor);
         }
-        apActor->pCurrentProcess->SetRunOncePackage(0, pPlayer_2);
-        pPlayer_2->SetAIControlledPackage(false);
+        apActor->pCurrentProcess->SetRunOncePackage(0, pPlayer);
+        pPlayer->SetAIControlledPackage(false);
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopTempForced3rdPerson();
       }
     }
   } else {
     apActor->pCurrentProcess->StopCurrentIdle(*apActor, true, true);
     AddToProcedureIndexRunning(apActor, 1);
-    apActor->pCurrentProcess->SetRunOncePackage(0, pPlayer_2);
-    pPlayer_2->SetAIControlledPackage(false);
+    apActor->pCurrentProcess->SetRunOncePackage(0, pPlayer);
+    pPlayer->SetAIControlledPackage(false);
   }
 }
 }   // namespace ns_AIProcess_ProcessCannibal
@@ -2163,7 +2163,7 @@ struct Local8
 	char pad04[0x4];
 };
 
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 unsigned int TES_GetCellPriority(unsigned __int64, unsigned __int64, unsigned int);
 unsigned char LoadInitialSubgraphsHelper(Actor*, unsigned __int64, void*, unsigned __int64);
 
@@ -2172,7 +2172,7 @@ unsigned char AIProcess::LoadInitialSubGraphs(Actor* arActorC, unsigned __int64 
 	Local8 epriority;
 	if (pMiddleHigh)
 	{
-	unsigned int cellPriority = TES_GetCellPriority(tes_2, arActorC->pParentCell, 0);
+	unsigned int cellPriority = TES_GetCellPriority(tes, arActorC->pParentCell, 0);
 	unsigned __int64 v0 = pMiddleHigh;
 	epriority.u0 = (unsigned int)cellPriority;
 	unsigned char bresult = LoadInitialSubgraphsHelper(arActorC, arAnimationGraphManagerC, &epriority, v0);
@@ -2287,7 +2287,7 @@ public:
     IO_TASK_PRIORITY TES_GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPos) throw(); // GetCellPriority
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // RequestAnimationSubGraph
 bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(const Actor& arActor, const Role& arRole,
@@ -2324,7 +2324,7 @@ bool AIProcess::AIProcess_LoadInstantInteractionAnimations(Actor& arActor)
     if (pMiddleHigh) {
         TESObjectREFR* pfurniture = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pMiddleHigh->hCurrentFurniture, pfurniture);
-        IO_TASK_PRIORITY epriority = tes_2->TES_GetCellPriority(arActor.pParentCell, 0);
+        IO_TASK_PRIORITY epriority = tes->TES_GetCellPriority(arActor.pParentCell, 0);
         NiPointer<TESObjectREFR> spfurniture;
         spfurniture.m_pObject = pfurniture;
         if (spfurniture) {
@@ -2361,7 +2361,7 @@ class TES {
 public:
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL*, NiPoint3*);
 };
-extern TES* tes_2;
+extern TES* tes;
 
 template <class T>
 inline const T& FieldAt(const void* object, size_t offset)
@@ -2410,7 +2410,7 @@ bool AIProcess::IsCurrentFurnitureSubgraphFinishedLoading(const Actor& arActor) 
 {
     if (const MiddleHighProcessData* middleHigh = pMiddleHigh) {
         const SubgraphHandles& furniture = middleHigh->Subgraphs()->CurrentFurniture();
-        if (IsSubgraphLoaded(arActor, furniture, tes_2->GetCellPriority(arActor.GetParentCell(), 0)))
+        if (IsSubgraphLoaded(arActor, furniture, tes->GetCellPriority(arActor.GetParentCell(), 0)))
             return true;
     }
     return false;
@@ -2424,7 +2424,7 @@ class TES {
 public:
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL*, NiPoint3*);
 };
-extern TES* tes_2;
+extern TES* tes;
 
 template <class T, unsigned N>
 struct SmallArrayStorage {
@@ -2464,7 +2464,7 @@ bool AIProcess::IsDefaultSubgraphFinishedLoading(const Actor& arActor) const
 {
     if (const MiddleHighProcessData* middleHigh = pMiddleHigh) {
         const SubgraphHandles& pending = middleHigh->SubGraphHandleA_pBuffer->pendingDefault;
-        if (IsPendingSubgraphLoaded(arActor, pending, tes_2->GetCellPriority(arActor.pParentCell, 0)))
+        if (IsPendingSubgraphLoaded(arActor, pending, tes->GetCellPriority(arActor.pParentCell, 0)))
             return true;
     }
     return false;
@@ -2520,7 +2520,7 @@ struct Actor
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
-extern void* tes_2;
+extern void* tes;
 extern "C" int TES_GetCellPriority(void*, void*, int) throw();
 extern "C" bool RequestDefaultSubGraph_AIProcess_High(void*, void*, void*, void*) throw();
 extern "C" unsigned char IsDefaultAnimationChangeNecessary(void*, void*);
@@ -2571,7 +2571,7 @@ char AIProcess::RequestLoadAnimationsForDefaultChange(Actor* __restrict arActor)
             }
             else
             {
-                tmp = (TES_GetCellPriority(tes_2, (&arActor->pParentCell)[0], 0));
+                tmp = (TES_GetCellPriority(tes, (&arActor->pParentCell)[0], 0));
             }
             unsigned char result6 = RequestDefaultSubGraph_AIProcess_High(arActor, &tmp, &value->m20, value2);
             if (result6 != 0)
@@ -2663,7 +2663,7 @@ class TES {
 public:
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL*, NiPoint3*);
 };
-extern TES* tes_2;
+extern TES* tes;
 
 template <class T, unsigned N>
 struct SmallArrayStorage {
@@ -2703,7 +2703,7 @@ bool AIProcess::IsWeaponSubgraphFinishedLoading(const Actor& arActor) const
 {
     if (const MiddleHighProcessData* middleHigh = pMiddleHigh) {
         const SubgraphHandles& pending = middleHigh->SubGraphHandleA_pBuffer->pendingWeapon;
-        if (IsPendingSubgraphLoaded(arActor, pending, tes_2->GetCellPriority(arActor.pParentCell, 0)))
+        if (IsPendingSubgraphLoaded(arActor, pending, tes->GetCellPriority(arActor.pParentCell, 0)))
             return true;
     }
     return false;
@@ -2809,7 +2809,7 @@ public:
 
 class PlayerCharacter;
 extern Actor* TESObjectREFR_pPlayerRefr;   // PlayerCharacter::Singleton
-extern TES* tes_2;     // TES singleton
+extern TES* tes;     // TES singleton
 
 class MiddleLowProcessData;
 class AIProcess
@@ -2838,7 +2838,7 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor& arActor)
             if (&arActor == TESObjectREFR_pPlayerRefr)
                 ePriority = IO_TASK_PRIORITY_CRITICAL;
             else
-                ePriority = tes_2->GetCellPriority(arActor.pParentCell, 0);
+                ePriority = tes->GetCellPriority(arActor.pParentCell, 0);
             if (RequestWeaponSubGraph_AIProcess_High(arActor, ePriority, pWeapon->WeaponSubGraphs, rLoading)) {
             Requested:
                 return true;
@@ -3167,7 +3167,7 @@ public:
     IO_TASK_PRIORITY TES_GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPos); // GetCellPriority
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // ReleaseSubGraph
 void BGSAnimationSystemUtils_ReleaseSubGraph(const Actor& arActor, SubgraphHandleArray& arHandles, bool abFlag);
@@ -3203,7 +3203,7 @@ void AIProcess::AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectR
     if (pMiddleHigh) {
         BGSAnimationSystemUtils_ReleaseSubGraph(arActor, *(SubgraphHandleArray*)pMiddleHigh->SubGraphHandleA_pBuffer->furnitureSubGraphs, true);
         pMiddleHigh->bFurnitureAnimationPlayed = !abResetFurnitureAnimPlayed && pMiddleHigh->bFurnitureAnimationPlayed;
-        IO_TASK_PRIORITY epriority = tes_2->TES_GetCellPriority(arActor.GetParentCell(), 0);
+        IO_TASK_PRIORITY epriority = tes->TES_GetCellPriority(arActor.GetParentCell(), 0);
         BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(arActor, kRoleFurniture, *(IKeywordFormBase*)&arFurniture, epriority, *(SubgraphHandleArray*)pMiddleHigh->SubGraphHandleA_pBuffer->furnitureSubGraphs);
     }
 }
@@ -4054,7 +4054,7 @@ struct TESObjectREFR
     virtual void* Get3D();
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fDistancetoPlayerforConversations_uValue_str;
 float TESObjectREFR_GetDistanceSqFromReference(void*, void*, int, int, unsigned char);
@@ -4068,7 +4068,7 @@ unsigned char PlayerCharacter_IsImportantConversationRunning(void*);
 bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTalkToActor, bool abMustDetect)
 {
     bool bresult = 0;
-    if (pHigh != 0 && apTalkToActor != (Object3*)apActor && apTalkToActor != pPlayer_2)
+    if (pHigh != 0 && apTalkToActor != (Object3*)apActor && apTalkToActor != pPlayer)
     {
         if (((uint8_t)(apActor->uiFlags >> 0xd) & 1) != 0)
         {
@@ -4080,7 +4080,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
                     {
                         if (Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) == 0)
                         {
-                            if (PlayerCharacter_IsImportantConversationRunning(pPlayer_2) == 0)
+                            if (PlayerCharacter_IsImportantConversationRunning(pPlayer) == 0)
                             {
                                 ActorState* sub = (ActorState*)&apActor->m128;
                                 if (sub->DoGetSitSleepState() != 7)
@@ -4091,7 +4091,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
                                         if (Actor_ShouldTalkTo(apTalkToActor, apActor) != 0)
                                         {
                                             float range = fDistancetoPlayerforConversations_uValue_str;
-                                            float dist = TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, apTalkToActor, 0, 0, 1);
+                                            float dist = TESObjectREFR_GetDistanceSqFromReference(pPlayer, apTalkToActor, 0, 0, 1);
                                             if (dist > range * range)
                                             {
                                                 bresult = bresult;
@@ -5315,7 +5315,8 @@ void AIProcess_CleanUpGreetingInfo(int64_t self)
 // @f4 0x140e3a750  game/ai/AIProcess_High.cpp:5334
 namespace ns_AIProcess_QueueDeathDialogue {
 class Actor;
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void AIProcess_QueueDialogueToSay(void* self, void* a, uint32_t b, uint32_t c, void* d, void* e);
 
 struct AIProcess {
@@ -5327,7 +5328,7 @@ extern "C" void AIProcess_QueueDeathDialogue(AIProcess* self, Actor* apActor)
 {
     uint8_t* p = self->pHigh;
     if (p != nullptr && apActor != nullptr && p[0x58a] == 0) {
-        void* v = pPlayer_2;
+        void* v = pPlayer;
         AIProcess_QueueDialogueToSay(self, apActor, DT_COMBAT, DST_COMBAT_DEATH, nullptr, v);
         self->pHigh[0x58a] = 1;
     }
@@ -5483,7 +5484,8 @@ struct QueuedDialogueType
     void* pInfo;
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void operator_delete_BGSAIWorldLocation(void*);
 void* AIProcess_ProcessGreet_TESTopic(AIProcess*, void*, void*, void*, unsigned char, unsigned char, unsigned char, unsigned char);
 void* AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess*, void*, int, int, void*, __int64, unsigned char, unsigned char, unsigned char, unsigned char);
@@ -5507,7 +5509,7 @@ void AIProcess::PlayQueuedGreeting(Actor* apActor)
                 }
                 else
                 {
-                    AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, pitem->eType, pitem->eSubtype, pPlayer_2, 0, 0, 0, 0, 0);
+                    AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, pitem->eType, pitem->eSubtype, pPlayer, 0, 0, 0, 0, 0);
                 }
             }
             operator_delete_BGSAIWorldLocation(pitem);
@@ -7174,7 +7176,8 @@ finished:
 }   // namespace ns_AIProcess_StartCombatFleePackage
 
 // @f4 0x140e3b8d0  game/ai/AIProcess_High.cpp:6965
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueCallForHelp(void*);
 
@@ -8809,7 +8812,7 @@ struct AIProcess // src: PDB 1.10.155
 };
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 bool Actor_Request360LOS(Actor* apActor, Actor* apTarget, int aPriority);
 TESPackage* Actor_GetCurrentPackage(Actor* apActor);
@@ -8830,17 +8833,17 @@ bool AIProcess::CanForceGreet(Actor* apActor)
         return false;
     }
 
-    if (!Actor_Request360LOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
+    if (!Actor_Request360LOS(apActor, pPlayer, DETECTION_PRIORITY_NORMAL))
         return false;
 
-    SIT_SLEEP_STATE esitSleepState = pPlayer_2->ActorState.DoGetSitSleepState();
-    if (Actor_GetCurrentPackage(pPlayer_2) != nullptr && Actor_GetCurrentPackage(pPlayer_2)->PackData.cPackType == 6)
+    SIT_SLEEP_STATE esitSleepState = pPlayer->ActorState.DoGetSitSleepState();
+    if (Actor_GetCurrentPackage(pPlayer) != nullptr && Actor_GetCurrentPackage(pPlayer)->PackData.cPackType == 6)
         return false;
 
     if (esitSleepState != SIT_SLEEP_NORMAL && esitSleepState != SIT_SLEEP_IS_SITTING)
         return false;
 
-    if (Actor_IsPointDeepUnderWater(pPlayer_2, &pPlayer_2->data.location, pPlayer_2->pParentCell, nullptr) >= 0.875f)
+    if (Actor_IsPointDeepUnderWater(pPlayer, &pPlayer->data.location, pPlayer->pParentCell, nullptr) >= 0.875f)
         return false;
 
     SIT_SLEEP_STATE v5 = apActor->ActorState.DoGetSitSleepState();
@@ -8854,7 +8857,7 @@ bool AIProcess::CanForceGreet(Actor* apActor)
         return false;
     }
 
-    AIProcess* pCurrentProcess = pPlayer_2->pCurrentProcess;
+    AIProcess* pCurrentProcess = pPlayer->pCurrentProcess;
     if (pCurrentProcess != nullptr)
     {
         BSPointerHandle handle;
@@ -11589,7 +11592,8 @@ void PathingStreamLoadGame_ctor(PathingStreamLoadGame*, SaveReader*);
 void BSPathingAvoidNode_Read(AvoidAreaStruct*, PathingStreamLoadGame*);
 void PathingStreamLoadGame_dtor(PathingStreamLoadGame*);
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void BGSSaveLoadGame_QueueSubBuffer(void*, unsigned, SaveReader*, bool);
 bool BSTArrayHeapAllocator_Allocate(void*, uint32_t, unsigned);
 bool BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, unsigned, unsigned, unsigned);
@@ -20010,7 +20014,7 @@ public:
   unsigned char : 4;
   unsigned char bGreetingPlayer : 1;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class TESTopicInfo;
 class DialogueResponse;
@@ -20122,8 +20126,8 @@ bool AIProcess::ProcessGreet_High(Actor *apActor, TESTopic *apGreetTopic,
   if (!spactortarget)
     Handles::GetSmartPointer(ObjectRefHandle(pHigh->hDialogTarget),
                              spactortarget);
-  if (spactortarget.m_pObject == pPlayer_2)
-    pPlayer_2->bGreetingPlayer = true;
+  if (spactortarget.m_pObject == pPlayer)
+    pPlayer->bGreetingPlayer = true;
   if ((!pHigh || !pHigh->hLipSynchAnim || !pHigh->hLipSynchAnim->IsLoading()) &&
       SoundReady() && pHigh && pHigh->bpCapLineFired) {
     if (!apActor->IsTalking()) {
@@ -20377,7 +20381,7 @@ public:
 };
 extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern DialogueState *BSTSingletonSDMBase_pinstanceS_VATS;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull, Main_iSceneIsComplex;
 extern float fAIIdleWaitTimeComplexScene_uValue_str, fAIIdleWaitTime_uValue_str;
 class ActionInput {
@@ -20448,7 +20452,7 @@ extern bool BGSAnimationSystemUtils_RunActionOnActorGetFile(class Actor &arActor
                           class BSFixedString &arDynamicAnimationFilename,
                           bool abAllowActiveButReleasedRoots) throw();
 __forceinline bool CanPlayIdle(AIProcess *process, Actor *actor) {
-  if (!process->pHigh || (actor == pPlayer_2 && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1))
+  if (!process->pHigh || (actor == pPlayer && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1))
     return false;
   BGSSynchronizedAnimationManager *manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
   if (manager->IsReferenceInSynchronizedScene(actor->GetHandle()))
@@ -21020,7 +21024,8 @@ private:
     void ProcessGreetDead_High(Actor* apActor);  // src: PC_PDB_2019 0x140e5c830
 };
 
-extern unsigned __int64 pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float fDeadReactionDistance_uValue_str;
 
 extern "C" {
@@ -21039,7 +21044,7 @@ bool __fastcall AIProcess_StopCurrentIdle(AIProcess* apThis, Actor* apActor, boo
 
 void AIProcess::ProcessGreetDead_High(Actor* apActor)  // src: PC_PDB_2019 0x140e5c830
 {
-    if (PlayerCharacter_IsSleepingorResting(reinterpret_cast<void*>(pPlayer_2)))
+    if (PlayerCharacter_IsSleepingorResting(reinterpret_cast<void*>(pPlayer)))
     {
         Actor_EndInterruptPackage(apActor, false);
         return;

@@ -2066,7 +2066,7 @@ extern unsigned BSUntypedPointerHandle_21_5_hNull, Workshop_hPlacementItem;
 extern bool Workshop_bActiveEdit, Workshop_bEditMode;
 extern unsigned short Workshop_uiCurrentRow;
 extern Workshop::PlacementItemData Workshop_CurrentPlacementItemData;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern void BSFixedString_ctor_char(BSFixedString *, const char *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 class TESObjectREFR;
@@ -2124,7 +2124,7 @@ void Workshop::RequestScrapCallback::OnAccept() {
   if (Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, column) &&
       Workshop_GetAvailableCount(total, Workshop_uiCurrentRow, column) && total &&
       !(Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull && Workshop_bActiveEdit)) {
-    ContextData workshopContext(*pPlayer_2);
+    ContextData workshopContext(*pPlayer);
     Workshop_ToggleEditMode(&workshopContext);
   }
   BSFixedString_dtor(&strItemScrapped);
@@ -2215,7 +2215,8 @@ namespace Workshop
 extern bool Workshop_bEnabled;         // shared workshop container refills are enabled
 extern BGSKeyword* Workshop_WorkshopLocationShareResourcesKeyword_pForm;  // the workshop keyword
 extern void* Workshop_hCurrentWorkshop;        // handle of the workshop reference
-extern void* TaskQueueInterface_pInstance;        // the task queue
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;        // the task queue
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* apHandle, void** appOut);
 extern "C" void TaskQueueInterface_QueueRefillSharedWorkshopContainer(TaskQueueInterface* apQueue);

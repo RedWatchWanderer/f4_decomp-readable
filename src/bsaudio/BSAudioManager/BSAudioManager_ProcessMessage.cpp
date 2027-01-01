@@ -901,7 +901,7 @@ extern BSReadWriteLock StateMapRWLock;
 extern BSSpinLock MessageSpinLock;                // guards the stack of free messages
 extern BSSpinLock OutputOverrideLock;                // guards the output model overrides
 extern const BSSoundMessage NullMessageC;      // an empty message
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 }
 NiPoint3* BSAudio_GetListenerPosition(BSAudio* apDevice);
 
@@ -1300,11 +1300,11 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                             ptmpSound->HandleExternalOpen();
                         } else if (InitSettings.bAsyncOpen && (BSSystemFileStreamer::QEnabled() || ptmpSound->ucPriority <= ucAsyncPriorityThreshold)) {
                             ptmpSound->StartAsyncOpen();
-                        } else if (!pIOManager_2) {
+                        } else if (!pIOManager) {
                             eresult = PAMR_DEFERRED;
                             DeferMessage(*apMsg);
                         } else {
-                            pIOManager_2->AddTask(reinterpret_cast<IOTask*>(new AudioLoadForPlaybackTask(ptmpSound)));
+                            pIOManager->AddTask(reinterpret_cast<IOTask*>(new AudioLoadForPlaybackTask(ptmpSound)));
                         }
                     }
                     goto insert;

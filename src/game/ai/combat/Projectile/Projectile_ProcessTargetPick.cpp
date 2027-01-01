@@ -444,9 +444,9 @@ public:
 
 // src: PC_PDB_2019 TESObjectREFR::FindReferenceFor3D
 extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* a_obj);
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 // src: 0x140fcfaf0 +0xb37 compares the shooter with the player handle.
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 // src: PC_PDB_2019 vHk2BSScaleSC, Havok to game units.
 extern const __m128 vHk2BSScaleSC_Projectile;
@@ -547,7 +547,7 @@ static __forceinline bool collectTrigger(NiAVObject* obj, bhkPickData& actorPick
 static __forceinline void playFlybySound(Projectile& projectile, BGSSoundDescriptorForm* sound,
                                          const RayPoint& pickOrigin, const RayPoint& pickLength)
 {
-    if (projectile.hShooter.iBits == hPlayer_2 || !sound)
+    if (projectile.hShooter.iBits == hPlayer || !sound)
     {
         return;
     }
@@ -680,7 +680,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
 
                 if (Projectile::IsValidImpact(ref, hitFilter, apProjectile, bodyId))
                 {
-                    bhitPlayer = bhitPlayer || (ref == pPlayer_2);
+                    bhitPlayer = bhitPlayer || (ref == pPlayer);
                     if (apProjectile)
                     {
                         const __m128 hitNormal = point.m_normal.m_quad;
@@ -763,7 +763,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
             }
         }
 
-        if (!bhitPlayer && apProjectile && apProjectile->hShooter.iBits != hPlayer_2)
+        if (!bhitPlayer && apProjectile && apProjectile->hShooter.iBits != hPlayer)
         {
             BGSSoundDescriptorForm* sound = nullptr;
             if (apProjectile->data.pObjectReference)

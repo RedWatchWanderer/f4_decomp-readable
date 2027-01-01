@@ -142,14 +142,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142afff40  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:56
 extern unsigned char hkbTimerModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbTimerModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbTimerModifierInternalStateClass()
 {
-    hkClass_ctor(hkbTimerModifierInternalStateClass, "hkbTimerModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbTimerModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbTimerModifierInternalStateClass, "hkbTimerModifierInternalState", hkReferencedObjectClass, 24, 0, 0, 0, 0, hkbTimerModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
 // @f4 0x142afffb0  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:98

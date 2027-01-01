@@ -1553,7 +1553,8 @@ uint8_t* hkMatrix3d_getColumn(uint8_t* base, int32_t index)
 }
 
 // @f4 0x14174e010  Havok/common/base/object/hkSingleton.h:28
-extern void* hkSingleton_hkFileSystem_s_instance;
+class hkFileSystem;
+extern hkFileSystem* hkSingleton_hkFileSystem_s_instance;
 
 void* hkSingleton_hkFileSystem_getInstance()
 {

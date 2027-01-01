@@ -5934,6 +5934,10 @@ namespace hknpCollisionQueryType {
 enum Enum { RAY_CAST = 1 };
 }
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
 
   uint32_t m_key;
   int m_size;
@@ -6121,10 +6125,8 @@ hknpExternMeshShapeInternals::RayCastQuery::processLeaf(const LeafContext &leaf,
                                                         const hkcdRay &ray) {
   const unsigned leafData = leaf.m_node->getData();
   const hknpShapeKeyPath &path = m_targetShapeInfo->m_shapeKeyPath;
-  const int bits = path.m_size + m_targetShape->m_numShapeKeyBits;
   const unsigned targetShapeKey =
-      (((unsigned(leafData) + 1) << (sizeof(path.m_key) * 8 - bits)) - 1) |
-      (hknpShapeKeyPath_usedBitsMaskTable[path.m_size] & path.m_key);
+      path.makeKey(leafData, m_targetShape->m_numShapeKeyBits);
   struct TriangleVertices {
     hkVector4f points[3];
   };
@@ -8028,6 +8030,10 @@ namespace hknpCollisionQueryType {
 enum Enum { RAY_CAST = 1 };
 }
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
 
   uint32_t m_key;
   int m_size;
@@ -8215,10 +8221,8 @@ hknpExternMeshShapeInternals::RayCastQuery::processLeaf(const LeafContext &leaf,
                                                         const hkcdRay &ray) {
   const unsigned leafData = leaf.m_node->getData();
   const hknpShapeKeyPath &path = m_targetShapeInfo->m_shapeKeyPath;
-  const int bits = path.m_size + m_targetShape->m_numShapeKeyBits;
   const unsigned targetShapeKey =
-      (((unsigned(leafData) + 1) << (sizeof(path.m_key) * 8 - bits)) - 1) |
-      (hknpShapeKeyPath_usedBitsMaskTable[path.m_size] & path.m_key);
+      path.makeKey(leafData, m_targetShape->m_numShapeKeyBits);
   struct TriangleVertices {
     hkVector4f points[3];
   };
@@ -10860,6 +10864,10 @@ namespace hknpCollisionQueryType {
 enum Enum { RAY_CAST = 1 };
 }
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
 
   uint32_t m_key;
   int m_size;
@@ -11043,10 +11051,8 @@ __forceinline void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(
   const unsigned leafData = leaf.m_node->getData();
   {
     const hknpShapeKeyPath &path = m_targetShapeInfo->m_shapeKeyPath;
-    const int bits = path.m_size + m_targetShape->m_numShapeKeyBits;
     const unsigned targetShapeKey =
-        (((unsigned(leafData) + 1) << (sizeof(path.m_key) * 8 - bits)) - 1) |
-        (hknpShapeKeyPath_usedBitsMaskTable[path.m_size] & path.m_key);
+        path.makeKey(leafData, m_targetShape->m_numShapeKeyBits);
     struct TriangleVertices { hkVector4f points[3]; };
     TriangleVertices triangle;
     m_targetShape->m_geometry->getTriangleVertices(leafData, triangle.points);
@@ -20485,6 +20491,10 @@ namespace hknpCollisionQueryType {
 enum Enum { RAY_CAST = 1 };
 }
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
 
   uint32_t m_key;
   int m_size;
@@ -20670,10 +20680,8 @@ void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(
     const LeafContext &leaf, const hkcdRay &ray) {
   const unsigned leafData = leaf.m_node->getData();
   const hknpShapeKeyPath &path = m_targetShapeInfo->m_shapeKeyPath;
-  const int bits = path.m_size + m_targetShape->m_numShapeKeyBits;
   const unsigned targetShapeKey =
-      (((unsigned(leafData) + 1) << (sizeof(path.m_key) * 8 - bits)) - 1) |
-      (hknpShapeKeyPath_usedBitsMaskTable[path.m_size] & path.m_key);
+      path.makeKey(leafData, m_targetShape->m_numShapeKeyBits);
   struct TriangleVertices {
     hkVector4f points[3];
   };
@@ -20815,6 +20823,10 @@ namespace hknpCollisionQueryType {
 enum Enum { RAY_CAST = 1 };
 }
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
 
   uint32_t m_key;
   int m_size;
@@ -21011,10 +21023,8 @@ void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(int leafShapeKey,
                                                              const hkcdRay &ray) {
   const unsigned leafData = leafShapeKey;
   const hknpShapeKeyPath &path = m_targetShapeInfo->m_shapeKeyPath;
-  const int bits = path.m_size + m_targetShape->m_numShapeKeyBits;
   const unsigned targetShapeKey =
-      (((unsigned(leafData) + 1) << (sizeof(path.m_key) * 8 - bits)) - 1) |
-      (hknpShapeKeyPath_usedBitsMaskTable[path.m_size] & path.m_key);
+      path.makeKey(leafData, m_targetShape->m_numShapeKeyBits);
   struct TriangleVertices {
     hkVector4f points[3];
   };

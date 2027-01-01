@@ -564,7 +564,7 @@ public:
 };
 class TESWorldSpace { public: BGSTerrainManager* GetTerrainManager(bool abCreate); };
 class TES { public: TESWorldSpace* GetWorldSpace() const; };
-extern TES* tes_2;
+extern TES* tes;
 
 class TESObjectLAND
 {
@@ -831,7 +831,7 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         }
         NiTexture::SetLoadLevel(uiprevLoadLevel);
     }
-    const bool blodblend = tes_2->GetWorldSpace() && tes_2->GetWorldSpace()->GetTerrainManager(false) ? tes_2->GetWorldSpace()->GetTerrainManager(false)->QHasNormals() : false;
+    const bool blodblend = tes->GetWorldSpace() && tes->GetWorldSpace()->GetTerrainManager(false) ? tes->GetWorldSpace()->GetTerrainManager(false)->QHasNormals() : false;
     pproperty->SetFlag(14, true);
     pproperty->SetFlag(9, false);
     pproperty->SetFlag(46, blodblend);

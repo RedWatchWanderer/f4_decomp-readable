@@ -221,7 +221,7 @@ class TESObjectREFR : public TESForm
     ExtraDataList* spExtraList;
     void SetOwner(TESForm* apOwner);
 };
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class ProcessLists
 {
@@ -390,7 +390,7 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
         if (pTempRef)
         {
             pTempRef->Set3D(0, true);
-            pTempRef->SetOwner(pPlayer_2->data.pObjectReference);
+            pTempRef->SetOwner(pPlayer->data.pObjectReference);
             if (apExtraData)
             {
                 pTempRef->spExtraList->CopyList(apExtraData);

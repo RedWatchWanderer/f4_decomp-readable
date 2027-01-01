@@ -14,7 +14,7 @@ namespace ns_hkCompressedMassProperties_pack_hkDiagonalizedMassProperties {
 
 extern "C" __declspec(align(16)) const hkUint32 hkIntVector_setConvertF32toS32_two31[4];
 extern "C" const hkVector4f g_vectorfConstants_48_m128_f32_0;
-extern "C" const hkUint32 hkPackedUnitVector_m_offset_2[4];
+extern "C" const hkUint32 hkPackedUnitVector_m_offset[4];
 
 struct hkDiagonalizedMassProperties {
     hkUint32 m_volume;
@@ -46,7 +46,7 @@ void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagona
     __m128i qi = _mm_cvttps_epi32(v.m_quad);
     iv.m_quad = _mm_xor_si128(_mm_castps_si128(cmp), qi);
     hkIntVector packedOffset;
-    packedOffset.load<4>(hkPackedUnitVector_m_offset_2);
+    packedOffset.load<4>(hkPackedUnitVector_m_offset);
     iv.setAddU32(packedOffset, iv);
     m_majorAxisSpace[0] = iv.getU16<1>();
     m_majorAxisSpace[1] = iv.getU16<3>();
@@ -128,7 +128,7 @@ struct hkDiagonalizedMassProperties
     hkQuaternionf m_majorAxisSpace;   // 0x30
 };
 
-extern const hkUint32 hkPackedUnitVector_m_offset_2[4];
+extern const hkUint32 hkPackedUnitVector_m_offset[4];
 void hkCompressedMassProperties::unpack(hkDiagonalizedMassProperties* props) const
 {
     hkQuaternionf q;
@@ -138,7 +138,7 @@ void hkCompressedMassProperties::unpack(hkDiagonalizedMassProperties* props) con
     {
         hkIntVector zero; zero.setZero();
         iv16.setCombineHead16To32(iv16, zero);
-        hkIntVector packedOffset; packedOffset.load<4>(hkPackedUnitVector_m_offset_2);
+        hkIntVector packedOffset; packedOffset.load<4>(hkPackedUnitVector_m_offset);
         packedOffset.setAddU32(iv16, packedOffset);
         hkVector4f v; packedOffset.convertS32ToF32(v);
         q.m_vec.setMul(hkVector4f::getConstant<HK_QUADREAL_UNPACK16_UNIT_VEC>(), v);
