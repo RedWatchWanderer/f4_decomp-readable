@@ -381,16 +381,12 @@ void BGSSoundCategorySnapshot_ClearData(BGSSoundCategorySnapshot* owner)
 {
     MapEntry* entry = owner->table.buckets;
     if (entry != 0) {
-        uint32_t remaining = owner->table.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float(entry, &entry->value);
-                    entry->next = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = owner->table.count; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float(entry, &entry->value);
+                entry->next = 0;
+            }
+            ++entry;
         }
         entry = owner->table.buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -743,10 +739,8 @@ void BSTScatterTableBase_KillTable_BGSSoundCategory_float(HashTable* table, Dest
     BSTScatterTableEntry_BGSSoundCategory_ptr_float* pentry = table->entries;
     if (pentry)
     {
-        uint32_t uisize = table->capacity;
-        while (uisize)
+        for (uint32_t uisize = table->capacity; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(&pentry->key, &pentry->value);
@@ -1070,8 +1064,7 @@ void BSTScatterTableBase_dtor_BGSSoundCategory_float(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float(entry, &entry->owner);
                 entry->data = 0;

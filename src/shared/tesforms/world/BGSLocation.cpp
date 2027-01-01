@@ -7225,10 +7225,8 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_TESObje
     BSTScatterTableEntry* pentry = table->buckets;
     if (pentry != 0)
     {
-        uint32_t uisize = table->count;
-        while (uisize != 0)
+        for (uint32_t uisize = table->count; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext != 0)
             {
                 uint32_t key = pentry->Key;
@@ -8484,8 +8482,7 @@ void BSTScatterTableBase_dtor_BSTArray_BSTTuple(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_BSTTuple(entry, &entry->owner);
                 entry->data = 0;
@@ -8522,9 +8519,7 @@ void BSTScatterTableBase_dtor_EnableParentData(uint8_t* self)
 {
     uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
-        while (count) {
-            --count;
+        for (uint32_t count = *reinterpret_cast<uint32_t*>(self + 4); count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 16)) {
                 BSTScatterTableKernel_NoOpFunctor_EnableParentData(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 16) = nullptr;
@@ -8560,9 +8555,7 @@ void BSTScatterTableBase_dtor_SpecialRefMetaData(uint8_t* self)
 {
     uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
-        while (count) {
-            --count;
+        for (uint32_t count = *reinterpret_cast<uint32_t*>(self + 4); count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 16)) {
                 BSTScatterTableKernel_NoOpFunctor_SpecialRefMetaData(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 16) = nullptr;
@@ -8620,10 +8613,8 @@ void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREF
     BSTScatterTableEntry* entry = table->buckets;
     if (entry != 0)
     {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
+        for (uint32_t remaining = table->count; remaining-- != 0;)
         {
-            --remaining;
             if (entry->pNext != 0)
             {
                 uint32_t key = entry->Key;

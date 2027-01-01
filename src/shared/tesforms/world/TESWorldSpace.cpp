@@ -2582,9 +2582,7 @@ void TESWorldSpace::TESWorldSpace_ClearMultiBoundRefs() {
     ClearRefList clearRefList;
     if (OverlappedMultiboundMap.pTable) {
         LocalBSTHashMap<unsigned int, LocalBSSimpleList<TESObjectREFR*>*>::Entry* pEntry = OverlappedMultiboundMap.pTable;
-        uint32_t uiCount = OverlappedMultiboundMap.uiCapacity;
-        while (uiCount) {
-            --uiCount;
+        for (uint32_t uiCount = OverlappedMultiboundMap.uiCapacity; uiCount-- != 0;) {
             if (pEntry->pNext) {
                 clearRefList(pEntry->key, pEntry->value);
                 pEntry->pNext = nullptr;
@@ -6245,16 +6243,12 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_93906626(SlotListener* aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = pTable;
@@ -7330,8 +7324,7 @@ void BSTScatterTableBase_dtor_int_TESObjectCELL(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_int_TESObjectCELL(entry, &entry->owner);
                 entry->data = 0;
@@ -7383,8 +7376,7 @@ void BSTScatterTableBase_dtor_BSSimpleList_TESObjectREFR(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSSimpleList_TESObjectREFR(entry, &entry->owner);
                 entry->data = 0;
@@ -7436,8 +7428,7 @@ void BSTScatterTableBase_dtor_BSTArray_NiPointer(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_NiPointer(entry, &entry->owner);
                 entry->data = 0;
@@ -7489,8 +7480,7 @@ void BSTScatterTableBase_dtor_uint_BGSLocation(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation(entry, &entry->owner);
                 entry->data = 0;

@@ -624,9 +624,7 @@ void BSTScatterTableBase_dtor_ushort_bool(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 8)) {
                 BSTScatterTableKernel_NoOpFunctor_ushort_bool(entries, entries + 2);
                 *reinterpret_cast<void**>(entries + 8) = nullptr;

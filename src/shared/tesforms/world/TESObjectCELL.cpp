@@ -9696,23 +9696,19 @@ extern "C" void TESObjectCELL_ClearWaterObjects(TESObjectCELL* self)
 
     void* rbx = self->WaterSet_pTable;
     if (rbx != nullptr) {
-        uint32_t edi = self->WaterSet_uiSize;
-        if (edi != 0) {
-            do {
-                --edi;
-                if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSWaterCollisionManager(rbx, rbx);
-                    void* rcx = *reinterpret_cast<void**>(rbx);
-                    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
-                    if (rcx != nullptr) {
-                        if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                            void** vtbl = *reinterpret_cast<void***>(rcx);
-                            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
-                        }
+        for (uint32_t edi = self->WaterSet_uiSize; edi-- != 0;) {
+            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BGSWaterCollisionManager(rbx, rbx);
+                void* rcx = *reinterpret_cast<void**>(rbx);
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
+                if (rcx != nullptr) {
+                    if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
+                        void** vtbl = *reinterpret_cast<void***>(rcx);
+                        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
                     }
                 }
-                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
-            } while (edi != 0);
+            }
+            rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
     } else {
         self->WaterSet_uiSize = 0;

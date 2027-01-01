@@ -17907,9 +17907,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
+        for (uint32_t i = self->uiSize; i-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

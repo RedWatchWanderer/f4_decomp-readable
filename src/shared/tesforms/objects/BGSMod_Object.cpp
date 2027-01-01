@@ -5043,10 +5043,8 @@ void BSTScatterTableBase_dtor_BGSTypedKeywordValueArray(ScatterTable* table)
     const uint64_t emptySize = 0;
     if (entry)
     {
-        uint32_t remaining = table->size.uiSize;
-        while (remaining)
+        for (uint32_t remaining = table->size.uiSize; remaining-- != 0;)
         {
-            --remaining;
             if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_BGSTypedKeywordValueArray(&entry->key, &entry->Value);
@@ -5096,8 +5094,7 @@ void BSTScatterTableBase_dtor_TESObjectMISC(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESObjectMISC(entry, &entry->owner);
                 entry->data = 0;

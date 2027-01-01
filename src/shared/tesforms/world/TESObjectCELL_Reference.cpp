@@ -4588,9 +4588,7 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_929c5b2e(MapVisitor* aFunctor, bool abFreeMemory) {
     MapEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
             if (pentry->next) {
                 BSTTuple key = pentry->key;
                 TESObjectCELL_Reference_lambda_929c5b2e_operator_call(aFunctor, &key, pentry->value);
@@ -5692,8 +5690,7 @@ void BSTScatterTableBase_dtor_BSTTuple_BSPointerHandle(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple_BSPointerHandle(entry, &entry->owner);
                 entry->data = 0;

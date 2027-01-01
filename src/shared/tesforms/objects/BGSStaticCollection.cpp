@@ -4062,8 +4062,7 @@ void BSTScatterTableBase_dtor_BGSStaticCollection(CacheTable* table)
     BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining--)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
             entry->Clear();
             ++entry;

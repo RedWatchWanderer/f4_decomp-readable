@@ -2429,19 +2429,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask
 {
     BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    CellLoaderTask* r = pentry->Value;
-                    pentry->pNext = 0;
-                    if (r && AtomicDecrement(&r->iRefCount) == 0)
-                        r->Delete(1);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                CellLoaderTask* r = pentry->Value;
+                pentry->pNext = 0;
+                if (r && AtomicDecrement(&r->iRefCount) == 0)
+                    r->Delete(1);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* p = pTable;
@@ -2958,22 +2954,18 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(entry, &entry->value);
-                    CellLoaderTask* value = entry->value;
-                    entry->next = 0;
-                    if (value != 0) {
-                        long count0 = _InterlockedDecrement(&value->iRefCount);
-                        if (count0 == 0)
-                            value->unk00(1);
-                    }
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(entry, &entry->value);
+                CellLoaderTask* value = entry->value;
+                entry->next = 0;
+                if (value != 0) {
+                    long count0 = _InterlockedDecrement(&value->iRefCount);
+                    if (count0 == 0)
+                        value->unk00(1);
                 }
-                ++entry;
-            } while (remaining != 0);
+            }
+            ++entry;
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)

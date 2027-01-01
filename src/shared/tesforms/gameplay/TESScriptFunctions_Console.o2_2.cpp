@@ -398,16 +398,10 @@ void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
     BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
-            do
-            {
-                --remaining;
-                entry->Clear();
-                ++entry;
-            }
-            while (remaining);
+            entry->Clear();
+            ++entry;
         }
 
         BSTScatterTableEntry* storage = table->entries;
@@ -453,18 +447,14 @@ extern "C" void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(BSTS
 {
     void* rbx = self->pTable;
     if (rbx != nullptr) {
-        uint32_t edi = self->uiSize;
-        if (edi != 0) {
-            do {
-                --edi;
-                Elem* elem = static_cast<Elem*>(rbx);
-                if (elem->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
-                    elem->unk08 = nullptr;
-                    BSFixedString_dtor(elem);
-                }
-                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
-            } while (edi != 0);
+        for (uint32_t edi = self->uiSize; edi-- != 0;) {
+            Elem* elem = static_cast<Elem*>(rbx);
+            if (elem->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
+                elem->unk08 = nullptr;
+                BSFixedString_dtor(elem);
+            }
+            rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
         void* blk = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2U) {

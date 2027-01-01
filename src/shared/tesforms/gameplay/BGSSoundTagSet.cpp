@@ -774,17 +774,13 @@ void BGSSoundTagSet_ClearData(BGSSoundTagSet* owner)
 {
     MapEntry* entry = owner->table.buckets;
     if (entry != 0) {
-        uint32_t remaining = owner->table.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSSoundDescriptorForm(entry, &entry->value);
-                    entry->next = 0;
-                    BSFixedString_dtor(entry);
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = owner->table.count; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSSoundDescriptorForm(entry, &entry->value);
+                entry->next = 0;
+                BSFixedString_dtor(entry);
+            }
+            ++entry;
         }
         entry = owner->table.buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1076,17 +1072,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSSoundDescriptorForm(BSTScatt
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1430,8 +1422,7 @@ void BSTScatterTableBase_dtor_BSFixedString_BGSSoundDescriptorForm(BSTScatterTab
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
