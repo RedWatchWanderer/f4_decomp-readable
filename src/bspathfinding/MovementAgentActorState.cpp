@@ -664,7 +664,7 @@ struct IMovementParameters {
 };
 
 struct WeightedModifier {
-    uint32_t fWeight;
+    float fWeight;
     uint32_t pad04;
     IMovementParameters* Value;
 };

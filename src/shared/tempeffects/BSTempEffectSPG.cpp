@@ -414,7 +414,7 @@ struct BSTempEffectSPG
 {
 	char pad00[0x40];
 	float fTotalFadeTime;
-	unsigned int fFadeTime;
+	float fFadeTime;
 	unsigned char bFadeIn;
 };
 

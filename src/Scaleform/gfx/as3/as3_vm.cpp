@@ -8789,7 +8789,7 @@ int64_t Scaleform_HashSetBase_findIndexAlt_MultinameHash(Scaleform_HashSetBase* 
 namespace ns_Scaleform_HashSetBase_findIndexAlt_ASStringNodePtrHashFunc {
 struct LookupTable
 {
-    void *EntryCount;
+    uint64_t  EntryCount;
     uint64_t SizeMask;
 };
 

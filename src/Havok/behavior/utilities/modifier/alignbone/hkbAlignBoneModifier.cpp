@@ -34,11 +34,11 @@ struct hkbAlignBoneModifier
     __m128 m_alignAxis;
     __m128 m_alignTargetAxis;
     __m128 m_frameOfReference;
-    uint32_t m_duration;
+    float m_duration;
     uint32_t m_alignModeIndex;
     uint32_t m_alignTargetModeIndex;
-    uint32_t m_time;
-    uint32_t m_timeSinceLastModify;
+    float m_time;
+    float m_timeSinceLastModify;
 };
 
 hkbAlignBoneModifier* hkbAlignBoneModifier_ctor(hkbAlignBoneModifier* object)

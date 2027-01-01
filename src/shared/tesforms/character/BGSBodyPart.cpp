@@ -1800,25 +1800,25 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(BSTList_ModelRefer
 // src: the field offsets come from the machine code; the record is not in include/ yet (Q5).
 struct DecalRecord
 {
-    uint32_t    fDamageMult;         // 0x00
+    float    fDamageMult;         // 0x00
     char        unknown_04[4];
     const void* pExplosionGenericDebris;            // 0x08
     const void* pExplosion;             // 0x10
-    uint32_t    fExplosionGenericDebrisScale;         // 0x18
+    float    fExplosionGenericDebrisScale;         // 0x18
     char        unknown_1c[4];
     const void* pDismemberGenericDebris;         // 0x20
     const void* pDismemberExplosion;         // 0x28
-    uint32_t    fDismemberGenericDebrisScale;         // 0x30
-    uint32_t    kGoreTranslate_x;         // 0x34
-    uint32_t    kGoreTranslate_y;         // 0x38
-    uint32_t    kGoreTranslate_z;         // 0x3c
-    uint32_t    kGoreRotate_x;         // 0x40
-    uint32_t    kGoreRotate_y;         // 0x44
-    uint32_t    kGoreRotate_z;         // 0x48
+    float    fDismemberGenericDebrisScale;         // 0x30
+    float    kGoreTranslate_x;         // 0x34
+    float    kGoreTranslate_y;         // 0x38
+    float    kGoreTranslate_z;         // 0x3c
+    float    kGoreRotate_x;         // 0x40
+    float    kGoreRotate_y;         // 0x44
+    float    kGoreRotate_z;         // 0x48
     char        unknown_4c[4];
     const void* pDismemberImpactDataSet;         // 0x50
     const void* pExplosionImpactDataSet;         // 0x58
-    uint32_t    fExplosionSpecialDebrisScale;         // 0x60
+    float    fExplosionSpecialDebrisScale;         // 0x60
     uint8_t     cFlags;         // 0x64
     uint8_t     cType;         // 0x65
     uint8_t     cHealthPercent;         // 0x66
@@ -1836,29 +1836,29 @@ struct DecalRecord
 // address, so the fields are laid out here instead (Q5).
 struct DecalState
 {
-    uint32_t    fDamageMult;         // 0x00
+    float    fDamageMult;         // 0x00
     char        unknown_04[4];
     const void* pExplosionGenericDebris;            // 0x08
     const void* pExplosion;             // 0x10
-    uint32_t    fExplosionGenericDebrisScale;         // 0x18
+    float    fExplosionGenericDebrisScale;         // 0x18
     char        unknown_1c[4];
     const void* pDismemberGenericDebris;         // 0x20
     const void* pDismemberExplosion;         // 0x28
-    uint32_t    fDismemberGenericDebrisScale;         // 0x30
+    float    fDismemberGenericDebrisScale;         // 0x30
     char        unknown_34[0x18];
-    uint32_t    kGoreTranslate_x;         // 0x4c
-    uint32_t    kGoreTranslate_y;         // 0x50
-    uint32_t    kGoreTranslate_z;         // 0x54
-    uint32_t    kGoreRotate_x;         // 0x58
-    uint32_t    kGoreRotate_y;         // 0x5c
-    uint32_t    kGoreRotate_z;         // 0x60
+    float    kGoreTranslate_x;         // 0x4c
+    float    kGoreTranslate_y;         // 0x50
+    float    kGoreTranslate_z;         // 0x54
+    float    kGoreRotate_x;         // 0x58
+    float    kGoreRotate_y;         // 0x5c
+    float    kGoreRotate_z;         // 0x60
     char        unknown_64[4];
     const void* pDismemberImpactDataSet;         // 0x68
     const void* pExplosionImpactDataSet;         // 0x70
     char        unknown_78[8];
     uintptr_t   pActorValue;            // 0x80
     char        unknown_88[8];
-    uint32_t    fExplosionSpecialDebrisScale;         // 0x90
+    float    fExplosionSpecialDebrisScale;         // 0x90
     uint8_t     cFlags;         // 0x94
     uint8_t     cType;         // 0x95
     uint8_t     cHealthPercent;         // 0x96

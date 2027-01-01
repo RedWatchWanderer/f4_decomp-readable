@@ -3616,7 +3616,7 @@ struct Object2;
 
 struct hkbClipTrigger
 {
-    int m_localTime; // +0x0
+    float m_localTime; // +0x0
     uint8_t pad4[0x4];
     int m_event_m_id; // +0x8
     uint8_t padc[0x4];
@@ -3628,7 +3628,7 @@ struct hkbClipTrigger
 
 struct Object2
 {
-    int m_localTime; // +0x0
+    float m_localTime; // +0x0
     uint8_t pad4[0x4];
     int m_event_m_id; // +0x8
     uint8_t padc[0x4];

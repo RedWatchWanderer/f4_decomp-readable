@@ -288,8 +288,8 @@ IndirectTransformDataType* Scaleform_GFx_DisplayObjectBase_IndirectTransformData
 namespace ns_Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor {
 struct PerspectiveDataType
 {
-    uint64_t FieldOfView;
-    uint64_t FocalLength;
+    double FieldOfView;
+    double FocalLength;
     float ProjectionCenter_x;
     float ProjectionCenter_y;
     uint64_t unk18;

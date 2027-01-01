@@ -2446,13 +2446,13 @@ struct UnknownRecord
     int unk34;
     int unk38;
     int unk3c;
-    int CoverEdge_Normal_x;
-    int CoverEdge_Normal_y;
-    int CoverEdge_Normal_z;
-    int CoverEdge_EdgeVector_x;
-    int CoverEdge_EdgeVector_y;
-    int CoverEdge_EdgeVector_z;
-    int CoverEdge_fLength;
+    float CoverEdge_Normal_x;
+    float CoverEdge_Normal_y;
+    float CoverEdge_Normal_z;
+    float CoverEdge_EdgeVector_x;
+    float CoverEdge_EdgeVector_y;
+    float CoverEdge_EdgeVector_z;
+    float CoverEdge_fLength;
     int CoverEdge_uiCoverKey;
 };
 int CombatCoverLocation_QCoverKey(const UnknownRecord* record)
@@ -2522,7 +2522,7 @@ struct FloatHolder
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t fStart;
+    float fStart;
     float fEnd;
 };
 

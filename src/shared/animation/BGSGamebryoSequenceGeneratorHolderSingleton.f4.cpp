@@ -460,7 +460,7 @@ struct NiControllerSequence
     float m_fBeginKeyTime;
     float m_fEndKeyTime;
     uint8_t pad50[0x1c];
-    uint32_t m_fOffset;
+    float m_fOffset;
 };
 
 void* BSFixedString_ctor_char(void*, const char*);

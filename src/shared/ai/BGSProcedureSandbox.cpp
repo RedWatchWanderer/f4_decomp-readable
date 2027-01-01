@@ -3096,7 +3096,7 @@ struct BSTTuple_unsigned_int_float {
     }
 
     uint32_t First;
-    uint32_t Second;
+    float Second;
 };
 
 // BSTArray<BSTTuple<uint,float>, BSTArrayHeapAllocator>

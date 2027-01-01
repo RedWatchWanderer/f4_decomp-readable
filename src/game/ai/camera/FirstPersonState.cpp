@@ -682,10 +682,10 @@ void BGSLoadGameBuffer_LoadDataEndian(FirstPersonStateLoadBuffer* buffer, void* 
 // src: RTTI (.?AVFirstPersonState@@, a camera state); fields from this function
 struct FirstPersonStateLoadView {
     uint8_t unk00[0x60];
-    uint32_t fSittingRotation;    // 60
-    uint32_t fSittingPitch;    // 64
-    uint32_t fCurrPitchOffsetMult;    // 68
-    uint32_t fPrevPitchOffsetMult;    // 6C
+    float fSittingRotation;    // 60
+    float fSittingPitch;    // 64
+    float fCurrPitchOffsetMult;    // 68
+    float fPrevPitchOffsetMult;    // 6C
     uint8_t unk70[0x10];
     uint8_t bCameraOverride;     // 80
     uint8_t bCameraPitchOverride;     // 81

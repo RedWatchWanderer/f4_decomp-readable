@@ -8383,7 +8383,7 @@ struct AnimatedRefJobData
 {
 	NiAVObject* sp3D;
 	unsigned int hRef;
-	unsigned int fTime;
+	float fTime;
 	unsigned int uiFlags;
 	unsigned char bAllowTransformUpdates;
 };
@@ -8392,7 +8392,7 @@ struct CELLJobs_AnimatedRefJobData
 {
 	NiAVObject* sp3D;
 	unsigned int hRef;
-	unsigned int fTime;
+	float fTime;
 	unsigned int uiFlags;
 	unsigned char bAllowTransformUpdates;
 	char pad15[0x3];

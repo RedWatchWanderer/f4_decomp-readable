@@ -1873,7 +1873,7 @@ public:
     virtual ~CombatInventoryItem();
     uint64_t refCount;
     BGSObjectInstance Item;
-    uint32_t fScore;
+    float fScore;
     uint32_t uiReserved : 4;
     uint32_t eItemType : 4;
     uint32_t uiUnusedBits : 24;

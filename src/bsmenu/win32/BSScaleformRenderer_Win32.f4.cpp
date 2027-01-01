@@ -787,7 +787,7 @@ private:
     const void* vtable;
     RenderBuffer* pBuffer;
     DepthStencilBuffer* pDepthStencilBuffer;
-    void* CacheID;
+    unsigned __int64CacheID;
     ID3D11View* renderTargetView;
     ID3D11View* depthStencilView;
 };

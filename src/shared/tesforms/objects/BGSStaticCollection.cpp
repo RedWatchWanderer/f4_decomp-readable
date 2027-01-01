@@ -1701,7 +1701,7 @@ struct ListNode
 {
     void* value;
     ListNode* previous;
-    uint32_t m_item_Angle_y;
+    float m_item_Angle_y;
     void* owner;
     ListNode* m_pkNext;
 };
@@ -4547,8 +4547,8 @@ struct Arg1
 	unsigned char m_frictionCombinePolicy;
 	unsigned char m_restitutionCombinePolicy;
 	unsigned short m_weldingTolerance;
-	unsigned int m_maxContactImpulse;
-	unsigned int m_fractionOfClippedImpulseToApply;
+	float m_maxContactImpulse;
+	float m_fractionOfClippedImpulseToApply;
 	unsigned char m_massChangerCategory;
 	char pad25[0x1];
 	unsigned short m_massChangerHeavyObjectFactor;
@@ -4576,8 +4576,8 @@ struct hknpMaterial
 	unsigned char m_frictionCombinePolicy;
 	unsigned char m_restitutionCombinePolicy;
 	unsigned short m_weldingTolerance;
-	unsigned int m_maxContactImpulse;
-	unsigned int m_fractionOfClippedImpulseToApply;
+	float m_maxContactImpulse;
+	float m_fractionOfClippedImpulseToApply;
 	unsigned char m_massChangerCategory;
 	char pad25[0x1];
 	unsigned short m_massChangerHeavyObjectFactor;

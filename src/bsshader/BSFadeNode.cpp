@@ -46,8 +46,8 @@ struct BSFadeNode {
     uint8_t unk110[0xc];
     uint8_t eMultType;      // 11C
     uint8_t unk11D[0x7b];
-    uint32_t fNearDistSqr;     // 198
-    uint32_t fFarDistSqr;     // 19C
+    float fNearDistSqr;     // 198
+    float fFarDistSqr;     // 19C
 };
 
 BSFadeNode* BSFadeNode_ctor(void* memory);   // the constructor; returns the object
@@ -87,8 +87,8 @@ struct BSFadeNode
     uint8_t pad2[0xc];
     uint8_t eMultType;
     uint8_t pad3[0x79];
-    uint32_t fNearDistSqr;
-    uint32_t fFarDistSqr;
+    float fNearDistSqr;
+    float fFarDistSqr;
     void CopyMembers(BSFadeNode* dest, void* clone);
 };
 

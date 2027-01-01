@@ -638,7 +638,7 @@ struct RADIO_DATA
 
     float fRadioStation;           // 00
     float fMinWeakSignalRange;               // 04
-    uint32_t fMaxWeakSignalRange;           // 08
+    float fMaxWeakSignalRange;           // 08
     bool bIgnoreDistanceCheck;                // 0c
 };
 
@@ -841,7 +841,7 @@ struct RADIO_DATA
 
     float fRadioStation;           // 00
     float fMinWeakSignalRange;               // 04
-    uint32_t fMaxWeakSignalRange;           // 08
+    float fMaxWeakSignalRange;           // 08
     bool bIgnoreDistanceCheck;                // 0c
 };
 

@@ -2472,9 +2472,9 @@ uint32_t BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Add(ScrapPointerArray* 
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Add {
 struct Head {
     uint32_t a;
-    uint32_t tMarkerLocation_x;
-    uint32_t tMarkerLocation_y;
-    uint32_t tMarkerLocation_z;
+    float tMarkerLocation_x;
+    float tMarkerLocation_y;
+    float tMarkerLocation_z;
 };
 
 struct HUDMarkerData {

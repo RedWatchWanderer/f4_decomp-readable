@@ -1721,7 +1721,7 @@ bool Viewport::GetCullRectF(Rect<float>* prect, bool orient) const
 struct Scaleform_Render_VertexPath_GetLastX_Entry
 {
     float    x;
-    uint32_t y;
+    float y;
 };
 
 // Reasoned: a deque of 16-entry blocks; the value of the last entry.

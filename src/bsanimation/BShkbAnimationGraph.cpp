@@ -5681,7 +5681,7 @@ struct SavedLookAtModifierData {
     uint8_t bPrevLookAtTarget;
     uint8_t bTargetOutsideLimitsPrev;
     uint8_t bUseCustomRefPose;
-    uint32_t fRefPoseGain;
+    float fRefPoseGain;
     uint8_t bSnapToTarget;
     TextPart bonesA;
     TextPart eyeBonesA;
@@ -7829,7 +7829,7 @@ struct BSFixedString {
 
 struct ClipGeneratorSaveData {
     BSFixedString sAnimationFileName;
-    uint32_t fClipLocalTime;
+    float fClipLocalTime;
     __forceinline ClipGeneratorSaveData(const ClipGeneratorSaveData& o) : sAnimationFileName(o.sAnimationFileName), fClipLocalTime(o.fClipLocalTime) {}
     __forceinline ClipGeneratorSaveData& operator=(const ClipGeneratorSaveData& o) {
         sAnimationFileName = o.sAnimationFileName;
@@ -13414,7 +13414,7 @@ struct SavedLookAtModifierData
     unsigned char bTargetOutsideLimitsPrev;
     unsigned char bUseCustomRefPose;
     unsigned char pad03;
-    unsigned int fRefPoseGain;
+    float fRefPoseGain;
     unsigned char bSnapToTarget;
     unsigned char pad09[0x7];
     SettingsSubBlock first;
@@ -13430,7 +13430,7 @@ struct BSTScatterTableDefaultKVStorage
     unsigned char Value_bTargetOutsideLimitsPrev;
     unsigned char Value_bUseCustomRefPose;
     unsigned char pad0b;
-    unsigned int Value_fRefPoseGain;
+    float Value_fRefPoseGain;
     unsigned char Value_bSnapToTarget;
     unsigned char pad11[0x7];
     SettingsSubBlock Value_bonesA;
@@ -15613,7 +15613,7 @@ struct BShkbUtils_SavedLookAtModifierData
 	unsigned char bTargetOutsideLimitsPrev;
 	unsigned char bUseCustomRefPose;
 	char pad03[0x1];
-	unsigned int fRefPoseGain;
+	float fRefPoseGain;
 	unsigned char bSnapToTarget;
 	char pad09[0x7];
 	Member10_Arg1 k10;
@@ -15636,7 +15636,7 @@ struct SavedLookAtModifierData
 	unsigned char bTargetOutsideLimitsPrev;
 	unsigned char bUseCustomRefPose;
 	char pad03[0x1];
-	unsigned int fRefPoseGain;
+	float fRefPoseGain;
 	unsigned char bSnapToTarget;
 	char pad09[0x7];
 	Member10_Object k10;
@@ -15694,7 +15694,7 @@ public:
     bool bPrevLookAtTarget;
     bool bTargetOutsideLimitsPrev;
     bool bUseCustomRefPose;
-    uint32_t fRefPoseGain;
+    float fRefPoseGain;
     bool bSnapToTarget;
     BSScrapArray bonesA;
     BSScrapArray eyeBonesA;

@@ -294,7 +294,7 @@ void TESRegionPoint_SetX(TESRegionPoint* value, float afX)
 // The object this setter writes: a float at +0x04.
 struct FloatValueAt04
 {
-    uint32_t Point_x; // 00
+    float Point_x; // 00
     float Point_y;    // 04
 };
 

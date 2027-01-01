@@ -310,14 +310,14 @@ void CachedValues::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 
 // @f4 0x140e92220  game/ai/CachedValues.cpp:172
 namespace ns_CachedValues_LoadGame {
-struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* pBuffer;void*p8;void*p10;};struct CachedValues{unsigned fCachedRadius;unsigned fCachedWidth;unsigned fCachedLength;unsigned fCachedForwardLength;unsigned fCachedDPS;unsigned fCachedEyeLevel;unsigned fCachedWalkSpeed;unsigned fCachedRunSpeed;unsigned fCachedJogSpeed;unsigned fCachedFastWalkSpeed;unsigned uiBooleanValues;unsigned iFlags;Part p30,p48;void CachedValues_LoadGame(BGSLoadFormBuffer*);};
+struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* pBuffer;void*p8;void*p10;};struct CachedValues{float fCachedRadius;float fCachedWidth;float fCachedLength;float fCachedForwardLength;float fCachedDPS;float fCachedEyeLevel;float fCachedWalkSpeed;float fCachedRunSpeed;float fCachedJogSpeed;float fCachedFastWalkSpeed;unsigned uiBooleanValues;unsigned iFlags;Part p30,p48;void CachedValues_LoadGame(BGSLoadFormBuffer*);};
 void CachedValues::CachedValues_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iFlags,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uiBooleanValues,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedWidth,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedLength,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedForwardLength,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedDPS,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedEyeLevel,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedWalkSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedRunSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedJogSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedFastWalkSpeed,4,4);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
 }   // namespace ns_CachedValues_LoadGame
 
 // @f4 0x140e92380  game/ai/CachedValues.cpp:263
 struct CachedValues_SetActorValueDirty_Slot
 {
-    uint32_t fValue;
+    float fValue;
     bool     bDirty; // 0x04
 };
 
@@ -346,7 +346,7 @@ void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(cons
 // @f4 0x140e923a0  game/ai/CachedValues.cpp:297
 struct CachedValues_IsPermanentActorValueDirty_Slot
 {
-    uint32_t fValue;
+    float fValue;
     bool     bDirty; // 0x04
 };
 
@@ -376,7 +376,7 @@ bool CachedValues_IsPermanentActorValueDirty_Table::CachedValues_IsPermanentActo
 // @f4 0x140e923c0  game/ai/CachedValues.cpp:305
 struct CachedValues_SetPermanentActorValueDirty_Slot
 {
-    uint32_t fValue;
+    float fValue;
     bool     bDirty; // 0x04
 };
 

@@ -434,7 +434,7 @@ class hkVector4f;
 struct BuildConfig
 {
     uint32_t unk00;
-    uint32_t m_minCosAngle;
+    float m_minCosAngle;
     uint32_t unk08;
     uint32_t unk0c;
 };

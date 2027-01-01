@@ -560,7 +560,7 @@ public:
     TESBoundObject* pObject;
     uint32_t iAmount;
     int32_t uiAcquireType;
-    uint32_t fSortDist;
+    float fSortDist;
     float fRadius;
 };
 
@@ -2576,7 +2576,7 @@ class ObjectListItem : public IAITarget {
     TESForm* pObject;
     unsigned iAmount;
     int uiAcquireType;
-    unsigned fSortDist;
+    float fSortDist;
     float fRadius;
 public:
     virtual ~ObjectListItem();

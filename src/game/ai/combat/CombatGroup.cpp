@@ -2993,39 +2993,39 @@ public:
 class CombatTarget {
 public:
     uint32_t hActor;
-    uint32_t fWeightedDPS;
-    uint32_t fCombatStrength;
+    float fWeightedDPS;
+    float fCombatStrength;
     uint32_t Flags;
     uint32_t DetectionLevel;
-    uint32_t fStealthPoints;
-    uint32_t LastKnownLocation_Point_x;
-    uint32_t LastKnownLocation_Point_y;
-    uint32_t LastKnownLocation_Point_z;
+    float fStealthPoints;
+    float LastKnownLocation_Point_x;
+    float LastKnownLocation_Point_y;
+    float LastKnownLocation_Point_z;
     uint32_t uiUnknown24;
     uint32_t uiUnknown28;
     uint32_t uiUnknown2C;
-    uint32_t LastDetectedLocation_Point_x;
-    uint32_t LastDetectedLocation_Point_y;
-    uint32_t LastDetectedLocation_Point_z;
+    float LastDetectedLocation_Point_x;
+    float LastDetectedLocation_Point_y;
+    float LastDetectedLocation_Point_z;
     uint32_t uiUnknown3C;
     uint32_t uiUnknown40;
     uint32_t uiUnknown44;
-    uint32_t LastSeenLocation_Point_x;
-    uint32_t LastSeenLocation_Point_y;
-    uint32_t LastSeenLocation_Point_z;
+    float LastSeenLocation_Point_x;
+    float LastSeenLocation_Point_y;
+    float LastSeenLocation_Point_z;
     uint32_t uiUnknown54;
     uint32_t uiUnknown58;
     uint32_t uiUnknown5C;
-    uint32_t LastVisibleLocation_Point_x;
-    uint32_t LastVisibleLocation_Point_y;
-    uint32_t LastVisibleLocation_Point_z;
+    float LastVisibleLocation_Point_x;
+    float LastVisibleLocation_Point_y;
+    float LastVisibleLocation_Point_z;
     uint32_t uiUnknown6C;
     uint32_t uiUnknown70;
     uint32_t uiUnknown74;
     BGSWorldLocation LastAttackLocation;
-    uint32_t LastDetectedEventLocation_Point_x;
-    uint32_t LastDetectedEventLocation_Point_y;
-    uint32_t LastDetectedEventLocation_Point_z;
+    float LastDetectedEventLocation_Point_x;
+    float LastDetectedEventLocation_Point_y;
+    float LastDetectedEventLocation_Point_z;
     uint32_t uiUnknown9C;
     uint32_t uiUnknownA0;
     uint32_t uiUnknownA4;
@@ -3185,8 +3185,8 @@ struct BGSWorldLocation
 struct CombatTarget
 {
     uint32_t unk00;
-    uint32_t fWeightedDPS;
-    uint32_t fCombatStrength;
+    float fWeightedDPS;
+    float fCombatStrength;
     uint32_t Flags;
     uint32_t DetectionLevel;
     float fStealthPoints;
@@ -5899,7 +5899,7 @@ namespace ns_CombatGroup_GetCombatMemberForActor {
 
 struct CombatMember {
     uint32_t hActor;
-    uint32_t fWeightedDPS;
+    float fWeightedDPS;
     uint64_t unk08;
     uint64_t spCluster;
 };
@@ -6040,7 +6040,7 @@ namespace ns_CombatGroup_GetCombatMemberForActor_2 {
 
 struct CombatMember {
     uint32_t hActor;
-    uint32_t fWeightedDPS;
+    float fWeightedDPS;
     uint64_t unk08;
     uint64_t spCluster;
 };
@@ -6384,7 +6384,7 @@ struct Actor
 struct CombatMember
 {
     uint32_t hActor;
-    uint32_t fWeightedDPS;
+    float fWeightedDPS;
     uint64_t unk08;
     uint64_t spCluster;
 };
@@ -8628,7 +8628,7 @@ extern "C" {
 
 struct TargetObject {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 void* CombatUtilities_CheckDistance_Actor_BGSWorldLocation(TargetObject* self, void* param_rdx, void* arArg2) {

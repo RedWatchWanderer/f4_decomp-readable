@@ -1399,7 +1399,7 @@ void* bnet_Callback_GetError_CMS(OwnedBlockP* self)
 // @f4 0x1425dd4b0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 struct ObjectWithPointer28 {
   void *unk00;
-  void *m_operationId;
+  uint64_t  m_operationId;
   void *unk10;
   void *m_data_m_ptr;
   void *m_data_m_deleter;

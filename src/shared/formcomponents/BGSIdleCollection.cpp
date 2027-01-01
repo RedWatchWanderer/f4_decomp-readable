@@ -127,7 +127,7 @@ struct BGSIdleCollection {
     unsigned short unk08 : 8;
     unsigned short unk09 : 8;
     void* pIdleArray;
-    unsigned int fTimerCheckForIdle;
+    float fTimerCheckForIdle;
 };
 
 void BGSIdleCollection::Unk10()

@@ -62,12 +62,12 @@ public:
 
 private:
     NiPoint3 State_MovementDirectionEuler;                     // 0x20
-    uint32_t State_fMovementSpeedMult;                  // 0x2c
+    float State_fMovementSpeedMult;                  // 0x2c
     NiPoint3 State_MovementRotationSpeedMult;                    // 0x30
     ZeroBlock zeros;          // 0x3c
     BSReadWriteLock Lock;                    // 0x50
     NiPoint3 TargetMovementDirectionEuler;                     // 0x58
-    uint32_t fTargetMovementSpeedMult;                  // 0x64
+    float fTargetMovementSpeedMult;                  // 0x64
     NiPoint3 TargetMovementRotationSpeedMult;                    // 0x68
 };
 
@@ -512,11 +512,11 @@ struct NiPoint3
 struct StateData
 {
     NiPoint3 MovementDirectionEuler;
-    uint32_t fMovementSpeedMult;
+    float fMovementSpeedMult;
     NiPoint3 MovementRotationSpeedMult;
-    uint32_t fMovementDirectionEulerTimeLeft;
-    uint32_t fMovementSpeedMultTimeLeft;
-    uint32_t fMovementRotationSpeedMultTimeLeft;
+    float fMovementDirectionEulerTimeLeft;
+    float fMovementSpeedMultTimeLeft;
+    float fMovementRotationSpeedMultTimeLeft;
 };
 
 struct MovementHandlerAgentDirectControl

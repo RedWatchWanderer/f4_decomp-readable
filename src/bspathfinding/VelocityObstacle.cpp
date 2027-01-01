@@ -234,23 +234,23 @@ struct Member18_Arg1
 
 struct Arg1
 {
-	unsigned int BoundsMin_x;
-	unsigned int BoundsMin_y;
-	unsigned int BoundsMin_z;
-	unsigned int BoundsMax_x;
-	unsigned int BoundsMax_y;
-	unsigned int BoundsMax_z;
+	float BoundsMin_x;
+	float BoundsMin_y;
+	float BoundsMin_z;
+	float BoundsMax_x;
+	float BoundsMax_y;
+	float BoundsMax_z;
 	Member18_Arg1 k18;
 };
 
 struct Object
 {
-	unsigned int BoundsMin_x;
-	unsigned int BoundsMin_y;
-	unsigned int BoundsMin_z;
-	unsigned int BoundsMax_x;
-	unsigned int BoundsMax_y;
-	unsigned int BoundsMax_z;
+	float BoundsMin_x;
+	float BoundsMin_y;
+	float BoundsMin_z;
+	float BoundsMax_x;
+	float BoundsMax_y;
+	float BoundsMax_z;
 	Member18_Object k18;
 };
 

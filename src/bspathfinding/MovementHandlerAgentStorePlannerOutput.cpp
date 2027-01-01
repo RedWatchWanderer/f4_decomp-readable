@@ -443,8 +443,8 @@ struct Output
     float State_Translation_fSpeed;            // 0x40
     char pad44[0x50 - 0x44];
     uint32_t e;         // 0x50
-    uint32_t State_Angle_y;         // 0x54
-    uint32_t State_Angle_z;         // 0x58
+    float State_Angle_y;         // 0x54
+    float State_Angle_z;         // 0x58
 
     void MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream);
 };

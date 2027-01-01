@@ -20,7 +20,7 @@ struct Object
     uint8_t m_active;
     uint8_t m_constrainRotation; // +0x10
     uint8_t pad12[0x2];
-    int m_lineParam; // +0x14
+    float m_lineParam; // +0x14
     uint8_t pad18[0x8];
     __m128 m_endPointA_m_translation; // +0x20
     __m128 m_endPointA_m_rotation; // +0x30

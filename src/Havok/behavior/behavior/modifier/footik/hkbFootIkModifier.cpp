@@ -941,13 +941,13 @@ struct Leg
     int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
     void* m_ungroundedEvent_m_payload; // +0x58
-    int m_footPlantedAnkleHeightMS; // +0x60
-    int m_footRaisedAnkleHeightMS; // +0x64
-    int m_maxAnkleHeightMS; // +0x68
-    int m_minAnkleHeightMS; // +0x6c
-    int m_maxKneeAngleDegrees; // +0x70
-    int m_minKneeAngleDegrees; // +0x74
-    int m_verticalError; // +0x78
+    float m_footPlantedAnkleHeightMS; // +0x60
+    float m_footRaisedAnkleHeightMS; // +0x64
+    float m_maxAnkleHeightMS; // +0x68
+    float m_minAnkleHeightMS; // +0x6c
+    float m_maxKneeAngleDegrees; // +0x70
+    float m_minKneeAngleDegrees; // +0x74
+    float m_verticalError; // +0x78
     unsigned short m_hipIndex; // +0x7c
     unsigned short m_kneeIndex; // +0x7e
     unsigned short m_ankleIndex; // +0x80
@@ -966,13 +966,13 @@ struct hkbFootIkModifier_Leg
     int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
     void* m_ungroundedEvent_m_payload; // +0x58
-    int m_footPlantedAnkleHeightMS; // +0x60
-    int m_footRaisedAnkleHeightMS; // +0x64
-    int m_maxAnkleHeightMS; // +0x68
-    int m_minAnkleHeightMS; // +0x6c
-    int m_maxKneeAngleDegrees; // +0x70
-    int m_minKneeAngleDegrees; // +0x74
-    int m_verticalError; // +0x78
+    float m_footPlantedAnkleHeightMS; // +0x60
+    float m_footRaisedAnkleHeightMS; // +0x64
+    float m_maxAnkleHeightMS; // +0x68
+    float m_minAnkleHeightMS; // +0x6c
+    float m_maxKneeAngleDegrees; // +0x70
+    float m_minKneeAngleDegrees; // +0x74
+    float m_verticalError; // +0x78
     unsigned short m_hipIndex; // +0x7c
     unsigned short m_kneeIndex; // +0x7e
     unsigned short m_ankleIndex; // +0x80
@@ -1205,13 +1205,13 @@ struct hkbFootIkModifier_Leg
     int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
     void* m_ungroundedEvent_m_payload; // +0x58
-    int m_footPlantedAnkleHeightMS; // +0x60
-    int m_footRaisedAnkleHeightMS; // +0x64
-    int m_maxAnkleHeightMS; // +0x68
-    int m_minAnkleHeightMS; // +0x6c
-    int m_maxKneeAngleDegrees; // +0x70
-    int m_minKneeAngleDegrees; // +0x74
-    int m_verticalError; // +0x78
+    float m_footPlantedAnkleHeightMS; // +0x60
+    float m_footRaisedAnkleHeightMS; // +0x64
+    float m_maxAnkleHeightMS; // +0x68
+    float m_minAnkleHeightMS; // +0x6c
+    float m_maxKneeAngleDegrees; // +0x70
+    float m_minKneeAngleDegrees; // +0x74
+    float m_verticalError; // +0x78
     unsigned short m_hipIndex; // +0x7c
     unsigned short m_kneeIndex; // +0x7e
     unsigned short m_ankleIndex; // +0x80
@@ -1230,13 +1230,13 @@ struct Object2
     int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
     void* m_ungroundedEvent_m_payload; // +0x58
-    int m_footPlantedAnkleHeightMS; // +0x60
-    int m_footRaisedAnkleHeightMS; // +0x64
-    int m_maxAnkleHeightMS; // +0x68
-    int m_minAnkleHeightMS; // +0x6c
-    int m_maxKneeAngleDegrees; // +0x70
-    int m_minKneeAngleDegrees; // +0x74
-    int m_verticalError; // +0x78
+    float m_footPlantedAnkleHeightMS; // +0x60
+    float m_footRaisedAnkleHeightMS; // +0x64
+    float m_maxAnkleHeightMS; // +0x68
+    float m_minAnkleHeightMS; // +0x6c
+    float m_maxKneeAngleDegrees; // +0x70
+    float m_minKneeAngleDegrees; // +0x74
+    float m_verticalError; // +0x78
     unsigned short m_hipIndex; // +0x7c
     unsigned short m_kneeIndex; // +0x7e
     unsigned short m_ankleIndex; // +0x80

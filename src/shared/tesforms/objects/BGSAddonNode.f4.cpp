@@ -127,7 +127,7 @@ struct Form {
     virtual void* __fastcall Call220() { return 0; }
     uint8_t pad08[96];
     Model modl;
-    float iIndex;
+    uint32_t iIndex;
     uint32_t padAC;
     uint64_t pSound;
     uint64_t pLight;

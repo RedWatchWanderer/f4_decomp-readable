@@ -4210,7 +4210,7 @@ struct BSGeometry
     uintptr_t unknown90;
     uintptr_t unknown98;
     Position m_kWorld_m_Translate;
-    uint32_t m_kWorld_m_fScale;
+    float m_kWorld_m_fScale;
     uintptr_t unknownb0;
     uintptr_t unknownb8;
     uintptr_t unknownc0;

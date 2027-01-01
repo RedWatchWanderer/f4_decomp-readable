@@ -149,9 +149,9 @@ struct UtilsClipData
 {
     uint64_t pClipData;
     uint64_t pAnimData;
-    uint32_t fPlaybackSpeed;
-    uint32_t fMotionWeight;
-    uint32_t fCurrentTime;
+    float fPlaybackSpeed;
+    float fMotionWeight;
+    float fCurrentTime;
 };
 
 extern "C" UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor(UtilsClipData* dest, const UtilsClipData* arCopy)
@@ -171,9 +171,9 @@ struct DataBlock
 {
     uint64_t pClipData;
     uint64_t pAnimData;
-    uint32_t fPlaybackSpeed;
-    uint32_t fMotionWeight;
-    uint32_t fCurrentTime;
+    float fPlaybackSpeed;
+    float fMotionWeight;
+    float fCurrentTime;
 };
 
 extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_operator_assign(DataBlock* dest, const DataBlock* arCopy)

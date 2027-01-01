@@ -5909,18 +5909,18 @@ struct OptWarpToMessage;
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int Angle_x;
-	unsigned int Angle_y;
-	unsigned int Angle_z;
+	float Angle_x;
+	float Angle_y;
+	float Angle_z;
 	unsigned int uiMessageCount;
 };
 
 struct OptWarpToMessage
 {
 	char pad00[0x30];
-	unsigned int Angle_x;
-	unsigned int Angle_y;
-	unsigned int Angle_z;
+	float Angle_x;
+	float Angle_y;
+	float Angle_z;
 	unsigned int uiMessageCount;
 };
 

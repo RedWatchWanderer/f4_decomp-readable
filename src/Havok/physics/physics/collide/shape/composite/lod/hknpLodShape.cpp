@@ -341,7 +341,7 @@ public:
     struct LevelOfDetailInfo
     {
         float m_maxDistance;                // 00
-        int m_maxShrink;                   // 04
+        float m_maxShrink;                   // 04
     };
 
     virtual int calcSize() const;                                                               // 20

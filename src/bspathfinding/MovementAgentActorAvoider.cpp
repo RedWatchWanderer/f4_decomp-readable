@@ -757,15 +757,15 @@ void MovementAgentActorAvoider::MovementAgentActorAvoider_LoadGame(BSPathingStre
 namespace ns_FindAvoidInfoByNumericID {
 struct AvoidActorInfo
 {
-    unsigned int CurrentLocation_x;
-    unsigned int CurrentLocation_y;
-    unsigned int CurrentLocation_z;
-    unsigned int AvoidNodeLocation_x;
-    unsigned int AvoidNodeLocation_y;
-    unsigned int AvoidNodeLocation_z;
-    unsigned int MovementDirection_x;
-    unsigned int MovementDirection_y;
-    unsigned int MovementDirection_z;
+    float CurrentLocation_x;
+    float CurrentLocation_y;
+    float CurrentLocation_z;
+    float AvoidNodeLocation_x;
+    float AvoidNodeLocation_y;
+    float AvoidNodeLocation_z;
+    float MovementDirection_x;
+    float MovementDirection_y;
+    float MovementDirection_z;
     unsigned int Priority_iPriority;
     unsigned int Priority_iTieBreaker;
     unsigned int iActorID;
@@ -1674,9 +1674,9 @@ struct AvoidActorInfo
     char pad18[0xc];
     unsigned int Priority_iPriority;   // +0x24
     void* pActor;            // +0x28
-    unsigned int fActorRadius;    // +0x30
+    float fActorRadius;    // +0x30
     float fTimeSinceLastCheck;         // +0x34
-    unsigned int fMovementSpeed;    // +0x38
+    float fMovementSpeed;    // +0x38
     bool bTriggerRepath;             // +0x3c
     AvoidActorInfo() : CurrentLocation(NiPoint3_ZERO), AvoidNodeLocation(NiPoint3_ZERO), Priority_iPriority(0xFFFFFFFF), pActor(0), fActorRadius(0), fTimeSinceLastCheck(3.402823466e+38f), fMovementSpeed(0), bTriggerRepath(false) {}
 };

@@ -12,9 +12,9 @@ struct Arg1;
 struct NiBlendPoint3Interpolator
 {
 	char pad00[0x48];
-	unsigned int m_kPoint3Value_x;
-	unsigned int m_kPoint3Value_y;
-	unsigned int m_kPoint3Value_z;
+	float m_kPoint3Value_x;
+	float m_kPoint3Value_y;
+	float m_kPoint3Value_z;
 	unsigned char m_bValidValue;
     void CopyMembers(Arg1* apArg1);
 };
@@ -22,9 +22,9 @@ struct NiBlendPoint3Interpolator
 struct Arg1
 {
 	char pad00[0x48];
-	unsigned int m_kPoint3Value_x;
-	unsigned int m_kPoint3Value_y;
-	unsigned int m_kPoint3Value_z;
+	float m_kPoint3Value_x;
+	float m_kPoint3Value_y;
+	float m_kPoint3Value_z;
 	unsigned char m_bValidValue;
 };
 

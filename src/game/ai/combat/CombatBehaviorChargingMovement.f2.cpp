@@ -1952,7 +1952,7 @@ struct CombatNavmeshSearchNode { // src: PDB 1.10.155
 
 struct AStarNode { // AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> // src: PDB 1.10.155
 	float fCost;                        // 0x00
-	uint32_t fHeuristic;
+	float fHeuristic;
 	CombatNavmeshSearchNode NodeData;   // 0x08
 	BSFastNavmeshEdgeHandle ParentLink; // 0x30
 	char pad044[0x08];
@@ -3892,7 +3892,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };
@@ -4234,7 +4234,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };
@@ -4574,7 +4574,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };
@@ -4910,7 +4910,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };

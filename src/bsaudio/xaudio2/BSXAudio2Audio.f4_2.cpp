@@ -18,7 +18,7 @@ struct MonitorAPO {
   } *methods;
   char state[40];
   __int64 accumulated;
-  unsigned fPeakDecayScalar;
+  float fPeakDecayScalar;
   float fPeakDecayHalflife;
 };
 struct Voice {

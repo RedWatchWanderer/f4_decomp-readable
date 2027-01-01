@@ -19494,7 +19494,7 @@ public:
     bool IsImmobile() const { return (Data_iFlags >> 9) & 1; }
 
 private:
-    uint32_t Data_fAccelerate;
+    float Data_fAccelerate;
     uint64_t unidentified1A8;
     uint64_t unidentified1B0;
     uint64_t unidentified1B8;

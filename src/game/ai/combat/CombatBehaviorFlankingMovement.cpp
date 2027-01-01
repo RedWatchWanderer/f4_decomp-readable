@@ -7971,7 +7971,7 @@ struct CombatPathingSearchPolicyTunnel
     void* __restrict NodeMap_pTerminator;
     char pad48[0x8];
     void* NodeMap_pTable;
-    int32_t fTunnelCost;
+    float fTunnelCost;
     uint8_t bTunneled;
     uint8_t pad5d[0x3];
 };
@@ -11680,9 +11680,9 @@ struct CombatPathRequestGeneric
 {
     CombatPathingRequest* spRequest;
     void* GoalData_pSearch;
-    unsigned int GoalData_StartLocation_x;
-    unsigned int GoalData_StartLocation_y;
-    unsigned int GoalData_StartLocation_z;
+    float GoalData_StartLocation_x;
+    float GoalData_StartLocation_y;
+    float GoalData_StartLocation_z;
     float GoalData_GoalLocation_x;
     float GoalData_GoalLocation_y;
     float GoalData_GoalLocation_z;
@@ -11695,7 +11695,7 @@ struct CombatPathDestinationLocation
 {
     float x, y, z;
     void* Destination_pSpace;
-    unsigned int fRadius;
+    float fRadius;
 };
 extern void CombatPath_ctor(void* path, void* context, void* allocator);
 extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant[];
@@ -14242,9 +14242,9 @@ struct CombatPathingGoalPolicyDistract {
     uint16_t Goal_usTriangle;
     uint16_t field_12;
     uint32_t field_14;
-    uint32_t Goal_Location_x;
-    uint32_t Goal_Location_y;
-    uint32_t Goal_Location_z;
+    float Goal_Location_x;
+    float Goal_Location_y;
+    float Goal_Location_z;
     uint32_t field_24;
     NiRefObject* spSearchData;
 };

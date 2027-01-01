@@ -233,7 +233,7 @@ struct SlowTimeEffectView {
     void* pHitEffects;
     void* pDisplacementSpell;
     float fElapsedSeconds;     // 78
-    uint32_t fDuration;
+    float fDuration;
     void* unk80;
     uint32_t eConditionStatus;           // 88
     uint8_t unk8C[0xb8 - 0x8c];

@@ -1034,7 +1034,7 @@ public:
         uint64_t pOnCrippleImpactDataSet;   // 0x78
         uint64_t pActorValue;   // 0x80
         uint64_t pArtObject;   // 0x88
-        uint32_t fExplosionSpecialDebrisScale;   // 0x90
+        float fExplosionSpecialDebrisScale;   // 0x90
         unsigned char cFlags;   // 0x94
         unsigned char cType;   // 0x95
         unsigned char cHealthPercent;   // 0x96
@@ -1160,7 +1160,7 @@ public:
     {
     public:
         NiPoint3 kLocation;   // 0x0
-        uint32_t kNormal_x;   // 0xc
+        float kNormal_x;   // 0xc
         uint64_t unk10;   // 0x10
         uint64_t hImpactDecalQuery;   // 0x18
         uint64_t unk20;   // 0x20

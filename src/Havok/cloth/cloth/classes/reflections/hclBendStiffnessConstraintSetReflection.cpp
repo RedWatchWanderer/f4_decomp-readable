@@ -214,7 +214,7 @@ struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual voi
 }   // namespace ns_hclBendStiffnessConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df4fe0  Havok/common/base/container/array/hkarray.inl:169
-struct Element { const char* name; int m_weightC; const char* valueClass; int flags; };
+struct Element { const char* name; float m_weightC; const char* valueClass; int flags; };
 
 struct Allocator
 {

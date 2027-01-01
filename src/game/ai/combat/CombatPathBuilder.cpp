@@ -6889,9 +6889,9 @@ struct RefCounted {
 struct BSPathingNode {
     uint8_t unk00[0x30];
     RefCounted* spActionAtNode;
-    uint32_t Tangent_x;
-    uint32_t Tangent_y;
-    uint32_t Tangent_z;
+    float Tangent_x;
+    float Tangent_y;
+    float Tangent_z;
 };
 
 extern "C" BSPathingNode* BSPathingNode_operator_assign(BSPathingNode* self, BSPathingNode* other)

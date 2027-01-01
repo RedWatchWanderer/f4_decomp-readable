@@ -15930,7 +15930,7 @@ const char *hksi_lua_pushfstring(lua_State *, const char *, ...);
 namespace hks {
 class InternString {
   public:
-    void *m_flags;
+    uint64_t  m_flags;
     size_t m_lengthbits;
     unsigned m_hash;
     char m_data[30];

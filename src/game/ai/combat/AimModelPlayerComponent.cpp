@@ -1216,7 +1216,7 @@ struct ActorTarget
 
     Actor* spActor;   // 0x00
     void* hCollisionQuery;               // 0x08
-    uint32_t fAimDeviation;             // 0x10
+    float fAimDeviation;             // 0x10
     uint8_t bOcclusionChecked;              // 0x14
     uint8_t bOccluded;              // 0x15
 };

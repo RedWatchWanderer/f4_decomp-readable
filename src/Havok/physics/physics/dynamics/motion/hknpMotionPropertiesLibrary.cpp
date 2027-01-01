@@ -922,7 +922,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1416e7fe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpMotionProperties {
-struct Element { __m128 normal, velocity; float m_pod_m_solverStabilizationSpeedThreshold, m_pod_m_solverStabilizationSpeedReduction, m_pod_m_maxDistSqrd, m_pod_m_maxRotSqrd; int m_pod_m_invBlockSize; };
+struct Element { __m128 normal, velocity; float m_pod_m_solverStabilizationSpeedThreshold, m_pod_m_solverStabilizationSpeedReduction, m_pod_m_maxDistSqrd, m_pod_m_maxRotSqrd; float m_pod_m_invBlockSize; };
 
 struct hkMemoryAllocator
 {

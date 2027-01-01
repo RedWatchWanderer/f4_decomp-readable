@@ -5657,11 +5657,11 @@ struct Http {
 };
 
 struct bnet_Callback : CallbackBase {
-	void *m_operationId;
+	uint64_t  m_operationId;
 	unsigned char m_dataSet;
 	char pad_11[7];
 	OwnedPtr m_data;
-	void *m_error;
+	uint64_t  m_error;
 	Http http;
 
 	bnet_Callback(const bnet_Callback &other);
@@ -5723,11 +5723,11 @@ struct Http {
 };
 
 struct bnet_Callback : CallbackBase {
-	void *m_operationId;
+	uint64_t  m_operationId;
 	unsigned char m_dataSet;
 	char pad_11[7];
 	OwnedPtr m_data;
-	void *m_error;
+	uint64_t  m_error;
 	Http http;
 
 	bnet_Callback(const bnet_Callback &other);
@@ -11518,7 +11518,7 @@ namespace ns_bnet_Callback_GetError_LegalDocument {
 struct CallbackView
 {
     void *field00;
-    void *m_operationId;
+    uint64_t  m_operationId;
     void *field10;
     void *m_data_m_ptr;
     void *m_data_m_deleter;

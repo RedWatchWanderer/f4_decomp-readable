@@ -310,7 +310,7 @@ struct FloatPair
 {
     float x;
     float y;
-    int   dist;
+    float   dist;
 };
 
 // Scaleform_Render_StrokeVertex_ctor: store two supplied floats and clear the trailing int,
@@ -414,9 +414,9 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Re
 // @f4 0x142385e00  Scaleform/render/render_containers.h:225
 struct Entry12
 {
-	int x;
-	int y;
-	int dist;
+	float x;
+	float y;
+	float dist;
 };
 
 Entry12* Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2(layout::Render_ArrayPaged_StrokeVertex* apThis, unsigned __int64 auiIndex)
@@ -2565,7 +2565,7 @@ public:
     struct VertexType {
         float x;
         float y;
-        unsigned Dist;
+        float Dist;
         unsigned flags;
     };
 

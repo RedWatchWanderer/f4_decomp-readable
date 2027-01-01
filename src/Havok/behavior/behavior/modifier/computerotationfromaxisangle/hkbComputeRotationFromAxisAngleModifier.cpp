@@ -23,7 +23,7 @@ struct hkbComputeRotationFromAxisAngleModifier
     uint8_t pad51[0xf];
     __m128 m_rotationOut;
     __m128 m_axis;
-    int m_angleDegrees;
+    float m_angleDegrees;
 };
 
 extern __m128 xmm_0000000000000000000000003f800000;
@@ -61,7 +61,7 @@ struct hkbComputeRotationFromAxisAngleModifier
     uint8_t unk51[0x60 - 0x51];
     __m128 m_rotationOut;
     __m128 m_axis;
-    uint32_t m_angleDegrees;
+    float m_angleDegrees;
 };
 
 hkbComputeRotationFromAxisAngleModifier* hkbComputeRotationFromAxisAngleModifier_ctor_2(hkbComputeRotationFromAxisAngleModifier* self, const hkbComputeRotationFromAxisAngleModifier& mod)

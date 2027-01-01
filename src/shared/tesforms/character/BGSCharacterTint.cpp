@@ -2374,7 +2374,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the chunk.
 struct BGSCharacterTint_Template_Palette_ColorValue {
     uint64_t pColor;
-    uint32_t fValue;
+    float fValue;
     uint32_t eBlendOp;
     uint64_t unk10;
 };

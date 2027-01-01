@@ -3,7 +3,7 @@
 struct LocalPair
 {
     LocalPair(const LocalPair& o) throw() : First(o.First), Second(o.Second) {}
-    uint32_t First;             // 0x00
+    float First;             // 0x00
     uint8_t Second;               // 0x04
 };
 

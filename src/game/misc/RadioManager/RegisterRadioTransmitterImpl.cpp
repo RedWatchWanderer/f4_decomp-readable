@@ -628,7 +628,7 @@ struct ReceiverData {
     float fTunedFreq;
     float fCurrFreq;
     uint64_t unk50;
-    uint32_t fFreqStatic;
+    float fFreqStatic;
     bool bEnabled;
 };
 

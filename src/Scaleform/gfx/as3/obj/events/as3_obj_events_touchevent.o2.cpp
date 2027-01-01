@@ -15076,7 +15076,7 @@ public:
     unsigned long long Target;   // 0x50
     unsigned long long unk58;   // 0x58
     unsigned long long unk60;   // 0x60
-    unsigned long long LocalX;   // 0x68
+    double LocalX;   // 0x68
     double LocalY;              // 0x70
     double StageX;               // 0x78
     double StageY;               // 0x80
@@ -16362,9 +16362,9 @@ struct TouchEvent {
     uint64_t unk58;
     uint64_t unk60;
     uint64_t RelatedObj;
-    uint64_t LocalX;
-    uint64_t LocalY;
-    uint64_t SizeX;
+    double LocalX;
+    double LocalY;
+    double SizeX;
     double SizeY;
     void sizeYGet(double* out);
 };
@@ -16590,10 +16590,10 @@ struct PressAndTapGestureEvent {
     uint64_t Target;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t LocalX;
-    uint64_t LocalY;
-    uint64_t StageX;
-    uint64_t StageY;
+    double LocalX;
+    double LocalY;
+    double StageX;
+    double StageY;
     uint64_t unk88;
     double TapLocalX;
     void tapLocalXGet(double* out);

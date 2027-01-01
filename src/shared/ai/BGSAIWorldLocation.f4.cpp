@@ -250,7 +250,7 @@ public:
   const char *pData;
 };
 struct CachedRecordInfo {
-  void *UserArgs_VertexDesc;
+  uint64_t  UserArgs_VertexDesc;
   uint32_t UserArgs_Offset;
   uint32_t UserArgs_VertexCount;
   uint32_t UserArgs_IndexCount;

@@ -334,14 +334,14 @@ namespace Scaleform
                 void* unk010;
                 void* unk018;
                 void* unk020;
-                void* FirstOwnSlotNum;
+                unsigned __int64FirstOwnSlotNum;
                 void* Parent;
                 void* VArray_Data_Data;
-                void* VArray_Data_Size;
+                unsigned __int64VArray_Data_Size;
                 void* VArray_Data_Policy;
                 void* Set;
                 void* FirstOwnSlotInd;
-                void* FixedValueSlotNumber;
+                unsigned __int64FixedValueSlotNumber;
                 void* unk068;
                 UInt8 Flags;
                 UInt32 unk074;

@@ -2127,8 +2127,8 @@ struct HUDDirectionalHitIndicatorData {
     }
 
     uint64_t TimeHitOccurred;
-    uint32_t AngleToPlayer;
-    uint32_t CalculatedAlpha;
+    float AngleToPlayer;
+    float CalculatedAlpha;
     uint32_t hWhoHitMe;
     uint8_t IsNew;
 };

@@ -115,8 +115,8 @@ struct Obj {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t Center_z;
-    uint32_t Radius;
+    float Center_z;
+    float Radius;
 };
 
 extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, NiStream* arg)
@@ -269,16 +269,16 @@ struct TargetStruct
     uint32_t unk0c;
     uint32_t kCullResult;
     uint32_t unk14;
-    uint32_t Center_x;
-    uint32_t Center_y;
-    uint32_t Center_z;
+    float Center_x;
+    float Center_y;
+    float Center_z;
 };
 
 struct SourceStruct
 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 extern "C" void BSMultiBoundSphere_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
@@ -291,16 +291,16 @@ extern "C" void BSMultiBoundSphere_SetCenter(TargetStruct* dest, SourceStruct* a
 // @f4 0x141cc78e0  bsmain/BSMultiBoundSphere.cpp:348
 struct Src {
     uint8_t unk00[0x18];
-    uint32_t Center_x;
-    uint32_t Center_y;
-    uint32_t Center_z;
+    float Center_x;
+    float Center_y;
+    float Center_z;
     float Radius;
 };
 
 struct Dest {
-    uint32_t m_kCenter_x;
-    uint32_t m_kCenter_y;
-    uint32_t m_kCenter_z;
+    float m_kCenter_x;
+    float m_kCenter_y;
+    float m_kCenter_z;
     float unk0c;
 };
 

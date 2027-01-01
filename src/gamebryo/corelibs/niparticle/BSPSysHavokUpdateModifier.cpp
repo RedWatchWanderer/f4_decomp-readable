@@ -1255,7 +1255,7 @@ void* NiPSysData::GetRotationSpeeds()
 
 // @f4 0x141c610b0  gamebryo/corelibs/niparticle/NiParticleInfo.h:58
 struct NiParticleInfo {
-    void* f000; int m_kVelocity_z;
+    void* f000; float m_kVelocity_z;
     float m_fAge;
     float QAge();
 };
@@ -1302,7 +1302,7 @@ void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* ap
 // @f4 0x141c610f0  gamebryo/corelibs/niparticle/NiParticleInfo.h:74
 namespace ns_NiParticleInfo_SetLastUpdate {
 struct NiParticleInfo {
-    void* f000; void* f008; int m_fLifeSpan;
+    void* f000; void* f008; float m_fLifeSpan;
     float m_fLastUpdate;
     void SetLastUpdate(float value);
 };

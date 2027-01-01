@@ -7153,7 +7153,7 @@ struct BSPlatform_BSUserContent {
   unsigned iBranchId;
   unsigned iVersion;
   unsigned __int64 uiFileSize;
-  unsigned fRating;
+  float fRating;
   unsigned iRatingCount;
   unsigned iViewCount;
   unsigned iLikeCount;

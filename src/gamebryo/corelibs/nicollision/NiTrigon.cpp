@@ -24,9 +24,9 @@ struct TrianglePoint
 
 struct Triangle
 {
-    int m_kOrigin_x;
-    int m_kOrigin_y;
-    int m_kOrigin_z;
+    float m_kOrigin_x;
+    float m_kOrigin_y;
+    float m_kOrigin_z;
     TrianglePoint m_kEdge0;
     TrianglePoint m_kEdge1;
 

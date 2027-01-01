@@ -1610,7 +1610,7 @@ float CombatInventoryItemRanged_GetMinRange(const CombatInventoryItemRanged* sel
 // @f4 0x14104e7c0  game/ai/combat/CombatInventoryItem.cpp:88
 namespace ns_CombatInventoryItemRanged_GetMaxRange {
 struct CombatInventoryItemRanged {
-    void* f000; void* f008; void* Item_pObject; void* Item_spInstanceData; void* f020; void* Slot_pEquipSlot; void* f030; void* pSecondaryItem; int Range_fMinRange;
+    void* f000; void* f008; void* Item_pObject; void* Item_spInstanceData; void* f020; void* Slot_pEquipSlot; void* f030; void* pSecondaryItem; float Range_fMinRange;
     float Range_fMaxRange;
 };
 
@@ -1652,7 +1652,7 @@ struct FloatHolder
     uint64_t Slot_pEquipSlot;
     uint64_t unk30;
     uint64_t pSecondaryItem;
-    uint32_t Range_fMinRange;
+    float Range_fMinRange;
     float Range_fMaxRange;
 };
 
@@ -3433,7 +3433,7 @@ bool CombatInventoryItemMagic_CheckShouldEquip(const CombatInventoryItemMagic*)
 // @f4 0x1410501c0  game/ai/combat/CombatInventoryItem.cpp:121
 namespace ns_CombatInventoryItemMagic_GetMinRange {
 struct CombatInventoryItemMagic {
-    void* f000; void* f008; void* Item_pObject; void* Item_spInstanceData; void* f020; void* Slot_pEquipSlot; void* f030; void* pEffect; void* f040; int fCost;
+    void* f000; void* f008; void* Item_pObject; void* Item_spInstanceData; void* f020; void* Slot_pEquipSlot; void* f030; void* pEffect; void* f040; float fCost;
     float Range_fMinRange;
 };
 

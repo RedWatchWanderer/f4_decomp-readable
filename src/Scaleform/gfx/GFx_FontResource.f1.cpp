@@ -538,7 +538,7 @@ public:
 
     uint64_t m_refCountAndPad08;
     uint64_t m_unk10;
-    uint32_t Leading;
+    float Leading;
     uint32_t Flags;
 
     bool IsItalic() const { return (Flags & 1) != 0; }

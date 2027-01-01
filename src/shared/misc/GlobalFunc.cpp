@@ -3888,7 +3888,7 @@ struct BSShaderProperty
     uint64_t m_kName;
     uint64_t m_spControllers;
     uint64_t pExtra;
-    uint32_t fAlpha;
+    float fAlpha;
     int iLastRenderPassState;
     uint64_t ulFlags;
     uint64_t kRenderPassList;

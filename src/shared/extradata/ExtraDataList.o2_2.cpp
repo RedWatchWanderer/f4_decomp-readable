@@ -4274,7 +4274,7 @@ struct FollowerInfo
     FollowerInfo(const FollowerInfo& other) : hActor(other.hActor), fIntendedFollowDistance(other.fIntendedFollowDistance) {}
 
     uint32_t hActor;
-    uint32_t fIntendedFollowDistance;
+    float fIntendedFollowDistance;
 };
 
 struct Array : public BSTArrayHeapAllocator

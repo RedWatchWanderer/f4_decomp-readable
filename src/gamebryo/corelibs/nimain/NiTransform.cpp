@@ -197,7 +197,7 @@ struct Target {
     uint8_t unk00[0x30];
     uint32_t unk30;
     uint8_t unk34[8];
-    uint32_t m_fScale;
+    float m_fScale;
 };
 
 extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)

@@ -422,7 +422,7 @@ const NiRTTI* NiPSysEmitterDeclinationCtlr::GetRTTI() const
 
 // @f4 0x141c70630  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:41
 struct Self {
-    void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* f030; int m_fSpeedVar;
+    void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* f030; float m_fSpeedVar;
     float m_fDeclination;
 };
 

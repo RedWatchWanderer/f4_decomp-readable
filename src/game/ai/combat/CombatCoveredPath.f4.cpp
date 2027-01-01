@@ -1004,7 +1004,7 @@ struct __declspec(align(8)) NiPoint3 {
 struct __declspec(align(8)) NodeInfo {
     NodeInfo(const NodeInfo& arSource)
         : fDistance(arSource.fDistance), usUserData(arSource.usUserData), ucGoalIndex(arSource.ucGoalIndex), Flags(arSource.Flags) {}
-    uint32_t fDistance;
+    float fDistance;
     uint16_t usUserData;
     uint8_t ucGoalIndex;
     uint8_t Flags;

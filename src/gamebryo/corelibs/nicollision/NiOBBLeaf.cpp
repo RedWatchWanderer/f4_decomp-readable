@@ -18,9 +18,9 @@
 namespace ns_NiOBBLeaf_TestCollision {
 struct Bounds
 {
-    int m_center_x;
-    int m_center_y;
-    int m_center_z;
+    float m_center_x;
+    float m_center_y;
+    float m_center_z;
     int unk0c;
     int unk10;
     int unk14;
@@ -33,9 +33,9 @@ struct Bounds
     int unk30;
     int unk34;
     int unk38;
-    int m_wCenter_x;
-    int m_wCenter_y;
-    int m_wCenter_z;
+    float m_wCenter_x;
+    float m_wCenter_y;
+    float m_wCenter_z;
     int unk48;
     int unk4c;
     int unk50;

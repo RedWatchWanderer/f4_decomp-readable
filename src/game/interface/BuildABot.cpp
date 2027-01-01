@@ -223,7 +223,7 @@ struct InputHandler
 	void** pVtable10;
 	unsigned char InputEventHandlingEnabled;
 	char pad19[0x7];
-	unsigned int fTimeDelta;
+	float fTimeDelta;
 	unsigned char bMouseRotation;
 };
 extern void* BuildABot_InputHandler_vftable_BSInputEventReceiver[];

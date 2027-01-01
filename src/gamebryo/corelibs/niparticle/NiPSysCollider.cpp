@@ -278,7 +278,7 @@ struct ColContext {
 // NiPSysCollider stand-in, only the fields this routine touches.
 struct Collider {
     char pad00[0x10];
-    int m_fBounce;
+    float m_fBounce;
     unsigned char m_bSpawnOnCollide;
     unsigned char m_bDieOnCollide;
     char pad16[2];

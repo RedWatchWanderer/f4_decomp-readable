@@ -301,7 +301,7 @@ public:
         const char* pch;
         void* pObj;
     } mValue;                             // 0x10
-    void* DataAux;                         // 0x18
+    unsigned __int64DataAux;                         // 0x18
 };
 }}
 

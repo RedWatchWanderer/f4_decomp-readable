@@ -316,7 +316,7 @@ struct Element
     uint64_t unk10;
     uint64_t unk18;
     uint64_t m_footIkSolver;
-    uint32_t m_verticalError;
+    float m_verticalError;
     uint8_t m_hitSomething;
     uint8_t m_isPlantedMS;
     uint8_t unk2e;
@@ -1110,7 +1110,7 @@ int32_t* hkArrayBase_hkQuaternionf_reserve(hkArrayBase_hkQuaternionf* self, int3
 namespace ns_hkArrayBase_hkbFootIkDriver_InternalLegData_setSize {
 struct Allocator;
 extern __m128 g_vectorfConstants_2_m128_f32_0;
-struct Vector{__m128 value;Vector(){value=g_vectorfConstants_2_m128_f32_0;}};struct InternalLegData{Vector m_groundPosition,m_groundNormal;void* m_footIkSolver;unsigned m_verticalError;unsigned short flags,unknown2e;InternalLegData():m_footIkSolver(0),m_verticalError(0),flags(0){}};
+struct Vector{__m128 value;Vector(){value=g_vectorfConstants_2_m128_f32_0;}};struct InternalLegData{Vector m_groundPosition,m_groundNormal;void* m_footIkSolver;float m_verticalError;unsigned short flags,unknown2e;InternalLegData():m_footIkSolver(0),m_verticalError(0),flags(0){}};
 struct hkArrayBase_hkbFootIkDriver_InternalLegData;void hkArrayUtil_reserve(int*,Allocator*,hkArrayBase_hkbFootIkDriver_InternalLegData*,int,int);
 struct hkArrayBase_hkbFootIkDriver_InternalLegData{InternalLegData* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hkbFootIkDriver_InternalLegData_setSize(Allocator&,int);};
 void hkArrayBase_hkbFootIkDriver_InternalLegData::hkArrayBase_hkbFootIkDriver_InternalLegData_setSize(Allocator& alloc,int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int status;hkArrayUtil_reserve(&status,&alloc,this,n<twice?twice:n,48);}int added=n-m_size;InternalLegData* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)InternalLegData;m_size=n;}

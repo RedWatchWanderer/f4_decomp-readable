@@ -3280,7 +3280,7 @@ float AIProcess_GetDeathTime(const layout::AIProcess* record)
 namespace ns_AIProcess_SetDeathTime {
 class MiddleLowProcessData;
 struct AIProcess {
-    MiddleLowProcessData* pMiddleLow; void* pMiddleHigh; void* pHigh; void* f018; void* CurrentPackage_pPackage; void* CurrentPackage_pData; void* f030; void* f038; void* f040; void* f048; void* f050; void* pCachedValues; void* f060; void* ObjectList_m_item; void* ObjectList_m_pkNext; void* GenericLocationsList_m_item; void* GenericLocationsList_m_pkNext; void* pAcquireObject; void* pSavedAcquireObject; int fEssentialDownTimer;
+    MiddleLowProcessData* pMiddleLow; void* pMiddleHigh; void* pHigh; void* f018; void* CurrentPackage_pPackage; void* CurrentPackage_pData; void* f030; void* f038; void* f040; void* f048; void* f050; void* pCachedValues; void* f060; void* ObjectList_m_item; void* ObjectList_m_pkNext; void* GenericLocationsList_m_item; void* GenericLocationsList_m_pkNext; void* pAcquireObject; void* pSavedAcquireObject; float fEssentialDownTimer;
     float fDeathTime;
     void SetDeathTime(float value);
 };

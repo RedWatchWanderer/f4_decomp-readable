@@ -1638,7 +1638,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_Vertex
 struct LookupValue {
     uint32_t iVertexDest;
     uint32_t iVertexDest2;
-    uint32_t fDistance;
+    float fDistance;
 };
 
 // One 0x18-byte entry of the table's bucket chains: the key, the value it maps

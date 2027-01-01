@@ -957,7 +957,7 @@ struct RefPointer
 // Snapshot of a source's state.
 struct SourceState
 {
-    uint32_t fPreferredCostMultiplier;
+    float fPreferredCostMultiplier;
     uint32_t pad04;
     RefPointer spActorLockData;  // 0x08
     bool ucTraversalFlags;       // 0x10
@@ -968,7 +968,7 @@ struct SourceState
 struct StateSource
 {
     uint8_t headerData[0xb0];
-    uint32_t SearchParameters_fPreferredCostFactor;          // 0xb0
+    float SearchParameters_fPreferredCostFactor;          // 0xb0
     uint8_t padb4[0x1c];
     RefObject* ActorAttributes_spLockData;    // 0xd0
     uint32_t ActorAttributes_uiData;       // 0xd8
@@ -1615,9 +1615,9 @@ struct SharedRefCount {
 };
 
 struct ValueRecord {
-    uint32_t fRadius;
-    uint32_t fHeight;
-    uint32_t fFloatHeight;
+    float fRadius;
+    float fHeight;
+    float fFloatHeight;
     uint32_t unk0C;
     uint32_t unk10_pad;
     uint32_t unk14;
@@ -1661,10 +1661,10 @@ struct BSPathingAvoidNodeArray {
 
 struct BSPathingRestrictions {
     void* spAvoidNodeArray;
-    uint32_t AreaRestrictions_Center_x;
-    uint32_t AreaRestrictions_Center_y;
-    uint32_t AreaRestrictions_Center_z;
-    uint32_t AreaRestrictions_fRadius;
+    float AreaRestrictions_Center_x;
+    float AreaRestrictions_Center_y;
+    float AreaRestrictions_Center_z;
+    float AreaRestrictions_fRadius;
 };
 
 extern "C" BSPathingRestrictions* BSPathingRestrictions_operator_assign(BSPathingRestrictions* self, BSPathingRestrictions* arRestrictions)

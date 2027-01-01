@@ -1648,11 +1648,11 @@ struct RefState {
     uint32_t unk14;
     uint32_t Params_Mode;
     uint32_t Params_Passes;
-    uint32_t Params_BlurX;
-    uint32_t Params_BlurY;
-    uint32_t Params_Offset_x;
-    uint32_t Params_Offset_y;
-    uint32_t Params_Strength;
+    float Params_BlurX;
+    float Params_BlurY;
+    float Params_Offset_x;
+    float Params_Offset_y;
+    float Params_Strength;
     uint8_t unk34;
     uint8_t unk35;
     uint8_t unk36;

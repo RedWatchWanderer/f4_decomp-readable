@@ -680,7 +680,7 @@ struct hclOperatorExecutionData
     hclClothInstance* m_clothInstance;     // 0x10
     void* m_runtimeBuffer;                   // 0x18
     bool m_onTheFlyNotifications;              // 0x20
-    int32_t m_stateTiming;         // 0x24
+    float m_stateTiming;         // 0x24
 };
 
 struct hclOperatorDispatcher

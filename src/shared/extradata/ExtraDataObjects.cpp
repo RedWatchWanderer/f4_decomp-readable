@@ -217,7 +217,7 @@ struct ExtraAnimGraphManager {
     uint8_t cEtype;      // +0x12
     uint8_t m_pad13[5];
     BSAnimationGraphManager* spAnimGraphMgr;   // +0x18
-    uint32_t fAnimatedRefMapTimer;      // +0x20
+    float fAnimatedRefMapTimer;      // +0x20
     uint8_t bForceUpdateOnce;      // +0x24
     uint8_t m_pad25[3];
 };
@@ -884,7 +884,7 @@ struct LocalNiPointer {
 struct REFR_LIGHT {
     LocalNiPointer spLight;   // 00
     LocalNiPointer spBSLight;   // 08
-    uint32_t fWantDimmer;             // 10
+    float fWantDimmer;             // 10
 };
 
 // src: RTTI - ExtraLight (BSExtraData type 0x29).
@@ -1550,13 +1550,13 @@ class BGSLocation;
 
 struct TESObjectREFR {
     char _pad[0xc0];
-    uint32_t data_Angle_x;
-    uint32_t data_Angle_y;
-    uint32_t data_Angle_z;
+    float data_Angle_x;
+    float data_Angle_y;
+    float data_Angle_z;
     char _pad2[4];
-    uint32_t data_Location_x;
-    uint32_t data_Location_y;
-    uint32_t data_Location_z;
+    float data_Location_x;
+    float data_Location_y;
+    float data_Location_z;
     BGSLocation* GetCurrentLocation() const;
 };
 
@@ -1573,12 +1573,12 @@ struct ExtraStartingPositionBase {
 
 class ExtraStartingPosition : public ExtraStartingPositionBase {
 public:
-    uint32_t startPosition_pos_x;
-    uint32_t startPosition_pos_y;
-    uint32_t startPosition_pos_z;
-    uint32_t startPosition_rot_x;
-    uint32_t startPosition_rot_y;
-    uint32_t startPosition_rot_z;
+    float startPosition_pos_x;
+    float startPosition_pos_y;
+    float startPosition_pos_z;
+    float startPosition_rot_x;
+    float startPosition_rot_y;
+    float startPosition_rot_z;
     BGSLocation* pLocation;
     ExtraStartingPosition(TESObjectREFR* refr);
     virtual ~ExtraStartingPosition() {}
@@ -9611,7 +9611,7 @@ public:
     uint64_t pNonDormantLocation;
     uint64_t pQuestCompleteXPGlobal;
     uint64_t cSWFFile;
-    uint32_t data_fQuestDelayTime;
+    float data_fQuestDelayTime;
     uint16_t usFlags;
 
     bool IsStartGameEnabled() const { return (usFlags & 0x10) != 0; }
@@ -11924,7 +11924,7 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint32_t fCurrentParameter;
+    float fCurrentParameter;
 };
 
 ExtraRefrPath* ExtraRefrPath_ctor(ExtraRefrPath* self)
@@ -13609,11 +13609,11 @@ class ParamData_Untilv24 {
 public:
     ParamData_Untilv24();
 
-    uint32_t fSlack;
+    float fSlack;
     float fThickness;
     NiPoint3 HalfExtents;
-    uint32_t fFlexibility;
-    uint32_t fWindSensibility;
+    float fFlexibility;
+    float fWindSensibility;
     bool bEndDetached;
 };
 

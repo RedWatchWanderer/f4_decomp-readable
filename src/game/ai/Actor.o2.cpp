@@ -11718,7 +11718,7 @@ struct StateSource
 struct bhkCharacterController
 {
     uint64_t unk00[102];
-    uint32_t fGravity;
+    float fGravity;
     float    fPitchAngle;              // +0x334
 };
 

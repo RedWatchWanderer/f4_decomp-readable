@@ -216,7 +216,7 @@ struct Scaleform_GFx_Value {
         double number;
         void* object;
     } mValue;
-    void* DataAux;
+    unsigned __int64DataAux;
 
     bool IsDisplayObject() const { return (Type & TypeMask) == DisplayObject; }
     bool IsManaged() const { return (Type & ManagedBit) != 0; }

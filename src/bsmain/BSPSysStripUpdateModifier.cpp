@@ -122,7 +122,7 @@ struct File {
 // A record with a 4-byte field at +0x30.  src: reasoned name
 struct Record {
     char unknown000[0x30];
-    uint32_t fUpdateDeltaTime;
+    float fUpdateDeltaTime;
 
     void BSPSysStripUpdateModifier_SaveBinary(File* kStream);
 };

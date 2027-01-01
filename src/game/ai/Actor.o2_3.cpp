@@ -4674,7 +4674,7 @@ struct DISMEMBERMENT_CREATION_DATA
     void* spMeatCollarTexSet;                       // +0x60
     BGSObjectInstanceInit DismemberObject;        // +0x68
     void* pDismemberLocation;                       // +0x78
-    unsigned int fCutOffset;               // +0x80
+    float fCutOffset;               // +0x80
     float fCutRadius;                       // +0x84
     float fTessellationFactor;                       // +0x88
     int eLimb;                         // +0x8c
@@ -14008,8 +14008,8 @@ struct UnknownRecord
     int unk04;
     int unk08;
     int unk0c;
-    int fRating;
-    int fArmorPerks;
+    float fRating;
+    float fArmorPerks;
     int unk18;
     int unk1c;
     int unk20;

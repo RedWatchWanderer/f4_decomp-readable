@@ -2145,7 +2145,7 @@ struct UnknownRecord
     int unk44;
     int unk48;
     int unk4c;
-    int Data_fEffectDuration;
+    float Data_fEffectDuration;
     int Data_eOrient;
 };
 int BGSImpactData_GetImpactOrientation(const UnknownRecord* record)

@@ -2383,7 +2383,7 @@ struct Location
     float y;
     float z;
     void* Destination_pSpace;
-    uint32_t fRadius;
+    float fRadius;
 };
 
 
@@ -7507,7 +7507,7 @@ public:
     LocalBSTArray<void*> GoalLocationArray; // 0x38
     Handle cursor;        // 0x50
     void* TargetPath_spPath;                     // 0x58
-    uint32_t TargetPath_fPosition;                 // 0x60
+    float TargetPath_fPosition;                 // 0x60
 };
 
 CombatPathingGoalPolicyFollow::CombatPathingGoalPolicyFollow()

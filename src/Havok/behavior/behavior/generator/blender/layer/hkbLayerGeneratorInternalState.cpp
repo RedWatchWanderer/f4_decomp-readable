@@ -243,9 +243,9 @@ public:
 };
 
 struct Item {
-    uint32_t m_weight;
-    uint32_t m_timeElapsed;
-    uint32_t m_onFraction;
+    float m_weight;
+    float m_timeElapsed;
+    float m_onFraction;
     uint32_t unk0c;
 };
 

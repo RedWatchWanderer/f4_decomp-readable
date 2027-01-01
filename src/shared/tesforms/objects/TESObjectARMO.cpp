@@ -308,7 +308,7 @@ struct Object
     Object3* pKeywords; // +0x28
     void* pDamageTypesA; // +0x30
     void* pActorValuesA; // +0x38
-    int fWeight; // +0x40
+    float fWeight; // +0x40
     uint8_t pad44[0x4];
     int uiValue; // +0x48
     int uiHealth; // +0x4c
@@ -328,7 +328,7 @@ struct TESObjectARMO_InstanceData
     uint8_t pad31[0x7];
     unsigned char m38; // +0x38
     uint8_t pad39[0x7];
-    int fWeight; // +0x40
+    float fWeight; // +0x40
     uint8_t pad44[0x4];
     int uiValue; // +0x48
     int uiHealth; // +0x4c
@@ -1063,7 +1063,7 @@ public:
     void* pKeywords;
     void* pDamageTypesA;
     void* pActorValuesA;
-    int fWeight;
+    float fWeight;
     float fColorRemappingIndex;
 
     float TESObjectARMO_InstanceData_GetColorRemappingIndex() const;
@@ -1338,7 +1338,7 @@ public:
         void* pKeywords;
         void* pDamageTypesA;
         void* pActorValuesA;
-        uint32_t fWeight;
+        float fWeight;
         float fColorRemappingIndex;
         uint32_t uiValue;
         uint32_t uiHealth;

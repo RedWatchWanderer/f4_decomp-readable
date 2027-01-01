@@ -644,7 +644,7 @@ struct Object_141c64750 {
     uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint32_t fSpeedToAspectSpeed2;  // 88
+    float fSpeedToAspectSpeed2;  // 88
     uint16_t usFlags;  // 8C
 
     void NiParticlesData_SetInitialRotationFromVelocity(bool abInitialRotationFromVelocity);
@@ -710,7 +710,7 @@ struct Object_141c64780 {
     uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint32_t fSpeedToAspectSpeed2;  // 88
+    float fSpeedToAspectSpeed2;  // 88
     uint16_t usFlags;  // 8C
 
     void NiParticlesData_SetSpeedToAspectEnabled(bool abEnabled);
@@ -745,7 +745,7 @@ struct Object_141c647a0 {
     uint64_t m_pkSubTextureOffsets;  // 68
     uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
-    uint32_t fSpeedToAspectAspect2;  // 80
+    float fSpeedToAspectAspect2;  // 80
     float    fSpeedToAspectSpeed1;  // 84
 
     void NiParticlesData_SetSpeedToAspectSpeed1(float afSpeed1);

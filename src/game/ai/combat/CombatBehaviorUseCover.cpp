@@ -17718,7 +17718,7 @@ struct CombatPathingRequestGeneric {
     uint8_t unk00[0x168];
     void* GoalData_pSearch;
     void* GoalData_spCoverSearch;
-    uint32_t GoalData_fThreatHeading;
+    float GoalData_fThreatHeading;
     uint8_t unk17c[4];
     void* SearchData_pSearch;
     void* SearchData_pRequest;

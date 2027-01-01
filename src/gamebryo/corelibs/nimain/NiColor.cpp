@@ -180,10 +180,10 @@ struct Loader_141ba9bc0 {
 };
 
 struct Values_141ba9bc0 {
-    uint32_t r;
-    uint32_t g;
-    uint32_t b;
-    uint32_t a;
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
 void NiColorA_LoadBinary(Values_141ba9bc0* values, Loader_141ba9bc0* loader)

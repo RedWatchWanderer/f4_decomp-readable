@@ -90,7 +90,7 @@ public:
 
     LocalHkArray<float> m_BoneOffsetA;     // b8
     LocalHkArray<float> m_BoneIndexA;       // c8
-    int32_t m_fCurrentPercentage;                // d8
+    float m_fCurrentPercentage;                // d8
     int32_t m_iCurrentFrame;                   // dc
     State state;                // e0
 };

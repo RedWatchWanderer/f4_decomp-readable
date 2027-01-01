@@ -5126,7 +5126,7 @@ namespace ns_AIProcess_ResetPackageIdleTimer {
 // The part's setting at +0x420.  src: reasoned name
 struct MiddleHighProcessData {
     char unknown000[0x420];
-    uint32_t fPackageIdleTimer;
+    float fPackageIdleTimer;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -17587,7 +17587,7 @@ struct Cls {
     uint32_t eWantState;
     uint8_t unk308[0x20];
     float fFallStartHeight;
-    uint32_t fFallTime;
+    float fFallTime;
 };
 
 extern "C" void SetupKnockOutCharController()

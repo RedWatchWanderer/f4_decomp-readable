@@ -22,11 +22,11 @@ struct Arg1;
 struct NiPSysBombModifier
 {
 	char pad00[0x38];
-	unsigned int m_kBombAxis_x;
-	unsigned int m_kBombAxis_y;
-	unsigned int m_kBombAxis_z;
-	unsigned int m_fDecay;
-	unsigned int m_fDeltaV;
+	float m_kBombAxis_x;
+	float m_kBombAxis_y;
+	float m_kBombAxis_z;
+	float m_fDecay;
+	float m_fDeltaV;
 	unsigned int m_eDecayType;
 	unsigned int m_eSymmType;
     void CopyMembers(Arg1* apArg1);
@@ -35,11 +35,11 @@ struct NiPSysBombModifier
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int m_kBombAxis_x;
-	unsigned int m_kBombAxis_y;
-	unsigned int m_kBombAxis_z;
-	unsigned int m_fDecay;
-	unsigned int m_fDeltaV;
+	float m_kBombAxis_x;
+	float m_kBombAxis_y;
+	float m_kBombAxis_z;
+	float m_fDecay;
+	float m_fDeltaV;
 	unsigned int m_eDecayType;
 	unsigned int m_eSymmType;
 };

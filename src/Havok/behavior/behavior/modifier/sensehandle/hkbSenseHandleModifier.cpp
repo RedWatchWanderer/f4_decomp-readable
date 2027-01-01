@@ -572,8 +572,8 @@ struct Range
     int m_event_m_id; // +0x0
     uint8_t pad4[0x4];
     void* m_event_m_payload; // +0x8
-    int m_minDistance; // +0x10
-    int m_maxDistance; // +0x14
+    float m_minDistance; // +0x10
+    float m_maxDistance; // +0x14
     unsigned char m_ignoreHandle; // +0x18
 };
 
@@ -582,8 +582,8 @@ struct hkbSenseHandleModifier_Range
     int m_event_m_id; // +0x0
     uint8_t pad4[0x4];
     void* m_event_m_payload; // +0x8
-    int m_minDistance; // +0x10
-    int m_maxDistance; // +0x14
+    float m_minDistance; // +0x10
+    float m_maxDistance; // +0x14
     unsigned char m_ignoreHandle; // +0x18
 };
 

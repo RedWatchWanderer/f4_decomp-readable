@@ -1726,10 +1726,10 @@ struct Record
     unsigned int unk60;
     unsigned int unk64;
     unsigned int uiMaterialID;
-    unsigned int MaterialColor_r;
-    unsigned int MaterialColor_g;
-    unsigned int MaterialColor_b;
-    unsigned int fBuoyancy;
+    float MaterialColor_r;
+    float MaterialColor_g;
+    float MaterialColor_b;
+    float fBuoyancy;
     unsigned int uiFlags;
 };
 unsigned int BGSMaterialType_QIsStairs(const Record* record)

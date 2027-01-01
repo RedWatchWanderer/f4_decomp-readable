@@ -2706,7 +2706,7 @@ struct BindingFormat
 
 struct SavedBinding
 {
-    const void* hCasterHandle;
+    uint64_t hCasterHandle;
     uint32_t uiEffectFormID;
     bool bMatchFilter;
 

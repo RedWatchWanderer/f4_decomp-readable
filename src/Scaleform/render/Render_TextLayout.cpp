@@ -43,7 +43,7 @@ struct Builder
     Header Param_TextParam;
     Header Param_ShadowParam;
     uint64_t f30;
-    uint32_t Param_ShadowOffsetY;
+    float Param_ShadowOffsetY;
     uint32_t pad3c;
     uint64_t f40;
     uint64_t f48;

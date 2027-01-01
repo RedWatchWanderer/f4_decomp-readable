@@ -8562,11 +8562,11 @@ struct UnknownRecord
     int unk2c;
     int CachedQuadsLock_uiWriterThread;
     int CachedQuadsLock_uiLock;
-    int ClearColor_r;
-    int ClearColor_g;
-    int ClearColor_b;
-    int ClearColor_a;
-    int OpacityAlpha;
+    float ClearColor_r;
+    float ClearColor_g;
+    float ClearColor_b;
+    float ClearColor_a;
+    float OpacityAlpha;
     unsigned char bEnabled;
     unsigned char _Offscreen3DEnabled;
 };
@@ -8639,7 +8639,7 @@ struct BSTInterpolator {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint32_t fStartTime;
+    float fStartTime;
     uint8_t bFinished;
 };
 

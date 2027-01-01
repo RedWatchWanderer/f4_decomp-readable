@@ -80,7 +80,7 @@ struct MDC {
 
 struct hkbBlenderGenerator : hkbGenerator {
     void* m88;
-    int32_t m_minCyclicBlendParameter;
+    float m_minCyclicBlendParameter;
     float m_maxCyclicBlendParameter;
     int16_t m_indexOfSyncMasterChild;
     uint16_t m_flags;

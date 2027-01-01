@@ -74,7 +74,7 @@ struct BSRandomAlarmModifier {
     uint8_t m_pad38[0x0b];
     uint8_t m_type;      // +0x43
     uint8_t m_pad44[0x30];
-    uint32_t m_secondsRemaining;      // +0x74
+    float m_secondsRemaining;      // +0x74
 };
 
 // Initialises the random alarm modifier.  src: RTTI (BSRandomAlarmModifier)

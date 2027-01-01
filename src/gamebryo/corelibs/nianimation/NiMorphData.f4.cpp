@@ -60,7 +60,7 @@ struct MorphTarget
 {
     void* m_aTargetVerts;
     BSFixedString m_kName;
-    unsigned int m_fLegacyWeight;
+    float m_fLegacyWeight;
     void* m_spLegacyInterpolator;
 
     MorphTarget() throw() : m_aTargetVerts(NULL), m_fLegacyWeight(0), m_spLegacyInterpolator(NULL) {}

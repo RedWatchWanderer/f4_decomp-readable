@@ -666,7 +666,7 @@ private:
     uint64_t rCamera; // 0x18
     uint64_t spCameraRoot_m_pObject; // 0x20
     uint64_t spCurrentState_pPtr; // 0x28
-    uint32_t InitialPosition_z; // 0x30
+    float InitialPosition_z; // 0x30
     float Translation_x;     // 0x34
     float Translation_y;      // 0x38
     float Translation_z;    // 0x3c

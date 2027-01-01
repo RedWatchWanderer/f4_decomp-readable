@@ -16982,10 +16982,10 @@ struct Scaleform_Render_StrokeStyleType;
 
 struct Arg1
 {
-	unsigned int Width;
-	unsigned int Units;
+	float Width;
+	float Units;
 	unsigned int Flags;
-	unsigned int Miter;
+	float Miter;
 	unsigned int Color;
 	char pad14[0x4];
 	unsigned __int64 pFill;
@@ -16994,10 +16994,10 @@ struct Arg1
 
 struct Scaleform_Render_StrokeStyleType
 {
-	unsigned int Width;
-	unsigned int Units;
+	float Width;
+	float Units;
 	unsigned int Flags;
-	unsigned int Miter;
+	float Miter;
 	unsigned int Color;
 	char pad14[0x4];
 	unsigned __int64 pFill;

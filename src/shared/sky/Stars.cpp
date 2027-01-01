@@ -71,7 +71,7 @@ struct Object
 	void** pVtable;
 	char pad08[0x8];
 	unsigned __int64 spStars;
-	unsigned int fAlpha;
+	float fAlpha;
 };
 extern void* Stars_vftable[];
 void SkyObject_ctor(Object* apThis);

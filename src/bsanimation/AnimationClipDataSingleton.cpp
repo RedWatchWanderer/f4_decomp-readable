@@ -4884,7 +4884,7 @@ struct BSFixedString {
 
 // The settings an entry starts with.
 struct BSTTuple_float_bool {
-    uint32_t First;
+    float First;
     uint8_t Second;
 };
 
@@ -4893,7 +4893,7 @@ struct BSTScatterTableEntry_BSFixedString_BSTTuple_float_bool {
     BSTScatterTableEntry_BSFixedString_BSTTuple_float_bool(void* owner, const BSFixedString& name, const BSTTuple_float_bool& info) throw();
 
     BSFixedString Key;
-    uint32_t Value_First;
+    float Value_First;
     uint8_t Value_Second;
     void* pNext;
 };
@@ -6915,11 +6915,11 @@ uint32_t BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::Add(BSTTupl
 // src: reasoned name
 struct ArrayElement
 {
-    int First;  // +0x00
-    int Second_m_fW;  // +0x04
-    int Second_m_fX;  // +0x08
-    int Second_m_fY;  // +0x0C
-    int Second_m_fZ;  // +0x10
+    float First;  // +0x00
+    float Second_m_fW;  // +0x04
+    float Second_m_fX;  // +0x08
+    float Second_m_fY;  // +0x0C
+    float Second_m_fZ;  // +0x10
 };
 
 // The array instance.

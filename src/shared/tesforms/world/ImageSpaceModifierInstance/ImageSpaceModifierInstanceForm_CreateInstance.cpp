@@ -81,7 +81,7 @@ public:
     TESImageSpaceModifier*                  pLastImageSpaceMod;   // 0x30
     uint32_t               fLastStrength;        // 0x38
     NiPointer<NiAVObject>  spLastTarget;            // 0x40
-    uint32_t               fTransitionTime;            // 0x48
+    float               fTransitionTime;            // 0x48
 };
 
 // Creates an ImageSpaceModifierInstanceForm matching the given editor ID.

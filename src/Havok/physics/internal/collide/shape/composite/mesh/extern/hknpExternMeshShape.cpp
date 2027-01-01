@@ -944,7 +944,7 @@ struct Shape
 struct hknpTriangleShape
 {
     char pad00[0x14];
-    unsigned int m_convexRadius;    // 0x14
+    float m_convexRadius;    // 0x14
 };
 
 // The query being run (0x38 bytes).
@@ -990,7 +990,7 @@ struct hknpShapeQueryInfo
 struct hknpShape
 {
     char pad00[0x14];
-    unsigned int m_convexRadius;    // 0x14
+    float m_convexRadius;    // 0x14
 };
 
 // Told about each child before it is processed.
@@ -17255,7 +17255,7 @@ struct hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_SAHBin {
     uint32_t f24;
     uint32_t f28;
     uint32_t f2c;
-    uint32_t m_cost;
+    float m_cost;
     uint32_t f34;
     uint32_t f38;
     uint32_t f3c;
@@ -19184,7 +19184,7 @@ struct hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_SAHBin {
     uint32_t f24;
     uint32_t f28;
     uint32_t f2c;
-    uint32_t m_cost;
+    float m_cost;
     uint32_t f34;
     uint32_t f38;
     uint32_t f3c;

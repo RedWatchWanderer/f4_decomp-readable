@@ -1121,7 +1121,7 @@ extern Manager* pPlayer_2;
 struct DialogueCameraState
 {
     char pad000[0x13c];
-    uint32_t fCameraMinTimer;         // 0x13c
+    float fCameraMinTimer;         // 0x13c
     char pad140[0x21a - 0x140];
     uint8_t bChangedSpeakerAndListener;          // 0x21a
 };

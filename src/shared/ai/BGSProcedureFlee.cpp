@@ -1258,7 +1258,7 @@ public:
     float fFleeDestinationRadius;                // 0x30
     float fAvoidNodeRadius;                 // 0x34
     float fDialogueTimer;                    // 0x38
-    uint32_t fMaxDistRemaining;                // 0x3C
+    float fMaxDistRemaining;                // 0x3C
     HandleArray AvoidRefsA;               // 0x40
     uint32_t hTeleportDoor;                      // 0x58
     uint32_t hRefFleeTo;                 // 0x5C

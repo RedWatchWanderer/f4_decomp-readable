@@ -4385,8 +4385,8 @@ public:
     BSTArray BorderRegions;
     void* pLastKnownWeatherRegion;
     void* pLastKnownRegionMusic;
-    uint32_t OcclusionAccuracy;
-    uint32_t LODMult;
+    float OcclusionAccuracy;
+    float LODMult;
     bool bPlayerCellFullyBorderContained;
     bool bLastTestInBorderRegion;
 };

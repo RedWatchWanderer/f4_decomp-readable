@@ -32,11 +32,11 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSiz
 struct MovementCorrection {
     uint32_t eCorrectionType;
     uint8_t unk04[0x78];
-    uint32_t fCorrectionStartTime;
-    uint32_t fCorrectionEndTime;
-    uint32_t fCorrectionStartRotateTime;
-    uint32_t fCorrectionEndRotateTime;
-    uint32_t fTotalTime;
+    float fCorrectionStartTime;
+    float fCorrectionEndTime;
+    float fCorrectionStartRotateTime;
+    float fCorrectionEndRotateTime;
+    float fTotalTime;
 };
 
 extern "C" MovementCorrection* MovementCorrection_ctor_2(MovementCorrection* dst, const MovementCorrection& arCorrection)
@@ -59,11 +59,11 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSiz
 struct MovementCorrection {
     uint32_t eCorrectionType;
     uint8_t unk04[0x78];
-    uint32_t fCorrectionStartTime;
-    uint32_t fCorrectionEndTime;
-    uint32_t fCorrectionStartRotateTime;
-    uint32_t fCorrectionEndRotateTime;
-    uint32_t fTotalTime;
+    float fCorrectionStartTime;
+    float fCorrectionEndTime;
+    float fCorrectionStartRotateTime;
+    float fCorrectionEndRotateTime;
+    float fTotalTime;
 };
 
 extern "C" MovementCorrection* MovementCorrection_operator_assign(MovementCorrection* dst, MovementCorrection* arCorrection)

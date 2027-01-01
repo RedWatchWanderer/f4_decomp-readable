@@ -83,12 +83,12 @@ void NiCullingProcess_Process_NiCamera(NiCullingProcess*)
 // @f4 0x141bc4b70  gamebryo/corelibs/nimain/NiCullingProcess.cpp:97
 // A seven-word block copied into the owner before the sub-object is updated.
 struct Block7 {
-    int m_fLeft;
-    int m_fRight;
-    int m_fTop;
-    int m_fBottom;
-    int m_fNear;
-    int m_fFar;
+    float m_fLeft;
+    float m_fRight;
+    float m_fTop;
+    float m_fBottom;
+    float m_fNear;
+    float m_fFar;
     int a6;
 };
 

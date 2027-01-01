@@ -2387,7 +2387,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1417026e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate {
-struct CandidatePoseInfo { const char* name; int type; const char* m_binding; int m_time; };
+struct CandidatePoseInfo { const char* name; int type; const char* m_binding; float m_time; };
 
 struct hkMemoryAllocator
 {

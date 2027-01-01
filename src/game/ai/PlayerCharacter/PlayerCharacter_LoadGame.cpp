@@ -1037,10 +1037,10 @@ public:
     unsigned char pad_0d18[0x10];
     TESObjectREFR* pCommandTarget;   // 0xd28
     unsigned char pad_0d30[0x18];
-    unsigned int fVATSCriticalCharge;   // 0xd48
+    float fVATSCriticalCharge;   // 0xd48
     unsigned int uiVATSCriticalCount;   // 0xd4c
     unsigned int uiMaxVATSCriticalCount;   // 0xd50
-    unsigned int fTimeBlendingOutFirstPersonOffset;   // 0xd54
+    float fTimeBlendingOutFirstPersonOffset;   // 0xd54
     unsigned char pad_0d58[0x10];
     ObjectRefHandle hWorkstationBeingLeft;   // 0xd68
     ActorHandle hActorLeavingWorkstation;   // 0xd6c

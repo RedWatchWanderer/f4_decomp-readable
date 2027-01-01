@@ -1710,7 +1710,7 @@ public:
     uint64_t DataA_pBuffer;   // meaning unknown
     uint64_t uiUnknown60;   // meaning unknown
     uint64_t uiUnknown68;   // meaning unknown
-    uint32_t fCachedWeight;   // meaning unknown
+    float fCachedWeight;   // meaning unknown
     BSPointerHandle<TESObjectREFR> hOwner;
 };
 

@@ -7796,7 +7796,7 @@ struct BSLightingShaderMaterialLandscape : BSLightingShaderMaterialBase {
     NiPointer_NiTexture spLandscapeDiffuseTexture[3], spLandscapeNormalTexture[3], spLandscapeSmoothSpecTexture[3], spLandscapeLODBlendTexture, spLandscapeNoiseTexture, spLandscapeDetailNormalTexture;
     NiColorA kLandBlendParams;
     void* terrainData;
-    unsigned fTerrainTexFade;
+    float fTerrainTexFade;
 };
 extern void BSLightingShaderMaterialBase_ctor(BSLightingShaderMaterialBase*);
 inline BSLightingShaderMaterialBase::BSLightingShaderMaterialBase() { BSLightingShaderMaterialBase_ctor(this); }
@@ -8278,7 +8278,7 @@ public:
     NiPointer<NiTexture> spLandscapeNoiseTexture;   // 0xD0
     uint64_t spLandscapeDetailNormalTexture;                               // 0xD8
     uint64_t valueE0;                               // 0xE0
-    uint32_t fTerrainTexFade;                               // 0xE8
+    float fTerrainTexFade;                               // 0xE8
 };
 
 BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape()

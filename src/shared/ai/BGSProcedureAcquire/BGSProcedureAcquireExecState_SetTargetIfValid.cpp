@@ -301,7 +301,7 @@ public:
 
 class BGSPackageDataRef : public IAIWorldLocationHandle, public IPackageData {
 public:
-    const char *NameAndFlags;   // 0x10: name inferred
+    uint64_t  NameAndFlags;   // 0x10: name inferred
     PackageTarget *Pointer;   // 0x18: name inferred
 };
 

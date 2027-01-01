@@ -1913,9 +1913,9 @@ struct CombatPathingGoalPolicySearch {
     uint8_t unk0c[4];
     void* spLOSGridMap;
     uint8_t unk18[0x18];
-    uint32_t SearchLocation_x;
-    uint32_t SearchLocation_y;
-    uint32_t SearchLocation_z;
+    float SearchLocation_x;
+    float SearchLocation_y;
+    float SearchLocation_z;
     uint8_t unk3c[0xc];
     uint8_t unk48[1];
 };
@@ -10504,9 +10504,9 @@ struct CombatPathRequestGeneric {
     void* GoalData_pSearch;        // +0x08
     uint32_t GoalData_hActor;         // +0x10
     BSPathingLOSGridMap* GoalData_spLOSGridMap;    // +0x18
-    uint32_t GoalData_WanderLocation_x;       // +0x20
-    uint32_t GoalData_WanderLocation_y;       // +0x24
-    uint32_t GoalData_WanderLocation_z;       // +0x28
+    float GoalData_WanderLocation_x;       // +0x20
+    float GoalData_WanderLocation_y;       // +0x24
+    float GoalData_WanderLocation_z;       // +0x28
     BSPathingLOSMap* GoalData_spLOSMap;     // +0x30
     uint64_t SearchData_pSearch;       // +0x38
     uint64_t SearchData_pRequest;       // +0x40
@@ -11936,7 +11936,7 @@ struct CombatPathingRequestGeneric
     const void* vtable;
     uint8_t pathingState[0x138];
     void* path;
-    uint32_t fTargetHeight;
+    float fTargetHeight;
     float fSearchRadius;
     float fSearchDistance;
     void* spSearchArea;
@@ -15287,9 +15287,9 @@ struct CombatPathingGoalPolicySearchWander {
     uint32_t hActor;
     uint8_t unk0c[4];
     void* spLOSGridMap;
-    uint32_t WanderLocation_x;
-    uint32_t WanderLocation_y;
-    uint32_t WanderLocation_z;
+    float WanderLocation_x;
+    float WanderLocation_y;
+    float WanderLocation_z;
     uint8_t unk24[4];
     uint8_t unk28[0x58];
 };

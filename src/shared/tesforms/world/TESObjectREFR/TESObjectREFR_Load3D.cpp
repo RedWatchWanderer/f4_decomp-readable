@@ -335,7 +335,7 @@ struct BGSBendableSpline : TESBoundObject
     struct SplineData
     {
         unsigned __int64 unk00, unk08;
-        unsigned int Color_b;
+        float Color_b;
         float WindSensibility;
         float Flexibility;
     } Data;

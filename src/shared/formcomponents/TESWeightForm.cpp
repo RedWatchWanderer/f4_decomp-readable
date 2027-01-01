@@ -74,7 +74,7 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 // @f4 0x14016a220  shared/formcomponents/TESWeightForm.cpp:55
 struct ObjectWithValue8 {
   void *unk00;
-  uint32_t fWeight;
+  float fWeight;
 };
 
 void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->fWeight = 0; }

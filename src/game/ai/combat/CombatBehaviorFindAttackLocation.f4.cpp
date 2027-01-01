@@ -1327,9 +1327,9 @@ struct ScatterVal {
     uint64_t pNavMesh;
     uint16_t usTriangle;
     uint8_t pad0a[6];
-    uint32_t Location_x;
-    uint32_t Location_y;
-    uint32_t Location_z;
+    float Location_x;
+    float Location_y;
+    float Location_z;
     uint32_t pad1c;
     uint32_t f20;
     uint16_t usUserData;

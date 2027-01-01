@@ -919,12 +919,12 @@ struct QueryTarget70Part
 	int m_unk34;  // 44 in the target
 	int m_unk38;  // 48 in the target
 	int m_unk3C;  // 4C in the target
-	int Center_x;  // 50 in the target
-	int Center_y;  // 54 in the target
-	int Center_z;  // 58 in the target
-	int HalfExtents_x;  // 5C in the target
-	int HalfExtents_y;  // 60 in the target
-	int HalfExtents_z;  // 64 in the target
+	float Center_x;  // 50 in the target
+	float Center_y;  // 54 in the target
+	float Center_z;  // 58 in the target
+	float HalfExtents_x;  // 5C in the target
+	float HalfExtents_y;  // 60 in the target
+	float HalfExtents_z;  // 64 in the target
 	int m_unk58;  // 68 in the target
 	int m_unk5C;  // 6C in the target
 };
@@ -3170,7 +3170,7 @@ class SweptPoint
 public:
     uint32_t uiHeader;
     NiPoint3 mShape;
-    uint32_t mShape_m_Point_z;
+    float mShape_m_Point_z;
     NiPoint3 Translation;
 };
 
@@ -3628,7 +3628,7 @@ class SweptPoint
 public:
     uint32_t uiHeader;
     NiPoint3 m_Plane_Normal;
-    uint32_t m_Plane_fPosition;
+    float m_Plane_fPosition;
     NiPoint3 Point;
 };
 

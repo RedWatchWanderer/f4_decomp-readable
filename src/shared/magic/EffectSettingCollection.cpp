@@ -516,12 +516,12 @@ struct EffectSetting {
     void **vtbl;               // 0x00
     uint8_t unk08[0x68];
     int32_t data_iFlags;             // 0x70
-    int32_t data_fBaseCost;             // 0x74
+    float data_fBaseCost;             // 0x74
     uint8_t unk78[0x8];
     void *data_pAssociatedSkill;               // 0x80
     void *data_pResistVariable;               // 0x88
     uint8_t unk90[0x3c];
-    int32_t data_fSecondaryAVWeight;             // 0xcc
+    float data_fSecondaryAVWeight;             // 0xcc
     uint8_t unkD0[0x8];
     void *data_pPrimaryAV;               // 0xd8
     uint8_t unkE0[0x10];

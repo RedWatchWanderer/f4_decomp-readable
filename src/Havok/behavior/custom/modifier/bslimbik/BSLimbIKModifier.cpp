@@ -340,12 +340,12 @@ struct Record
     unsigned int unk4c;
     unsigned int unk50;
     unsigned int unk54;
-    unsigned int m_limitAngleDegrees;
-    unsigned int m_currentAngle;
+    float m_limitAngleDegrees;
+    float m_currentAngle;
     unsigned int unk60;
-    unsigned int m_gain;
-    unsigned int m_boneRadius;
-    unsigned int m_castOffset;
+    float m_gain;
+    float m_boneRadius;
+    float m_castOffset;
     float m_timeStep;
 };
 void BSLimbIKModifier_update(Record* record, unsigned int context, float value)

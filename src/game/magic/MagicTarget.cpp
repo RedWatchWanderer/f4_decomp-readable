@@ -6055,7 +6055,7 @@ struct Item {
     void* pSpell;            // 0x48
     void* pEffect;              // 0x50
     char pad58[0x20];
-    uint32_t fElapsedSeconds;         // 0x78
+    float fElapsedSeconds;         // 0x78
     char pad7c[8];
     uint32_t uiFlags;         // 0x84
     bool IsFlagged() const { return (uiFlags >> 18) & 1; }

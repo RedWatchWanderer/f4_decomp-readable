@@ -126,7 +126,7 @@ struct BSNavmeshVertex : NiPoint3 {};
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];
     unsigned short Triangles[3];
-    uint32_t fHeight;
+    float fHeight;
     uint64_t extra;
 };
 

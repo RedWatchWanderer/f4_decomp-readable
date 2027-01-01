@@ -3205,7 +3205,7 @@ struct SoundMessageList {
 
 struct CommandState {
     uint32_t uiStateFlags;        // 0x00 (+0x20c)
-    uint32_t fMasterVolume;        // 0x04
+    float fMasterVolume;        // 0x04
     uint32_t unk08;        // 0x08
     float fInvSpeedInUnitsPerMS;       // 0x0C (+0x218)
 };
@@ -3272,7 +3272,7 @@ struct SoundMessageList : AudioAllocation {
 };
 struct SoundMessageStack : AudioAllocation {
   BSSoundMessage* pTop;
-  void *uiTimeLastAllocated;
+  uint64_t  uiTimeLastAllocated;
   unsigned uiCount;
   bool bBottomless;
   SoundMessageStack() : pTop(0), uiTimeLastAllocated(0), uiCount(0), bBottomless(false) {}
@@ -15805,7 +15805,7 @@ struct Arg1
 	unsigned int uiMaxSizeForCachedSound;
 	unsigned int uiAudioHWThread;
 	unsigned int uiStreamingThreshold;
-	unsigned int fDefaultMasterVolume;
+	float fDefaultMasterVolume;
 	unsigned char bRunDisabled;
 	unsigned char bEnableAudioCache;
 	unsigned char bEnableAsyncLoads;
@@ -15824,7 +15824,7 @@ struct BSAudioInit
 	unsigned int uiMaxSizeForCachedSound;
 	unsigned int uiAudioHWThread;
 	unsigned int uiStreamingThreshold;
-	unsigned int fDefaultMasterVolume;
+	float fDefaultMasterVolume;
 	unsigned char bRunDisabled;
 	unsigned char bEnableAudioCache;
 	unsigned char bEnableAsyncLoads;

@@ -10897,7 +10897,7 @@ struct Viewport
 {
     uint32_t rotation[9];
     uint32_t translation[3];
-    uint32_t AspectRatio;
+    float AspectRatio;
 };
 
 struct MovieImpl

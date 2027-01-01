@@ -535,19 +535,19 @@ void MovementErrorFrameArray::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_
 // @f4 0x14256b6b0  bscore/BSTArray.inl:602
 // A 52-byte array element; its fields are copied as 13 dwords.  src: reasoned (layout from the copy)
 struct Item34 {
-    uint32_t PredictedLocation_x;
-    uint32_t PredictedLocation_y;
-    uint32_t PredictedLocation_z;
-    uint32_t ActualLocation_x;
-    uint32_t ActualLocation_y;
-    uint32_t ActualLocation_z;
-    uint32_t PredictedDisplacement_x;
-    uint32_t PredictedDisplacement_y;
-    uint32_t PredictedDisplacement_z;
-    uint32_t ActualDisplacement_x;
-    uint32_t ActualDisplacement_y;
-    uint32_t ActualDisplacement_z;
-    uint32_t fFrameDelta;
+    float PredictedLocation_x;
+    float PredictedLocation_y;
+    float PredictedLocation_z;
+    float ActualLocation_x;
+    float ActualLocation_y;
+    float ActualLocation_z;
+    float PredictedDisplacement_x;
+    float PredictedDisplacement_y;
+    float PredictedDisplacement_z;
+    float ActualDisplacement_x;
+    float ActualDisplacement_y;
+    float ActualDisplacement_z;
+    float fFrameDelta;
 };
 
 // A BSTArray of Item34 with the heap allocator: the block, then the element count.  src: reasoned (BSTArray layout)

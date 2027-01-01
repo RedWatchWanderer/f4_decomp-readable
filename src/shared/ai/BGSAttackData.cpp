@@ -2013,7 +2013,7 @@ uint64_t AnimationClipDataSingleton_AnimationClipData_QClipData(Owner* p) { retu
 struct UnkFloatSource
 {
     void* BoundAnimationName;      // 00
-    uint32_t Speed;    // 08
+    float Speed;    // 08
     float CropStartTime;       // 0C
 };
 

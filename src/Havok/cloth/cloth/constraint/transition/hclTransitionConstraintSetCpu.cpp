@@ -140,7 +140,7 @@ struct hclTransitionConstraintInstanceData
     char unk00[0x10];
     LocalHkArrayBase<float> m_maxDistance;   // 10
     int32_t m_state;                        // 20
-    int32_t m_time;                    // 24
+    float m_time;                    // 24
 };
 
 void hclTransitionConstraintInstanceData::Reset()
@@ -204,7 +204,7 @@ struct hclTransitionConstraintInstanceData
     char unk00[0x10];
     LocalHkArrayBase<float> m_maxDistance;   // 10
     int32_t m_state;                        // 20
-    int32_t m_time;                    // 24
+    float m_time;                    // 24
 };
 
 void hclTransitionConstraintInstanceData::Reset()

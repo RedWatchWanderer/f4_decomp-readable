@@ -267,7 +267,7 @@ struct Record
     unsigned __int64 unk90;
     unsigned __int64 unk98;
     unsigned __int64 unka0;
-    unsigned int m_radius;
+    float m_radius;
     int m_numSegments;
 };
 int hkDisplaySemiCircle_getNumSegments(const Record* record)

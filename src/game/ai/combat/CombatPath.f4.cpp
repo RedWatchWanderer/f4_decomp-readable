@@ -5160,7 +5160,7 @@ namespace CombatPathDestination { enum UPDATE_RESULT { kResult0 = 0 }; }
 struct BSTTuple
 {
     BSPointerHandle<TESObjectREFR> First;
-    unsigned int Second;
+    float Second;
 };
 
 struct CombatPathData
@@ -5187,7 +5187,7 @@ public:
     CombatPathDestination::UPDATE_RESULT Update(CombatPath* apPath);
     void* pVTable;
     BGSWorldLocation Destination;            // +0x08
-    unsigned int fRadius;                   // +0x20
+    float fRadius;                   // +0x20
     unsigned int pad24;
     BSPointerHandle<TESObjectREFR> hRef;   // +0x28
 };

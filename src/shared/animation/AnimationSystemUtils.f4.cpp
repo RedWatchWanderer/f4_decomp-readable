@@ -1297,7 +1297,7 @@ struct AnimationSystemUtils_UtilsClipData
     void* pAnimData;
     float fPlaybackSpeed;
     float fMotionWeight;
-    uint32_t fCurrentTime;
+    float fCurrentTime;
 };
 
 struct BGSBehaviorRootData

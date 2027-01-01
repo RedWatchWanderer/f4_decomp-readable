@@ -1018,7 +1018,7 @@ const NiRTTI* NiFloatData::NiFloatData_GetRTTI() const
 
 // @f4 0x14039c2c0  gamebryo/corelibs/nianimation/NiFloatKey.inl:39
 struct Self14039c2c0 {
-    int m_fTime;
+    float m_fTime;
     float m_fValue;
 };
 

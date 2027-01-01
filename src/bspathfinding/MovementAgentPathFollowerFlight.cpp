@@ -1577,9 +1577,9 @@ int BSBezierCurve_QNumPoints(const Record* record)
 // One 0x0c-byte entry of the array.
 struct ArrayEntry
 {
-    unsigned int x;  // 0x00
-    unsigned int y;  // 0x04
-    unsigned int z;  // 0x08
+    float x;  // 0x00
+    float y;  // 0x04
+    float z;  // 0x08
 };
 
 // The array header: the entry block lives behind the first pointer.

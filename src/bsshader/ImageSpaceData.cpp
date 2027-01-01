@@ -338,7 +338,7 @@ struct Dst {
     float f9c;
     uint32_t ua0;
     float fa4;
-    uint32_t fHighestTintAmount;
+    float fHighestTintAmount;
     float fHighestFadeAmount;
 };
 

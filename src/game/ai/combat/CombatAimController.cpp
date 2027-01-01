@@ -288,9 +288,9 @@ public:
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    unsigned int AimLocation_x;
-    unsigned int AimLocation_y;
-    unsigned int AimLocation_z;
+    float AimLocation_x;
+    float AimLocation_y;
+    float AimLocation_z;
     unsigned int hTarget;
     unsigned int ePriority;
     unsigned int eCurrentPriority;
@@ -2541,7 +2541,7 @@ namespace ns_CombatProjectileAimController_LoadGame {
 // src: checked FO4 field-buffer reference; target RTTI identifies BGSProjectile and TESForm. Full field order and widths independently mapped.
 struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);};class BGSProjectile:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
 struct Point{float x,y,z;};struct Range{float fMinRange,fMaxRange;void CombatRange_LoadGame(BGSLoadGameBuffer*);};struct Scalar{unsigned fBlockedTimeStamp;unsigned field4;void AITimeStamp_LoadGame(BGSLoadGameBuffer*);};
-struct CombatProjectileAimController{void* field0;void* field8;void* pCombatController;void* field18;void* field20;void* field28;void* field30;void* field38;BGSProjectile* pProjectile;unsigned fProjectileSpeed,fProjectileRadius,fProjectileDelay;Point AnticipatedLocation,AnticipatedRotation;float field6c,AnticipatedAimAngles_y;Point AnticipatedFireLocation,TargetLocation,TargetLocationOffset,AimOffset;unsigned fImpactTime,fFireTime;Range fieldac;unsigned fAimVariance;void* spFireNode;Scalar fieldc0;void* FireNodeName;void CombatAimController_LoadGame(BGSLoadGameBuffer*);void CombatProjectileAimController_LoadGame(BGSLoadGameBuffer*);};
+struct CombatProjectileAimController{void* field0;void* field8;void* pCombatController;void* field18;void* field20;void* field28;void* field30;void* field38;BGSProjectile* pProjectile;unsigned fProjectileSpeed,fProjectileRadius,fProjectileDelay;Point AnticipatedLocation,AnticipatedRotation;float field6c,AnticipatedAimAngles_y;Point AnticipatedFireLocation,TargetLocation,TargetLocationOffset,AimOffset;unsigned fImpactTime,fFireTime;Range fieldac;float fAimVariance;void* spFireNode;Scalar fieldc0;void* FireNodeName;void CombatAimController_LoadGame(BGSLoadGameBuffer*);void CombatProjectileAimController_LoadGame(BGSLoadGameBuffer*);};
 void CombatProjectileAimController::CombatProjectileAimController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatAimController_LoadGame(apLoadGameBuffer);{unsigned id=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&id);pProjectile=dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(id));}
 apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileDelay,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AnticipatedLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AnticipatedRotation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field6c,8,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AnticipatedFireLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocationOffset,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AimOffset,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fAimVariance,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fImpactTime,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fFireTime,4,4);fieldac.CombatRange_LoadGame(apLoadGameBuffer);fieldc0.AITimeStamp_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&FireNodeName);}
 }   // namespace ns_CombatProjectileAimController_LoadGame
@@ -3823,7 +3823,7 @@ extern "C" {
 
 struct TargetObject {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3(TargetObject* self, void* param_rdx, void* arArg2) {
@@ -3839,7 +3839,7 @@ namespace ns_CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr
 struct CombatUtilities_CheckDistanceProxy
 {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 struct Node
@@ -8599,7 +8599,7 @@ Actor* CombatTargetPtr::QActor() {
 
 // @f4 0x140ff9270  game/ai/combat/CombatInventory.h:133
 struct CombatInventory {
-    CombatController* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* PrimaryItemArray_pBuffer; void* f0b8; void* f0c0; void* SecondaryItemArray_pBuffer; void* f0d0; void* f0d8; void* pEquipSlotArray; void* f0e8; void* f0f0; void* f0f8; void* ItemDataMap_Map_pTerminator; void* f108; void* ItemDataMap_Map_pTable; void* DefaultEquipmentArray_pBuffer; void* f120; void* f128; void* DesiredEquipment_ItemArray_pBuffer; void* f138; void* f140; void* f148; void* f150; void* f158; void* CurrentEquipment_ItemArray_pBuffer; void* f168; void* f170; void* f178; void* f180; void* f188; void* EquippedItemArray_pBuffer; void* f198; void* f1a0; void* f1a8; void* f1b0; int fOptimalMaxRange;
+    CombatController* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* PrimaryItemArray_pBuffer; void* f0b8; void* f0c0; void* SecondaryItemArray_pBuffer; void* f0d0; void* f0d8; void* pEquipSlotArray; void* f0e8; void* f0f0; void* f0f8; void* ItemDataMap_Map_pTerminator; void* f108; void* ItemDataMap_Map_pTable; void* DefaultEquipmentArray_pBuffer; void* f120; void* f128; void* DesiredEquipment_ItemArray_pBuffer; void* f138; void* f140; void* f148; void* f150; void* f158; void* CurrentEquipment_ItemArray_pBuffer; void* f168; void* f170; void* f178; void* f180; void* f188; void* EquippedItemArray_pBuffer; void* f198; void* f1a0; void* f1a8; void* f1b0; float fOptimalMaxRange;
     float fActorExtents;
     float QActorExtents();
 };

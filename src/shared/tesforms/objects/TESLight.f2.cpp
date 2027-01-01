@@ -95,7 +95,7 @@ public:
     float    data_fAttenScalar;             // +0x174
     float    data_fAttenExponent;             // +0x178
     uint32_t data_GodrayNearClipDistance;
-    uint32_t fFade;               // +0x180
+    float fFade;               // +0x180
     uint32_t unk184;
     uint64_t pSound;               // +0x188
     uint8_t  texture190[0x20];   // +0x190

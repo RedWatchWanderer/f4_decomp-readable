@@ -1089,7 +1089,7 @@ public:
 };
 
 struct RADIO_DATA {
-    uint32_t fRadioStation;
+    float fRadioStation;
     float fMinWeakSignalRange;
     float fMaxWeakSignalRange;
     union {

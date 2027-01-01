@@ -984,7 +984,7 @@ public:
     float fCastingTimer;
     float fCurrentSpellCost;
     float fMagnitudeOverride;
-    unsigned int fNextTargetUpdate;
+    float fNextTargetUpdate;
 };
 
 // src: PC_PDB_2019 0x140c63390

@@ -349,7 +349,7 @@ struct Data
     uint64_t strMsg;
     uint64_t strContext;
     uint64_t unk20;
-    uint32_t fTimeElapsed;
+    float fTimeElapsed;
     uint32_t uiShowingsLeft;
     uint32_t uiMessageConversionFailures;
     uint32_t iGroup;

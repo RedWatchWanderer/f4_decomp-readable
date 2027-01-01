@@ -641,7 +641,7 @@ struct Value {
     void *ptr;
     bool boolean;
   } mValue;
-  void *DataAux;
+  uint64_t  DataAux;
   Value(bool b) : pObjectInterface(0), Type(2) { mValue.boolean = b; }
   bool IsDisplayObject() const { return (Type & 0x8f) == 10; }
   bool IsManaged(unsigned bit) const { return ((Type >> bit) & 1) != 0; }
@@ -965,7 +965,7 @@ struct Value {
     void *ptr;
     bool boolean;
   } mValue;
-  void *DataAux;
+  uint64_t  DataAux;
   Value(bool b) : pObjectInterface(0), Type(2) { mValue.boolean = b; }
   bool IsDisplayObject() const { return (Type & 0x8f) == 10; }
   bool IsManaged(unsigned bit) const { return ((Type >> bit) & 1) != 0; }

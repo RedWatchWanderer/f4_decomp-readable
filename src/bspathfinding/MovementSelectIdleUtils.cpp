@@ -1053,7 +1053,7 @@ struct UnkObject {
     uint64_t rState;
     uint64_t rPathFollowingInterface;
     uint64_t unk18;
-    uint32_t fSpeedAtGoal;
+    float fSpeedAtGoal;
     uint8_t bIdleRequired;
     uint8_t bTweenabilityRequired;
 };

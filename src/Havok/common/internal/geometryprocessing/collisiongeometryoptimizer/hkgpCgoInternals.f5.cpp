@@ -356,12 +356,12 @@ public:
 
     void* m_unk00;
     float m_config_m_maxDistance;
-    int m_config_m_maxShrink;
+    float m_config_m_maxShrink;
     float m_config_m_maxAngle;
-    int m_config_m_minEdgeRatio;
+    float m_config_m_minEdgeRatio;
     float m_config_m_maxAngleDrift;
-    int m_config_m_weldDistance;
-    int m_config_m_updateThreshold;
+    float m_config_m_weldDistance;
+    float m_config_m_updateThreshold;
     float m_config_m_degenerateTolerance;
     int m_config_m_maxVertices;
     hkUint32 m_unk2C;

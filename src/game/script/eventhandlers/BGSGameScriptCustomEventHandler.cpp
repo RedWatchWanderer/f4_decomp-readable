@@ -1092,7 +1092,7 @@ namespace ns_GameScript_Internal_CustomEventRelay_Save {
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
 struct StreamBuffer {
-  void *Capacity;
+  uint64_t  Capacity;
   void *Buffer;
   char *pHead;
 };

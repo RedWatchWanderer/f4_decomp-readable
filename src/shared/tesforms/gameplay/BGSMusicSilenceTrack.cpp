@@ -267,7 +267,7 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int fDuration;
+	float fDuration;
 	char pad1c[0x4];
 	unsigned __int64 uiPlayTime;
 	unsigned __int64 uiPauseTime;

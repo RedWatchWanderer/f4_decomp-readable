@@ -366,7 +366,7 @@ struct BSNavmeshTriangle
 {
     unsigned short Vertices[3];   // 0x00
     unsigned short Triangles[3];  // 0x06
-    unsigned int fHeight;     // 0x0c
+    float fHeight;     // 0x0c
     unsigned int uiFlags;         // 0x10
     unsigned int uiCover;         // 0x14
 

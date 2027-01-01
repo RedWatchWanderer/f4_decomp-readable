@@ -200,7 +200,7 @@ public:
     struct StateData
     {
         unsigned int ePathFollowerState;      // 00
-        unsigned int fCurveDistanceTraveled;     // 04
+        float fCurveDistanceTraveled;     // 04
     };
 
     virtual void SetNewPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,

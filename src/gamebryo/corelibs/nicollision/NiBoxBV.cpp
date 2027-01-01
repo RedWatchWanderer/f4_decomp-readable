@@ -648,9 +648,9 @@ struct Object;
 
 struct Arg1
 {
-	unsigned int m_kCenter_x;
-	unsigned int m_kCenter_y;
-	unsigned int m_kCenter_z;
+	float m_kCenter_x;
+	float m_kCenter_y;
+	float m_kCenter_z;
 	unsigned int uc;
 	unsigned int u10;
 	unsigned int u14;
@@ -667,9 +667,9 @@ struct Arg1
 
 struct Object
 {
-	unsigned int m_kCenter_x;
-	unsigned int m_kCenter_y;
-	unsigned int m_kCenter_z;
+	float m_kCenter_x;
+	float m_kCenter_y;
+	float m_kCenter_z;
 	unsigned int uc;
 	unsigned int u10;
 	unsigned int u14;

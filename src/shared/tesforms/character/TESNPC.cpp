@@ -12875,7 +12875,7 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_TESN
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCharacterMorph {
 struct BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform {
     uint32_t Key;
-    uint32_t Value_kPosition_x;
+    float Value_kPosition_x;
     uint8_t padVal[32];
     BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pNext;
 };
@@ -13080,7 +13080,7 @@ void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t 
 
 struct IterEntry {
     uint32_t Key;
-    uint32_t Value;
+    float Value;
     IterEntry* pNext;
 };
 struct IterTable {

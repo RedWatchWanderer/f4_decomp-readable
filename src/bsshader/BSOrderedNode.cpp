@@ -23,9 +23,9 @@ struct Arg1;
 struct BSOrderedNode
 {
 	char pad00[0x140];
-	unsigned int StaticBound_m_kCenter_x;
-	unsigned int StaticBound_m_kCenter_y;
-	unsigned int StaticBound_m_kCenter_z;
+	float StaticBound_m_kCenter_x;
+	float StaticBound_m_kCenter_y;
+	float StaticBound_m_kCenter_z;
 	float StaticBound_m_fRadius;
 	unsigned char bHasStaticBound;
     void CopyMembers(Arg1* apArg1);
@@ -34,9 +34,9 @@ struct BSOrderedNode
 struct Arg1
 {
 	char pad00[0x140];
-	unsigned int StaticBound_m_kCenter_x;
-	unsigned int StaticBound_m_kCenter_y;
-	unsigned int StaticBound_m_kCenter_z;
+	float StaticBound_m_kCenter_x;
+	float StaticBound_m_kCenter_y;
+	float StaticBound_m_kCenter_z;
 	float f14c;
 	unsigned char bHasStaticBound;
 };

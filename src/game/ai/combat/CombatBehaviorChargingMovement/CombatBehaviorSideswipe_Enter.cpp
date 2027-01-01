@@ -578,7 +578,7 @@ public:
     std::aligned_storage<0x20, 8>::type DestinationData;     // +0x008
     unsigned int hRef;                                       // +0x028
     float UpdateRefTimer;                                    // +0x02c
-    unsigned int UpdateRefTimer_fTargetTime;                                   // +0x030
+    float UpdateRefTimer_fTargetTime;                                   // +0x030
 };
 
 // src: PC_PDB_2019 CombatPathDestinationActor  (game/ai/combat/combatpath.h)

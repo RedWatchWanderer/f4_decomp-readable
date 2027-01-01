@@ -89,9 +89,9 @@ namespace ns_NiKeyBasedInterpolator_GetAllocatedSize {
 // Key data returned for channels of key type 4: three sub-arrays, each a count and a per-item size.
 struct NiEulerRotKey {
     uint64_t unk00;
-    uint32_t m_quat_m_fX;
-    uint32_t m_quat_m_fY;
-    uint32_t m_quat_m_fZ;
+    float m_quat_m_fX;
+    float m_quat_m_fY;
+    float m_quat_m_fZ;
     uint32_t m_uiNumKeys[3];
     uint32_t unk20;
     uint32_t unk24;

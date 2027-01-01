@@ -3733,7 +3733,7 @@ public:
         uint64_t pDefQuadTexture[4];
         uint8_t unk63e0[0x6560 - 0x63e0];
         void* unk6560;
-        uint32_t fBaseHeight;
+        float fBaseHeight;
 
         LoadedLandData();
     };
@@ -5295,15 +5295,15 @@ struct NiBound;
 
 struct NiPoint3
 {
-	unsigned int x;
-	unsigned int y;
+	float x;
+	float y;
 	unsigned int z;
 };
 
 struct NiBound
 {
-	unsigned int m_kCenter_x;
-	unsigned int m_kCenter_y;
+	float m_kCenter_x;
+	float m_kCenter_y;
 	unsigned int m_kCenter_z;
 	float m_fRadius;
     void SetCenterAndRadius(const NiPoint3& apArg1, float afArg2);

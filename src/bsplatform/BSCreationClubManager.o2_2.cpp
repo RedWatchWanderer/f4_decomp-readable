@@ -3734,11 +3734,11 @@ struct Http {
 };
 
 struct bnet_Callback : CallbackBase {
-	void *m_operationId;
+	uint64_t  m_operationId;
 	unsigned char m_dataSet;
 	char pad_11[7];
 	OwnedPtr m_data;
-	void *m_error;
+	uint64_t  m_error;
 	Http http;
 
 	bnet_Callback(const bnet_Callback &other);

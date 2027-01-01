@@ -12423,7 +12423,7 @@ void BSTextureStreamer_Stream_SetStreamDetail(__int64* destination, __int64 apDe
 
 // @f4 0x141cba270  bscore/bstintrusiverbtree.h:29
 struct ObjectWithWritablePointer10 {
-  void *uiSizeFlags;
+  uint64_t  uiSizeFlags;
   void *pPrev;
   void *pLeft;
 };

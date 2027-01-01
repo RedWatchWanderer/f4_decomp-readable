@@ -2744,9 +2744,9 @@ struct TextFilter
     float BlurStrength;
     uint8_t unk1c[0x24 - 0x1c];
     float ShadowParams_BlurX;
-    uint32_t ShadowParams_BlurY;
-    uint32_t ShadowParams_Offset_x;
-    uint32_t ShadowParams_Offset_y;
+    float ShadowParams_BlurY;
+    float ShadowParams_Offset_x;
+    float ShadowParams_Offset_y;
     float ShadowParams_Strength;
     uint32_t shadowColor;
     uint32_t unk3c;
@@ -2771,8 +2771,8 @@ struct TextFieldParam
     uint16_t ShadowParam_BlurStrength;
     uint8_t unk2c[0x30 - 0x2c];
     uint32_t ShadowColor;
-    uint32_t ShadowOffsetX;
-    uint32_t ShadowOffsetY;
+    float ShadowOffsetX;
+    float ShadowOffsetY;
 };
 
 inline uint16_t ToFixed(float value)
@@ -3456,10 +3456,10 @@ struct Record
     int unk24;
     int unk28;
     int unk2c;
-    int Geom_VisibleRect_x1;
-    int Geom_VisibleRect_y1;
-    int Geom_VisibleRect_x2;
-    int Geom_VisibleRect_y2;
+    float Geom_VisibleRect_x1;
+    float Geom_VisibleRect_y1;
+    float Geom_VisibleRect_x2;
+    float Geom_VisibleRect_y2;
     int Geom_HScrollOffset;
 };
 void Scaleform_Render_Text_LineBuffer_SetHScrollOffset(Record* record, int value)

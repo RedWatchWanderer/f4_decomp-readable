@@ -11595,7 +11595,7 @@ void hkArrayBase_hkgpMeshBase_Edge::hkArrayBase_hkgpMeshBase_Edge_clearAndDeallo
 
 // @f4 0x141964270  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkgpTriangulatorBase {
-struct Element { const char* name; int type; const char* m_hash; int flags; };
+struct Element { const char* name; int type; uint64_t m_hash; int flags; };
 
 struct hkMemoryAllocator
 {

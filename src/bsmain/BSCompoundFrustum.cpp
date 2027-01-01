@@ -735,8 +735,8 @@ struct NiCamera
 {
 	char pad00[0x70];
 	NiTransform m_kWorld;
-	unsigned int m_kWorld_m_Translate_x;
-	unsigned int m_kWorld_m_Translate_y;
+	float m_kWorld_m_Translate_x;
+	float m_kWorld_m_Translate_y;
 	unsigned int m_kWorld_m_Translate_z;
 	char padac[0xb4];
 	NiFrustum m_kViewFrustum;
@@ -747,8 +747,8 @@ struct BSCompoundFrustum
 {
 	char pad00[0x30];
 	NiFrustumPlanes kViewFrustum;
-	unsigned int kViewPosition_x;
-	unsigned int kViewPosition_y;
+	float kViewPosition_x;
+	float kViewPosition_y;
 	unsigned int kViewPosition_z;
 	char padac[0x4];
 	NiCamera* pCamera;

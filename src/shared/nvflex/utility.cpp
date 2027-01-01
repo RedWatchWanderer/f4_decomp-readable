@@ -2045,9 +2045,9 @@ bool NVFlex_TriangleArray::SetSize(uint32_t aiNewSize)
 // @f4 0x14027fad0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Swap {
 struct TripleWordEntry {
-  uint32_t x;
-  uint32_t y;
-  uint32_t z;
+  float x;
+  float y;
+  float z;
 };
 extern void BSTArrayInternal_SwapElements(void *first, void *second, void *temporary,
                          uint32_t itemSize);

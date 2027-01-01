@@ -1764,7 +1764,7 @@ struct BSSystemMonitorMessageModelInfoSendPacket_ModelInfo {
     uint64_t VertexCount;
     uint64_t TriangleCount;
     int32_t GeometryCount;
-    int32_t Scale;
+    float Scale;
     int32_t RefCount;
 };
 

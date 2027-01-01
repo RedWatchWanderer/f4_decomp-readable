@@ -644,7 +644,7 @@ struct CutSettings {
     uint64_t unk30[4];
     void *CreationData_spDismemberBone;   // 0x50
     uint64_t unk58[5];
-    uint32_t CreationData_fCutOffset;
+    float CreationData_fCutOffset;
     float CreationData_fCutRadius;   // 0x84
     float CreationData_fTessellationFactor;   // 0x88
     int CreationData_eLimb;   // 0x8C

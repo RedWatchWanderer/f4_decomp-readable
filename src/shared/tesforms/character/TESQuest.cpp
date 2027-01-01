@@ -2896,7 +2896,7 @@ namespace ns_TESQuest_EnsureQuestStarted {
 class TESQuest;
 
 struct QUEST_DATA {
-    uint32_t fQuestDelayTime;
+    float fQuestDelayTime;
     union {
         unsigned short flags;
         struct {

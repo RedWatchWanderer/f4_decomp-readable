@@ -114,18 +114,18 @@ struct TESRegionObject
 {
 	void** pVtable;
 	unsigned __int64 pForm;
-	unsigned int Data_fDensity;
+	float Data_fDensity;
 	unsigned char Data_cCluster;
 	unsigned char Data_cMinSlopeDegrees;
 	unsigned char Data_cMaxSlopeDegrees;
 	unsigned char Data_cObjectFlags;
 	unsigned short Data_sParentRadius;
 	unsigned short Data_sGenerateNearRadius;
-	unsigned int Data_fMinimumZ;
-	unsigned int Data_fMaximumZ;
-	unsigned int Data_fSinkBase;
-	unsigned int Data_fSinkVariance;
-	unsigned int Data_fScaleVariance;
+	float Data_fMinimumZ;
+	float Data_fMaximumZ;
+	float Data_fSinkBase;
+	float Data_fSinkVariance;
+	float Data_fScaleVariance;
 	unsigned short Data_sXAngleVariance;
 	unsigned short Data_sYAngleVariance;
 	unsigned short Data_sZAngleVariance;
@@ -140,18 +140,18 @@ struct Arg1
 {
 	char pad00[0x8];
 	unsigned __int64 pForm;
-	unsigned int Data_fDensity;
+	float Data_fDensity;
 	unsigned char Data_cCluster;
 	unsigned char Data_cMinSlopeDegrees;
 	unsigned char Data_cMaxSlopeDegrees;
 	unsigned char Data_cObjectFlags;
 	unsigned short Data_sParentRadius;
 	unsigned short Data_sGenerateNearRadius;
-	unsigned int Data_fMinimumZ;
-	unsigned int Data_fMaximumZ;
-	unsigned int Data_fSinkBase;
-	unsigned int Data_fSinkVariance;
-	unsigned int Data_fScaleVariance;
+	float Data_fMinimumZ;
+	float Data_fMaximumZ;
+	float Data_fSinkBase;
+	float Data_fSinkVariance;
+	float Data_fScaleVariance;
 	unsigned short Data_sXAngleVariance;
 	unsigned short Data_sYAngleVariance;
 	unsigned short Data_sZAngleVariance;
@@ -344,7 +344,7 @@ struct TESRegionObject
 {
     const void* vtable;
     void* pForm;
-    uint32_t Data_fDensity;
+    float Data_fDensity;
     uint8_t Data_cCluster;
     uint8_t Data_cMinSlopeDegrees;
     uint8_t Data_cMaxSlopeDegrees;
@@ -440,13 +440,13 @@ struct Unk295140Node {
 struct TESRegionObject {
     uint64_t unk00;
     uint64_t pForm;
-    uint32_t Data_fDensity;
+    float Data_fDensity;
     uint8_t Data_cCluster;
     uint8_t Data_cMinSlopeDegrees;
     uint8_t Data_cMaxSlopeDegrees;
     uint8_t Data_cObjectFlags;
     uint32_t unk18;
-    uint32_t Data_fMinimumZ;
+    float Data_fMinimumZ;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -693,7 +693,7 @@ void* BSSimpleList_TESRegionObject_GetItem(void* object)
 struct ByteField {
     void* unk00;      // 0x00
     void* pForm;      // 0x08
-    uint32_t Data_fDensity;   // 0x10
+    float Data_fDensity;   // 0x10
     uint16_t unk14;   // 0x14
     uint8_t Data_cMaxSlopeDegrees;   // 0x16
 };

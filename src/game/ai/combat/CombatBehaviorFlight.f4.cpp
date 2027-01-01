@@ -2637,7 +2637,7 @@ public:
     uint64_t pCurrentCombatStyle; // meaning unknown
     float UpdateTimer_fStartTime; // meaning unknown
     float UpdateTimer_fTargetTime; // meaning unknown
-    uint32_t fLowMovementDelta; // meaning unknown
+    float fLowMovementDelta; // meaning unknown
     BSTArray<class CombatAimController*, BSTArrayHeapAllocator> AimControllerArray;
     class CombatAimController* pActiveAimController;
     uint64_t pCurrentAimController; // meaning unknown

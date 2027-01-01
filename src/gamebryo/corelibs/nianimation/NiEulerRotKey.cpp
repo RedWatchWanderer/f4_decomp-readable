@@ -713,11 +713,11 @@ extern void (*NiAnimationKey_ms_deletes[])(void*);
 
 struct SlotTable
 {
-    uint32_t m_fTime;
-    uint32_t m_quat_m_fW;
-    uint32_t m_quat_m_fX;
-    uint32_t m_quat_m_fY;
-    uint32_t m_quat_m_fZ;
+    float m_fTime;
+    float m_quat_m_fW;
+    float m_quat_m_fX;
+    float m_quat_m_fY;
+    float m_quat_m_fZ;
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;

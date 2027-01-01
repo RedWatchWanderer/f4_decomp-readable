@@ -2967,7 +2967,7 @@ public:
 
 struct AITimer {
     float fStartTime;
-    unsigned int fTargetTime;
+    float fTargetTime;
 };
 
 struct CombatFlagBits {
@@ -4973,7 +4973,7 @@ void AITimer_LoadGame(void* self, Stream* stream);
 struct CombatPathDestinationLocation
 {
     char Destination[0x18];            // 0x08
-    uint32_t fRadius;                 // 0x20
+    float fRadius;                 // 0x20
     void Load(Stream* stream)
     {
         BGSWorldLocation_LoadGame(Destination, stream);
@@ -4985,7 +4985,7 @@ struct Part2
 {
     char hRef[4];                  // 0x28
     char c[0xc];                // 0x2c
-    uint32_t fHeight;                 // 0x38
+    float fHeight;                 // 0x38
     void Load(Stream* stream)
     {
         BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, hRef);
@@ -8289,7 +8289,7 @@ namespace ns_BSTArray_ConstructDefaultItems_BSPointerHandle_TESObjectREFR {
 struct BSTTuple {
     BSTTuple() : First(0) {}
     uint32_t First;
-    uint32_t Second;
+    float Second;
 };
 
 struct BSTArray {

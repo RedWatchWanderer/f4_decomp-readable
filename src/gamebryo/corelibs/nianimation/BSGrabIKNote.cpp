@@ -53,7 +53,7 @@ struct BSGrabIKNoteStreamView {
     void* unk08;
     void* unk10;
     uint32_t eArm;  // 18
-    uint32_t fGain;  // 1C
+    float fGain;  // 1C
     uint32_t eState;  // 20
 };
 
@@ -238,7 +238,7 @@ struct BSGrabIKNote
 {
 	char pad00[0x18];
 	unsigned int eArm;
-	unsigned int fGain;
+	float fGain;
 	unsigned int eState;
     void CopyMembers(Arg1* apArg1);
 };
@@ -247,7 +247,7 @@ struct Arg1
 {
 	char pad00[0x18];
 	unsigned int eArm;
-	unsigned int fGain;
+	float fGain;
 	unsigned int eState;
 };
 

@@ -558,7 +558,7 @@ struct TuningParameters_1402e4dd0 {
     int uAimModelRecoilShotsForRunaway;
     float fAimModelRecoilArcDeg;
     float fAimModelRecoilArcRotateDeg;
-    uint32_t fAimModelConeIronSightsMultiplier;
+    float fAimModelConeIronSightsMultiplier;
     float fAimModelBaseStability;
 };
 
@@ -586,22 +586,22 @@ TuningParameters_1402e4dd0* BGSAimModel_Data_ctor(TuningParameters_1402e4dd0* pa
 // @f4 0x1402e4e50  shared/tesforms/objects/BGSAimModel.cpp:40
 struct Copy64
 {
-    int fAimModelMinConeDegrees;
-    int fAimModelMaxConeDegrees;
-    int fAimModelConeIncreasePerShot;
-    int fAimModelConeDecreasePerSec;
+    float fAimModelMinConeDegrees;
+    float fAimModelMaxConeDegrees;
+    float fAimModelConeIncreasePerShot;
+    float fAimModelConeDecreasePerSec;
     int uAimModelConeDecreaseDelayMs;
-    int fAimModelConeSneakMultiplier;
-    int fAimModelRecoilDiminishSpringForce;
-    int fAimModelRecoilDiminishSightsMult;
-    int fAimModelRecoilMaxDegPerShot;
-    int fAimModelRecoilMinDegPerShot;
-    int fAimModelRecoilHipMult;
+    float fAimModelConeSneakMultiplier;
+    float fAimModelRecoilDiminishSpringForce;
+    float fAimModelRecoilDiminishSightsMult;
+    float fAimModelRecoilMaxDegPerShot;
+    float fAimModelRecoilMinDegPerShot;
+    float fAimModelRecoilHipMult;
     int uAimModelRecoilShotsForRunaway;
-    int fAimModelRecoilArcDeg;
-    int fAimModelRecoilArcRotateDeg;
-    int fAimModelConeIronSightsMultiplier;
-    int fAimModelBaseStability;
+    float fAimModelRecoilArcDeg;
+    float fAimModelRecoilArcRotateDeg;
+    float fAimModelConeIronSightsMultiplier;
+    float fAimModelBaseStability;
 };
 
 Copy64* BGSAimModel_Data_ctor_2(Copy64* dst, const Copy64* arCopy)

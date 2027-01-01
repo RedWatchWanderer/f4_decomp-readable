@@ -2712,8 +2712,8 @@ struct UnknownRecord
     int unk04;
     int unk08;
     int unk0c;
-    int fFrequency;
-    int fVolume;
+    float fFrequency;
+    float fVolume;
     int iID;
     int uiSoundType;
 };
@@ -2763,7 +2763,7 @@ struct FloatAt14 {
     int unk04;
     int unk08;
     int unk0C;
-    int fFrequency;
+    float fFrequency;
     float fVolume;
 };
 

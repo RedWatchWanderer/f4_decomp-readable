@@ -165,8 +165,8 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
 // @f4 0x140018920  shared/ai/BGSProcedureRange.cpp:1907
 
 struct Element {
-    uint32_t fHeuristicScore;
-    uint32_t fTime;
+    float fHeuristicScore;
+    float fTime;
     float x;
     float y;
     float z;

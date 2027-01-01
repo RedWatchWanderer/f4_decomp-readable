@@ -15,7 +15,7 @@ public:
     HullVertex *m_prev;
     hkVector4f m_source;
     int m_x[3];
-    int m_scratch;
+    float m_scratch;
     int m_refs;
     int m_index;
   };

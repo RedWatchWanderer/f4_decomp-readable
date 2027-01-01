@@ -25,7 +25,7 @@ public:
     float fRightConstraintPct;
     float fTopConstraintPct;
     float fBottomConstraintPct;
-    uint32_t fGamepadCursorSpeed;
+    float fGamepadCursorSpeed;
     uint32_t uiRegisteredCursors;
     bool bForceOSCursorPos;
 };

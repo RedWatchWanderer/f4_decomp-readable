@@ -150,7 +150,7 @@ namespace ns_BSScript_Internal_EventRelay_Save {
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
 struct StreamBuffer {
-  void *Capacity;
+  uint64_t  Capacity;
   void *Buffer;
   char *pHead;
 };

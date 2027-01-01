@@ -601,7 +601,7 @@ bool ActorPackage::GetFOEnableHellosToPlayer() const
 namespace ns_ActorPackage_GetFOEnableIdleChatterBehavior {
 struct ActorPackage {
     int PackageLock_OwningThread; int PackageLock_uiLockCount; int unk08; int unk0c; int unk10;
-    int unk14; int hTarget; int iCurrentProcedureIndex; int fPackageStartTime; int iModifiedPackageFlag;
+    int unk14; int hTarget; int iCurrentProcedureIndex; float fPackageStartTime; int iModifiedPackageFlag;
     unsigned short unk28 : 7;
     unsigned short unk28_high : 1;
     bool ActorPackage_GetFOEnableIdleChatterBehavior();
@@ -8018,7 +8018,7 @@ void SetDwordBitAt2D0Mask40000000(uint32_t* fields, bool abGuard) {
 // @f4 0x140df2ac0  bspathfinding/BSPathingRequest.h:147
 namespace ns_BSPathingRequest_SetActorHeight {
 struct BSPathingRequest {
-    void* f000; void* f008; void* f010; void* f018; void* Start_Location_pNavMesh; void* Start_Location_pNavMeshes; void* Start_Location_spCell; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* Goal_Location_pNavMesh; void* Goal_Location_pNavMeshes; void* Goal_Location_spCell; void* f080; void* f088; void* f090; void* Restrictions_spAvoidNodeArray; void* f0a0; void* f0a8; void* f0b0; void* f0b8; int ActorAttributes_fRadius;
+    void* f000; void* f008; void* f010; void* f018; void* Start_Location_pNavMesh; void* Start_Location_pNavMeshes; void* Start_Location_spCell; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* Goal_Location_pNavMesh; void* Goal_Location_pNavMeshes; void* Goal_Location_spCell; void* f080; void* f088; void* f090; void* Restrictions_spAvoidNodeArray; void* f0a0; void* f0a8; void* f0b0; void* f0b8; float ActorAttributes_fRadius;
     float ActorAttributes_fHeight;
     void SetActorHeight(float value);
 };

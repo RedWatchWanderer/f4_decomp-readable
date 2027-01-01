@@ -573,8 +573,8 @@ public:
         int m_mode;   // field names not known
         int m_extractedMotionBoneA;
         int m_extractedMotionBoneB;
-        int m_extractedMotionFactorA;
-        int m_extractedMotionFactorB;
+        float m_extractedMotionFactorA;
+        float m_extractedMotionFactorB;
     };
 
     typedef int(__cdecl* CompareNamesFunction)(const char* str1, const char* str2);

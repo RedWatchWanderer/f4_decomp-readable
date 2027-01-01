@@ -179,12 +179,12 @@ bool WeaponUtils_IsWeaponAttachBone(uint64_t* arNodeName) {
 namespace ns_TESObjectWEAP_RangedData_ctor {
 struct RangedData {
     void* pOverrideProjectile;
-    int32_t fFireSeconds;
+    float fFireSeconds;
     float fFiringRumbleLeftMotorStrength;
     float fFiringRumbleRightMotorStrength;
     float fFiringRumbleDuration;
-    int32_t fReloadSeconds;
-    int32_t fBoltChargeSeconds;
+    float fReloadSeconds;
+    float fBoltChargeSeconds;
     float fSightedTransitionSeconds;
     int32_t fRumblePeriod;
     int32_t eRumblePattern;
@@ -1446,22 +1446,22 @@ struct Settings
     char pad050[0x68 - 0x50];
     unsigned __int64 pAmmo;       // 0x68
     char pad070[0xC0 - 0x70];
-    unsigned int fAttackSeconds;             // 0xC0
-    unsigned int fReloadSpeed;             // 0xC4
-    unsigned int fSpeed;             // 0xC8
-    unsigned int fReach;             // 0xCC
-    unsigned int fMinRange;             // 0xD0
-    unsigned int fMaxRange;             // 0xD4
-    unsigned int fAttackDelaySec;             // 0xD8
-    unsigned int fDamageToWeaponMult;             // 0xDC
-    unsigned int fOutOfRangeDamageMult;             // 0xE0
-    unsigned int fSecondaryDamage;             // 0xE4
+    float fAttackSeconds;             // 0xC0
+    float fReloadSpeed;             // 0xC4
+    float fSpeed;             // 0xC8
+    float fReach;             // 0xCC
+    float fMinRange;             // 0xD0
+    float fMaxRange;             // 0xD4
+    float fAttackDelaySec;             // 0xD8
+    float fDamageToWeaponMult;             // 0xDC
+    float fOutOfRangeDamageMult;             // 0xE0
+    float fSecondaryDamage;             // 0xE4
     char padE8[0xEC - 0xE8];
-    unsigned int fWeight;             // 0xEC
+    float fWeight;             // 0xEC
     char padF0[0xF4 - 0xF0];
-    unsigned int fAttackActionPointCost;             // 0xF4
-    unsigned int fFullPowerSeconds;             // 0xF8
-    unsigned int fMinPowerPerShot;             // 0xFC
+    float fAttackActionPointCost;             // 0xF4
+    float fFullPowerSeconds;             // 0xF8
+    float fMinPowerPerShot;             // 0xFC
     char pad100[0x108 - 0x100];
     unsigned int eStaggerValue;            // 0x108
     unsigned int uiValue;            // 0x10C
@@ -1668,7 +1668,7 @@ struct Data {
     uint8_t unk00[0x78];
     uint64_t pEffect;
     uint8_t unk80[0x68];
-    uint32_t fCriticalChargeBonus;
+    float fCriticalChargeBonus;
     uint8_t unkEC[0x18];
     float fCriticalDamageMult;
     uint8_t unk108[8];

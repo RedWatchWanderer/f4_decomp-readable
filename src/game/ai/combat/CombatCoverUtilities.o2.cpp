@@ -1063,13 +1063,13 @@ float CombatCoverSearchData_QActorRadius(CombatCoverSearchData* self)
 struct Unk {
     int hActor;
     int Flags;
-    int OptimalRange_fMinRange;
-    int OptimalRange_fMaxRange;
-    int MaximumRange_fMinRange;
-    int MaximumRange_fMaxRange;
-    int fActorRadius;
-    int fActorHighAttackOffset;
-    int fActorLowAttackOffset;
+    float OptimalRange_fMinRange;
+    float OptimalRange_fMaxRange;
+    float MaximumRange_fMinRange;
+    float MaximumRange_fMaxRange;
+    float fActorRadius;
+    float fActorHighAttackOffset;
+    float fActorLowAttackOffset;
     float fActorSpeed;
 };
 

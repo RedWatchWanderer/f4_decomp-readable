@@ -1603,7 +1603,7 @@ public:
     void Initialize(unsigned int attempts, float distance, unsigned int mode, bool enabled);
 
 private:
-    unsigned int PathToStraightLineFailRatio;
+    float PathToStraightLineFailRatio;
     float distance;
     unsigned int modeAndFlags;
 };
@@ -1804,9 +1804,9 @@ struct BSNavmeshWaypoint
 		return *this;
 	}
 
-	uint32_t Position_x;  // 00
-	uint32_t Position_y;  // 04
-	uint32_t Position_z;  // 08
+	float Position_x;  // 00
+	float Position_y;  // 04
+	float Position_z;  // 08
 	uint16_t usTriangleIndex;  // 0C
 	uint16_t pad0E;
 	uint32_t uiFlags;  // 10
@@ -1815,7 +1815,7 @@ struct BSNavmeshWaypoint
 struct BGSProcedureRangeExecState_WaypointRecord
 {
 	float         fHeuristicScore;  // 00
-	uint32_t      fTime;  // 04
+	float      fTime;  // 04
 	BSNavmeshWaypoint Waypoint;   // 08
 };
 

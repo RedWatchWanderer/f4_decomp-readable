@@ -4989,7 +4989,7 @@ struct hkbEventProperty {
 struct hkbAnimationBindingWithTriggers_Trigger {
     hkbAnimationBindingWithTriggers_Trigger(const hkbAnimationBindingWithTriggers_Trigger& other);
 
-    uint32_t m_time;
+    float m_time;
     hkbEventProperty m_eventId;
 };
 

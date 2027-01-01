@@ -4153,7 +4153,7 @@ public:
     uint64_t uiUnknown278, uiUnknown280, uiUnknown288, uiUnknown290, uiUnknown298, uiUnknown2A0;
     uint64_t uiUnknown2A8, uiUnknown2B0, uiUnknown2B8, uiUnknown2C0, uiUnknown2C8;
     NiTFlags<unsigned int, Actor> m_uFlags;   // +0x2D0
-    uint32_t fUpdateTargetTimer;
+    float fUpdateTargetTimer;
 };
 
 class PlayerCharacter : public Actor {

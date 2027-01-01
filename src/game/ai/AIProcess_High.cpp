@@ -1975,7 +1975,7 @@ namespace ns_AIProcess_ResetDelayTimer {
 // The part's setting at +0x398.  src: reasoned name
 struct HighProcessData {
     char unknown000[0x398];
-    uint32_t fDelayTimer;
+    float fDelayTimer;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name

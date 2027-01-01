@@ -462,18 +462,18 @@ struct LocalEntryArray;
 
 struct Object
 {
-    uint32_t m_hierarchyGain;
-    uint32_t m_velocityDamping;
-    uint32_t m_accelerationGain;
-    uint32_t m_velocityGain;
-    uint32_t m_positionGain;
-    uint32_t m_positionMaxLinearVelocity;
-    uint32_t m_positionMaxAngularVelocity;
-    uint32_t m_snapGain;
-    uint32_t m_snapMaxLinearVelocity;
-    uint32_t m_snapMaxAngularVelocity;
-    uint32_t m_snapMaxLinearDistance;
-    uint32_t m_snapMaxAngularDistance;
+    float m_hierarchyGain;
+    float m_velocityDamping;
+    float m_accelerationGain;
+    float m_velocityGain;
+    float m_positionGain;
+    float m_positionMaxLinearVelocity;
+    float m_positionMaxAngularVelocity;
+    float m_snapGain;
+    float m_snapMaxLinearVelocity;
+    float m_snapMaxAngularVelocity;
+    float m_snapMaxLinearDistance;
+    float m_snapMaxAngularDistance;
 };
 
 struct EntryArray

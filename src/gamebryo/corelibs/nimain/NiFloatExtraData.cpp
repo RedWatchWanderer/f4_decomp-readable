@@ -195,7 +195,7 @@ public:
     NiFloatExtraData();
     virtual ~NiFloatExtraData();
 
-    uint32_t m_fValue;  // 18
+    float m_fValue;  // 18
 };
 
 NiFloatExtraData::NiFloatExtraData() : m_fValue(0)

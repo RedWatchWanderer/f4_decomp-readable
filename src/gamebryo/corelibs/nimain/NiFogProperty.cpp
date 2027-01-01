@@ -162,7 +162,7 @@ struct NiStream {
 struct NiFogProperty {
     unsigned char inherited[0x28];
     uint16_t m_uFlags;
-    uint32_t m_fDepth;
+    float m_fDepth;
     float m_kNearColor[3];
 };
 

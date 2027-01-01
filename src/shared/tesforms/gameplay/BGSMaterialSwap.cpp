@@ -1288,7 +1288,7 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString cSwapMaterial;
-    uint32_t fColorRemappingIndex;
+    float fColorRemappingIndex;
     __forceinline Entry(const Entry& o) : cSwapMaterial(o.cSwapMaterial), fColorRemappingIndex(o.fColorRemappingIndex) {}
     __forceinline Entry& operator=(const Entry& o) {
         cSwapMaterial = o.cSwapMaterial;
@@ -1482,7 +1482,7 @@ public:
 // A string paired with a 32-bit value.  src: reasoned name
 struct CountedString {
     BSFixedString cSwapMaterial;  // +0x00
-    uint32_t fColorRemappingIndex;      // +0x08
+    float fColorRemappingIndex;      // +0x08
 };
 
 // A destination record: a name, a counted string and the owning path.  src: reasoned name

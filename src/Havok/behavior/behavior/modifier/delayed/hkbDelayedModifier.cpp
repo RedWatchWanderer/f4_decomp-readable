@@ -48,8 +48,8 @@ struct hkbDelayedModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
-    int m_delaySeconds; // +0x60
-    int m_durationSeconds; // +0x64
+    float m_delaySeconds; // +0x60
+    float m_durationSeconds; // +0x64
     int m_secondsElapsed; // +0x68
     unsigned char m_isActive; // +0x6c
 };
@@ -57,8 +57,8 @@ struct hkbDelayedModifier
 struct Object2
 {
     uint8_t pad0[0x60];
-    int m_delaySeconds; // +0x60
-    int m_durationSeconds; // +0x64
+    float m_delaySeconds; // +0x60
+    float m_durationSeconds; // +0x64
 };
 
 extern unsigned char hkbDelayedModifier_vftable[];
@@ -83,7 +83,7 @@ struct hkbDelayedModifier;
 struct hkbDelayedModifier
 {
     uint8_t pad0[0x68];
-    int m_secondsElapsed; // +0x68
+    float m_secondsElapsed; // +0x68
     unsigned char m_isActive; // +0x6c
 };
 

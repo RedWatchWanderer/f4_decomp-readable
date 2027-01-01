@@ -1225,10 +1225,10 @@ struct StaticAvoidNode {
         uiFlags = other.uiFlags;
     }
 
-    uint32_t Location_x;
-    uint32_t Location_y;
-    uint32_t Location_z;
-    uint32_t fRadius;
+    float Location_x;
+    float Location_y;
+    float Location_z;
+    float fRadius;
     uint32_t uiFlags;
 };
 
@@ -1253,10 +1253,10 @@ uint32_t StaticAvoidNodeArrayScrap::Add(const StaticAvoidNode& aValue)
 // @f4 0x140f4f250  bscore/BSTArray.inl:584
 struct ArrayRecord
 {
-    uint32_t Location_x;
-    uint32_t Location_y;
-    uint32_t Location_z;
-    uint32_t fRadius;
+    float Location_x;
+    float Location_y;
+    float Location_z;
+    float fRadius;
     uint32_t uiFlags;
 };
 

@@ -60,7 +60,7 @@ public:
     const char* EventToReachNode;                  // 40 (BSFixedString)
     const char* StateVariableToSet;              // 48 (BSFixedString)
     uint32_t iStateToSet;                    // 50
-    uint32_t fMoveStopDistanceSpeedFactor;                    // 54
+    float fMoveStopDistanceSpeedFactor;                    // 54
 };
 
 // src: RTTI
@@ -73,7 +73,7 @@ public:
     float MovementDirection_y;
     float MovementDirection_z;
     BSFixedString PlaybackSpeedVariable;
-    uint32_t fSpeed;
+    float fSpeed;
 };
 
 // src: RTTI (class name and vtable)
@@ -638,7 +638,7 @@ template unsigned int BSTObjectArena<AnimationSpeedInformationTypes::AnimationSt
 // @f4 0x1416f0cf0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteClasses {
 struct RequestedSpeed {
-    uint32_t fRequestedSpeed;
+    float fRequestedSpeed;
 };
 
 struct SpeedEntry {
@@ -1756,7 +1756,7 @@ struct BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed
 {
     BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed* BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_ctor();
 
-    uint32_t First;
+    float First;
     RequestedSpeed member; // 0x04
 };
 

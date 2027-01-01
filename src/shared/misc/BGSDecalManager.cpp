@@ -6484,7 +6484,7 @@ bool FlaggedRecord::BGSImpactData_HasParallaxShadows() const
 // @f4 0x140187800  shared/tesforms/gameplay/DecalData.h:108
 namespace ns_DecalData_HasParallaxShadows {
 struct DecalData {
-    void* f000; void* f008; void* f010; int Data_fParallaxScale; char Data_cParallaxPasses;
+    void* f000; void* f008; void* f010; float Data_fParallaxScale; char Data_cParallaxPasses;
     unsigned char Data_cFlags;
     bool HasParallaxShadows();
 };

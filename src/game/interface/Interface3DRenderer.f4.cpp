@@ -428,7 +428,7 @@ struct Interface3D_Renderer_LightParams {
     }
 
     int32_t Type;
-    int32_t fSpotFOV;
+    float fSpotFOV;
     uint64_t unk08;
     uint64_t unk10;
     Unknown_Ref spLookAtObject;

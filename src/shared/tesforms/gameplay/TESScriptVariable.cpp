@@ -34,7 +34,7 @@ struct DestString {
 
 struct Dest {
     int data_uiID;
-    int data_fValue;
+    float data_fValue;
     char data_bIsInteger;
     char unk09;
     short unk0a;
@@ -44,7 +44,7 @@ struct Dest {
 
 struct Src {
     int data_uiID;
-    int data_fValue;
+    float data_fValue;
     char data_bIsInteger;
     char unk09;
     short unk0a;

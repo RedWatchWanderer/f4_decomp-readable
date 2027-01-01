@@ -192,10 +192,10 @@ struct Loader_141ba96e0 {
 };
 
 struct Values_141ba96e0 {
-    uint32_t m_fW;
-    uint32_t m_fX;
-    uint32_t m_fY;
-    uint32_t m_fZ;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 void NiQuaternion_LoadBinary(Values_141ba96e0* values, Loader_141ba96e0* loader)

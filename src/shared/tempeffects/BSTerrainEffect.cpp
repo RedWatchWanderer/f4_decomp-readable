@@ -345,7 +345,7 @@ struct UnkObject {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t pCell;
-    uint32_t fAge;
+    float fAge;
     uint8_t bInitialized;
 };
 

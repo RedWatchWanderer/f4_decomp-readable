@@ -2637,7 +2637,7 @@ struct UnkObject {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t fDistance;
+    float fDistance;
     uint16_t usUserData;
 };
 

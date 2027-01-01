@@ -5319,7 +5319,7 @@ extern "C" {
 
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 CombatUtilities_CheckDistanceProxy* CombatUtilities_CheckBoundDistance_TESObjectREFR_NiPoint3A(CombatUtilities_CheckDistanceProxy* self, void* arArg1, void* arArg2) {

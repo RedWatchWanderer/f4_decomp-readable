@@ -98,7 +98,7 @@ public:
     BSBlendTreadTransfInterpolator();
     virtual ~BSBlendTreadTransfInterpolator();
 
-    uint32_t fCurrLerp;  // 48
+    float fCurrLerp;  // 48
 };
 
 BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator() : fCurrLerp(0)

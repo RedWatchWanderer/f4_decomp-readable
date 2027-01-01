@@ -1729,7 +1729,7 @@ struct NiRefObject
 struct CombatUtilities_CheckDistanceProxy
 {
     float fDistanceSquared; // +0x0
-    int fOffsetDistance; // +0x4
+    float fOffsetDistance; // +0x4
 };
 
 struct StackObj20
@@ -14276,8 +14276,8 @@ struct CombatPath {
     int unk064;
     int unk068;
     int unk06C;
-    int CoverTimer_fStartTime;
-    int CoverTimer_fTargetTime;
+    float CoverTimer_fStartTime;
+    float CoverTimer_fTargetTime;
     int unk078;
     int unk07C;
     int unk080;
@@ -14296,10 +14296,10 @@ struct CombatPath {
     int unk0B4;
     int m_state;                 // 0xb8
     int InternalFlags;
-    int UpdateTimer_fStartTime;
-    int UpdateTimer_fTargetTime;
-    int fPathLength;
-    int fFollowPathLength;
+    float UpdateTimer_fStartTime;
+    float UpdateTimer_fTargetTime;
+    float fPathLength;
+    float fFollowPathLength;
     void* m_sharedPath;          // 0xd0
     int unk0D8;
     int unk0DC;
@@ -14307,26 +14307,26 @@ struct CombatPath {
     int unk0E4;
     int unk0E8;
     int unk0EC;
-    int GoalData_Goal_Location_x;
-    int GoalData_Goal_Location_y;
-    int GoalData_Goal_Location_z;
+    float GoalData_Goal_Location_x;
+    float GoalData_Goal_Location_y;
+    float GoalData_Goal_Location_z;
     int unk0FC;
     int unk100;
     int unk104;
-    int GoalData_OptimalRange_fMinRange;
-    int GoalData_OptimalRange_fMaxRange;
-    int GoalData_MaximumRange_fMinRange;
-    int GoalData_MaximumRange_fMaxRange;
+    float GoalData_OptimalRange_fMinRange;
+    float GoalData_OptimalRange_fMaxRange;
+    float GoalData_MaximumRange_fMinRange;
+    float GoalData_MaximumRange_fMaxRange;
     int unk118;
     int unk11C;
     int unk120;
     int unk124;
-    int GoalData_LOSLocationOffset_x;
-    int GoalData_LOSLocationOffset_y;
-    int GoalData_LOSLocationOffset_z;
-    int GoalData_GoalLocation_x;
-    int GoalData_GoalLocation_y;
-    int GoalData_GoalLocation_z;
+    float GoalData_LOSLocationOffset_x;
+    float GoalData_LOSLocationOffset_y;
+    float GoalData_LOSLocationOffset_z;
+    float GoalData_GoalLocation_x;
+    float GoalData_GoalLocation_y;
+    float GoalData_GoalLocation_z;
     int unk140;
     int unk144;
     int unk148;

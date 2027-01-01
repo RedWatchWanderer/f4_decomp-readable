@@ -9,8 +9,8 @@
 // @f4 0x140296780  shared/regions/TESRegionPoint.cpp:21
 struct Record
 {
-    unsigned int Point_x;
-    unsigned int Point_y;
+    float Point_x;
+    float Point_y;
 };
 
 // src: reasoned - clears both record fields and returns the record.

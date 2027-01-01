@@ -22,7 +22,7 @@ struct FanEdgeType
 {
     uint32_t node1;
     uint32_t node2;
-    uint32_t slope;
+    float slope;
 };
 
 // A deque-style container: blocks of 16 elements reached through a block map.
@@ -85,7 +85,7 @@ struct HorizontalEdgeType
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t y;
+    float y;
     uint32_t lv;
     uint32_t rv;
 };
@@ -152,7 +152,7 @@ struct Hairliner
 {
     const void* vtable;          // 0x000
     void* pHeap;             // 0x008
-    uint32_t Epsilon;             // 0x010
+    float Epsilon;             // 0x010
     float IntersectionEpsilon;                // 0x014
     float Width;                // 0x018
     List Paths;       // 0x020
@@ -365,8 +365,8 @@ Entry* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_operator_index_H
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner_2 {
 struct Entry12
 {
-	int x;
-	int y;
+	float x;
+	float y;
 	int alpha;
 };
 
@@ -927,7 +927,7 @@ void Hairliner::FinalizePath(unsigned, unsigned, bool, bool)
 struct Scaleform_Render_Hairliner_GetLastX_Entry
 {
     float    x;
-    uint32_t y;
+    float y;
 };
 
 // Reasoned: a deque of 16-entry blocks; the value of the last entry.
@@ -3650,7 +3650,7 @@ struct FanEdgeType
 {
     uint32_t node1;
     uint32_t node2;
-    uint32_t slope;
+    float slope;
 };
 
 struct Scaleform_Render_ArrayPaged
@@ -3761,8 +3761,8 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_R
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_OutVertexType {
 struct OutVertexType
 {
-    uint32_t x;
-    uint32_t y;
+    float x;
+    float y;
     uint32_t alpha;
 };
 

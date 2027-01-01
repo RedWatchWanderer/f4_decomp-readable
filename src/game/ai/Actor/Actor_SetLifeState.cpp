@@ -121,7 +121,7 @@ struct RadioReceiverData {
     RadioReceiverData() : pOutputOverride(0), fFrequency(0), fVolume(1.0f), bActive(true), NoStatic(false) {}
 
     void* pOutputOverride;
-    unsigned int fFrequency;
+    float fFrequency;
     float fVolume;
     bool bActive;
     bool NoStatic;

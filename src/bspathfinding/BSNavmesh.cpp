@@ -2942,7 +2942,7 @@ struct BSNavmeshTriangle {
     uint16_t Vertices[3];
     uint16_t unk06;
     uint32_t unk08;
-    uint32_t fHeight;
+    float fHeight;
     uint64_t unk10;
 };
 
@@ -3972,7 +3972,7 @@ struct NiPoint3 {
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];
     unsigned short Triangles[3];
-    unsigned fHeight;
+    float fHeight;
     unsigned TriangleFlags;
     unsigned extra;
     bool isDisabled() const { return ((TriangleFlags >> 5) & 1) != 0; }

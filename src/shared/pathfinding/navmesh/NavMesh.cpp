@@ -711,9 +711,9 @@ public:
 class BSNavmeshInfo {
 public:
     uint32_t NavMeshID;
-    uint32_t ApproxLocation_x;
-    uint32_t ApproxLocation_y;
-    uint32_t ApproxLocation_z;
+    float ApproxLocation_x;
+    float ApproxLocation_y;
+    float ApproxLocation_z;
     uint32_t location;
     uint32_t pathingFlags;
     uint32_t* pAdjacentMeshesA;
@@ -5259,9 +5259,9 @@ struct BSNavmeshWaypoint {
         uiFlags = other.uiFlags;
     }
 
-    uint32_t Position_x;
-    uint32_t Position_y;
-    uint32_t Position_z;
+    float Position_x;
+    float Position_y;
+    float Position_z;
     uint16_t usTriangleIndex;
     uint32_t uiFlags;
 };

@@ -5,7 +5,7 @@
 struct Obj;
 struct Sub
 {
-    int First;
+    float First;
     unsigned char Second;
 };
 

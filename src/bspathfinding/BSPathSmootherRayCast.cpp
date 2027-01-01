@@ -1186,7 +1186,7 @@ struct PathSmootherCountPreferredPercentFunctor
     EdgeFilterFunctor& rBaseFunctor;                        // 0x00
     PathTriangleArePreferredFunctor& rDetectionFunctor;  // 0x08
     NiPoint3 LastLocation;                                  // 0x10
-    uint32_t fTotalCost;                                       // 0x1c
+    float fTotalCost;                                       // 0x1c
     float fPreferredCostFactor;                             // 0x20
     bool bCurrentIsPreferred;                                    // 0x24
 };

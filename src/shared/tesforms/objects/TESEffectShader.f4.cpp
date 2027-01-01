@@ -36,7 +36,7 @@ public:
   void *pNodeFilterFunction, *spBaseTexture, *spPaletteTexture;
   Slot slot;
   void *p30, *p38, *p40;
-  unsigned RimColor_a;
+  float RimColor_a;
   Scale3 fillScale;
   float fUOffset, fVOffset;
   Scale3 rimScale;

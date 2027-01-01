@@ -609,7 +609,7 @@ struct ContactPointInfo
     __m128 m_contactPoint_m_position;
     __m128 m_contactPoint_m_separatingNormal;
     uint32_t m_otherBodyId;
-    uint32_t m_stickyFactor;
+    float m_stickyFactor;
     uint32_t m_characterShapeKey;
     uint32_t m_otherBodyShapeKey;
     uint8_t m_contactType;

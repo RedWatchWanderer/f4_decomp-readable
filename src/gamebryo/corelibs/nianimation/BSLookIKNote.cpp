@@ -230,7 +230,7 @@ struct Arg1;
 struct BSLookIKNote
 {
 	char pad00[0x18];
-	unsigned int fGain;
+	float fGain;
 	unsigned int eState;
     void CopyMembers(Arg1* apArg1);
 };
@@ -238,7 +238,7 @@ struct BSLookIKNote
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned int fGain;
+	float fGain;
 	unsigned int eState;
 };
 
@@ -309,7 +309,7 @@ public:
 
     unsigned int eType;
     float fTime;
-    unsigned int fGain;
+    float fGain;
     unsigned int eState;
 };
 

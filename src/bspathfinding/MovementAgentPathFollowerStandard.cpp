@@ -697,7 +697,7 @@ private:
     NiNode* spPathDebugGeometry;
     NiNode* spCurrentStateDebugGeometry;
     IPathFollowerState* pCurrentState;
-    uint32_t fPointOnRadiusParameter;
+    float fPointOnRadiusParameter;
     MotionMeasurement previousMotion;
     int32_t uiNextNodeWithAction;
     void* owner;
@@ -2842,8 +2842,8 @@ struct MovementHandlerUpdateDataSmallDelta
 
 struct NiPoint3A
 {
-    unsigned int x;     // +0x00
-    unsigned int y;     // +0x04
+    float x;     // +0x00
+    float y;     // +0x04
     float z;        // +0x08
     unsigned int unk0C;     // +0x0c
 };

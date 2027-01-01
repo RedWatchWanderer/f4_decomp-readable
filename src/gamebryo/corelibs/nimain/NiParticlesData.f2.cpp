@@ -71,8 +71,8 @@ struct NiGeometryData
     NiColorA* m_pkSubTextureOffsets;
     uint8_t* m_pucTextureIndices;
     uint32_t m_uiSubTextureOffsetCount;
-    uint32_t fAspectRatio;
-    uint32_t fSpeedToAspectAspect2;
+    float fAspectRatio;
+    float fSpeedToAspectAspect2;
     float fSpeedToAspectSpeed1;
     float fSpeedToAspectSpeed2;
     uint16_t usFlags;

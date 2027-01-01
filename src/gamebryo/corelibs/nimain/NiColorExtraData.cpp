@@ -216,16 +216,16 @@ struct TargetStruct
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t m_kColorA_r;
-    uint32_t m_kColorA_g;
-    uint32_t m_kColorA_b;
+    float m_kColorA_r;
+    float m_kColorA_g;
+    float m_kColorA_b;
 };
 
 struct SourceStruct
 {
-    uint32_t r;
-    uint32_t g;
-    uint32_t b;
+    float r;
+    float g;
+    float b;
 };
 
 extern "C" void NiColorExtraData_SetValue_NiColor(TargetStruct* dest, SourceStruct* kColor)

@@ -3910,7 +3910,7 @@ class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
 public:
     BGSPackageDataInt* BGSPackageDataBasicTemplate_scalar_deleting_dtor_float(uint32_t flags);
 
-    int32_t Data; // 0x10
+    float Data; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
@@ -4084,7 +4084,7 @@ class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
 public:
     BGSPackageDataInt* BGSPackageDataSaveableTemplate_scalar_deleting_dtor_float(uint32_t flags);
 
-    int32_t Data; // 0x10
+    float Data; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
@@ -4473,7 +4473,7 @@ class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
 public:
     BGSPackageDataInt* BGSPackageDataFloat_scalar_deleting_dtor(uint32_t flags);
 
-    int32_t Data; // 0x10
+    float Data; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
@@ -5090,7 +5090,7 @@ struct PackageDataLocation
 struct NamedPackageData
 {
     unsigned char reserved[0x10];
-    const void* NameAndFlags;
+    uint64_t NameAndFlags;
     PackageLocation* Pointer;
 };
 

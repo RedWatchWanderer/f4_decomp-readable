@@ -117,7 +117,7 @@ struct File {
 // A record with a 4-byte field at +0x78.  src: reasoned name
 struct Record {
     char unknown000[0x78];
-    uint32_t m_fEmitterRadius;
+    float m_fEmitterRadius;
 
     void NiPSysSphereEmitter_SaveBinary(File* kStream);
 };
@@ -207,7 +207,7 @@ public:
     NiPSysSphereEmitter();
     virtual ~NiPSysSphereEmitter();
 
-    uint32_t m_fEmitterRadius;  // 78
+    float m_fEmitterRadius;  // 78
 };
 
 NiPSysSphereEmitter::NiPSysSphereEmitter() : m_fEmitterRadius(0)

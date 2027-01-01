@@ -175,7 +175,7 @@ protected:
 private:
     unsigned char _pad58[8];
     __m128 m_targetPosition;
-    uint32_t m_radius;
+    float m_radius;
     unsigned char _pad74[12];
     __m128 m_movementDirection;
     uint32_t m_triggerEvent_m_id;

@@ -8959,9 +8959,9 @@ struct Font
     unsigned int unk04;
     unsigned int RefCount;
     unsigned int unk0c;
-    unsigned int Ascent;
-    unsigned int Descent;
-    unsigned int Leading;
+    float Ascent;
+    float Descent;
+    float Leading;
     unsigned int Flags;
     unsigned int GetCodePage() const;
 };
@@ -9838,7 +9838,7 @@ namespace ns_Scaleform_GFx_FontData_GetGlyphWidth {
 // src: reasoned name
 struct AdvanceEntry
 {
-    int Advance;            // +0x00
+    float Advance;            // +0x00
     int m_iField4;            // +0x04
     unsigned short Width; // +0x08
     char padA[0x02];

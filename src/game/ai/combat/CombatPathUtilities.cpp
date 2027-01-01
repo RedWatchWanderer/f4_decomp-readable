@@ -2610,17 +2610,17 @@ struct CombatPathingGoalPolicyFollow {
     uint64_t Goal_pNavMesh;
     uint16_t Goal_usTriangle;
     uint8_t unk12[6];
-    uint32_t Goal_Location_x;
-    uint32_t Goal_Location_y;
-    uint32_t Goal_Location_z;
+    float Goal_Location_x;
+    float Goal_Location_y;
+    float Goal_Location_z;
     uint8_t unk24[4];
     uint32_t hTarget;
-    uint32_t fTargetAimHeading;
-    uint32_t fTargetRadius;
-    uint32_t fDistance;
+    float fTargetAimHeading;
+    float fTargetRadius;
+    float fDistance;
     uint8_t unk38[0x20];
     uint64_t unk58;
-    uint32_t TargetPath_fPosition;
+    float TargetPath_fPosition;
 };
 
 extern "C" void CombatPathingGoalPolicyFollow_operator_assign(CombatPathingGoalPolicyFollow* self, CombatPathingGoalPolicyFollow* arPolicy)
@@ -21656,7 +21656,7 @@ struct CombatPathRequestGeneric {
     PointerArray GoalData_GoalLocationArray;
     OwnerId owner;
     void* GoalData_TargetPath_spPath;
-    uint32_t GoalData_TargetPath_fPosition;
+    float GoalData_TargetPath_fPosition;
     void* SearchData_pSearch;
     void* SearchData_pRequest;
     uint32_t flags;

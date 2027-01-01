@@ -4873,7 +4873,7 @@ void CombatChargingSearchData::Save(BGSSaveGameBuffer& apSaveGameBuffer) const {
 
 // @f4 0x140851b70  game/ai/combat/CombatBehaviorChargingMovement.cpp:1111
 namespace ns_CombatChargingSearchData_LoadGame {
-struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(const void*,unsigned,unsigned);};struct Point{float x,y,z;};struct CombatChargingSearchData{void* unk00;void* unk08;Point StartLocation;Point GoalLocation;Point StartDirection;Point ChosenLocation;unsigned fStartAngle;unsigned fGoalAngle;unsigned fCurrentAngle;unsigned fStartDistance;unsigned fChargeDistance;unsigned fRange;unsigned uiDirection;bool bConsiderDirectPath;bool bIsSideChosen;bool bSidePreference;void CombatChargingSearchData_LoadGame(BGSLoadGameBuffer*);};
+struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(const void*,unsigned,unsigned);};struct Point{float x,y,z;};struct CombatChargingSearchData{void* unk00;void* unk08;Point StartLocation;Point GoalLocation;Point StartDirection;Point ChosenLocation;float fStartAngle;float fGoalAngle;float fCurrentAngle;float fStartDistance;float fChargeDistance;float fRange;unsigned uiDirection;bool bConsiderDirectPath;bool bIsSideChosen;bool bSidePreference;void CombatChargingSearchData_LoadGame(BGSLoadGameBuffer*);};
 void CombatChargingSearchData::CombatChargingSearchData_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&StartLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&GoalLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&StartDirection,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ChosenLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fStartAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fGoalAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCurrentAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fStartDistance,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fChargeDistance,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fRange,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uiDirection,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bConsiderDirectPath,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bIsSideChosen,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bSidePreference,1,1);}
 }   // namespace ns_CombatChargingSearchData_LoadGame
 
@@ -8162,7 +8162,7 @@ extern "C" {
 
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 void* CombatUtilities_CheckDistance_Actor_NiPoint3(CombatUtilities_CheckDistanceProxy* self, void* arArg1, void* arArg2) {
@@ -8185,7 +8185,7 @@ struct CombatHandlePtr_Actor {
 // src: reasoned name. A float result with a cleared word after it.
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;     // 00
-    uint32_t fOffsetDistance;  // 04
+    float fOffsetDistance;  // 04
 };
 
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* first, void* second);  // computes the value
@@ -8212,7 +8212,7 @@ struct CombatHandlePtr_Actor {
 // src: reasoned name. A float result with a cleared word after it.
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;     // 00
-    uint32_t fOffsetDistance;  // 04
+    float fOffsetDistance;  // 04
 };
 
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* first, void* second);  // computes the value
@@ -8239,7 +8239,7 @@ struct CombatHandlePtr_Actor {
 // src: reasoned name. A float result with a cleared word after it.
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;     // 00
-    uint32_t fOffsetDistance;  // 04
+    float fOffsetDistance;  // 04
 };
 
 float CombatUtilities_CalculateDistanceSquared_NiPoint3(void* first, void* second);  // computes the value
@@ -18231,9 +18231,9 @@ struct CombatPathRequestGeneric {
     uint64_t GoalData_Goal_pNavMesh;
     uint16_t GoalData_Goal_usTriangle;
     char pad0[6];
-    uint32_t GoalData_Goal_Location_x;
-    uint32_t GoalData_Goal_Location_y;
-    uint32_t GoalData_Goal_Location_z;
+    float GoalData_Goal_Location_x;
+    float GoalData_Goal_Location_y;
+    float GoalData_Goal_Location_z;
     char pad1[4];
     RefCounted* GoalData_spTargetLocationSearch;
     RefCounted* GoalData_spSearchData;
@@ -18245,9 +18245,9 @@ struct CombatPathingGoalPolicyCharge {
     uint64_t Goal_pNavMesh;
     uint16_t Goal_usTriangle;
     char pad0[6];
-    uint32_t Goal_Location_x;
-    uint32_t Goal_Location_y;
-    uint32_t Goal_Location_z;
+    float Goal_Location_x;
+    float Goal_Location_y;
+    float Goal_Location_z;
     char pad1[4];
     RefCounted* spTargetLocationSearch;
     RefCounted* spSearchData;
@@ -18394,7 +18394,7 @@ struct CombatPathDestinationActor
     float UpdateRefTimer_fStartTime;
     float UpdateRefTimer_fTargetTime;
     uint32_t unk34;
-    uint32_t fHeight;
+    float fHeight;
     uint32_t unk3C;
 
     void Init()
@@ -20410,8 +20410,8 @@ public:
     BSNavmesh* Goal_pNavMesh;                                     // 0x08
     uint16_t Goal_usTriangle;                                     // 0x10
     __declspec(align(8)) uint32_t Goal_Location_x;              // 0x18
-    uint32_t Goal_Location_y;                                   // 0x1C
-    uint32_t Goal_Location_z;                                   // 0x20
+    float Goal_Location_y;                                   // 0x1C
+    float Goal_Location_z;                                   // 0x20
     SmartPointer<RefCounted> spTargetLocationSearch;     // 0x28
     SmartPointer<RefCounted> spSearchData;    // 0x30
 };

@@ -205,7 +205,7 @@ void ActorRollChannel_Actor_float_operator_call(void* a, void* b, void* c, Scale
 // @f4 0x140f62b30  game/ai/animation/ActorAnimationChannels.cpp:164
 namespace ns_ActorTurnDeltaChannel_Actor_float_ctor {
 struct Integer {
-    int LastTurnDelta;
+    float LastTurnDelta;
 };
 
 Integer* ActorTurnDeltaChannel_Actor_float_ctor(Integer* integer)
@@ -272,7 +272,7 @@ void ActorPitchDeltaChannel_Actor_float_operator_call(void* a, void* b, void* c,
 namespace ns_ActorDirectionChannel_Actor_float_ctor {
 struct ActorDirectionChannel_Actor_float
 {
-	unsigned int LastDirection;
+	float LastDirection;
 	unsigned char bLastFrozen;
 };
 
@@ -448,7 +448,7 @@ void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 namespace ns_ActorDirectionDegreesChannel_Actor_float_ctor {
 struct ActorDirectionDegreesChannel_Actor_float
 {
-	unsigned int LastDirection;
+	float LastDirection;
 	unsigned char bLastFrozen;
 };
 
@@ -1248,7 +1248,7 @@ float PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* 
 // @f4 0x140f639e0  game/ai/animation/ActorAnimationChannels.cpp:601
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_ctor {
 struct Integer {
-    int LastDirection;
+    float LastDirection;
 };
 
 Integer* PlayerDirectionSmoothedChannel_Actor_float_ctor(Integer* integer)
@@ -1281,7 +1281,7 @@ void PlayerDirectionSmoothedChannel_Actor_float_Reset(PlayerDirectionSmoothedCha
 // @f4 0x140f63ba0  game/ai/animation/ActorAnimationChannels.cpp:646
 namespace ns_PlayerControllerXSumChannel_Actor_float_ctor {
 struct Integer {
-    int XSum;
+    float XSum;
 };
 
 Integer* PlayerControllerXSumChannel_Actor_float_ctor(Integer* integer)
@@ -1303,7 +1303,7 @@ void PlayerControllerXSumChannel_Actor_float_Reset(Obj* self) { self->m_value = 
 // @f4 0x140f63c90  game/ai/animation/ActorAnimationChannels.cpp:681
 namespace ns_PlayerControllerYSumChannel_Actor_float_ctor {
 struct Integer {
-    int YSum;
+    float YSum;
 };
 
 Integer* PlayerControllerYSumChannel_Actor_float_ctor(Integer* integer)

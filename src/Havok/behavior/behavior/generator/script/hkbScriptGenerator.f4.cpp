@@ -56,7 +56,7 @@ public:
     int64_t m_state1;                  // b8 // src: reasoned name
     int64_t m_state2;                  // c0 // src: reasoned name
     int32_t m_refOnDeactivate;                  // c8 // src: reasoned name
-    int32_t m_timeStep;                  // cc // src: reasoned name
+    float m_timeStep;                  // cc // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141ef2b70

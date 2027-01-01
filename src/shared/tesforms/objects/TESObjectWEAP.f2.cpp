@@ -543,11 +543,11 @@ struct TESObjectWEAP_RangedData
 	{}
 
 	void* pOverrideProjectile;
-	int fFireSeconds;
+	float fFireSeconds;
 	float fFiringRumbleLeftMotorStrength;
 	float fFiringRumbleRightMotorStrength;
 	float fFiringRumbleDuration;
-	int fReloadSeconds;
+	float fReloadSeconds;
 	float fBoltChargeSeconds;
 	float fSightedTransitionSeconds;
 	int fRumblePeriod;
@@ -609,11 +609,11 @@ struct TESObjectWEAP_RangedData
 	{}
 
 	void* pOverrideProjectile;
-	int fFireSeconds;
+	float fFireSeconds;
 	float fFiringRumbleLeftMotorStrength;
 	float fFiringRumbleRightMotorStrength;
 	float fFiringRumbleDuration;
-	int fReloadSeconds;
+	float fReloadSeconds;
 	float fBoltChargeSeconds;
 	float fSightedTransitionSeconds;
 	int fRumblePeriod;
@@ -675,11 +675,11 @@ struct TESObjectWEAP_RangedData
 	{}
 
 	void* pOverrideProjectile;
-	int fFireSeconds;
+	float fFireSeconds;
 	float fFiringRumbleLeftMotorStrength;
 	float fFiringRumbleRightMotorStrength;
 	float fFiringRumbleDuration;
-	int fReloadSeconds;
+	float fReloadSeconds;
 	float fBoltChargeSeconds;
 	float fSightedTransitionSeconds;
 	int fRumblePeriod;
@@ -741,11 +741,11 @@ struct TESObjectWEAP_RangedData
 	{}
 
 	void* pOverrideProjectile;
-	int fFireSeconds;
+	float fFireSeconds;
 	float fFiringRumbleLeftMotorStrength;
 	float fFiringRumbleRightMotorStrength;
 	float fFiringRumbleDuration;
-	int fReloadSeconds;
+	float fReloadSeconds;
 	float fBoltChargeSeconds;
 	float fSightedTransitionSeconds;
 	int fRumblePeriod;
@@ -807,7 +807,7 @@ struct TESObjectWEAP_RangedData
 	{}
 
 	void* pOverrideProjectile;
-	int fFireSeconds;
+	float fFireSeconds;
 	float fFiringRumbleLeftMotorStrength;
 	float fFiringRumbleRightMotorStrength;
 	float fFiringRumbleDuration;

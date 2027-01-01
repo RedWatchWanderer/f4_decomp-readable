@@ -1550,7 +1550,7 @@ BSTScatterTableEntry_unsigned_int_float* BSTScatterTableKernel::BSTScatterTableK
 // @f4 0x1405cf5e0  bscore/BSTScatterTable.h:301
 struct HashEntryLarge {
     uint32_t Key;
-    uint32_t Value_kPosition_x;
+    float Value_kPosition_x;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1874,7 +1874,7 @@ void BGSCharacterMorph_Transform_operator_assign(void*,void*);
 
 struct BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform {
     uint32_t Key;
-    uint32_t Value_kPosition_x;
+    float Value_kPosition_x;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -4693,7 +4693,7 @@ void BSTScatterTableKernel_RemoveAt_Actor(Arg* a, Arg* apTable, Arg* auiHashValu
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_float_Iterator {
 struct BSTScatterTableEntry_unsigned_int_float {
     uint32_t Key;
-    uint32_t Value;
+    float Value;
     BSTScatterTableEntry_unsigned_int_float* pNext;
 };
 

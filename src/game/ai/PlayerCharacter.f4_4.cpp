@@ -447,7 +447,7 @@ struct PLAYER_TARGET_LOC {
     void* iArrivalFuncData;
     BSPointerHandle hFurnitureRef;
     BSPointerHandle hFastTravelMarker;
-    uint32_t fFastTravelDist;
+    float fFastTravelDist;
     bool bResetWeather;
     bool bAllowAutoSave;
     bool bPreventLoadMenu;

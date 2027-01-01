@@ -5080,10 +5080,10 @@ struct SourceData // src: reasoned
     TransformBlock block40;     // 0x40..0x4F
     uint32_t       value50;     // 0x50
     Vector3f       vec54;       // 0x54..0x5F
-    uint32_t       m_kLocal_m_Translate_x;      // 0x60
-    uint32_t       m_kLocal_m_Translate_y;      // 0x64
-    uint32_t       m_kLocal_m_Translate_z;      // 0x68
-    uint32_t       m_kLocal_m_fScale;      // 0x6C
+    float       m_kLocal_m_Translate_x;      // 0x60
+    float       m_kLocal_m_Translate_y;      // 0x64
+    float       m_kLocal_m_Translate_z;      // 0x68
+    float       m_kLocal_m_fScale;      // 0x6C
     uint64_t       extra[18];   // 0x70..0xFF
     void*          m_spCollisionObject; // 0x100
 };
@@ -10756,9 +10756,9 @@ BSDismember_SeveredLimbData::~BSDismember_SeveredLimbData()
 namespace ns_BSTPoint3_float_BSTPointDefaultOps_float_operator_assign {
 struct TargetStruct
 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 extern "C" TargetStruct* BSTPoint3_float_BSTPointDefaultOps_float_operator_assign(TargetStruct* dest, TargetStruct* src)
@@ -10775,9 +10775,9 @@ extern "C" TargetStruct* BSTPoint3_float_BSTPointDefaultOps_float_operator_assig
 namespace ns_BSTPoint3Base_float_operator_assign {
 struct TargetStruct
 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 extern "C" TargetStruct* BSTPoint3Base_float_operator_assign(TargetStruct* dest, TargetStruct* arPointBase)

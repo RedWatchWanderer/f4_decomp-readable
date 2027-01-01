@@ -317,8 +317,8 @@ struct UnknownRecord
     int unk1c;
     int unk20;
     int unk24;
-    int fShaftLength;
-    int fPistonLength;
+    float fShaftLength;
+    float fPistonLength;
     unsigned char bEnabled;
 };
 void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char abTF)

@@ -112,7 +112,7 @@ namespace BSStorageDefs
 
 	struct StreamBuffer
 	{
-		void* Capacity;
+		unsigned __int64Capacity;
 		void* Buffer;
 		char* pHead;
 	};

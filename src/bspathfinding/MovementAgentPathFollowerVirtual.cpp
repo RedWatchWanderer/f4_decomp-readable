@@ -1366,9 +1366,9 @@ unsigned BSPathingRequest_GetWaitIfPlayerWaits(Obj* self) { return (self->ActorA
 // @f4 0x142543b40  bspathfinding/BSPathingActorAttributes.h:165
 struct Record
 {
-    unsigned int fRadius;
-    unsigned int fHeight;
-    unsigned int fFloatHeight;
+    float fRadius;
+    float fHeight;
+    float fFloatHeight;
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;

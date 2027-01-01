@@ -461,7 +461,7 @@ struct Model
     void* pAddonsA;
     uint32_t alternateTextureCount;
     void* pSwapForm;
-    uint32_t fColorRemappingIndex;
+    float fColorRemappingIndex;
     void* pBuffer;
     uint32_t uiSize;
 };

@@ -846,7 +846,7 @@ private:
     const IAIWorldLocation* pLocation;
     char activationState[0x10];
     int iNumToActivate;
-    int fActivateAnimTimer;
+    float fActivateAnimTimer;
     bool bActivateAnim;
 };
 

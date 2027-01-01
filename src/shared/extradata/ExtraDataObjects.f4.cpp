@@ -6129,7 +6129,7 @@ public:
 namespace ExtraFollower {
 struct FollowerInfo {
     BSPointerHandle<Actor> hActor;
-    uint32_t fIntendedFollowDistance;
+    float fIntendedFollowDistance;
 };
 }
 

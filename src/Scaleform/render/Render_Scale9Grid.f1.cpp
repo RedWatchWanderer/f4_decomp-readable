@@ -8,7 +8,7 @@ namespace Alg {
 struct TmpVertexType {
     uint32_t AreaCode;
     uint32_t VerIdx;
-    uint32_t Slope;
+    float Slope;
 };
 struct ArrayStaticBuffPOD_TmpVertex {
     uint8_t unk00[0x378];

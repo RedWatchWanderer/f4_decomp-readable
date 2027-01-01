@@ -2957,7 +2957,7 @@ struct Renderer
     bool bHighlightOffscreen;
     uint8_t unkB9;
     uint16_t unkBA;
-    uint32_t pipfx_UVOffset_x;
+    float pipfx_UVOffset_x;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;

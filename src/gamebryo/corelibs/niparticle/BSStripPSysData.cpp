@@ -208,8 +208,8 @@ protected:
     void CreatePointData(uint16_t usCount);
     uint8_t m_pad18[0xB0 - 0x18];
     StripData* pStripList;
-    uint32_t fStartCapSize;
-    uint32_t fEndCapSize;
+    float fStartCapSize;
+    float fEndCapSize;
     float fPointAge;
     uint16_t usMaxPointCount;
     uint8_t bDoZPrePass;
@@ -316,9 +316,9 @@ struct BSStripPSysDataStreamView {
     void* unkA0;
     void* unkA8;
     void* pStripList;
-    uint32_t fStartCapSize;  // B8
-    uint32_t fEndCapSize;  // BC
-    uint32_t fPointAge;
+    float fStartCapSize;  // B8
+    float fEndCapSize;  // BC
+    float fPointAge;
     uint16_t usMaxPointCount;  // C4
     uint8_t bDoZPrePass;  // C6
 };
@@ -731,7 +731,7 @@ struct BSStripPSysData_141c7e0c0 {
     uint8_t unk08[0xa8];
     uint64_t pStripList;
     uint64_t unk0b8;
-    uint32_t fPointAge;
+    float fPointAge;
     uint16_t usMaxPointCount;
     uint8_t bDoZPrePass;
 };
@@ -790,7 +790,7 @@ struct Block_141c7e940 {
     uint32_t iFirstIndex;
     uint32_t iLastIndex;
     float fLastTime;
-    uint32_t fTimeOfLastNewSegment;
+    float fTimeOfLastNewSegment;
     uint32_t unk24;
 };
 

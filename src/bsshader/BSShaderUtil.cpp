@@ -6102,7 +6102,7 @@ struct Record {
     int kClipPlanes_m_uiBasePlaneStates;
     int unkC0;
     int unkC4;
-    int fUnitsPerTexel;
+    float fUnitsPerTexel;
     int iUnitsPerTexel;
     int kShadowMapRect_m_left;
     int kShadowMapRect_m_right;

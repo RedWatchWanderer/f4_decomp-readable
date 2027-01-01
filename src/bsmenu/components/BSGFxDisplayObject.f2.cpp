@@ -392,11 +392,11 @@ struct ProgressValue
 
 	uint64_t RefDisplayObject;  // 00
 	uint64_t unk08;  // 08
-	uint64_t BeginningDisplayInfo_X;  // 10
-	uint64_t BeginningDisplayInfo_Y;  // 18
-	uint64_t BeginningDisplayInfo_Rotation;  // 20
-	uint64_t BeginningDisplayInfo_XScale;  // 28
-	uint64_t BeginningDisplayInfo_YScale;  // 30
+	double BeginningDisplayInfo_X;  // 10
+	double BeginningDisplayInfo_Y;  // 18
+	double BeginningDisplayInfo_Rotation;  // 20
+	double BeginningDisplayInfo_XScale;  // 28
+	double BeginningDisplayInfo_YScale;  // 30
 	double BeginningDisplayInfo_Alpha;    // 38
 };
 

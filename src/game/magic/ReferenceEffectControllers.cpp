@@ -1739,16 +1739,16 @@ struct TargetStruct
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t WindPoint_x;
-    uint32_t WindPoint_y;
-    uint32_t WindPoint_z;
+    float WindPoint_x;
+    float WindPoint_y;
+    float WindPoint_z;
 };
 
 struct SourceStruct
 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 extern "C" void ActiveEffectReferenceEffectController_SetWindPoint(TargetStruct* dest, SourceStruct* aPoint)

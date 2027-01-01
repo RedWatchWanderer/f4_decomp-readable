@@ -153,10 +153,10 @@ struct BSLagBoneControllerStreamView {
     void* unk48;
     void* unk50;
     void* unk58;
-    uint32_t LocalPosition_z;
-    uint32_t fLinVelocity;  // 64
-    uint32_t fRotVelocity;  // 68
-    uint32_t fMaxDistance;  // 6C
+    float LocalPosition_z;
+    float fLinVelocity;  // 64
+    float fRotVelocity;  // 68
+    float fMaxDistance;  // 6C
 };
 
 void NiTimeController_SaveBinary(BSLagBoneControllerStreamView* object, PairStream& stream);  // the base class's SaveBinary

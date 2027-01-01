@@ -3862,7 +3862,7 @@ public:
     uint64_t uiUnknown2C0;   // meaning unknown
     uint64_t uiUnknown2C8;   // meaning unknown
     uint32_t m_uFlags;   // flag bits, meaning unknown
-    uint32_t fUpdateTargetTimer;   // meaning unknown
+    float fUpdateTargetTimer;   // meaning unknown
     uint64_t uiUnknown2D8;   // meaning unknown
     uint64_t uiUnknown2E0;   // meaning unknown
     uint64_t uiUnknown2E8;   // meaning unknown

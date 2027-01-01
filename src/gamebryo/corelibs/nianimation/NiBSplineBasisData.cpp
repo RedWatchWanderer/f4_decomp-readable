@@ -299,7 +299,7 @@ struct NiBSplineBasisData
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int u20;
-	unsigned int m_kBasisDegree3_m_fLastTime;
+	float m_kBasisDegree3_m_fLastTime;
 	unsigned int m_kBasisDegree3_m_iMin;
 	unsigned int m_kBasisDegree3_m_iMax;
     void CopyMembers(Arg1* apArg1);
@@ -313,7 +313,7 @@ struct Arg1
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int u20;
-	unsigned int m_kBasisDegree3_m_fLastTime;
+	float m_kBasisDegree3_m_fLastTime;
 	unsigned int m_kBasisDegree3_m_iMin;
 	unsigned int m_kBasisDegree3_m_iMax;
 };

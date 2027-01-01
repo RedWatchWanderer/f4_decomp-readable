@@ -339,7 +339,7 @@ void CombatThreat::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
 // @f4 0x1410a6950  game/ai/combat/CombatThreatMap.cpp:353
 namespace ns_CombatThreat_LoadGame {
 // src: checked FO4 Buffer serialization reference; target member offsets and typed member readers recovered from assembly.
-struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};struct Point{float x,y,z;};struct Scalar{unsigned fTimeStamp;void AITimeStamp_LoadGame(BGSLoadGameBuffer*);};struct Flags{unsigned value;void CombatFlagsT_int_LoadGame(BGSLoadGameBuffer*);};
+struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};struct Point{float x,y,z;};struct Scalar{float fTimeStamp;void AITimeStamp_LoadGame(BGSLoadGameBuffer*);};struct Flags{unsigned value;void CombatFlagsT_int_LoadGame(BGSLoadGameBuffer*);};
 struct CombatThreat{void* unk0;void* unk8;unsigned iThreatID,field14;Point ThreatLocation,ThreatAngle;unsigned fRadius,fDamage,fLength,fHeight,fAngle,fGravity;Scalar fStartTimeStamp,fEndTimeStamp;Flags field50;unsigned field54,field58;Point CachedLinearVelocity;void CombatThreat_LoadGame(BGSLoadGameBuffer*);};
 void CombatThreat::CombatThreat_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&iThreatID);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field14);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fRadius,4,4);fStartTimeStamp.AITimeStamp_LoadGame(apLoadGameBuffer);fEndTimeStamp.AITimeStamp_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fDamage,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ThreatLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ThreatAngle,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fLength,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fHeight,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fGravity,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&CachedLinearVelocity,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field54);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field58);field50.CombatFlagsT_int_LoadGame(apLoadGameBuffer);}
 }   // namespace ns_CombatThreat_LoadGame
@@ -8145,7 +8145,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatThreat()
 // @f4 0x1410ad980  game/ai/combat/CombatThreatMap.h:65
 namespace ns_CombatThreat_QDamage {
 struct CombatThreat {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; int fRadius;
+    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; float fRadius;
     float fDamage;
     float QDamage();
 };
@@ -8217,12 +8217,12 @@ struct FloatAt30 {
     int unk0C;
     int unk10;
     int unk14;
-    int Data_fDamageMult;
-    int Data_fAttackChance;
+    float Data_fDamageMult;
+    float Data_fAttackChance;
     int unk20;
     int unk24;
     int Data_uiFlags;
-    int Data_fAttackAngle;
+    float Data_fAttackAngle;
     float Data_fStrikeAngle;
 };
 

@@ -2919,7 +2919,7 @@ struct IteratorState
 {
     IteratorNode *_Myproxy;
     void *_Mynextiter;
-    void *_Myoff;
+    uint64_t  _Myoff;
 };
 
 IteratorState *std_Deque_iterator_ctor_OurReader_Deque_iterator(IteratorState *result, const IteratorState *source)

@@ -19,7 +19,7 @@ struct Arg1;
 struct NiBSplineFloatInterpolator
 {
 	char pad00[0x30];
-	unsigned int m_fFloatValue;
+	float m_fFloatValue;
 	unsigned int m_kFloatCPHandle;
     void CopyMembers(Arg1* apArg1);
 };
@@ -27,7 +27,7 @@ struct NiBSplineFloatInterpolator
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int m_fFloatValue;
+	float m_fFloatValue;
 	unsigned int m_kFloatCPHandle;
 };
 

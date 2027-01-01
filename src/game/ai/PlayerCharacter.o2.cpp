@@ -2522,7 +2522,7 @@ namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerYSmoothedChannel 
 struct SmoothedChannel {
     void* vtbl;      // 0x00
     void* field08;   // 0x08
-    uint32_t ZeroOutTime;// 0x10
+    float ZeroOutTime;// 0x10
     float DampenMaxSpeedC;   // 0x14
     float DampenMaxAccelC;   // 0x18
     float DampenBlendOutTimeC;   // 0x1c

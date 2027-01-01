@@ -105,9 +105,9 @@ struct TrackInfo {
     uint16_t usTriangle;
     uint16_t field_0a;
     uint32_t field_0c;
-    uint32_t Location_x;
-    uint32_t Location_y;
-    uint32_t Location_z;
+    float Location_x;
+    float Location_y;
+    float Location_z;
 };
 
 struct TrackPoint {
@@ -142,9 +142,9 @@ struct Tracker {
     uint16_t StartNode_usTriangle;
     uint16_t field_17a;
     uint32_t field_17c;
-    uint32_t StartNode_Location_x;
-    uint32_t StartNode_Location_y;
-    uint32_t StartNode_Location_z;
+    float StartNode_Location_x;
+    float StartNode_Location_y;
+    float StartNode_Location_z;
     uint32_t field_18c;
     NiBound bound;
     bool bFavorGoingTowardsGoal;

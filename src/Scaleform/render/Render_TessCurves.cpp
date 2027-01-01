@@ -8,7 +8,7 @@
 
 struct ScaledShape
 {
-	uint32_t Epsilon;  // 00
+	float Epsilon;  // 00
 	float CurveTolerance;    // 04
 };
 

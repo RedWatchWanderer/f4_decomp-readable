@@ -3833,9 +3833,9 @@ struct CombatPathingGoalPolicyFindTargetLocation {
     uint16_t Goal_usTriangle;
     uint16_t field_12;
     uint32_t field_14;
-    uint32_t Goal_Location_x;
-    uint32_t Goal_Location_y;
-    uint32_t Goal_Location_z;
+    float Goal_Location_x;
+    float Goal_Location_y;
+    float Goal_Location_z;
     uint32_t field_24;
     NiRefObject* spTargetLocationSearch;
 };

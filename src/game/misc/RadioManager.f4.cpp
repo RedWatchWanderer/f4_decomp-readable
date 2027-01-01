@@ -292,7 +292,7 @@ struct RadioState {
   char stationData[0x20];
   unsigned LastTransParent;
   char playbackData[12];
-  unsigned fNextCheckCountdown;
+  float fNextCheckCountdown;
 };
 struct Station {
   RadioMap<unsigned> transmitters;
@@ -619,8 +619,8 @@ namespace
         BGSSoundOutput* pOutputModel;
         uint64_t uiUnknown48;  // meaning unknown
         float fVolume;
-        uint32_t fLastTotalStatic;  // meaning unknown
-        uint32_t fFreqStatic;  // meaning unknown
+        float fLastTotalStatic;  // meaning unknown
+        float fFreqStatic;  // meaning unknown
         bool bEnabled;
         bool NoStatic;
     };
@@ -2041,7 +2041,7 @@ namespace
         uint64_t pOutputModel;  // meaning unknown
         uint64_t uiUnknown48;  // meaning unknown
         uint64_t uiUnknown50;  // meaning unknown
-        uint32_t fFreqStatic;  // meaning unknown
+        float fFreqStatic;  // meaning unknown
         bool bEnabled;
     };
 }
@@ -3261,7 +3261,7 @@ struct ReceiverSlot {
     uint8_t unk00[0x20];
     uint32_t LastTransParent;
     uint8_t unk24[0x0c];
-    uint32_t fNextCheckCountdown;
+    float fNextCheckCountdown;
 };
 
 struct ReceiverData {

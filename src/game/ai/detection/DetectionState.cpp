@@ -225,15 +225,15 @@ void DetectionState::Clear()
 // @f4 0x140f62120  game/ai/detection/DetectionState.cpp:83
 struct Params {
 	uint8_t unk00[0x10];
-	uint32_t Last360LOSLocation_x;
-	uint32_t Last360LOSLocation_y;
-	uint32_t Last360LOSLocation_z;
-	uint32_t LastVisibleLocation_x;
-	uint32_t LastVisibleLocation_y;
-	uint32_t LastVisibleLocation_z;
-	uint32_t LastDetectedLocation_x;
-	uint32_t LastDetectedLocation_y;
-	uint32_t LastDetectedLocation_z;
+	float Last360LOSLocation_x;
+	float Last360LOSLocation_y;
+	float Last360LOSLocation_z;
+	float LastVisibleLocation_x;
+	float LastVisibleLocation_y;
+	float LastVisibleLocation_z;
+	float LastDetectedLocation_x;
+	float LastDetectedLocation_y;
+	float LastDetectedLocation_z;
 	uint8_t unk34[0xc];
 	uint32_t fLast360LOSTimeStamp;
 	uint32_t fLastDetectedTimeStamp;

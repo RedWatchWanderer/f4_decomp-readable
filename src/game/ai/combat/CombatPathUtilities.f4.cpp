@@ -2078,7 +2078,7 @@ public:
     BSTArray<uint64_t> GoalLocationArray;
     uint64_t unk50;
     uint64_t TargetPath_spPath;
-    uint32_t TargetPath_fPosition;
+    float TargetPath_fPosition;
 };
 
 class CombatPathingSearchPolicyStandard {

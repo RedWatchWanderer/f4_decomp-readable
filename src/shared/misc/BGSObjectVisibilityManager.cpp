@@ -1562,12 +1562,12 @@ struct Object
     float unknown034;
     float unknown038;
     float unknown03c;
-    uint32_t Center_x;
-    uint32_t Center_y;
-    uint32_t Center_z;
-    uint32_t HalfExtents_x;
-    uint32_t HalfExtents_y;
-    uint32_t HalfExtents_z;
+    float Center_x;
+    float Center_y;
+    float Center_z;
+    float HalfExtents_x;
+    float HalfExtents_y;
+    float HalfExtents_z;
 };
 
 struct Entry
@@ -1586,12 +1586,12 @@ struct Entry
     float unknown034;
     float unknown038;
     float unknown03c;
-    uint32_t Center_x;
-    uint32_t Center_y;
-    uint32_t Center_z;
-    uint32_t HalfExtents_x;
-    uint32_t HalfExtents_y;
-    uint32_t HalfExtents_z;
+    float Center_x;
+    float Center_y;
+    float Center_z;
+    float HalfExtents_x;
+    float HalfExtents_y;
+    float HalfExtents_z;
 };
 
 Object* CombatMathUtilities_Box_operator_assign(Object* object, Entry* entry)
@@ -1647,12 +1647,12 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_TESObjectREF
 // @f4 0x1401baa60
 struct DataBlock
 {
-    uint32_t Min_x;
-    uint32_t Min_y;
-    uint32_t Min_z;
-    uint32_t Max_x;
-    uint32_t Max_y;
-    uint32_t Max_z;
+    float Min_x;
+    float Min_y;
+    float Min_z;
+    float Max_x;
+    float Max_y;
+    float Max_z;
 };
 
 extern "C" DataBlock* BGSObjectVisibilityManager_ObjectVisibilityData_operator_assign(DataBlock* dest, DataBlock* src)

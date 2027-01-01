@@ -1507,7 +1507,7 @@ public:
 };
 
 struct QUEST_DATA {
-    uint32_t fQuestDelayTime;
+    float fQuestDelayTime;
     union {
         unsigned short flags;
         struct {
@@ -4849,7 +4849,7 @@ public:
     uint64_t uiUnk250, uiUnk258, uiUnk260, uiUnk268, uiUnk270, uiUnk278, uiUnk280, uiUnk288, uiUnk290, uiUnk298;
     uint64_t uiUnk2A0, uiUnk2A8, uiUnk2B0, uiUnk2B8, uiUnk2C0, uiUnk2C8;
     uint32_t m_uFlags;   // 2d0
-    uint32_t fUpdateTargetTimer;
+    float fUpdateTargetTimer;
     uint64_t uiUnk2D8;
 };
 
@@ -4926,9 +4926,9 @@ public:
     CombatGroup* pCombatGroup;   // c78
     uint64_t ActorsToDisplayOnTheHUDArray_pBuffer, uiUnkC88, uiUnkC90, LastOneHandItemArray_pBuffer, uiUnkCA0, uiUnkCA8;
     uint32_t iTeammateCount;
-    uint32_t fCombatTimer;
+    float fCombatTimer;
     float fYieldTimer;           // cb8
-    uint32_t fChaseTimer;
+    float fChaseTimer;
     uint64_t uiUnkCC0[0x27];   // cc0..df8
     uint32_t CharGenHUDMode;
     bool bInsideMemoryHUDMode : 1;           // dfc

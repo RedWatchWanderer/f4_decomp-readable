@@ -11,7 +11,7 @@
 
 // @f4 0x14171d6d0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:39
 struct LumHandle {
-    uint32_t m_fTime;
+    float m_fTime;
     uint32_t field4;
     uint32_t m_Event_m_id;
     uint32_t fieldC;
@@ -40,7 +40,7 @@ BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEvent
 
 
 struct RefSlot {
-    uint32_t m_fTime;
+    float m_fTime;
     uint32_t pad04;
     uint32_t m_Event_m_id;
     uint32_t pad0c;
@@ -1083,9 +1083,9 @@ struct Record
     unsigned int unk88;
     unsigned int unk8c;
     unsigned int unk90;
-    unsigned int m_fPercent;
+    float m_fPercent;
     unsigned int unk98;
-    unsigned int m_fTimePercent;
+    float m_fTimePercent;
     unsigned int unka0;
     unsigned int unka4;
     unsigned int m_events_m_size;

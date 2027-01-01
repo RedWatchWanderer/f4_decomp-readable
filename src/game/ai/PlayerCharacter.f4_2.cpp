@@ -1107,7 +1107,7 @@ struct PLAYER_TARGET_LOC
     uint64_t iArrivalFuncData;   // meaning unknown
     BSPointerHandle<TESObjectREFR> hFurnitureRef;   // meaning unknown
     BSPointerHandle<TESObjectREFR> hFastTravelMarker;   // meaning unknown
-    uint32_t fFastTravelDist;   // meaning unknown
+    float fFastTravelDist;   // meaning unknown
     bool bResetWeather;   // meaning unknown
     bool bAllowAutoSave;   // meaning unknown
     bool bPreventLoadMenu;   // meaning unknown

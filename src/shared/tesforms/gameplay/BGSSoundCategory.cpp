@@ -235,7 +235,7 @@ public:
     BGSSoundCategory* pParentCategory;     // 38
     TESGlobal* m_menuSlider;                // 40
     uint8_t pad48[0x54 - 0x48];
-    uint32_t fFullyCompressedMult;                        // 54
+    float fFullyCompressedMult;                        // 54
     uint8_t pad58[0x5c - 0x58];
     float fMinFrequencyMult;               // 5c
     uint32_t uiAppFlags;                       // 60

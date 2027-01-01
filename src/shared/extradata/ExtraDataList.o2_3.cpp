@@ -762,7 +762,7 @@ namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize {
 struct ExtraFollower_FollowerInfo
 {
     uint32_t hActor;
-    uint32_t fIntendedFollowDistance;
+    float fIntendedFollowDistance;
 
     ExtraFollower_FollowerInfo() : hActor(0) {}
 };

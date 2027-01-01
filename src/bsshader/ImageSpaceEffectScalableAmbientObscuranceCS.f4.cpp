@@ -32,7 +32,7 @@ public:
   struct EffectDesc {
     unsigned StartEffect, LastEffect;
     ImageSpaceEffect *pParentEffect;
-    void *LabelWait;
+    unsigned __int64  LabelWait;
     void *pWriteLabel;
   };
   void AcquireRenderTargets();

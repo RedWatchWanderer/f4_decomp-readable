@@ -1025,13 +1025,13 @@ extern const uint32_t *TESObjectREFR_GetHandle(void *ref, Handle &buffer);
 bool ResolveHandle(const uint32_t *handle, SmartPtr &out);
 
 struct RequestData {
-  uint32_t LookPos_x;
-  uint32_t LookPos_y;
-  uint32_t LookPos_z;
-  uint32_t LookDir_x;
-  uint32_t LookDir_y;
-  uint32_t LookDir_z;
-  uint32_t fZAngle;
+  float LookPos_x;
+  float LookPos_y;
+  float LookPos_z;
+  float LookDir_x;
+  float LookDir_y;
+  float LookDir_z;
+  float fZAngle;
   uint64_t pParentCell;
   uint64_t pWorldSpace;
 };
@@ -14387,8 +14387,8 @@ namespace PowerUtils
         BSTArray<GridSaveLoadData, BSTArrayHeapAllocator> LoadGameDataA;  // 30
         uint64_t unk48;
         BSTArray<uint32_t, BSTArrayHeapAllocator> CurrentlyPoweredA;           // 50
-        uint32_t fCapacity;
-        uint32_t fLoad;
+        float fCapacity;
+        float fLoad;
     };
 
     // Reads the grid's connections and counters from a save.

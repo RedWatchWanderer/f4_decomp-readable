@@ -45,7 +45,7 @@ public:
     virtual ~TweenMenuCameraState();
 
     NiQuaternion InitialRotation;
-    uint32_t fInitialFOV;
+    float fInitialFOV;
     NiPoint2 CurrentAddedRot;
     NiPoint2 TargetAddedRot;
     float fCurrentAddedFOV;

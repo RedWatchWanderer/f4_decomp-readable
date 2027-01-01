@@ -2083,7 +2083,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };
@@ -2418,7 +2418,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };

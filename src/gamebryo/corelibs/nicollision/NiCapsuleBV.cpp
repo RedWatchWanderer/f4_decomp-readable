@@ -120,9 +120,9 @@ struct NiCapsuleBV {
     unsigned char unknown00[0x08];
     float m_kCenter[3];    // +0x08
     float m_kAxis[3];    // +0x14
-    uint32_t m_fExtent;    // +0x20
+    float m_fExtent;    // +0x20
     unsigned char pad24[0x18];
-    uint32_t m_kCapsule_m_fRadius;    // +0x3c
+    float m_kCapsule_m_fRadius;    // +0x3c
 };
 
 extern "C" void NiBoundingVolume_SaveBinary(NiCapsuleBV* apSelf, NiStream* apWriter);

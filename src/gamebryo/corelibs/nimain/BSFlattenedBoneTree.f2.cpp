@@ -76,7 +76,7 @@ public:
   NiTransform m_kPreviousWorld;
   NiCollisionObject* m_spCollisionObject;
   unsigned __int64 m_uFlags;
-  void *uiUserData;
+  unsigned __int64  uiUserData;
   float fFadeAmount;
   unsigned meshLOD;
   ChildArray m_kChildren;

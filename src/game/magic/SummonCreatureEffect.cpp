@@ -2496,14 +2496,14 @@ void* ScalarDeletingDestructor(SummonPlacementEffect* object, unsigned int flags
 
 // @f4 0x140c87c20  bscore/BSTArray.inl:602
 struct Data24 {
-	uint32_t Point1_x;
-	uint32_t Point1_y;
-	uint32_t Point1_z;
-	uint32_t Point2_x;
-	uint32_t Point2_y;
-	uint32_t Point2_z;
-	uint32_t fRadius;
-	uint32_t fCost;
+	float Point1_x;
+	float Point1_y;
+	float Point1_z;
+	float Point2_x;
+	float Point2_y;
+	float Point2_z;
+	float fRadius;
+	float fCost;
 	uint32_t eType;
 };
 

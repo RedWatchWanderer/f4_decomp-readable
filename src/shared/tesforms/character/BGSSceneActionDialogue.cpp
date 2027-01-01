@@ -377,10 +377,10 @@ public:
     void SetFOVChangeRate(float value);
 
     TESTopic* pTopic;                                             // 0x20
-    uint32_t fMaxLoopTime;                                              // 0x28
-    uint32_t fMinLoopTime;                                                // 0x2c
+    float fMaxLoopTime;                                              // 0x28
+    float fMinLoopTime;                                                // 0x2c
     BSTArray<unsigned int, BSTArrayHeapAllocator> headTracks;         // 0x30
-    uint32_t fCurrentLoopTimer;                                           // 0x48
+    float fCurrentLoopTimer;                                           // 0x48
     uint32_t trackFlags;                                              // 0x4c
     BGSKeyword* pAnimFaceArchType;                                               // 0x50
     BGSKeyword* pSubtypeKeyword;                                                  // 0x58
@@ -691,7 +691,7 @@ public:
     virtual void Reset(void* apLoadGameBuffer);
 
     char unk18[0x48 - 0x18];
-    uint32_t fCurrentLoopTimer;                  // 48
+    float fCurrentLoopTimer;                  // 48
     char unk4c[0x68 - 0x4c];
     BSTSmartPointer_BSInputEnableLayer pInputLayer;       // 68
 };

@@ -510,9 +510,9 @@ void BGSLoadGameBuffer_LoadDataEndian(ConeProjectileLoadBuffer* buffer, void* da
 struct ConeProjectileLoadView {
     uint8_t unk000[0x270];
     uint32_t eImpactResult;      // 270
-    uint32_t fEnvironmentTimer;      // 274
-    uint32_t fConeAngleTangent;      // 278
-    uint32_t fInitialCollisionSphereRadius;      // 27C
+    float fEnvironmentTimer;      // 274
+    float fConeAngleTangent;      // 278
+    float fInitialCollisionSphereRadius;      // 27C
     float Origin[3];      // 280 (three floats read as one 12-byte block of 4-byte elements)
 };
 

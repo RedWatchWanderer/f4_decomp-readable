@@ -2832,15 +2832,15 @@ public:
     void* pUnknown168;
     void* pUnknown170;
     ObjectRefHandle hLastExtDoorActivated;          // +0x178
-    uint32_t fActivationHeight;
+    float fActivationHeight;
     UnknownBlock100 Unknown180[3];
     void* pLeveledSpellList;
     void* pUnknown488;
     void* pUnknown490;
     void* pUnknown498;
     void* hLipSynchAnim;
-    uint32_t fLipTime;
-    uint32_t fActivateDoorFailedTimer;              // +0x4ac
+    float fLipTime;
+    float fActivateDoorFailedTimer;              // +0x4ac
     void* pUnknown4B0;
     DetectionEvent* pActorsGeneratedDetectionEvent;
     void* spDetectionListener;
@@ -8781,7 +8781,7 @@ struct LoadGame_AvoidArea_Stream;
 
 struct LoadGame_AvoidArea_Object {
     char unknown0[0x24];
-    uint32_t fTimeExpire;
+    float fTimeExpire;
     TESObjectREFR* pRefObj;
 
     void LoadGame_AvoidArea(LoadGame_AvoidArea_Stream* stream);

@@ -2360,7 +2360,7 @@ struct CombatPathingRequest {
     uint8_t m_pad000[0x168];
     NiPointer_CombatCoverSearch spCoverSearch;
     uint64_t spPath;
-    uint32_t Parameters_fAdvanceDistance; uint32_t Parameters_fStopDistance; uint32_t Parameters_fActorHeading; uint32_t Parameters_uiCoverKey; uint32_t uiPathNode;
+    float Parameters_fAdvanceDistance; float Parameters_fStopDistance; float Parameters_fActorHeading; uint32_t Parameters_uiCoverKey; uint32_t uiPathNode;
 };
 extern "C" void CombatPathingRequest_CopyTo(void* source, void* dest);
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* dest, void* source);
@@ -13152,7 +13152,7 @@ struct Counter
 	void* unk00;           // 00
 	void* unk08;           // 08
 	void* unk10;           // 10
-	int ThreatLocation_z;             // 18
+	float ThreatLocation_z;             // 18
 	unsigned int hSuppressor;   // 1C
 	unsigned int hRequester;  // 20
 

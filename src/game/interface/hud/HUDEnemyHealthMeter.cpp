@@ -1075,8 +1075,8 @@ namespace ns_HUDEnemyHealthDisplayData_operator_assign {
 // src: reasoned name. A string followed by plain fields.
 struct HUDEnemyHealthDisplayData {
     void* TargetName;      // 00  string
-    uint32_t EnemyHealth;  // 08
-    uint32_t BackgroundHealth; // 0C
+    float EnemyHealth;  // 08
+    float BackgroundHealth; // 0C
     uint8_t UseHUDWarningColor;   // 10
     uint8_t ShowLegendaryIcon;   // 11
     uint8_t ShowSkullIcon;   // 12

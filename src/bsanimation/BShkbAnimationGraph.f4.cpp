@@ -407,7 +407,7 @@ struct hkbGeneratorOutput_TrackHeader
     uint8_t pad0[0x2];
     uint16_t m_numData;
     uint8_t pad4[0x4];
-    int m_onFraction;
+    float m_onFraction;
     uint8_t m_flags;
 };
 

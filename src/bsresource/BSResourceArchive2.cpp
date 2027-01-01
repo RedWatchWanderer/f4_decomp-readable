@@ -189,10 +189,10 @@ public:
 
     struct StringLoader {
         unsigned char reserved0[0x10];
-        const void* InitialPosition;
-        const void* Position;
-        const void* IOBufferPos;
-        const void* IOBufferEnd;
+        uint64_t InitialPosition;
+        uint64_t Position;
+        uint64_t IOBufferPos;
+        uint64_t IOBufferEnd;
         unsigned char reserved1[0x108];
         uint32_t NextStringIndex;
         uint16_t CurrentStringLength;

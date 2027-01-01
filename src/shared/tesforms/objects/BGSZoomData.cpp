@@ -387,12 +387,12 @@ struct BGSZoomData_Copy_Struct {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t ZoomData_fFOVMult;
+    float ZoomData_fFOVMult;
     uint32_t ZoomData_uiOverlay;
     uint32_t ZoomData_uiISModFormID;
-    uint32_t ZoomData_CameraOffset_x;
-    uint32_t ZoomData_CameraOffset_y;
-    uint32_t ZoomData_CameraOffset_z;
+    float ZoomData_CameraOffset_x;
+    float ZoomData_CameraOffset_y;
+    float ZoomData_CameraOffset_z;
     uint64_t pISMod;
 };
 
@@ -431,12 +431,12 @@ BGSZoomData_Data::BGSZoomData_Data() : fFOVMult(1.0f), uiOverlay(0), unk08(0), u
 namespace ns_BGSZoomData_Data_ctor_2 {
 struct Data
 {
-    uint32_t fFOVMult;
+    float fFOVMult;
     uint32_t uiOverlay;
     uint32_t uiISModFormID;
-    uint32_t CameraOffset_x;
-    uint32_t CameraOffset_y;
-    uint32_t CameraOffset_z;
+    float CameraOffset_x;
+    float CameraOffset_y;
+    float CameraOffset_z;
 };
 
 extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* arCopy)
@@ -455,12 +455,12 @@ extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* arCopy)
 // @f4 0x140309e90  shared/tesforms/objects/BGSZoomData.cpp:37
 struct DataBlock
 {
-    uint32_t fFOVMult;
+    float fFOVMult;
     uint32_t uiOverlay;
     uint32_t uiISModFormID;
-    uint32_t CameraOffset_x;
-    uint32_t CameraOffset_y;
-    uint32_t CameraOffset_z;
+    float CameraOffset_x;
+    float CameraOffset_y;
+    float CameraOffset_z;
 };
 
 extern "C" DataBlock* BGSZoomData_Data_operator_assign(DataBlock* dest, DataBlock* arCopy)

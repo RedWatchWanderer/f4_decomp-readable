@@ -2140,7 +2140,7 @@ public:
 
     int Kind;
     const char* NameURI_pStr;   // field names not known
-    const char* NameURI_Size;
+    uint64_t NameURI_Size;
 };
 } } }
 
@@ -3586,7 +3586,7 @@ namespace Scaleform
                     UInt8 ReadU8() { return *CP++; }
                     bool Read(const ConstPool& cp, NamespaceInfo& obj);
 
-                    const void* Size;
+                    uint64_t Size;
                     const UInt8* CP;
                 };
 

@@ -3925,7 +3925,7 @@ struct ContextData {
 
     float LookPos[3];
     float LookDir[3];
-    unsigned int fZAngle;
+    float fZAngle;
     TESObjectCELL* pParentCell;
     TESWorldSpace* pWorldSpace;
 };

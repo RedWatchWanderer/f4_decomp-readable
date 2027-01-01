@@ -1102,9 +1102,9 @@ public:
     int unk0C;
     int kCullResult;
     int unk14;
-    int Center_x;
-    int Center_y;
-    int Center_z;
+    float Center_x;
+    float Center_y;
+    float Center_z;
     float unk24;
 
     float BSMultiBoundSphere_QMultiBoundRadius() const;

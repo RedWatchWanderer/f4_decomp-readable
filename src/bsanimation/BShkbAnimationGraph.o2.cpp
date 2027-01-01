@@ -3006,7 +3006,7 @@ struct Arg1
 	unsigned char bTargetOutsideLimitsPrev;
 	unsigned char bUseCustomRefPose;
 	char pad03[0x1];
-	unsigned int fRefPoseGain;
+	float fRefPoseGain;
 	unsigned char bSnapToTarget;
 	char pad09[0x7];
 	Member10_Arg1 k10;
@@ -3029,7 +3029,7 @@ struct BShkbUtils_SavedLookAtModifierData
 	unsigned char bTargetOutsideLimitsPrev;
 	unsigned char bUseCustomRefPose;
 	char pad03[0x1];
-	unsigned int fRefPoseGain;
+	float fRefPoseGain;
 	unsigned char bSnapToTarget;
 	char pad09[0x7];
 	Member10_Object k10;
@@ -9619,7 +9619,7 @@ struct BShkbUtils_SavedActiveTransitionInfo
     uint64_t StateMachineTransitionHeldName;
     uint64_t EventName;
     int32_t iToStateID;
-    int32_t TimeInTransition;
+    float TimeInTransition;
     int16_t sStateMachineTransitionHeldID;
     uint16_t usTransitionIndex;
     int16_t sFromStateIndex;
@@ -9758,7 +9758,7 @@ void BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper(ChainTarg
 // @f4 0x14163ffd0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData {
 class BSFixedString { public: BSFixedString(const BSFixedString& o) throw(); void* pData; };
-namespace BShkbUtils { struct ClipGeneratorSaveData { BSFixedString sAnimationFileName; int fClipLocalTime; }; }
+namespace BShkbUtils { struct ClipGeneratorSaveData { BSFixedString sAnimationFileName; float fClipLocalTime; }; }
 struct BSTScatterTableEntry
 {
     BSFixedString Key;

@@ -7768,7 +7768,7 @@ extern "C" {
 
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 CombatUtilities_CheckDistanceProxy* CombatUtilities_CheckBoundDistance_PlayerCharacter_TESObjectREFR(CombatUtilities_CheckDistanceProxy* self, void* arArg1, void* arArg2) {
@@ -7787,7 +7787,7 @@ extern "C" {
 
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A(CombatUtilities_CheckDistanceProxy* self, void* arArg1, void* arArg2) {

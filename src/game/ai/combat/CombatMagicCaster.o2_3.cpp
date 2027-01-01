@@ -8853,9 +8853,9 @@ public:
     BGSEquipSlot* Slot_pEquipSlot;
     void* unk30;
     uint64_t pEffect;
-    uint32_t fDuration;
-    uint32_t fMagnitude;
-    uint32_t fCost;
+    float fDuration;
+    float fMagnitude;
+    float fCost;
     CombatRange Range;
 };
 
@@ -9014,7 +9014,7 @@ public:
     uint32_t fMagnitude;
     uint32_t fCost;
     uint32_t f4cLo;
-    uint32_t Range_fMaxRange;
+    float Range_fMaxRange;
 };
 
 template <class Item, class Caster>
@@ -10438,9 +10438,9 @@ struct CombatInventoryItemMagicT {
     uint64_t Slot_pEquipSlot;             // +0x28
     uint64_t unk30;             // +0x30
     void*    pEffect;           // +0x38
-    uint32_t fDuration;           // +0x40
-    uint32_t fMagnitude;           // +0x44
-    uint32_t fCost;           // +0x48
+    float fDuration;           // +0x40
+    float fMagnitude;           // +0x44
+    float fCost;           // +0x48
     CombatRange Range;       // +0x4c
 };
 
@@ -10520,9 +10520,9 @@ struct CombatInventoryItem {
 struct CombatInventoryItemMagicT {
     CombatInventoryItem base;
     MagicItem* effect;
-    uint32_t fDuration;
-    uint32_t fMagnitude;
-    uint32_t fCost;
+    float fDuration;
+    float fMagnitude;
+    float fCost;
     CombatRange Range;
 };
 
@@ -10736,9 +10736,9 @@ struct CombatInventoryItemMagicT
     void* vtable;                     // 0x00
     unsigned char subobject08[0x30];  // 0x08
     void* pEffect;                    // 0x38
-    uint32_t fDuration;                 // 0x40
-    uint32_t fMagnitude;                 // 0x44
-    uint32_t fCost;                 // 0x48
+    float fDuration;                 // 0x40
+    float fMagnitude;                 // 0x44
+    float fCost;                 // 0x48
     uint32_t Range[2];                 // 0x4c
 
     CombatInventoryItemMagicT* Clone() const;

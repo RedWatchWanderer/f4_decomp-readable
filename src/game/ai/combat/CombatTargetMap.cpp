@@ -12048,7 +12048,7 @@ struct BSTTuple_float_unsigned_int
 {
     BSTTuple_float_unsigned_int(const BSTTuple_float_unsigned_int& other) : First(other.First), Second(other.Second) {}
 
-    uint32_t First;     // 0x00
+    float First;     // 0x00
     uint32_t Second;     // 0x04
 };
 
@@ -12777,7 +12777,7 @@ void* CombatNavmeshSearchT_QCurrentNode_CombatTargetMap(CombatNavmeshSearchT* ob
 // @f4 0x1410a0cf0  game/ai/combat/CombatTargetMap.h:38
 namespace ns_CombatTargetLocationAngle_QEnd {
 struct CombatTargetLocationAngle {
-    void* f000; int fStart;
+    void* f000; float fStart;
     float fEnd;
     float QEnd();
 };

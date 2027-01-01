@@ -301,7 +301,7 @@ namespace Scaleform
                 void* unk00;
                 void* unk08;
                 void* TagMemAllocator_pCurrent;
-                void* TagMemAllocator_BytesLeft;
+                unsigned __int64TagMemAllocator_BytesLeft;
                 void* TagMemAllocator_pAllocations;
                 void* TagMemAllocator_pHeap;
                 void* pPathAllocator;

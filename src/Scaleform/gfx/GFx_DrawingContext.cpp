@@ -99,10 +99,10 @@ struct DrawingContext
     uint32_t unk84[12];
     float PosInfo_Sfactor;
     uint8_t PosInfo_Initialized;
-    uint32_t Ex;
-    uint32_t Ey;
-    uint32_t StX;
-    uint32_t StY;
+    float Ex;
+    float Ey;
+    float StX;
+    float StY;
     uint8_t States;
 };
 

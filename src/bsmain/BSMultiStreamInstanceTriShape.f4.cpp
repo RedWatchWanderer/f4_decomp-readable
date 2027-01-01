@@ -282,7 +282,7 @@ public:
     Array GroupsA;     // +0x170
     unsigned int uiNumTrianglesPerInstance;
     unsigned int uiMaxInstancesPerGroup;  // +0x18c
-    unsigned int fMaxFar;
+    float fMaxFar;
     void* pfInstanceDataBuffer;
     void* pField1a0;
     unsigned int uiActiveGroupCount;

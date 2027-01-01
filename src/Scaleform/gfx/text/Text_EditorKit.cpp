@@ -4234,8 +4234,8 @@ struct EditorKit {
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t CursorTimer;
-    uint64_t LastAdvanceTime;
+    double CursorTimer;
+    double LastAdvanceTime;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -4835,7 +4835,7 @@ struct StateObject
     virtual bool IsReadOnly();
 
     uint8_t unk08_pad[0x68];
-    uint64_t CursorTimer;
+    double CursorTimer;
     uint8_t unk78_pad[0x28];
     uint16_t Flags;
 };

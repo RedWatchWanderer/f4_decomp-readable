@@ -14109,15 +14109,15 @@ uint8_t* LargeObject::BSTObjectArena_PageEndT_NiTexture()
 // @f4 0x140cb9e30  shared/tesforms/character/BGSCharacterMorph.h:198
 struct GetterTarget
 {
-    int DefaultTransform_kPosition_x;
-    int DefaultTransform_kPosition_y;
-    int DefaultTransform_kPosition_z;
-    int DefaultTransform_kRotation_x;
-    int DefaultTransform_kRotation_y;
-    int DefaultTransform_kRotation_z;
-    int DefaultTransform_kScale_x;
-    int DefaultTransform_kScale_y;
-    int DefaultTransform_kScale_z;
+    float DefaultTransform_kPosition_x;
+    float DefaultTransform_kPosition_y;
+    float DefaultTransform_kPosition_z;
+    float DefaultTransform_kRotation_x;
+    float DefaultTransform_kRotation_y;
+    float DefaultTransform_kRotation_z;
+    float DefaultTransform_kScale_x;
+    float DefaultTransform_kScale_y;
+    float DefaultTransform_kScale_z;
     int unk24;
     int unk28;
     int unk2c;

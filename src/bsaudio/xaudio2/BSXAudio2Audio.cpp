@@ -2938,7 +2938,7 @@ void CXAPOBase_Reset(BSCXAPOWrapper*)
 struct Fade_141af4530 {
     char unk00[0x30];
     void* unk30;     // 30
-    unsigned int fPeakDecayScalar; // 38
+    float fPeakDecayScalar; // 38
     float fPeakDecayHalflife;  // 3c
 };
 

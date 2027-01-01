@@ -1310,7 +1310,7 @@ struct CombatPathingGoalPolicyFindTargetLocation
 
 struct CombatTargetArc
 {
-    uint32_t fAngle;
+    float fAngle;
     float fWidth;
     uint64_t unk08;
     CombatTargetLocation* pTargetLocation;
@@ -2588,7 +2588,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };
@@ -2943,7 +2943,7 @@ typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
-  unsigned fHeight;
+  float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
   bool IsTunnel() const { return ((TriangleFlags >> 6) & 1) != 0; }

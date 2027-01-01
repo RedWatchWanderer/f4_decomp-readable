@@ -722,7 +722,7 @@ float BGSLightingTemplate::BGSLightingTemplate_GetDataFogPower() const
 // @f4 0x140379110  shared/tesforms/world/BGSLightingTemplate.cpp:447
 namespace ns_BGSLightingTemplate_SetDataFogPower {
 struct BGSLightingTemplate {
-    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int Data_fClipDist;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; float Data_fClipDist;
     float Data_fFogPower;
     void SetDataFogPower(float value);
 };
@@ -841,7 +841,7 @@ void BGSLightingTemplate::SetDataLightFadeStart(float afVal)
 // @f4 0x1403791a0  shared/tesforms/world/BGSLightingTemplate.cpp:525
 namespace ns_BGSLightingTemplate_GetDataLightFadeEnd {
 struct BGSLightingTemplate {
-    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int Data_fLightFadeStart;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; float Data_fLightFadeStart;
     float Data_fLightFadeEnd;
     float GetDataLightFadeEnd();
 };
@@ -856,7 +856,7 @@ float BGSLightingTemplate::GetDataLightFadeEnd()
 // @f4 0x1403791b0  shared/tesforms/world/BGSLightingTemplate.cpp:532
 namespace ns_BGSLightingTemplate_SetDataLightFadeEnd {
 struct BGSLightingTemplate {
-    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int Data_fLightFadeStart;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; float Data_fLightFadeStart;
     float Data_fLightFadeEnd;
     void SetDataLightFadeEnd(float value);
 };

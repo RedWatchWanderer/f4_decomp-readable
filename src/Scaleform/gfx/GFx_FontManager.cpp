@@ -954,7 +954,7 @@ struct Font {
     VTableObjVtbl* vtbl;
     uint64_t unk08;
     uint64_t unk10;
-    uint32_t Leading;
+    float Leading;
     uint32_t Flags;
 };
 
@@ -3679,7 +3679,7 @@ public:
     virtual void vfn0();
     virtual const char* GetName();
     uint64_t fields[2];
-    uint32_t Leading;
+    float Leading;
     uint32_t Flags;
 };
 

@@ -67,9 +67,9 @@ struct SceneData
 
 struct OBBContext
 {
-    int m_center_x;
-    int m_center_y;
-    int m_center_z;
+    float m_center_x;
+    float m_center_y;
+    float m_center_z;
     int unk0c;
     int unk10;
     int unk14;
@@ -82,9 +82,9 @@ struct OBBContext
     int unk30;
     int unk34;
     int unk38;
-    int m_wCenter_x;
-    int m_wCenter_y;
-    int m_wCenter_z;
+    float m_wCenter_x;
+    float m_wCenter_y;
+    float m_wCenter_z;
     int unk48;
     int unk4c;
     int unk50;
@@ -312,8 +312,8 @@ struct RayNode
 {
     void* unk00;
     QueryContext m_box_m_center_x;
-    int m_box_m_center_y;
-    int m_box_m_center_z;
+    float m_box_m_center_y;
+    float m_box_m_center_z;
     int unk10;
     int unk14;
     int unk18;
@@ -326,9 +326,9 @@ struct RayNode
     int unk34;
     int unk38;
     int unk3c;
-    int m_box_m_wCenter_x;
-    int m_box_m_wCenter_y;
-    int m_box_m_wCenter_z;
+    float m_box_m_wCenter_x;
+    float m_box_m_wCenter_y;
+    float m_box_m_wCenter_z;
     int unk4c;
     int unk50;
     int unk54;

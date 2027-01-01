@@ -753,7 +753,7 @@ public:
     struct ImpactData
     {
         uint64_t unk000;
-        uint32_t kLocation_z;
+        float kLocation_z;
         NiPoint3 kNormal;                         // 0x0c
         uint64_t hImpactDecalQuery, unk020;
         bhkNPCollisionObject* spColObj;   // 0x28

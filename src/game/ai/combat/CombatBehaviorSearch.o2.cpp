@@ -9924,7 +9924,7 @@ struct SavedBlock
 
 	Member08 unk00;  // 00
 	uint8_t  unk01[0x37];
-	uint32_t fLOSDistance;  // 38
+	float fLOSDistance;  // 38
 	uint32_t pad3C;  // 3C
 };
 

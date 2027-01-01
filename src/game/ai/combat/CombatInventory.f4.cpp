@@ -1143,7 +1143,7 @@ class CombatInventoryResourceManager {
 public:
     struct ActorValueEntry {
         const ActorValueInfo* pActorValue;
-        uint32_t fValue;
+        float fValue;
         float fCurrentValue;
         float fRegenRate;
     };
@@ -3202,7 +3202,7 @@ struct ObjectInstanceSet {
 struct InventoryEntry {
     uint8_t ucPad00[0x10];
     BGSObjectInstance Item;
-    uint32_t fScore;
+    float fScore;
     uint32_t Flags;
     uint8_t Slot[0x10];
     TESForm* pBaseForm;

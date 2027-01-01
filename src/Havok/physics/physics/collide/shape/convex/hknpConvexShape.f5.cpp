@@ -51,7 +51,7 @@ public:
     {
         hkReal m_simplificationTolerance;
         bool m_shrinkByRadius;
-        int m_featurePreservationFactor;
+        float m_featurePreservationFactor;
         bool m_buildFaces;
         bool m_buildMassProperties;
         int m_massConfig_m_quality;

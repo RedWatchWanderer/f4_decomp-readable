@@ -383,14 +383,14 @@ struct hkaAnnotationTrack_Annotation;
 
 struct Object
 {
-    int m_time; // +0x0
+    float m_time; // +0x0
     uint8_t pad4[0x4];
     void* m_text; // +0x8
 };
 
 struct hkaAnnotationTrack_Annotation
 {
-    int m_time; // +0x0
+    float m_time; // +0x0
     uint8_t pad4[0x4];
     void* m_text; // +0x8
 };

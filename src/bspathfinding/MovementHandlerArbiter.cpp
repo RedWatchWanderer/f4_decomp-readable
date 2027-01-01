@@ -438,7 +438,7 @@ public:
     uint64_t uiUnknown28;
     uint64_t uiUnknown30;
     uint64_t uiUnknown38;
-    uint32_t State_DebugData_MovementRotationOutput_z;
+    float State_DebugData_MovementRotationOutput_z;
     uint32_t MyID;          // 0x44
     BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator> pAgentsA;   // 0x48
 };

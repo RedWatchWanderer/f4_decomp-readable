@@ -2151,7 +2151,7 @@ public:
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];        // 0x00
     unsigned short Triangles[3];       // 0x06: the neighbour across each edge, 0xFFFF on a boundary
-    unsigned int fHeight;          // 0x0C
+    float fHeight;          // 0x0C
     unsigned int TriangleFlags;              // 0x10
     unsigned char ucTraversalFlags;    // 0x14
 

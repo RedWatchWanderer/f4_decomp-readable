@@ -1258,22 +1258,22 @@ struct StateTarget
 	uint64_t     unk080, unk088;                                                  // 080-08F
 	FloatBlock16 m_currentFwdAxisLS;  // 090
 	FloatBlock16 m_currentRotMS;  // 0A0
-	uint32_t     m_currentGain;  // 0B0
+	float     m_currentGain;  // 0B0
 	uint32_t     unk0B4;      // 0B4
 	uint64_t     unk0B8, unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0;  // 0B8-0F7
 	uint64_t     unk0F8, unk100, unk108, unk110, unk118;                          // 0F8-11F
-	uint32_t     m_defaultOffsetFwd;  // 120
-	uint32_t     m_defaultOffsetVert;  // 124
+	float     m_defaultOffsetFwd;  // 120
+	float     m_defaultOffsetVert;  // 124
 	uint64_t     unk128;      // 128
 	FloatBlock48 m_customRefTransformMS;  // 130
 	FloatBlock48 m_customRefTransformLS;  // 160
-	uint32_t     m_customOffsetFwd;  // 190
-	uint32_t     m_customOffsetVert;  // 194
+	float     m_customOffsetFwd;  // 190
+	float     m_customOffsetVert;  // 194
 	uint64_t     unk198;      // 198
 	FloatBlock48 m_currentRefTransformMS;  // 1A0
 	FloatBlock48 m_currentRefTransformLS;  // 1D0
-	uint32_t     m_currentOffsetFwd;  // 200
-	uint32_t     m_currentOffsetVert;  // 204
+	float     m_currentOffsetFwd;  // 200
+	float     m_currentOffsetVert;  // 204
 };
 
 // The packed source state.
@@ -1281,17 +1281,17 @@ struct PackedState
 {
 	FloatBlock16 CurrentFwdAxisLS;  // 00
 	FloatBlock16 CurrentRotMS;  // 10
-	uint32_t     fCurrentGain;  // 20
-	uint32_t     fDefaultOffsetFwd;  // 24
-	uint32_t     fDefaultOffsetVert;  // 28
+	float     fCurrentGain;  // 20
+	float     fDefaultOffsetFwd;  // 24
+	float     fDefaultOffsetVert;  // 28
 	FloatBlock48 CustomRefTransformMS;  // 2C
 	FloatBlock48 CustomRefTransformLS;  // 5C
-	uint32_t     fCustomOffsetFwd;  // 8C
-	uint32_t     fCustomOffsetVert;  // 90
+	float     fCustomOffsetFwd;  // 8C
+	float     fCustomOffsetVert;  // 90
 	FloatBlock48 CurrentRefTransformMS;  // 94
 	FloatBlock48 CurrentRefTransformLS;  // C4
-	uint32_t     fCurrentOffsetFwd;  // F4
-	uint32_t     fCurrentOffsetVert;  // F8
+	float     fCurrentOffsetFwd;  // F4
+	float     fCurrentOffsetVert;  // F8
 
 	void CopyToLookAtModifierBoneData(StateTarget* arBone);
 };
@@ -1976,7 +1976,7 @@ struct ClipGeneratorSaveData
 	}
 
 	BSFixedString sAnimationFileName;  // 00
-	uint32_t fClipLocalTime;      // 08
+	float fClipLocalTime;      // 08
 };
 
 struct BSTTuple_BSFixedString_BShkbUtils_ClipGeneratorSaveData

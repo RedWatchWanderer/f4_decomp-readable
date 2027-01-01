@@ -57,7 +57,7 @@ struct S3570 {
     int data_iChargeOverride;
     int data_eDelivery;
     int data_eSpellType;
-    int data_fChargeTime;
+    float data_fChargeTime;
     char pad2[0xf0 - 0xec];
     uint64_t data_pBaseEnchantment, data_pWornRestrictions;
 };
@@ -872,7 +872,7 @@ struct TaggedRecord {
     unsigned int data_iChargeOverride;            // 0xDC
     unsigned int data_eDelivery;            // 0xE0
     unsigned int data_eSpellType;            // 0xE4
-    unsigned int data_fChargeTime;            // 0xE8
+    float data_fChargeTime;            // 0xE8
     unsigned int pad0EC;
     unsigned long long data_pBaseEnchantment;      // 0xF0
     unsigned long long data_pWornRestrictions;      // 0xF8
@@ -1776,7 +1776,7 @@ struct C {
     int iChargeOverride;
     int eDelivery;
     int eSpellType;
-    int fChargeTime;
+    float fChargeTime;
     __int64 pBaseEnchantment;
     __int64 pWornRestrictions;
 };

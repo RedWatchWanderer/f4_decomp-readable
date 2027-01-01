@@ -1085,7 +1085,7 @@ void CombatAcquireSearchDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 namespace ns_CombatAcquireSearchDebugData_LoadGame {
 struct BGSLoadGameBuffer{unsigned BGSLoadGameBuffer_LoadVariableSizedValue();void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};
 struct Vec{float x,y,z;};struct Instance{void* pObject;void* spInstanceData;void BGSObjectInstance_LoadGame_BSPointerHandle(BGSLoadGameBuffer*,unsigned*);};
-struct CombatAcquireObject{unsigned hRef,unk04;Instance Object;unsigned fRadius;Vec Location;float fAngle;unsigned unk2c;};struct ObjectData{CombatAcquireObject Object,SecondaryObject;unsigned fScore,eResult;};
+struct CombatAcquireObject{unsigned hRef,unk04;Instance Object;float fRadius;Vec Location;float fAngle;unsigned unk2c;};struct ObjectData{CombatAcquireObject Object,SecondaryObject;unsigned fScore,eResult;};
 struct Array:BSTArrayHeapAllocator,BSTArrayBase{void BSTArray_SetSize_CombatAcquireSearchDebugData(unsigned);};struct Range{float fMinRange,fMaxRange;void CombatRange_LoadGame(BGSLoadGameBuffer*);};
 struct CombatAcquireSearchDebugData{void* vtable;unsigned long long unk08;Array ObjectDataArray;Vec AttackerLocation,TargetLocation;Range AcquireRange;void CombatObjectT_LoadGame_CombatObject(BGSLoadGameBuffer*);void CombatAcquireSearchDebugData_LoadGame(BGSLoadGameBuffer*);};
 // src: PC_PDB_2019 0x1410d0c10
@@ -2499,7 +2499,7 @@ extern "C" {
 
 struct CombatUtilities_CheckDistanceProxy {
     float fDistanceSquared;
-    uint32_t fOffsetDistance;
+    float fOffsetDistance;
 };
 
 CombatUtilities_CheckDistanceProxy* CombatUtilities_CheckDistance_BGSWorldLocation_BGSWorldLocation(CombatUtilities_CheckDistanceProxy* self, void* arArg1, void* arArg2) {
@@ -4919,11 +4919,11 @@ struct CombatAcquireObject
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    int fRadius; // +0x18
-    int Location_x; // +0x1c
-    int Location_y; // +0x20
-    int Location_z; // +0x24
-    int fAngle; // +0x28
+    float fRadius; // +0x18
+    float Location_x; // +0x1c
+    float Location_y; // +0x20
+    float Location_z; // +0x24
+    float fAngle; // +0x28
 };
 
 struct ObjectData
@@ -4932,21 +4932,21 @@ struct ObjectData
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    int Object_fRadius; // +0x18
-    int Object_Location_x; // +0x1c
-    int Object_Location_y; // +0x20
-    int Object_Location_z; // +0x24
-    int Object_fAngle; // +0x28
+    float Object_fRadius; // +0x18
+    float Object_Location_x; // +0x1c
+    float Object_Location_y; // +0x20
+    float Object_Location_z; // +0x24
+    float Object_fAngle; // +0x28
     uint8_t pad2c[0x4];
     int SecondaryObject_hRef; // +0x30
     uint8_t pad34[0x4];
     unsigned char m38; // +0x38
     uint8_t pad39[0xf];
-    int SecondaryObject_fRadius; // +0x48
-    int SecondaryObject_Location_x; // +0x4c
-    int SecondaryObject_Location_y; // +0x50
-    int SecondaryObject_Location_z; // +0x54
-    int SecondaryObject_fAngle; // +0x58
+    float SecondaryObject_fRadius; // +0x48
+    float SecondaryObject_Location_x; // +0x4c
+    float SecondaryObject_Location_y; // +0x50
+    float SecondaryObject_Location_z; // +0x54
+    float SecondaryObject_fAngle; // +0x58
     uint8_t pad5c[0x4];
     float fScore; // +0x60
 };
@@ -4957,11 +4957,11 @@ struct Object3
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    int fRadius; // +0x18
-    int Location_x; // +0x1c
-    int Location_y; // +0x20
-    int Location_z; // +0x24
-    int fAngle; // +0x28
+    float fRadius; // +0x18
+    float Location_x; // +0x1c
+    float Location_y; // +0x20
+    float Location_z; // +0x24
+    float fAngle; // +0x28
 };
 
 void BGSObjectInstance_ctor(void*, void*);
@@ -5628,11 +5628,11 @@ struct CombatAcquireObject
 	unsigned int hRef;
 	char pad04[0x4];
 	Member8_Arg1 Object;
-	unsigned int fRadius;
-	unsigned int Location_x;
-	unsigned int Location_y;
-	unsigned int Location_z;
-	unsigned int fAngle;
+	float fRadius;
+	float Location_x;
+	float Location_y;
+	float Location_z;
+	float fAngle;
 };
 
 struct Member8_Object
@@ -5645,11 +5645,11 @@ struct Object
 	unsigned int hRef;
 	char pad04[0x4];
 	Member8_Object k8;
-	unsigned int fRadius;
-	unsigned int Location_x;
-	unsigned int Location_y;
-	unsigned int Location_z;
-	unsigned int fAngle;
+	float fRadius;
+	float Location_x;
+	float Location_y;
+	float Location_z;
+	float fAngle;
 };
 
 void BGSObjectInstance_operator_assign(void*, void*);
@@ -9083,10 +9083,10 @@ struct CombatAcquireObject
 	unsigned int hRef;
 	char pad04[0x4];
 	BGSObjectInstance Object;
-	unsigned int fRadius;
-	unsigned int Location_x;
-	unsigned int Location_y;
-	unsigned int Location_z;
+	float fRadius;
+	float Location_x;
+	float Location_y;
+	float Location_z;
 	unsigned int fAngle;
 };
 
@@ -9100,10 +9100,10 @@ struct CombatBehaviorContextAcquireObject
 	unsigned int Object_hRef;
 	char pad04[0x4];
 	BGSObjectInstance Object_Object;
-	unsigned int Object_fRadius;
-	unsigned int Object_Location_x;
-	unsigned int Object_Location_y;
-	unsigned int Object_Location_z;
+	float Object_fRadius;
+	float Object_Location_x;
+	float Object_Location_y;
+	float Object_Location_z;
 	unsigned int Object_fAngle;
     void SetObject(CombatAcquireObject* apArg1);
 };

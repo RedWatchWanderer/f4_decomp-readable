@@ -336,16 +336,16 @@ struct TargetStruct
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t Center_x;
-    uint32_t Center_y;
-    uint32_t Center_z;
+    float Center_x;
+    float Center_y;
+    float Center_z;
 };
 
 struct SourceStruct
 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* arCenter)

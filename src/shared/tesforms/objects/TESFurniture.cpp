@@ -4144,7 +4144,7 @@ public:
 
     NiPoint3 Position;
     BGSKeyword* pActorMustHaveKeyword;
-    unsigned Heading;
+    float Heading;
     int AllowedAnimations;
 };
 

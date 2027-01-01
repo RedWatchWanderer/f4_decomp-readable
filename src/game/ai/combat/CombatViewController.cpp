@@ -753,7 +753,7 @@ struct CombatViewControllerPath
     Point3 ViewLocation;     // 0x10
     uint8_t unk1c[0x4];
     CombatController* pCombatController;    // 0x20
-    float ePriority;      // 0x28
+    int32_t ePriority;      // 0x28
     SavedHandle Flags;  // 0x2c
     AITimer Timer;      // 0x30
 

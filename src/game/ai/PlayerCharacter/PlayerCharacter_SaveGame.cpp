@@ -66,7 +66,7 @@ struct PLAYER_TARGET_LOC {
     NiPoint3 Location, Angle;
     TESObjectREFR *pWalkThroughDoor;
     void (*pfnArrivalFunc)(void *);
-    void *iArrivalFuncData;
+    int64_t  iArrivalFuncData;
     uint32_t hFurnitureRef, hFastTravelMarker;
     float fFastTravelDist;
     bool bResetWeather, bAllowAutoSave, bPreventLoadMenu, bSkyTransition, bIsValid;

@@ -87,8 +87,8 @@ int NiRotKey_CreateFromStream()
 // @f4 0x141c2dd30  gamebryo/corelibs/nianimation/NiRotKey.cpp:203
 // The two halves of the object updated here.  src: reasoned name
 struct UpdateState {
-    uint32_t m_fTime;        // 0x00
-    uint32_t m_quat_m_fW;        // 0x04
+    float m_fTime;        // 0x00
+    float m_quat_m_fW;        // 0x04
 };
 
 extern "C" void NiAnimationKey_LoadBinary(UpdateState* state, void* argument);

@@ -826,7 +826,7 @@ public:
 
     BSTHashMap<uint64_t, uint64_t, BSTDefaultScatterTable> ReceiverMap;
     uint64_t unk30;
-    uint32_t fDesiredDuration;
+    float fDesiredDuration;
     bool bSoundQueued;
 };
 
@@ -7725,7 +7725,7 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 struct BSTScatterTableEntry_float_int
 {
-    unsigned int Key;
+    float Key;
     unsigned int Value;
     void *pNext;
 };
@@ -10164,7 +10164,7 @@ struct SceneChannel
     uint64_t ReceiverMap_pTable;   // 0x28
     uint32_t PrimaryReceiver;   // 0x30
     uint32_t uiSoundID;   // 0x34
-    uint32_t fDesiredDuration;   // 0x38
+    float fDesiredDuration;   // 0x38
     uint8_t  bSoundQueued;   // 0x3c
 };
 #pragma pack(pop)

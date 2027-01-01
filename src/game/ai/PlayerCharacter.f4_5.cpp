@@ -406,7 +406,7 @@ public:
 struct CrimeGoldStruct { uint8_t unknown000[0x10]; };
 struct StolenItemValueStruct { uint8_t unknown000[0x8]; };
 struct FriendshipFactionsStruct { uint8_t unknown000[0x8]; };
-struct SayOnceTimeStampStruct { uint32_t uiDate; uint32_t fHour; };
+struct SayOnceTimeStampStruct { uint32_t uiDate; float fHour; };
 
 template <class EntryMapKey, class EntryMapValue, class EntryMapStorage>
 struct BSTScatterTableEntry

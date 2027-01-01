@@ -528,9 +528,9 @@ IAIWorldLocation::IAIWorldLocation() {}
 
 // @f4 0x140007950  gamebryo/corelibs/nimain/NiPoint3.h:42
 struct ScalarTriple {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 // src: reasoned name from copying three scalar fields and returning the target.
@@ -590,9 +590,9 @@ BGSAIWorldLocationInteriorCell::~BGSAIWorldLocationInteriorCell()
 
 // @f4 0x1400079c0
 struct A04_79c0_S {
-    uint32_t Point_x;
-    uint32_t Point_y;
-    uint32_t Point_z;
+    float Point_x;
+    float Point_y;
+    float Point_z;
     char pad[4];
     uint64_t pSpace;
 };
@@ -608,9 +608,9 @@ A04_79c0_S* BGSWorldLocation_operator_assign(A04_79c0_S* dst, A04_79c0_S* src)
 
 // @f4 0x1400079e0  gamebryo/corelibs/nimain/NiPoint3.h:63
 struct A04_79e0_S {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 A04_79e0_S* NiPoint3_operator_assign(A04_79e0_S* dst, A04_79e0_S* arOther)

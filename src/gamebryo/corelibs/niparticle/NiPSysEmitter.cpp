@@ -474,8 +474,8 @@ public:
     uint32_t m_kInitialColor_a;    // 0x58
     float m_fInitialRadius;       // 0x5c
     float m_fRadiusVar;       // 0x60
-    uint32_t m_fLifeSpan;    // 0x64
-    uint32_t m_fLifeSpanVar;    // 0x68
+    float m_fLifeSpan;    // 0x64
+    float m_fLifeSpanVar;    // 0x68
     float m_fScale;        // 0x6c
 };
 

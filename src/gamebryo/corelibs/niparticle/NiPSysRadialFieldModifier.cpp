@@ -38,7 +38,7 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysRadialFieldModifier
 {
 	char pad00[0x50];
-	uint32_t m_fRadialType;  // +0x50
+	float m_fRadialType;  // +0x50
 };
 
 void NiPSysFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStream* stream);
@@ -90,7 +90,7 @@ struct File {
 // A record with a 4-byte field at +0x50.  src: reasoned name
 struct Record {
     char unknown000[0x50];
-    uint32_t m_fRadialType;
+    float m_fRadialType;
 
     void NiPSysRadialFieldModifier_SaveBinary(File* kStream);
 };
@@ -224,7 +224,7 @@ public:
     NiPSysRadialFieldModifier();
     virtual ~NiPSysRadialFieldModifier();
 
-    uint32_t m_fRadialType;  // 50
+    float m_fRadialType;  // 50
 };
 
 NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : m_fRadialType(0)

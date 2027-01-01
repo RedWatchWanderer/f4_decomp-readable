@@ -71,8 +71,8 @@ public:
     NiPSysUpdateCtlr();
     virtual ~NiPSysUpdateCtlr();
 
-    uint32_t m_fLoKeyTime;
-    uint32_t m_fHiKeyTime;
+    float m_fLoKeyTime;
+    float m_fHiKeyTime;
 };
 #pragma pack(pop)
 

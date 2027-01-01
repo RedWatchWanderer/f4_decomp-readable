@@ -1084,20 +1084,20 @@ struct hkVariableTweakingHelper_Vector4VariableInfo;
 struct Vector4VariableInfo
 {
     uint8_t pad0[0x8];
-    int m_x; // +0x8
-    int m_y; // +0xc
-    int m_z; // +0x10
-    int m_w; // +0x14
+    float m_x; // +0x8
+    float m_y; // +0xc
+    float m_z; // +0x10
+    float m_w; // +0x14
     unsigned char m_tweakOn; // +0x18
 };
 
 struct hkVariableTweakingHelper_Vector4VariableInfo
 {
     uint8_t pad0[0x8];
-    int m_x; // +0x8
-    int m_y; // +0xc
-    int m_z; // +0x10
-    int m_w; // +0x14
+    float m_x; // +0x8
+    float m_y; // +0xc
+    float m_z; // +0x10
+    float m_w; // +0x14
     unsigned char m_tweakOn; // +0x18
 };
 
@@ -1516,10 +1516,10 @@ struct Object;
 struct Vector4VariableInfo
 {
     uint64_t m_name;
-    uint32_t m_x;
-    uint32_t m_y;
-    uint32_t m_z;
-    uint32_t m_w;
+    float m_x;
+    float m_y;
+    float m_z;
+    float m_w;
     uint8_t m_tweakOn;
 };
 

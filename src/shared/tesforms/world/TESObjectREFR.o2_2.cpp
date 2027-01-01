@@ -4053,16 +4053,16 @@ uint32_t BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TES
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Add {
 // Ten values copied as one block.
 struct EntryData {
-    uint32_t Rot_m_fW;
-    uint32_t Rot_m_fX;
-    uint32_t Rot_m_fY;
-    uint32_t Rot_m_fZ;
-    uint32_t LinVel_x;
-    uint32_t LinVel_y;
-    uint32_t LinVel_z;
-    uint32_t AngVel_x;
-    uint32_t AngVel_y;
-    uint32_t AngVel_z;
+    float Rot_m_fW;
+    float Rot_m_fX;
+    float Rot_m_fY;
+    float Rot_m_fZ;
+    float LinVel_x;
+    float LinVel_y;
+    float LinVel_z;
+    float AngVel_x;
+    float AngVel_y;
+    float AngVel_z;
 };
 
 // Three flag bytes copied as one block.

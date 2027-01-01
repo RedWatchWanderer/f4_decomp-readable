@@ -2786,11 +2786,11 @@ struct UnknownRecord
     int unk04;
     int m_uiRefCount;
     int unk0c;
-    int fStrength;
+    float fStrength;
     int unk14;
     int unk18;
     int unk1c;
-    int fAge;
+    float fAge;
     int uiFlags;
 };
 int ImageSpaceModifierInstance_QFlags(const UnknownRecord* record)

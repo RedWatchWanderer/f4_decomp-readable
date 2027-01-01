@@ -14,7 +14,7 @@ struct TESFollowPackageData
 {
 	void** pVtable;
 	unsigned __int64 pStartLocation;
-	unsigned int fTriggerRadius;
+	float fTriggerRadius;
 };
 extern void* TESFollowPackageData_vftable[];
 

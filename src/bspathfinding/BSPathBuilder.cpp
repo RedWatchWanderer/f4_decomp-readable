@@ -2954,9 +2954,9 @@ uint32_t BSPathBuilder_VirtualNodeSegmentArrayScrap::Add(const BSPathBuilder_Vir
 namespace ns_BSTArray_Add_WaveSettings {
 // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings {
-    uint32_t fWavelength;
-    uint32_t fAmplitude;
-    uint32_t fDistance;
+    float fWavelength;
+    float fAmplitude;
+    float fDistance;
 };
 class ScrapHeap;
 

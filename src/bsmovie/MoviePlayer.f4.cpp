@@ -59,7 +59,7 @@ private:
     unsigned int PreferredAudioTrack;
     float fScale;
     float fXCoordOffset;
-    unsigned int fYCoordOffset;
+    float fYCoordOffset;
     unsigned int ePlayingState;
     bool bLoading;
     bool Loop;

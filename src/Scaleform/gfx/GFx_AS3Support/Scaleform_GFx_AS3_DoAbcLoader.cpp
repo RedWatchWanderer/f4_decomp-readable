@@ -228,7 +228,7 @@ public:
     {
     public:
         void* TagMemAllocator_pCurrent;
-        void* TagMemAllocator_BytesLeft;
+        unsigned __int64TagMemAllocator_BytesLeft;
         void* TagMemAllocator_pAllocations;
         void* pFrameData;
         void* pPathAllocator;

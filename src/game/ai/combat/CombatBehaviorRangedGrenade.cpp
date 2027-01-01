@@ -2441,7 +2441,7 @@ struct FoundObject {
 // One 0xd0-byte record in the owner's array.
 struct CombatTarget {
     uint32_t hActor;               // +0
-    uint32_t fWeightedDPS;
+    float fWeightedDPS;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;

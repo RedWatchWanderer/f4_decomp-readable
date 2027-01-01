@@ -1173,13 +1173,13 @@ struct Item
 {
     void* cell;        // 0x00
     void* weapName;        // 0x08
-    uint32_t position_x;    // 0x10
-    uint32_t position_y;    // 0x14
-    uint32_t position_z;    // 0x18
-    uint32_t radius;    // 0x1c
-    uint32_t strength;    // 0x20
-    uint32_t bias;    // 0x24
-    uint32_t lifetime;    // 0x28
+    float position_x;    // 0x10
+    float position_y;    // 0x14
+    float position_z;    // 0x18
+    float radius;    // 0x1c
+    float strength;    // 0x20
+    float bias;    // 0x24
+    float lifetime;    // 0x28
 };
 
 // The array: the heap allocator followed by the shared base with its size.

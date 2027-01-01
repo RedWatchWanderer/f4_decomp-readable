@@ -30,7 +30,7 @@ struct FaderData
     BSFixedString Menu;
     uint32_t eType;
     IFadeDoneCallback* volatile spCallback;
-    float DataFlags;
+    uint32_t DataFlags;
     float fMinSeconds;
     float fFadeDurationSecs;
     volatile uint8_t ucFaderDepth;

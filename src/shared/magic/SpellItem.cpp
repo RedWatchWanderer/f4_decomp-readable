@@ -1307,7 +1307,7 @@ public:
     uint8_t m_unk71;
     uint8_t m_unk72;
     uint8_t m_uiFlags73;          // +0x73
-    uint32_t data_fBaseCost;
+    float data_fBaseCost;
     uint64_t data_pAssociatedForm;
     uint64_t data_pAssociatedSkill;
     uint64_t data_pResistVariable;
@@ -2386,7 +2386,7 @@ struct FloatValueAt1c {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint32_t fCastDuration;
+    float fCastDuration;
     float fRange;
 };
 
@@ -2475,7 +2475,7 @@ struct VisitNode
     int iCostOverride;                       // 0x00
     int iFlags;                       // 0x04
     int eSpellType;                       // 0x08
-    int fChargeTime;                       // 0x0c
+    float fChargeTime;                       // 0x0c
     int eCastingType;                       // 0x10
     int eDelivery;                       // 0x14
 };

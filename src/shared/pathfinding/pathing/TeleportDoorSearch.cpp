@@ -2253,7 +2253,7 @@ struct AStarNode_ParentSpaceNode_TeleportLink {
   uintptr_t ParentLink_pDoor;
   uintptr_t unknown28;
   uintptr_t unknown30;
-  void *iKey;
+  uint64_t  iKey;
   void *pParentAStarNode;
   void *ppPrevNode;
   void *pNextNode;

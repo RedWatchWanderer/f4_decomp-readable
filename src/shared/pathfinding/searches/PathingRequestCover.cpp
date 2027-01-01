@@ -171,12 +171,12 @@ class PathingRequestCover : public PathingRequest
 public:
     void CopyTo(PathingRequestCover* a_other);
 
-    uint32_t Threat_x;
-    uint32_t Threat_y;
-    uint32_t Threat_z;
-    uint32_t fMaxCoverDistance;
-    uint32_t fActorCrouchHeight;
-    uint32_t fMaxHeightChange;
+    float Threat_x;
+    float Threat_y;
+    float Threat_z;
+    float fMaxCoverDistance;
+    float fActorCrouchHeight;
+    float fMaxHeightChange;
     uint32_t iMaxResults;
     uint8_t pad15C;
     uint8_t bFindBothSides;
@@ -185,9 +185,9 @@ public:
     uint8_t bSortDistanceFromTarget;
     uint8_t bHideCover;
     uint8_t pad162[2];
-    uint32_t DistanceProjectionVector_x;
-    uint32_t DistanceProjectionVector_y;
-    uint32_t DistanceProjectionVector_z;
+    float DistanceProjectionVector_x;
+    float DistanceProjectionVector_y;
+    float DistanceProjectionVector_z;
 };
 
 void PathingRequestCover::CopyTo(PathingRequestCover* apDest)

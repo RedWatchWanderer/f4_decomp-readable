@@ -4530,7 +4530,7 @@ struct Record_142435160
     int unk14;
     int unk18;
     int unk1c;
-    int Decoder_OneOverMultiplier;
+    float Decoder_OneOverMultiplier;
     int unk24;
     int StartingPos;
 };

@@ -72,14 +72,14 @@ struct MovementHandlerUpdateDataSmallDelta {
   bool bPredictedGoalSoftGoalRadius;
   bool bValidActionData;
   float fDistanceUntilAction, fRequestedSpeedAtAction;
-  unsigned fTimeDelta;
+  float fTimeDelta;
   float fMaxAcceleration;
   float fMaxDeceleration;
   NiPoint3 MaxRotationSpeed;
   float fAngleAcceleration;
 };
 struct MovementPlannerUpdateDataSmallDelta {
-  unsigned fTimeDelta;
+  float fTimeDelta;
 };
 
 struct __declspec(align(16)) MovementPlannerAgentReturnDataSmallDelta {
@@ -259,7 +259,7 @@ static inline void ComputeEulerAngles(const NiPoint3 &arDirection, NiPoint3 &arA
 
 class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration {
   struct StateData {
-    unsigned fTimeSinceLastUnblockedTranslation;
+    float fTimeSinceLastUnblockedTranslation;
     bool bArbitrateResults;
   } State;
   unsigned MyID;

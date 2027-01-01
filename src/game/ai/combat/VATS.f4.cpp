@@ -1941,7 +1941,7 @@ public:
   long uiRefCount;
   int eAction;
   char actionData[0x10c];
-  unsigned fFakeShotFrequency;
+  float fFakeShotFrequency;
   char playbackData[8];
   unsigned char ucFireShots, playbackFlags;
 };

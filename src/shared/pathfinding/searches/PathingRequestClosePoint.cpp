@@ -102,8 +102,8 @@ struct Cls {
     uint8_t unk00[0x140];
     void* spValidGoalFunc;
     uint8_t unk148[0x30];
-    uint32_t fMinDistance;
-    uint32_t fMaxDistance;
+    float fMinDistance;
+    float fMaxDistance;
     uint8_t bPreferredTrisOnly;
     uint8_t NonPreferredTrisOnly;
     uint8_t bStochastic;
@@ -188,8 +188,8 @@ struct GraphData : GraphBase {
 
     NiPointer<NiRefObject> graph;
     AnimState MinDistLoc;
-    uint32_t fMinDistance;
-    uint32_t fMaxDistance;
+    float fMinDistance;
+    float fMaxDistance;
     bool bPreferredTrisOnly;
     bool NonPreferredTrisOnly;
     bool bStochastic;

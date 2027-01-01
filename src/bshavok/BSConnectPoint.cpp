@@ -648,14 +648,14 @@ struct Parent
 	char pad04[0x4];
 	Member8_Object ParentName;
 	Member10_Object Name;
-	unsigned int Rot_m_fW;
-	unsigned int Rot_m_fX;
-	unsigned int Rot_m_fY;
-	unsigned int Rot_m_fZ;
-	unsigned int Pos_x;
-	unsigned int Pos_y;
-	unsigned int Pos_z;
-	unsigned int fScale;
+	float Rot_m_fW;
+	float Rot_m_fX;
+	float Rot_m_fY;
+	float Rot_m_fZ;
+	float Pos_x;
+	float Pos_y;
+	float Pos_z;
+	float fScale;
 };
 
 struct BSFixedString
@@ -669,14 +669,14 @@ struct BSConnectPoint_Parent
 	char pad00[0x8];
 	BSFixedString ParentName;
 	BSFixedString Name;
-	unsigned int Rot_m_fW;
-	unsigned int Rot_m_fX;
-	unsigned int Rot_m_fY;
-	unsigned int Rot_m_fZ;
-	unsigned int Pos_x;
-	unsigned int Pos_y;
-	unsigned int Pos_z;
-	unsigned int fScale;
+	float Rot_m_fW;
+	float Rot_m_fX;
+	float Rot_m_fY;
+	float Rot_m_fZ;
+	float Pos_x;
+	float Pos_y;
+	float Pos_z;
+	float fScale;
 };
 
 void BSFixedString_ctor(void*);
@@ -748,7 +748,7 @@ struct NiStream {
 struct Part1 { void NiQuaternion_LoadBinary(NiStream*); };
 struct Part2 { void NiPoint3_LoadBinary(NiStream*); };
 struct Parent {
-    char pad[8]; void* ParentName; void* Name; Part1 a; char pad2[0xf]; Part2 b; char pad3[0xb]; unsigned int fScale;
+    char pad[8]; void* ParentName; void* Name; Part1 a; char pad2[0xf]; Part2 b; char pad3[0xb]; float fScale;
     void BSConnectPoint_Parent_LoadBinary(NiStream& s);
 };
 void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {

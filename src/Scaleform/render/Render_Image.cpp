@@ -2135,7 +2135,7 @@ struct ImagePlane
 {
     unsigned char* pReserved00;   // 0x00
     __int64        Pitch;        // 0x08
-    unsigned char* DataSize;   // 0x10
+    uint64_t DataSize;   // 0x10
     unsigned char* pData;         // 0x18
 };
 

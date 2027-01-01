@@ -434,7 +434,7 @@ public:
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint32_t m_fAirFriction;
+    float m_fAirFriction;
     float m_fInheritVelocity;
 
     void NiPSysAirFieldModifier_SetInheritVelocity(float fInherit);

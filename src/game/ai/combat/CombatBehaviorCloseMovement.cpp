@@ -4544,10 +4544,10 @@ struct CombatPathRequestGeneric
 {
     BSTSmartPointer_CombatPathingRequest spRequest;
     void* GoalData_pSearch;
-    uint32_t GoalData_Location_x;
-    uint32_t GoalData_Location_y;
-    uint32_t GoalData_Location_z;
-    uint32_t GoalData_fMinDistance;
+    float GoalData_Location_x;
+    float GoalData_Location_y;
+    float GoalData_Location_z;
+    float GoalData_fMinDistance;
     void* SearchData_pSearch;
     void* SearchData_pRequest;
     void* callbackContext;
@@ -5470,7 +5470,7 @@ extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 
-struct CombatPathingRequestGeneric { void* vptr; char pad[0x160]; uint64_t GoalData_pSearch; float GoalData_Location[3]; uint32_t GoalData_fMinDistance; uint64_t SearchData_pSearch,SearchData_pRequest; uint32_t f190; uint8_t SearchData_bCanFloat; };
+struct CombatPathingRequestGeneric { void* vptr; char pad[0x160]; uint64_t GoalData_pSearch; float GoalData_Location[3]; float GoalData_fMinDistance; uint64_t SearchData_pSearch,SearchData_pRequest; uint32_t f190; uint8_t SearchData_bCanFloat; };
 CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(CombatPathingRequestGeneric* self)
 {
     CombatPathingRequest_ctor(self);

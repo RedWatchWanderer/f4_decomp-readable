@@ -854,9 +854,9 @@ extern "C" void BSPathingLocation_ctor_BSTSmartPointer(void* dst, const void* ke
 // The lookup key.  src: reasoned name
 struct LookupKeys
 {
-    uint32_t Point_x;  // 0x00
-    uint32_t Point_y;  // 0x04
-    uint32_t Point_z;  // 0x08
+    float Point_x;  // 0x00
+    float Point_y;  // 0x04
+    float Point_z;  // 0x08
 };
 
 // The reference-counted value the lookup resolves to.  src: reasoned name
@@ -4157,7 +4157,7 @@ struct BSNavmeshInfo
     uint32_t unk34;        // 34
     uint16_t usConnectedDoorCount;        // 38
     uint16_t usAdjacentMeshCount;   // 3A
-    uint32_t fPreferredPercent;        // 3C
+    float fPreferredPercent;        // 3C
     void* pNavMesh;         // 40
 };
 
@@ -4217,7 +4217,7 @@ struct BSNavmeshInfo
     uint32_t unk34;        // 34
     uint16_t usConnectedDoorCount;        // 38
     uint16_t usAdjacentMeshCount;   // 3A
-    uint32_t fPreferredPercent;        // 3C
+    float fPreferredPercent;        // 3C
     void* pNavMesh;         // 40
 };
 
@@ -4277,7 +4277,7 @@ struct BSNavmeshInfo
     uint32_t unk34;        // 34
     uint16_t usConnectedDoorCount;        // 38
     uint16_t usAdjacentMeshCount;   // 3A
-    uint32_t fPreferredPercent;        // 3C
+    float fPreferredPercent;        // 3C
     void* pNavMesh;         // 40
 };
 
@@ -4337,7 +4337,7 @@ struct BSNavmeshInfo
     uint32_t unk34;        // 34
     uint16_t usConnectedDoorCount;        // 38
     uint16_t usAdjacentMeshCount;   // 3A
-    uint32_t fPreferredPercent;        // 3C
+    float fPreferredPercent;        // 3C
     void* pNavMesh;         // 40
 };
 
@@ -4397,7 +4397,7 @@ struct BSNavmeshInfo
     uint32_t unk34;        // 34
     uint16_t usConnectedDoorCount;        // 38
     uint16_t usAdjacentMeshCount;   // 3A
-    uint32_t fPreferredPercent;        // 3C
+    float fPreferredPercent;        // 3C
     void* pNavMesh;         // 40
 };
 

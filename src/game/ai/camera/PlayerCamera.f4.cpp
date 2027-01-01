@@ -3463,12 +3463,12 @@ public:
     bool ShouldAdjust1stPersonFOVOnly();
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t RotationInput_x;
-    uint32_t RotationInput_y;
-    uint32_t TranslationInput_x;
-    uint32_t TranslationInput_y;
-    uint32_t TranslationInput_z;
-    uint32_t fZoomInput;
+    float RotationInput_x;
+    float RotationInput_y;
+    float TranslationInput_x;
+    float TranslationInput_y;
+    float TranslationInput_z;
+    float fZoomInput;
     uint32_t unk20;
     uint32_t unk24;
     uint32_t unk28;

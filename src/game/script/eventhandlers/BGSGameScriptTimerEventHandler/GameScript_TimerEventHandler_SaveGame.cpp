@@ -27,7 +27,7 @@ public:
     virtual int Read(unsigned __int64, unsigned char*) const = 0;
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 aSize, const unsigned char* apData) = 0;
     struct Buffer {
-        char* Capacity;
+        unsigned __int64Capacity;
         char* end;
         char* pHead;
     };

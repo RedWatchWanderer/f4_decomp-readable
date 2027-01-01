@@ -10,11 +10,11 @@
 namespace ns_ThumbstickDirectionHandler_ResetRepeat {
 struct ThumbstickDirectionHandler
 {
-    unsigned int fRepeatTimer;
-    unsigned int fLongRepeatRate;
+    float fRepeatTimer;
+    float fLongRepeatRate;
     unsigned __int64 field08;
     unsigned int uiNumRepeats;
-    unsigned int fHeldTime;
+    float fHeldTime;
 };
 
 // src: reasoned - restores the initial value and clears the final pair of fields.

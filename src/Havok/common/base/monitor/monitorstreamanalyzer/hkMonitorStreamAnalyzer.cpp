@@ -950,7 +950,7 @@ public:
 		uint64_t unk50;
 		uint64_t unk58;
 		hkArray<Node*> m_children; // 60
-		uint64_t m_absoluteStartTime;
+		double m_absoluteStartTime;
 		uint64_t m_parent;
 		const char* m_name;      // 80
 		uint32_t m_userFlags;    // 88
@@ -3499,8 +3499,8 @@ struct Object
     int m_indexOfTimer0; // +0x8
     int m_indexOfTimer1; // +0xc
     int m_absoluteTimeCounter; // +0x10
-    int m_timerFactor0; // +0x14
-    int m_timerFactor1; // +0x18
+    float m_timerFactor0; // +0x14
+    float m_timerFactor1; // +0x18
     int m_threadId; // +0x1c
     int m_frameStreamStart; // +0x20
     int m_frameStreamEnd; // +0x24
@@ -3512,8 +3512,8 @@ struct hkMonitorStreamFrameInfo
     int m_indexOfTimer0; // +0x8
     int m_indexOfTimer1; // +0xc
     int m_absoluteTimeCounter; // +0x10
-    int m_timerFactor0; // +0x14
-    int m_timerFactor1; // +0x18
+    float m_timerFactor0; // +0x14
+    float m_timerFactor1; // +0x18
     int m_threadId; // +0x1c
     int m_frameStreamStart; // +0x20
     int m_frameStreamEnd; // +0x24
@@ -4292,7 +4292,7 @@ public:
         uint64_t unk50; // src: reasoned name
         uint64_t unk58; // src: reasoned name
         hkArrayBase<Node*> m_children; // src: reasoned name
-        uint64_t m_absoluteStartTime; // src: reasoned name
+        double m_absoluteStartTime; // src: reasoned name
         uint64_t m_parent; // src: reasoned name
         uint64_t m_name; // src: reasoned name
         uint64_t unk88; // src: reasoned name

@@ -419,7 +419,7 @@ struct Source {
     uint8_t unk98[0x8];
     uint32_t CurrentPathingNodes_iSize;
     uint8_t unkA4[0x4];
-    uint32_t fGoalRadius;
+    float fGoalRadius;
 };
 
 void BSPathingLocation_operator_assign(void* target, Entry* entry);
@@ -4847,7 +4847,7 @@ struct CopiedRecord
     void BSPathingLocation_operator_assign(const CopiedRecord& a_other);
 
     unsigned char Location[0x30];
-    unsigned int fRadius;
+    float fRadius;
 };
 
 CopiedRecord* CopiedRecord::CombatPathingLocationGoal_operator_assign(const CopiedRecord& a_other)

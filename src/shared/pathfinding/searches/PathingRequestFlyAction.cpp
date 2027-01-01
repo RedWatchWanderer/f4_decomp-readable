@@ -113,9 +113,9 @@ struct Object
 	char pad08[0x158];
 	unsigned int eActionType;
 	unsigned int hTarget;
-	unsigned int TargetLocation_x;
-	unsigned int TargetLocation_y;
-	unsigned int TargetLocation_z;
+	float TargetLocation_x;
+	float TargetLocation_y;
+	float TargetLocation_z;
 	char pad174[0x4];
 	unsigned __int64 pFormEntry;
 	unsigned __int64 pFormAction;
@@ -130,9 +130,9 @@ struct Arg1
 	char pad00[0x160];
 	unsigned int eActionType;
 	unsigned int hTarget;
-	unsigned int TargetLocation_x;
-	unsigned int TargetLocation_y;
-	unsigned int TargetLocation_z;
+	float TargetLocation_x;
+	float TargetLocation_y;
+	float TargetLocation_z;
 	char pad174[0x4];
 	unsigned __int64 pFormEntry;
 	unsigned __int64 pFormAction;

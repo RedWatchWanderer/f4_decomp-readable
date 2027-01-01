@@ -1990,7 +1990,7 @@ namespace Scaleform
 struct Scaleform_Render_Tessellator_GetLastX_Entry
 {
     float    x;
-    uint32_t y;
+    float y;
 };
 
 // Reasoned: a deque of 16-entry blocks; the value of the last entry.
@@ -2875,7 +2875,7 @@ void PagedQueue::Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_8(QueuedIte
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_BaseLineType {
 struct BaseLineType
 {
-    uint32_t y;
+    float y;
     uint32_t styleLeft;
     uint32_t vertexLeft;
     uint32_t vertexRight;
@@ -3011,9 +3011,9 @@ namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType {
 struct MonoChainType {
     uint32_t edge;
     uint32_t end;
-    uint32_t ySort;
-    uint32_t xb;
-    uint32_t xt;
+    float ySort;
+    float xb;
+    float xt;
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
@@ -9642,7 +9642,7 @@ struct IntersectionType
 {
     uint32_t pos1;
     uint32_t pos2;
-    uint32_t y;
+    float y;
 };
 
 struct Scaleform_Render_ArrayPaged

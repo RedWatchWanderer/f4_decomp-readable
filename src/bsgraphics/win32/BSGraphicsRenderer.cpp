@@ -16795,7 +16795,7 @@ struct RendererShadowState
     int32_t       eAlphaBlendAlphaToCoverage;       // 0x0cc
     int32_t       eAlphaBlendWriteMode;       // 0x0d0
     uint8_t       bAlphaTestEnabled;        // 0x0d4
-    uint32_t      fAlphaTestRef;       // 0x0d8
+    float      fAlphaTestRef;       // 0x0d8
     int32_t       eVSTextureAddressMode[16];    // 0x0dc
     int32_t       eVSTextureFilterMode[16];     // 0x11c
     void*         pVSTexture[16];      // 0x160

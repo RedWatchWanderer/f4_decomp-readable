@@ -3032,10 +3032,10 @@ public:
     void* ptr38;
     void* pInitialDelay;
     void* pSubsequentDelay;
-    uint32_t fAttackTimer;
+    float fAttackTimer;
     uint32_t pad54;
     void* uiRightAttackTimestamp;
-    uint32_t fRightAttackHeldSeconds;
+    float fRightAttackHeldSeconds;
     float fRightAttackLastHeldSeconds;
     void* ptr68;
     void* ptr70;
@@ -4737,8 +4737,8 @@ struct TargetContainer
     uint8_t unk00[0x10];
     struct InnerData
     {
-        uint32_t MoveInputVec_x;
-        uint32_t MoveInputVec_y;
+        float MoveInputVec_x;
+        float MoveInputVec_y;
     } *rData;
 };
 
@@ -4750,8 +4750,8 @@ struct SourceData
     uint32_t field2c;
     uint32_t iIDCode;
     uint32_t field34;
-    uint32_t fXValue;
-    uint32_t fYValue;
+    float fXValue;
+    float fYValue;
 };
 
 extern "C" void MovementHandler_HandleEvent_ThumbstickEvent(TargetContainer* dest, SourceData* apEvent)

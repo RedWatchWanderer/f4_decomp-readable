@@ -4469,14 +4469,14 @@ uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils(Scra
 struct HitRecord {
     __forceinline HitRecord(const HitRecord& rhs) : Position_x(rhs.Position_x), Position_y(rhs.Position_y), Position_z(rhs.Position_z), pIdle(rhs.pIdle), SubGraphID(rhs.SubGraphID), fRotation(rhs.fRotation), fLeftFootAnimTime(rhs.fLeftFootAnimTime), fRightFootAnimTime(rhs.fRightFootAnimTime) {}
 
-    uint32_t Position_x;
-    uint32_t Position_y;
-    uint32_t Position_z;
+    float Position_x;
+    float Position_y;
+    float Position_z;
     uint64_t pIdle;
     uint64_t SubGraphID;
-    uint32_t fRotation;
-    uint32_t fLeftFootAnimTime;
-    uint32_t fRightFootAnimTime;
+    float fRotation;
+    float fLeftFootAnimTime;
+    float fRightFootAnimTime;
 };
 
 struct HitRecordArray {

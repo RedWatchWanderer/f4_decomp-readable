@@ -1000,7 +1000,7 @@ struct AlchemyItem_Data {
     uint32_t iCostOverride;
     uint32_t iFlags;
     void* pAddictionItem;
-    uint32_t fAddictionChance;
+    float fAddictionChance;
     void* pConsumptionSound;
     InternedStringStorage strAddictionName;
 };
@@ -1869,7 +1869,7 @@ struct HandleSlot {
     int32_t iCostOverride;
     uint32_t iFlags;
     void* pAddictionItem;
-    uint32_t fAddictionChance;
+    float fAddictionChance;
     void* pConsumptionSound;
 
     void Reset();

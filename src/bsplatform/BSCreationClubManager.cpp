@@ -8405,7 +8405,7 @@ struct Func : FuncBase
 struct Holder
 {
     Func aCallback;
-    void *auiOriginalRequestId;       // +0x20
+    uint64_t  auiOriginalRequestId;       // +0x20
     Holder(const Holder &src);
 };
 Holder::Holder(const Holder &src) : aCallback(src.aCallback), auiOriginalRequestId(src.auiOriginalRequestId)
@@ -8778,7 +8778,7 @@ struct Func : FuncBase
 struct Holder
 {
     Func _Object_aCallback;
-    void *_Object_auiOriginalRequestId;       // +0x20
+    uint64_t  _Object_auiOriginalRequestId;       // +0x20
     Holder(const Holder &src);
 };
 Holder::Holder(const Holder &_Right) : _Object_aCallback(_Right._Object_aCallback), _Object_auiOriginalRequestId(_Right._Object_auiOriginalRequestId)

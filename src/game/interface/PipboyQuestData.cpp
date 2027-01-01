@@ -1342,7 +1342,7 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjectiv
 struct BSTTuple_TESQuest_ptr_unsigned___int64
 {
     const void* First;
-    const void* Second;
+    uint64_t Second;
 };
 
 struct BSTScatterTableEntry

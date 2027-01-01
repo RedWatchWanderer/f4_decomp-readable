@@ -235,9 +235,9 @@ struct UnknownRecord
     int unk04;
     int m_uiRefCount;
     int unk0c;
-    int kCenter_x;
-    int kCenter_y;
-    int kCenter_z;
+    float kCenter_x;
+    float kCenter_y;
+    float kCenter_z;
     int unk1c;
     int unk20;
     int unk24;

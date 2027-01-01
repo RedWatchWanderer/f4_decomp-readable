@@ -8532,7 +8532,7 @@ struct Scaleform_GFx_CharPosInfo
     int m38; // +0x38
     int m3c; // +0x3c
     void* pFilters; // +0x40
-    int Ratio; // +0x48
+    float Ratio; // +0x48
     int Depth; // +0x4c
     int CharacterId; // +0x50
     uint8_t pad54[0x4];
@@ -8558,7 +8558,7 @@ struct Object2
     int m38; // +0x38
     int m3c; // +0x3c
     void* pFilters; // +0x40
-    int Ratio; // +0x48
+    float Ratio; // +0x48
     int Depth; // +0x4c
     int CharacterId; // +0x50
     uint8_t pad54[0x4];

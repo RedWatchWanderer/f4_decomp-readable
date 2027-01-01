@@ -5051,7 +5051,7 @@ struct ImpactFlags {
         bPreventLoadMenu = false;
     }
 
-    uint32_t fFastTravelDist;
+    float fFastTravelDist;
     bool bResetWeather;
     bool bAllowAutoSave;
     bool bPreventLoadMenu;

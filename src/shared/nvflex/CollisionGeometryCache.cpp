@@ -5814,8 +5814,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 struct Item {
     uint64_t _Next;  // 00
     uint64_t _Prev;  // 08
-    uint64_t _Myval_first;  // 10
-    uint64_t _Myval_second;  // 18
+    double _Myval_first;  // 10
+    double _Myval_second;  // 18
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.
@@ -5922,8 +5922,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 struct Item {
     uint64_t _Next;  // 00
     uint64_t _Prev;  // 08
-    uint64_t _Myval_first;  // 10
-    uint64_t _Myval_second;  // 18
+    double _Myval_first;  // 10
+    double _Myval_second;  // 18
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.
@@ -6000,7 +6000,7 @@ struct Item {
     uint64_t unk18;  // 18
     uint64_t _Myval_first;  // 20
     uint64_t unk28;  // 28
-    uint64_t _Myval_second_second;  // 30
+    double _Myval_second_second;  // 30
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.

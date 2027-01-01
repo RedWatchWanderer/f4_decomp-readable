@@ -5897,8 +5897,8 @@ namespace ns_BSTSmartPointer_operator_assign_ActorCause {
 struct ActorCause
 {
 	void*         m_unk00;     // 00
-	unsigned int  kOrigin_y;     // 08
-	unsigned int  kOrigin_z;     // 0C
+	float kOrigin_y;     // 08
+	float kOrigin_z;     // 0C
 	unsigned int  iActorCauseID;     // 10
 	volatile long iRefCount;  // 14
 };

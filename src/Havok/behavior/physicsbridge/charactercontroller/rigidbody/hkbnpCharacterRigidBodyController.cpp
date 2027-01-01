@@ -345,7 +345,7 @@ struct SubObject0600
     uint8_t m_isSurfaceDynamic;
     uint8_t m_supportedState;
     uint16_t unk02;
-    uint32_t m_surfaceDistanceExcess;
+    float m_surfaceDistanceExcess;
     uint64_t unk08;
 };
 

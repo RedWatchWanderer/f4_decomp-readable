@@ -4671,7 +4671,7 @@ struct TESQuest
 	uint64_t pNonDormantLocation;
 	uint64_t pQuestCompleteXPGlobal;
 	uint64_t cSWFFile;
-	uint32_t data_fQuestDelayTime;
+	float data_fQuestDelayTime;
 	uint16_t data_usFlags;
 };
 

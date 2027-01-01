@@ -255,7 +255,7 @@ public:
     uint16_t GetLinkCount() const { return usAdjacentMeshCount + static_cast<uint16_t>(AdjacentDynamicMeshesA.size); }
 
     uint32_t NavMeshID;   // 0x00
-    uint32_t ApproxLocation_x;
+    float ApproxLocation_x;
     void* unresolved_08;
     void* pConnectedDoorsA;
     const uint32_t* pAdjacentMeshesA;   // 0x18

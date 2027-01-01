@@ -425,16 +425,16 @@ struct TargetStruct
     uint32_t unk0c;
     uint32_t kCullResult;
     uint32_t unk14;
-    uint32_t PointA_x;
-    uint32_t PointA_y;
-    uint32_t PointA_z;
+    float PointA_x;
+    float PointA_y;
+    float PointA_z;
 };
 
 struct SourceStruct
 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    float x;
+    float y;
+    float z;
 };
 
 extern "C" void BSMultiBoundCapsule_SetPointA(TargetStruct* dest, SourceStruct* arPointA)

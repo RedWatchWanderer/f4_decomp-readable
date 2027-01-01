@@ -845,14 +845,14 @@ struct Member10_Arg1
 
 struct Arg1
 {
-	unsigned int TargetPoint_x;
-	unsigned int TargetPoint_y;
-	unsigned int TargetPoint_z;
-	unsigned int fTargetAngleTolerance;
+	float TargetPoint_x;
+	float TargetPoint_y;
+	float TargetPoint_z;
+	float fTargetAngleTolerance;
 	Member10_Arg1 Location;
-	unsigned int fZDelta;
-	unsigned int fGoalRadius;
-	unsigned int fNormalizedSpeedAtGoal;
+	float fZDelta;
+	float fGoalRadius;
+	float fNormalizedSpeedAtGoal;
 };
 
 struct Member10_Object
@@ -862,14 +862,14 @@ struct Member10_Object
 
 struct BSPathingGoal
 {
-	unsigned int TargetPoint_x;
-	unsigned int TargetPoint_y;
-	unsigned int TargetPoint_z;
-	unsigned int fTargetAngleTolerance;
+	float TargetPoint_x;
+	float TargetPoint_y;
+	float TargetPoint_z;
+	float fTargetAngleTolerance;
 	Member10_Object Location;
-	unsigned int fZDelta;
-	unsigned int fGoalRadius;
-	unsigned int fNormalizedSpeedAtGoal;
+	float fZDelta;
+	float fGoalRadius;
+	float fNormalizedSpeedAtGoal;
 };
 
 void BSPathingLocation_operator_assign(void*, void*);

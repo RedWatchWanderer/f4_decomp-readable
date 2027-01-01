@@ -5616,7 +5616,7 @@ struct Timer
     uint64_t pImpl_pObject;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t Delay;
+    double Delay;
     void* pCoreTimer;
 };
 

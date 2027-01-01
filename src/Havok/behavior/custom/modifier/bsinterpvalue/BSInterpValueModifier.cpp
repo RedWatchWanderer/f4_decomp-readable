@@ -23,7 +23,7 @@ struct BSInterpValueModifier
     uint8_t m_auGap51[7];
     void* m_pField58;     // 0x58
     void* m_pField60;     // 0x60
-    uint32_t m_timeStep;  // 0x68
+    float m_timeStep;  // 0x68
 };
 
 // src: reasoned name — initialises the interpolation value modifier.

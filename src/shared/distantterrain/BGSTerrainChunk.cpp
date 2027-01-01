@@ -5064,7 +5064,7 @@ struct BGSTerrainManager
 
 struct NiUpdateData
 {
-    int fTime;
+    float fTime;
     uint8_t pad4[0x4];
     void* pCamera;
     void* m10;

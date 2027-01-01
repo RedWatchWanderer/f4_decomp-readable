@@ -3015,9 +3015,9 @@ struct Object
     __m128 m_transforms_m_transformB_m_rotation_m_col2; // +0x70
     __m128 m_transforms_m_transformB_m_translation; // +0x80
     int m90; // +0x90
-    int m_setupStabilization_m_maxLinImpulse; // +0x94
-    int m_setupStabilization_m_maxAngImpulse; // +0x98
-    int m_setupStabilization_m_maxAngle; // +0x9c
+    float m_setupStabilization_m_maxLinImpulse; // +0x94
+    float m_setupStabilization_m_maxAngImpulse; // +0x98
+    float m_setupStabilization_m_maxAngle; // +0x9c
     void* ma0; // +0xa0
     void* ma8; // +0xa8
     void* m_angMotor_m_motor; // +0xb0
@@ -3025,18 +3025,18 @@ struct Object
     void* mc0; // +0xc0
     int mc8; // +0xc8
     int mcc; // +0xcc
-    int m_angFriction_m_maxFrictionTorque; // +0xd0
+    float m_angFriction_m_maxFrictionTorque; // +0xd0
     int m_angFriction_m_padding; // +0xd4
     int md8; // +0xd8
-    int m_angLimit_m_minAngle; // +0xdc
-    int m_angLimit_m_maxAngle; // +0xe0
-    int m_angLimit_m_angularLimitsTauFactor; // +0xe4
+    float m_angLimit_m_minAngle; // +0xdc
+    float m_angLimit_m_maxAngle; // +0xe0
+    float m_angLimit_m_angularLimitsTauFactor; // +0xe4
     void* me8; // +0xe8
     void* mf0; // +0xf0
     int mf8; // +0xf8
     int mfc; // +0xfc
-    int m_ballSocket_m_breachImpulse; // +0x100
-    int m_ballSocket_m_inertiaStabilizationFactor; // +0x104
+    float m_ballSocket_m_breachImpulse; // +0x100
+    float m_ballSocket_m_inertiaStabilizationFactor; // +0x104
 };
 
 struct hkpLimitedHingeConstraintData_Atoms
@@ -3052,9 +3052,9 @@ struct hkpLimitedHingeConstraintData_Atoms
     __m128 m_transforms_m_transformB_m_rotation_m_col2; // +0x70
     __m128 m_transforms_m_transformB_m_translation; // +0x80
     int m90; // +0x90
-    int m_setupStabilization_m_maxLinImpulse; // +0x94
-    int m_setupStabilization_m_maxAngImpulse; // +0x98
-    int m_setupStabilization_m_maxAngle; // +0x9c
+    float m_setupStabilization_m_maxLinImpulse; // +0x94
+    float m_setupStabilization_m_maxAngImpulse; // +0x98
+    float m_setupStabilization_m_maxAngle; // +0x9c
     void* ma0; // +0xa0
     void* ma8; // +0xa8
     void* m_angMotor_m_motor; // +0xb0
@@ -3062,18 +3062,18 @@ struct hkpLimitedHingeConstraintData_Atoms
     void* mc0; // +0xc0
     int mc8; // +0xc8
     int mcc; // +0xcc
-    int m_angFriction_m_maxFrictionTorque; // +0xd0
+    float m_angFriction_m_maxFrictionTorque; // +0xd0
     int m_angFriction_m_padding; // +0xd4
     int md8; // +0xd8
-    int m_angLimit_m_minAngle; // +0xdc
-    int m_angLimit_m_maxAngle; // +0xe0
-    int m_angLimit_m_angularLimitsTauFactor; // +0xe4
+    float m_angLimit_m_minAngle; // +0xdc
+    float m_angLimit_m_maxAngle; // +0xe0
+    float m_angLimit_m_angularLimitsTauFactor; // +0xe4
     void* me8; // +0xe8
     void* mf0; // +0xf0
     int mf8; // +0xf8
     int mfc; // +0xfc
-    int m_ballSocket_m_breachImpulse; // +0x100
-    int m_ballSocket_m_inertiaStabilizationFactor; // +0x104
+    float m_ballSocket_m_breachImpulse; // +0x100
+    float m_ballSocket_m_inertiaStabilizationFactor; // +0x104
 };
 
 hkpLimitedHingeConstraintData_Atoms* hkpLimitedHingeConstraintData_Atoms_operator_assign(hkpLimitedHingeConstraintData_Atoms* apArg1, Object* apArg2)
@@ -3135,7 +3135,7 @@ struct Object
     void* m98; // +0x98
     void* m_motor_m_motor; // +0xa0
     int ma8; // +0xa8
-    int m_friction_m_maxFrictionForce; // +0xac
+    float m_friction_m_maxFrictionForce; // +0xac
     int mb0; // +0xb0
     int mb4; // +0xb4
     void* mb8; // +0xb8
@@ -3145,8 +3145,8 @@ struct Object
     void* md8; // +0xd8
     void* me0; // +0xe0
     int me8; // +0xe8
-    int m_linLimit_m_min; // +0xec
-    int m_linLimit_m_max; // +0xf0
+    float m_linLimit_m_min; // +0xec
+    float m_linLimit_m_max; // +0xf0
     int m_linLimit_m_padding; // +0xf4
 };
 
@@ -3166,7 +3166,7 @@ struct hkpPrismaticConstraintData_Atoms
     void* m98; // +0x98
     void* m_motor_m_motor; // +0xa0
     int ma8; // +0xa8
-    int m_friction_m_maxFrictionForce; // +0xac
+    float m_friction_m_maxFrictionForce; // +0xac
     int mb0; // +0xb0
     int mb4; // +0xb4
     void* mb8; // +0xb8
@@ -3176,8 +3176,8 @@ struct hkpPrismaticConstraintData_Atoms
     void* md8; // +0xd8
     void* me0; // +0xe0
     int me8; // +0xe8
-    int m_linLimit_m_min; // +0xec
-    int m_linLimit_m_max; // +0xf0
+    float m_linLimit_m_min; // +0xec
+    float m_linLimit_m_max; // +0xf0
     int m_linLimit_m_padding; // +0xf4
 };
 

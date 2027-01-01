@@ -538,11 +538,11 @@ struct BSFurnitureMarker {
         AllowedAnimations = other.AllowedAnimations;
     }
 
-    uint32_t Position_x;
-    uint32_t Position_y;
-    uint32_t Position_z;
+    float Position_x;
+    float Position_y;
+    float Position_z;
     uint64_t pActorMustHaveKeyword;
-    uint32_t Heading;
+    float Heading;
     uint32_t AllowedAnimations;
 };
 

@@ -580,7 +580,7 @@ struct BSNavmeshTriangle
 {
     uint16_t Vertices[3];
     uint16_t Triangles[3];
-    uint32_t fHeight;
+    float fHeight;
     uint32_t TriangleFlags;
     uint32_t triangleData;
 

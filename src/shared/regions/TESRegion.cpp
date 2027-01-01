@@ -273,8 +273,8 @@ public:
     uint64_t pWorldSpace;         // +0x30
     uint64_t unk38[2];
     uint32_t EmittanceColor_b;
-    uint32_t LODDistanceModifier;           // +0x4c
-    uint32_t OcclusionAccuracy;           // +0x50
+    float LODDistanceModifier;           // +0x4c
+    float OcclusionAccuracy;           // +0x50
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);

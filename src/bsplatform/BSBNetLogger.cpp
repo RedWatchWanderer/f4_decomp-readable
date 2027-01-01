@@ -517,7 +517,7 @@ struct LogState {
 };
 struct LogRequest {
   void *m_observable;
-  void *m_terminationState;
+  uint64_t  m_terminationState;
   void *m_mutex;
 };
 } // namespace BSPlatform

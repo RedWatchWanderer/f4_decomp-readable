@@ -27,7 +27,7 @@ struct CloneContext;
 
 struct PhysicsObject {
     uint64_t objectState[9];
-    uint32_t m_fRadius;
+    float m_fRadius;
 
     void NiPSysCollider_CopyMembers(PhysicsObject* target, CloneContext* context) const;
     void NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const;

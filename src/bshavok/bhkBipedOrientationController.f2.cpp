@@ -131,7 +131,7 @@ struct OrientationState {
     float fRadius;
     float fHeight;
     float fDestRadius;
-    int32_t fLODDistance;
+    float fLODDistance;
     int32_t eSize;
 };
 

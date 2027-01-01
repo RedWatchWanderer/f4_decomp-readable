@@ -51,7 +51,7 @@ struct CombatInventoryItemMagicT
     unsigned char pad0c[4];
     void* field10;          // 0x10
     void* Item_spInstanceData;          // 0x18
-    uint32_t fScore;       // 0x20
+    float fScore;       // 0x20
     uint32_t Flags;       // 0x24
     void* Slot_pEquipSlot;          // 0x28
     uint32_t Slot_Slot;       // 0x30
@@ -811,8 +811,8 @@ extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_C
 
 struct MagicItemParameters
 {
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
+    float fMinRange;
+    float fMaxRange;
 };
 
 struct CombatInventoryItemMagicT
@@ -820,9 +820,9 @@ struct CombatInventoryItemMagicT
     const void* dispatch;
     unsigned char inventoryState[0x30];
     void* pEffect;
-    uint32_t fDuration;
-    uint32_t fMagnitude;
-    uint32_t fCost;
+    float fDuration;
+    float fMagnitude;
+    float fCost;
     MagicItemParameters Range;
 };
 
@@ -1854,7 +1854,7 @@ struct CombatInventoryItemMagicT
     const void* dispatchTable;
     uint8_t inventoryState[0x30];
     MagicEffect* pEffect;
-    uint32_t fDuration;
+    float fDuration;
     float fMagnitude;
     float fCost;
     CombatRange Range;

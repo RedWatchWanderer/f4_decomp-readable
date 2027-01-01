@@ -10926,14 +10926,14 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_Segment_Start_x;
-    uint32_t mShape_Segment_Start_y;
-    uint32_t mShape_Segment_Start_z;
-    uint32_t mShape_Segment_Vector_x;
-    uint32_t mShape_Segment_Vector_y;
-    uint32_t mShape_Segment_Vector_z;
-    uint32_t mShape_Segment_fSquaredLength;
-    uint32_t mShape_fRadius;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
     NiPoint3 Translation;
 };
 
@@ -11008,11 +11008,11 @@ namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     uint32_t field_00;
     Vector3 field_04;
-    uint32_t mShape_m_Plane_Normal_z;
-    uint32_t mShape_m_Plane_fPosition;
-    uint32_t mShape_Point_x;
-    uint32_t mShape_Point_y;
-    uint32_t mShape_Point_z;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
     Vector3 Translation;
 };
 
@@ -18294,14 +18294,14 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_Segment_Start_x;
-    uint32_t mShape_Segment_Start_y;
-    uint32_t mShape_Segment_Start_z;
-    uint32_t mShape_Segment_Vector_x;
-    uint32_t mShape_Segment_Vector_y;
-    uint32_t mShape_Segment_Vector_z;
-    uint32_t mShape_Segment_fSquaredLength;
-    uint32_t mShape_fRadius;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
     NiPoint3 Translation;
 };
 
@@ -18345,15 +18345,15 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_Segment_Start_x;
-    uint32_t mShape_Segment_Start_y;
-    uint32_t mShape_Segment_Start_z;
-    uint32_t mShape_Segment_Vector_x;
-    uint32_t mShape_Segment_Vector_y;
-    uint32_t mShape_Segment_Vector_z;
-    uint32_t mShape_Segment_fSquaredLength;
-    uint32_t mShape_fRadius1;
-    uint32_t mShape_fRadius2;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
     NiPoint3 Translation;
 };
 
@@ -18397,13 +18397,13 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_m_Plane_Normal_x;
-    uint32_t mShape_m_Plane_Normal_y;
-    uint32_t mShape_m_Plane_Normal_z;
-    uint32_t mShape_m_Plane_fPosition;
-    uint32_t mShape_Point_x;
-    uint32_t mShape_Point_y;
-    uint32_t mShape_Point_z;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
     NiPoint3 Translation;
 };
 
@@ -19036,15 +19036,15 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_Segment_Start_x;
-    uint32_t mShape_Segment_Start_y;
-    uint32_t mShape_Segment_Start_z;
-    uint32_t mShape_Segment_Vector_x;
-    uint32_t mShape_Segment_Vector_y;
-    uint32_t mShape_Segment_Vector_z;
-    uint32_t mShape_Segment_fSquaredLength;
-    uint32_t mShape_fRadius1;
-    uint32_t mShape_fRadius2;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
     NiPoint3 Translation;
 };
 
@@ -19088,13 +19088,13 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_m_Plane_Normal_x;
-    uint32_t mShape_m_Plane_Normal_y;
-    uint32_t mShape_m_Plane_Normal_z;
-    uint32_t mShape_m_Plane_fPosition;
-    uint32_t mShape_Point_x;
-    uint32_t mShape_Point_y;
-    uint32_t mShape_Point_z;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
     NiPoint3 Translation;
 };
 
@@ -19723,14 +19723,14 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_Segment_Start_x;
-    uint32_t mShape_Segment_Start_y;
-    uint32_t mShape_Segment_Start_z;
-    uint32_t mShape_Segment_Vector_x;
-    uint32_t mShape_Segment_Vector_y;
-    uint32_t mShape_Segment_Vector_z;
-    uint32_t mShape_Segment_fSquaredLength;
-    uint32_t mShape_fRadius;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
     NiPoint3 Translation;
 };
 
@@ -19814,13 +19814,13 @@ struct NiPoint3 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     uint32_t u00;
     uint32_t m00;
-    uint32_t mShape_m_Plane_Normal_x;
-    uint32_t mShape_m_Plane_Normal_y;
-    uint32_t mShape_m_Plane_Normal_z;
-    uint32_t mShape_m_Plane_fPosition;
-    uint32_t mShape_Point_x;
-    uint32_t mShape_Point_y;
-    uint32_t mShape_Point_z;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
     NiPoint3 Translation;
 };
 

@@ -389,7 +389,7 @@ class CombatActor
 public:
     BSPointerHandle<Actor> hActor;      // 00
     float fWeightedDPS;                 // 04  src: reasoned name
-    uint32_t fCombatStrength;                   // 08
+    float fCombatStrength;                   // 08
     uint32_t Flags;                   // 0c  src: reasoned name
 
     // src: reasoned names (flag bits 17 and 20)

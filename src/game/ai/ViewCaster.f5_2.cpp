@@ -299,7 +299,7 @@ struct Race {
     uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t Data_fHeight, unk188, unk190, unk198, unk1a0;
-    uint32_t Data_fDecelerate;
+    float Data_fDecelerate;
     unsigned Data_eRaceSize;
 };
 struct Reference : Actor {
@@ -507,7 +507,7 @@ struct Camera {
     uint64_t unk00;
     void* rotationInput;
     uint64_t unk10;
-    uint32_t TranslationInput_z;
+    float TranslationInput_z;
     float fZoomInput;
     void* spCameraRoot;
     CameraStatePtr state;

@@ -11472,7 +11472,7 @@ struct FilterTarget {
     uint64_t pHitEffects;
     uint64_t pDisplacementSpell;
     uint64_t unk78;
-    uint32_t fMagnitude;
+    float fMagnitude;
     uint32_t reservedBits : 8;
     uint32_t enabled : 1;
     uint32_t otherBits : 23;

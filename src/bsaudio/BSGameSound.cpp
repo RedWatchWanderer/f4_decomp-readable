@@ -1799,7 +1799,7 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint32_t vBeamEnd_z;
+    float vBeamEnd_z;
     unsigned char BackupPosition[0xc];
 };
 

@@ -245,7 +245,7 @@ struct Object
 {
 	char pad00[0x90];
 	unsigned int iFilter;
-	unsigned int fMinHitFraction;
+	float fMinHitFraction;
 };
 
 struct Arg1

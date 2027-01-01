@@ -226,14 +226,14 @@ struct Object6;
 struct Object
 {
     uint8_t pad0[0x10];
-    int fStrength; // +0x10
+    float fStrength; // +0x10
     uint8_t pad14[0x4];
     Object4* spTarget; // +0x18
-    int fAge; // +0x20
+    float fAge; // +0x20
     uint8_t pad24[0x4];
     Object2* pImageSpaceMod; // +0x28
     void* pLastImageSpaceMod; // +0x30
-    int fLastStrength; // +0x38
+    float fLastStrength; // +0x38
     uint8_t pad3c[0x4];
     Object5* spLastTarget; // +0x40
     float fTransitionTime; // +0x48
@@ -1775,11 +1775,11 @@ struct Record
     unsigned int unk04;
     unsigned int m_uiRefCount;
     unsigned int unk0c;
-    unsigned int fStrength;
+    float fStrength;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    unsigned int fAge;
+    float fAge;
     unsigned int uiFlags;
 };
 bool ImageSpaceModifierInstance_QFlagSet(const Record* record, unsigned int aeFlag)

@@ -1720,7 +1720,7 @@ public:
 
 private:
     std::aligned_storage<0x110, 8>::type bodyPartDataPrefix;
-    unsigned int Data_fExplosionSpecialDebrisScale;
+    float Data_fExplosionSpecialDebrisScale;
     unsigned char Data_cFlags;
     unsigned char Data_cType;
 };

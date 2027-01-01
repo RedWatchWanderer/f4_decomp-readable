@@ -1177,7 +1177,7 @@ public:
   virtual int Read(unsigned __int64, unsigned char *) const = 0;
   virtual int Write(unsigned __int64, const unsigned char *) = 0;
   struct Buffer {
-    char *Capacity;
+    uint64_t  Capacity;
     char *end;
     char *pHead;
   };

@@ -516,7 +516,7 @@ public:
     uint64_t unk138;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
     const BGSAction* pAction;
-    unsigned int fIdleTargetSpeed;
+    float fIdleTargetSpeed;
     float fHeightOffsetMin;
     float fHeightOffsetMax;
     bool bUseHeightOffset;

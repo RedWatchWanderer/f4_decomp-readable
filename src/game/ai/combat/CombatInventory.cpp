@@ -10031,7 +10031,7 @@ public:
 
 // One element of the array this function fills: an identifier and a pointer-sized payload.
 struct BSTTuple_float_CombatInventoryItem_ptr {
-    uint32_t First;
+    float First;
     void* Second;
 };
 

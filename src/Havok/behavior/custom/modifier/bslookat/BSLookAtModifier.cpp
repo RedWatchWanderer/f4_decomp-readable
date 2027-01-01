@@ -88,7 +88,7 @@ public:
     BoneData bones;      // 060
     LookAtFlags state;   // 2fd
     LookAtWeight blend;  // 300
-    int32_t m_timeStep;           // 308
+    float m_timeStep;           // 308
     bool m_curLookAtTarget;               // 30c
     hkVector4f m_curTargetLocation; // 310
     bool m_ballBonesValid;       // 320
@@ -263,7 +263,7 @@ struct BSLookAtModifier_handleEvent_Modifier {
     uint32_t m_snapToTargetEventId;
     uint8_t reserved2[0x2ff - 0x2ec];
     uint8_t m_buseCustomRefPose;
-    uint32_t m_refPoseGain;
+    float m_refPoseGain;
     uint8_t m_snapToTarget;
 };
 
@@ -363,7 +363,7 @@ void BSLookAtModifier::update(const hkbContext& context, float timestep) {
 // @f4 0x141f6dae0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:442
 struct Entry {
     uint8_t unk00[0xb0];
-    uint32_t m_currentGain;
+    float m_currentGain;
     uint8_t unkB4[0x210 - 0xb4];
 };
 
@@ -747,15 +747,15 @@ struct ConstraintSettings
     uint8_t m_specifyAxesByColor;
     uint8_t m_forwardAxisColor;
     uint8_t m_upAxisColor;
-    uint32_t m_limitAngleDegrees;
-    uint32_t m_limitAngleDegreesLeft;
-    uint32_t m_limitAngleDegreesRight;
-    uint32_t m_limitAngleDegreesUp;
-    uint32_t m_limitAngleDegreesDown;
-    uint32_t m_onGain;
-    uint32_t m_offGain;
-    uint32_t m_onLeadIn;
-    uint32_t m_offLeadIn;
+    float m_limitAngleDegrees;
+    float m_limitAngleDegreesLeft;
+    float m_limitAngleDegreesRight;
+    float m_limitAngleDegreesUp;
+    float m_limitAngleDegreesDown;
+    float m_onGain;
+    float m_offGain;
+    float m_onLeadIn;
+    float m_offLeadIn;
     uint8_t m_rotateAboutAxes;
     uint8_t m_enabled;
     uint8_t m_drawDebugInfo;
@@ -764,7 +764,7 @@ struct ConstraintSettings
     hkVector4 m_axisSideLS;
     hkVector4 m_currentFwdAxisLS;
     hkVector4 m_currentRotMS;
-    uint32_t m_currentGain;
+    float m_currentGain;
     LimitedTransform transforms[3];
 
 };

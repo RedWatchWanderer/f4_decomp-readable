@@ -159,7 +159,7 @@ public:
     unsigned char unknown00a[6];
     NiPoint3 Location;
     unsigned char unknown01c[4];
-    unsigned int fDistance;
+    float fDistance;
     unsigned short usUserData;
     unsigned char ucGoalIndex;
     unsigned char Flags;

@@ -19,9 +19,9 @@ extern Point NiPoint3_ZERO;
 
 struct Value {
     Point m_kVelocity;  // 00
-    int m_fAge;                  // 0c
-    int m_fLifeSpan;                  // 10
-    int m_fLastUpdate;                  // 14
+    float m_fAge;                  // 0c
+    float m_fLifeSpan;                  // 10
+    float m_fLastUpdate;                  // 14
     int d;                  // 18
 };
 
@@ -150,10 +150,10 @@ static inline void WriteBytes(Stream* stream, const void* buffer, uint32_t size)
 
 struct Record {
     uint64_t unk00;
-    uint32_t m_kVelocity_z;
-    uint32_t m_fAge;
-    uint32_t m_fLifeSpan;
-    uint32_t m_fLastUpdate;
+    float m_kVelocity_z;
+    float m_fAge;
+    float m_fLifeSpan;
+    float m_fLastUpdate;
     uint16_t m_usGeneration;
     uint16_t m_usCode;
 };

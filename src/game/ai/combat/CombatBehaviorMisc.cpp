@@ -8080,9 +8080,9 @@ struct CombatPathRequestGeneric
 {
     CombatPathingRequest* spRequest;  // +0x00
     uint64_t GoalData_pSearch;     // +0x08
-    int32_t GoalData_GoalLocation_x;      // +0x10
-    int32_t GoalData_GoalLocation_y;      // +0x14
-    int32_t GoalData_GoalLocation_z;      // +0x18
+    float GoalData_GoalLocation_x;      // +0x10
+    float GoalData_GoalLocation_y;      // +0x14
+    float GoalData_GoalLocation_z;      // +0x18
     uint8_t GoalData_ucTraversalFlags;      // +0x1c
     uint8_t m_auGap1d[3];   // +0x1d
     void* SearchData_pSearch;        // +0x20
@@ -8097,9 +8097,9 @@ struct CombatPath
     uint8_t m_auGap08[0xc8];
     CombatPathingRequest* spRequest;   // +0x0d0
     uint64_t GoalData_pSearch;       // +0x0d8
-    int32_t GoalData_GoalLocation_x;        // +0x0e0
-    int32_t GoalData_GoalLocation_y;        // +0x0e4
-    int32_t GoalData_GoalLocation_z;        // +0x0e8
+    float GoalData_GoalLocation_x;        // +0x0e0
+    float GoalData_GoalLocation_y;        // +0x0e4
+    float GoalData_GoalLocation_z;        // +0x0e8
     uint8_t GoalData_ucTraversalFlags;        // +0x0ec
     uint8_t m_auGapED[3];     // +0x0ed
     void* SearchData_pSearch;          // +0x0f0

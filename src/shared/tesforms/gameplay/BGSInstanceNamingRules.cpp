@@ -493,7 +493,7 @@ struct RuleData
 {
     char pad00[0x08];
     char member08[0x20];    // 0x08
-    uint32_t fCompareVal;       // 0x28
+    float fCompareVal;       // 0x28
     uint32_t field2c;       // 0x2c
     uint8_t bRevert;        // 0x30
 };
@@ -521,7 +521,7 @@ struct RuleData
 {
 	char pad00[0x8];
 	BGSKeywordForm KeywordList;
-	unsigned int fCompareVal;
+	float fCompareVal;
 	unsigned int u2c;
 	unsigned char bRevert;
 };
@@ -592,7 +592,7 @@ struct BGSInstanceNamingRules_RuleData
 
     uint8_t        strText[8]; // 0x00
     BGSKeywordForm KeywordList;    // 0x08
-    uint32_t       fCompareVal;   // 0x28
+    float       fCompareVal;   // 0x28
     bool           ucPropertyBridgeArrayIndex;  // 0x2C
     bool           ucOperator;  // 0x2D
     uint16_t       usIndex;   // 0x2E
@@ -1279,7 +1279,7 @@ struct BGSKeywordForm {
 struct BGSInstanceNamingRules_RuleData {
     void* strText;
     BGSKeywordForm KeywordList;
-    uint32_t fCompareVal;
+    float fCompareVal;
     uint8_t ucPropertyBridgeArrayIndex;
     uint8_t ucOperator;
     uint16_t usIndex;
@@ -2068,7 +2068,7 @@ struct ClipEntry
     uint64_t controllerState;
     uint64_t KeywordList_pKeywordsA;
     uint64_t controllerData;
-    uint32_t fCompareVal;
+    float fCompareVal;
     bool ucPropertyBridgeArrayIndex;
     bool ucOperator;
     uint16_t usIndex;

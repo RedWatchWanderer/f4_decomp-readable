@@ -86,13 +86,13 @@ struct S_00eaea50_Capsule
 {
     int unk00;
     int unk04;
-    int m_kCenter_x;
-    int m_kCenter_y;
-    int m_kCenter_z;
-    int m_kAxis_x;
-    int m_kAxis_y;
-    int m_kAxis_z;
-    int m_fExtent;
+    float m_kCenter_x;
+    float m_kCenter_y;
+    float m_kCenter_z;
+    float m_kAxis_x;
+    float m_kAxis_y;
+    float m_kAxis_z;
+    float m_fExtent;
     OriginDirectionPair m_kCapsule_m_kSegment;
 };
 
@@ -108,18 +108,18 @@ struct S_00eaea50
 {
     int unk00;
     int unk04;
-    int m_fMaxTime;
-    int m_fDerivativeTimeStep;
-    int m_fInvDerivativeTimeStep;
-    int m_fPseudodistanceThreshold;
+    float m_fMaxTime;
+    float m_fDerivativeTimeStep;
+    float m_fInvDerivativeTimeStep;
+    float m_fPseudodistanceThreshold;
     int m_iMaxIterations;
     int m_eIntersectionType;
-    int m_fContactTime;
-    int m_kContactPoint_x;
-    int m_kContactPoint_y;
-    int m_kContactPoint_z;
-    int m_kContactNormal_x;
-    int m_kContactNormal_y;
+    float m_fContactTime;
+    float m_kContactPoint_x;
+    float m_kContactPoint_y;
+    float m_kContactPoint_z;
+    float m_kContactNormal_x;
+    float m_kContactNormal_y;
     void* field38;
     S_00eaea50_Capsule* m_kCapsule;
     S_00eaea50_Sphere* m_kSphere;

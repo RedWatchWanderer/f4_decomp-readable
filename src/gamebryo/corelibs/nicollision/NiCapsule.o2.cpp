@@ -24,13 +24,13 @@ public:
 // fields at +0x00..+0x14; this function hands the 4-byte field at +0x18 to the
 // accumulator.
 struct State {
-    int m_kSegment_m_kOrigin_x;   // 0x00
-    int m_kSegment_m_kOrigin_y;   // 0x04
-    int m_kSegment_m_kOrigin_z;   // 0x08
-    int m_kSegment_m_kDirection_x;   // 0x0C
-    int m_kSegment_m_kDirection_y;   // 0x10
-    int m_kSegment_m_kDirection_z;   // 0x14
-    int m_fRadius;   // 0x18
+    float m_kSegment_m_kOrigin_x;   // 0x00
+    float m_kSegment_m_kOrigin_y;   // 0x04
+    float m_kSegment_m_kOrigin_z;   // 0x08
+    float m_kSegment_m_kDirection_x;   // 0x0C
+    float m_kSegment_m_kDirection_y;   // 0x10
+    float m_kSegment_m_kDirection_z;   // 0x14
+    float m_fRadius;   // 0x18
 };
 
 // Stand-in for parameter 2: only the pointer at +0x398 is read.

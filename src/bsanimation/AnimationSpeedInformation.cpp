@@ -37,7 +37,7 @@
 // @f4 0x1416eb4d0  bsanimation/AnimationSpeedInformation.cpp:33
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
 struct RequestedSpeed {
-    int fRequestedSpeed;
+    float fRequestedSpeed;
 };
 
 RequestedSpeed* AnimationSpeedInformationTypes_RequestedSpeed_ctor(RequestedSpeed* integer)

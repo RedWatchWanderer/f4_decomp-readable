@@ -1900,16 +1900,16 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x2d8];
-	unsigned int EditorLocCoord_x;
-	unsigned int EditorLocCoord_y;
-	unsigned int EditorLocCoord_z;
+	float EditorLocCoord_x;
+	float EditorLocCoord_y;
+	float EditorLocCoord_z;
 };
 
 struct Arg1
 {
-	unsigned int x;
-	unsigned int y;
-	unsigned int z;
+	float x;
+	float y;
+	float z;
 };
 
 Arg1* Actor_GetEditorLocationCoord(Object* apThis, Arg1* apArg1)

@@ -683,7 +683,7 @@ struct Arg1
 	unsigned __int64 mRect;
 	unsigned short Origin_x;
 	unsigned short Origin_y;
-	unsigned int Scale;
+	float Scale;
 };
 
 struct Scaleform_Render_GlyphNode
@@ -697,7 +697,7 @@ struct Scaleform_Render_GlyphNode
 	unsigned __int64 mRect;
 	unsigned short Origin_x;
 	unsigned short Origin_y;
-	unsigned int Scale;
+	float Scale;
 };
 
 Scaleform_Render_GlyphNode* Scaleform_Render_GlyphNode_operator_assign(Scaleform_Render_GlyphNode* apThis, Arg1* apArg1)

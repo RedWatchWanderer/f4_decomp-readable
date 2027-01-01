@@ -16,7 +16,7 @@ struct BSGetTimeStepModifier
     uint8_t pad38[0x18];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    int m_timeStep; // +0x58
+    float m_timeStep; // +0x58
 };
 
 extern unsigned char BSGetTimeStepModifier_vftable[];

@@ -152,7 +152,7 @@ struct Object2
     uint8_t pad51[0x7];
     unsigned char m58; // +0x58
     uint8_t pad59[0x13];
-    int m_dampedValue; // +0x6c
+    float m_dampedValue; // +0x6c
     uint8_t pad70[0x10];
     __m128 m_dampedVector; // +0x80
     __m128 m_vecErrorSum; // +0x90

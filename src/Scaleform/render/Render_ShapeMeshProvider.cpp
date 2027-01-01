@@ -958,7 +958,7 @@ struct MorphInterpolator
     int Pos2_Fill0;
     int Pos2_Fill1;
     int Pos2_Stroke;
-    int Pos2_Sfactor;
+    float Pos2_Sfactor;
     int m58;
     int Pos2s_Pos;
     int Pos2s_StartX;
@@ -972,7 +972,7 @@ struct MorphInterpolator
     int Pos2s_Fill0;
     int Pos2s_Fill1;
     int Pos2s_Stroke;
-    int Pos2s_Sfactor;
+    float Pos2s_Sfactor;
     int m90;
 };
 
@@ -990,7 +990,7 @@ struct ShapePosInfo
     int Fill0;
     int Fill1;
     int Stroke;
-    int Sfactor;
+    float Sfactor;
     int m34;
 };
 
@@ -1052,10 +1052,10 @@ void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct StrokeStyleType
 {
-    uint32_t Width;
-    uint32_t Units;
+    float Width;
+    float Units;
     uint32_t Flags;
-    uint32_t Miter;
+    float Miter;
     uint32_t Color;
     uint32_t unk14;
     void* pFill;
@@ -7122,7 +7122,7 @@ struct MorphInterpolator
     int Pos2_Fill0; // +0x48
     int Pos2_Fill1; // +0x4c
     int Pos2_Stroke; // +0x50
-    int Pos2_Sfactor; // +0x54
+    float Pos2_Sfactor; // +0x54
     int m58; // +0x58
     int Pos2s_Pos; // +0x5c
     int Pos2s_StartX; // +0x60
@@ -7136,7 +7136,7 @@ struct MorphInterpolator
     int Pos2s_Fill0; // +0x80
     int Pos2s_Fill1; // +0x84
     int Pos2s_Stroke; // +0x88
-    int Pos2s_Sfactor; // +0x8c
+    float Pos2s_Sfactor; // +0x8c
     int m90; // +0x90
 };
 

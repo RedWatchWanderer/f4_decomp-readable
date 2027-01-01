@@ -567,10 +567,10 @@ void* NiPointer_BSMultiBoundAABB_scalar_deleting_dtor(void** self, uint32_t flag
 // @f4 0x1407d2580  bscore/BSTArray.inl:602
 namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add {
 struct SubBound {
-    uint32_t fXMin;
-    uint32_t fYMin;
-    uint32_t fXMax;
-    uint32_t fYMax;
+    float fXMin;
+    float fYMin;
+    float fXMax;
+    float fYMax;
 };
 
 struct Item16Array : BSTArrayHeapAllocator, BSTArrayBase {

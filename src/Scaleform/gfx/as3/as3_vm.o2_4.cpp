@@ -2660,14 +2660,14 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x38];
-    int LastPosition_x; // +0x38
-    int LastPosition_y; // +0x3c
+    float LastPosition_x; // +0x38
+    float LastPosition_y; // +0x3c
 };
 
 struct Object2
 {
-    int x; // +0x0
-    int y; // +0x4
+    float x; // +0x0
+    float y; // +0x4
 };
 
 

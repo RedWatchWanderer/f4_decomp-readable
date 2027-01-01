@@ -51,16 +51,16 @@ class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent {
 public:
     NiPoint3 State_PreviousLocation;
     NiPoint3 State_PreviousEuler;
-    unsigned int State_fCurrentTime;
+    float State_fCurrentTime;
     NiPoint3 GoalLocation;
     NiPoint3 EndVelocity;
     NiPoint3 GoalRotation;
     NiPoint3 EndRotSpeed;
     unsigned int MyID;
-    unsigned int fStartTime;
-    unsigned int fEndTime;
+    float fStartTime;
+    float fEndTime;
     char unk88[8];
-    unsigned int fClipTime;
+    float fClipTime;
     unsigned char UpdateToFaceTarget;
     char unk95[3];
     unsigned long long pRegisterInterface;
@@ -733,12 +733,12 @@ public:
 
 
 struct StateData {
-    uint32_t PreviousLocation_x;
-    uint32_t PreviousLocation_y;
-    uint32_t PreviousLocation_z;
-    uint32_t PreviousEuler_x;
-    uint32_t PreviousEuler_y;
-    uint32_t PreviousEuler_z;
+    float PreviousLocation_x;
+    float PreviousLocation_y;
+    float PreviousLocation_z;
+    float PreviousEuler_x;
+    float PreviousEuler_y;
+    float PreviousEuler_z;
     float fCurrentTime;
 };
 

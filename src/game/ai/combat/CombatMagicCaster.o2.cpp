@@ -17922,9 +17922,9 @@ extern void CombatInventoryItem_ctor(void*, void*);
 struct Src194 {
     char pad1[0x38];        // Q4 debt (0x00-0x37)
     uint64_t pEffect;           // +0x38
-    uint32_t fDuration;           // +0x40
-    uint32_t fMagnitude;           // +0x44
-    uint32_t fCost;           // +0x48
+    float fDuration;           // +0x40
+    float fMagnitude;           // +0x44
+    float fCost;           // +0x48
     uint64_t Range;           // +0x4c unaligned qword (pack 4)
 };
 
@@ -17934,9 +17934,9 @@ struct Cls {
     void* vtbl;             // +0x00 (VT1, then overwritten with VT2)
     char pad1[0x30];        // Q4 debt (0x08-0x37)
     uint64_t pEffect;           // +0x38
-    uint32_t fDuration;           // +0x40
-    uint32_t fMagnitude;           // +0x44
-    uint32_t fCost;           // +0x48
+    float fDuration;           // +0x40
+    float fMagnitude;           // +0x44
+    float fCost;           // +0x48
     uint64_t Range;           // +0x4c unaligned qword (pack 4)
 
     Cls* CombatInventoryItemMagicT_ctor_CombatMagicCaster(Src194* src);
@@ -18139,7 +18139,7 @@ struct CombatInventoryItem
     int32_t m_uiRefCount;
     InventoryRecord* Item_pObject;
     InventoryExtraData* Item_spInstanceData;
-    uint32_t fScore;
+    float fScore;
     uint32_t Flags;
     BGSEquipSlot* Slot_pEquipSlot;
     uint64_t instanceState;
@@ -18150,9 +18150,9 @@ struct CombatInventoryItemMagic
 {
     CombatInventoryItem inventoryItem;
     MagicItem* magic;
-    uint32_t fDuration;
-    uint32_t fMagnitude;
-    uint32_t fCost;
+    float fDuration;
+    float fMagnitude;
+    float fCost;
     CombatRange Range;
 };
 

@@ -892,7 +892,7 @@ void MenuTopicManager::MenuTopicManager_ResetLookTimer()
 
 // @f4 0x140ca30c0  game/dialogue/MenuTopic.cpp:100
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* pInputLayer; int fReLookTimer;
+    void* f000; void* f008; void* f010; void* f018; void* pInputLayer; float fReLookTimer;
     float fNotInMenuTimer;
 };
 

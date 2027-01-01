@@ -778,7 +778,7 @@ struct Object2;
 
 struct hkbEventRangeData
 {
-    int m_upperBound; // +0x0
+    float m_upperBound; // +0x0
     uint8_t pad4[0x4];
     int m_event_m_id; // +0x8
     uint8_t padc[0x4];
@@ -788,7 +788,7 @@ struct hkbEventRangeData
 
 struct Object2
 {
-    int m_upperBound; // +0x0
+    float m_upperBound; // +0x0
     uint8_t pad4[0x4];
     int m_event_m_id; // +0x8
     uint8_t padc[0x4];

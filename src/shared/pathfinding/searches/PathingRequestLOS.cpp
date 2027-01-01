@@ -169,7 +169,7 @@ struct PathingRequestLOS
     uint64_t unk138;
     BSPathingLOSGridMap* spLOSGridMap;
     SubObject subObject;
-    uint32_t fIgnoreLocationRadius;
+    float fIgnoreLocationRadius;
     FloatGroup floatGroup;
 };
 

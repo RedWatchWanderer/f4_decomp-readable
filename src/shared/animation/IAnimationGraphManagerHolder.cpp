@@ -3511,9 +3511,9 @@ struct AnimationSystemUtils_SetGraphVariableFunctor_NiQuaternion
     int unk00;
     int unk04;
     int unk08;
-    int Variable_m_fX;
-    int Variable_m_fY;
-    int Variable_m_fZ;
+    float Variable_m_fX;
+    float Variable_m_fY;
+    float Variable_m_fZ;
     bool bSuccessful;
 };
 

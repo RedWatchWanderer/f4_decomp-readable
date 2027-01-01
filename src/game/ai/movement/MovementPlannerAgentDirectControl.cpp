@@ -417,7 +417,7 @@ class MovementVector
 public:
     NiPoint3 Vector;        // 0x00
     int pad0c;
-    int fSpeed;              // 0x10
+    float fSpeed;              // 0x10
     char pad14[0xc];
 };
 
@@ -1003,15 +1003,15 @@ struct MovementVector;
 
 struct NiPoint3
 {
-	unsigned int x;
-	unsigned int y;
+	float x;
+	float y;
 	unsigned int z;
 };
 
 struct MovementVector
 {
-	unsigned int EulerAngles_x;
-	unsigned int EulerAngles_y;
+	float EulerAngles_x;
+	float EulerAngles_y;
 	unsigned int EulerAngles_z;
 	char pad0c[0x4];
 	float fSpeed;

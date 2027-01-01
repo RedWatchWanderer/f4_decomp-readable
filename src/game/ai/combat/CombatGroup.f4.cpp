@@ -1556,7 +1556,7 @@ struct CombatHandlePtr {
 class CombatMember {
 public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    uint32_t fWeightedDPS;
+    float fWeightedDPS;
     uint64_t uiUnknown08;
     uint64_t spCluster;
 };
@@ -2059,8 +2059,8 @@ class CombatTarget
 {
 public:
     uint32_t hActor;
-    uint32_t fWeightedDPS;
-    uint32_t fCombatStrength;
+    float fWeightedDPS;
+    float fCombatStrength;
     uint32_t Flags;
 
     bool IsLocationSuspected() const
@@ -2221,7 +2221,7 @@ class Actor : public TESObjectREFR
 struct CombatTarget
 {
     BSPointerHandle<Actor> hActor;   // 0x00 (name is a guess)
-    unsigned int fWeightedDPS;         // meaning unknown
+    float fWeightedDPS;         // meaning unknown
     uint64_t uiUnknown08;             // meaning unknown
     uint64_t uiUnknown10;             // meaning unknown
     uint64_t uiUnknown18;             // meaning unknown

@@ -489,7 +489,7 @@ float hkbRadialSelectorGenerator_computeFractionOfInterval(float value, float lo
 struct GeneratorInfo {
     void* m_generator;
     float m_angle;
-    uint32_t m_radialSpeed;
+    float m_radialSpeed;
 };
 
 struct GeneratorPair {

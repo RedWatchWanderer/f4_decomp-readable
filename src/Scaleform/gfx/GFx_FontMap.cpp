@@ -1084,7 +1084,7 @@ namespace Scaleform
 			{
 			public:
 				String Name;          // 0x0
-				unsigned int ScaleFactor;  // 0x8
+				float ScaleFactor;  // 0x8
 				unsigned int Flags;  // 0xc
 			};
 		};
@@ -1194,14 +1194,14 @@ struct Scaleform_GFx_FontMap_MapEntry;
 struct MapEntry
 {
     uint8_t pad0[0x8];
-    int ScaleFactor; // +0x8
+    float ScaleFactor; // +0x8
     int Flags; // +0xc
 };
 
 struct Scaleform_GFx_FontMap_MapEntry
 {
     uint8_t pad0[0x8];
-    int ScaleFactor; // +0x8
+    float ScaleFactor; // +0x8
     int Flags; // +0xc
 };
 
@@ -1481,14 +1481,14 @@ struct Scaleform_GFx_FontMap_MapEntry;
 struct Object
 {
     uint8_t pad0[0x8];
-    int ScaleFactor; // +0x8
+    float ScaleFactor; // +0x8
     int Flags; // +0xc
 };
 
 struct Scaleform_GFx_FontMap_MapEntry
 {
     uint8_t pad0[0x8];
-    int ScaleFactor; // +0x8
+    float ScaleFactor; // +0x8
     int Flags; // +0xc
 };
 

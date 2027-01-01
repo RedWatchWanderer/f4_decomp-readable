@@ -1271,8 +1271,8 @@ struct PathingAngles
     float Start_Tangent;
     unsigned int unk04;
     float Goal_TargetPoint_x;                        // 0x08
-    unsigned int Goal_TargetPoint_y;
-    unsigned int Goal_TargetPoint_z;
+    float Goal_TargetPoint_y;
+    float Goal_TargetPoint_z;
     float Goal_fTargetAngleTolerance;               // 0x14
 };
 static_assert(sizeof(PathingAngles) == 0x18, "pathing angles");
@@ -1284,8 +1284,8 @@ struct PathfindingParameters
     void SetTraversalFlag(unsigned int auiFlag) { ActorAttributes_uiData |= auiFlag; }
     void SetAvoidance(unsigned int auiAvoidance) { SearchParameters_fTangentSmoothingFactor = auiAvoidance; }
 
-    unsigned int SearchParameters_fPreferredCostFactor;
-    unsigned int SearchParameters_fTangentSmoothingFactor;           // 0x04
+    float SearchParameters_fPreferredCostFactor;
+    float SearchParameters_fTangentSmoothingFactor;           // 0x04
     unsigned short SearchParameters_uiRetryCount;
     unsigned short SearchParameters_uiFlags;             // 0x0a
     unsigned int unk0c;

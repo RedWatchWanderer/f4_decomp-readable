@@ -7368,7 +7368,7 @@ struct BSTTuple {
     }
 
     uint32_t First;
-    uint32_t Second;
+    float Second;
 };
 
 // BSTArray<BSTTuple<uint,uint>, BSTArrayHeapAllocator>

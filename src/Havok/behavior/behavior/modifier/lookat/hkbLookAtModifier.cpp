@@ -164,7 +164,7 @@ struct Object2
     unsigned char m_isTargetInsideLimitCone; // +0xd6
     uint8_t padd7[0x9];
     __m128 m_lookAtLastTargetWS; // +0xe0
-    int m_lookAtWeight; // +0xf0
+    float m_lookAtWeight; // +0xf0
 };
 
 

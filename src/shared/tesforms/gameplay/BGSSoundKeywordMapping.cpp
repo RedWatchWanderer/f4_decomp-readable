@@ -512,7 +512,7 @@ public:
     uint64_t pDescriptor;              // +0x80
     uint64_t pExteriorTail;      // +0x88
     uint64_t pVATSDescriptor;        // +0x90
-    uint32_t fVATSDescThreshold;             // +0x98
+    float fVATSDescThreshold;             // +0x98
 };
 
 int32_t TESFile_GetTESChunk(TESFile* file);

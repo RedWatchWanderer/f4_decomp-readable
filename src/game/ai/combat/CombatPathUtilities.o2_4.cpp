@@ -7100,10 +7100,10 @@ struct BSTTuple3_unsigned_int_float_NiPoint3
     BSTTuple3_unsigned_int_float_NiPoint3(const BSTTuple3_unsigned_int_float_NiPoint3& other) : First(other.First), Second(other.Second), Third_x(other.Third_x), Third_y(other.Third_y), Third_z(other.Third_z) {}
 
     uint32_t First;
-    uint32_t Second;
-    uint32_t Third_x;
-    uint32_t Third_y;
-    uint32_t Third_z;
+    float Second;
+    float Third_x;
+    float Third_y;
+    float Third_z;
 };
 
 struct Array : public BSTArrayHeapAllocator

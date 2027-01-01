@@ -156,8 +156,8 @@ struct NiPSysCylinderEmitterView {
     void* unk60;
     void* unk68;
     void* m_pkEmitterObj;
-    uint32_t m_fEmitterRadius;  // 78
-    uint32_t m_fEmitterHeight;  // 7C
+    float m_fEmitterRadius;  // 78
+    float m_fEmitterHeight;  // 7C
 };
 
 void NiPSysVolumeEmitter_SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream);  // the base class's SaveBinary

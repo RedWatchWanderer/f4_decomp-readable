@@ -2058,11 +2058,11 @@ struct Output
 {
     __m128 m_contactPoint_m_position;
     __m128 m_contactPoint_m_separatingNormal;
-    uint32_t m_contactFriction;
+    float m_contactFriction;
     uint32_t m_contactBodyId;
     uint32_t m_contactShapeKey;
     float m_currentSuspensionLength;
-    uint32_t m_suspensionClosingSpeed;
+    float m_suspensionClosingSpeed;
     float m_suspensionScalingFactor;
 };
 

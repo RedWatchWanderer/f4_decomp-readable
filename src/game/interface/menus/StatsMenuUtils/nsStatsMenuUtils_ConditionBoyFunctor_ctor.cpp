@@ -124,7 +124,7 @@ public:
     MagicItem* pSpell;              // 0x48
     EffectItem* pEffect;            // 0x50
     uint64_t fields1[5];            // 0x58..0x80
-    unsigned int fMagnitude;          // 0x80
+    float fMagnitude;          // 0x80
     unsigned int uiFlags;           // 0x84
 };
 

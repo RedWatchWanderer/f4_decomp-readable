@@ -174,9 +174,9 @@ struct NiPSysBoxEmitterStreamView {
     void* unk60;
     void* unk68;
     void* m_pkEmitterObj;
-    uint32_t m_fEmitterWidth;  // 78
-    uint32_t m_fEmitterHeight;  // 7C
-    uint32_t m_fEmitterDepth;  // 80
+    float m_fEmitterWidth;  // 78
+    float m_fEmitterHeight;  // 7C
+    float m_fEmitterDepth;  // 80
 };
 
 void NiPSysVolumeEmitter_SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream);  // the base class's SaveBinary

@@ -388,7 +388,7 @@ struct TESQuest
     uint64_t pNonDormantLocation;               // D8
     uint64_t pQuestCompleteXPGlobal;               // E0
     uint64_t cSWFFile;               // E8
-    uint32_t data_fQuestDelayTime;               // F0
+    float data_fQuestDelayTime;               // F0
     uint8_t unkF4;                // F4
     uint8_t unkF5;                // F5: bit 0 tested below
 };

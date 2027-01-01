@@ -2257,7 +2257,7 @@ struct ObjectWithFloat64 {
   void *unk48;
   void *unk50;
   void *unk58;
-  uint32_t fUScale;
+  float fUScale;
   float fVScale;
 };
 

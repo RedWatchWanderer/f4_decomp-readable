@@ -60,7 +60,7 @@ struct Scaleform_Render_Text_HighlighterPosIterator
     volatile void* CurAdjStartPos;    // 0x08
     volatile uint64_t NumGlyphs;   // 0x10
     volatile int64_t CurDesc_StartPos;// 0x18
-    volatile void* CurDesc_Length;     // 0x20
+    uint64_t CurDesc_Length;     // 0x20
     volatile int64_t CurDesc_Offset;// 0x28
     volatile void* fields[4]; // 0x30..0x47
     volatile uint8_t CurDesc_Info_Flags;  // 0x50
@@ -1774,8 +1774,8 @@ struct Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader
     bool Scaleform_Render_Text_HighlighterPosIterator_IsFinished() const;
 
     uint64_t       pManager;
-    const uint8_t* CurAdjStartPos; // 0x08
-    const uint8_t* NumGlyphs;    // 0x10
+    uint64_t CurAdjStartPos; // 0x08
+    uint64_t NumGlyphs;    // 0x10
 };
 
 bool Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader::Scaleform_Render_Text_HighlighterPosIterator_IsFinished() const

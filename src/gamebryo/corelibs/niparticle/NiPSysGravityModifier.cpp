@@ -106,14 +106,14 @@ struct Arg1;
 struct NiPSysGravityModifier
 {
 	char pad00[0x38];
-	unsigned int m_kGravityAxis_x;
-	unsigned int m_kGravityAxis_y;
-	unsigned int m_kGravityAxis_z;
-	unsigned int m_fDecay;
-	unsigned int m_fStrength;
+	float m_kGravityAxis_x;
+	float m_kGravityAxis_y;
+	float m_kGravityAxis_z;
+	float m_fDecay;
+	float m_fStrength;
 	unsigned int m_eType;
-	unsigned int m_fTurbulence;
-	unsigned int m_fScale;
+	float m_fTurbulence;
+	float m_fScale;
 	unsigned char m_bWorldAligned;
     void CopyMembers(Arg1* apArg1);
 };
@@ -121,14 +121,14 @@ struct NiPSysGravityModifier
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int m_kGravityAxis_x;
-	unsigned int m_kGravityAxis_y;
-	unsigned int m_kGravityAxis_z;
-	unsigned int m_fDecay;
-	unsigned int m_fStrength;
+	float m_kGravityAxis_x;
+	float m_kGravityAxis_y;
+	float m_kGravityAxis_z;
+	float m_fDecay;
+	float m_fStrength;
 	unsigned int m_eType;
-	unsigned int m_fTurbulence;
-	unsigned int m_fScale;
+	float m_fTurbulence;
+	float m_fScale;
 	unsigned char m_bWorldAligned;
 };
 

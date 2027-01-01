@@ -131,7 +131,7 @@ struct DestinationPair
 {
     unsigned char unused00[0xc];
     float Radii_x;
-    unsigned int Radii_y;
+    float Radii_y;
     float Radii_z;
 };
 

@@ -1320,7 +1320,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > GetTeleportDoor() const { return hTeleportDoor; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > GetRefFleeTo() const { return hRefFleeTo; }
 
-    uint32_t pFleePoint_z;
+    float pFleePoint_z;
     float fFleeTimer;   // 0xec
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hTeleportDoor;   // 0xf0
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hRefFleeTo;   // 0xf4
@@ -1446,10 +1446,10 @@ struct HighProcessData
     uint64_t unk350;
     uint64_t unk358;
     uint64_t unk360;
-    uint32_t fDetectListTimer;
+    float fDetectListTimer;
     float fIdleChatterTimer;   // 0x36c
     uint64_t unk370;
-    unsigned int fPackageEvalTimer;   // 0x378
+    float fPackageEvalTimer;   // 0x378
     uint32_t fUseItemTimer;
     uint64_t unk380;
     uint64_t unk388;
@@ -1463,7 +1463,7 @@ struct HighProcessData
     uint64_t unk3c8;
     uint64_t unk3d0;
     uint64_t unk3d8;
-    uint32_t fExclusiveTimer;
+    float fExclusiveTimer;
     float fIdleTimer;   // 0x3e4
     uint64_t unk3e8;
     uint64_t unk3f0;

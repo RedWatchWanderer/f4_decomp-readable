@@ -2028,7 +2028,7 @@ int TupleUtils_FirstObjectSortingFunctor_operator_call(void* object, const float
 // @f4 0x14054ba00  bscore/bsttuple.h:265
 struct Record
 {
-    unsigned int First;
+    float First;
     unsigned int Second;
 };
 

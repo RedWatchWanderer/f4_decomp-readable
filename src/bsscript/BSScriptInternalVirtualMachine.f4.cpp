@@ -19575,7 +19575,7 @@ protected:
 
 private:
     struct StreamBuffer {
-        unsigned char* Capacity;
+        uint64_t Capacity;
         unsigned char* Buffer;
         unsigned char* pHead;
     };

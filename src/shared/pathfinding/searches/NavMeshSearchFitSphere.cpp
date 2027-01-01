@@ -1774,9 +1774,9 @@ struct BSFastNavmeshTriLocation
     uint64_t pNavMesh;     // 0
     uint16_t usTriangle;     // 8
     uint16_t padA; uint32_t padB;
-    uint32_t Location_x;     // 0x10
-    uint32_t Location_y;     // 0x14
-    uint32_t Location_z;     // 0x18
+    float Location_x;     // 0x10
+    float Location_y;     // 0x14
+    float Location_z;     // 0x18
 };
 
 struct Array : public BSTArrayHeapAllocator

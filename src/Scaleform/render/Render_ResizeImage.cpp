@@ -328,7 +328,7 @@ void Scaleform::Render::PixelFilterRGBA32::Filter(
 struct PolyphaseFilter {
     void NormalizeCoefficients();
 
-    uint32_t Radius;
+    float Radius;
     uint32_t Diameter;
     uint64_t unk08;
     int16_t* WeightArray_Data;

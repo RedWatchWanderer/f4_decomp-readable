@@ -3714,7 +3714,7 @@ namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddNode 
 
 struct AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink
 {
-	uint32_t fCost;  // 00
+	float fCost;  // 00
 	float fHeuristic;     // 04
 };
 
@@ -3783,7 +3783,7 @@ void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode(voi
 // @f4 0x1424d4880  bspathfinding/astarsearch.h:323
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2 {
 struct AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink {
-    uint32_t fCost;
+    float fCost;
     float fHeuristic;
 };
 
@@ -4871,7 +4871,7 @@ bool BSPathSmootherPOV_QGoalEdgeHelper(const BSPathSmootherPOV* value)
 }
 
 // @f4 0x1424d5a90  bspathfinding/AStarNode.h:206
-struct LocalS { int fCost; float fHeuristic; };
+struct LocalS { float fCost; float fHeuristic; };
 float AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QHeuristic(LocalS* self) { return self->fHeuristic; }
 
 // @f4 0x1424d5aa0  bscore/bstsingleton.h:341

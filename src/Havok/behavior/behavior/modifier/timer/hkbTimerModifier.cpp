@@ -21,7 +21,7 @@ struct hkbTimerModifier
     uint8_t pad8[0x48];
     unsigned char m_enable;
     uint8_t pad51[0x7];
-    int m_alarmTimeSeconds;
+    float m_alarmTimeSeconds;
     uint8_t pad5c[0x4];
     unsigned int m60;
     uint8_t pad64[0x4];

@@ -3774,7 +3774,7 @@ public:
     void* pUnknown388;
     void* pUnknown390;
     void* pUnknown398;
-    uint32_t fHeadHeightOffset;
+    float fHeadHeightOffset;
     ObjectRefHandle hCurrentFurniture;    // +0x3a4
     ObjectRefHandle hOccupiedFurniture;   // +0x3a8
 };
@@ -3933,7 +3933,7 @@ public:
     void* pUnknown388;
     void* pUnknown390;
     void* pUnknown398;
-    uint32_t fHeadHeightOffset;
+    float fHeadHeightOffset;
     ObjectRefHandle hCurrentFurniture;    // +0x3a4
     ObjectRefHandle hOccupiedFurniture;   // +0x3a8
 };

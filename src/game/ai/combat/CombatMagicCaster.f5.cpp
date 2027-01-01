@@ -1292,7 +1292,7 @@ public:
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t Item_pObject;  // meaning unknown
     uint64_t Item_spInstanceData;  // meaning unknown
-    uint32_t fScore;  // meaning unknown
+    float fScore;  // meaning unknown
     TYPE Flags;            // +0x24, the value CombatEquipment::GetItemType returns
     uint64_t Slot_pEquipSlot;  // meaning unknown
     uint64_t uiUnknown30;  // meaning unknown

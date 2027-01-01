@@ -1901,7 +1901,7 @@ public:
     uint64_t uiUnknown160;   // meaning unknown
     uint64_t uiUnknown168;   // meaning unknown
     uint64_t spAnimationData;   // meaning unknown
-    unsigned int fLastTime;   // meaning unknown
+    float fLastTime;   // meaning unknown
     unsigned short usFlags;   // src: reasoned
 };
 
@@ -3801,7 +3801,7 @@ public:
     void* m_kName;
     NiTimeController* m_spControllers;
     NiExtraDataContainer* pExtra;
-    int fAlpha;
+    float fAlpha;
     int iLastRenderPassState;
     uint64_t ulFlags;
 };

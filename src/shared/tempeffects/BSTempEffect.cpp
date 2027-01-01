@@ -140,9 +140,9 @@ namespace ns_BSTempEffect_dtor {
 struct NiRefObject {
     void* vtable;
     uint64_t unk08;
-    uint32_t fLifetime;
+    float fLifetime;
     uint64_t pCell;
-    uint32_t fAge;
+    float fAge;
     uint8_t bInitialized;
 };
 

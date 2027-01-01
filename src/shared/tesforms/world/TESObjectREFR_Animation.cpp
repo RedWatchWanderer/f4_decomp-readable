@@ -377,7 +377,7 @@ public:
 
 class TESObjectREFR;
 struct BSAnimationGraphEvent {
-  const TESObjectREFR *uiHolderIDC;
+  int64_t  uiHolderIDC;
   BSFixedString TagC;
   BSFixedString PayloadC;
 };

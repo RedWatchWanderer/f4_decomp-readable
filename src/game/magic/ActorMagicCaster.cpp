@@ -184,7 +184,7 @@ struct ActorMagicCaster
     void* LoadGameSubBuffer; // +0xd8
     void* pWaitingForCastingArt; // +0xe0
     void* pWeaponEnchantmentController; // +0xe8
-    int fCostCharged; // +0xf0
+    float fCostCharged; // +0xf0
     int eCastingSource; // +0xf4
     int uiFlags; // +0xf8
 };

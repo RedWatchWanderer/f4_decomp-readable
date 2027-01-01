@@ -180,9 +180,9 @@ struct BSFastNavmeshTriLocation
     void* pNavMesh;               // 0x00
     uint16_t usTriangle;              // 0x08
     uint8_t pad0a[6];
-    uint32_t Location_x;                 // 0x10
-    uint32_t Location_y;                 // 0x14
-    uint32_t Location_z;                 // 0x18
+    float Location_x;                 // 0x10
+    float Location_y;                 // 0x14
+    float Location_z;                 // 0x18
 };
 
 BSNavmeshInfo* BSNavmesh_QNavmeshInfo(void* handle);
@@ -191,9 +191,9 @@ struct BSPathingLocation
 {
     BSPathingLocation(const BSFastNavmeshTriLocation& src);
 
-    uint32_t Location_x;                 // 0x00
-    uint32_t Location_y;                 // 0x04
-    uint32_t Location_z;                 // 0x08
+    float Location_x;                 // 0x00
+    float Location_y;                 // 0x04
+    float Location_z;                 // 0x08
     uint32_t pad0c;
     BSNavmeshInfo* pNavMesh;       // 0x10
     uint64_t pNavMeshes;            // 0x18
@@ -589,9 +589,9 @@ struct Object {
 };
 
 struct CopyableRecord {
-    uint32_t Location_x;
-    uint32_t Location_y;
-    uint32_t Location_z;
+    float Location_x;
+    float Location_y;
+    float Location_z;
     uint32_t unk0c;
     uint64_t pNavMesh;
     uint64_t pNavMeshes;

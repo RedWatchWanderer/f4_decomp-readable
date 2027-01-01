@@ -2101,7 +2101,7 @@ uint32_t* CopyDword20To0And24To4And28To8And2CToC(const uint32_t* src, uint32_t* 
 // @f4 0x1422ff8b0  Scaleform/kernel/sf_array.h:100
 struct ObjectWithPointer10 {
   void *Data;
-  void *Size;
+  uint64_t  Size;
   void *Policy;
 };
 

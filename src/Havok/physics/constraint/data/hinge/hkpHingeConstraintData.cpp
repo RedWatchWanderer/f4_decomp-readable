@@ -213,7 +213,7 @@ struct hkpHingeConstraintData {
     uint16_t m_atoms_m_setupStabilization_m_type;
     uint8_t m_atoms_m_setupStabilization_m_enabled;
     uint8_t m_atoms_m_setupStabilization_m_padding;
-    uint32_t m_atoms_m_setupStabilization_m_maxLinImpulse;
+    float m_atoms_m_setupStabilization_m_maxLinImpulse;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;

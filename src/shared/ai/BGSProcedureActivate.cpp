@@ -543,7 +543,7 @@ struct BGSProcedureActivateExecState
 	unsigned __int64 pActivateObject;
 	char pad40[0x18];
 	unsigned int iNumToActivate;
-	unsigned int fActivateAnimTimer;
+	float fActivateAnimTimer;
 	unsigned char bActivateAnim;
 };
 

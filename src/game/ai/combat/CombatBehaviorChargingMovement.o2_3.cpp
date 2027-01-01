@@ -2233,7 +2233,7 @@ public:
 class CombatPathingSearchPolicyWithdraw {
 public:
     uint64_t pSearch, pRequest, c;
-    uint32_t fGoalDirection;
+    float fGoalDirection;
 };
 
 class CombatNavmeshSearch {

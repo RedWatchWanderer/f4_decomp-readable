@@ -937,9 +937,9 @@ void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::BSTObjectArena_HUD
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add {
 struct Block {
     uint32_t a;
-    uint32_t tMarkerLocation_x;
-    uint32_t tMarkerLocation_y;
-    uint32_t tMarkerLocation_z;
+    float tMarkerLocation_x;
+    float tMarkerLocation_y;
+    float tMarkerLocation_z;
 };
 
 struct HUDMarkerData {

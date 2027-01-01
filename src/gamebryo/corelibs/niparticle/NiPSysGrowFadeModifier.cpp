@@ -217,13 +217,13 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned int m_fGrowTime;
+	float m_fGrowTime;
 	unsigned short m_usGrowGeneration;
 	char pad36[0x2];
-	unsigned int m_fFadeTime;
+	float m_fFadeTime;
 	unsigned short m_usFadeGeneration;
 	char pad3e[0x2];
-	unsigned int m_fBaseScale;
+	float m_fBaseScale;
 };
 extern void* NiPSysGrowFadeModifier_vftable[];
 void NiPSysModifier_ctor(Object* apThis);

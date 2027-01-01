@@ -241,7 +241,7 @@ struct Record
     int unkbc;
     int ePROCEDURE_TYPE;
     int uiRefCount;
-    int fwarningtimer;
+    float fwarningtimer;
     int iwarning;
 };
 void TrespassPackage_ModWarning(Record* record, int value)
@@ -327,7 +327,7 @@ void* TESForm_GetFormByNumericID(uint32_t formID);                              
 // src: RTTI (.?AVTrespassPackage@@, a TESPackage); fields from this function
 struct TrespassPackageLoadView {
     uint8_t unk00[0xc8];
-    uint32_t fwarningtimer;   // C8
+    float fwarningtimer;   // C8
     uint32_t iwarning;   // CC
     void* pOwner;      // D0 (a form, saved as its ID)
     uint32_t iCrimeNumber;   // D8

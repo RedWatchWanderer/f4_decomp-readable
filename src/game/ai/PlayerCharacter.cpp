@@ -3391,7 +3391,7 @@ struct PLAYER_TARGET_LOC {
   NiPoint3 Location, Angle;
   class TESObjectREFR *pWalkThroughDoor;
   void (*pfnArrivalFunc)(void *);
-  void *iArrivalFuncData;
+  int64_t  iArrivalFuncData;
   BSPointerHandle_TESObjectREFR hFurnitureRef, hFastTravelMarker;
   float fFastTravelDist;
   bool bResetWeather, bAllowAutoSave, bPreventLoadMenu, bSkyTransition, bIsValid;
@@ -24281,7 +24281,7 @@ bool Actor_IsOnMount(void* object);
 
 struct FlagObject_140eba350 {
     char unk000[0xd54];
-    uint32_t fTimeBlendingOutFirstPersonOffset;
+    float fTimeBlendingOutFirstPersonOffset;
     char unkd58[0xe01 - 0xd58];
     uint8_t flags;
 };

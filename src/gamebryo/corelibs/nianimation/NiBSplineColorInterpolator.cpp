@@ -20,10 +20,10 @@ struct Arg1;
 struct NiBSplineColorInterpolator
 {
 	char pad00[0x30];
-	unsigned int m_kColorAValue_r;
-	unsigned int m_kColorAValue_g;
-	unsigned int m_kColorAValue_b;
-	unsigned int m_kColorAValue_a;
+	float m_kColorAValue_r;
+	float m_kColorAValue_g;
+	float m_kColorAValue_b;
+	float m_kColorAValue_a;
 	unsigned int m_kColorACPHandle;
     void CopyMembers(Arg1* apArg1);
 };
@@ -31,10 +31,10 @@ struct NiBSplineColorInterpolator
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int m_kColorAValue_r;
-	unsigned int m_kColorAValue_g;
-	unsigned int m_kColorAValue_b;
-	unsigned int m_kColorAValue_a;
+	float m_kColorAValue_r;
+	float m_kColorAValue_g;
+	float m_kColorAValue_b;
+	float m_kColorAValue_a;
 	unsigned int m_kColorACPHandle;
 };
 

@@ -65,7 +65,7 @@ public:
     hkbBehaviorGraphInternalState* m_behaviorInternalState;
     hkPointerMap_unsigned_short_hkReferencedObject_ptr* m_nodeIdToInternalStateMap;
     bool m_visible_m_bool;
-    int m_elapsedSimulationTime;
+    float m_elapsedSimulationTime;
     hkaSkeleton* m_skeleton;
     unsigned long long m_uC8;
     __m128 m_worldFromModel_m_translation;

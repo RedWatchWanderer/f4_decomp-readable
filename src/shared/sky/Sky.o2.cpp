@@ -167,16 +167,16 @@ struct InitObject
     Vector4 PrevSpecTintFres;          // +0x2B8
     void* pPrevImageSpace;            // +0x2C8
     Block20 fPrevFogDistancesA;        // +0x2D0
-    int fPrevFogHeight;              // +0x2F0
-    int fPrevFogPower;              // +0x2F4
-    int fPrevFogClamp;              // +0x2F8
-    int fPrevFogHighDensityScale;              // +0x2FC
+    float fPrevFogHeight;              // +0x2F0
+    float fPrevFogPower;              // +0x2F4
+    float fPrevFogClamp;              // +0x2F8
+    float fPrevFogHighDensityScale;              // +0x2FC
     char pad300[0x328 - 0x300];
     Block20 fFogDistances;        // +0x328
-    int fFogHeight;              // +0x348
-    int fFogPower;              // +0x34C
-    int fFogClamp;              // +0x350
-    int fFogHighDensityScale;              // +0x354
+    float fFogHeight;              // +0x348
+    float fFogPower;              // +0x34C
+    float fFogClamp;              // +0x350
+    float fFogHighDensityScale;              // +0x354
     char pad358[0x394 - 0x358];
     unsigned int uiFlags;    // +0x394
 };

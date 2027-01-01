@@ -190,7 +190,7 @@ extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParam
 
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState {
   public:
-    unsigned int fEventWaitTimer;
+    float fEventWaitTimer;
     ActorHandle hInitiatingActor;
     ActorHandle hTargetActor;
     BGSTopicSubtypeUnion TopicSelection;

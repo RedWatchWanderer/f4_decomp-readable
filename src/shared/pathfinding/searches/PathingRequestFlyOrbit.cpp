@@ -85,7 +85,7 @@ public:
     void PathingRequestFly_ctor_2(const PathingRequestFlyOrbit& a_other);
 
     unsigned char pad008[0x158];
-    unsigned int fRadius;
+    float fRadius;
     unsigned int eDirection;
 };
 

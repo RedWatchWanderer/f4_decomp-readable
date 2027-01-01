@@ -387,7 +387,7 @@ struct GlyphFitter {
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint32_t LastXf;  // 118
+    float LastXf;  // 118
     float    LastYf;  // 11C
 
     float Scaleform_Render_GlyphFitter_GetLastY();

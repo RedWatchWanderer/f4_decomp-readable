@@ -290,7 +290,7 @@ public:
 	BSParentVelocityModifier(const char* name) throw();
 	virtual ~BSParentVelocityModifier();
 
-	uint32_t fLastTimeDelta;		// 0x30
+	float fLastTimeDelta;		// 0x30
 	uint64_t pad34;			// 0x34 (packed)
 	float pntLast[3];				// 0x3c
 	float velLast[3];				// 0x48

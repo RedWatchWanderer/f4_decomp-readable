@@ -215,7 +215,7 @@ public:
     ArmorRatingVisitorBase(Actor* a, bool c);
     virtual ~ArmorRatingVisitorBase();
     Actor* rActor;
-    int fRating;
+    float fRating;
     float fArmorPerks;
     bool bCheckEquipped;
 };

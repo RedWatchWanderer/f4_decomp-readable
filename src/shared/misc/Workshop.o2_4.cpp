@@ -3802,7 +3802,7 @@ struct Actor
     unsigned char referenceState[0xb0];
     Cell* pParentCell;
     void* extraData;
-    uint32_t data_Angle_z;
+    float data_Angle_z;
 };
 
 extern const float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
@@ -3813,7 +3813,7 @@ struct ContextData
 {
     Point3 LookPos;
     Point3 LookDir;
-    uint32_t fZAngle;
+    float fZAngle;
     Cell* pParentCell;
     WorldSpace* pWorldSpace;
 

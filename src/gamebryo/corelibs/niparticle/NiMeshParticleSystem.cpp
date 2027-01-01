@@ -86,7 +86,7 @@ struct Arg1;
 struct NiMeshParticleSystem
 {
 	char pad00[0x1a0];
-	unsigned int m_fTime;
+	float m_fTime;
 	unsigned char m_bUpdateControllers;
     void CopyMembers(Arg1* apArg1);
 };
@@ -94,7 +94,7 @@ struct NiMeshParticleSystem
 struct Arg1
 {
 	char pad00[0x1a0];
-	unsigned int m_fTime;
+	float m_fTime;
 	unsigned char m_bUpdateControllers;
 };
 
@@ -337,7 +337,7 @@ uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdate
 
 // @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128
 struct ParticleOperation {
-    uint32_t fTime;
+    float fTime;
     char base[0xc];
     uint32_t Flags;
 
@@ -346,7 +346,7 @@ struct ParticleOperation {
 
 struct MeshParticleSystem {
     char base[0x1a0];
-    uint32_t m_fTime;
+    float m_fTime;
 };
 
 extern void NiParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem*, ParticleOperation*, void*);

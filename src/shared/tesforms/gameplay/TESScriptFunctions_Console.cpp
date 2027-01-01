@@ -656,7 +656,7 @@ public:
     uint64_t uiUnknown2D8, uiUnknown2E0, uiUnknown2E8, uiUnknown2F0, uiUnknown2F8, uiUnknown300;
     uint64_t uiUnknown308, uiUnknown310, uiUnknown318, uiUnknown320, uiUnknown328, uiUnknown330;
     uint64_t uiUnknown338, uiUnknown340, uiUnknown348, uiUnknown350, uiUnknown358, uiUnknown360;
-    uint32_t fLastWindDirectionRange;  // meaning unknown
+    float fLastWindDirectionRange;  // meaning unknown
     // SetMode stores its argument here (name is a guess).
     SKY_MODE eMode;
 };
@@ -10798,7 +10798,7 @@ struct BSShaderAccumulator {
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    uint32_t kSilhouetteColor_a;
+    float kSilhouetteColor_a;
     bool bRenderDecals;  // C4
 };
 

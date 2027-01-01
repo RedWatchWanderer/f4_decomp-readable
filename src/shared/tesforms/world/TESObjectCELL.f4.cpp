@@ -677,7 +677,7 @@ public:
 };
 } // namespace BSJobs
 struct RunAnimationsParams {
-  unsigned fDeltaTime;
+  float fDeltaTime;
   float fElapsedTime;
   BSJobs::JobList *pAnimJobList, *pPostRenderJobList;
 };
