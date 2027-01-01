@@ -375,7 +375,7 @@ namespace ns_MovementErrorFrame_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void Read(float& arValue);
 
     void Read(NiPoint3& arPoint)

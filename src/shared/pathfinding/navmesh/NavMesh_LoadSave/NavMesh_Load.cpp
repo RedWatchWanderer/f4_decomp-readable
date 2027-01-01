@@ -30,7 +30,7 @@ extern void TESForm_LoadSoundTagComponent(TESForm *, TESFile *);
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead() {}
+  virtual void Unk00();
   virtual bool DoReadNumericID(unsigned &, bool &);
 };
 

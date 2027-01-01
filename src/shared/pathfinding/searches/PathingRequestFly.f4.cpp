@@ -65,7 +65,7 @@ private:
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual bool WriteFloat(float value) = 0;
     virtual void UnmappedSlot2() = 0;
     virtual void UnmappedSlot3() = 0;

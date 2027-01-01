@@ -440,7 +440,7 @@ class BSTSmartPointer
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
 
     bool Write(const BSTSmartPointer<BSPathingSolution>& solution)
     {

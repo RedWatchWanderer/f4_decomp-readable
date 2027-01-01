@@ -404,7 +404,7 @@ namespace ns_MovementTweenerAgentFixedDelta_LoadGame {
 // The reading side of a pathing stream.
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool DoRead(float& arValue);  // slot 1
 };
 

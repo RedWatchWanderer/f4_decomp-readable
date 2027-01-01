@@ -143,7 +143,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool DoReadFloat(float& arValue) = 0;
     virtual void Unk02() = 0;
     virtual void Unk03() = 0;

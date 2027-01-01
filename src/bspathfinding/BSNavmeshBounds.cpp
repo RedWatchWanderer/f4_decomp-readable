@@ -67,7 +67,7 @@ inline MemoryManager &GetManager() {
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void ReadFloat(float &) = 0;
   virtual void ReadDouble(double &) = 0;
   virtual void ReadSigned(int &) = 0;

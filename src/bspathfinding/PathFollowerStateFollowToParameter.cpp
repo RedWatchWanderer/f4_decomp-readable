@@ -250,7 +250,7 @@ namespace ns_PathFollowerStateFollowPathToParameter_LoadGame {
 // PathingStreamLoadGame::GetDynamicDataVersionNumber at vtable slot 0x98)
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arValue);
     virtual bool Unknown10();
     virtual bool Unknown18();

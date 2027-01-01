@@ -1920,7 +1920,7 @@ int32_t BSNavmesh::GetDoorPortalArrayIndex(uint16_t aiTriangleIndex)
 namespace ns_BSNavmesh_Write {
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual bool WriteBytes(const void*, uint32_t) = 0;
     virtual bool WriteByte(uint8_t) = 0;
     virtual bool WriteShort(uint16_t) = 0;
@@ -13583,7 +13583,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void FUN_vslot01();
     virtual void FUN_vslot02();
     virtual void FUN_vslot03();

@@ -1298,7 +1298,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned)
 class BSPathingStreamRead
 {
 public:
-	virtual ~BSPathingStreamRead() {}
+	virtual void Unk00();
 
 	void* PathingStreamLoadGame_scalar_deleting_dtor(unsigned int flags);
 };
@@ -1328,7 +1328,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned)
 class BSPathingStreamWrite
 {
 public:
-	virtual ~BSPathingStreamWrite() {}
+	virtual void Unk00();
 
 	void* PathingStreamSaveGame_scalar_deleting_dtor(unsigned int flags);
 };

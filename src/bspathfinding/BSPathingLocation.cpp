@@ -1609,7 +1609,7 @@ bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t aActorTraversalF
 namespace ns_BSPathingLocation_Read {
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& value);
     virtual bool ReadDouble(double& value);
     virtual bool ReadInt64(__int64& value);

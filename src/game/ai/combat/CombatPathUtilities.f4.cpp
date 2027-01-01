@@ -1723,7 +1723,7 @@ public:
 // A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), f4decomp_symbols.json (BSPathingStream::Trait<T>::Read)
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool DoRead(float& arValue);
     virtual bool Unknown10();
     virtual bool Unknown18();

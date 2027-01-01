@@ -1314,7 +1314,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -1495,7 +1495,7 @@ template <> inline BSTSmartPointer<BSPathingSolution>::~BSTSmartPointer() throw(
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -1677,7 +1677,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -1850,7 +1850,7 @@ template <> inline BSTSmartPointer<BSPathingSolution>::~BSTSmartPointer() throw(
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();

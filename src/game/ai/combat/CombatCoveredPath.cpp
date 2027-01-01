@@ -12614,7 +12614,7 @@ void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 // Read stream over a load-game buffer.
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();

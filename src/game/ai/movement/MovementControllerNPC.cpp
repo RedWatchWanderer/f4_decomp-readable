@@ -8360,7 +8360,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arVal);
     virtual void vfn_10();
     virtual void vfn_18();
@@ -8446,7 +8446,7 @@ namespace ns_OptWarpToMessage_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float& arValue);          // 0x08
     virtual void ReadInt8(int8_t& arValue);          // 0x10
     virtual void ReadInt16(int16_t& arValue);        // 0x18
@@ -9310,7 +9310,7 @@ struct SaveEntries
 
 struct BSPathingStreamWrite
 {
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Begin();
     virtual void End();
     virtual void WriteByte(uint8_t value);

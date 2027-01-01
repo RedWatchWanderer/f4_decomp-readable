@@ -429,7 +429,7 @@ namespace ns_MovementTweenerAgentTargetPosAndVel_LoadGame {
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float& arValue);
     virtual void ReadUInt64(unsigned __int64& arValue);
     virtual void ReadInt64(__int64& arValue);

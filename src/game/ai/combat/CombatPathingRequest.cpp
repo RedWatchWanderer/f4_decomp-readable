@@ -1397,7 +1397,7 @@ class BGSSaveGameBuffer;
 
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void V01();
     virtual void V02();
     virtual void V03();

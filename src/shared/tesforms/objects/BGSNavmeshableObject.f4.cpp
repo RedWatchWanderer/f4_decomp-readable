@@ -107,7 +107,7 @@ class TESFile;
 // Reads pathing data from a stream.  src: PC_PDB_2019 (vtable)
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead() {}
+    virtual void Unk00();
 
 private:
     virtual bool DoReadNumericID(uint32_t& value, bool& valid) = 0;

@@ -1060,7 +1060,7 @@ class MovementControllerAI;
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead() {}
+    virtual void Unk00();
 };
 
 class BSPathingStreamSimpleBufferRead : public BSPathingStreamRead

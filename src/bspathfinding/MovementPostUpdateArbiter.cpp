@@ -516,7 +516,7 @@ struct NiPoint3 {
 };
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void Read(float&);
     virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5();
     virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
