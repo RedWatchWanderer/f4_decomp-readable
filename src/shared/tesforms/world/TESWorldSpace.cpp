@@ -6991,46 +6991,46 @@ BSTArray_NiPoint3_BSScrapArrayAllocator* BSTArray_NiPoint3_BSScrapArrayAllocator
 
 // @f4 0x14049a7d0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_int_TESObjectCELL_ctor {
-void BSTScatterTableBase_ctor_TESObjectCELL(void* apThis);
+void BSTScatterTableBase_ctor_TESObjectCELL(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_int_TESObjectCELL_ctor(void* apThis)
+void* BSTDefaultScatterTable_int_TESObjectCELL_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_TESObjectCELL(apThis);
+	BSTScatterTableBase_ctor_TESObjectCELL(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_int_TESObjectCELL_ctor
 
 // @f4 0x14049a850  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_TESObjectCELL(void*);
+void BSTScatterTableBase_ctor_TESObjectCELL(void*, unsigned int);
 
-void* BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_TESObjectCELL(ptr);
+    BSTScatterTableBase_ctor_TESObjectCELL(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_ctor
 
 // @f4 0x14049a8d0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_TESObjectCELL {
-void BSTScatterTableBase_ctor_TESObjectCELL(void*);
+void BSTScatterTableBase_ctor_TESObjectCELL(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_TESObjectCELL(void* apArg1)
+void* BSTHashMapBase_ctor_TESObjectCELL(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_TESObjectCELL(ptr);
+    BSTScatterTableBase_ctor_TESObjectCELL(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_TESObjectCELL
 
 // @f4 0x14049a950  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_TESObjectCELL {
-void BSTScatterTableBase_ctor_TESObjectCELL(void* apThis);
+void BSTScatterTableBase_ctor_TESObjectCELL(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_TESObjectCELL(void* apThis)
+void* BSTScatterTable_ctor_TESObjectCELL(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_TESObjectCELL(apThis);
+	BSTScatterTableBase_ctor_TESObjectCELL(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_TESObjectCELL

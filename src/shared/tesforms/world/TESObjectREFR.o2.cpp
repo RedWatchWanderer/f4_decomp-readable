@@ -22214,12 +22214,12 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, TESEffectShader* apSha
 // @f4 0x140426010  shared/tesforms/world/TESObjectREFR.cpp:16689
 extern char RemoveOutfitItemsFunctor_vftable;
 
-void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object);
+void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object, unsigned int, TESObjectREFR&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object)
+VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object, unsigned int auiOutfitID, TESObjectREFR& arInventoryOwner)
 {
-    TESObjectREFR_HandleOutfitItemsFunctor_ctor(object);
+    TESObjectREFR_HandleOutfitItemsFunctor_ctor(object, auiOutfitID, arInventoryOwner);
     object->vtable = &RemoveOutfitItemsFunctor_vftable;
     return object;
 }

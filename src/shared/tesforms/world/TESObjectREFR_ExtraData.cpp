@@ -78,6 +78,8 @@
 #include "layout/TESObjectREFR.h"
 #include "layout/bhkNPCollisionObject.h"
 
+namespace TESObjectACTIDefs { struct RadioReceiverData; }
+
 // @f4 0x14047ba30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1053,22 +1055,22 @@ struct Target
     bool IsBit4() const { return (flags >> 4) & 1; }
 };
 
-void TESObjectACTI_QReceiverData(Target* target);
+void TESObjectACTI_QReceiverData(Target* target, TESObjectACTIDefs::RadioReceiverData&);
 
 struct TESObjectREFR
 {
     char pad00[0xe0];
     Target* data_pObjectReference;   // 0xe0
 
-    bool TESObjectREFR_GetBaseReceiverData();
+    bool TESObjectREFR_GetBaseReceiverData(TESObjectACTIDefs::RadioReceiverData& arOutData);
 };
 
-bool TESObjectREFR::TESObjectREFR_GetBaseReceiverData()
+bool TESObjectREFR::TESObjectREFR_GetBaseReceiverData(TESObjectACTIDefs::RadioReceiverData& arOutData)
 {
     Target* pbaseObj = data_pObjectReference;
     if (pbaseObj && pbaseObj->cFormType == 0x1b && pbaseObj->IsBit4())
     {
-        TESObjectACTI_QReceiverData(pbaseObj);
+        TESObjectACTI_QReceiverData(pbaseObj, arOutData);
         return true;
     }
     return false;
@@ -5062,7 +5064,7 @@ namespace ns_TESObjectREFR_SetEnableStateInverse {
 struct ExtraDataList {
     uint64_t unk00;  // 00
 
-    void ExtraDataList_SetEnableStateInverse();
+    void ExtraDataList_SetEnableStateInverse(bool);
 };
 
 struct TESObjectREFR {
@@ -5100,12 +5102,12 @@ struct TESObjectREFR {
     uint64_t pInventoryList;  // F8
     ExtraDataList* inner;  // 100
 
-    void TESObjectREFR_SetEnableStateInverse();
+    void TESObjectREFR_SetEnableStateInverse(bool abVal);
 };
 
-void TESObjectREFR::TESObjectREFR_SetEnableStateInverse()
+void TESObjectREFR::TESObjectREFR_SetEnableStateInverse(bool abVal)
 {
-    inner->ExtraDataList_SetEnableStateInverse();
+    inner->ExtraDataList_SetEnableStateInverse(abVal);
 }
 }   // namespace ns_TESObjectREFR_SetEnableStateInverse
 

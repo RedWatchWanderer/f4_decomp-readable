@@ -79,6 +79,9 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+template <class T0, class T1> class BSPointerHandle;
+template <int V0, int V1> class BSUntypedPointerHandle;
+
 // @f4 0x140426410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ActorValueEvents {
 struct BSTEventSinkActorValueEvents_ActorValueChangedEvent;  // BSTEventSink<ActorValueEvents::ActorValueChangedEvent>
@@ -6344,11 +6347,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_ushort_bool(void*);
+void BSTScatterTableBase_GetAtImpl_ushort_bool(void*, const unsigned short&, bool&);
 
-void BSTHashMapBase_GetAt_ushort_bool(Object* apArg1)
+void BSTHashMapBase_GetAt_ushort_bool(Object* apArg1, const unsigned short& aKey, bool& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_ushort_bool(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_ushort_bool(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_ushort_bool
 
@@ -9377,11 +9380,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_RefrAudioUtils(void*);
+void BSTScatterTableBase_QContainsKeyImpl_RefrAudioUtils(void*, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >&);
 
-void BSTHashMapBase_QContainsKey_RefrAudioUtils(Object* apArg1)
+void BSTHashMapBase_QContainsKey_RefrAudioUtils(Object* apArg1, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_RefrAudioUtils(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_RefrAudioUtils(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_RefrAudioUtils
 

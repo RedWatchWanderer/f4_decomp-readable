@@ -33,6 +33,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+template <class T, class Allocator> class BSTArray;
+
 // @f4 0x1407d3150  shared/water/BGSWaterAudio.cpp:115
 namespace ns_BGSWaterAudio_ctor {
 struct TerrainManager;
@@ -1549,11 +1551,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle(void*);
+void BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle(void*, NiNode* const&, BSTArray<BSSoundHandle,BSTArrayHeapAllocator>*&);
 
-void BSTHashMapBase_GetAt_BSSoundHandle(Object* apArg1)
+void BSTHashMapBase_GetAt_BSSoundHandle(Object* apArg1, NiNode* const& aKey, BSTArray<BSSoundHandle,BSTArrayHeapAllocator>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSSoundHandle
 
