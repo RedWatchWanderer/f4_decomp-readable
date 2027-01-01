@@ -1145,7 +1145,6 @@ void hkStackTracerImpl::ensureInitialized()
     uint32_t v1;
     uint8_t * v2;
     vfunc_t * v3;
-    uint8_t * v4;
 
     if (self[0x2a] == (uint8_t)0x0) {
         EnterCriticalSection(self);
@@ -1189,8 +1188,7 @@ void hkStackTracerImpl::ensureInitialized()
                 if (self[0x29] != (uint8_t)0x0) {
                     v1 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(self + 0x50)))());
                     (*(vfunc_t *)(*(vfunc_t **)(self + 0x58)))(v1 | 0x80000014);
-                    v4 = GetCurrentProcess();
-                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x40)))(v4,0,1);
+                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x40)))(GetCurrentProcess(),0,1);
                 }
                 self[0x2a] = (uint8_t)0x1;
             }

@@ -20585,8 +20585,7 @@ uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(layout::ConditionCh
     if (!(apParam1 == 0)) {
         layout::Template_Item* value2 = arData->pObjectTemplateItem;
         if (!(value2 == 0)) {
-            const uint8_t value3 = value2->cKeywords;
-            if (!(value3 == 0)) {
+            if (!(value2->cKeywords == 0)) {
                 const uint64_t callResult1 = BGSMod_Template_Item_HasNameKeyword(reinterpret_cast<uint64_t>(value2));
                 if (!(static_cast<uint8_t>(callResult1) == 0)) {
                     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;

@@ -2679,8 +2679,7 @@ uint32_t BSResource_LooseFileStream_DoPrefetchAt(uint64_t self, uint64_t auiByte
 {
     const uint64_t callResult351 = BSSystemFileStreamer_RequestAt((self + 0x28), self + 0x38, auiBytes, auiOffset, static_cast<uint32_t>(auiPriority), 0);
     if (!(static_cast<uint8_t>(callResult351) == 0)) {
-        const uint8_t value681 = BSResource_bEnableSignalOnPrefetch;
-        if (!(value681 == 0)) {
+        if (!(BSResource_bEnableSignalOnPrefetch == 0)) {
             BSSystemFileStreamer_Signal();
         } else {
             BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);

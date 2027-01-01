@@ -6249,12 +6249,10 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_9be39663_operator_call(char* sel
     *arRemove = 0;
     char* value1 = *reinterpret_cast<char**>(aspList);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        GameScript_HitFilterSet_ForceReleaseObject(value1, value2);
+        GameScript_HitFilterSet_ForceReleaseObject(value1, *reinterpret_cast<char**>(self));
         char* value4 = *reinterpret_cast<char**>(aspList);
         uint32_t value5 = *reinterpret_cast<uint32_t*>((value4 + 0x18));
-        bool value6 = value5 == 0;
-        *arRemove = value6;
+        *arRemove = value5 == 0;
     }
     return 1;
 }

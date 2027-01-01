@@ -2062,11 +2062,10 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
             value5 = value4;
         }
     }
-    void* value6 = pTarget;
     penchantment = value5;
-    if (value6 != 0 && value5)
+    if (pTarget != 0 && value5)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(value6);
+        Actor* result4 = MagicTarget_GetTargetAsActor(pTarget);
         ptargetActor = result4;
         if (result4 != 0)
         {

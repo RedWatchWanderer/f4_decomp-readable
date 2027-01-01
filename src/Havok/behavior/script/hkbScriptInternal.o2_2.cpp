@@ -21835,8 +21835,7 @@ ExpListEntry::~ExpListEntry()
 {
     if (this->m_typeConstraints_m_firstNode->m_nextNode != 0)
     {
-        void* value2 = this->m_typeConstraints_m_firstNode->m_nextNode;
-        Object3* cur = (Object3*)value2;
+        Object3* cur = (Object3*)this->m_typeConstraints_m_firstNode->m_nextNode;
         void* value4;
         do
         {
@@ -21847,8 +21846,7 @@ ExpListEntry::~ExpListEntry()
     }
     if (this->m_listTyping_m_firstNode->m_nextNode != 0)
     {
-        void* value5 = this->m_listTyping_m_firstNode->m_nextNode;
-        Object6* cur2 = (Object6*)value5;
+        Object6* cur2 = (Object6*)this->m_listTyping_m_firstNode->m_nextNode;
         void* value8;
         do
         {

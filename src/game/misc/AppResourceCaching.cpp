@@ -1980,13 +1980,10 @@ BSTScatterTableEntry_BSResource_ID_unsigned_int* BSTScatterTableKernel_GetAt_BST
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool BSTScatterTableBase_GetAtImpl_AppResourceCaching(BSTScatterTableBase* self, ID* aKey, char* aValue)
 {
-    uint32_t value1 = aKey->uiFile;
-    BSTScatterTableEntry_BSResource_ID_unsigned_int* value2 = self->pTable;
-    BSTScatterTableEntry_BSResource_ID_unsigned_int* result3 = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(reinterpret_cast<char*>(self), value2, value1, aKey);
+    BSTScatterTableEntry_BSResource_ID_unsigned_int* result3 = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(reinterpret_cast<char*>(self), self->pTable, aKey->uiFile, aKey);
     bool value4 = result3 != 0;
     if (value4 != 0) {
-        uint32_t value5 = result3->Value;
-        *reinterpret_cast<uint32_t*>(aValue) = value5;
+        *reinterpret_cast<uint32_t*>(aValue) = result3->Value;
     }
     return value4;
 }

@@ -360,8 +360,7 @@ uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64
     outputValue2 = reinterpret_cast<uintptr_t>(&breturnVal);
     breturnVal = false;
     BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arManagerC, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value4 = breturnVal;
-    return static_cast<uint32_t>(value4);
+    return static_cast<uint32_t>(breturnVal);
 }
 }   // namespace ns_AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager
 

@@ -193,13 +193,7 @@ uint64_t Scaleform_Render_Math2D_LinePointDistance_float(float, float, float, fl
 
 void Scaleform_Render_Math2D_LinePointDistance_TessVertex(TessVertex* v1, TessVertex* v2, TessVertex* v)
 {
-    const float value1 = v->y;
-    const float value2 = v->x;
-    const float value3 = v2->y;
-    const float value4 = v2->x;
-    const float value5 = v1->x;
-    const float value6 = v1->y;
-    Scaleform_Render_Math2D_LinePointDistance_float(value5, value6, value4, value3, value2, value1);
+    Scaleform_Render_Math2D_LinePointDistance_float(v1->x, v1->y, v2->x, v2->y, v->x, v->y);
     return;
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex

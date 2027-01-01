@@ -2244,8 +2244,7 @@ uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_operator_call(uint64_t arg1, u
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value8, aData);
+    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(*reinterpret_cast<const uint64_t*>(arg1), aData);
     return BSContainer::Continue;
 }
 }   // namespace ns_FindUnloadedSpecialRefsForRefTypeVisitor_operator_call

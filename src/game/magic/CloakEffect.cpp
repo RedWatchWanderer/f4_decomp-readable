@@ -502,8 +502,7 @@ void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
         if (value2 != value1) {
             ActiveEffect_EnableAudioVisuals(apEffect, 0);
         }
-        float value5 = 1.0f;
-        ActiveEffect_Adjust(apEffect, value5, 0);
+        ActiveEffect_Adjust(apEffect, 1.0f, 0);
     }
 }
 

@@ -2086,8 +2086,7 @@ extern unsigned char TrapEntry_vftable[];
 uint64_t TrapEntry_ctor(uint64_t self, uint64_t ahRef)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    outputValue1 = value1;
+    outputValue1 = *reinterpret_cast<const uint32_t*>(ahRef);
     ZoneEntry_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrapEntry_vftable);
     return self;

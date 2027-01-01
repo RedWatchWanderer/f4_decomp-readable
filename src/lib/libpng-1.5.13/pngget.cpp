@@ -852,8 +852,7 @@ unsigned char png_get_rgb_to_gray_status(Object* apThis)
 uint64_t png_get_user_chunk_ptr(uint64_t arg1)
 {
     if (!(arg1 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x400);
-        return value1;
+        return *reinterpret_cast<const uint64_t*>(arg1 + 0x400);
     }
     return static_cast<uint64_t>(0);
 }

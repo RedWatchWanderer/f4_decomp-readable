@@ -2369,16 +2369,11 @@ extern uint64_t BSShaderManager_St;
 
 void VATS_DestroyVATSLight(VATS* self)
 {
-    BSLight* value61 = self->spVATSLight.m_pObject;
-    if (!(value61 == 0)) {
-        NiLight* value181 = value61->spLight.m_pObject;
-        const uint64_t value251 = BSShaderManager_St;
-        ShadowSceneNode_RemoveLight_NiLight(value251, value181);
-        const uint64_t value371 = BSShaderManager_St;
-        BSLight* value441 = self->spVATSLight.m_pObject;
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value371);
-        NiLight* value511 = value441->spLight.m_pObject;
-        (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(value371, reinterpret_cast<uint64_t>(value511));
+    if (!(self->spVATSLight.m_pObject == 0)) {
+        ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, self->spVATSLight.m_pObject->spLight.m_pObject);
+        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St);
+        NiLight* value511 = self->spVATSLight.m_pObject->spLight.m_pObject;
+        (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(BSShaderManager_St, reinterpret_cast<uint64_t>(value511));
         BSLight* value641 = self->spVATSLight.m_pObject;
         if (!(value641 == 0)) {
             self->spVATSLight.m_pObject = nullptr;

@@ -19967,7 +19967,6 @@ int32_t VM::exec_lookupswitch()
         if ((((uint8_t)(OpStack_pCurrent->Flags >> 9) & 1)) != 0)
         {
             Scaleform_GFx_AS3_Value* value = OpStack_pCurrent;
-            int value3 = value14;
             void* value5;
             value5 = OpStack_pCurrent->Bonus;
             if (--OpStack_pCurrent->Bonus->RefCount == 0)
@@ -19979,15 +19978,14 @@ int32_t VM::exec_lookupswitch()
             (*(void**)&value->m10) = 0;
             (&value->m18)[0] = 0;
             value11 = value;
-            value12 = value3;
+            value12 = value14;
         }
         else
         {
             void* value7 = OpStack_pCurrent;
-            int value8 = value14;
             Scaleform_GFx_AS3_Value_ReleaseInternal(OpStack_pCurrent);
             value11 = value7;
-            value12 = value8;
+            value12 = value14;
             value13 = value11;
         }
         value14 = value12;

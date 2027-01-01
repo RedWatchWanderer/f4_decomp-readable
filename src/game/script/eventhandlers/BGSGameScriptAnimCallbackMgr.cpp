@@ -959,8 +959,7 @@ void BSTEventSource_BSAnimationGraphEvent_RegisterSink(char*, char*);
 uint32_t BGSGameScriptAnimCallbackMgr_lambda_8a637895_operator_call(char* self, char* apSource)
 {
     if (apSource != 0) {
-        char* value1 = *reinterpret_cast<char**>(self);
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(apSource, value1);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(apSource, *reinterpret_cast<char**>(self));
     }
     return BSContainer::Continue;
 }

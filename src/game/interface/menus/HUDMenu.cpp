@@ -1707,10 +1707,8 @@ unsigned __int64 PowerArmor_GetPowerArmorRace();
 unsigned char PowerArmorGeometry::GetPowerArmorShouldBeVisible()
 {
 	unsigned __int64 r0 = pPlayer->GetVisualsRace();
-	unsigned __int64 v0 = r0;
 	unsigned __int64 powerArmorRace = PowerArmor_GetPowerArmorRace();
-	unsigned __int64 v1 = powerArmorRace;
-	if (v0 == v1)
+	if (r0 == powerArmorRace)
 	{
 	if (ValidHUDModes_bCanBeVisible)
 	{

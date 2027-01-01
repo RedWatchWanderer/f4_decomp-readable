@@ -274,17 +274,13 @@ void AIProcess_FadeAndDelete(__int64, __int64);
 
 void SummonCreatureEffect_Finish(__int64 self)
 {
-    __int64 v1004;
     __int64 v1005;
     __int64 targetAsActor;
     __int64 v1019;
     unsigned int v1020;
     __int64 v1036;
     unsigned int v1037;
-    unsigned int v1038;
-    __int64 v1039;
     unsigned int processLevel;
-    unsigned int v1054;
     __int64 v1055;
     unsigned char v1060;
     float v1069;
@@ -311,7 +307,6 @@ void SummonCreatureEffect_Finish(__int64 self)
     __int64 t37;
     unsigned int t39;
     int count;
-    v1004 = (__int64)((__int64)(self));
     v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 88));
     if (v1005 != (__int64)0) {
         targetAsActor = (__int64)MagicTarget_GetTargetAsActor((__int64)(v1005));
@@ -319,7 +314,7 @@ void SummonCreatureEffect_Finish(__int64 self)
     } else {
         v1019 = (unsigned int)((unsigned int)0);
     }
-    v1020 = (unsigned int)(*(int*)((char*)(v1004) + 176));
+    v1020 = (unsigned int)(*(int*)((char*)(self) + 176));
     {
         int v_lh0;
         __int64 spsummonedCreature;
@@ -335,16 +330,13 @@ void SummonCreatureEffect_Finish(__int64 self)
     if (v1036 != (__int64)0) {
         if (v1019 != (__int64)0) {
             v1037 = (unsigned int)(*(int*)((char*)(v1036) + 16));
-            v1038 = (unsigned int)(v1037 >> (unsigned char)5);
-            t7 = (unsigned char)((unsigned char)(v1038) & (unsigned char)1);
+            t7 = (unsigned char)((unsigned char)(v1037 >> (unsigned char)5) & (unsigned char)1);
             if (t7 == (unsigned char)0) {
                 if ((__int64)*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
-                    v1039 = (__int64)(v1036);
-                    processLevel = (int)Actor_GetProcessLevel((__int64)(v1039));
+                    processLevel = (int)Actor_GetProcessLevel((__int64)(v1036));
                     if (processLevel == (unsigned int)0) {
-                        v1054 = (unsigned int)((unsigned int)0);
                         v1055 = (__int64)(v1036);
-                        v1060 = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(v1054)));
+                        v1060 = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(0)));
                         if (v1060 == (unsigned char)0) {
                             v1069 = (float)((float)0);
                             v1070 = (unsigned char)((unsigned char)1);
@@ -355,13 +347,13 @@ void SummonCreatureEffect_Finish(__int64 self)
                         v1086 = (__int64)(*(__int64*)((char*)(v1036) + 768));
                         v1087 = (__int64)(v1036);
                         AIProcess_FadeAndDelete((__int64)(v1086), (__int64)(v1087));
-                        v1101 = (__int64)(v1004);
+                        v1101 = (__int64)(self);
                         v1102 = (__int64)(v1036);
                         Actor_CleanupCommandedActor((__int64)(v1102), (__int64)(v1101));
                         goto LocalL;
                     }
                 }
-                v1116 = (__int64)(v1004);
+                v1116 = (__int64)(self);
                 v1117 = (__int64)(v1036);
                 Actor_CleanupCommandedActor((__int64)(v1117), (__int64)(v1116));
                 v1132 = (unsigned char)((unsigned char)1);
@@ -379,7 +371,7 @@ void SummonCreatureEffect_Finish(__int64 self)
             BGSDynamicPersistenceManager_DemoteReference((__int64)(v1162), (__int64)(v1165), (__int64)(v1164), (int)((int)(v1163)));
         }
     }
-    v1178 = (__int64)(*(__int64*)((char*)(v1004) + 184));
+    v1178 = (__int64)(*(__int64*)((char*)(self) + 184));
     if (v1178 != (__int64)0) {
         ((ReferenceEffect*)(v1178))->Detach();
     }

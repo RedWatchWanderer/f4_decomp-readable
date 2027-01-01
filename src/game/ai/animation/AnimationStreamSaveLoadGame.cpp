@@ -757,8 +757,7 @@ public:
 uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, SubgraphIdentifier* arIdentifierC)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = arIdentifierC->ulIdentifier;
-    outputValue1 = value1;
+    outputValue1 = arIdentifierC->ulIdentifier;
     reinterpret_cast<DispatchInterface_14*>(self)->WriteImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }

@@ -47,13 +47,11 @@ struct Object
 
 unsigned short BGSLOSUtilities_CalculateCellIndex(Object* arCellOffset)
 {
-	unsigned int v0 = arCellOffset->x;
-	if ((v0 + 2) <= 4)
+	if ((arCellOffset->x + 2) <= 4)
 	{
-	unsigned int v1 = arCellOffset->y;
-	if ((v1 + 2) <= 4)
+	if ((arCellOffset->y + 2) <= 4)
 	{
-	return ((v0 + (v1 * 4)) + 0xc) + v1;
+	return ((arCellOffset->x + (arCellOffset->y * 4)) + 0xc) + arCellOffset->y;
 	}
 	}
 	return 0xffff;

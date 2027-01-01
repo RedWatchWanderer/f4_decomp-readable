@@ -5195,12 +5195,10 @@ extern "C" uint64_t Scaleform_Render_PrimitiveFillData_GetHashValue(PrimitiveFil
     uint32_t b = self->unk09;
     uint64_t* p20 = self->pFormat;
     uint32_t v20 = *p20;
-    uint64_t v10 = self->unk10;
-    uint32_t v04 = self->SolidColor;
     uint64_t v = (uint64_t)((a ^ (b << 2)) << 2);
     v ^= (uint64_t)v20;
-    v ^= v10 >> 2;
-    v ^= v04;
+    v ^= self->unk10 >> 2;
+    v ^= self->SolidColor;
     v ^= self->unk18;
     v ^= self->Type;
     return v;

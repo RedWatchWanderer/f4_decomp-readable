@@ -741,14 +741,12 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char GuideEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = ptargetActor;
-	if (v1)
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
+	if (ptargetActor)
 	{
-	if (v1 == TESObjectREFR_pPlayerRefr)
+	if (ptargetActor == TESObjectREFR_pPlayerRefr)
 	{
 	return 1;
 	}

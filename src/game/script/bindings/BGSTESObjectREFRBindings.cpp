@@ -8845,27 +8845,22 @@ extern char* tes;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESObjectREFRBindings_lambda_c1995f41_operator_call(lambda_c1995f41* self, TESObjectCELL* arCell)
 {
-    char* value1 = tes;
-    uint8_t result2 = TES_IsCellLoaded(value1, arCell, 0);
+    uint8_t result2 = TES_IsCellLoaded(tes, arCell, 0);
     if (result2 != 0) {
-        char* value3 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-        uint8_t result4 = ModelLoader_IsFileQueuedForCell(value3, arCell, 0);
+        uint8_t result4 = ModelLoader_IsFileQueuedForCell(BSTSingletonSDMBase_pinstanceS_ModelLoader, arCell, 0);
         if (result4 == 0) {
             uint8_t result6 = TESObjectCELL_HasLoadedCombinedObjects(arCell);
             if (result6 != 0) {
-                uint16_t value7 = arCell->usVisCalcDate;
-                if (value7 != 0) {
+                if (arCell->usVisCalcDate != 0) {
                     uint8_t result8 = TESObjectCELL_HasPrecomputedVisibilityData(arCell);
                     if (result8 != 0) {
-                        char* value10 = reinterpret_cast<char*>(self->uicount);
-                        *reinterpret_cast<uint32_t*>(value10) += 1;
+                        *reinterpret_cast<uint32_t*>(self->uicount) += 1;
                         return 1;
                     }
                     TESObjectCELL_QueueCombinedObjectArt(arCell);
                     return 1;
                 }
-                char* value11 = reinterpret_cast<char*>(self->uicount);
-                *reinterpret_cast<uint32_t*>(value11) += 1;
+                *reinterpret_cast<uint32_t*>(self->uicount) += 1;
                 return 1;
             }
             TESObjectCELL_QueueCombinedObjectArt(arCell);

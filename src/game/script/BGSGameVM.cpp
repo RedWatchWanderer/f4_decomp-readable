@@ -13867,14 +13867,12 @@ void BSTObjectArena_RemoveHeadPage_Object(char*, uint8_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTObjectArena_ClearFront_Object(char* self, uint8_t abFreeMemory)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
-    char* value2 = *reinterpret_cast<char**>(value1);
+    char* value2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x30)));
     if (value2 != 0) {
         uint32_t result3 = BSScript_Object_DecRef(value2);
         if (result3 == 0) {
             BSScript_Object_dtor(value2);
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value2, false);

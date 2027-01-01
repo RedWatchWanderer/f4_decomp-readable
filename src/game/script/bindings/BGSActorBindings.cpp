@@ -4136,8 +4136,7 @@ void ExtraDataList_SetOverrideVoiceType(char*, void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, char* apSelf, void* arg1)
 {
-    char* v1 = *reinterpret_cast<char**>((apSelf + 0x100));
-    ExtraDataList_SetOverrideVoiceType(v1, arg1);
+    ExtraDataList_SetOverrideVoiceType(*reinterpret_cast<char**>((apSelf + 0x100)), arg1);
     reinterpret_cast<Actor*>(apSelf)->AddChange(0x80000000);
 }
 }   // namespace ns_GameScript_mem_Actor_SetOverrideVoiceType

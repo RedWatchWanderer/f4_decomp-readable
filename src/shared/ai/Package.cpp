@@ -1033,8 +1033,7 @@ float TESPackage_GetDialogueFOV(layout::TESPackage* self)
         if (value3 == 0) {
             return value2;
         }
-        const float value4 = *reinterpret_cast<const float*>(value3 + 0x8);
-        return value4;
+        return *reinterpret_cast<const float*>(value3 + 0x8);
     }
     if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) != 0x1c) {
         return value2;
@@ -1043,8 +1042,7 @@ float TESPackage_GetDialogueFOV(layout::TESPackage* self)
     if (value3 == 0) {
         return value2;
     }
-    const float value4 = *reinterpret_cast<const float*>(value3 + 0x8);
-    return value4;
+    return *reinterpret_cast<const float*>(value3 + 0x8);
 }
 
 // @f4 0x140718090  shared/ai/Package.cpp:1231

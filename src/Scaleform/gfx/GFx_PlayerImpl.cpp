@@ -5010,7 +5010,6 @@ void Scaleform_GFx_MovieImpl_AddStickyVariableNode(__int64 obj, layout::ASString
     __int64 value;
     __int64 ptr4;
     __int64 ptr5;
-    __int64 value2;
     __int64 ptr6;
     ptr = obj + 10488;
     ptr2 = obj3;
@@ -5022,9 +5021,8 @@ void Scaleform_GFx_MovieImpl_AddStickyVariableNode(__int64 obj, layout::ASString
             if (ptr4 != 0) {
                 ptr5 = *(__int64*)(ptr4 + 8);
                 if (ptr5 != 0) {
-                    value2 = *(__int64*)(ptr2 + 8);
                     ptr6 = ptr5;
-                    while (*(__int64*)(ptr6 + 8) != value2) {
+                    while (*(__int64*)(ptr6 + 8) != *(__int64*)(ptr2 + 8)) {
                         ptr6 = *(__int64*)(ptr6 + 0x10);
                         if (ptr6 != 0) continue;
                         *(__int64*)(ptr2 + 0x10) = *(__int64*)(ptr5 + 0x10);

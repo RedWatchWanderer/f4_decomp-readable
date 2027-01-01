@@ -2507,10 +2507,8 @@ bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
 void Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    *reinterpret_cast<uint64_t*>(p + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(p + 0x10) = value4;
+    *reinterpret_cast<uint64_t*>(p + 0x8) = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    *reinterpret_cast<uint64_t*>(p + 0x10) = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;

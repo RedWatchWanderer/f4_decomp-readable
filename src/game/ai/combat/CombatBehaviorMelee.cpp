@@ -626,8 +626,7 @@ void CombatBehaviorAttack::SaveGame(void* apSaveGameBuffer)
         }
         value3 = BSFixedString_QEmptyString_empty;
     }
-    void* result3 = BSFixedString_QString(value3);
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, result3, 0);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(value3), 0);
     AITimer_SaveGame(Timer, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorAttack_SaveGame

@@ -94,8 +94,7 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkArrayStreamWriter_ctor(result2, arr, 0 + 1);
-        value4 = result3;
+        value4 = hkArrayStreamWriter_ctor(result2, arr, 0 + 1);
     }
     if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
     {

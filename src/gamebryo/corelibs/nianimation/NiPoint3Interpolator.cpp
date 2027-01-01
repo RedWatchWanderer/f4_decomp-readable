@@ -344,10 +344,8 @@ uint64_t NiPoint3Interpolator_ctor_NiPosData(NiPoint3Interpolator* self, uint64_
 {
     NiKeyBasedInterpolator_ctor();
     *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = reinterpret_cast<uintptr_t>(NiPoint3Interpolator_vftable);
-    const float value3 = NiInterpolator_INVALID_POINT3;
-    self->m_kPoint3Value.x = value3;
-    const float value5 = NiInterpolator_INVALID_POINT3_y;
-    self->m_kPoint3Value.y = value5;
+    self->m_kPoint3Value.x = NiInterpolator_INVALID_POINT3;
+    self->m_kPoint3Value.y = NiInterpolator_INVALID_POINT3_y;
     const float value7 = NiInterpolator_INVALID_POINT3_z;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self) + 0x28) = pkPoint3Data;
     self->m_kPoint3Value.z = value7;

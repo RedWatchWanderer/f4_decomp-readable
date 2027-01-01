@@ -774,8 +774,7 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(CombatBehavior
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
         return;
     }
-    const float value6 = self->Data1;
-    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), value6);
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), self->Data1);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter
 

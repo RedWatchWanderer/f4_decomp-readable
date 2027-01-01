@@ -419,8 +419,7 @@ void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* name)
         {
             return result;
         }
-        void* result2 = apArg1->m_reg_m_pntr->getClassByName(name);
-        value3 = result2;
+        value3 = apArg1->m_reg_m_pntr->getClassByName(name);
     }
     else
     {

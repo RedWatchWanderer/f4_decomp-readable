@@ -12808,9 +12808,8 @@ public:
 
 void BSTArray_RemoveLast_ActiveEffect(BSTArray* self)
 {
-    const uint32_t value61 = self->iSize;
     const uint64_t value91 = reinterpret_cast<uint64_t>(self->pBuffer);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value91 + (static_cast<uint64_t>((value61 - 1)) * 8));
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value91 + (static_cast<uint64_t>((self->iSize - 1)) * 8));
     if (!(value171 == 0)) {
         const uint32_t atomicValue261 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value171 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue261 != 0)) {

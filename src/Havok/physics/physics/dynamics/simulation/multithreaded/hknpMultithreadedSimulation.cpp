@@ -534,8 +534,7 @@ void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* threa
     void* value7;
     if (result3 != 0)
     {
-        void* result4 = hknpSolverTask_ctor(result3, simulationContext, solverData);
-        value7 = result4;
+        value7 = hknpSolverTask_ctor(result3, simulationContext, solverData);
     }
     else
     {

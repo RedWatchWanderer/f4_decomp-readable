@@ -784,8 +784,7 @@ uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
 uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(uint64_t self, uint64_t arText)
 {
     const uint64_t callResult1 = BSFixedString_QString(arText);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    BGSSaveGameBuffer_SaveString(value2, callResult1, 0);
+    BGSSaveGameBuffer_SaveString(*reinterpret_cast<const uint64_t*>(self + 0x8), callResult1, 0);
     return 1;
 }
 

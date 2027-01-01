@@ -4680,21 +4680,16 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd*
 {
     if (!(apContObj == 0)) {
         layout::BGSInventoryItem* value151 = self->ritem;
-        TESBoundObject* value181 = apContObj->pObj;
         const uint32_t value221 = apContObj->i_count;
-        value151->pObject = value181;
-        layout::BGSInventoryItem_Stack* value281 = value151->spStackData.pPtr;
-        if (!(value281 == 0)) {
-            value281->uiCount = (value221 < 1) ? 1 : value221;
+        value151->pObject = apContObj->pObj;
+        if (!(value151->spStackData.pPtr == 0)) {
+            value151->spStackData.pPtr->uiCount = (value221 < 1) ? 1 : value221;
         }
         const lambda_0c8daead* value631 = self->arFunctor;
         layout::BGSInventoryItem* value671 = self->ritem;
-        const uint64_t value701 = reinterpret_cast<uint64_t>(value631->apObject);
-        TESBoundObject* value731 = value671->pObject;
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value701);
+        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value631->apObject);
         const uint8_t value791 = *reinterpret_cast<const uint8_t*>(value761 + 0x1a);
-        const uint8_t value831 = value731->cFormType;
-        if (!(value831 != static_cast<uint8_t>(static_cast<uint32_t>(value791)))) {
+        if (!(value671->pObject->cFormType != static_cast<uint8_t>(static_cast<uint32_t>(value791)))) {
             const uint64_t callResult941 = BGSInventoryItem_IsEquipped_uint(value671, 0);
             if (!(static_cast<uint8_t>(callResult941) == 0)) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);

@@ -395,8 +395,7 @@ void BGSTalkingActivator_LoadGame(layout::BGSTalkingActivator* self, BGSLoadForm
     }
     outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(reinterpret_cast<uint64_t>(apLoadGameBuffer), reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value5 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
     self->pTempRef = reinterpret_cast<TESObjectREFR*>(callResult4);
     return;

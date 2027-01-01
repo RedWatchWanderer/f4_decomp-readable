@@ -11744,8 +11744,7 @@ uint8_t Script_OnSayToDoneFunction(uint64_t apParameters, uint64_t apCompiledPar
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (!(apRefObject == 0)) {
         if (!(apScriptLocals == 0)) {
-            const uint64_t value4 = pTopic;
-            const uint64_t callResult2 = ScriptLocals_CheckActionFlag(apScriptLocals, value4, 0x40000);
+            const uint64_t callResult2 = ScriptLocals_CheckActionFlag(apScriptLocals, pTopic, 0x40000);
             if (!(static_cast<uint8_t>(callResult2) == 0)) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;

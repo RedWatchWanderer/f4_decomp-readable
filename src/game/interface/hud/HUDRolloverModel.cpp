@@ -3071,12 +3071,10 @@ void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, unsigned __i
 
 Arg1* HUDRolloverModel_lambda_eb2c4bf4_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->pickRefInstance;
-	unsigned __int64 r0 = BSTCachedCalculation_lambda_d824e8ea_operator_call(v0);
-	unsigned __int64 v1 = r0;
+	unsigned __int64 r0 = BSTCachedCalculation_lambda_d824e8ea_operator_call(apThis->pickRefInstance);
 	apArg1->pString = 0;
 	apArg1->u8 = 0;
-	BGSEntryPoint_HandleEntryPoint(0x51, pPlayer, v1, apArg1);
+	BGSEntryPoint_HandleEntryPoint(0x51, pPlayer, r0, apArg1);
 	return apArg1;
 }
 }   // namespace ns_HUDRolloverModel_lambda_eb2c4bf4_operator_call

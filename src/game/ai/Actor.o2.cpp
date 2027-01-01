@@ -19170,12 +19170,10 @@ void ActorItemEquipped_NotifyOfEquip(char* apItem, char* apBy)
     };
     Local20 out1;
     if (apBy != 0) {
-        char* value1 = TESObjectREFR_pPlayerRefr;
-        if (apBy == value1) {
+        if (apBy == TESObjectREFR_pPlayerRefr) {
             out1.f0 = apItem;
             out1.f8 = apBy;
-            char* result2 = ActorItemEquipped_QEventSource();
-            BSTEventSource_ActorItemEquipped_Event_Notify(result2, &out1);
+            BSTEventSource_ActorItemEquipped_Event_Notify(ActorItemEquipped_QEventSource(), &out1);
         }
     }
 }

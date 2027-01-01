@@ -1921,8 +1921,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void nsWS_Caravan_MessageData_Clear(uint64_t self)
 {
-    const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = BSUntypedPointerHandle_21_5_hNull;
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);

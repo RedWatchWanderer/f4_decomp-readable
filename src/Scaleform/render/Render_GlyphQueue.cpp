@@ -2631,8 +2631,7 @@ void Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlot* p
     layout::Render_GlyphSlot* value1 = self->Root.pPrevInBand;
     p->pNextInBand = reinterpret_cast<layout::Render_GlyphSlot*>(self);
     p->pPrevInBand = value1;
-    layout::Render_GlyphSlot* value4 = self->Root.pPrevInBand;
-    value4->pNextInBand = p;
+    self->Root.pPrevInBand->pNextInBand = p;
     self->Root.pPrevInBand = p;
 }
 }   // namespace ns_Scaleform_List2_PushBack

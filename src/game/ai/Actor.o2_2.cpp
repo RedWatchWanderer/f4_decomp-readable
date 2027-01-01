@@ -1003,8 +1003,7 @@ uint32_t Actor_lambda_ff58aef5_operator_call(char* self, char* apObj)
 {
     char* pclothExtra = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
     if (pclothExtra != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        BSClothExtraData_SetWorld(pclothExtra, value2);
+        BSClothExtraData_SetWorld(pclothExtra, *reinterpret_cast<char**>(self));
     }
     return BSVisit::Continue;
 }

@@ -431,8 +431,7 @@ unsigned char CombatPath::QBuildingFailed()
 	CombatPathingRequest* prequest = V17();
 	if (eState == ::CombatPath::FAILED)
 	{
-	unsigned int v0 = prequest->Flags >> 1;
-	if (!prequest || !((unsigned char)(v0) & 1))
+	if (!prequest || !((unsigned char)(prequest->Flags >> 1) & 1))
 	{
 	return 1;
 	}

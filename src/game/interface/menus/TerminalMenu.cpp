@@ -1500,8 +1500,7 @@ void TerminalMenuButtons_Call(char* self, char* params)
         }
         return;
     }
-    char* result2 = InterfaceStrings_QTerminalMenu();
-    BSUIMessageData_SendUIStringMessage(result2, UIMT_USER_EVENT, TerminalMenuUtils_strBackLevel);
+    BSUIMessageData_SendUIStringMessage(InterfaceStrings_QTerminalMenu(), UIMT_USER_EVENT, TerminalMenuUtils_strBackLevel);
 }
 }   // namespace ns_TerminalMenuButtons_Call
 

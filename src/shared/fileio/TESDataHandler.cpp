@@ -15014,14 +15014,13 @@ void InitJL_DoIntInit(void*)
     int count = rcellsA->mf6a;
     if (count != 0)
     {
-        Object2* value4 = rcellsA;
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)count;
         do
         {
-            if ((*(void**)((uint8_t*)value4->mf60 + cur)) != 0)
+            if ((*(void**)((uint8_t*)rcellsA->mf60 + cur)) != 0)
             {
-                TESObjectCELL_InitItem((*(void**)((uint8_t*)value4->mf60 + cur)), &lfb);
+                TESObjectCELL_InitItem((*(void**)((uint8_t*)rcellsA->mf60 + cur)), &lfb);
             }
             cur = cur + 8;
             cur2 = cur2 - 1;

@@ -12503,8 +12503,7 @@ void BSTScatterTableKernel_ConstructEntry_Preset(void* apEntry, void* apNext, vo
         void* ptr = *(void**)aKey;
         *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

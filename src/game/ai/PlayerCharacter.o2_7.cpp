@@ -573,8 +573,6 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
-    __int64 value4;
-    __int64 value5;
     __int64 ptr4;
     unsigned int interlockedDecrement;
     unsigned int result;
@@ -586,9 +584,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     ptr2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(value3, value2);
     ptr3 = ptr;
     if (ptr3 != 0) {
-        value4 = *(__int64*)obj;
-        value5 = ptr3;
-        ptr2 = Actor_IsFollowing_2(value5, value4);
+        ptr2 = Actor_IsFollowing_2(ptr3, *(__int64*)obj);
         if ((unsigned char)ptr2 != 0) {
             ptr2 = *(__int64*)(obj + 8);
             *(int*)ptr2 += 1;

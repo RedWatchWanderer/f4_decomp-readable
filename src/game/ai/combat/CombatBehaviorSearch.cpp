@@ -10198,25 +10198,19 @@ struct InterlockedWord4At8 {
 
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorSearch(CombatPathRequestGeneric* self, CombatPathRequestGeneric* arg2)
 {
-    CombatPathingRequest* value1 = arg2->spRequest.pPtr;
-    self->spRequest.pPtr = value1;
-    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    if (!(value61 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
+    self->spRequest.pPtr = arg2->spRequest.pPtr;
+    if (!(arg2->spRequest.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value181 = arg2->GoalData.pSearch;
-    self->GoalData.pSearch = value181;
-    CombatCoverSearch* value261 = arg2->GoalData.spCoverSearch.m_pObject;
-    self->GoalData.spCoverSearch.m_pObject = value261;
+    self->GoalData.pSearch = arg2->GoalData.pSearch;
+    self->GoalData.spCoverSearch.m_pObject = arg2->GoalData.spCoverSearch.m_pObject;
     CombatCoverSearch* value341 = arg2->GoalData.spCoverSearch.m_pObject;
     if (!(value341 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value);
     }
     self->GoalData.spCoverSearch.m_pObject = value341;
-    CombatNavmeshSearch* value511 = arg2->GoalData.GoalLocation.pSearch;
-    self->GoalData.GoalLocation.pSearch = value511;
-    BSNavmesh* value591 = arg2->GoalData.GoalLocation.Goal.pNavMesh;
-    self->GoalData.GoalLocation.Goal.pNavMesh = value591;
+    self->GoalData.GoalLocation.pSearch = arg2->GoalData.GoalLocation.pSearch;
+    self->GoalData.GoalLocation.Goal.pNavMesh = arg2->GoalData.GoalLocation.Goal.pNavMesh;
     const uint16_t value671 = arg2->GoalData.GoalLocation.Goal.usTriangle;
     self->GoalData.GoalLocation.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value671));
     const uint32_t value751 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.Goal.Location.x);
@@ -10225,12 +10219,9 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorSearch(CombatPathRequestGen
     *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.Goal.Location.y) = value811;
     const uint32_t value871 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.Goal.Location.z) = value871;
-    const uint32_t value931 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.fLOSDistance);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.fLOSDistance) = value931;
-    CombatNavmeshSearch* value991 = arg2->SearchData.pSearch;
-    self->SearchData.pSearch = value991;
-    CombatPathingRequest* value1071 = arg2->SearchData.pRequest;
-    self->SearchData.pRequest = value1071;
+    *reinterpret_cast<uint32_t*>(&self->GoalData.fLOSDistance) = *reinterpret_cast<uint32_t*>(&arg2->GoalData.fLOSDistance);
+    self->SearchData.pSearch = arg2->SearchData.pSearch;
+    self->SearchData.pRequest = arg2->SearchData.pRequest;
     const uint64_t value1151 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arg2) + 0x58);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x58) = value1151;
     return reinterpret_cast<uint64_t>(self);

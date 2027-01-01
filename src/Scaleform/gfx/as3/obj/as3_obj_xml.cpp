@@ -14002,9 +14002,8 @@ FunctionBase* Scaleform_GFx_AS3_Instances_FunctionBase_ctor(FunctionBase* apArg1
                 void* value7 = (&result->pV)[0];
                 if (((&apArg1->Prototype->m20)[0] & 0x3fffff) != 0)
                 {
-                    void* value5 = (&result->pV)[0];
                     void* value4 = (&apArg1->Prototype)[0];
-                    value7 = value5;
+                    value7 = (&result->pV)[0];
                     (&apArg1->Prototype->m20)[0] = (&apArg1->Prototype->m20)[0] - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
                 }

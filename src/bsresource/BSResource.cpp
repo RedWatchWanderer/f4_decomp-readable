@@ -1946,11 +1946,7 @@ unsigned char BSResource_SDirectory2_Retrieve_ID_Stream(__int64, __int64, __int6
 int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, unsigned char abWriteable, __int64 apOptionalStart)
 {
     struct { __int64 q[9]; } plocation;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
     unsigned char v1011;
     unsigned int v1025;
     __int64 v1026;
@@ -1978,19 +1974,15 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     unsigned int v1110;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = (__int64)((__int64)(arResult));
-    v1007 = (__int64)((__int64)(apNameText));
-    v1008 = (__int64)((__int64)(apNameText));
     v1009 = (__int64)((__int64)&plocation + (__int64)8);
-    v1010 = (__int64)((__int64)(apOptionalStart));
     v1011 = (unsigned int)((unsigned char)(abWriteable));
-    BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(v1008));
+    BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(apNameText));
     v1025 = (unsigned int)((int)1);
     if ((unsigned char)(v1011) == (unsigned char)0) {
         v1026 = (__int64)((__int64)&plocation);
         reader = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
         v1040 = (__int64)((__int64)&plocation + (__int64)8);
-        v1041 = (__int64)(v1006);
+        v1041 = (__int64)(arResult);
         v1042 = (__int64)(*(__int64*)((char*)(reader)));
         stream = (unsigned char)BSResource_SDirectory2_Retrieve_ID_Stream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
         v1056 = (__int64)(*(__int64*)((char*)((__int64)&plocation)));
@@ -2003,7 +1995,7 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     }
     v1070 = (__int64)((__int64)BSResource_LocationTree_vftable);
     v1071 = (unsigned char)((unsigned char)0);
-    *(__int64*)((char*)((__int64)&plocation) + 56) = (__int64)(v1010);
+    *(__int64*)((char*)((__int64)&plocation) + 56) = (__int64)(apOptionalStart);
     *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1070);
     v1072 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths));
     *(__int64*)((char*)((__int64)&plocation)) = (__int64)((__int64)0);
@@ -2013,12 +2005,12 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1073);
     v1074 = (__int64)((__int64)&plocation + (__int64)8);
     *(__int64*)((char*)((__int64)&plocation) + 32) = (__int64)(v1074);
-    if (v1007 != (__int64)0) {
+    if ((__int64)((__int64)(apNameText)) != (__int64)0) {
         v1075 = (__int64)((__int64)&plocation + (__int64)24);
         v1076 = (__int64)((__int64)&plocation);
         v1077 = (__int64)((__int64)&plocation + (__int64)40);
-        v1078 = (__int64)(v1006);
-        v1079 = (__int64)(v1007);
+        v1078 = (__int64)(arResult);
+        v1079 = (__int64)(apNameText);
         v1084 = (int)((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))((__int64)(*(__int64*)BSResource_TGetOrCreateStream_data)))((__int64)(v1077), (__int64)(v1079), (__int64)(v1078), (__int64)(v1076), (unsigned char)((unsigned char)(v1011)), (__int64)(v1075));
         v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&plocation) + 48));
         v1025 = (unsigned int)(v1084);

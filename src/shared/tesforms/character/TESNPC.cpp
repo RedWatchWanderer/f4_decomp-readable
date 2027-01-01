@@ -2783,19 +2783,15 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPresetID, float afValue)
 {
     struct { __int64 q[5]; } lframe;
-    layout::TESNPC* v1004;
-    TESRace* v1005;
     unsigned int v1006;
     unsigned char v_lh0;
     __int64 morphPreset;
     TESRace* v1020;
-    unsigned int v1021;
     __int64 ownerMorphGroupForPreset;
     layout::BSTHashMap_unsigned_int_float* v1035;
     __int64 v1036;
     __int64 v1037;
     __int64 v1038;
-    __int64 v1039;
     __int64 v1053;
     unsigned int v1054;
     __int64 v1059;
@@ -2825,33 +2821,29 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     unsigned int v1141;
     __int64 v_lh3;
     afValue = (float)((float)(afValue));
-    v1004 = self;
-    v1005 = self->pFormRace;
     v1006 = (unsigned int)((unsigned int)(auiPresetID));
     v_lh0 = (unsigned char)((unsigned char)0);
-    if (v1005 != (__int64)0) {
-        morphPreset = (__int64)TESRace_GetMorphPreset((__int64)(v1005));
+    if (self->pFormRace != (__int64)0) {
+        morphPreset = (__int64)TESRace_GetMorphPreset((__int64)(self->pFormRace));
         if (morphPreset != (__int64)0) {
-            v1020 = v1004->pFormRace;
-            v1021 = (unsigned int)(v1006);
-            ownerMorphGroupForPreset = (__int64)TESRace_GetOwnerMorphGroupForPreset((__int64)(v1020), (int)((int)(v1021)));
-            v1035 = v1004->pMorphSliderValues;
+            v1020 = self->pFormRace;
+            ownerMorphGroupForPreset = (__int64)TESRace_GetOwnerMorphGroupForPreset((__int64)(v1020), (int)((int)(v1006)));
+            v1035 = self->pMorphSliderValues;
             *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(ownerMorphGroupForPreset);
             if (v1035 != (__int64)0) {
                 v1036 = (__int64)((__int64)&lframe + (__int64)8);
                 v1037 = (__int64)((__int64)&lframe + (__int64)16);
                 v1038 = (__int64)(reinterpret_cast<__int64>(v1035) + (__int64)8);
                 *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1036);
-                v1039 = (__int64)((__int64)&v_lh0);
-                *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1004);
-                *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1039);
+                *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(self);
+                *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(&v_lh0);
                 BSTScatterTableBase_ForEachImpl_lambda_515a81c7((__int64)(v1038), (__int64)(v1037));
             }
             v1053 = (unsigned int)(v_lh0);
             if ((unsigned char)(v1053) == (unsigned char)0) {
                 return (unsigned char)(v1053 & 0xff);
             }
-            if ((__int64)v1004->pMorphSliderValues == (__int64)0) {
+            if ((__int64)self->pMorphSliderValues == (__int64)0) {
                 v1054 = (unsigned int)((int)48);
                 v1059 = (__int64)operator_new((int)((int)(v1054)));
                 v1068 = (unsigned int)((unsigned int)0);
@@ -2864,9 +2856,9 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
                 } else {
                     v1059 = (__int64)(v1068);
                 }
-                v1004->pMorphSliderValues = reinterpret_cast<layout::BSTHashMap_unsigned_int_float*>((__int64)(v1059));
+                self->pMorphSliderValues = reinterpret_cast<layout::BSTHashMap_unsigned_int_float*>((__int64)(v1059));
             }
-            v1070 = v1004->pMorphSliderValues;
+            v1070 = self->pMorphSliderValues;
             v1071 = (__int64)((__int64)&lframe);
             v1072 = (unsigned int)((unsigned int)0);
             v1073 = (unsigned int)(v1006);

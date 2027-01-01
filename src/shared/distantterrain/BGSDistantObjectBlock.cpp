@@ -720,14 +720,12 @@ uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(auiMesh);
-    const uint16_t value3 = *reinterpret_cast<const uint16_t*>(value1 + 0x134);
-    if (!(value2 >= static_cast<uint32_t>(value3))) {
+    if (!(value2 >= static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(value1 + 0x134)))) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(value2) * 8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->Invoke(auiMesh, value1);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(callResult1 + 0x128));
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9);
         return reinterpret_cast<DispatchInterface_38*>(value9)->Invoke();
     }

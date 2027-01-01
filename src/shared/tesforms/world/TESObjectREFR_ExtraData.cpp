@@ -5702,8 +5702,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                             }
                             else
                             {
-                                void* result8 = value7->Get3D();
-                                AttachRef3DToParent3D(this, pattachnode, value7, result8);
+                                AttachRef3DToParent3D(this, pattachnode, value7, value7->Get3D());
                                 if (value7->pLoadedData != 0)
                                 {
                                     value7->pLoadedData->iFlags |= 0x2000;

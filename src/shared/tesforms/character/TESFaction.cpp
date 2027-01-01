@@ -2734,8 +2734,7 @@ bool TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit(uint64
         if (!(apOwner == 0)) {
             const uint64_t callResult351 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(auiID) | 0xffffffffu));
             TESForm_AddCompileIndex(auiID, callResult351);
-            const uint32_t value511 = *reinterpret_cast<const uint32_t*>(auiID);
-            const uint64_t callResult531 = TESForm_GetFormByNumericID(value511);
+            const uint64_t callResult531 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
             const uint64_t callResult851 = RTDynamicCast(callResult531, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSOutfit_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(apData) = callResult851;
             bresult = callResult851 != 0;

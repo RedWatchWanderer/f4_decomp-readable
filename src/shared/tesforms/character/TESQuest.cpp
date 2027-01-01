@@ -10811,10 +10811,9 @@ unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, BGSBaseAlias* apAlias
 	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSBaseAlias_LinkToAlias(apAlias, v0);
+	BGSBaseAlias_LinkToAlias(apAlias, r0);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);

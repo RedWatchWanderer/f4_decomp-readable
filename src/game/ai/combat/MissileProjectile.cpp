@@ -609,8 +609,7 @@ unsigned char MissileProjectile_GetKillOnCollision(const MissileProjectile* apTh
 {
 	if (apThis->eImpactResult == IR_DESTROY)
 	{
-	unsigned __int64 v0 = apThis->uiFlags >> 0x26;
-	if (!((unsigned char)(v0) & 1) || apThis->ImpactsA_iSize >= 3)
+	if (!((unsigned char)(apThis->uiFlags >> 0x26) & 1) || apThis->ImpactsA_iSize >= 3)
 	{
 	return 1;
 	}

@@ -4219,11 +4219,9 @@ uint32_t PowerArmor_lambda_e17eb040_operator_call(lambda_e17eb040* self, uint64_
     reinterpret_cast<NiAVObject*>(apNodeToRemove)->SetAppCulled(true);
     spnodeToRemove = apNodeToRemove;
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apNodeToRemove)->value);
-    const uint64_t value391 = reinterpret_cast<uint64_t>(self->apNode);
-    const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value391);
+    const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self->apNode);
     BGSMod_DetachParentsAddedByNode(reinterpret_cast<uintptr_t>(&spnodeToRemove), value471);
-    const uint64_t value551 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueNodeDetach(value551, apNodeToRemove);
+    TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apNodeToRemove);
     const uint64_t value701 = spnodeToRemove;
     if (!(value701 == 0)) {
         const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));

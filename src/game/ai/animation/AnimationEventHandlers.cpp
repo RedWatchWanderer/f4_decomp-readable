@@ -3731,8 +3731,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightHoveringHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 3);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 3);
     return 1;
 }
 }   // namespace ns_FlightHoveringHandler_executeHandler
