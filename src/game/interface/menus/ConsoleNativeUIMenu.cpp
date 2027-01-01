@@ -23,7 +23,7 @@ extern void* ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* ConsoleNativeUIMenu_vftable_BSInputEventUser[];
 void GameMenuBase_ctor();
 
-ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis)
+ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis, const UIMessage&)
 {
 	GameMenuBase_ctor();
 	apThis->uiMenuFlags = apThis->uiMenuFlags | 1;

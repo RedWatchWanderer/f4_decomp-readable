@@ -814,7 +814,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_BGSScene_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+Function* BSScript_NativeFunction0_BGSScene_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_BGSScene_bool_vftable;
@@ -875,7 +876,8 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
+ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BGSScene_void_bool_vftable;
@@ -924,7 +926,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BGSScene_bool_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_BGSScene_bool_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 1);
 	apThis->pCallback = apStub;

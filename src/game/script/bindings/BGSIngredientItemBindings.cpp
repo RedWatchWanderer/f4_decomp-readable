@@ -347,7 +347,8 @@ struct NativeFunction0UInt {
     NativeStubFn pStub;              // 0x50
 };
 
-NativeFunction0UInt* BSScript_NativeFunction0_IngredientItem_unsigned_int_ctor(NativeFunction0UInt* self, const char* asName, const char* asObjName, NativeStubFn apStub)
+NativeFunction0UInt* BSScript_NativeFunction0_IngredientItem_unsigned_int_ctor(NativeFunction0UInt* self, const char* asName, const char* asObjName, NativeStubFn apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(self, asName, asObjName, false, 0);
     self->pStub = apStub;
@@ -398,7 +399,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_IngredientItem_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_IngredientItem_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -447,7 +449,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_IngredientItem_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+Function* BSScript_NativeFunction0_IngredientItem_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_IngredientItem_bool_vftable;

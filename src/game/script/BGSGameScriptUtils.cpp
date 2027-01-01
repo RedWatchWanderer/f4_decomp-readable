@@ -6132,7 +6132,8 @@ struct Result
     uint32_t valid;
 };
 
-Result* GameScript_StoryEventArguments_ctor_FormStoryEventArgConverter(Result* out, BGSStoryEvent* aEvent, void* arVM, const int8_t* asArg1Name)
+Result* GameScript_StoryEventArguments_ctor_FormStoryEventArgConverter(Result* out, BGSStoryEvent* aEvent, void* arVM, const int8_t* asArg1Name,
+    const char* asArg2Name, const char* asArg3Name, const char* asArg4Name, const char* asArg5Name, const char* asArg6Name)
 {
     uint32_t index = aEvent->uiIndex;
     int key = (asArg1Name[1] << 8) + asArg1Name[0];

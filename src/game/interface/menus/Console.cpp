@@ -53,6 +53,9 @@
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/ButtonEvent.h"
 
+template <class T0, class T1> class BSPointerHandle;
+template <int V0, int V1> class BSUntypedPointerHandle;
+
 // @f4 0x14125a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Console_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -2630,7 +2633,8 @@ static inline int CompareHandle(const BSPointerHandle_TESObjectREFR& a, const BS
 }
 
 // src: PC_PDB_2019 0x141260d60
-unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor(const RefArray& arArray, const BSPointerHandle_TESObjectREFR& arValue)
+unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor(const RefArray& arArray, const BSPointerHandle_TESObjectREFR& arValue,
+    const ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int high = (int)arArray.size;
     unsigned int foundIndex = 0xFFFFFFFFu;

@@ -72,6 +72,9 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/HackingGame_WordMapping.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace HackingGame { class WordBucket; }
+
 // @f4 0x140bc6cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -3622,7 +3625,8 @@ struct BSTArray_HackingGame_WordBucket
     uint32_t iSize;
 };
 
-int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
+int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<HackingGame::WordBucket,unsigned int>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;

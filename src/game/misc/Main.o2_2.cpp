@@ -70,6 +70,11 @@
 #include "types/BSMsgDialogSystemUtility.h"
 #include "layout/BSEventFlag.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct BGSFootstepEvent;
+namespace MainStatus { struct StageEvent; }
+template <class T, class Ops> class BSTPoint2;
+
 // @f4 0x140d35930  game/misc/Main.cpp:3162
 namespace ns_WinMain {
 extern void* hInst;
@@ -4212,7 +4217,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSFootstepEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSFootstepEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BGSFootstepEvent>*,BSTEventSink<BGSFootstepEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -4250,7 +4256,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MainStatus_StageEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_MainStatus_StageEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MainStatus::StageEvent>*,BSTEventSink<MainStatus::StageEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -4295,7 +4302,8 @@ struct BSTArray {
     uint32_t iSize;
 };
 
-int Find_BSTPoint2_int_BSTPointDefaultOps_ArrayEqualFunctor(const BSTArray* arArray, const BSTPoint2_int_BSTPointDefaultOps_int* arValue, uint32_t aiStartIndex)
+int Find_BSTPoint2_int_BSTPointDefaultOps_ArrayEqualFunctor(const BSTArray* arArray, const BSTPoint2_int_BSTPointDefaultOps_int* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTPoint2<int,BSTPointDefaultOps<int> >,BSTPoint2<int,BSTPointDefaultOps<int> > >& arFunctor)
 {
     int result = -1;
     for (uint32_t i = aiStartIndex; i < arArray->iSize && result == -1; ++i) {
@@ -4654,7 +4662,8 @@ struct BSTArray_BSTEventSink_BGSFootstepEvent__ptr {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BGSFootstepEvent(BSTArray_BSTEventSink_BGSFootstepEvent__ptr* arArray, void* const* arValue)
+bool IsInArray_BGSFootstepEvent(BSTArray_BSTEventSink_BGSFootstepEvent__ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTEventSink<BGSFootstepEvent>*,BSTEventSink<BGSFootstepEvent>*>& arFunctor)
 {
     int found = -1;
 
@@ -4758,7 +4767,8 @@ struct BSTArray
     uint32_t iSize;
 };
 
-bool IsInArray_BSTPoint2_int_BSTPointDefaultOps_ArrayEqualFunctor(BSTArray* arArray, BSTPoint2_int_BSTPointDefaultOps_int* arValue)
+bool IsInArray_BSTPoint2_int_BSTPointDefaultOps_ArrayEqualFunctor(BSTArray* arArray, BSTPoint2_int_BSTPointDefaultOps_int* arValue,
+    const ArrayEqualFunctor<BSTPoint2<int,BSTPointDefaultOps<int> >,BSTPoint2<int,BSTPointDefaultOps<int> > >& arFunctor)
 {
     uint32_t count = arArray->iSize;
     int found = -1;

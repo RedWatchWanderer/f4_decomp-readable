@@ -30,6 +30,10 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class HUDRolloverStateEvent;
+class MultiActivateUseRolloverEvent;
+
 // @f4 0x140ab19d0  game/interface/hud/HUDRollover.cpp:101
 namespace ns_HUDRollover_ShowRollover {
 struct ShowRolloverParameters;
@@ -547,7 +551,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> >*,BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -585,7 +590,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >*,BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -623,7 +629,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDRolloverStateEvent>*,BSTEventSink<HUDRolloverStateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -661,7 +668,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MultiActivateUseRolloverEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_MultiActivateUseRolloverEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MultiActivateUseRolloverEvent>*,BSTEventSink<MultiActivateUseRolloverEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -821,11 +829,13 @@ struct ObjectPointerArray : BSTArrayHeapAllocator, BSTArrayBase
 
     ListedObject** items() const { return (ListedObject**)data; }
 
-    bool IsInArray_HUDRolloverStateEvent(ListedObject* const& object) const;
+    bool IsInArray_HUDRolloverStateEvent(ListedObject* const& object,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> >*,BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> >*>& arFunctor) const;
 };
 
 // Returns whether object is in the array.
-bool ObjectPointerArray::IsInArray_HUDRolloverStateEvent(ListedObject* const& arValue) const
+bool ObjectPointerArray::IsInArray_HUDRolloverStateEvent(ListedObject* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> >*,BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> >*>& arFunctor) const
 {
     uint32_t index = NOT_FOUND;
     for (uint32_t i = 0; i < size && index == NOT_FOUND; ++i)

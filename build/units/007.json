@@ -298,7 +298,7 @@
 },
 {
 "address":"0x1414226f0",
-"symbol":"?BSScript_NativeFunction0_TESObjectREFR_int_ctor@ns_BSScript_NativeFunction0_TESObjectREFR_int_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAX@Z",
+"symbol":"?BSScript_NativeFunction0_TESObjectREFR_int_ctor@ns_BSScript_NativeFunction0_TESObjectREFR_int_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":117
 },
 {
@@ -353,7 +353,7 @@
 },
 {
 "address":"0x141423df0",
-"symbol":"?BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int_ctor@ns_BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAX@Z",
+"symbol":"?BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int_ctor@ns_BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":150
 },
 {

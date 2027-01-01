@@ -41,6 +41,19 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTOptional_SaveLoadMessageStringData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct ColorUpdateEvent;
+struct DoBeforeNewOrLoadCompletedEvent;
+struct QueueSurvivalBumpDownMessage;
+struct RevertPlayerCharacterEvent;
+class ConditionBoyEvent;
+class PlayerActivatePickRefEvent;
+class PlayerAutoAimActorEvent;
+class SaveLoadMessageStringEvent;
+class VATSCommandTargetEvent;
+class VATSForcedEnemyHealthPercentEvent;
+class SaveLoadMessageTypeEvent;
+
 // @f4 0x140a50c90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDataModel_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1146,7 +1159,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ColorUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ColorUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ColorUpdateEvent>*,BSTEventSink<ColorUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1185,7 +1199,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*,BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1224,7 +1239,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<QueueSurvivalBumpDownMessage>*,BSTEventSink<QueueSurvivalBumpDownMessage>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1263,7 +1279,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RevertPlayerCharacterEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_RevertPlayerCharacterEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RevertPlayerCharacterEvent>*,BSTEventSink<RevertPlayerCharacterEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1302,7 +1319,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent> >*,BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1341,7 +1359,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState> >*,BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1380,7 +1399,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1419,7 +1439,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1458,7 +1479,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent> >*,BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1497,7 +1519,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent> >*,BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1537,7 +1560,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >*,BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1577,7 +1601,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ConditionBoyEvent>*,BSTEventSink<ConditionBoyEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1620,7 +1645,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_FaderMenuDisplayState_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FaderMenuDisplayState>*,BSTEventSink<FaderMenuDisplayState>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1660,7 +1686,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PlayerActivatePickRefEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerActivatePickRefEvent>*,BSTEventSink<PlayerActivatePickRefEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1700,7 +1727,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PlayerAutoAimActorEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerAutoAimActorEvent>*,BSTEventSink<PlayerAutoAimActorEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1740,7 +1768,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_SaveLoadMessageStringEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<SaveLoadMessageStringEvent>*,BSTEventSink<SaveLoadMessageStringEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1780,7 +1809,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SaveLoadMessageTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_SaveLoadMessageTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<SaveLoadMessageTypeEvent>*,BSTEventSink<SaveLoadMessageTypeEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1820,7 +1850,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_VATSCommandTargetEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<VATSCommandTargetEvent>*,BSTEventSink<VATSCommandTargetEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1860,7 +1891,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<VATSForcedEnemyHealthPercentEvent>*,BSTEventSink<VATSForcedEnemyHealthPercentEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2681,7 +2713,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_ColorUpdateEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_ColorUpdateEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<ColorUpdateEvent>*,BSTEventSink<ColorUpdateEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2721,7 +2754,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_DoBeforeNewOrLoadCompletedEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*,BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2761,7 +2795,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_QueueSurvivalBumpDownMessage_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<QueueSurvivalBumpDownMessage>*,BSTEventSink<QueueSurvivalBumpDownMessage>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2801,7 +2836,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_RevertPlayerCharacterEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_RevertPlayerCharacterEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<RevertPlayerCharacterEvent>*,BSTEventSink<RevertPlayerCharacterEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2841,7 +2877,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent> >*,BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2881,7 +2918,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState> >*,BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2921,7 +2959,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2961,7 +3000,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3001,7 +3041,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent> >*,BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3041,7 +3082,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent> >*,BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3081,7 +3123,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >*,BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3121,7 +3164,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_ConditionBoyEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<ConditionBoyEvent>*,BSTEventSink<ConditionBoyEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3161,7 +3205,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_FaderMenuDisplayState_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<FaderMenuDisplayState>*,BSTEventSink<FaderMenuDisplayState>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3201,7 +3246,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_PlayerActivatePickRefEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<PlayerActivatePickRefEvent>*,BSTEventSink<PlayerActivatePickRefEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3241,7 +3287,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_PlayerAutoAimActorEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<PlayerAutoAimActorEvent>*,BSTEventSink<PlayerAutoAimActorEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3281,7 +3328,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_SaveLoadMessageStringEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<SaveLoadMessageStringEvent>*,BSTEventSink<SaveLoadMessageStringEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3321,7 +3369,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_SaveLoadMessageTypeEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_SaveLoadMessageTypeEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<SaveLoadMessageTypeEvent>*,BSTEventSink<SaveLoadMessageTypeEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3361,7 +3410,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_VATSCommandTargetEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<VATSCommandTargetEvent>*,BSTEventSink<VATSCommandTargetEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3401,7 +3451,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_VATSForcedEnemyHealthPercentEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<VATSForcedEnemyHealthPercentEvent>*,BSTEventSink<VATSForcedEnemyHealthPercentEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

@@ -28,6 +28,8 @@
 #include "TESForm.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x141421910  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
 class BGSLocationRefType;
@@ -785,7 +787,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESObjectREFR_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_TESObjectREFR_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -1499,7 +1502,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 1);
 	apThis->pCallback = apStub;

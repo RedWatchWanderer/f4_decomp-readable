@@ -68,6 +68,9 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_ErrorLogger.h"
 #include "layout/std_unique_ptr_BSTObjectArena_StringTableScrapPage.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace GameScript { struct StatsEvent; }
+
 // @f4 0x141370c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -6278,7 +6281,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_GameScript_StatsEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_GameScript_StatsEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<GameScript::StatsEvent>*,BSTEventSink<GameScript::StatsEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

@@ -34,6 +34,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class BGSFootstepSet;
+
 // @f4 0x140d19080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1119,7 +1122,8 @@ uint32_t AddUnique_BGSFootstepSet_BSScrapArrayAllocator(FunctorArray* arArray, S
 
 // @f4 0x140d1c1b0  bscore/bstarrayalg.h:197
 // src: reasoned name; searches indirect pointer storage from a supplied index.
-unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned int start)
+unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned int start,
+    const ArrayEqualFunctor<BGSFootstepSet*,BGSFootstepSet*>& arFunctor)
 {
     char* state = static_cast<char*>(array);
     unsigned int result = 0xffffffffu;

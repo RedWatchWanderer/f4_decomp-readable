@@ -31,6 +31,10 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class Event> class BSTValueRequestEvent;
+class HUDModeType;
+
 // @f4 0x140a1b6c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCompass_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -855,7 +859,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTValueRequestEvent_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent> >*,BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -895,7 +900,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ShowingLongSubtitleEvent>*,BSTEventSink<ShowingLongSubtitleEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -934,11 +940,11 @@ struct HandleArray
     uint8_t unk08[8];
     uint32_t count;
 
-    int32_t Find_HUDModeType(const uint64_t* value, uint32_t start);
+    int32_t Find_HUDModeType(const uint64_t* value, uint32_t start, const ArrayEqualFunctor<HUDModeType,HUDModeType>& arFunctor);
 };
 
 // Returns the first index at or after start holding the value, or -1.
-int32_t HandleArray::Find_HUDModeType(const uint64_t* value, uint32_t start)
+int32_t HandleArray::Find_HUDModeType(const uint64_t* value, uint32_t start, const ArrayEqualFunctor<HUDModeType,HUDModeType>& arFunctor)
 {
     int32_t result = -1;
     for (uint32_t index = start; index < count && result == -1; ++index)
@@ -1093,7 +1099,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTValueRequestEvent_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent> >*,BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -1131,7 +1138,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_ShowingLongSubtitleEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<ShowingLongSubtitleEvent>*,BSTEventSink<ShowingLongSubtitleEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {

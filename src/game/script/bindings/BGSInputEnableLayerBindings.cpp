@@ -1356,11 +1356,13 @@ struct NativeInputLayerFunction
     const char* sDocString;
     InputLayerCallback callbackFunction;
 
-    NativeInputLayerFunction* BSScript_NativeFunction0_BSInputEnableLayer_void_ctor(const char* name, const char* scriptClass, InputLayerCallback callback);
+    NativeInputLayerFunction* BSScript_NativeFunction0_BSInputEnableLayer_void_ctor(const char* name, const char* scriptClass, InputLayerCallback callback,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM);
 };
 
 NativeInputLayerFunction* NativeInputLayerFunction::BSScript_NativeFunction0_BSInputEnableLayer_void_ctor(const char* asName, const char* asObjName,
-                                                          InputLayerCallback apStub)
+                                                          InputLayerCallback apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
     callbackFunction = apStub;
@@ -1410,7 +1412,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_BSInputEnableLayer_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+Function* BSScript_NativeFunction0_BSInputEnableLayer_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_BSInputEnableLayer_bool_vftable;
@@ -1667,7 +1670,8 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_BSInputEnableLayer_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
+ScopeObject* BSScript_NativeFunction1_BSInputEnableLayer_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BSInputEnableLayer_void_bool_vftable;

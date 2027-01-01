@@ -49,6 +49,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSScript_Variable.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1413bfb20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -5183,11 +5185,13 @@ struct PtrArray {
     uint32_t capacity; // +0x10
     uint32_t pad14;
     uint32_t size;     // +0x18
-    int Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Actor(void* const& item, uint32_t start) const;
+    int Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Actor(void* const& item, uint32_t start,
+    const ArrayEqualFunctor<Actor*,Actor*>& arFunctor) const;
 };
 
 // Returns the index of the first item equal to item at or after start, or -1.
-int PtrArray::Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Actor(void* const& item, uint32_t start) const
+int PtrArray::Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Actor(void* const& item, uint32_t start,
+    const ArrayEqualFunctor<Actor*,Actor*>& arFunctor) const
 {
     int result = -1;
     for (uint32_t i = start; i < size && result == -1; ++i) {
@@ -5920,7 +5924,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
 	apThis->pCallback = apStub;
@@ -5971,7 +5976,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_float_BSFixedString(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_ctor_float_BSFixedString(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
 	apThis->pCallback = apStub;
@@ -6022,7 +6028,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BSFixedString_BGSGameBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BSFixedString_BGSGameBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
 	apThis->pCallback = apStub;
@@ -6073,7 +6080,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
 	apThis->pCallback = apStub;

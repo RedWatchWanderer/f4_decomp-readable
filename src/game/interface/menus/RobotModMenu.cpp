@@ -72,6 +72,8 @@
 #include "layout/BSTTuple_TESBoundObject.h"
 #include "layout/BuildABot_ModTreeNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140ba9f90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -3621,7 +3623,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ActorCPMEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ActorCPMEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ActorCPMEvent>*,BSTEventSink<ActorCPMEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

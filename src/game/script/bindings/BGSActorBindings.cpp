@@ -10295,7 +10295,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_Actor_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_Actor_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -10344,7 +10345,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_Actor_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_Actor_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -10393,7 +10395,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_Actor_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_Actor_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -10539,7 +10542,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_Actor_int_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_Actor_int_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 1);
 	apThis->pCallback = apStub;
@@ -16981,7 +16985,7 @@ namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_CreateVarFromValue 
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
-void* BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_CreateVarFromValue(void* apArg1, void* akValue)
+void* BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_CreateVarFromValue(void* apArg1, void* akValue, BSScript::IVirtualMachine&)
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
@@ -17860,7 +17864,7 @@ extern char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSScript_TypeTraits_BSFixedString_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint)
+char* BSScript_TypeTraits_BSFixedString_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
     if (auiIndex < value1) {
@@ -17900,7 +17904,7 @@ const ScriptValue* BSScript_Stack_GetStackFrameVariable(ScriptArguments* argumen
                                  uint32_t index, uint32_t pageHint);
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptValue* value);
 
-int32_t BSScript_TypeTraits_int_GetFromStackFrame(const StackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint)
+int32_t BSScript_TypeTraits_int_GetFromStackFrame(const StackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
     if (auiIndex < akFrame->uiSize)
     {

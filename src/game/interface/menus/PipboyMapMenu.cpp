@@ -33,6 +33,11 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace LocalMapCameraUpdate { struct Event; }
+namespace LocalMapPostRendered { struct Event; }
+namespace LocalMapRendered { struct Event; }
+
 // @f4 0x140b85990  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMapMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -2410,7 +2415,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_LocalMapCameraUpdate_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_LocalMapCameraUpdate_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<LocalMapCameraUpdate::Event>*,BSTEventSink<LocalMapCameraUpdate::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2448,7 +2454,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_LocalMapPostRendered_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_LocalMapPostRendered_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<LocalMapPostRendered::Event>*,BSTEventSink<LocalMapPostRendered::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2486,7 +2493,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_LocalMapRendered_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_LocalMapRendered_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<LocalMapRendered::Event>*,BSTEventSink<LocalMapRendered::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3321,7 +3329,8 @@ struct BSTArray_BSTEventSink_LocalMapRendered_Event__ptr {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_LocalMapRendered(BSTArray_BSTEventSink_LocalMapRendered_Event__ptr* arArray, void* const* arValue)
+bool IsInArray_LocalMapRendered(BSTArray_BSTEventSink_LocalMapRendered_Event__ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTEventSink<LocalMapRendered::Event>*,BSTEventSink<LocalMapRendered::Event>*>& arFunctor)
 {
     int found = -1;
 

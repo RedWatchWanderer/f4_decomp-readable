@@ -60,6 +60,9 @@
 #include "layout/NiPointer_QueuedFile.h"
 #include "layout/QueuedFile.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace DeferredDeleter { class QueueStatusEvent; }
+
 // @f4 0x140d24120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1482,11 +1485,13 @@ void IDDQueueCollection_DeleteAllFromQueue(char* self, char* aQueue)
 // @f4 0x140d25880  bscore/bstarrayalg.h:197
 namespace ns_Find_DeferredDeleter_QueueStatusEvent_ArrayEqualFunctor {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Find_DeferredDeleter_QueueStatusEvent_ArrayEqualFunctor(void* const& item, uint32_t start) const;
+    uint32_t Find_DeferredDeleter_QueueStatusEvent_ArrayEqualFunctor(void* const& item, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<DeferredDeleter::QueueStatusEvent>*,BSTEventSink<DeferredDeleter::QueueStatusEvent>*>& arFunctor) const;
 };
 
 // Returns the index of the first slot at or after start that holds item, or -1.
-uint32_t PointerArray::Find_DeferredDeleter_QueueStatusEvent_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex) const
+uint32_t PointerArray::Find_DeferredDeleter_QueueStatusEvent_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<DeferredDeleter::QueueStatusEvent>*,BSTEventSink<DeferredDeleter::QueueStatusEvent>*>& arFunctor) const
 {
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = aiStartIndex; i < size && index == 0xFFFFFFFF; ++i) {

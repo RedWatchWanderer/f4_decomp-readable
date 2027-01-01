@@ -11,6 +11,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+class BGSLoadGameBuffer;
+
 // @f4 0x1412b5260  game/interface/menus/TutorialMenu.cpp:35
 namespace ns_TutorialMenu_ctor {
 struct UI;
@@ -162,7 +164,7 @@ extern "C" {
     extern uint32_t TutorialMenu_TutorialsShownA_iSize;
 }
 
-void TutorialMenu_Revert()
+void TutorialMenu_Revert(BGSLoadGameBuffer*)
 {
     if (TutorialMenu_TutorialsShownA.data != nullptr)
     {
