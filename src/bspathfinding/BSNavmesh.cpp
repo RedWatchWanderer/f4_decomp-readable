@@ -173,12 +173,10 @@ struct MemoryScope {
   MemoryScope(unsigned n) : previous(etMemContextS) { etMemContextS = n; }
   void restore() { etMemContextS = previous; }
 };
-extern unsigned MemoryManager_Instance_uiinitFence;
 struct NavMemoryManager {
   void MemoryManager_UpdateInitState(unsigned *);
   void *MemoryManager_Allocate(size_t, unsigned, bool);
 };
-extern NavMemoryManager MemoryManager_Instance_cbuffer;
 // src: RTTI and public BSNavmesh layout
 struct BSIntrusiveRefCounted {
   unsigned refCount;
@@ -211,9 +209,7 @@ BSNavmesh::BSNavmesh()
       Precuts(&BSTScatterTableKernel_deadbeef_BSTArray_ushort), ActivePrecutsA(&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy),
       PortalSwapsA(&BSTScatterTableKernel_deadbeef), pNavmeshInfo(0) {
   MemoryScope context(72);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  void *storage = MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NavTable), 0, false);
+  void *storage = MemoryManager::Instance().Allocate(sizeof(NavTable), 0, false);
   pTriangleToObstacleMap = storage ? new (storage) NavTable(&BSTScatterTableKernel_deadbeef_ushort_BSNavmeshObstacleData) : 0;
   context.restore();
 }

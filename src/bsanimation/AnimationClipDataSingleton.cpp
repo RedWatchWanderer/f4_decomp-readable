@@ -6244,9 +6244,6 @@ struct HeapPool
 	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
 };
 
-extern HeapPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct AnimBoundDataTemp
 {
 	void AnimBoundDataTemp_dtor();
@@ -6259,9 +6256,7 @@ AnimBoundDataTemp* AnimBoundDataTemp::AnimBoundDataTemp_scalar_deleting_dtor(uin
 {
 	AnimBoundDataTemp_dtor();
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, 0);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

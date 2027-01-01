@@ -12,11 +12,11 @@ namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
 struct Base_NiPSysEmitterCtlr_ctor{void** vtable;char rest[0x78];Base_NiPSysEmitterCtlr_ctor();};
-struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pMasterParticleSystem;unsigned short usMaxFullEmitters;BSPSysMultiTargetEmitterCtlr(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pMasterParticleSystem=0;usMaxFullEmitters=0;}static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}void NiPSysEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr*,void*);BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
+struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pMasterParticleSystem;unsigned short usMaxFullEmitters;BSPSysMultiTargetEmitterCtlr(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pMasterParticleSystem=0;usMaxFullEmitters=0;}static void* operator new(size_t size){return MemoryManager::Instance().Allocate(size,0,false);}void NiPSysEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr*,void*);BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning){Context context(0x3b);BSPSysMultiTargetEmitterCtlr* pkObject=new BSPSysMultiTargetEmitterCtlr;NiPSysEmitterCtlr_CopyMembers(pkObject,kCloning);pkObject->usMaxFullEmitters=usMaxFullEmitters;return pkObject;}
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone
 

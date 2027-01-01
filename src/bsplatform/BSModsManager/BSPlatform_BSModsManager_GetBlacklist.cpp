@@ -4,13 +4,6 @@
 #include "MemoryManager.h"
 #define _VARIADIC_MAX 10
 
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-extern void MemoryManager_UpdateInitState(char* mgr, unsigned int* state);
-extern void MemoryManager_Deallocate(char* mgr, void* ptr, bool aligned);
-
 __forceinline void* __cdecl operator new(size_t sz) {
     return MemoryManager::Instance().Allocate(sz, 0, false);
 }
@@ -30,10 +23,7 @@ public:
     __forceinline ~BSStringT() {
         T* s = pData;
         if (s) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, s, false);
+            MemoryManager::Instance().Deallocate(s, false);
             pData = nullptr;
         }
     }
