@@ -6469,7 +6469,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+// src: PDB 1.10.155 (name). An object seen only as the parts its destructor destroys.
 struct IdleResultMovementData {
     char unk000[0xd0];
     char DynamicAnimationFilename[8];  // D0

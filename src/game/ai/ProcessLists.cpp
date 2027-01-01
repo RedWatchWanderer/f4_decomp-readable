@@ -4109,7 +4109,7 @@ struct PointerArray
 };
 
 // The owner of the pointer array and the spin lock that guards it.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists
 {
     char pad00[0x138];   // +0x000
@@ -10539,7 +10539,7 @@ BSContainer::ForEachResult BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocat
 // @f4 0x140f167a0  game/ai/ProcessLists.h:504
 namespace ns_ProcessLists_ForEachGlobalEffect_lambda_3d53259c {
 // The guarded body of the owner, immediately before its spin lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists {
     unsigned char unknown000[0xf8];
     unsigned char GlobalTempEffectA[0x18];  // 0xf8

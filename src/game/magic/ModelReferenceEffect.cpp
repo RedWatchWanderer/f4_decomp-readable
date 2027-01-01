@@ -2209,7 +2209,7 @@ Handle ReferenceEffect::ReferenceEffect_QTarget()
 
 // @f4 0x140c76d50  shared/tesforms/objects/BGSArtObject.h:105
 namespace ns_BGSArtObjectCloneTask_SetFlag {
-// An object with 32-bit flags at +0xc8.  src: reasoned name
+// An object with 32-bit flags at +0xc8.  src: PDB 1.10.155 (name)
 struct BGSArtObjectCloneTask {
     char unknown000[0xc8];
     uint32_t uiFlags;
@@ -2229,7 +2229,7 @@ void BGSArtObjectCloneTask::BGSArtObjectCloneTask_SetFlag(uint32_t aeFlag, bool 
 
 // @f4 0x140c76d70  game/magic/ModelReferenceEffect.h:98
 namespace ns_ModelReferenceEffect_SetFlag {
-// An object with 32-bit flags at +0xd0.  src: reasoned name
+// An object with 32-bit flags at +0xd0.  src: PDB 1.10.155 (name)
 struct ModelReferenceEffect {
     char unknown000[0xd0];
     uint32_t uiFlags;

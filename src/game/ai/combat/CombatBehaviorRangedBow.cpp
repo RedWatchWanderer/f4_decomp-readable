@@ -1801,7 +1801,7 @@ void* CombatBehaviorContextBow_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14118a3d0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextBow_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];

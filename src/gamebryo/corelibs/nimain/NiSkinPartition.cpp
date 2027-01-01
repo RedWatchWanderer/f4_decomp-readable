@@ -643,7 +643,7 @@ struct ArrayBlock {
     Partition items[1]; // 0x08
 };
 
-// Owner of the counted array, kept as a pointer and a cached count.  src: reasoned name (layout from the stores)
+// Owner of the counted array, kept as a pointer and a cached count.  src: PDB 1.10.155 (name) (layout from the stores)
 struct NiSkinPartition {
     uint64_t pad00[2]; // 0x00
     int32_t m_uiPartitions;     // 0x10

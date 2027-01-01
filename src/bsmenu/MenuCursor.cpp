@@ -182,7 +182,7 @@ void MenuCursor::RefreshCursorPos()
 
 // @f4 0x142113cb0  bsmenu/MenuCursor.cpp:143
 namespace ns_MenuCursor_ForceCursorPos {
-// An object with a byte flag at +0x54.  src: reasoned name
+// An object with a byte flag at +0x54.  src: PDB 1.10.155 (name)
 struct MenuCursor {
     char unknown000[0x54];
     uint8_t bForceOSCursorPos;

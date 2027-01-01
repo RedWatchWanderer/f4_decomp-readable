@@ -107,7 +107,7 @@ void* TESWorldSpace_GetSkyCell(Part* part)
 int TESWorldSpace_GetSkyCell(Part* part);
 #endif
 
-// An object with an optional part at +0xd8.  src: reasoned name
+// An object with an optional part at +0xd8.  src: PDB 1.10.155 (name)
 struct TES {
     char unknown000[0xd8];
     Part* pWorldSpace;
@@ -1279,7 +1279,7 @@ char TES::HasCellToFree()
 
 // @f4 0x1400f6f50  shared/fileio/TES.cpp:3582
 namespace ns_TES_DetachAllCells {
-// A reference-counted object with a vtable.  src: reasoned name
+// A reference-counted object with a vtable.  src: PDB 1.10.155 (name)
 struct GridCellArray {
     virtual void Slot0();
     virtual void DetachAll();
@@ -11299,7 +11299,7 @@ NiCamera* NiCamera::GetWorldLocation() { return (NiCamera*)(this + 0xa0); }
 // @f4 0x14010a080  shared/tesforms/world/TESLand.h:535
 namespace ns_TESObjectLAND_HasVertices {
 // TESObjectLAND_HasVertices: whether the pointer at +0x40 is set.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESObjectLAND {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08

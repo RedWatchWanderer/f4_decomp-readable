@@ -5620,7 +5620,7 @@ void BSLightingShaderProperty::SetDiffuseTexture(NiTexture* apTexture)
 
 // @f4 0x1401989b0  bsshader/shaders/BSLightingShaderProperty.h:576
 namespace ns_BSLightingShaderProperty_SetEmitColor {
-// An object with a position pointer at +0xb8.  src: reasoned name
+// An object with a position pointer at +0xb8.  src: PDB 1.10.155 (name)
 struct BSLightingShaderProperty {
     char unknown000[0xb8];
     NiPoint3* pEmitColor;

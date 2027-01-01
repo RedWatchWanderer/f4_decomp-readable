@@ -1284,7 +1284,7 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Main* self)
 
 // @f4 0x140d3b5c0  game/misc/Main.cpp:11057
 namespace ns_Main_RequestQuitGame {
-// An object with a byte flag at +0x24.  src: reasoned name
+// An object with a byte flag at +0x24.  src: PDB 1.10.155 (name)
 struct Main {
     char unknown000[0x24];
     uint8_t bQuitGame;
@@ -8763,7 +8763,7 @@ struct Second {
     char unknown000[1];
 };
 
-// An object with members at +0x18 and +0x20.  src: reasoned name
+// An object with members at +0x18 and +0x20.  src: PDB 1.10.155 (name)
 struct BSAudioInit {
     char unknown000[0x18];
     BSFixedString SystemName;

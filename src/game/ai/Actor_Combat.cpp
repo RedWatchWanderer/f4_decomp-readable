@@ -1167,13 +1167,13 @@ void Actor_IsInCombatWithGuard(char* self)
 
 // @f4 0x140dfe4a0  game/ai/Actor_Combat.cpp:3160
 namespace ns_Actor_GetCombatGroup {
-// The part's value at +0x40.  src: reasoned name
+// The part's value at +0x40.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     CombatGroup* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: reasoned name
+// An object with an optional part at +0x328.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -1197,7 +1197,7 @@ struct CombatController {
     void* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: reasoned name
+// An object with an optional part at +0x328.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -2621,7 +2621,7 @@ bool Actor::GetAttackArray(InventoryFilter* arAttackAnimationArray)
 // @f4 0x140e004d0  game/ai/Actor_Combat.cpp:771
 namespace ns_Actor_HasBeenAttacked {
 // Actor_HasBeenAttacked: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -2739,7 +2739,7 @@ void Actor::Actor_HasBeenAttacked()
 // @f4 0x140e004f0  game/ai/Actor_Combat.cpp:779
 namespace ns_Actor_SetBeenAttacked {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2778,7 +2778,7 @@ void* AIProcess_GetLastHitData(Part* part)
 int AIProcess_GetLastHitData(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4701,7 +4701,7 @@ uint8_t Actor_InKillMove(const Actor* object)
 namespace ns_Actor_StartDeferredKill {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4856,7 +4856,7 @@ namespace ns_Actor_IsDeferredKill {
 struct Part;
 bool AIProcess_IsDeferredKill(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6204,7 +6204,7 @@ void Actor::HandleBleedoutHealthModification(float afOriginalHealth, float afDel
 namespace ns_Actor_SetBleedoutRate {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6247,7 +6247,7 @@ float Actor::GetBleedoutRate()
 namespace ns_Actor_SetBleedoutMaxHealth {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;

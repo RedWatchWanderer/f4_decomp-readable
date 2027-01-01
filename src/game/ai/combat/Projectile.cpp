@@ -11018,7 +11018,7 @@ void ProjectileArray::BSTArray_dtor_BSPointerHandleSmartPointer_Projectile()
 // @f4 0x140fdd0d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_dtor {
 // An intrusively reference-counted object; slot 1 is the deleting virtual.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();

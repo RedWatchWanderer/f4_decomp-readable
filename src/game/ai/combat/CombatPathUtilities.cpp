@@ -6122,7 +6122,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiG
 
 // @f4 0x1412001e0  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFollow {
-// A reference-counted object (count at +8).  src: reasoned name
+// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long uiRefCount;

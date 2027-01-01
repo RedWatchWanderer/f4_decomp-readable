@@ -1684,7 +1684,7 @@ extern "C" void PlayerControls_DoAction(void* owner, uint32_t id, uint32_t mode)
 
 
 // JumpHandler state: whether the airborne transition was already reported.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct JumpHandler {
     uint8_t pad020[0x20];
     uint8_t bDebounceAlternateExit;    // 0x20

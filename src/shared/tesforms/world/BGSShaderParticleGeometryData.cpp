@@ -1521,7 +1521,7 @@ void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* aVelocity
 
 // @f4 0x140390ae0  bsshader/shaders/BSParticleShaderEmitter.h:272
 namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPoint3 {
     uint32_t x;
     uint32_t y;

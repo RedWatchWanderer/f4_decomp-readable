@@ -15923,7 +15923,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// A reference-counted object hanging off each pool slot.  src: reasoned name
+// A reference-counted object hanging off each pool slot.  src: PDB 1.10.155 (name)
 struct BSActorPathingMessageQueue {
     long uiRefCount;  // +0x00
 };

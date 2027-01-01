@@ -316,7 +316,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x408.  src: reasoned name
+// An object with a member at +0x408.  src: PDB 1.10.155 (name)
 struct bhkCharacterPointCollector {
     char unknown000[0x408];
     Member CollisionA;

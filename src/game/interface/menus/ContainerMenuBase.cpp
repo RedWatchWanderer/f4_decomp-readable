@@ -3246,7 +3246,7 @@ template void BSTArray<TESBoundObject const*, BSTArrayHeapAllocator>::Clear(bool
 
 // @f4 0x140b10560  game/interface/Inventory3DManager.h:154
 namespace ns_Inventory3DManager_ClearInterface3DRenderer {
-// The object whose field at +0xc0 is assigned.  src: reasoned name
+// The object whose field at +0xc0 is assigned.  src: PDB 1.10.155 (name)
 struct Inventory3DManager {
     char pad00[0xc0];
     void* str3DRendererName;   // +0xc0

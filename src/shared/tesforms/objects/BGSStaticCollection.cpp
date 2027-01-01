@@ -1546,7 +1546,7 @@ BSContainer::ForEachResult LoadRefColDataFunctor::operator()(TESBoundObject* apO
 // @f4 0x1402fea50  shared/tesforms/objects/BGSStaticCollection.cpp:358
 namespace ns_BGSStaticCollection_lambda_fc72efbd_operator_call {
 // A reference-counted object: the count at +0x08, the release slot at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class BSFadeNode {
 public:
     virtual void slot0();      // +0x00

@@ -615,7 +615,7 @@ bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete(
 
 // @f4 0x14210f530  bsmenu/IMenu.cpp:79
 namespace ns_IMenu_UpdateFlag {
-// An object with 32-bit flags at +0x58.  src: reasoned name
+// An object with 32-bit flags at +0x58.  src: PDB 1.10.155 (name)
 struct IMenu {
     char unknown000[0x58];
     uint32_t uiMenuFlags;

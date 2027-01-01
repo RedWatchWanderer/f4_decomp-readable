@@ -644,7 +644,7 @@ unsigned int AIProcess::GetProcessedDay()
 
 // @f4 0x140e29210  game/ai/AIProcess.cpp:622
 namespace ns_AIProcess_GetProcessedMonth {
-// An object with packed flags at +0x50.  src: reasoned name
+// An object with packed flags at +0x50.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x50];
     uint32_t iDateLastProcessed;
@@ -661,7 +661,7 @@ uint32_t AIProcess::AIProcess_GetProcessedMonth() const
 
 // @f4 0x140e29220  game/ai/AIProcess.cpp:628
 namespace ns_AIProcess_GetProcessedYear {
-// An object with packed flags at +0x50.  src: reasoned name
+// An object with packed flags at +0x50.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x50];
     uint32_t iDateLastProcessed;
@@ -1187,7 +1187,7 @@ void AIProcess::AIProcess_SetCurrentActionComplete(bool abValue)
 
 // @f4 0x140e2a210  game/ai/AIProcess.cpp:1319
 namespace ns_AIProcess_GetCurrentActionComplete {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -1591,7 +1591,7 @@ BoneScaleMap* AIProcess::GetBoneScaleMap(Actor& arActor, bool abRecreate, NiAVOb
 
 // @f4 0x140e2a4d0  game/ai/AIProcess.cpp:1464
 namespace ns_AIProcess_GetIsAggressor {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2478,7 +2478,7 @@ void AIProcess_ProcessTravel_Object::AIProcess_ProcessTravel(void* apActor, void
 
 // @f4 0x140e2adb0  game/ai/AIProcess.cpp:1867
 namespace ns_AIProcess_GetAlert {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2505,7 +2505,7 @@ void SetByteBitAtDEMask8(uint8_t* fields, bool abFlag) {
 
 // @f4 0x140e2adf0  game/ai/AIProcess.cpp:1861
 namespace ns_AIProcess_GetPackageIdleDone {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2607,7 +2607,7 @@ void AIProcess::ClearAcquireList() {
 
 // @f4 0x140e2afd0  game/ai/AIProcess.cpp:2075
 namespace ns_AIProcess_IsAFollower {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2865,7 +2865,7 @@ struct TargetFlags
     unsigned int b31 : 1;
 };
 
-// The target object.  src: reasoned name
+// The target object.  src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x43c];
@@ -2963,7 +2963,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0xc0.  src: reasoned name
+// An object holding a handle at +0xc0.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xc0];
     Handle hGenericLocation;
@@ -3043,7 +3043,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0xc4.  src: reasoned name
+// An object holding a handle at +0xc4.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xc4];
     Handle hGenericSecondLocation;
@@ -3219,7 +3219,7 @@ void AIProcess::CalculateIgnoreCombatState(Actor* apActor, TESPackage* apPack)
 
 // @f4 0x140e2ba80  game/ai/AIProcess.cpp:2322
 namespace ns_AIProcess_IsPackageDoneOnce {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -3330,7 +3330,7 @@ namespace ns_AIProcess_ClearCachedActorValues {
 struct Part;
 void CachedValues_ClearCachedActorValues(Part* part);
 
-// An object with an optional part at +0x58.  src: reasoned name
+// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x58];
     Part* pCachedValues;
@@ -7519,7 +7519,7 @@ struct ExtraDataList
     long uiRefCount;  // 0x00
 };
 
-// Owner of one ref-counted block.  src: reasoned name (only +0x18 is used).
+// Owner of one ref-counted block.  src: PDB 1.10.155 (name) (only +0x18 is used).
 struct ObjectstoAcquire
 {
     void* unk00;    // 0x00

@@ -2670,7 +2670,7 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint
 namespace ns_NiCollisionTraversals_Test_OBBvsABV {
 // The collision object reached through each source.  src: reasoned name
 struct CollisionObject { uint8_t m_pad00[0x60]; void* m_field60; };
-// A collision source: its object pointer sits at +0x100.  src: reasoned name
+// A collision source: its object pointer sits at +0x100.  src: PDB 1.10.155 (name)
 struct NiAVObject { uint8_t m_pad00[0x100]; CollisionObject* m_spCollisionObject; };
 // The per-source transform parameters.  src: reasoned name
 struct NiCollisionGroup_Record { uint8_t m_pad00[0x10]; void* m_pkObject; uint32_t m_iMaxDepth; uint32_t m_iBinSize; };

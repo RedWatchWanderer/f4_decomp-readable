@@ -461,7 +461,7 @@ namespace BSScript
     };
 
     // src: PC_PDB_2019 (BSScript::Variable)
-    // src: reasoned name (the members: its type at 00 and its value at 08)
+    // src: PDB 1.10.155 (name) (the members: its type at 00 and its value at 08)
     class Variable
     {
     public:
@@ -3402,7 +3402,7 @@ namespace BSScript
     };
 
     // src: PC_PDB_2019 (BSScript::Variable)
-    // src: reasoned name (the members: its type at 00 and its value at 08)
+    // src: PDB 1.10.155 (name) (the members: its type at 00 and its value at 08)
     class Variable
     {
     public:

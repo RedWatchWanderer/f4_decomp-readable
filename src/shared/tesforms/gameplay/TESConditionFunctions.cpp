@@ -13173,7 +13173,7 @@ extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
 
 
 // The holder of the source pointer.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ConditionCheckParams
 {
     TESObjectREFR* pActionRef;  // +0x00
@@ -20034,7 +20034,7 @@ bool Cmd_GetRealHoursPassed_Eval(ConditionCheckParams& arData, void* apParam1, v
 
 // @f4 0x1404d7f20  shared/tesforms/gameplay/TESConditionFunctions.cpp:12295
 namespace ns_Script_IsUnlockedDoorConditionFunction {
-// A form's type byte; +0x1a is the record type.  src: reasoned name (TESForm layout)
+// A form's type byte; +0x1a is the record type.  src: PDB 1.10.155 (name) (TESForm layout)
 struct TESForm {
     uint8_t pad00[0x1a];
     uint8_t cFormType; // +0x1a
@@ -20046,7 +20046,7 @@ struct TESObjectREFR {
     TESForm* data_pObjectReference; // +0xe0
 };
 
-// The lock state stored on a reference's extra data.  src: reasoned name
+// The lock state stored on a reference's extra data.  src: PDB 1.10.155 (name)
 struct REFR_LOCK {
     uint8_t pad00[0x10];
     uint8_t cFlags; // +0x10, bit 0 set while the door is locked

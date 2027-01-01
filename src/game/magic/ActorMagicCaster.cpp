@@ -3163,7 +3163,7 @@ NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
 
 // @f4 0x140c547c0  game/magic/ActorMagicCaster.cpp:1433
 namespace ns_ActorMagicCaster_PostChangeAnimationManager {
-// A reference-counted object: the deleting call is vtable slot 0, the count 0x08.  src: reasoned name
+// A reference-counted object: the deleting call is vtable slot 0, the count 0x08.  src: PDB 1.10.155 (name)
 class BSAnimationGraphManager
 {
 public:

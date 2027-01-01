@@ -42,7 +42,7 @@ void NiLightColorController::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141c3c230  gamebryo/corelibs/nianimation/NiLightColorController.cpp:148
 namespace ns_NiLightColorController_LoadBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -59,13 +59,13 @@ struct NiBinaryStream {
     }
 };
 
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 2-byte field at +0x50.  src: reasoned name
+// A record with a 2-byte field at +0x50.  src: PDB 1.10.155 (name)
 struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;
@@ -104,7 +104,7 @@ bool NiLightColorController_RegisterStreamables()
 
 // @f4 0x141c3c2b0  gamebryo/corelibs/nianimation/NiLightColorController.cpp:168
 namespace ns_NiLightColorController_SaveBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -122,13 +122,13 @@ struct NiBinaryStream {
     }
 };
 
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 2-byte field at +0x50.  src: reasoned name
+// A record with a 2-byte field at +0x50.  src: PDB 1.10.155 (name)
 struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;
@@ -506,7 +506,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiLightColorController>>(NiBinaryStre
 
 // @f4 0x141c3c740  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -523,7 +523,7 @@ struct NiBinaryStream {
     }
 };
 
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -541,7 +541,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController
 
 // @f4 0x141c3c770  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -559,7 +559,7 @@ struct NiBinaryStream {
     }
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

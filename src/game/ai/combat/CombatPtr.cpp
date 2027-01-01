@@ -102,7 +102,7 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-// src: reasoned name. A guard that swaps the thread's state object for its lifetime.
+// src: PDB 1.10.155 (name). A guard that swaps the thread's state object for its lifetime.
 struct AutoSetCurrentCombatBehaviorThread {
     ThreadState* pPreviousThread;  // 00
 };
@@ -125,7 +125,7 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-// src: reasoned name. A guard that swaps the thread's state object for its lifetime.
+// src: PDB 1.10.155 (name). A guard that swaps the thread's state object for its lifetime.
 struct AutoSetCurrentCombatBehaviorThread {
     ThreadState* pPreviousThread;  // 00
 };

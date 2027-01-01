@@ -505,7 +505,7 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 
 // @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiAVObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8

@@ -509,7 +509,7 @@ float BSStripPSysData_GetTexCoordDelta(BoundOwner* self, uint16_t ausParticle)
 // @f4 0x141c7df30  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:553
 namespace ns_BSStripPSysData_GetMaxPointCount {
 // BSStripPSysData_GetMaxPointCount: returns the 16-bit value at +0xC4.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSStripPSysData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

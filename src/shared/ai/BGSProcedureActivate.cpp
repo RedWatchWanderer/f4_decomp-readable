@@ -1429,7 +1429,7 @@ struct IAIWorldLocation {
     virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
-// An object with an optional part at +0x40.  src: reasoned name
+// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
 struct BGSProcedureActivateExecState {
     char unknown000[0x40];
     IAIWorldLocation* pLocation;

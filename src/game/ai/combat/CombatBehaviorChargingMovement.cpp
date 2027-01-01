@@ -1117,7 +1117,7 @@ bool CombatBehaviorContextChargingMovement::CheckDisengage() const
 namespace ns_CombatBehaviorContextChargingMovement_QCanStartSideswipe {
 extern float AITimer_fTimer;  // the current game time, in seconds
 
-// src: reasoned name. A timed object with its end time at +0x3c.
+// src: PDB 1.10.155 (name). A timed object with its end time at +0x3c.
 struct CombatBehaviorContextChargingMovement {
     char unk00[0x3c];
     float AllowSideswipe;  // 3C
@@ -5609,7 +5609,7 @@ extern "C" void CombatPathingSearchPolicyWithdraw_SaveGame(CombatPathingSearchPo
 // @f4 0x140853770  game/ai/combat/CombatBehaviorChargingMovement.cpp:1897
 namespace ns_CombatPathingSearchPolicyWithdraw_LoadGame {
 class BGSLoadGameBuffer;
-// src: reasoned name. An object with a 4-byte value at +0x18 that is written out.
+// src: PDB 1.10.155 (name). An object with a 4-byte value at +0x18 that is written out.
 struct CombatPathingSearchPolicyWithdraw {
     char unk00[0x18];
     uint32_t fGoalDirection;  // 18
@@ -10689,7 +10689,7 @@ struct StackElement {
     void CombatBehaviorAdvance_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10750,7 +10750,7 @@ struct StackElement {
     void CombatBehaviorChargePast_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10822,7 +10822,7 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMove
 
 // @f4 0x140858b30  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFallback {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -10831,7 +10831,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -10871,7 +10871,7 @@ struct StackElement {
     void CombatBehaviorFlipDynamicObject_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10896,7 +10896,7 @@ struct StackElement {
     void CombatBehaviorAdvance_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10921,7 +10921,7 @@ struct StackElement {
     void CombatBehaviorSideswipe_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10946,7 +10946,7 @@ struct StackElement {
     void CombatBehaviorSprintAway_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10964,7 +10964,7 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x140858c70  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSurround {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -10973,7 +10973,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -11013,7 +11013,7 @@ struct StackElement {
     void CombatBehaviorWithdraw_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08

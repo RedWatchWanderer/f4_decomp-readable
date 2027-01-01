@@ -433,7 +433,7 @@ struct TESModel
     SubVtbl* m_pVtable;   // +0x00
 };
 
-// The object holding the sub-object and two pointers.  src: reasoned name
+// The object holding the sub-object and two pointers.  src: PDB 1.10.155 (name)
 struct BGSBodyPart
 {
     uint8_t pad000[0x50];

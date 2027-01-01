@@ -2050,7 +2050,7 @@ struct BSSimpleList_SkySound_ptr
     BSSimpleList_SkySound_ptr* m_pkNext;    // 0x08
 };
 
-// The object holding the list.  src: reasoned name
+// The object holding the list.  src: PDB 1.10.155 (name)
 struct Sky
 {
     char pad000[0x370];

@@ -984,7 +984,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioMaxWeakSignalDistance(float afVal)
 
 // @f4 0x14047cfc0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:777
 namespace ns_TESObjectREFR_GetRadioMaxWeakSignalDistance {
-// The locked container owned by the target.  src: reasoned name
+// The locked container owned by the target.  src: PDB 1.10.155 (name)
 struct ExtraDataList {
     char pad00[8];
     unsigned char ExtraData[0x18];      // +0x08
@@ -992,7 +992,7 @@ struct ExtraDataList {
     BSSpinLock ExtraRWLock;   // +0x20
 };
 
-// The owner of the locked container.  src: reasoned name
+// The owner of the locked container.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char pad00[0x100];
     ExtraDataList* spExtraList;  // +0x100
@@ -2884,7 +2884,7 @@ void TESObjectREFR::SetActorCause(ActorCause* apActorCause)
 
 BSExtraData* GetActorCauseExtraData(const ExtraDataList* list);
 
-// The extra data this getter returns: its payload at +0x18.  src: reasoned name (registry getter)
+// The extra data this getter returns: its payload at +0x18.  src: PDB 1.10.155 (name) (registry getter)
 struct ExtraActorCause {
     char unknown000[0x18];
     ActorCause* spActorCause;
@@ -6214,7 +6214,7 @@ namespace ns_CheckFurnitureInteractingStateFunctor_operator_call {
 // addr: 0x1404830a0
 
 // A reference-counted header: vtable at +0x00, count at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class NiRefObject
 {
 public:

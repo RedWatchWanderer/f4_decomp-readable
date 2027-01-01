@@ -389,7 +389,7 @@ struct ArrayMember
     BSTArrayBase base;            // 0x10
 };
 
-// The object holding the array at 0x68.  src: reasoned name
+// The object holding the array at 0x68.  src: PDB 1.10.155 (name)
 struct BGSSceneActionConversationBase
 {
     char pad000[0x68];

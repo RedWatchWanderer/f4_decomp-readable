@@ -655,7 +655,7 @@ extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, 
 namespace ns_BGSSaveLoadManager_SaveGameOnDisk {
 struct Item;
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSSaveLoadManager {
     char unknown000[0x130];
     Item* pSaveLoadFile;
@@ -8498,7 +8498,7 @@ void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, c
 
 // @f4 0x140cfa5f0  game/savegame/BGSSaveLoadFile.h:76
 namespace ns_BGSSaveLoadFileEntry_GetPlayerTitle {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSSaveLoadFileEntry {
     char unknown000[0x10];
     void* pPlayerTitle;

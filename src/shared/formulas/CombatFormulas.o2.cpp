@@ -3610,7 +3610,7 @@ void* ActorValue_QAIM_STABILITY()
 // @f4 0x140663590  shared/ai/ActorValue.h:293
 namespace ns_ActorValue_QATTACK_CONDITION_ALT1 {
 // ActorValue_QATTACK_CONDITION_ALT1: the pointer at +0x328 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3727,7 +3727,7 @@ void* ActorValue_QATTACK_CONDITION_ALT1()
 // @f4 0x1406635b0  shared/ai/ActorValue.h:294
 namespace ns_ActorValue_QATTACK_CONDITION_ALT2 {
 // ActorValue_QATTACK_CONDITION_ALT2: the pointer at +0x330 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3867,7 +3867,7 @@ void* ActorValue_QBLOCK() { return *(void**)((char*)BSTSingletonImplicit_ActorVa
 // @f4 0x140663630  shared/ai/ActorValue.h:211
 namespace ns_ActorValue_QCRITICAL_CHANCE {
 // ActorValue_QCRITICAL_CHANCE: the pointer at +0xA0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3920,7 +3920,7 @@ ActorValue* ActorValue_QELECTRICAL_RESISTANCE()
 // @f4 0x1406636b0  shared/ai/ActorValue.h:291
 namespace ns_ActorValue_QENERGY_RESISTANCE {
 // ActorValue_QENERGY_RESISTANCE: the pointer at +0x318 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4035,7 +4035,7 @@ void* ActorValue_QENERGY_RESISTANCE()
 // @f4 0x1406636e0  shared/ai/ActorValue.h:284
 namespace ns_ActorValue_QFIRE_RESISTANCE {
 // ActorValue_QFIRE_RESISTANCE: the pointer at +0x2E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4143,7 +4143,7 @@ void* ActorValue_QFIRE_RESISTANCE()
 // @f4 0x140663700  shared/ai/ActorValue.h:286
 namespace ns_ActorValue_QFROST_RESISTANCE {
 // ActorValue_QFROST_RESISTANCE: the pointer at +0x2F0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4253,7 +4253,7 @@ void* ActorValue_QFROST_RESISTANCE()
 // @f4 0x140663720  shared/ai/ActorValue.h:226
 namespace ns_ActorValue_QLEFT_ATTACK_CONDITION {
 // ActorValue_QLEFT_ATTACK_CONDITION: the pointer at +0x118 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4304,7 +4304,7 @@ void* ActorValue_QLEFT_ATTACK_CONDITION()
 // @f4 0x140663740  shared/ai/ActorValue.h:229
 namespace ns_ActorValue_QLEFT_WEAPON_SPEED_MULT {
 // ActorValue_QLEFT_WEAPON_SPEED_MULT: the pointer at +0x130 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4415,7 +4415,7 @@ extern "C" uint64_t ActorValue_QMELEE_DAMAGE()
 // @f4 0x1406637b0  shared/ai/ActorValue.h:237
 namespace ns_ActorValue_QPERCEPTION {
 // ActorValue_QPERCEPTION: the pointer at +0x170 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4477,7 +4477,7 @@ void* ActorValue_QPERCEPTION()
 // @f4 0x1406637d0  shared/ai/ActorValue.h:240
 namespace ns_ActorValue_QPOISON_RESISTANCE {
 // ActorValue_QPOISON_RESISTANCE: the pointer at +0x188 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4542,7 +4542,7 @@ void* ActorValue_QPOISON_RESISTANCE()
 // @f4 0x140663800  shared/ai/ActorValue.h:289
 namespace ns_ActorValue_QRAD_EXPOSURE_RESISTANCE {
 // ActorValue_QRAD_EXPOSURE_RESISTANCE: the pointer at +0x308 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4766,7 +4766,7 @@ extern "C" uint64_t ActorValue_QRAD_INGESTION_RESISTANCE()
 // @f4 0x140663840  shared/ai/ActorValue.h:255
 namespace ns_ActorValue_QRIGHT_ATTACK_CONDITION {
 // ActorValue_QRIGHT_ATTACK_CONDITION: the pointer at +0x1F8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

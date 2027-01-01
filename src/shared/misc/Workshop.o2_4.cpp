@@ -13030,7 +13030,7 @@ extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls
 
 // @f4 0x140215210  shared/misc/Workshop.cpp:10145
 namespace ns_Workshop_GetNavcutCollisionLayer {
-// The engine string used as the lookup key.  src: reasoned name (BSFixedString)
+// The engine string used as the lookup key.  src: PDB 1.10.155 (name) (BSFixedString)
 struct BSFixedString
 {
     void* pData;   // 0x00

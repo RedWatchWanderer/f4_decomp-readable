@@ -7990,7 +7990,7 @@ public:
     EquippedItemData* equipData;
 };
 
-// src: reasoned name (minimum and maximum distances calculated together)
+// src: PDB 1.10.155 (name) (minimum and maximum distances calculated together)
 class CombatRange {
 public:
     float fMinRange;

@@ -651,7 +651,7 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct ImageSpaceModifierInstance {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08

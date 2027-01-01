@@ -1155,7 +1155,7 @@ struct LookupField {
     uint32_t pad;
 };
 
-// Object that feeds ids into the lookup table.  src: reasoned name
+// Object that feeds ids into the lookup table.  src: PDB 1.10.155 (name)
 struct TESObjectMISC {
     char pad000[0x10];
     uint32_t iFormFlags;   // +0x10

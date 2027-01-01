@@ -1015,7 +1015,7 @@ void NiBillboardNode::SetMode(unsigned short eMode)
 
 // @f4 0x140648ca0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:103
 // NiAlphaProperty_SetNoSorter: sets or clears flag 0x2000 of the 16-bit flags at +0x28.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiAlphaProperty {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

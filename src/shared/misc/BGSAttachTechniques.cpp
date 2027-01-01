@@ -3110,7 +3110,7 @@ struct Object {
     ObjectVTable* vtable;  // 0x00
 };
 
-// The owner of the resource.  src: reasoned name
+// The owner of the resource.  src: PDB 1.10.155 (name)
 struct RefAttachTechniqueInput {
     uint8_t pad000[0x08];
     NiNode* spRoot;  // 0x08

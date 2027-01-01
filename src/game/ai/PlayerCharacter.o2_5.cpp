@@ -1717,7 +1717,7 @@ namespace hknpCharacterState {
 }
 
 
-// The character controller; its context sits at +0x2a0.  src: reasoned name
+// The character controller; its context sits at +0x2a0.  src: PDB 1.10.155 (name)
 class bhkCharacterController {
 public:
     uint8_t m_pad000[0x2a0];
@@ -4805,7 +4805,7 @@ struct A {
     uint32_t flags;     // +4
 };
 
-// Return value of the 0x3d0 slot.  src: reasoned name
+// Return value of the 0x3d0 slot.  src: PDB 1.10.155 (name)
 struct ActorValueInfo {
     char pad000[0x170];
     int32_t eAVType;   // +0x170
@@ -10972,7 +10972,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* arFun
 
 // @f4 0x140ecea10  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -11965,7 +11965,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct ProcessLists {
     char unknown000[0x40];
     Member HighActorHandleArray;

@@ -39,7 +39,7 @@ void NiBSplineCompFloatInterpolator::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141c37200  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:147
 namespace ns_NiBSplineCompFloatInterpolator_LoadBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -56,13 +56,13 @@ struct NiBinaryStream {
     }
 };
 
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 8-byte field at +0x38.  src: reasoned name
+// A record with a 8-byte field at +0x38.  src: PDB 1.10.155 (name)
 struct NiBSplineCompFloatInterpolator {
     char unknown000[0x38];
     uint64_t m_afCompScalars;
@@ -101,7 +101,7 @@ bool NiBSplineCompFloatInterpolator_RegisterStreamables()
 
 // @f4 0x141c37280  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:167
 namespace ns_NiBSplineCompFloatInterpolator_SaveBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -119,13 +119,13 @@ struct NiBinaryStream {
     }
 };
 
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 8-byte field at +0x38.  src: reasoned name
+// A record with a 8-byte field at +0x38.  src: PDB 1.10.155 (name)
 struct NiBSplineCompFloatInterpolator {
     char unknown000[0x38];
     uint64_t m_afCompScalars;

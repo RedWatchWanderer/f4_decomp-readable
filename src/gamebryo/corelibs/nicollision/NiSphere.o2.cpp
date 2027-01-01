@@ -4,7 +4,7 @@
 
 // @f4 0x141c026b0  gamebryo/corelibs/nicollision/NiSphere.cpp:32
 namespace ns_NiSphere_LoadBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -21,13 +21,13 @@ struct NiBinaryStream {
     }
 };
 
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: reasoned name
+// A record with a 4-byte field at +0xc.  src: PDB 1.10.155 (name)
 struct NiSphere {
     char unknown000[0xc];
     uint32_t m_fRadius;
@@ -48,7 +48,7 @@ void NiSphere::NiSphere_LoadBinary(NiStream& kStream)
 
 // @f4 0x141c02700  gamebryo/corelibs/nicollision/NiSphere.cpp:38
 namespace ns_NiSphere_SaveBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -66,13 +66,13 @@ struct NiBinaryStream {
     }
 };
 
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: reasoned name
+// A record with a 4-byte field at +0xc.  src: PDB 1.10.155 (name)
 struct NiSphere {
     char unknown000[0xc];
     uint32_t m_fRadius;

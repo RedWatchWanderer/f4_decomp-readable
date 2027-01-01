@@ -4493,7 +4493,7 @@ int Pkg::TESPackage_GetInitialTargetCount() {
 
 // @f4 0x14071c7d0  shared/ai/Package.cpp:7743
 namespace ns_TESPackage_IsInterruptPackage {
-// A package's data block.  src: reasoned name
+// A package's data block.  src: PDB 1.10.155 (name)
 struct PACKAGE_DATA {
     uint8_t m_pad000[4];
     int8_t cPackType;   // +0x04
@@ -7642,7 +7642,7 @@ bool TESPackage_IsPackageOwner(const TESPackage*)
 // @f4 0x14071f5e0  shared/ai/PackageLocation.h:159
 namespace ns_PackageLocation_IsRadiusNonZero {
 // PackageLocation_IsRadiusNonZero: whether the 32-bit value at +0x0C is not zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct PackageLocation {
     uint64_t unk00;  // 00
     uint32_t unk08;  // 08

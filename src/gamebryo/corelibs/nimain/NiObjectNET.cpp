@@ -386,7 +386,7 @@ extern "C" uint8_t NiObjectNET_vftable[];
 extern "C" uint8_t NiRefObject_vftable[];
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual void m_vfunc00();
@@ -739,14 +739,14 @@ void NiObjectNET::NiObjectNET_PrependController(NiTimeController* pkControl, voi
 
 // @f4 0x141b97bf0  gamebryo/corelibs/nimain/NiObjectNET.cpp:277
 namespace ns_NiObjectNET_SetControllers {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiTimeController {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x18.  src: reasoned name
+// An object holding a counted pointer at +0x18.  src: PDB 1.10.155 (name)
 struct NiObjectNET {
     char unknown000[0x18];
     NiTimeController* m_spControllers;

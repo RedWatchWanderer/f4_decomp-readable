@@ -1800,7 +1800,7 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorRetargetAttack(layout::Comba
 
 // @f4 0x1411694b0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSpecialAttack {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -3056,7 +3056,7 @@ TargetObject* CombatDelegate_void_cdecl_CombatMotionStateChangeEvent_ctor(Target
 
 // @f4 0x14116a660  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextMelee {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -5118,7 +5118,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread*
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorAttack_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };

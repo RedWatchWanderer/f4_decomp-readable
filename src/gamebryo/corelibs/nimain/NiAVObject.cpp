@@ -2052,7 +2052,7 @@ int NiAVObject_GetWorldBoundChange(const void *object) {
 
 // @f4 0x141ba4ab0  gamebryo/corelibs/nimain/NiTimeController.inl:186
 namespace ns_NiTimeController_QMandatoryUpdate {
-// An object with packed flags at +0x10.  src: reasoned name
+// An object with packed flags at +0x10.  src: PDB 1.10.155 (name)
 struct NiTimeController {
     char unknown000[0x10];
     uint16_t m_uFlags;

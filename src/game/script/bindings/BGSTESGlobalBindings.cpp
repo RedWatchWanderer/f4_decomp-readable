@@ -14,7 +14,7 @@
 
 // @f4 0x1413f0a40  game/script/bindings/BGSTESGlobalBindings.cpp:25
 namespace ns_GameScript_mem_GlobalVariable_SetValue {
-// The engine's fixed string (only its destructor is needed here).  src: reasoned name
+// The engine's fixed string (only its destructor is needed here).  src: PDB 1.10.155 (name)
 class BSFixedString
 {
 public:

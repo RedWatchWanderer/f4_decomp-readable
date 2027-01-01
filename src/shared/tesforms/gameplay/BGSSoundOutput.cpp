@@ -2009,7 +2009,7 @@ unsigned int BGSSoundOutput::QUseSoSDelay() const
 // @f4 0x1404c17f0  shared/tesforms/gameplay/BGSSoundOutput.h:208
 namespace ns_BGSSoundOutput_QUsesHRTF {
 // BGSSoundOutput_QUsesHRTF: whether the 32-bit value at +0x44 is zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSSoundOutput {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08

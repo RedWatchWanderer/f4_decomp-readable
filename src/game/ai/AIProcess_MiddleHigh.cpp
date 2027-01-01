@@ -1294,7 +1294,7 @@ struct MiddleHighProcessData {
     MagicItem* pCurrentPackageSpell;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -1318,7 +1318,7 @@ struct MiddleHighProcessData {
     void* pCurrentPackageSpell;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -1359,13 +1359,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x49e.  src: reasoned name
+// The part's value at +0x49e.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x49e];
     bool bDoneOnce;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -1382,13 +1382,13 @@ bool AIProcess::AIProcess_GetIdleDoneOnce() const
 
 // @f4 0x140e6fba0  game/ai/AIProcess_MiddleHigh.cpp:1255
 namespace ns_AIProcess_SetIdleDoneOnce {
-// The part's byte setting at +0x49e.  src: reasoned name
+// The part's byte setting at +0x49e.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x49e];
     bool bDoneOnce;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -3025,7 +3025,7 @@ struct MiddleHighProcessData {
     BSAnimationGraphVariableCache* pAnimationVariableCache;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -4185,7 +4185,7 @@ struct MiddleHighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -4254,13 +4254,13 @@ bool HasOptionalByteAt8Offset4B9(const uint8_t* const* fields) {
 
 // @f4 0x140e729f0  game/ai/AIProcess_MiddleHigh.cpp:2282
 namespace ns_AIProcess_ClearQueuedModifyInitialAnimationPose {
-// The part's setting at +0x4b9.  src: reasoned name
+// The part's setting at +0x4b9.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4b9];
     uint8_t bQueuedModifyInitialAnimationPose;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -4308,13 +4308,13 @@ extern "C" bool AIProcess_GetAvoidPlayer(const AIProcess* self)
 
 // @f4 0x140e72a30  game/ai/AIProcess_MiddleHigh.cpp:2293
 namespace ns_AIProcess_SetAvoidPlayer {
-// The part's byte setting at +0x4ba.  src: reasoned name
+// The part's byte setting at +0x4ba.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4ba];
     bool bAvoidPlayer;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -4764,7 +4764,7 @@ struct MiddleHighProcessData {
     uint32_t RunOncePackage_iCurrentProcedureIndex;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -4822,7 +4822,7 @@ struct MiddleHighProcessData {
     ActorPackageData* RunOncePackage_pData;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -4880,7 +4880,7 @@ struct MiddleHighProcessData {
     bhkCharacterController* spCharController;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -5115,13 +5115,13 @@ extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TES
 
 // @f4 0x140e738c0  game/ai/AIProcess_MiddleHigh.cpp:3458
 namespace ns_AIProcess_ResetPackageIdleTimer {
-// The part's setting at +0x420.  src: reasoned name
+// The part's setting at +0x420.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x420];
     float fPackageIdleTimer;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -5168,7 +5168,7 @@ struct MiddleHighProcessData {
     TESIdleForm* pLastIdlePlayed;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -5192,7 +5192,7 @@ struct MiddleHighProcessData {
     void* pLastIdlePlayed;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -5221,7 +5221,7 @@ struct MiddleHighProcessData {
     ActiveEffectList member;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -5583,7 +5583,7 @@ struct MiddleHighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -5881,13 +5881,13 @@ void AIProcess::AIProcess_SetRollRotationSpeed(float afRotationSpeedC)
 
 // @f4 0x140e73b90  game/ai/AIProcess_MiddleHigh.cpp:3808
 namespace ns_AIProcess_SetEating {
-// The part's byte setting at +0x4ab.  src: reasoned name
+// The part's byte setting at +0x4ab.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4ab];
     bool bEating;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -5915,13 +5915,13 @@ bool HasOptionalByteAt8Offset4AB(const uint8_t* const* fields) {
 
 // @f4 0x140e73bd0  game/ai/AIProcess_MiddleHigh.cpp:3821
 namespace ns_AIProcess_SetFleeing {
-// The part's byte setting at +0x4af.  src: reasoned name
+// The part's byte setting at +0x4af.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4af];
     bool bFleeing;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -6570,7 +6570,7 @@ struct MiddleHighProcessData {
     TESIdleForm* pFurnitureIdle;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -6594,7 +6594,7 @@ struct MiddleHighProcessData {
     void* pFurnitureIdle;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -6857,13 +6857,13 @@ Handle AIProcess::AIProcess_GetOccupiedFurniture() const
 
 // @f4 0x140e755e0  game/ai/AIProcess_MiddleHigh.cpp:4754
 namespace ns_AIProcess_SetStartedFurnitureAnimation {
-// The part's setting at +0x4b7.  src: reasoned name
+// The part's setting at +0x4b7.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4b7];
     uint8_t bFurnitureAnimationPlayed;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -6903,7 +6903,7 @@ struct MiddleHighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -7500,13 +7500,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x4b6.  src: reasoned name
+// The part's value at +0x4b6.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4b6];
     bool bFurnitureEntryLeftFootFirst;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -7523,13 +7523,13 @@ bool AIProcess::AIProcess_GetFurnitureEntryLeftFootFirst() const
 
 // @f4 0x140e757b0  game/ai/AIProcess_MiddleHigh.cpp:4843
 namespace ns_AIProcess_SetFurnitureEntryLeftFootFirst {
-// The part's byte setting at +0x4b6.  src: reasoned name
+// The part's byte setting at +0x4b6.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4b6];
     bool bFurnitureEntryLeftFootFirst;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -7614,13 +7614,13 @@ bool HasOptionalByteAt8Offset4B1(const uint8_t* const* fields) {
 
 // @f4 0x140e760d0  game/ai/AIProcess_MiddleHigh.cpp:5087
 namespace ns_AIProcess_SetHostileGuard {
-// The part's byte setting at +0x4b1.  src: reasoned name
+// The part's byte setting at +0x4b1.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4b1];
     bool bHostileGuard;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -7704,13 +7704,13 @@ bool AIProcess::AIProcess_HasBeenAttacked() const
 
 // @f4 0x140e76840  game/ai/AIProcess_MiddleHigh.cpp:5284
 namespace ns_AIProcess_SetBeenAttacked {
-// The part's byte setting at +0x4a6.  src: reasoned name
+// The part's byte setting at +0x4a6.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a6];
     bool bBeenAttacked;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -8490,13 +8490,13 @@ float AIProcess_CalculateDynamicLightValue(void* object)
 
 // @f4 0x140e76f40  game/ai/AIProcess_MiddleHigh.cpp:5430
 namespace ns_AIProcess_SetShouldCalculateLight {
-// The part's setting at +0x4ac.  src: reasoned name
+// The part's setting at +0x4ac.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4ac];
     uint8_t bCalcLight;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9122,7 +9122,7 @@ struct MiddleHighProcessData {
     TESObjectWEAP* pLastBoundWeapon;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9234,13 +9234,13 @@ void AIProcess::SetFurniture(Actor& arActor, BSPointerHandle_TESObjectREFR* ahRe
 
 // @f4 0x140e77f20  game/ai/AIProcess_MiddleHigh.cpp:5784
 namespace ns_AIProcess_SetBeginIdlesPlayed {
-// The part's byte setting at +0x4a3.  src: reasoned name
+// The part's byte setting at +0x4a3.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a3];
     bool bPlayedBeginIdles;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9268,13 +9268,13 @@ bool HasOptionalByteAt8Offset4A3(const uint8_t* const* fields) {
 
 // @f4 0x140e77f60  game/ai/AIProcess_MiddleHigh.cpp:5796
 namespace ns_AIProcess_SetEndIdlesPlayed {
-// The part's byte setting at +0x4a4.  src: reasoned name
+// The part's byte setting at +0x4a4.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a4];
     bool bPlayedEndIdles;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9307,13 +9307,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x448.  src: reasoned name
+// The part's value at +0x448.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x448];
     float fAlphaMult;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9741,13 +9741,13 @@ bool AIProcess::ShouldCheckFlare(ActiveEffectList* apList, MagicSystem::FlareTyp
 
 // @f4 0x140e78100  game/ai/AIProcess_MiddleHigh.cpp:5854
 namespace ns_AIProcess_SetRefreshFlareFlags {
-// The part's setting at +0x49f.  src: reasoned name
+// The part's setting at +0x49f.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x49f];
     uint8_t bRefreshFlareFlags;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9765,13 +9765,13 @@ void AIProcess::AIProcess_SetRefreshFlareFlags()
 
 // @f4 0x140e78120  game/ai/AIProcess_MiddleHigh.cpp:5860
 namespace ns_AIProcess_SetForceNextUpdate {
-// The part's byte setting at +0x4a2.  src: reasoned name
+// The part's byte setting at +0x4a2.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a2];
     bool bForceNextUpdate;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9799,13 +9799,13 @@ bool HasOptionalByteAt8Offset4A2(const uint8_t* const* fields) {
 
 // @f4 0x140e78160  game/ai/AIProcess_MiddleHigh.cpp:5872
 namespace ns_AIProcess_SetIsSummonedCreature {
-// The part's byte setting at +0x4a1.  src: reasoned name
+// The part's byte setting at +0x4a1.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a1];
     bool bSummonedCreature;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -10126,7 +10126,7 @@ struct MiddleHighProcessData {
     NiAVObject* pHeadNode;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -10150,7 +10150,7 @@ struct MiddleHighProcessData {
     NiAVObject* pTorsoNode;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -10174,7 +10174,7 @@ struct MiddleHighProcessData {
     NiAVObject* pFaceTargetSourceNode;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -10210,13 +10210,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x499.  src: reasoned name
+// The part's value at +0x499.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x499];
     bool eArchetypeChangeType;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -10339,7 +10339,7 @@ struct MiddleHighProcessData {
     BSFaceGenNiNode* pFaceNodeSkinned;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -10801,7 +10801,7 @@ struct MiddleHighProcessData
     IntArray DeadDetectList;  // 0x90
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess
 {
     uint8_t pMiddleLow[8];
@@ -11109,13 +11109,13 @@ bool HasOptionalByteAt8Offset4A7(const uint8_t* const* fields) {
 
 // @f4 0x140e79380  game/ai/AIProcess_MiddleHigh.cpp:6154
 namespace ns_AIProcess_SetAlwaysHit {
-// The part's byte setting at +0x4a7.  src: reasoned name
+// The part's byte setting at +0x4a7.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a7];
     bool bAlwaysHit;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11143,13 +11143,13 @@ bool HasOptionalByteAt8Offset4A8(const uint8_t* const* fields) {
 
 // @f4 0x140e793c0  game/ai/AIProcess_MiddleHigh.cpp:6166
 namespace ns_AIProcess_SetDoNoDamage {
-// The part's byte setting at +0x4a8.  src: reasoned name
+// The part's byte setting at +0x4a8.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a8];
     bool bDoNoDamage;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11177,13 +11177,13 @@ bool HasOptionalByteAt8Offset4AD(const uint8_t* const* fields) {
 
 // @f4 0x140e79400  game/ai/AIProcess_MiddleHigh.cpp:6178
 namespace ns_AIProcess_SetPreventCombat {
-// The part's byte setting at +0x4ad.  src: reasoned name
+// The part's byte setting at +0x4ad.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4ad];
     bool bPreventCombat;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11208,7 +11208,7 @@ struct MiddleHighProcessData {
     void* pFaceAnimationData;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11802,13 +11802,13 @@ bool HasOptionalByteAt8Offset4AE(const uint8_t* const* fields) {
 
 // @f4 0x140e79570  game/ai/AIProcess_MiddleHigh.cpp:9682
 namespace ns_AIProcess_SetDyingFromBleedout {
-// The part's byte setting at +0x4ae.  src: reasoned name
+// The part's byte setting at +0x4ae.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4ae];
     bool bDyingFromBleedout;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11836,13 +11836,13 @@ bool HasOptionalByteAt8Offset4B3(const uint8_t* const* fields) {
 
 // @f4 0x140e795b0  game/ai/AIProcess_MiddleHigh.cpp:5100
 namespace ns_AIProcess_SetKillQueued {
-// The part's byte setting at +0x4b3.  src: reasoned name
+// The part's byte setting at +0x4b3.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4b3];
     bool bKillQueued;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11870,13 +11870,13 @@ bool HasOptionalByteAt8Offset4B4(const uint8_t* const* fields) {
 
 // @f4 0x140e795f0  game/ai/AIProcess_MiddleHigh.cpp:5113
 namespace ns_AIProcess_SetRagdollInstant {
-// The part's byte setting at +0x4b4.  src: reasoned name
+// The part's byte setting at +0x4b4.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4b4];
     bool bRagdollInstant;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11894,13 +11894,13 @@ void AIProcess::AIProcess_SetRagdollInstant(bool abValue)
 
 // @f4 0x140e79610  game/ai/AIProcess_MiddleHigh.cpp:6238
 namespace ns_AIProcess_SetWardState {
-// The part's setting at +0xf8.  src: reasoned name
+// The part's setting at +0xf8.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0xf8];
     uint32_t eWardState;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -11934,13 +11934,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x43c.  src: reasoned name
+// The part's value at +0x43c.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x43c];
     float fMaxWardPower;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -12145,13 +12145,13 @@ extern "C" void* AIProcess_GetNextExtraArrow3DUpdate(const AIProcess* self)
 
 // @f4 0x140e796c0  game/ai/AIProcess_MiddleHigh.cpp:6268
 namespace ns_AIProcess_SetNextExtraArrow3DUpdate {
-// The part's setting at +0x480.  src: reasoned name
+// The part's setting at +0x480.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x480];
     void* uiNextExtraArrow3DUpdate;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -12410,7 +12410,7 @@ namespace ns_AIProcess_ClearPerks {
 struct Part;
 void MiddleHighUtil_ClearPerks(Part* part);
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     Part* pMiddleHigh;
@@ -12431,7 +12431,7 @@ namespace ns_AIProcess_NotifyInventoryEvent {
 struct Part;
 void BSTEventSource_ActorInventoryEvent_Notify(Part* part);
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     Part* pMiddleHigh;
@@ -12452,7 +12452,7 @@ namespace ns_AIProcess_RegisterActorInventoryEventSink {
 struct Part;
 void BSTEventSource_ActorInventoryEvent_RegisterSink(Part* part);
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     Part* pMiddleHigh;
@@ -12491,13 +12491,13 @@ void AIProcess::AIProcess_UnregisterActorInventoryEventSink()
 
 // @f4 0x140e79b00  game/ai/AIProcess_MiddleHigh.cpp:6396
 namespace ns_AIProcess_TrapSoul {
-// The part's setting at +0x4a9.  src: reasoned name
+// The part's setting at +0x4a9.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x4a9];
     uint8_t bSoulTrapped;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -12693,13 +12693,13 @@ bool AIProcess_IsDeferredKill_Owner::AIProcess_IsDeferredKill() const
 
 // @f4 0x140e79d20  game/ai/AIProcess_MiddleHigh.cpp:6484
 namespace ns_AIProcess_ResetDeferredKillStatus {
-// The part's setting at +0x488.  src: reasoned name
+// The part's setting at +0x488.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x488];
     uint32_t uiDeferredKill;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -12792,13 +12792,13 @@ extern "C" void AIProcess_StartMountDismountTimer(AIProcess_StartMountDismountTi
 
 // @f4 0x140e79df0  game/ai/AIProcess_MiddleHigh.cpp:6600
 namespace ns_AIProcess_ClearMountDismountTimer {
-// The part's setting at +0x460.  src: reasoned name
+// The part's setting at +0x460.  src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
     char unknown000[0x460];
     uint32_t fMountDismountSafetyTimer;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -13589,7 +13589,7 @@ struct MiddleHighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -17734,7 +17734,7 @@ struct NiLight {
     float m_kSpec_r;
 };
 
-// Per-node sampling state; only active nodes are sampled.  src: reasoned name
+// Per-node sampling state; only active nodes are sampled.  src: PDB 1.10.155 (name)
 struct MuzzleFlash {
     uint8_t bEnabled;
     char pad001[3];
@@ -17749,7 +17749,7 @@ struct ChainLink {
     MuzzleFlash* node;
 };
 
-// Root of the sampling chain.  src: reasoned name
+// Root of the sampling chain.  src: PDB 1.10.155 (name)
 struct EquippedWeapon {
     char pad000[0x20];
     ChainLink* spData;
@@ -18023,7 +18023,7 @@ uint32_t AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call(uint64_t self, uint6
 // @f4 0x140e87a50  game/ai/AIProcess_MiddleHigh.cpp:10106
 namespace ns_AIProcess_MiddleHigh_lambda_8fe55e6d_operator_call {
 // The third argument's record; only the pointer at +0x30 is used.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BIPOBJECT {
     char pad00[0x30];  // +0x00
     void* spPartClone;      // +0x30

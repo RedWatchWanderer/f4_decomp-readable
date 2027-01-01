@@ -1324,7 +1324,7 @@ struct BinkMovieStoppedPlayingEvent;
 template void BSTEventSource<BinkMovieStoppedPlayingEvent>::Notify(const BinkMovieStoppedPlayingEvent&);
 
 // @f4 0x142484f70  bsmovie/MoviePlayer.h:238
-// The object whose semaphore is released.  src: reasoned name
+// The object whose semaphore is released.  src: PDB 1.10.155 (name)
 struct MoviePlayer
 {
     uint8_t pad000[0x48];

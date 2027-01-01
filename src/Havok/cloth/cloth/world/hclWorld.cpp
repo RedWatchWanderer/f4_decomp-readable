@@ -859,7 +859,7 @@ extern "C" void hkArrayUtil_reserveMore(void* aTable, void* aSelf, unsigned int 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 // A key object with a 16-bit reference count beside a flag word.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hclAction
 {
     char pad0[8];

@@ -149,7 +149,7 @@ extern "C" char hkContainerHeapAllocator_s_alloc[];
 // Continues the base class destruction.  src: reasoned name
 extern "C" void hclConstraintSet_dtor(void* self);
 
-// An object holding the array at +0x20.  src: reasoned name
+// An object holding the array at +0x20.  src: PDB 1.10.155 (name)
 struct hclBendStiffnessConstraintSet {
     char pad00[0x20];
     hkArray_hclBendStiffnessConstraintSet_Link m_links;  // +0x20

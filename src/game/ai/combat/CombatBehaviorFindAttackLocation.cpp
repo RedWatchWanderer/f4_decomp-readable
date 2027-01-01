@@ -1635,7 +1635,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorFin
 
 // @f4 0x14110a7b0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSetBlackboardData {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -2221,7 +2221,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehav
 
 // @f4 0x14110b2d0  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindAttackLocation {
-// A reference-counted object (count at +8).  src: reasoned name
+// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long uiRefCount;
@@ -6608,7 +6608,7 @@ void CombatPathT::CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFindAttackL
 // @f4 0x14110e7c0
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFindAttackLocation {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFindAttackLocation: runs CombatPathingGoalPolicyFindAttackLocation_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicyFindAttackLocation {
     uint64_t pSearch;  // 00
 

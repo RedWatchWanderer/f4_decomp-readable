@@ -1627,7 +1627,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingLockData& aspRetObject
 
 // @f4 0x14254d460  bspathfinding/MovementAvoidBoxResultSignal.h:102
 namespace ns_MovementAvoidBoxResultSignal_TryGet {
-// A reference-counted object whose first virtual slot destroys it.  src: reasoned name
+// A reference-counted object whose first virtual slot destroys it.  src: PDB 1.10.155 (name)
 struct BSPathingDoor {
     virtual ~BSPathingDoor();
     int32_t uiRefCount;   // +0x08

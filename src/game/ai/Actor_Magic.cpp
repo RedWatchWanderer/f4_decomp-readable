@@ -738,7 +738,7 @@ extern "C" float Actor_GetAlphaMult(Actor* self)
 namespace ns_Actor_SetAlphaMult {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4008,7 +4008,7 @@ namespace ns_Actor_ReAddCasterLights {
 extern "C" void ActorMagicCaster_ReAddLight(void* item, void* argument);
 
 // The object keeps four notification slots starting at +0x3c8.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char pad0[0x3c8];
     void* pMagicCastersA[4];  // +0x3c8
@@ -4534,7 +4534,7 @@ namespace ns_Actor_GetWardState {
 struct Part;
 int AIProcess_GetWardState(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4555,7 +4555,7 @@ int Actor::Actor_GetWardState()
 namespace ns_Actor_SetWardState {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4689,7 +4689,7 @@ float Actor_GetMaxWardPower(SelectableObject* object) {
 namespace ns_Actor_SetMaxWardPower {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7880,7 +7880,7 @@ struct BGSInventoryItem_Stack {
     void* spExtra;   // +0x18
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;    // +0x00
     BGSInventoryItem_Stack* spStackData;    // +0x08
@@ -10020,7 +10020,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* a
 
 // @f4 0x140e180a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10055,7 +10055,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140e180e0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -11215,7 +11215,7 @@ namespace ns_FindEquippedExtraFunctor_ctor {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
 
-// The value passed by value.  src: reasoned name
+// The value passed by value.  src: PDB 1.10.155 (name)
 struct BGSInventoryEquipSlotIndex
 {
     int uiSlotIndex;

@@ -555,7 +555,7 @@ struct BGSSoundDescriptor {
     virtual bool DoGetIsLoop() = 0;  // vtable +0x48
 };
 
-// An object with an optional part at +0x28.  src: reasoned name
+// An object with an optional part at +0x28.  src: PDB 1.10.155 (name)
 struct BGSSoundDescriptorForm {
     char unknown000[0x28];
     BGSSoundDescriptor* pImpl;
@@ -945,7 +945,7 @@ ConcreteFormFactory<BGSSoundDescriptorForm, 132>::~ConcreteFormFactory()
 
 // @f4 0x1404bf4f0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call {
-// The object looked up from the id.  src: reasoned name
+// The object looked up from the id.  src: PDB 1.10.155 (name)
 struct TESForm {
     char pad00[0x1a];
     uint8_t cFormType;        // +0x1a

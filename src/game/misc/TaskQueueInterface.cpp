@@ -2961,7 +2961,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" uint8_t TaskQueueInterface_bActive;
 extern "C" uint32_t TaskQueueInterface_ThreadID;
 
-// The event dispatch lock.  src: reasoned name
+// The event dispatch lock.  src: PDB 1.10.155 (name)
 struct BSSpinLock
 {
     uint32_t OwningThread;   // 0x00
@@ -5530,7 +5530,7 @@ struct MessageTarget {
     void* receiver; // +0x10
 };
 
-// A reference-counted engine object carried by a message.  src: reasoned name
+// A reference-counted engine object carried by a message.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     uint8_t pad00[0x28];
     volatile long m_uiRefCount; // +0x28

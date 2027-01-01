@@ -786,7 +786,7 @@ struct LookupKey {
     uint32_t second;  // 0x04
 };
 
-// The object that supplies the first key half at 0x14.  src: reasoned name
+// The object that supplies the first key half at 0x14.  src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char pad00[0x14];
     uint32_t iFormID;  // 0x14
@@ -1739,7 +1739,7 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 extern "C" bool Pathing_CheckNavmeshesConnected(void* owner, void* first, void* second);
 
 // The state object whose first field at +0x10 is used.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char pad0[0x10];
     void* pNavMesh;  // +0x10

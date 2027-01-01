@@ -938,7 +938,7 @@ namespace ns_BGSPackageDataLocation_GetDescription {
 struct Part;
 void PackageLocation_GetDescription(Part* part);
 
-// An object with an optional part at +0x10.  src: reasoned name
+// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
 struct BGSPackageDataLocation {
     char unknown000[0x10];
     Part* NameAndFlags;
@@ -986,7 +986,7 @@ struct PackageLocation {
     virtual void* GetAsPackageLocation() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x18.  src: reasoned name
+// An object with an optional part at +0x18.  src: PDB 1.10.155 (name)
 struct BGSPackageDataLocation {
     char unknown000[0x18];
     PackageLocation* Pointer;

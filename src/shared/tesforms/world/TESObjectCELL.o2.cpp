@@ -10066,7 +10066,7 @@ void AdvanceCursor(BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64* s
 
 // @f4 0x1403d9980  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSLeafAnimNode {
-// A reference-counted object; the second virtual slot is its release.  src: reasoned name
+// A reference-counted object; the second virtual slot is its release.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();

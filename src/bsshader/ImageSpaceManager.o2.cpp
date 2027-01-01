@@ -1282,7 +1282,7 @@ struct ContextVtable {
 };
 
 // The value the context writes; the first word is what the caller keeps.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct D3D11_MAPPED_SUBRESOURCE {
     void* pData;   // +0x00
     void* unused;  // +0x08

@@ -701,7 +701,7 @@ void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTarge
 
 // @f4 0x14083b110  game/ai/camera/DialogueCameraState.cpp:1129
 namespace ns_DialogueCameraState_SetPlayOpening {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct DialogueCameraState {
     char unk0[0x219];
     bool bPlayOpening;  // 219

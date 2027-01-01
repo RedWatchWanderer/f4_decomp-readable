@@ -67,7 +67,7 @@ BSNavmeshObstacleCutter::BSNavmeshObstacleCutter() : spObstacle(0)
 
 // @f4 0x14255b140  bspathfinding/BSNavmeshObstacleCutter.cpp:122
 namespace ns_BSNavmeshObstacleCutter_dtor {
-// A reference-counted object; the count sits after the vtable pointer.  src: reasoned name
+// A reference-counted object; the count sits after the vtable pointer.  src: PDB 1.10.155 (name)
 class BSNavmeshObstacleData {
 public:
     virtual void Destroy();     // vtable +0
@@ -85,7 +85,7 @@ struct HeapArray {
     BSTArrayBase base;                // +0x10
 };
 
-// The object being torn down.  src: reasoned name
+// The object being torn down.  src: PDB 1.10.155 (name)
 struct BSNavmeshObstacleCutter {
     BSNavmeshObstacleData* spObstacle;        // +0x00
     char pad08[0x08];      // +0x08

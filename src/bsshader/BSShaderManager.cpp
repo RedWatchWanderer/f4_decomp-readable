@@ -2643,7 +2643,7 @@ struct Arg
     Target* m_pTarget;           // 0x138
 };
 
-// The object that supplies the source triple.  src: reasoned name
+// The object that supplies the source triple.  src: PDB 1.10.155 (name)
 struct SetEmittanceFunctor
 {
     Triple* EmitColor;           // 0x00

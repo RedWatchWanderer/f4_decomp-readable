@@ -565,7 +565,7 @@ struct FloatSink {
     float value;      // +0xa0
 };
 
-// The object that owns a value sink.  src: reasoned name
+// The object that owns a value sink.  src: PDB 1.10.155 (name)
 struct BSLightingShaderProperty {
     char pad00[0x58];
     FloatSink* pMaterial;  // +0x58

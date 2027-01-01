@@ -201,7 +201,7 @@ namespace ns_ExtraAnimGraphManager_ctor {
 // The class vtable.  src: RTTI (??_7ExtraAnimGraphManager@@6B@)
 extern "C" void* ExtraAnimGraphManager_vftable[];
 
-// The reference-counted object held by the argument.  src: reasoned name
+// The reference-counted object held by the argument.  src: PDB 1.10.155 (name)
 struct BSAnimationGraphManager {
     uint8_t m_pad00[8];
     volatile long uiRefCount;   // +0x08
@@ -2118,7 +2118,7 @@ ExtraSoul* ExtraSoul_ctor(ExtraSoul* self, uint8_t aeSoul) {
 
 // @f4 0x1400b8900  shared/extradata/ExtraDataObjects.cpp:1191
 namespace ns_ExtraSoul_CompareImpl {
-// The object whose byte at +0x18 is compared.  src: reasoned name
+// The object whose byte at +0x18 is compared.  src: PDB 1.10.155 (name)
 struct ExtraSoul {
     char pad00[0x18];
     uint8_t cSoul;   // +0x18

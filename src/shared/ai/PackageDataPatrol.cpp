@@ -162,7 +162,7 @@ struct PackageEventAction {
     char unknown000[1];
 };
 
-// A count, then a member at +0x8.  src: reasoned name
+// A count, then a member at +0x8.  src: PDB 1.10.155 (name)
 struct PatrolRefData {
     uint32_t fTimeAtRef;
     char unknown004[0x4];

@@ -654,7 +654,7 @@ NamedEntry* NamedEntry::MiscStat_ctor_MiscStats(const NamedEntry& other)
 // @f4 0x1401e1c10
 namespace ns_MiscStat_ctor_MiscStats_2 {
 // MiscStat_ctor_MiscStats_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 

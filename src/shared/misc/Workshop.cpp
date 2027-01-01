@@ -4394,7 +4394,7 @@ struct BSTSetBase {
     BSTScatterTableEntry* pTable;      // +0x28
 };
 
-// The object whose key is looked up.  src: reasoned name
+// The object whose key is looked up.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char pad00[0x14];
     uint32_t iFormID;     // +0x14

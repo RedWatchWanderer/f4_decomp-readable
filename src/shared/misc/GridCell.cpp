@@ -558,7 +558,7 @@ namespace ns_GridCellArray_RunReferenceMovement {
 struct GridNode;
 
 // The square grid: the edge count at +0x10 and the row-major cell array at
-// +0x18.  src: reasoned name
+// +0x18.  src: PDB 1.10.155 (name)
 struct GridCellArray
 {
     char pad00[0x10];

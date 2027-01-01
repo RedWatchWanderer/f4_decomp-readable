@@ -73,7 +73,7 @@ struct hkbBoneWeightArray {
     RefWord refs;             // 0x08
 };
 
-// The owning object: the released slot lives at +0x38.  src: reasoned name
+// The owning object: the released slot lives at +0x38.  src: PDB 1.10.155 (name)
 struct BSBoneSwitchGeneratorBoneData {
     uint8_t pad000[0x38];  // 0x00
     hkbBoneWeightArray* m_spBoneWeight;       // 0x38

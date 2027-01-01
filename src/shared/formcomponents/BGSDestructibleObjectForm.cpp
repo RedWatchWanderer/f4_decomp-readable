@@ -1657,7 +1657,7 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 // Finishes the manager's one-time initialisation.  src: traced callee
 extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
 
-// A pooled block header: a flag byte, then the payload pointer.  src: reasoned name
+// A pooled block header: a flag byte, then the payload pointer.  src: PDB 1.10.155 (name)
 struct DestructibleObjectData {
     char pad00[4];
     uint8_t cNumStages;     // +0x04
@@ -1665,7 +1665,7 @@ struct DestructibleObjectData {
     void* pStagesArray;    // +0x08
 };
 
-// The object whose pool block is released here.  src: reasoned name
+// The object whose pool block is released here.  src: PDB 1.10.155 (name)
 struct BGSDestructibleObjectForm {
     char pad00[8];
     DestructibleObjectData* pData;   // +0x08

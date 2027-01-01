@@ -90,7 +90,7 @@ void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self);
 // Constructs the generator data at +0x50.  src: reasoned name
 void hkbGeneratorPartitionInfo_ctor(void* data);
 
-// Options passed to the constructor.  src: reasoned name
+// Options passed to the constructor.  src: PDB 1.10.155 (name)
 struct hkFinishLoadedObjectFlag {
     uint32_t m_finishing;
 };

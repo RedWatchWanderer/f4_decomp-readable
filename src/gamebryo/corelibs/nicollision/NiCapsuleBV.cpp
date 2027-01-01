@@ -111,7 +111,7 @@ struct NiBinaryStream {
     size_t m_uiAbsoluteCurrentPos;       // 0x08
 };
 
-// The writer handed to a save.  src: reasoned name
+// The writer handed to a save.  src: PDB 1.10.155 (name)
 struct NiStream {
     unsigned char unknown00[0x3a0];
     NiBinaryStream* m_pkOstr;  // +0x3a0

@@ -687,14 +687,14 @@ void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
 
 // @f4 0x141cae580  bsmain/BSValueNode.cpp:61
 namespace ns_BSValueNode_ReserveAssociatedObject {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x148.  src: reasoned name
+// An object holding a counted pointer at +0x148.  src: PDB 1.10.155 (name)
 struct BSValueNode {
     char unknown000[0x148];
     NiObject* spReservedObject;
@@ -971,7 +971,7 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, c
 
 // @f4 0x141cae980  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -988,7 +988,7 @@ struct NiBinaryStream {
     }
 };
 
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1006,7 +1006,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value
 
 // @f4 0x141cae9b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1018,7 +1018,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

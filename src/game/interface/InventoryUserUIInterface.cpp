@@ -2611,7 +2611,7 @@ uint32_t InventoryUserUIInterface_lambda_b2a4f8bf_operator_call(CallFunctorBE0* 
 namespace ns_InventoryUserUIInterface_lambda_e104b686_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -2688,7 +2688,7 @@ uint32_t NotInSetVisitor::InventoryUserUIInterface_lambda_1a0c8668_operator_call
 namespace ns_InventoryUserUIInterface_lambda_05892305_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -3038,7 +3038,7 @@ struct Stack
     void* spExtra;   // 0x18
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem
 {
     TESBoundObject* pObject;   // 0x00

@@ -310,7 +310,7 @@ public:
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, Actor* reference);
 
-// Remembers the references it is handed, one handle each.  src: reasoned name
+// Remembers the references it is handed, one handle each.  src: PDB 1.10.155 (name)
 class ChainExplosion {
 public:
     uint8_t unk0000[0x618];   // 0x000, fields this function does not touch

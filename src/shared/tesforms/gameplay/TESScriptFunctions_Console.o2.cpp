@@ -10403,7 +10403,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -11080,7 +11080,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -13112,7 +13112,7 @@ public:
     ListedObject** Items() const { return static_cast<ListedObject**>(data); }
 };
 
-// src: reasoned name. An owner with an object list at +0x100.
+// src: PDB 1.10.155 (name). An owner with an object list at +0x100.
 class TESQuest {
 public:
     void TESQuest_ForEachStage_lambda_d9673309(ObjectTarget* const& target);

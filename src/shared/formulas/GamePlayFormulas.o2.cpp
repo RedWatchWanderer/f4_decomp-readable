@@ -1174,7 +1174,7 @@ bool GamePlayFormulas_lambda_2810fcd9_helper_func_cdecl(void* aHandle) {
 // @f4 0x140665a80  shared/ai/ActorValue.h:217
 namespace ns_ActorValue_QEXPERIENCE {
 // ActorValue_QEXPERIENCE: the pointer at +0xD0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1216,7 +1216,7 @@ void* ActorValue_QEXPERIENCE()
 // @f4 0x140665aa0  shared/ai/ActorValue.h:231
 namespace ns_ActorValue_QLUCK {
 // ActorValue_QLUCK: the pointer at +0x140 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

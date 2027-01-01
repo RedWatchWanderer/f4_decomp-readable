@@ -726,7 +726,7 @@ struct nsQuestMenuUtils_GetQuestTargetInfoFunctor {
     uint32_t iFormId;  // 0x0c
 };
 
-// The owner holding a state word at 0x0c.  src: reasoned name
+// The owner holding a state word at 0x0c.  src: PDB 1.10.155 (name)
 struct BGSInstancedQuestObjective {
     void* pObjective;       // 0x00
     uint8_t pad08[0x04];

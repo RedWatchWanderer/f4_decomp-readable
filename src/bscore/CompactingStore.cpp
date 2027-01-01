@@ -946,7 +946,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 // Runs the locked update step of the object.  src: reasoned name
 extern "C" void CompactingStore_Store_RequestCompact(void* self, uint64_t value);
 
-// A one-word busy flag.  src: reasoned name
+// A one-word busy flag.  src: PDB 1.10.155 (name)
 struct BSNonReentrantSpinLock {
     volatile long uiLock;  // 0x00
 };

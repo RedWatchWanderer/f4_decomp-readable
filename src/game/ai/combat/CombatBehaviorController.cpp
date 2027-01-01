@@ -982,7 +982,7 @@ extern "C" bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource
 // Grows the table.  src: traced callee
 extern "C" void BSTScatterTableBase_Rehash_CombatBehaviorResource(void* pMap);
 
-// The key/value entry the map stores.  src: reasoned name
+// The key/value entry the map stores.  src: PDB 1.10.155 (name)
 struct CombatBehaviorResource {
     uint8_t m_pad00[0x18];
     uint64_t ResourceID;   // +0x18

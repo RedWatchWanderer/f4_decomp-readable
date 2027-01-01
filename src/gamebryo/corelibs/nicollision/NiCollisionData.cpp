@@ -1145,7 +1145,7 @@ void TransferStreamWord(NiBinaryStream* os, void* value)
 
 // @f4 0x141be0fd0  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1162,7 +1162,7 @@ struct NiBinaryStream {
     }
 };
 
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1180,7 +1180,7 @@ void NiStream::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* value)
 
 // @f4 0x141be1000  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1197,7 +1197,7 @@ struct NiBinaryStream {
     }
 };
 
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1215,7 +1215,7 @@ void NiStream::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 
 // @f4 0x141be1030  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1227,7 +1227,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1245,7 +1245,7 @@ void NiStream::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* value)
 
 // @f4 0x141be1060  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1257,7 +1257,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

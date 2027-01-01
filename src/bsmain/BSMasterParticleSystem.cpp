@@ -1442,7 +1442,7 @@ uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
 
 // @f4 0x141cfb390  bsmain/BSPSysMultiTargetEmitterCtlr.h:52
 // BSPSysMultiTargetEmitterCtlr_QMaxEmitters: returns the 16-bit value at +0x88.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSPSysMultiTargetEmitterCtlr {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

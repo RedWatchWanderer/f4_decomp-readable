@@ -299,7 +299,7 @@ class hkbSymbolIdMap : public hkReferencedObject
 {
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class hkbSequenceStringData : public hkReferencedObject
 {
 public:

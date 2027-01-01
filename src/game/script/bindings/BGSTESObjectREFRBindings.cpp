@@ -18572,7 +18572,7 @@ void BGSListForm::ForEachInList(void* arFunc)
 
 // @f4 0x14141df50  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4843f1a1 {
-// The inner object whose members are updated under a spin lock.  src: reasoned name
+// The inner object whose members are updated under a spin lock.  src: PDB 1.10.155 (name)
 struct BGSInventoryList
 {
     unsigned char unknown00[0x58];  // 0x00

@@ -146,7 +146,7 @@ struct Actor {
     virtual void SetAltered(bool enable);  // slot 0x148
 };
 
-// The owner whose flags word lives at +0x10.  src: reasoned name
+// The owner whose flags word lives at +0x10.  src: PDB 1.10.155 (name)
 struct NavMesh {
     char pad00[0x10];
     uint32_t iFormFlags;  // +0x10

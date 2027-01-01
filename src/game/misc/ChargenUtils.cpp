@@ -14339,7 +14339,7 @@ void BGSCharacterTint_Template_Group_QName(void)
 // @f4 0x140cba050  shared/tesforms/gameplay/BGSColorForm.h:54
 namespace ns_BGSColorForm_QPlayable {
 // BGSColorForm_QPlayable: the lowest bit of the flags at +0x40.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSColorForm {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08

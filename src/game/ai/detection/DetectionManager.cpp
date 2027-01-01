@@ -1898,7 +1898,7 @@ void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::RemoveFast(unsi
 
 // @f4 0x140f61cf0  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveLast {
-// A reference-counted engine object with the count at +0x08.  src: reasoned name
+// A reference-counted engine object with the count at +0x08.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual void Unknown0();  // +0x00

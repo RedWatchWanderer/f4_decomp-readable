@@ -592,7 +592,7 @@ public:
     }
 };
 
-// src: reasoned name (the write lock protects the record arrays)
+// src: PDB 1.10.155 (name) (the write lock protects the record arrays)
 class ActorValueStorage {
 public:
     void ActorValueStorage_DeleteModifiers(const TESForm* form);

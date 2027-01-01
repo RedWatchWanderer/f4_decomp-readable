@@ -475,7 +475,7 @@ class ForwardTarget;
 
 void* CombatState_Disarmed(ForwardTarget* target);  // the forwarded call
 
-// src: reasoned name. An owner holding the target pointer at +0x48.
+// src: PDB 1.10.155 (name). An owner holding the target pointer at +0x48.
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
@@ -840,7 +840,7 @@ class ForwardTarget;
 
 void* CombatState_DamagedByAttacker(ForwardTarget* target);  // the forwarded call
 
-// src: reasoned name. An owner holding the target pointer at +0x48.
+// src: PDB 1.10.155 (name). An owner holding the target pointer at +0x48.
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
@@ -898,7 +898,7 @@ struct CombatInventory {
 struct ChildArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// src: reasoned name. An owner with a linked part at +0x48, a state block at +0x50 and children at +0x98.
+// src: PDB 1.10.155 (name). An owner with a linked part at +0x48, a state block at +0x50 and children at +0x98.
 class CombatController {
 public:
     void CombatController_UpdateAimLocation();  // finishes the refresh
@@ -1091,7 +1091,7 @@ namespace ns_CombatController_RemoveTarget {
 struct Part;
 void CombatGroup_RemoveTarget_Actor(Part* part);
 
-// An object with an optional part at +0x40.  src: reasoned name
+// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1112,7 +1112,7 @@ namespace ns_CombatController_IsActoraCombatTarget {
 struct Part;
 bool CombatGroup_IsTarget(Part* part);
 
-// An object with an optional part at +0x40.  src: reasoned name
+// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1367,14 +1367,14 @@ void CombatController::RemoveTargetSelector(void* apTargetSelector)
 
 // @f4 0x14089ea20  game/ai/combat/CombatController.cpp:903
 namespace ns_CombatController_SetDefaultTargetSelector {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct CombatTargetSelector {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x118.  src: reasoned name
+// An object holding a counted pointer at +0x118.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
     CombatTargetSelector* spDefaultTargetSelector;
@@ -2240,7 +2240,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
 // @f4 0x1408a06c0  game/ai/combat/CombatController.cpp:1197
 namespace ns_CombatController_CheckAim_ActorStance_2 {
 // The optional object consulted first; its report method is vtable slot 6.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class CombatAimController {
 public:
     virtual void Slot0();
@@ -2255,7 +2255,7 @@ public:
     uint32_t Flags;  // +0x34
 };
 
-// The owning request.  src: reasoned name
+// The owning request.  src: PDB 1.10.155 (name)
 struct CombatController {
     uint8_t m_pad00[0xb0];
     CombatAimController* pActiveAimController;  // +0xb0
@@ -4422,7 +4422,7 @@ struct BSTArray_NiPointer_CombatArea {
     void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t removeCount);  // removes entries from the list
 };
 
-// src: reasoned name. An owner of the entry list with a current entry at +0xf8.
+// src: PDB 1.10.155 (name). An owner of the entry list with a current entry at +0xf8.
 class CombatController {
 public:
     void CombatController_UpdateActiveCombatArea();  // picks a new current entry
@@ -9674,7 +9674,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatController_2(void*, void* apB
 
 // @f4 0x1408a8dc0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -9718,7 +9718,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems(BSTArray_
 
 // @f4 0x1408a8e10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_DestructItems {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -10101,7 +10101,7 @@ float TESRace_QAimAngleTolerance(const FieldHolder_f32_1c8* holder)
 
 // @f4 0x1408a9430  game/ai/combat/CombatAimController.h:83
 namespace ns_CombatAimController_QAimEnabled {
-// src: reasoned name. A request's flags word at +0x34.
+// src: PDB 1.10.155 (name). A request's flags word at +0x34.
 struct CombatAimController {
     char unk00[0x34];
     uint32_t Flags;  // 34
@@ -10298,7 +10298,7 @@ uint32_t CombatViewController_QEnabled(const FlagsAt2c* object)
 
 // @f4 0x1408a9520  game/ai/AITimer.h:40
 namespace ns_AITimer_QEndTime {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct AITimer {
     float fStartTime;  // 0
     float fTargetTime;  // 4

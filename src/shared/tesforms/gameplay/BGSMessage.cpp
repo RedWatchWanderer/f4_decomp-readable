@@ -893,7 +893,7 @@ ConcreteFormFactory<BGSMessage, 108>::ConcreteFormFactory(const char* name)
 // @f4 0x1404b6000  shared/tesforms/gameplay/BGSMessage.h:51
 namespace ns_MESSAGEBOX_BUTTON_ctor {
 // MESSAGEBOX_BUTTON_ctor: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESCondition {
     uint64_t pHead;  // 00
 

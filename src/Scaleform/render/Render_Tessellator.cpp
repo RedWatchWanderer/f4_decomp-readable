@@ -3663,7 +3663,7 @@ Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::SetRectToR
 // @f4 0x142374770  Scaleform/render/Render_Tessellator.cpp:186
 // name: copy record
 
-// src: reasoned name (copies a float, its >0 flag and a dword from a source record into a target object)
+// src: PDB 1.10.155 (name) (copies a float, its >0 flag and a dword from a source record into a target object)
 namespace Scaleform
 {
     namespace Render

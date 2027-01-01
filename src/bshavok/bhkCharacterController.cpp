@@ -2866,14 +2866,14 @@ extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* 
 
 // @f4 0x141d9a850  bshavok/bhkCharacterController.cpp:2459
 namespace ns_bhkCharacterController_SetSupportBody {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x390.  src: reasoned name
+// An object holding a counted pointer at +0x390.  src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x390];
     bhkNPCollisionObject* spSupportBody;
@@ -2909,14 +2909,14 @@ bhkNPCollisionObject* bhkCharacterController::GetSupportBody() { return spSuppor
 
 // @f4 0x141d9a8a0  bshavok/bhkCharacterController.cpp:2471
 namespace ns_bhkCharacterController_SetBumpedBody {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a0.  src: reasoned name
+// An object holding a counted pointer at +0x3a0.  src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a0];
     bhkNPCollisionObject* spBumpedBody;
@@ -2952,14 +2952,14 @@ bhkNPCollisionObject* bhkCharacterController::GetBumpedBody() { return spBumpedB
 
 // @f4 0x141d9a8f0  bshavok/bhkCharacterController.cpp:2483
 namespace ns_bhkCharacterController_SetBumpedCharacterController {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a8.  src: reasoned name
+// An object holding a counted pointer at +0x3a8.  src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a8];
     bhkNPCollisionObject* spBumpedCharCollisionObject;
@@ -7539,7 +7539,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
 // A reference counted object whose DeleteThis is the second virtual.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Destroy(uint32_t flags);  // slot 0
     virtual void DeleteThis();                // slot 1
@@ -7547,7 +7547,7 @@ struct NiRefObject {
 };
 
 // The object being destroyed; its payload sits at +0x30.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct DamageImpactData {
     char pad0[0x30];
     NiRefObject* spColObj;  // +0x30

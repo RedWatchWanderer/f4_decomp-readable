@@ -690,7 +690,7 @@ struct NiCamera {
     NiPoint3 m_kWorld_m_Translate;
 };
 
-// An object with an optional part at +0x34a8.  src: reasoned name
+// An object with an optional part at +0x34a8.  src: PDB 1.10.155 (name)
 struct BSFaceGenManager {
     char unknown000[0x34a8];
     NiCamera* pWorldCamera;
@@ -1241,7 +1241,7 @@ BSFaceGenPendingHeadData::BSFaceGenPendingHeadData(TESNPC* apNPC, BSPointerHandl
 // @f4 0x14067aca0  shared/facegen/BSFaceGenManager.cpp:1473
 namespace ns_BSFaceGenPendingHeadData_GetDescription {
 // The reference header every form carries at +0x20: the deleting virtual and
-// the reference count.  src: reasoned name (shared release code)
+// the reference count.  src: PDB 1.10.155 (name) (shared release code)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -4201,7 +4201,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSFaceGenDB
 
 // @f4 0x14067e0a0  gamebryo/corelibs/nimain/nigeometrydataiterators.h:424
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiGeometryDataIteratorNiPoint3 {
     const NiPoint3* m_pvCurrentPosition;
 

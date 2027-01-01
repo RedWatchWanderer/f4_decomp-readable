@@ -4785,7 +4785,7 @@ void* AIProcess_GetReplayDelayArray(Part* part)
 int AIProcess_GetReplayDelayArray(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7419,7 +7419,7 @@ void* AIProcess_GetCharController(Part* part)
 int AIProcess_GetCharController(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7789,7 +7789,7 @@ namespace ns_Actor_GetRagdollPenetrationUtil {
 struct Part;
 bool AIProcess_GetRagdollPenetrationUtil(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7860,7 +7860,7 @@ unsigned int Actor::CheckHighDetail()
 namespace ns_Actor_InitLastTimeProcessed {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7948,7 +7948,7 @@ extern "C" uint32_t Actor_GetCurrentProcessType(void* rcx)
 // @f4 0x140d73df0  game/ai/Actor.cpp:16576
 namespace ns_Actor_SetAlert {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7970,7 +7970,7 @@ namespace ns_Actor_GetAlert {
 struct Part;
 bool AIProcess_GetAlert(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -11069,7 +11069,7 @@ bool Actor::GetKillQueued()
 // @f4 0x140d787a0  game/ai/Actor.cpp:13072
 namespace ns_Actor_SetKillQueued {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -11110,7 +11110,7 @@ bool Actor_GetRagdollInstant(Actor* self)
 // @f4 0x140d787f0  game/ai/Actor.cpp:13085
 namespace ns_Actor_SetRagdollInstant {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -16473,7 +16473,7 @@ extern "C" bool Actor_IsAlarmed(Actor* self)
 namespace ns_Actor_ClearProcessAcquireList {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -20437,7 +20437,7 @@ namespace ns_Actor_GetCommandState {
 struct Part;
 bool AIProcess_GetCommandState(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -20459,7 +20459,7 @@ namespace ns_Actor_GetCommandWorkshopState {
 struct Part;
 bool AIProcess_GetCommandWorkShopState(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -21285,7 +21285,7 @@ bool Actor::Get3DUpdateFlag() const
 // @f4 0x140d8e250  game/ai/Actor.cpp:11209
 namespace ns_Actor_Set3DUpdateFlag {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -21304,7 +21304,7 @@ void Actor_Set3DUpdateFlag(Actor* owner)
 // @f4 0x140d8e270  game/ai/Actor.cpp:11217
 namespace ns_Actor_ClearAll3DUpdateFlags {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -24515,7 +24515,7 @@ namespace ns_Actor_GetSequencer {
 struct Part;
 int AIProcess_GetAnimationSequencer(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -26290,7 +26290,7 @@ namespace ns_Actor_IsContinuingPackageforPC {
 struct Part;
 bool AIProcess_ContinuingPackageforPC(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -26311,7 +26311,7 @@ bool Actor::Actor_IsContinuingPackageforPC()
 namespace ns_Actor_SetIsContinuingPackage {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -26403,7 +26403,7 @@ unsigned char Actor::IsCloseToGround(float afHeight)
 // @f4 0x140d9c270  game/ai/Actor.cpp:3188
 namespace ns_Actor_IsRunningRunOnce {
 // Actor_IsRunningRunOnce: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -26821,7 +26821,7 @@ bool Actor::GetShowHealthBar()
 // @f4 0x140d9c3f0  game/ai/Actor.cpp:19946
 namespace ns_Actor_SetFaceGenGeomHandle {
 // Actor_SetFaceGenGeomHandle: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -28377,7 +28377,7 @@ void Actor_UseSkill()
 // @f4 0x140da2170  game/ai/Actor.cpp:19446
 namespace ns_Actor_AddDynamicIdleCRC {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -28396,7 +28396,7 @@ void Actor_AddDynamicIdleCRC(Actor* owner)
 // @f4 0x140da2190  game/ai/Actor.cpp:19455
 namespace ns_Actor_GetPreviousDynamicIdleCRCS {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -30913,7 +30913,7 @@ uint64_t Actor_GetPerkRank(Actor* self, uint64_t apPerk)
 namespace ns_Actor_AddPerkEntry {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -30934,7 +30934,7 @@ void Actor::AddPerkEntry()
 namespace ns_Actor_RemovePerkEntry {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;

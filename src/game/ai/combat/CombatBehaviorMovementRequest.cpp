@@ -269,14 +269,14 @@ void CombatState::CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* apSa
 // @f4 0x1408825a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:94
 namespace ns_CombatBehaviorContextMovementRequest_LoadGame {
 class BGSLoadFormBuffer;
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct CombatMovementRequest {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08
     int32_t m_uiRefCount;         // +0x08
 };
 
-// The owner holding one reference-counted slot.  src: reasoned name
+// The owner holding one reference-counted slot.  src: PDB 1.10.155 (name)
 struct CombatBehaviorContextMovementRequest {
     CombatMovementRequest* spRequest;       // +0x00
     void LoadGame(BGSLoadFormBuffer* arg);
@@ -881,7 +881,7 @@ CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_ctor_CombatPa
 
 // @f4 0x140882d70  game/ai/combat/CombatBehaviorMovementRequest.cpp:263
 namespace ns_CombatMovementRequestFollowActor_Clear {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CombatPath {
 public:
     virtual ~CombatPath();
@@ -890,7 +890,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. An object holding a counted reference at +0x18.
+// src: PDB 1.10.155 (name). An object holding a counted reference at +0x18.
 struct CombatMovementRequestFollowActor {
     char unk00[0x18];
     CombatPath* spPath;  // 18
@@ -1987,7 +1987,7 @@ struct StackElement {
     void CombatBehaviorAcquireResource_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -2019,7 +2019,7 @@ struct CombatStaticBlackboardMemberArray {
 CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest();
 void CombatBehaviorContextMovementRequest_dtor(void* block);
 
-// A bump allocator working downwards through its buffer.  src: reasoned name
+// A bump allocator working downwards through its buffer.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char* pBuffer;            // +0x0
     uint32_t uiBufferSize;     // +0x8
@@ -2038,7 +2038,7 @@ void CombatBehaviorStack::Release()
 
 // @f4 0x140883f10  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMovementRequest {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2047,7 +2047,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -2080,7 +2080,7 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x140883f40  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWaitForMovementRequest {
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -2705,7 +2705,7 @@ CombatDelegate_void_CombatMovementRequestEvent* CombatDelegate_void_cdecl_Combat
 
 // @f4 0x140884800  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -3228,7 +3228,7 @@ void CombatBehaviorWaitForMovementRequest_dtor(CombatBehaviorWaitForMovementRequ
 
 // @f4 0x140884e40
 namespace ns_CombatMovementRequestFollowActor_dtor {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CombatPath {
 public:
     virtual ~CombatPath();
@@ -3237,7 +3237,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. An object that holds a counted reference at +0x18.
+// src: PDB 1.10.155 (name). An object that holds a counted reference at +0x18.
 struct CombatMovementRequestFollowActor {
     char pad00[0x18];               // 00
     CombatPath* spPath;  // 18
@@ -4019,7 +4019,7 @@ void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMove
 // @f4 0x140885820  game/ai/combat/CombatBlackboard.h:124
 namespace ns_CombatBlackboard_CheckFlag {
 
-// src: reasoned name. What is tested against the mask.
+// src: PDB 1.10.155 (name). What is tested against the mask.
 struct CombatBlackboardFlag {
     char unk00[8];
     uint32_t uiFlag;  // 08
@@ -4497,7 +4497,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread*
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorWaitForMovementRequest_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -4772,7 +4772,7 @@ void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Fail(void* addre
 
 // @f4 0x140885ea0  game/ai/combat/CombatBlackboard.inl:561
 namespace ns_FindCombatBlackboardMember {
-// src: reasoned name. An object with a pointer at +0x8.
+// src: PDB 1.10.155 (name). An object with a pointer at +0x8.
 struct CombatBlackboardMemberBase {
     char unk00[0x8];
     void* Name;  // 8

@@ -100,7 +100,7 @@ struct hknpCdBodyBase {
 struct hknpCdBody : public hknpCdBodyBase {
 };
 
-// The body properties a shape tag is decoded against.  src: reasoned name
+// The body properties a shape tag is decoded against.  src: PDB 1.10.155 (name)
 struct hknpQueryFilterData {
     uint16_t m_materialId;
     uint32_t m_collisionFilterInfo;

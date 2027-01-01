@@ -705,7 +705,7 @@ extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
 
 // The object the context caches, reference-counted at +0x30.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct IOTask
 {
     virtual ~IOTask();  // vtable slot 0
@@ -722,7 +722,7 @@ struct BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles
     int ePriority;           // +0x18
 };
 
-// The owner of the element data.  src: reasoned name
+// The owner of the element data.  src: PDB 1.10.155 (name)
 struct TESModel
 {
     char pad0[0x18];

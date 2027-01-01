@@ -4982,7 +4982,7 @@ namespace ns_SetItemOriginalReferenceFunctor_WriteDataImpl {
 struct Unused;
 struct Target;
 
-// A source with a 32-bit value at +0x10.  src: reasoned name
+// A source with a 32-bit value at +0x10.  src: PDB 1.10.155 (name)
 struct SetItemOriginalReferenceFunctor {
     char unknown000[0x10];
     uint32_t hRef;

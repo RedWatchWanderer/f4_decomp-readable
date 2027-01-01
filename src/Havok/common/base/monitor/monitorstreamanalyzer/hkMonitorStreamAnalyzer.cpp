@@ -4016,7 +4016,7 @@ public:
 class hkMonitorStreamAnalyzer
 {
 public:
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     struct Node
     {
         uint64_t unk00; // src: reasoned name

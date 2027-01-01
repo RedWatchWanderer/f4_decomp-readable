@@ -3254,7 +3254,7 @@ struct TESRace
     float Data_fMaxRoll;   // 0x274
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x418];
@@ -3874,7 +3874,7 @@ void Actor::UpdateVoiceTimer(bool abForce)
 
 // @f4 0x140dab4d0  game/ai/Actor.cpp:29569
 namespace ns_Actor_CalculateViewDelta {
-// src: reasoned name; three coordinates passed to the direction calculation.
+// src: PDB 1.10.155 (name); three coordinates passed to the direction calculation.
 struct NiPoint3 {
     float x;
     float y;

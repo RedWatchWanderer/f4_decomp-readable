@@ -2113,14 +2113,14 @@ void BSEffectShaderData::SetLighting(bool abLit) { bLighting = abLit; }
 
 // @f4 0x140313440  bsshader/shaders/BSEffectShaderData.h:89
 namespace ns_BSEffectShaderData_SetPaletteTexture {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiTexture {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x18.  src: reasoned name
+// An object holding a counted pointer at +0x18.  src: PDB 1.10.155 (name)
 struct BSEffectShaderData {
     char unknown000[0x18];
     NiTexture* spPaletteTexture;

@@ -2556,7 +2556,7 @@ void ButtonHintData_dtor(ButtonHintData* bindings)
 
 // @f4 0x140a8cf10
 namespace ns_QuickContainerStateData_dtor {
-// src: reasoned name. The object being torn down, seen as the members its destructor visits.
+// src: PDB 1.10.155 (name). The object being torn down, seen as the members its destructor visits.
 struct QuickContainerStateData {
     char unk0[0x90];  // 0
     char AButtonText[8];    // 90

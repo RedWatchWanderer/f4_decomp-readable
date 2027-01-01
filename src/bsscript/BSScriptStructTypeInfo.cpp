@@ -1381,7 +1381,7 @@ void StructTypeInfo::GetVariableHash()
 
 // @f4 0x14271a3d0  bsscript/BSScriptStructTypeInfo.cpp:212
 namespace ns_BSScript_StructTypeInfo_Clear {
-// The engine's fixed string; only its destructor is used here.  src: reasoned name
+// The engine's fixed string; only its destructor is used here.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     ~BSFixedString();

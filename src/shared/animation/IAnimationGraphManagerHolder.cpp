@@ -76,7 +76,7 @@ bool IAnimationGraphManagerHolder_lambda_4b841932_operator_call(void* context, M
 
 // @f4 0x14081cdb0  shared/animation/IAnimationGraphManagerHolder.cpp:40
 namespace ns_IAnimationGraphManagerHolder_HasAnimationGraphManager {
-// src: reasoned name. A counted object handed back through an out parameter (count at +8, deleted at zero).
+// src: PDB 1.10.155 (name). A counted object handed back through an out parameter (count at +8, deleted at zero).
 class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
@@ -1006,7 +1006,7 @@ namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray 
 // The per-thread flag this call raises.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-// The refcounted result object.  src: reasoned name
+// The refcounted result object.  src: PDB 1.10.155 (name)
 class BSAnimationGraphManager
 {
 public:
@@ -3904,7 +3904,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
 // @f4 0x140820dc0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount {
-// src: reasoned name. A counted object (count at +8), deleted through its virtual destructor at zero.
+// src: PDB 1.10.155 (name). A counted object (count at +8), deleted through its virtual destructor at zero.
 class BShkbAnimationGraph {
 public:
     virtual ~BShkbAnimationGraph();

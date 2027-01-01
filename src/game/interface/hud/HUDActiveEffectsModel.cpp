@@ -1226,7 +1226,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_7136aa7d()
 
 // @f4 0x140a0b4b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_7136aa7d {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -2409,7 +2409,7 @@ struct EffectSetting {
     float data_fTaperDuration;    // C8
 };
 
-// src: reasoned name. An object with its record at +0x10.
+// src: PDB 1.10.155 (name). An object with its record at +0x10.
 struct EffectItem {
     char unk00[0x10];
     EffectSetting* pEffectSetting;  // 10

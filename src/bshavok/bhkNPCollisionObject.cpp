@@ -551,13 +551,13 @@ namespace ns_bhkNPCollisionObject_IsBodyConstrainedChild {
 struct EntryContainer;
 
 // One entry of the container; the value compared below sits at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hknpConstraintCinfo {
     char pad00[8];
     uint32_t m_bodyA;  // +0x08
 };
 
-// The object holding the container and the value it looks for.  src: reasoned name
+// The object holding the container and the value it looks for.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char pad00[0x20];
     EntryContainer* spSystem;  // +0x20

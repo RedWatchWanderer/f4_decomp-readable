@@ -1902,7 +1902,7 @@ extern "C" void CombatRange_SaveGame(void* target, void* buffer);
 // Grows the buffer to the given byte size.  src: reasoned name
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t size);
 
-// Byte-addressed growable buffer.  src: reasoned name
+// Byte-addressed growable buffer.  src: PDB 1.10.155 (name)
 struct BGSSaveFormBuffer {
     char pad000[8];
     char* Buffer;         // +8

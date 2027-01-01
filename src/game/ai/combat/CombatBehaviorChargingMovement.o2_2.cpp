@@ -1741,7 +1741,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ObjectCallGuard* guard);           
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorChargePast_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -1770,7 +1770,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ObjectCallGuard* guard);           
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorContextChargingMovement_ProcessEvent_CombatActorHitEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -1799,7 +1799,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ObjectCallGuard* guard);           
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorContextChargingMovement_ProcessEvent_CombatMeleeAttackEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -1828,7 +1828,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ObjectCallGuard* guard);           
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorFlipDynamicObject_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -1857,7 +1857,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ObjectCallGuard* guard);           
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorSideswipe_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -1886,7 +1886,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ObjectCallGuard* guard);           
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorSprintAway_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -2121,7 +2121,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit(void* apArg1, C
 
 // @f4 0x14086ff90  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Exit {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2187,7 +2187,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Exit(void* unused
 
 // @f4 0x140870000  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2228,7 +2228,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit(void* owner, Com
 
 // @f4 0x140870040  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Exit {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2476,7 +2476,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Exit(void* unused
 
 // @f4 0x140870190  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Exit {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -10263,7 +10263,7 @@ AStarQueue<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::PopFront() {
 
 // @f4 0x140878ee0  game/ai/combat/CombatBehaviorThread.h:81
 namespace ns_CombatBehaviorThread_QAborted {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct CombatBehaviorThread {
     char unk0[0x148];
     uint32_t eStatus;  // 148
@@ -10377,7 +10377,7 @@ StaticObject* FixedStrings_QAttackStopEvent()
 
 // @f4 0x140878f50  game/ai/combat/CombatEvents.h:37
 namespace ns_CombatActorHitEvent_QAttacker {
-// src: reasoned name. An object with a void* field at +0x0.
+// src: PDB 1.10.155 (name). An object with a void* field at +0x0.
 struct CombatActorHitEvent {
     Actor* pAttacker;  // 0
     void* QAttacker() const;
@@ -10392,7 +10392,7 @@ void* CombatActorHitEvent::QAttacker() const
 
 // @f4 0x140878f60  game/ai/combat/CombatEvents.h:61
 namespace ns_CombatMeleeAttackEvent_QAttacker {
-// src: reasoned name. An object with a void* field at +0x0.
+// src: PDB 1.10.155 (name). An object with a void* field at +0x0.
 struct CombatMeleeAttackEvent {
     Actor* pAttacker;  // 0
     void* QAttacker() const;
@@ -10610,7 +10610,7 @@ void* CombatController_QCombatInventory(const FieldHolder_ptr_50* holder)
 
 // @f4 0x140879080  game/ai/combat/CombatBehaviorThread.h:75
 namespace ns_CombatBehaviorThread_QCompleted {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct CombatBehaviorThread {
     char unk0[0x138];
     CombatBehaviorTreeNode* pCurrentNode;  // 138
@@ -11150,7 +11150,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -11197,7 +11197,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -11244,7 +11244,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -11291,7 +11291,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -11338,7 +11338,7 @@ bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -11385,7 +11385,7 @@ bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -11432,7 +11432,7 @@ bool CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -12302,7 +12302,7 @@ namespace ns_CombatBehaviorFallbackSelector_NextChildSelector_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
 // A growable byte buffer: element size four, capacity and length both in bytes.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSSaveFormBuffer {
     void* unknown0;     // +0x00
     uint8_t* Buffer;      // +0x08

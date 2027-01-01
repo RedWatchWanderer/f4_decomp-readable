@@ -1001,14 +1001,14 @@ void DirtyTracked::NiGeometryData_MarkAsChanged(uint16_t usFlags)
 
 // @f4 0x141baf550  gamebryo/corelibs/nimain/NiGeometryData.cpp:336
 namespace ns_NiGeometryData_SetAdditionalGeometryData {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiAdditionalGeometryData {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x60.  src: reasoned name
+// An object holding a counted pointer at +0x60.  src: PDB 1.10.155 (name)
 struct NiGeometryData {
     char unknown000[0x60];
     NiAdditionalGeometryData* m_spAdditionalGeomData;

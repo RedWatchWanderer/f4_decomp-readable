@@ -180,14 +180,14 @@ extern "C" void BGSAttackDataForm_Load(void* self, void* apOwner, void* apFile)
 
 // @f4 0x140138380  shared/formcomponents/BGSAttackDataForm.cpp:105
 namespace ns_BGSAttackDataForm_AllocateData {
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct BGSAttackDataMap {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08
     int32_t m_uiRefCount;         // +0x08
 };
 
-// The owner holding one reference-counted slot.  src: reasoned name
+// The owner holding one reference-counted slot.  src: PDB 1.10.155 (name)
 struct BGSAttackDataForm {
     char pad00[8];
     BGSAttackDataMap* spAttackDataMap;       // +0x08
@@ -229,14 +229,14 @@ void BGSAttackDataForm::AllocateData()
 
 // @f4 0x140138410  shared/formcomponents/BGSAttackDataForm.cpp:113
 namespace ns_BGSAttackDataForm_SetAttackDataMap {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BGSAttackDataMap {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x8.  src: reasoned name
+// An object holding a counted pointer at +0x8.  src: PDB 1.10.155 (name)
 struct BGSAttackDataForm {
     char unknown000[0x8];
     BGSAttackDataMap* spAttackDataMap;

@@ -824,7 +824,7 @@ extern "C" void NiCamera_WorldPtToScreenPt3(void* pTarget, void* pSource, void* 
                               void* pField4, void* pField8, float fConstant);
 
 
-// The owner holding the target.  src: reasoned name
+// The owner holding the target.  src: PDB 1.10.155 (name)
 struct UI3DSceneManager {
     uint8_t m_pad00[0x18];
     NiCamera* spUICamera;   // +0x18

@@ -535,7 +535,7 @@ int Date_CalculateDate_FullDate(uint64_t aFullDate)
 
 // @f4 0x1401ce920  shared/misc/Date.cpp:443
 namespace ns_Date_CalculateFullDate {
-// Field names: src: reasoned name
+// Field names: src: PDB 1.10.155 (name)
 struct FullDate
 {
     uint32_t month;

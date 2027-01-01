@@ -74,7 +74,7 @@ struct BSTArray_SubtitleInfo {
     char pad14[4];
 };
 
-// The registry guarded by the global lock.  src: reasoned name
+// The registry guarded by the global lock.  src: PDB 1.10.155 (name)
 struct SubtitleManager {
     char pad00[8];
     BSTArray_SubtitleInfo SubtitlePriorityArray;   // +0x08

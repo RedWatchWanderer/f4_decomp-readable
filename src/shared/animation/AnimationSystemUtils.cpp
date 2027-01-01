@@ -928,7 +928,7 @@ bool AnimationSystemUtils_ActivateGamebryoSequence(void*, void* arSequenceNameC)
 
 // @f4 0x140802650  shared/animation/AnimationSystemUtils.cpp:1000
 namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences {
-// An entry of the searched array.  src: reasoned name
+// An entry of the searched array.  src: PDB 1.10.155 (name)
 struct NiControllerSequence {
     unsigned char pad00[0x68];  // 0x00
     uint32_t m_eState;           // 0x68
@@ -1071,7 +1071,7 @@ void BSFixedString_dtor(BSFixedString* string);                                 
 int atexit_atonexit(void (*function)());  // atexit
 void atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC();  // destroys the static entry at exit
 
-// src: reasoned name. A named entry built once: a value, its name and a second name.
+// src: PDB 1.10.155 (name). A named entry built once: a value, its name and a second name.
 struct BSAnimationGraphEvent {
     void* uiHolderIDC;                // 00
     BSFixedString TagC;    // 08
@@ -1109,7 +1109,7 @@ void BSFixedString_dtor(BSFixedString* string);                                 
 int atexit_atonexit(void (*function)());  // atexit
 void atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC();  // destroys the static entry at exit
 
-// src: reasoned name. A named entry built once: a value, its name and a second name.
+// src: PDB 1.10.155 (name). A named entry built once: a value, its name and a second name.
 struct BSAnimationGraphEvent {
     void* uiHolderIDC;                // 00
     BSFixedString TagC;    // 08
@@ -1147,7 +1147,7 @@ void BSFixedString_dtor(BSFixedString* string);                                 
 int atexit_atonexit(void (*function)());  // atexit
 void atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC();  // destroys the static entry at exit
 
-// src: reasoned name. A named entry built once: a value, its name and a second name.
+// src: PDB 1.10.155 (name). A named entry built once: a value, its name and a second name.
 struct BSAnimationGraphEvent {
     void* uiHolderIDC;                // 00
     BSFixedString TagC;    // 08
@@ -1873,7 +1873,7 @@ void PreloadAnimationData() {
 
 // @f4 0x1408035f0  shared/animation/AnimationSystemUtils.cpp:1544
 namespace ns_AnimationSystemUtils_ClearPreloadedAnimationData {
-// src: reasoned name. A counted object (count at +0x30, deleted through its virtual destructor at zero).
+// src: PDB 1.10.155 (name). A counted object (count at +0x30, deleted through its virtual destructor at zero).
 class IOTask {
 public:
     virtual ~IOTask();

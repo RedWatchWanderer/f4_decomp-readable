@@ -71,7 +71,7 @@ struct File {
     Stream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x18.  src: reasoned name
+// A record with a 4-byte field at +0x18.  src: PDB 1.10.155 (name)
 struct NiCapsule {
     char unknown000[0x18];
     uint32_t m_fRadius;

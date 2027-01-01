@@ -43,7 +43,7 @@ struct BSStringT_char_1
     unsigned int m_u8;    // 0x08
 };
 
-// The object being constructed.  src: reasoned name
+// The object being constructed.  src: PDB 1.10.155 (name)
 struct BGSRegisteredStoryEvent
 {
     unsigned int uiUniqueID;    // 0x00

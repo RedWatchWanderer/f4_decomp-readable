@@ -1518,7 +1518,7 @@ BSCullingProcess::BSCullingProcess(NiVisibleArray* apVisibleSet)
 // @f4 0x141ccdf10  bsmain/BSCullingProcess.cpp:1680
 namespace ns_BSCullingProcess_dtor {
 // A polymorphic object owned by the culling process: the first virtual slot
-// destroys it, the second releases the last reference.  src: reasoned name
+// destroys it, the second releases the last reference.  src: PDB 1.10.155 (name)
 class BSPortalGraphEntry {
 public:
     virtual ~BSPortalGraphEntry();      // vtable +0x00
@@ -1994,7 +1994,7 @@ struct NiAccumulator {
     virtual bool RegisterObject(Arg* arg) = 0;  // vtable +0x168
 };
 
-// An object with an optional part at +0x190.  src: reasoned name
+// An object with an optional part at +0x190.  src: PDB 1.10.155 (name)
 struct BSCullingProcess {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;

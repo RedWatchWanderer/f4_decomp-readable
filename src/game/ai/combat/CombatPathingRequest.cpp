@@ -4683,7 +4683,7 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1)
 
 // @f4 0x1411f27d0
 namespace ns_CombatPathingRequestAdapter_dtor {
-// An object holding a counted pointer at +0x168.  src: reasoned name
+// An object holding a counted pointer at +0x168.  src: PDB 1.10.155 (name)
 struct CombatPathingRequestAdapter {
     char unknown000[0x168];
     RefObject* spRequest;

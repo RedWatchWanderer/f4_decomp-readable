@@ -230,7 +230,7 @@ struct Sub
     int m_i30;   // 0x30
 };
 
-// The caller.  src: reasoned name
+// The caller.  src: PDB 1.10.155 (name)
 struct BSIdleInputWatcher
 {
     char pad000[0x80];

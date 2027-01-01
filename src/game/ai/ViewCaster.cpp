@@ -344,7 +344,7 @@ uint32_t* ViewCasterBase_QActivatePickRef(Self* self, uint32_t* out)
 // @f4 0x1409dde50  game/ai/ViewCaster.cpp:198
 namespace ns_ViewCasterBase_QMagnetismRef {
 // The value the inner lookup returns; the dword of interest is at +0x04.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ViewCasterData {
     uint32_t pad00;
     uint32_t hMagnetismRef;   // +0x04

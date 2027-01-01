@@ -55,7 +55,7 @@ struct TableDescriptor
 extern "C" TableDescriptor* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 // One insert request.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HUDInventoryChangeMessageEvent
 {
     void* pBoundObject;            // +0x00

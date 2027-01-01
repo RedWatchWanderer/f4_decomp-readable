@@ -2331,7 +2331,7 @@ struct IFormFactory {
     FormVtbl* m_pVtable;   // +0x00
 };
 
-// The object whose type byte is looked up.  src: reasoned name
+// The object whose type byte is looked up.  src: PDB 1.10.155 (name)
 struct TESBoundObject {
     uint8_t m_pad00[0x1a];
     uint8_t cFormType;   // +0x1a

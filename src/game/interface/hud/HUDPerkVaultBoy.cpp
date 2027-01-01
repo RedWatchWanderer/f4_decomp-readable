@@ -1841,7 +1841,7 @@ AssignedOptional18* BSTOptional_HUDPerkVaultBoyData_operator_assign(AssignedOpti
 
 // @f4 0x140a788c0
 namespace ns_HUDPerkVaultBoyData_operator_assign {
-// src: reasoned name. A string followed by plain fields.
+// src: PDB 1.10.155 (name). A string followed by plain fields.
 struct HUDPerkVaultBoyData {
     void* SwfName;      // 00  string
     void* pSoundForm;     // 08

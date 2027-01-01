@@ -14462,7 +14462,7 @@ void BGSLoadGameBuffer::DeleteBuffer()
 // @f4 0x140127f50  game/savegame/buffers/BGSSaveLoadBuffer.h:86
 namespace ns_BGSSaveLoadScrapBuffer_DeleteBuffer {
 // A scrap-heap-backed array: the data block, the heap that owns it and the
-// element count.  src: reasoned name (BSScrapArray layout)
+// element count.  src: PDB 1.10.155 (name) (BSScrapArray layout)
 struct BGSSaveLoadScrapBuffer
 {
     void* pBuffer;        // 0x00

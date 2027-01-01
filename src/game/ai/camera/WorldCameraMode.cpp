@@ -581,7 +581,7 @@ extern "C" uint64_t BSTimer_GetHighPrecisionTime(void* timer);
 // Updates the frame timer with the elapsed time.  src: reasoned name
 extern "C" void BSTimer_Update_uint(void* timer, uint64_t elapsed);
 
-// The per-frame parameters handed to the renderer.  src: reasoned name
+// The per-frame parameters handed to the renderer.  src: PDB 1.10.155 (name)
 struct NiUpdateData {
     float fTime;         // 0x00
     uint64_t pCamera;  // 0x08
@@ -1609,7 +1609,7 @@ int MoveMapRefFunctor_operator_call(Mgr* self, TESObjectREFR* apRef)
 namespace ns_BSTimer_GetHighPrecisionTickCount {
 extern uint64_t BSTimer_uiFrequency;  // the tick frequency
 
-// src: reasoned name. A timer holding its 64-bit start tick at +0.
+// src: PDB 1.10.155 (name). A timer holding its 64-bit start tick at +0.
 class BSTimer {
 public:
     uint64_t BSTimer_GetHighPrecisionTime();  // the current tick

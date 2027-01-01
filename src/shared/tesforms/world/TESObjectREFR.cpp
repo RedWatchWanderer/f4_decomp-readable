@@ -9852,7 +9852,7 @@ struct ExtraSayToTopicInfo {
     TESTopicInfo* topicInfo;
 };
 
-// A reference with its extra data list at +0x100.  src: reasoned name
+// A reference with its extra data list at +0x100.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0x100];
     ExtraDataList* spExtraList;
@@ -11046,7 +11046,7 @@ bool TESObjectREFR::TESObjectREFR_HasSpellEffectLight()
 // @f4 0x1403f8d60  shared/tesforms/world/TESObjectREFR.cpp:9882
 namespace ns_TESObjectREFR_SetSpellEffectLight {
 // A reference-counted engine object whose second vtable slot destroys it.
-// src: reasoned name (count at +8, second vtable slot).
+// src: PDB 1.10.155 (name) (count at +8, second vtable slot).
 struct NiRefObject {
     virtual void Unused00();
     virtual void DeleteThis();
@@ -11054,7 +11054,7 @@ struct NiRefObject {
 };
 
 // Two references and a weight handed to the helper by address.
-// src: reasoned name (the helper may replace either reference).
+// src: PDB 1.10.155 (name) (the helper may replace either reference).
 struct REFR_LIGHT {
     NiRefObject* spLight;       // +0x00
     NiRefObject* spBSLight;      // +0x08
@@ -12834,7 +12834,7 @@ namespace ns_TESObjectREFR_UnregisterInventoryEventSink {
 struct Part;
 void BSTEventSource_BGSInventoryListEvent_Event_UnregisterSink(Part* part);
 
-// An object with an optional part at +0xf8.  src: reasoned name
+// An object with an optional part at +0xf8.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0xf8];
     Part* pInventoryList;
@@ -12853,7 +12853,7 @@ void TESObjectREFR::TESObjectREFR_UnregisterInventoryEventSink()
 // @f4 0x1403fb410  shared/tesforms/world/TESObjectREFR.cpp:19606
 namespace ns_TESObjectREFR_GetInventoryDisplayFullName {
 // TESObjectREFR_GetInventoryDisplayFullName: passes the call on to the object held at +0xF8.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSInventoryList {
     uint64_t mLock;  // 00
 
@@ -18312,7 +18312,7 @@ struct LOADED_REF_DATA {
     NiAVObject* m_spData3D;
 };
 
-// An object with an optional part at +0xf0.  src: reasoned name
+// An object with an optional part at +0xf0.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0xf0];
     LOADED_REF_DATA* pLoadedData;
@@ -21455,13 +21455,13 @@ class DismemberedLimbData;
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list);
 
-// The extra data this getter returns: its payload at +0x38.  src: reasoned name (registry getter)
+// The extra data this getter returns: its payload at +0x38.  src: PDB 1.10.155 (name) (registry getter)
 struct ExtraDismemberedLimbs {
     char unknown000[0x38];
     DismemberedLimbData* pDeathObject;
 };
 
-// A reference with its extra data list at +0x100.  src: reasoned name
+// A reference with its extra data list at +0x100.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0x100];
     ExtraDataList* spExtraList;

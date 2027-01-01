@@ -4954,7 +4954,7 @@ struct Array {
     ArrayCount count;
 };
 
-// A best value (starts at the lowest float) and an array.  src: reasoned name
+// A best value (starts at the lowest float) and an array.  src: PDB 1.10.155 (name)
 struct RangeLeaderInfo {
     float fExpiration;
     Array FollowersA;

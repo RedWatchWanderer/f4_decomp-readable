@@ -5022,7 +5022,7 @@ struct ChunkHeader
 // src: PC_PDB_2019 (hkbInternal::hks::HashTable, 0x48)
 struct HashTable : public ChunkHeader
 {
-    // src: reasoned name (a hash node: key, then value)
+    // src: PDB 1.10.155 (name) (a hash node: key, then value)
     struct Node
     {
         HksObject m_key;

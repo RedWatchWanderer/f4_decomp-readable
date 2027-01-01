@@ -1574,7 +1574,7 @@ struct LOADED_CELL_DATA {
     Member member;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -5509,7 +5509,7 @@ extern "C" void* NiObjectNET_GetExtraData(void* a2, void* p);
 // The reference lock init.  src: traced callee
 extern "C" void BSSpinLock_Lock(void* p, uint32_t v);
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct NiNode {
     uint8_t m_pad000[0x108];
     uint64_t m_uFlags;   // +0x108
@@ -8929,14 +8929,14 @@ void BSOcclusionShape::BSOcclusionShape_SetRotation(const NiMatrix3& arRotation)
 }   // namespace ns_BSOcclusionShape_SetRotation
 
 // @f4 0x1403eac50  bsmain/BSPortal.h:146
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BSPortalSharedNode {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x140.  src: reasoned name
+// An object holding a counted pointer at +0x140.  src: PDB 1.10.155 (name)
 struct BSPortal {
     char unknown000[0x140];
     BSPortalSharedNode* spSharedGeometry;

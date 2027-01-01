@@ -4097,7 +4097,7 @@ public:
 };
 
 // The implementation object behind a tuple view; its +0x18 member is the sink.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ArrayOfTuplesImplementation {
     uint8_t m_pad[0x18];
     hkDataArrayImpl* m_impl;  // +0x18

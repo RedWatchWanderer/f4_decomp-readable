@@ -1298,7 +1298,7 @@ struct Entry {
     EntryVtbl* vtbl;   // +0x00
 };
 
-// The manager whose current object is being dropped.  src: reasoned name
+// The manager whose current object is being dropped.  src: PDB 1.10.155 (name)
 struct BGSProcedureSitSleepExecState {
     char     pad00[0x08];
     void*    pFurniture;    // +0x08

@@ -7219,7 +7219,7 @@ public:
     }
 };
 
-// A point; the by-value copy is a float-wise member copy.  src: reasoned name
+// A point; the by-value copy is a float-wise member copy.  src: PDB 1.10.155 (name)
 struct NiPoint3 {
     float x;
     float y;

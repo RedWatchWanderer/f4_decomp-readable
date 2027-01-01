@@ -224,13 +224,13 @@ extern "C" void BGSObjectInstance_ctor_TESForm(void* payload, void* node, void* 
 // Runs the secondary event step.  src: reasoned name
 extern "C" void TESObjectREFR_RemoveAmmo(void* object, uint32_t value);
 
-// A reference-counted object with a deleting slot.  src: reasoned name
+// A reference-counted object with a deleting slot.  src: PDB 1.10.155 (name)
 struct TBO_InstanceData {
     virtual void Delete(uint32_t flags);  // 0x00
     volatile long uiRefCount;               // 0x08
 };
 
-// The node payload built for the complex case.  src: reasoned name
+// The node payload built for the complex case.  src: PDB 1.10.155 (name)
 struct BGSObjectInstance {
     void* pObject;        // 0x00
     TBO_InstanceData* spInstanceData;    // 0x08
@@ -1821,7 +1821,7 @@ extern "C" int Actor_lambda_f2f103e8_operator_call(Cls* self, Ref** handle)
 
 // @f4 0x140dccd10  game/ai/Actor.cpp:30663
 namespace ns_Actor_lambda_866ea7a0_operator_call {
-// The global state the scale is checked against.  src: reasoned name
+// The global state the scale is checked against.  src: PDB 1.10.155 (name)
 struct VATS
 {
     char pad0[0x40];
@@ -4031,7 +4031,7 @@ int Owner::Actor_lambda_90a2a01d_operator_call(Target* apForm)
 namespace ns_Actor_lambda_a0726c5a_operator_call {
 struct Context;
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ActorKnowledge {
     char unknown000[0x18];
     uint32_t eFactionFightReaction;
@@ -9909,7 +9909,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_EquipActorOutfitItemsFunctor(voi
 // @f4 0x140dd4290  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindObjRefIDFunctor {
 // The search arguments: the key to look for, an optional comparison function
-// and the flag it or the caller sets on a match.  src: reasoned name
+// and the flag it or the caller sets on a match.  src: PDB 1.10.155 (name)
 struct FindObjRefIDFunctor {
     uint64_t pObject;     // 0x00
     int32_t iID;  // 0x08

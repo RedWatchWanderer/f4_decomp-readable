@@ -6720,7 +6720,7 @@ void MemoryManager_Deallocate(void* manager, void* block, bool unaligned);
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 // An engine object with a reference count behind its vtable; the first virtual
-// slot destroys it.  src: reasoned name (the increment/decrement sites agree)
+// slot destroys it.  src: PDB 1.10.155 (name) (the increment/decrement sites agree)
 class TBO_InstanceData {
 public:
     virtual void Destroy(int dispose);   // +0x00

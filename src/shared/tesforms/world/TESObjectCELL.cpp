@@ -5112,7 +5112,7 @@ struct LOADED_CELL_DATA {
     NiNode* spCell3D;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -5324,7 +5324,7 @@ namespace ns_TESObjectCELL_GetOwnershipRank {
 struct Part;
 int ExtraDataList_GetRank(Part* part);
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x48];
     Part* spExtraList;
@@ -5828,7 +5828,7 @@ uint32_t HasObjectStateCount(const TESObjectCELL* object) {
 
 // @f4 0x1403b3890  shared/tesforms/world/TESObjectCELL.cpp:4556
 namespace ns_TESObjectCELL_GetHasLockList {
-// The looked-up result with its type byte.  src: reasoned name
+// The looked-up result with its type byte.  src: PDB 1.10.155 (name)
 struct BGSListForm
 {
     uint8_t pad000[0x1a];
@@ -7876,7 +7876,7 @@ void TESObjectCELL::TESObjectCELL_CheckSkyCellActorsProcessLevel() throw()
 
 // @f4 0x1403b5540  shared/tesforms/world/TESObjectCELL.cpp:2489
 namespace ns_TESObjectCELL_SetInterior {
-// An object with 16-bit flags at +0x40.  src: reasoned name
+// An object with 16-bit flags at +0x40.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x40];
     uint16_t sCellFlags;
@@ -8205,7 +8205,7 @@ uint8_t TESObjectCELL_PlayerFollowersCantWarpHere(const void* cell)
 // @f4 0x1403b57a0  shared/tesforms/world/TESObjectCELL.cpp:2667
 namespace ns_TESObjectCELL_SetPlayerFollowersCantWarpHere {
 // TESObjectCELL_SetPlayerFollowersCantWarpHere: sets or clears flag 0x2000 of the 16-bit flags at +0x40.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESObjectCELL {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
@@ -9131,7 +9131,7 @@ namespace ns_TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager {
 struct Part;
 void BGSWaterCollisionManager_BGSWaterUpdateI_RemoveFromList(Part* part);
 
-// An object with an optional part at +0x88.  src: reasoned name
+// An object with an optional part at +0x88.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x88];
     Part* spAutoWater;
@@ -9149,13 +9149,13 @@ void TESObjectCELL::TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager()
 
 // @f4 0x1403b81f0  shared/tesforms/world/TESObjectCELL.cpp:1159
 namespace ns_TESObjectCELL_SetDecalsQueued {
-// The part's byte setting at +0x214.  src: reasoned name
+// The part's byte setting at +0x214.  src: PDB 1.10.155 (name)
 struct LOADED_CELL_DATA {
     char unknown000[0x214];
     bool bDecalsQueued;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -10163,7 +10163,7 @@ unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocat
 // @f4 0x1403bafb0  shared/tesforms/world/TESObjectCELL.cpp:6966
 namespace ns_TESObjectCELL_GetCOCPlacementInfo {
 
-// The sub-object the reference's position is read from.  src: reasoned name
+// The sub-object the reference's position is read from.  src: PDB 1.10.155 (name)
 struct EXTERIOR_DATA {
     uint8_t m_pad00[0x1c];
     float fWorldX;  // +0x1c
@@ -11060,7 +11060,7 @@ extern "C" int TESForm_GetFormTypeFromFormString(int aType);
 // The form type of the base.  src: reasoned name
 extern "C" int formEnumString_2_iFormString;
 
-// The object.  src: reasoned name
+// The object.  src: PDB 1.10.155 (name)
 struct FORM
 {
     int form;    // 0x00
@@ -11762,7 +11762,7 @@ bool TESObjectCELL::GetHasTempData() const
 
 // @f4 0x1403be470  shared/tesforms/world/TESObjectCELL.cpp:9311
 namespace ns_TESObjectCELL_SetHasTempData {
-// An object with 16-bit flags at +0x40.  src: reasoned name
+// An object with 16-bit flags at +0x40.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x40];
     uint16_t sCellFlags;
@@ -13379,13 +13379,13 @@ extern "C" uint32_t TESObjectCELL_GetQueuedRefCount(const TESObjectCELL* self)
 
 // @f4 0x1403c2130  shared/tesforms/world/TESObjectCELL.cpp:9576
 namespace ns_TESObjectCELL_ClearQueuedRefCount {
-// The part's setting at +0x204.  src: reasoned name
+// The part's setting at +0x204.  src: PDB 1.10.155 (name)
 struct LOADED_CELL_DATA {
     char unknown000[0x204];
     uint32_t iQueuedRefCount;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -13479,13 +13479,13 @@ extern "C" uint32_t TESObjectCELL_GetCriticalQueuedRefCount(const TESObjectCELL*
 
 // @f4 0x1403c21d0  shared/tesforms/world/TESObjectCELL.cpp:9658
 namespace ns_TESObjectCELL_ClearCriticalQueuedRefCount {
-// The part's setting at +0x200.  src: reasoned name
+// The part's setting at +0x200.  src: PDB 1.10.155 (name)
 struct LOADED_CELL_DATA {
     char unknown000[0x200];
     uint32_t iCriticalQueuedRefCount;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -15073,7 +15073,7 @@ void TESObjectCELL_DetachHavokForReferences(TESObjectCELL* self)
 
 // @f4 0x1403c32d0  shared/tesforms/world/TESObjectCELL.cpp:10422
 namespace ns_TESObjectCELL_DetachHavokForActors {
-// The intrusive reference count base at +0x20 of an entry.  src: reasoned name
+// The intrusive reference count base at +0x20 of an entry.  src: PDB 1.10.155 (name)
 class NiRefObject
 {
 public:
@@ -19313,7 +19313,7 @@ extern "C" int TESObjectCELL_lambda_838016af_operator_call(Cls* self, Cls* other
 
 // @f4 0x1403ca100  shared/tesforms/world/TESObjectCELL.cpp:12739
 namespace ns_TESObjectCELL_lambda_6544b12f_operator_call {
-// A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
+// A reference-counted engine object: the vtable, then the shared count.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Unknown0();

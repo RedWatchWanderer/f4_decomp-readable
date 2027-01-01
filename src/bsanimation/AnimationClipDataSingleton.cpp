@@ -3046,7 +3046,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSContain
 
 // @f4 0x141614160  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_LoadedGraphData_BSContainer {
-// The engine's fixed string (only its destructor is needed here).  src: reasoned name
+// The engine's fixed string (only its destructor is needed here).  src: PDB 1.10.155 (name)
 class BSFixedString
 {
 public:

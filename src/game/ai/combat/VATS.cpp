@@ -1769,7 +1769,7 @@ struct Projectile {
     NiRefObject handleRef;  // 20
 };
 
-// src: reasoned name. An object holding a reference at +0x60.
+// src: PDB 1.10.155 (name). An object holding a reference at +0x60.
 struct VATS {
     char unk000[0x60];
     Projectile* spLastProjectile;  // 60

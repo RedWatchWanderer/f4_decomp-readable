@@ -1241,7 +1241,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
 
 // @f4 0x142810ce0  bsshader/ShadowSceneNode.cpp:2038
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
-// Three single-precision components.  src: reasoned name
+// Three single-precision components.  src: PDB 1.10.155 (name)
 struct NiPoint3A {
     NiPoint3A() {}
     NiPoint3A(float a, float b, float c) : x(a), y(b), z(c) {}

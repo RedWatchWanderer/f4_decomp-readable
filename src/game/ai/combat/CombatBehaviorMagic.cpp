@@ -776,7 +776,7 @@ struct CombatMagicCaster {
     SecondVtbl* vtable;
 };
 
-// Object sampled by this function.  src: reasoned name
+// Object sampled by this function.  src: PDB 1.10.155 (name)
 struct CombatBehaviorContextMagic {
     ActorMagicCaster* pMagicCaster;       // +0
     char pad008[8];
@@ -1178,13 +1178,13 @@ void CombatBehaviorCastImmediateSpell::Update()
 
 // @f4 0x14115fd50  game/ai/combat/CombatBehaviorMagic.cpp:442
 namespace ns_CombatBehaviorCastImmediateSpell_SaveGame {
-// The source object whose byte value is appended.  src: reasoned name
+// The source object whose byte value is appended.  src: PDB 1.10.155 (name)
 struct CombatBehaviorCastImmediateSpell {
     char pad00[8];
     uint8_t bDualCast;        // +0x08
 };
 
-// A growable array of bytes.  src: reasoned name
+// A growable array of bytes.  src: PDB 1.10.155 (name)
 struct BGSSaveFormBuffer {
     char pad00[8];
     uint8_t* Buffer;        // +0x08
@@ -2645,7 +2645,7 @@ Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextMagic
 
 // @f4 0x141161ee0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorPrepareDualCast {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -3450,7 +3450,7 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT_unsigned_int_MagicSys
 
 // @f4 0x141162a10  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextMagic {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -4056,7 +4056,7 @@ void* CombatBehaviorContextMagic_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141163340  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMagic_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -5867,7 +5867,7 @@ void CreateContextNode_Magic_SyncThreadSlot() { CombatBehaviorController_pCurren
 // @f4 0x141164680  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatBehaviorTreeNode {
     uint64_t unk00;  // 00
     uint64_t Name;  // 08
@@ -5891,7 +5891,7 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMag
 // @f4 0x141164690  game/ai/combat/CombatBehaviorTreeNode.inl:319
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate {
 // CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatBehaviorTreeNode {
     uint64_t unk00;  // 00
     uint64_t Name;  // 08

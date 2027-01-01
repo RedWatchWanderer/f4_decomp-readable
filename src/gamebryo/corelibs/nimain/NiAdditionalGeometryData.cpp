@@ -851,7 +851,7 @@ void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigne
 
 // @f4 0x141bda170  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -868,7 +868,7 @@ struct NiBinaryStream {
     }
 };
 
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -886,7 +886,7 @@ void NiStream::NiStreamLoadBinary(void* value)
 
 // @f4 0x141bda1b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -898,7 +898,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

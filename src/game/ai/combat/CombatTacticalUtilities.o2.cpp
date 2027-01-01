@@ -735,7 +735,7 @@ uint32_t CombatTacticalUtilities_lambda_c7828306_operator_call(CollisionPairQuer
 namespace ns_CombatTacticalUtilities_lambda_594372bb_operator_call {
 class WalkContext;
 
-// src: reasoned name. What the walk fills: its found entry at +0x40.
+// src: PDB 1.10.155 (name). What the walk fills: its found entry at +0x40.
 struct CombatSuppressiveFireRequest {
     char unk00[0x40];
     void* spBehavior;  // 40

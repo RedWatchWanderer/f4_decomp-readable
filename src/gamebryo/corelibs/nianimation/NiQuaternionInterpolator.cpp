@@ -320,7 +320,7 @@ extern "C" const uint32_t NiInterpolator_INVALID_QUATERNION_m_fZ;
 // The base interpolator constructor.  src: reasoned name
 extern "C" void NiKeyBasedInterpolator_ctor(void* self);
 
-// A reference-counted engine object with its count at +0x08.  src: reasoned name
+// A reference-counted engine object with its count at +0x08.  src: PDB 1.10.155 (name)
 struct NiRotData
 {
     virtual void Slot0();

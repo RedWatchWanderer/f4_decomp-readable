@@ -1720,7 +1720,7 @@ struct KeywordEntry {
 // A heap-allocated array whose element count lives in its BSTArrayBase tail.
 struct KeywordArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-// The object the enumeration feeds.  src: reasoned name
+// The object the enumeration feeds.  src: PDB 1.10.155 (name)
 struct CookingMenu {
     char reserved[0x440];
     KeywordArray SlotObjects;

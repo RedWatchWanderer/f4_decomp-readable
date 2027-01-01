@@ -6892,7 +6892,7 @@ void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* 
 
 // @f4 0x140bd2d40  game/interface/menus/TerminalMenu.cpp:136
 namespace ns_TerminalRunResultsCallback_QActive {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TerminalRunResultsCallback {
     char unknown000[0x10];
     uint32_t uiMode;

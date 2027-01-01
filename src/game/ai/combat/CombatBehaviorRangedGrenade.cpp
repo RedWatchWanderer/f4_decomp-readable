@@ -1703,7 +1703,7 @@ struct PoolDescriptor
     uint32_t m_uItemSize;   // 0x18
 };
 
-// The bump allocator the object is carved from.  src: reasoned name
+// The bump allocator the object is carved from.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack
 {
     uint8_t* pBuffer;       // 0x00
@@ -1830,7 +1830,7 @@ Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextGrena
 
 // @f4 0x140889930  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGrenadeFlushTarget {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -1859,7 +1859,7 @@ CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorGrenad
 
 // @f4 0x140889980  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGrenadeThrow {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -3727,7 +3727,7 @@ CombatDelegate_void_CombatSuppressiveFireRequest* CombatDelegate_void_cdecl_Comb
 
 // @f4 0x14088b260  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -4700,7 +4700,7 @@ void* CombatBehaviorContextGrenade_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x14088c1e0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGrenade_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -6662,7 +6662,7 @@ void* CombatBehaviorContextGrenade::QAimController()
 }   // namespace ns_CombatBehaviorContextGrenade_QAimController
 
 // @f4 0x14088d850  game/ai/combat/CombatGroup.h:338
-// src: reasoned name. An object with a void* field at +0x78.
+// src: PDB 1.10.155 (name). An object with a void* field at +0x78.
 struct CombatGroup {
     char unk00[0x78];
     CombatBlackboard* pCombatBlackboard;  // 78
@@ -6716,7 +6716,7 @@ Handle CombatController::CombatController_QCombatStartTimeStamp()
 
 // @f4 0x14088d870  game/ai/combat/CombatInventory.h:140
 namespace ns_CombatInventory_QEffectiveDistanceMin {
-// src: reasoned name. An object with a float field at +0x1c4.
+// src: PDB 1.10.155 (name). An object with a float field at +0x1c4.
 struct CombatInventory {
     char unk00[0x1c4];
     float fEffectiveDistanceMin;  // 1c4
@@ -6732,7 +6732,7 @@ float CombatInventory::QEffectiveDistanceMin() const
 
 // @f4 0x14088d880  game/ai/combat/CombatAimController.h:82
 namespace ns_CombatAimController_QEnabled {
-// src: reasoned name. An object with a flags word at +0x34.
+// src: PDB 1.10.155 (name). An object with a flags word at +0x34.
 struct CombatAimController {
     char unk00[0x34];
     uint32_t Flags;  // 34
@@ -6773,7 +6773,7 @@ Handle CombatBehaviorContextGrenade::CombatBehaviorContextGrenade_QEquipIndex()
 }   // namespace ns_CombatBehaviorContextGrenade_QEquipIndex
 
 // @f4 0x14088d8a0  game/ai/combat/CombatInventoryItem.h:48
-// src: reasoned name. An object with a void* field at +0x0.
+// src: PDB 1.10.155 (name). An object with a void* field at +0x0.
 struct CombatInventoryItemSlot {
     BGSEquipSlot* pEquipSlot;  // 0
     const BGSEquipSlot* QEquipSlot() const;
@@ -6814,7 +6814,7 @@ uint32_t CombatEventT_CombatSuppressiveFireRequest_QEventID()
 
 // @f4 0x14088d8d0  game/ai/combat/CombatBehaviorRangedGrenade.h:59
 namespace ns_CombatBehaviorContextGrenade_QExplosionRadius {
-// src: reasoned name. An object with a float field at +0x24.
+// src: PDB 1.10.155 (name). An object with a float field at +0x24.
 struct CombatBehaviorContextGrenade {
     char unk00[0x24];
     float fExplosionRadius;  // 24
@@ -6880,7 +6880,7 @@ void* CombatProjectileAimController::QImpactLocation()
 
 // @f4 0x14088d910  game/ai/combat/CombatAimController.h:242
 namespace ns_CombatProjectileAimController_QImpactTime {
-// src: reasoned name. An object with a float field at +0xa4.
+// src: PDB 1.10.155 (name). An object with a float field at +0xa4.
 struct CombatProjectileAimController {
     char unk00[0xa4];
     float fImpactTime;  // a4

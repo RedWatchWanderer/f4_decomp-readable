@@ -2111,7 +2111,7 @@ struct ScrapArrayParts {
     BSTArrayBase base;                // 18
 };
 
-// src: reasoned name. An object with a scrap-heap array at +0x10.
+// src: PDB 1.10.155 (name). An object with a scrap-heap array at +0x10.
 struct EditorNavMeshBoundsVertex {
     char unk00[0x10];
     ScrapArrayParts Triangles;  // 10

@@ -1081,7 +1081,7 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyEffe
 
 // @f4 0x1412eb4b0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1843
 namespace ns_GameScript_CombatEventHandler_RegisterForRadiationDamageEvent {
-// A recursive spin lock; the release is inlined.  src: reasoned name
+// A recursive spin lock; the release is inlined.  src: PDB 1.10.155 (name)
 struct BSSpinLock {
     uint32_t OwningThread;  // +0x00
     uint32_t uiLockCount;     // +0x04

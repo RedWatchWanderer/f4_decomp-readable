@@ -4030,7 +4030,7 @@ struct CombatCoverSearch {
     float z;  // +0x54
 };
 
-// The holder: the tested object and a reference angle.  src: reasoned name
+// The holder: the tested object and a reference angle.  src: PDB 1.10.155 (name)
 struct CombatPathingGoalPolicyFindFlankCover {
     char pad08[0x08];
     CombatCoverSearch* spCoverSearch;  // +0x08
@@ -4168,7 +4168,7 @@ extern "C" float Actor_GetAmmoClipPercentage(void* pObject, int iKey);
 // The comparison threshold.  src: data in the executable (0.75f)
 extern "C" const float fCombatCoverWaitReloadClipPercentage_uValue_str;
 
-// The key object.  src: reasoned name
+// The key object.  src: PDB 1.10.155 (name)
 struct EquippedWeapon {
     uint8_t m_pad00[0x18];
     int32_t EquipIndex;   // +0x18
@@ -4375,7 +4375,7 @@ struct MeasureSelf {
     MeasureOwner* arFunctor;   // +0x00
 };
 
-// The argument record.  src: reasoned name
+// The argument record.  src: PDB 1.10.155 (name)
 struct EquippedItem {
     uint8_t m_pad00[0x18];
     uint32_t EquipIndex;   // +0x18
@@ -5872,7 +5872,7 @@ struct Element {
     float limit1c;      // +0x1c
 };
 
-// A growable byte arena; used is a byte offset into data.  src: reasoned name
+// A growable byte arena; used is a byte offset into data.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     void* pBuffer;         // +0x00
     uint32_t uiBufferSize;  // +0x08
@@ -12212,7 +12212,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::CombatPathingRequestGe
 
 // @f4 0x1411cabd0  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextCover {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -16413,7 +16413,7 @@ extern "C" void CombatBehaviorContext_CombatBehaviorContextCover_Fail(void* self
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread;
 
 // The thread's state object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     char pad0[0x148];
     uint32_t eStatus;    // +0x148

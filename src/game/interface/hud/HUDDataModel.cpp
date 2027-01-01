@@ -4329,7 +4329,7 @@ namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_ctor
 extern "C" void BSTArrayHeapAllocator_ctor(void* object);
 extern "C" void BSTArrayBase_ctor(void* object);
 
-// The object's first word: two separately written halves.  src: reasoned name
+// The object's first word: two separately written halves.  src: PDB 1.10.155 (name)
 struct BSSpinLock
 {
     volatile uint32_t OwningThread;   // 0x00

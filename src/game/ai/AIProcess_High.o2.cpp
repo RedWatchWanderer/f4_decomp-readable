@@ -2327,7 +2327,7 @@ struct BSResource_Entry
     void* Data;         // 0x20
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct HighProcessData
 {
     char pad000[0x4a0];
@@ -10722,7 +10722,7 @@ struct BSPathingCell {
     virtual bool QLoaded() = 0;  // vtable +0x50
 };
 
-// An object with an optional part at +0x20.  src: reasoned name
+// An object with an optional part at +0x20.  src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char unknown000[0x20];
     BSPathingCell* spCell;

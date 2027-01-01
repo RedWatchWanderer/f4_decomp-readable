@@ -863,7 +863,7 @@ typedef BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor>, Rang
     BSTScatterTableDefaultKVStorage> >, 8> > FollowerInfoKernel;
 
 // src: PC_PDB_2019 (RangeFollowerInfo)
-// src: reasoned name (the member: the time until which the follower is kept)
+// src: PDB 1.10.155 (name) (the member: the time until which the follower is kept)
 class RangeFollowerInfo
 {
 public:

@@ -105,7 +105,7 @@ BSTempEffectSPG* BSTempEffectSPG_ctor(BSTempEffectSPG* apThis)
 
 // @f4 0x140737250  shared/tempeffects/BSTempEffectSPG.cpp:64
 namespace ns_BSTempEffectSPG_dtor {
-// A reference-counted object: refcount at +0x08, deletion through vtable slot 1.  src: reasoned name
+// A reference-counted object: refcount at +0x08, deletion through vtable slot 1.  src: PDB 1.10.155 (name)
 struct BSGeometry
 {
     virtual void Unknown00();

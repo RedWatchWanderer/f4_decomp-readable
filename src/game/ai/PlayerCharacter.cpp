@@ -7289,7 +7289,7 @@ struct Provider {
 };
 
 // The global manager whose field at +0xd0 is the provider argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ActorValue {
     char pad00[0xd0];
     void* pEXPERIENCE;  // +0xd0
@@ -8261,7 +8261,7 @@ bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* apActor)
 // @f4 0x140ea2320  game/ai/PlayerCharacter.cpp:13690
 namespace ns_PlayerCharacter_ModAwarePlayerTimer {
 // PlayerCharacter_ModAwarePlayerTimer: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -8379,7 +8379,7 @@ void PlayerCharacter::PlayerCharacter_ModAwarePlayerTimer()
 // @f4 0x140ea2340  game/ai/PlayerCharacter.cpp:13697
 namespace ns_PlayerCharacter_GetPlayerAwareTimer {
 // PlayerCharacter_GetPlayerAwareTimer: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -22386,13 +22386,13 @@ extern "C" bool UI_GetMenuOpen_BSFixedString(void* manager, void* object);
 // Applies a float value to the sub-object.  src: traced callee
 extern "C" void MagicTarget_UpdateTarget(void* object, float value);
 
-// The manager layout; only the count at +0x1e0 is read.  src: reasoned name
+// The manager layout; only the count at +0x1e0 is read.  src: PDB 1.10.155 (name)
 struct UI {
     uint8_t m_pad00[0x1e0];
     uint32_t uiMenuMode;  // +0x1e0
 };
 
-// The owner object; only the flag at +0xb6c is read.  src: reasoned name
+// The owner object; only the flag at +0xb6c is read.  src: PDB 1.10.155 (name)
 struct PlayerCharacter {
     uint8_t m_pad00[0xb6c];
     uint32_t uiSleepSeconds;  // +0xb6c

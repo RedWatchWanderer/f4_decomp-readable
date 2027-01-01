@@ -110,7 +110,7 @@ extern "C" __declspec(dllimport) int __stdcall recv(uint64_t socket, char* buffe
 // Records the receive result.  src: reasoned name
 void BSSocketError_FromPlatformCode(int* result, int value);
 
-// Connection object handled here.  src: reasoned name
+// Connection object handled here.  src: PDB 1.10.155 (name)
 struct BSSocket {
     char pad000[8];
     uint64_t Socket;    // +8

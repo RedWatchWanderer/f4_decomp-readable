@@ -1263,7 +1263,7 @@ extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 extern "C" void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* text, uint32_t seed);
 
-// An interned-string key.  src: reasoned name
+// An interned-string key.  src: PDB 1.10.155 (name)
 struct SubgraphIdentifier
 {
     void* ulIdentifier;  // 0x00

@@ -2864,7 +2864,7 @@ bool TESRace::QCanUseWeaponType(int aeType) const
 
 // @f4 0x140603fb0  shared/tesforms/character/TESRace.cpp:2287
 namespace ns_TESRace_QCanUseWeapons {
-// The object holding the flag word tested here.  src: reasoned name
+// The object holding the flag word tested here.  src: PDB 1.10.155 (name)
 struct TESRace {
     char pad00[0x5f0];
     uint32_t uiValidEquipTypes;     // +0x5f0
@@ -5531,7 +5531,7 @@ int32_t TESRace_lambda_dd857c46_operator_call(lambda_dd857c46* self, void* apEnt
 // @f4 0x1406081b0  shared/tesforms/character/TESRace.cpp:3597
 namespace ns_TESRace_lambda_d1f4dbee_operator_call {
 // The owner keeps two destination lists near the end of its record. Stand-in
-// fields are declared by name at their offsets.  src: reasoned name
+// fields are declared by name at their offsets.  src: PDB 1.10.155 (name)
 struct BGSBodyPart {
     void* unused000;  // +0x000
     void* unused008;  // +0x008
@@ -13004,7 +13004,7 @@ void* BSTScatterTableEntry_QKey_BONE_MODIFIER_MIN_MAX(void* self) { return self;
 // @f4 0x14060fd20  shared/ai/ActorValue.h:232
 namespace ns_ActorValue_QMASS {
 // ActorValue_QMASS: the pointer at +0x148 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -13061,7 +13061,7 @@ void* ActorValue_QMASS()
 // @f4 0x14060fda0  shared/ai/ActorValue.h:277
 namespace ns_ActorValue_QRESTORE_AP_RATE {
 // ActorValue_QRESTORE_AP_RATE: the pointer at +0x2A8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -13162,7 +13162,7 @@ void* ActorValue_QRESTORE_AP_RATE()
 // @f4 0x14060fdc0  shared/ai/ActorValue.h:254
 namespace ns_ActorValue_QRESTORE_CONDITION_RATE {
 // ActorValue_QRESTORE_CONDITION_RATE: the pointer at +0x1F0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -13240,7 +13240,7 @@ void* ActorValue_QRESTORE_CONDITION_RATE()
 // @f4 0x14060fde0  shared/ai/ActorValue.h:276
 namespace ns_ActorValue_QRESTORE_HEALTH_RATE {
 // ActorValue_QRESTORE_HEALTH_RATE: the pointer at +0x2A0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

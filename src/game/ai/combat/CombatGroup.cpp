@@ -1952,7 +1952,7 @@ bool CombatGroup::IsMember(ActorHandle ahActor) const
 // @f4 0x141026a00  game/ai/combat/CombatGroup.cpp:1146
 namespace ns_CombatGroup_FillMemberArray {
 // One 0x18-byte source entry; the value copied out sits at +0.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatMember {
     uint32_t hActor;      // +0x00
     uint8_t m_pad04[0x14];
@@ -2435,7 +2435,7 @@ bool CombatGroup::CombatGroup_GetTargetSuspected(Actor* apTarget)
 
 // @f4 0x1410284c0  game/ai/combat/CombatGroup.cpp:2088
 namespace ns_CombatGroup_GetTargetConfirmed {
-// The looked-up object; the tested bit is at +0xc.  src: reasoned name
+// The looked-up object; the tested bit is at +0xc.  src: PDB 1.10.155 (name)
 struct CombatTarget {
     char pad00[0x0c];   // +0x00
     uint32_t Flags;   // +0x0c
@@ -4900,7 +4900,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Handle* handle, Actor* target);
 
-// An object holding a handle at +0xbc.  src: reasoned name
+// An object holding a handle at +0xbc.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0xbc];
     Handle hSearchingMember;
@@ -5148,7 +5148,7 @@ void CombatGroup_FailedToInvestigateSearchDoor()
 namespace ns_CombatGroup_ReserveSearchDoor {
 class CombatGroup;
 class TESObjectREFR;
-// The object returned by the lookup.  src: reasoned name
+// The object returned by the lookup.  src: PDB 1.10.155 (name)
 struct CombatSearchDoor {
     char pad00[0x0a];
     uint8_t bReserved;   // +0x0a
@@ -11422,7 +11422,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11449,7 +11449,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11731,7 +11731,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x10.  src: reasoned name
+// An object with a member at +0x10.  src: PDB 1.10.155 (name)
 struct CombatCluster {
     char unknown000[0x10];
     Member MemberArray;

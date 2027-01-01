@@ -1700,7 +1700,7 @@ BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_
 namespace ns_ShowRolloverParameters_operator_assign {
 void BSFixedString_operator_assign(void* string, const void* other);  // the string's assignment
 
-// src: reasoned name. A record of three BSFixedStrings, five flag bytes and a word.
+// src: PDB 1.10.155 (name). A record of three BSFixedStrings, five flag bytes and a word.
 struct ShowRolloverParameters {
     void* RolloverNoun;     // 00 (a BSFixedString)
     void* ActivateButtonText;    // 08 (a BSFixedString)

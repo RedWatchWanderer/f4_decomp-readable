@@ -2710,7 +2710,7 @@ extern "C" uint8_t BuildABot_bEnabled;
 extern "C" uint8_t BuildABot_InitializedAnimation;
 
 // The intrusively reference-counted object handed back by the query.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class BSAnimationGraphManager {
 public:
     virtual void Delete(uint32_t uiFree);   // +0x00

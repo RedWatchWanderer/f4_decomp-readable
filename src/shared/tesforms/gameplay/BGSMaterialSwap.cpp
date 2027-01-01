@@ -1431,7 +1431,7 @@ template BSTArray<char const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1402d7cc0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BGSMaterialSwap {
-// A one-pointer string value whose copy constructor is out of line.  src: reasoned name
+// A one-pointer string value whose copy constructor is out of line.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other) throw();

@@ -173,7 +173,7 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 }
 
 // @f4 0x140d0aff0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:151
-// The reader: the packed-data pointer at +0x00.  src: reasoned name
+// The reader: the packed-data pointer at +0x00.  src: PDB 1.10.155 (name)
 struct BGSUnloadedFormBuffer {
     uint8_t* Buffer;   // +0x00
     int32_t GetUncompressedSize();

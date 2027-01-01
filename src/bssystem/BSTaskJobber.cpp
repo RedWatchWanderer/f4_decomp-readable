@@ -203,7 +203,7 @@ struct Task {
     void* m_pField10;   // +0x10
 };
 
-// The lock owner.  src: reasoned name
+// The lock owner.  src: PDB 1.10.155 (name)
 struct BSTaskJobber {
     uint8_t m_pad000[0x30];
     Task* ppYieldingTaskTail;    // +0x30

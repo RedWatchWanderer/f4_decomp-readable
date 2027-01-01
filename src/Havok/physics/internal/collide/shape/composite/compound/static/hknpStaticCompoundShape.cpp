@@ -53967,13 +53967,13 @@ void hknpCompoundShapeInternals_AabbOverlaps::hknpCompoundShapeInternals_AabbOve
 
 // @f4 0x141573220  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:560
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hknpCollisionQueryCollector {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hknpCollisionQueryContext {
     char unknown000[0x8];
     hknpShapeTagCodec* m_shapeTagCodec;
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hknpShapeQueryInfo {
     char unknown000[0x28];
     hknpShapeKeyMask* m_shapeKeyMask;

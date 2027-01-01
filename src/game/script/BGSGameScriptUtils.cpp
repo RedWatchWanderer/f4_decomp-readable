@@ -6454,7 +6454,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7061,7 +7061,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7147,7 +7147,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7295,7 +7295,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7378,7 +7378,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;

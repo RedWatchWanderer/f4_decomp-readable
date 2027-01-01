@@ -4773,7 +4773,7 @@ float Actor_QVoiceTimer(const Actor* self)
 // @f4 0x1404deb30  shared/ai/ActorValue.h:308
 namespace ns_ActorValue_QWORKSHOP_PLAYER_OWNED {
 // ActorValue_QWORKSHOP_PLAYER_OWNED: the pointer at +0x3A0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

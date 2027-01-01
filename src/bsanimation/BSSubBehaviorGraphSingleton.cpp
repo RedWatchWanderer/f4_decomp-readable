@@ -4833,7 +4833,7 @@ struct AutoLock {
     ~AutoLock() { if (lock) UnlockSpin(lock); }
 };
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSSubBehaviorGraphSingletonData {
     char unknown000[0x30];
     volatile long iRefCount;

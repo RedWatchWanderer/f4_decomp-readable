@@ -13330,7 +13330,7 @@ void FUN_keep_TwoValueVisitor(TwoValueVisitor<int>* visitor) { visitor->TwoValue
 
 // @f4 0x140b2f890  game/interface/menus/ExamineMenu.h:142
 namespace ns_ExamineMenu_ComponentBuilderFunctor_operator_call {
-// The event the handler receives.  src: reasoned name
+// The event the handler receives.  src: PDB 1.10.155 (name)
 struct TESForm {
     unsigned char pad00[0x1a];  // 0x00
     uint8_t cFormType;               // 0x1a

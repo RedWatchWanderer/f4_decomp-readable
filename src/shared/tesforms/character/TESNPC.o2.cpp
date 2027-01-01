@@ -3198,7 +3198,7 @@ bool KeyTree::Contains(const uint64_t& key) const
 // @f4 0x1405d0fc0  shared/ai/ActorValue.h:263
 namespace ns_ActorValue_QSPEED_MULT {
 // ActorValue_QSPEED_MULT: the pointer at +0x238 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

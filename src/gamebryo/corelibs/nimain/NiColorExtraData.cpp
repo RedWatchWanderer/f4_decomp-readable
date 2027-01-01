@@ -105,7 +105,7 @@ void Owner::NiColorExtraData_SaveBinary(Arg* kStream)
 
 // @f4 0x141bd1080  gamebryo/corelibs/nimain/NiColorExtraData.cpp:24
 namespace ns_NiColorExtraData_ctor_NiColorA {
-// A colour with four floating-point channels.  src: reasoned name
+// A colour with four floating-point channels.  src: PDB 1.10.155 (name)
 struct NiColorA {
     float r;    // 0x00
     float g;  // 0x04

@@ -776,7 +776,7 @@ namespace ns_TESObjectLAND_AssignTexture {
 // Reads the record into the local buffer.  src: reasoned name
 extern "C" bool TESObjectLAND_GetCoordData(void* aSelf, void* aOut, void* a2, int aSize);
 
-// The object being updated.  src: reasoned name
+// The object being updated.  src: PDB 1.10.155 (name)
 struct TESObjectLAND
 {
     char pad000[0x28];
@@ -5135,7 +5135,7 @@ void NiBound::SetCenterAndRadius(const NiPoint3& kCenter, float fRadius)
 
 // @f4 0x1403aa920  gamebryo/corelibs/nimain/BSGeometry.h:135
 namespace ns_BSGeometry_SetProperty {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiShadeProperty {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8

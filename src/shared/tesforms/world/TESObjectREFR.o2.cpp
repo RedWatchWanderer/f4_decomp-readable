@@ -17240,7 +17240,7 @@ struct lambda_7ac7f0f8 { BSScrapArray_BGSKeyword* arOutKeywordA; };   // the mem
 extern "C" void AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(void* holder, void** slot);
 
 // A container of pointers whose trailing block is obtained through its
-// vtable (slot 7).  src: reasoned name -- destructor-like release helper.
+// vtable (slot 7).  src: PDB 1.10.155 (name) -- destructor-like release helper.
 struct BGSKeywordForm {
     virtual void* vt0() = 0;
     virtual void* vt1() = 0;
@@ -21805,7 +21805,7 @@ namespace ns_BGSInventoryList_CanUnequipObjectFunctor_ctor {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
 
-// The value passed by value.  src: reasoned name
+// The value passed by value.  src: PDB 1.10.155 (name)
 struct BGSInventoryEquipSlotIndex
 {
     int uiSlotIndex;

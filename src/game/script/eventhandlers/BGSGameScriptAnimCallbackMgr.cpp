@@ -2143,7 +2143,7 @@ void CallbackScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_CallbackLis
 
 // @f4 0x1412cd650  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_GameScript {
-// A one-pointer string value whose copy constructor is out of line.  src: reasoned name
+// A one-pointer string value whose copy constructor is out of line.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other) throw();

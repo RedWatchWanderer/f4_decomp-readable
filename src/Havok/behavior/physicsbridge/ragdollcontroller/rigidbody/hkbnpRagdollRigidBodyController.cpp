@@ -399,7 +399,7 @@ namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_expandB
 class hknpRagdollKeyFrameHierarchyUtility
 {
 public:
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     struct ControlData
     {
         ControlData()

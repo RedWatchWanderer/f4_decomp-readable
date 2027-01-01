@@ -862,7 +862,7 @@ bool HUDCompassMarker_IsDirectionMarker(const HUDCompassMarker*)
 // @f4 0x140a225b0  game/interface/hud/HUDMarkerData.h:112
 namespace ns_HUDMarkerData_IsTargetTypeValid {
 // HUDMarkerData_IsTargetTypeValid: whether the 32-bit value at +0x24 is not zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct HUDMarkerData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

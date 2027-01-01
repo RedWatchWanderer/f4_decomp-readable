@@ -4490,7 +4490,7 @@ const BGSColorForm* TESNPC::GetFacialHairColor() const
 // @f4 0x1405b51c0  shared/tesforms/character/TESNPC.cpp:457
 namespace ns_TESNPC_SetFacialHairColor {
 class BGSColorForm;
-// The object owning the lazily allocated record.  src: reasoned name
+// The object owning the lazily allocated record.  src: PDB 1.10.155 (name)
 struct TESNPC
 {
     uint8_t pad000[0x248];

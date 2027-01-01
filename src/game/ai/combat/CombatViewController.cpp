@@ -717,7 +717,7 @@ namespace ns_CombatViewControllerPath_SaveGame {
 struct Arg;
 
 
-// An object with a member at +0x30.  src: reasoned name
+// An object with a member at +0x30.  src: PDB 1.10.155 (name)
 struct CombatViewControllerPath {
     char unknown000[0x30];
     AITimer Timer;

@@ -2791,7 +2791,7 @@ struct NiNode {
 };
 
 // One node of the tree.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     virtual void V0();
     virtual void V1();
@@ -4430,7 +4430,7 @@ bool bhkPickData::IsMotionDynamic(hknpRayCastQueryResult const& arResult) const
 
 // @f4 0x141d73190  bshavok/bhkWorld.cpp:183
 namespace ns_onBodyBufferFullSignal {
-// The record the query runs against.  src: reasoned name
+// The record the query runs against.  src: PDB 1.10.155 (name)
 struct hknpBodyManager
 {
     char pad0[0x58];

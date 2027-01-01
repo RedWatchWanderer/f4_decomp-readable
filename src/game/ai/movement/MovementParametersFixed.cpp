@@ -160,7 +160,7 @@ extern "C" float IMovementState_NormalizeSpeed(void* target, float parameter);
 // The value reported when the form is missing.  src: reasoned name
 
 // The reference header every form carries at +0x20: the deleting virtual and the
-// reference count.  src: reasoned name (shared release code)
+// reference count.  src: PDB 1.10.155 (name) (shared release code)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();

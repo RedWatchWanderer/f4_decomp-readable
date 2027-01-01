@@ -1592,7 +1592,7 @@ struct IdArray
 };
 
 // The object this function belongs to: two inline id arrays and the pointer to
-// the shared owner that holds the live ones.  src: reasoned name
+// the shared owner that holds the live ones.  src: PDB 1.10.155 (name)
 struct BGSScene
 {
     uint8_t pad00[0x48];  // 0x00

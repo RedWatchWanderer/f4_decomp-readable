@@ -7518,7 +7518,7 @@ void* Velocities::QAngular() {
 // @f4 0x1400b3890  shared/extradata/ExtraDataObjects.h:3211
 namespace ns_ExtraFlags_QAnyFlagsSet {
 // ExtraFlags_QAnyFlagsSet: whether the 32-bit value at +0x18 is not zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ExtraFlags {
     uint64_t unk00;  // 00
     uint64_t pNext;  // 08

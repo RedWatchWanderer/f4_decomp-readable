@@ -4128,7 +4128,7 @@ void BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalM
 
 // @f4 0x1401860a0  shared/misc/BGSDecalManager.cpp:140
 namespace ns_BSTempEffectScreenSpaceDecal_dtor {
-// A reference-counted object; the count sits after the vtable pointer.  src: reasoned name
+// A reference-counted object; the count sits after the vtable pointer.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Destroy();     // vtable +0
@@ -5434,7 +5434,7 @@ void BSTLocklessQueue_ObjQueueBase_FreeObject_BGSDecalManager(Object* apArg1)
 
 // @f4 0x140187450  shared/tempeffects/BSTempEffect.h:150
 namespace ns_BSTempEffect_GetAge {
-// src: reasoned name (reads a float member). A small object that keeps a float
+// src: PDB 1.10.155 (name) (reads a float member). A small object that keeps a float
 // at offset 0x20.
 struct BSTempEffect {
     uint64_t unk00;
@@ -5535,7 +5535,7 @@ bool DecalData::GetAlphaTesting() const
 
 // @f4 0x1401874b0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:72
 namespace ns_NiAlphaProperty_GetAlphaTesting {
-// An object with packed flags at +0x28.  src: reasoned name
+// An object with packed flags at +0x28.  src: PDB 1.10.155 (name)
 struct NiAlphaProperty {
     char unknown000[0x28];
     uint16_t m_uFlags;

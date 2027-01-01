@@ -287,7 +287,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSProcedureFollowExecState: its IProcedureTreeExecState base is at 0)
-// src: reasoned name (hTarget: the handle of the reference that is followed)
+// src: PDB 1.10.155 (name) (hTarget: the handle of the reference that is followed)
 class BGSProcedureFollowExecState : public IProcedureTreeExecState
 {
 public:

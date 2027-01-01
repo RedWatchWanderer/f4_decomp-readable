@@ -890,7 +890,7 @@ extern "C" char CombatTargetLocationSearchResult_vftable[];
 // The global live-object counter.  src: reasoned name
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-// The reference-counted argument.  src: reasoned name
+// The reference-counted argument.  src: PDB 1.10.155 (name)
 struct CombatTargetLocationSearch {
     uint8_t m_pad000[8];
     volatile long m_uiRefCount;   // +0x08
@@ -9664,7 +9664,7 @@ extern "C" float GetAngleDelta_BGSProcedureActivate(float f0, float a, float b);
 
 // The 0.5f scale.  src: literal
 
-// The interpolation object.  src: reasoned name
+// The interpolation object.  src: PDB 1.10.155 (name)
 struct CombatTargetLocationAngle {
     float fAngle;   // +0x00
     float fWidth;   // +0x04

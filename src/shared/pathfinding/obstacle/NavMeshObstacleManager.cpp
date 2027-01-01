@@ -2982,7 +2982,7 @@ void NavMeshObstacleManager::CheckTasks()
 namespace ns_NavMeshObstacleManager_CheckNavMeshesVersusObstacle {
 class NavMeshObstacleManager;
 // A reference-counted object: the count at +0x08, the release slot at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void slot0();     // +0x00
@@ -3010,7 +3010,7 @@ public:
 };
 
 // One queued element: the kind at +0x10 and the object at +0x18.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSNavmeshObstacleUndoData {
     uint8_t m_pad00[0x10];
     uint32_t eState;       // +0x10

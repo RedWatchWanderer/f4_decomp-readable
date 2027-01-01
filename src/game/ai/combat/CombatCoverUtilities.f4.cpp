@@ -311,7 +311,7 @@ public:
     int32_t eActorStance;           // src: reasoned name
 };
 
-// The search's pending request, which holds the chosen cover location.  src: reasoned name
+// The search's pending request, which holds the chosen cover location.  src: PDB 1.10.155 (name)
 struct CombatCoverSearchResult {
     uint64_t unk00;
     uint64_t unk08;

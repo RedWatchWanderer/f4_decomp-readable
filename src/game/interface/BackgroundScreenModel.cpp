@@ -226,7 +226,7 @@ void* InterfaceStrings_QBackgroundScreenModel();            // the top-level obj
 void* Interface3D_Renderer_GetByName(void* top);    // its part
 void Interface3D_Renderer_Disable(void* part);    // handles the part
 
-// src: reasoned name. An object with a pending flag at +0x20.
+// src: PDB 1.10.155 (name). An object with a pending flag at +0x20.
 struct BackgroundScreenModel {
     char unk00[0x20];
     bool bShowing;  // 20

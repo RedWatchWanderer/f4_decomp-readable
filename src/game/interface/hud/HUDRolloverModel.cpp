@@ -725,7 +725,7 @@ ViewCasterData* HUDRolloverModel_lambda_e27444fe_operator_call(Object* apThis, V
 namespace ns_HUDRolloverModel_lambda_cd9435bf_operator_call {
 class LookupGetterKey;
 
-// src: reasoned name. The record the lookup returns; the getter reads its 32-bit field at +0x0.
+// src: PDB 1.10.155 (name). The record the lookup returns; the getter reads its 32-bit field at +0x0.
 struct ViewCasterData {
     uint32_t hActivatePickRef;  // 0
 };

@@ -39,7 +39,7 @@ namespace ns_SendHUDMessage_PushHudMode {
 struct HandleQueueGlobal;
 extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
 
-// src: reasoned name. A 64-bit handle.
+// src: PDB 1.10.155 (name). A 64-bit handle.
 struct HUDModeType {
     uint64_t ModeString;  // 00
 };
@@ -62,7 +62,7 @@ namespace ns_SendHUDMessage_PopHudMode {
 struct HandleQueueGlobal;
 extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
 
-// src: reasoned name. A 64-bit handle.
+// src: PDB 1.10.155 (name). A 64-bit handle.
 struct HUDModeType {
     uint64_t ModeString;  // 00
 };
@@ -211,7 +211,7 @@ namespace ns_SendHUDMessage_SendFlashMeterMessage {
 struct RequestQueueGlobal;
 extern RequestQueueGlobal HUDCRC32_HDT_FLASH_METER;  // the queue
 
-// src: reasoned name. An object with a 32-bit id at +0x14.
+// src: PDB 1.10.155 (name). An object with a 32-bit id at +0x14.
 struct ActorValueInfo {
     char unk00[0x14];
     uint32_t iFormID;  // 14

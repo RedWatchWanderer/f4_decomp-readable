@@ -2641,7 +2641,7 @@ int BSGameSound::GetSoundType() { return uiSoundTypeFlags; }
 // @f4 0x141ae4b70  bsaudio/BSGameSound.h:277
 namespace ns_BSGameSound_GetStaticAttenuation {
 // BSGameSound_GetStaticAttenuation: returns the 16-bit value at +0xB4.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSGameSound {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2777,7 +2777,7 @@ float BSSoundInfo_GetVolume(FloatAt14* self)
 
 // @f4 0x141ae4c00  bsaudio/BSGameSound.h:153
 namespace ns_BSGameSound_HasBeenOpened {
-// An object with packed flags at +0x98.  src: reasoned name
+// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2794,7 +2794,7 @@ uint32_t BSGameSound::BSGameSound_HasBeenOpened() const
 
 // @f4 0x141ae4c10  bsaudio/BSGameSound.h:209
 namespace ns_BSGameSound_HasPlayed {
-// An object with packed flags at +0x98.  src: reasoned name
+// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3053,7 +3053,7 @@ bool IsOneOrTwo(const void*, unsigned int aMsg)
 
 // @f4 0x141ae5500  bsaudio/BSGameSound.h:234
 namespace ns_BSGameSound_IsOneShot {
-// An object with packed flags at +0x94.  src: reasoned name
+// An object with packed flags at +0x94.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x94];
     uint32_t uiSoundTypeFlags;
@@ -3076,7 +3076,7 @@ uint32_t MaskDwordAt98By1(const uint32_t* fields) {
 
 // @f4 0x141ae5520  bsaudio/BSGameSound.h:186
 namespace ns_BSGameSound_IsPaused {
-// An object with packed flags at +0x98.  src: reasoned name
+// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3111,7 +3111,7 @@ unsigned int BSSoundInfo::IsPaused() {
 
 // @f4 0x141ae5540  bsaudio/BSGameSound.h:164
 namespace ns_BSGameSound_IsPlayable {
-// An object with packed flags at +0x98.  src: reasoned name
+// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3128,7 +3128,7 @@ uint32_t BSGameSound::BSGameSound_IsPlayable() const
 
 // @f4 0x141ae5550  bsaudio/BSGameSound.h:172
 namespace ns_BSGameSound_IsPlaying {
-// An object with packed flags at +0x98.  src: reasoned name
+// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3198,7 +3198,7 @@ unsigned int BSAudioManagerThread::IsSuspended() {
 
 // @f4 0x141ae5590  bsaudio/BSGameSound.h:168
 namespace ns_BSGameSound_IsValid {
-// An object with packed flags at +0x98.  src: reasoned name
+// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3215,7 +3215,7 @@ uint32_t BSGameSound::BSGameSound_IsValid() const
 
 // @f4 0x141ae55a0  bsaudio/BSGameSound.h:309
 namespace ns_BSGameSound_IsValidBeam {
-// An object with packed flags at +0x98.  src: reasoned name
+// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;

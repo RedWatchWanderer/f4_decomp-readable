@@ -4450,7 +4450,7 @@ extern "C" Cls* BSTOptional_BSFixedString_operator_assign(Cls* self, Cls* arRHS)
 
 // @f4 0x140a42c50
 namespace ns_ShowHUDMessageEvent_operator_assign {
-// src: reasoned name. Two strings followed by three bytes.
+// src: PDB 1.10.155 (name). Two strings followed by three bytes.
 struct ShowHUDMessageEvent {
     void* MessageText;     // 00  string
     void* SoundName;    // 08  string

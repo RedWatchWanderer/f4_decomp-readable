@@ -1378,7 +1378,7 @@ void* AIProcess_GetPackageThatIsRunning_2(Part* part)
 int AIProcess_GetPackageThatIsRunning_2(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2251,7 +2251,7 @@ void* AIProcess_GetActorKnowledge(Part* part, void* target)
 int AIProcess_GetActorKnowledge(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2457,7 +2457,7 @@ struct AIState
     unsigned char ucProcessLevel;  // +0xDF
 };
 
-// The owner of the AI state, reached through the actor.  src: reasoned name
+// The owner of the AI state, reached through the actor.  src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad0[0x300];
@@ -11337,7 +11337,7 @@ bool Actor_GetFreezeGraphLocomotionChannel(Actor* self)
 namespace ns_Actor_FreezeGraphLocomotionChannel {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -11573,14 +11573,14 @@ namespace ns_Actor_ReDressIfNeeded {
 extern "C" void AIProcess_Set3DUpdateFlag(void* object, uint32_t mode);
 
 // The settings object hung off +0x300.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char pad0[0xdf];
     uint8_t ucProcessLevel;  // +0xdf
 };
 
 // The owner of the settings object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char pad0[0x300];
     AIProcess* pCurrentProcess;  // +0x300
@@ -12219,7 +12219,7 @@ namespace ns_Actor_GetLookAt {
 struct Part;
 bool AIProcess_GetLookAt(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12500,7 +12500,7 @@ namespace ns_Actor_GetPlayerActivated {
 struct Part;
 bool AIProcess_GetPlayerActivated(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -20869,7 +20869,7 @@ namespace ns_Actor_lambda_4e2f16ef_operator_call {
 struct LookupSource;
 
 // The node the second lookup resolves; the kind byte is at +0x44.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char pad00[0x44];
     uint8_t cCellState;   // +0x44

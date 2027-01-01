@@ -4745,7 +4745,7 @@ extern "C" void CombatEnterCoverPathController_SetDisableAimController(RefObject
 
 // @f4 0x141012a10  game/ai/combat/CombatCoverUtilities.cpp:3255
 namespace ns_CombatEnterCoverPathController_SaveGame {
-// The byte buffer the record is written into.  src: reasoned name
+// The byte buffer the record is written into.  src: PDB 1.10.155 (name)
 struct BGSSaveGameBuffer
 {
     char pad0[8];
@@ -19966,7 +19966,7 @@ namespace ns_CombatCoverEdge_GetHeading {
 // Applies the vector.  src: reasoned name
 extern "C" void NiPoint3_GetZAngleFromVector(void* aVec);
 
-// The vector.  src: reasoned name
+// The vector.  src: PDB 1.10.155 (name)
 struct NiPoint3
 {
     float x;   // 0x00

@@ -271,7 +271,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the null reference handle
 
 class HandleSource;
 
-// src: reasoned name. An object whose handle source is at +0x100.
+// src: PDB 1.10.155 (name). An object whose handle source is at +0x100.
 struct Actor {
     char unk000[0x100];
     HandleSource* spExtraList;  // 100
@@ -3029,7 +3029,7 @@ struct QuickContainerOwner {
     void* arFurniture;  // +0x000
 };
 
-// The source the transfer copies from.  src: reasoned name
+// The source the transfer copies from.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;  // +0x00
 };
@@ -4824,7 +4824,7 @@ extern "C" void* GetModConstructedByObject(void* object);
 extern "C" void BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection(void* object, void* first, void* second, bool flag);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-// A visited object; the byte at +0x1a selects the handling path.  src: reasoned name
+// A visited object; the byte at +0x1a selects the handling path.  src: PDB 1.10.155 (name)
 struct TESBoundObject {
     char pad00[0x1a];
     uint8_t cFormType;  // +0x1a
@@ -4843,7 +4843,7 @@ struct TableOwner {
     SpinLock lock;      // +0x20
 };
 
-// The visitor's per-call data.  src: reasoned name
+// The visitor's per-call data.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     TESBoundObject* pObject;  // +0x00
     TableOwner* spStackData;      // +0x08
@@ -14974,7 +14974,7 @@ uint32_t ProcessStateChangeEvent(void* sink, const MainStatus_StageEvent* akEven
 
 // @f4 0x1409dce40  shared/ai/ActorValue.h:241
 namespace ns_ActorValue_QPOWER_ARMOR_BATTERY {
-// src: reasoned name. The object whose pointer at +0x190 is returned.
+// src: PDB 1.10.155 (name). The object whose pointer at +0x190 is returned.
 struct ActorValue {
     char unk000[0x190];
     void* pPOWER_ARMOR_BATTERY;  // 190

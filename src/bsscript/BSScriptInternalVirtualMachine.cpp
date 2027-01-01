@@ -11928,7 +11928,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_GetErrorMsg(Messag
 
 // @f4 0x1427658e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_GetErrorMsg {
-// The interned string this unit builds and returns.  src: reasoned name (BSFixedString)
+// The interned string this unit builds and returns.  src: PDB 1.10.155 (name) (BSFixedString)
 struct BSFixedString {
     const char* pData;  // +0x00
 };

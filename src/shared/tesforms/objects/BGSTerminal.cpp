@@ -1571,7 +1571,7 @@ ConcreteFormFactory<BGSTerminal, 55>::ConcreteFormFactory(const char* name)
 // @f4 0x140308e40  shared/tesforms/objects/BGSTerminal.h:74
 namespace ns_BGSTerminal_BodyTextItem_ctor_2 {
 // BGSTerminal_BodyTextItem_ctor_2: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESCondition {
     uint64_t pHead;  // 00
 

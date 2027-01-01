@@ -16118,7 +16118,7 @@ public:
     void LoadAllChildDataFromFile(TESFile* apFile, BSScrapArray<TESForm*>& arForms);
 };
 
-// src: reasoned name (TESDataHandler compiled file list slice)
+// src: PDB 1.10.155 (name) (TESDataHandler compiled file list slice)
 class TESDataHandler {
 public:
     uint8_t pad_00[0xFA8];

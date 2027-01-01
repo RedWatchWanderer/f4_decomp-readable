@@ -456,7 +456,7 @@ public:
     };
 };
 
-// src: reasoned name. An owner holding a counted object at +0x8.
+// src: PDB 1.10.155 (name). An owner holding a counted object at +0x8.
 struct hkbEventProperty {
     char unk00[0x8];
     hkbEventPayload* m_payload;  // 8

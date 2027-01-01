@@ -1366,7 +1366,7 @@ namespace ns_NiPathController_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathController_GetTotalPathLength(void* aSelf);
 
-// The object.  src: reasoned name
+// The object.  src: PDB 1.10.155 (name)
 struct NiPathController
 {
     char pad000[0x48];
@@ -1650,7 +1650,7 @@ bool NiPathController_IsTransformController(const NiPathController*)
 // @f4 0x141c42690  gamebryo/corelibs/nianimation/NiPathController.inl:71
 namespace ns_NiPathController_SetAllowFlip {
 // NiPathController_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1679,7 +1679,7 @@ void NiPathController::NiPathController_SetAllowFlip(bool bAllowFlip)
 // @f4 0x141c426b0  gamebryo/corelibs/nianimation/NiPathController.inl:81
 namespace ns_NiPathController_SetBank {
 // NiPathController_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1741,7 +1741,7 @@ void NiPathController::NiPathController_SetBit(bool bVal, unsigned short uMask) 
 // @f4 0x141c42720  gamebryo/corelibs/nianimation/NiPathController.inl:173
 namespace ns_NiPathController_SetCVDataNeedsUpdate {
 // NiPathController_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

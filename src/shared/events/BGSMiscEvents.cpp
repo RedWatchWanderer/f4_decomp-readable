@@ -692,7 +692,7 @@ BGSIntimidateNPCEvent* BGSIntimidateNPCEvent::BGSIntimidateNPCEvent_ctor(TESObje
 
 // @f4 0x1407e7920  shared/events/BGSMiscEvents.cpp:270
 namespace ns_BGSBribeNPCEvent_ctor {
-// A reference handle and the mask that goes with it.  src: reasoned name
+// A reference handle and the mask that goes with it.  src: PDB 1.10.155 (name)
 struct BGSBribeNPCEvent {
     uint32_t hActor;                 // 0x00
     volatile uint32_t iGoldAmount;          // 0x04

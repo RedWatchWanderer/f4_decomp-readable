@@ -1492,7 +1492,7 @@ void CombatBehaviorGunBurstFire::Enter() throw() {
 // @f4 0x140890a20  game/ai/combat/CombatBehaviorRangedGun.cpp:595
 namespace ns_CombatBehaviorGunBurstFire_SaveGame {
 class BGSSaveFormBuffer;
-// src: reasoned name. Three pointer-sized parts handled the same way.
+// src: PDB 1.10.155 (name). Three pointer-sized parts handled the same way.
 struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
@@ -1514,7 +1514,7 @@ void CombatBehaviorGunBurstFire::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x140890a60  game/ai/combat/CombatBehaviorRangedGun.cpp:606
 namespace ns_CombatBehaviorGunBurstFire_LoadGame {
 class BGSLoadFormBuffer;
-// src: reasoned name. Three pointer-sized parts handled the same way.
+// src: PDB 1.10.155 (name). Three pointer-sized parts handled the same way.
 struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
@@ -3686,7 +3686,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun(void* result, co
 
 // @f4 0x1408940c0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_IndexChildSelector {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -4830,7 +4830,7 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x140894d20  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReload {
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -4857,7 +4857,7 @@ struct StackElement {
     void CombatBehaviorGunReloadBehindCover_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -5427,7 +5427,7 @@ TargetObject* CombatDelegate_void_cdecl_CombatAnimationEvent_ctor(TargetObject* 
 
 // @f4 0x1408957e0  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextGun {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -7529,7 +7529,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread*
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorGunReload_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };

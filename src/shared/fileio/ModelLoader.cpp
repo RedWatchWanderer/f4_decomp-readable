@@ -2008,7 +2008,7 @@ namespace ns_ModelLoader_Shutdown {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 
-// The per-thread save worker.  src: reasoned name
+// The per-thread save worker.  src: PDB 1.10.155 (name)
 struct BackgroundProcessThread {
     char pad00[0x40];
     uint32_t m_ThreadID;         // +0x40
@@ -2018,7 +2018,7 @@ struct BackgroundProcessThread {
     void* PauseEvent;           // +0x1380
 };
 
-// The engine-wide save state.  src: reasoned name
+// The engine-wide save state.  src: PDB 1.10.155 (name)
 struct IOManager {
     char pad00[0x13e8];
     uint64_t pGetExternalCountCallback;        // +0x13e8
@@ -2030,7 +2030,7 @@ struct IOManager {
     uint64_t pResumeCallback;        // +0x1418
 };
 
-// The save context that owns the worker.  src: reasoned name
+// The save context that owns the worker.  src: PDB 1.10.155 (name)
 struct ModelLoader {
     char pad00[0x1300];
     BackgroundProcessThread* pBackgroundProcessThread;        // +0x1300

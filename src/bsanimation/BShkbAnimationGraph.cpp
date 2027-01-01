@@ -4121,7 +4121,7 @@ void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *
 
 // @f4 0x141628540  bsanimation/BShkbAnimationGraph.cpp:1198
 namespace ns_AssignBoneWeights {
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct hkbGeneratorOutput
 {
     char* m_tracks;  // 0x00
@@ -15274,7 +15274,7 @@ BShkbUtils::SavedActiveTransitionInfo::SavedActiveTransitionInfo()
 // @f4 0x141633ca0
 namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbAnimationGraph {
 // BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbAnimationGraph: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 

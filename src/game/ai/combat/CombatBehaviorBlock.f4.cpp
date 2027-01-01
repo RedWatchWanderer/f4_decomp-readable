@@ -2686,7 +2686,7 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: reasoned name (the flag the bash behavior checks before it starts an attack); the rest of the layout is unknown
+// src: PDB 1.10.155 (name) (the flag the bash behavior checks before it starts an attack); the rest of the layout is unknown
 class CombatState
 {
 public:

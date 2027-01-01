@@ -191,7 +191,7 @@ struct ArgsType {
     uint8_t reserved7 : 1;
 };
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08

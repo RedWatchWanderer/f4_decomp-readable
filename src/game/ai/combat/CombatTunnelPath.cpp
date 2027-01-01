@@ -2223,7 +2223,7 @@ void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
 
 // @f4 0x1409bbc90  game/ai/combat/CombatTunnelPath.h:64
 namespace ns_CombatTunnelPathController_SetFlag {
-// An object with 32-bit flags at +0x40.  src: reasoned name
+// An object with 32-bit flags at +0x40.  src: PDB 1.10.155 (name)
 struct CombatTunnelPathController {
     char unknown000[0x40];
     uint32_t Flags;

@@ -534,7 +534,7 @@ struct MagicTarget {
     virtual void* GetTargetStatsObject() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x58.  src: reasoned name
+// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
 struct ActiveEffect {
     char unknown000[0x58];
     MagicTarget* pTarget;
@@ -552,7 +552,7 @@ void* ActiveEffect::ActiveEffect_GetVisualsTarget()
 // @f4 0x140c4eb80  game/magic/ActiveEffect.cpp:255
 namespace ns_ActiveEffect_QEffectSetting {
 // ActiveEffect_QEffectSetting: returns the pointer at +0x10 of the object held at +0x50.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct EffectItem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

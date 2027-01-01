@@ -1457,7 +1457,7 @@ extern "C" void BSGraphics_Renderer_SetClearColor(void* aLog, float aX, float aY
 // The log channel.  src: reasoned name
 extern "C" char BSGraphics_gRenderer[];
 
-// The four-float point.  src: reasoned name
+// The four-float point.  src: PDB 1.10.155 (name)
 struct NiColorA
 {
     float r;  // 0x00

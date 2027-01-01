@@ -1108,7 +1108,7 @@ struct PerSegmentSharedData {
 };
 
 // The per-object index: a name-to-slot map and the entries it names.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGeometrySegmentSharedData {
     char pad00[0x18];
     uint32_t* pSegmentStarts;       // +0x18
@@ -1123,7 +1123,7 @@ struct Segment {
     uint32_t extra;        // +0x10
 };
 
-// The stream object this lookup runs on.  src: reasoned name
+// The stream object this lookup runs on.  src: PDB 1.10.155 (name)
 struct BSGeometrySegmentData {
     char pad00[0x10];
     BSGeometrySegmentSharedData* spSharedData;      // +0x10

@@ -1246,7 +1246,7 @@ struct TESCameraState {
     uint32_t uiID;   // +0x20
 };
 
-// The object holding the node.  src: reasoned name
+// The object holding the node.  src: PDB 1.10.155 (name)
 struct PlayerCamera {
     uint8_t m_pad00[0x28];
     TESCameraState* spCurrentState;   // +0x28

@@ -123,7 +123,7 @@ extern "C" void GameScript_LogFormError_TESForm(void* object, const char* messag
                               uint32_t value, uint32_t kind);
 
 // The state object the third argument may carry at +0xa8.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESQuest {
     char pad0[0xf4];
     // The flag byte is also observed from other threads, so the shared view is
@@ -137,7 +137,7 @@ struct TESQuest {
 };
 
 // The object the caller passes third.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSScene {
     char pad0[0xa8];
     TESQuest* pParentQuest;  // +0xa8
