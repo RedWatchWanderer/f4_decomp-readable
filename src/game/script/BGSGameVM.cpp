@@ -1667,10 +1667,10 @@ struct HandlePolicy
 {
     virtual void unk00() {}
     virtual void unk08() {}
-    virtual void unk10() {}
-    virtual void unk18() {}
-    virtual void unk20() {}
-    virtual void unk28() {}
+    virtual void GetHandleType() {}
+    virtual void IsHandleLoaded() {}
+    virtual void IsHandleObjectAvailable() {}
+    virtual void ShouldAttemptToCleanHandle() {}
     virtual uint64_t EmptyHandle() { return 0; }
 };
 
@@ -2484,11 +2484,11 @@ namespace BSScript
         virtual void Unk34();
         virtual void Unk35();
         virtual void Unk36();
-        virtual void Unk37();
-        virtual void Unk38();
-        virtual void Unk39();
-        virtual void Unk3A();
-        virtual void Unk3B();
+        virtual void GetSavePatcherInterface();
+        virtual void RegisterForLogEvent();
+        virtual void UnregisterForLogEvent();
+        virtual void RegisterForStatsEvent();
+        virtual void UnregisterForStatsEvent();
         virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
     };
 }
@@ -2807,11 +2807,11 @@ namespace BSScript
         virtual void Unk34();
         virtual void Unk35();
         virtual void Unk36();
-        virtual void Unk37();
-        virtual void Unk38();
-        virtual void Unk39();
-        virtual void Unk3A();
-        virtual void Unk3B();
+        virtual void GetSavePatcherInterface();
+        virtual void RegisterForLogEvent();
+        virtual void UnregisterForLogEvent();
+        virtual void RegisterForStatsEvent();
+        virtual void UnregisterForStatsEvent();
         virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
     };
 }
@@ -3163,11 +3163,11 @@ namespace BSScript
         virtual void Unk34();
         virtual void Unk35();
         virtual void Unk36();
-        virtual void Unk37();
-        virtual void Unk38();
-        virtual void Unk39();
-        virtual void Unk3A();
-        virtual void Unk3B();
+        virtual void GetSavePatcherInterface();
+        virtual void RegisterForLogEvent();
+        virtual void UnregisterForLogEvent();
+        virtual void RegisterForStatsEvent();
+        virtual void UnregisterForStatsEvent();
         virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
     };
 }
@@ -3474,11 +3474,11 @@ namespace BSScript
         virtual void Unk34();                                                        // 0x1A0
         virtual void Unk35();                                                        // 0x1A8
         virtual void Unk36();                                                        // 0x1B0
-        virtual void Unk37();                                                        // 0x1B8
-        virtual void Unk38();                                                        // 0x1C0
-        virtual void Unk39();                                                        // 0x1C8
-        virtual void Unk3A();                                                        // 0x1D0
-        virtual void Unk3B();                                                        // 0x1D8
+        virtual void GetSavePatcherInterface();                                                        // 0x1B8
+        virtual void RegisterForLogEvent();                                                        // 0x1C0
+        virtual void UnregisterForLogEvent();                                                        // 0x1C8
+        virtual void RegisterForStatsEvent();                                                        // 0x1D0
+        virtual void UnregisterForStatsEvent();                                                        // 0x1D8
         virtual void PostCachedErrorToLogger(const ICachedErrorMessage* apError,
                                              unsigned int auiStackID,
                                              ErrorLogger::Severity aeSeverity);   // 0x1E0
@@ -4050,10 +4050,10 @@ namespace ns_GameVM_HandleChanged {
 struct HandlePolicy {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t EmptyHandle();      // slot 6 (0x30)
 };
 
@@ -5626,10 +5626,10 @@ struct IObjectHandlePolicy
 {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void Unk30();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
@@ -5845,10 +5845,10 @@ struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool HandleIsType(uint32_t value, void* item);
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();
     virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
@@ -6318,8 +6318,8 @@ namespace ns_BSTArray_ForEach_EffectEventRelayFunctor {
 struct Target { virtual void v0(); };
 
 struct IObjectHandlePolicy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v0(); virtual void v1(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void v6();
     virtual IObjectHandlePolicy* GetHandleForObject(uint32_t id, void* item);
 };
 
@@ -11559,10 +11559,10 @@ struct BGSBaseAlias {
 struct IObjectHandlePolicy {
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t EmptyHandle();
     virtual uint64_t GetHandle(uint32_t type, const void* object);
 };

@@ -26024,8 +26024,8 @@ struct TESObjectREFR {
 
 struct IStaticAvoidNodeManager {
     virtual void unk00();
-    virtual void unk08(BSPathingLocation* event, float value, int flag);
-    virtual void unk10(BSPathingLocation* event, float value, int flag);
+    virtual void AddAvoidNode(BSPathingLocation* event, float value, int flag);
+    virtual void RemoveAvoidNode(BSPathingLocation* event, float value, int flag);
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -26044,13 +26044,13 @@ void TESObjectREFR::AttachStaticAvoidNode(bool aAttach, float aRadius)
         BSPathingLocation pathingLoc;
         Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &pathingLoc, this);
         BSPathingLocation_ResolveNavMeshLocation(&pathingLoc);
-        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->unk08(&pathingLoc, aRadius, 1);
+        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->AddAvoidNode(&pathingLoc, aRadius, 1);
         BSPathingLocation_dtor(&pathingLoc);
     } else {
         BSPathingLocation pathingLoc;
         Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &pathingLoc, this);
         BSPathingLocation_ResolveNavMeshLocation(&pathingLoc);
-        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->unk10(&pathingLoc, aRadius, 1);
+        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->RemoveAvoidNode(&pathingLoc, aRadius, 1);
         BSPathingLocation_dtor(&pathingLoc);
     }
 }

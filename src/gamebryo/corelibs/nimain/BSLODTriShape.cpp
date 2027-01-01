@@ -226,7 +226,7 @@ namespace ns_BSLODTriShape_SaveBinary {
 struct NiBinaryStream {
     virtual void Slot00(); virtual void Slot08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual unsigned __int64 Transfer(void*, unsigned int);
+    virtual unsigned __int64 DoWrite(void*, unsigned int);
     unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 struct NiStream {
@@ -398,7 +398,7 @@ struct BSLODTriShape {
 void BSLODTriShape::SaveBinary(NiStream& kStream) {
     NiTriShape_SaveBinary(&kStream);
     NiBinaryStream* binary=kStream.m_pkOstr;
-    binary->m_uiAbsoluteCurrentPos += binary->Transfer(&value150, 12);
+    binary->m_uiAbsoluteCurrentPos += binary->DoWrite(&value150, 12);
 }
 }   // namespace ns_BSLODTriShape_SaveBinary
 

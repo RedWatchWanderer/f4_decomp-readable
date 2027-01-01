@@ -7230,7 +7230,7 @@ struct ImageSwizzler
     virtual void vf0();
     virtual void Initialize();
     virtual void CacheScanline();
-    virtual void vf3(void*, void*, int);
+    virtual void SetPixelInScanline(void*, void*, int);
 };
 
 struct Object2
@@ -7241,7 +7241,7 @@ struct Object2
 
 void Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color(ImageSwizzler* apArg1, void* ctx, void* x, Object2* c)
 {
-    apArg1->vf3(ctx, x, c->m0);
+    apArg1->SetPixelInScanline(ctx, x, c->m0);
 }
 }   // namespace ns_Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color
 

@@ -170,7 +170,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -195,7 +195,7 @@ void BSWindModifier::BSWindModifier_SaveBinary(NiStream& arStream)
 {
     NiPSysModifier_SaveBinary(this, &arStream);
     NiBinaryStream* s = arStream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoWrite(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_SaveBinary
 

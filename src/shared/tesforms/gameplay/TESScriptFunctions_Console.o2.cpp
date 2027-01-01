@@ -2850,7 +2850,7 @@ struct TESQuest
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual void unk198();
+    virtual void IsReference();
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
     virtual void Copy();
@@ -2935,7 +2935,7 @@ struct IVirtualMachine
     virtual void RemoveAllEventRelays();
     virtual void SendEvent();
     virtual void DispatchStaticCall();
-    virtual void unk168();
+    virtual void DispatchMethodCall();
     virtual void unk170();
     virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent();
@@ -3133,7 +3133,7 @@ struct IVirtualMachine
     virtual void unk150();
     virtual void unk158();
     virtual void unk160();
-    virtual void unk168();
+    virtual void DispatchMethodCall();
     virtual void unk170();
     virtual void unk178();
     virtual void unk180();
