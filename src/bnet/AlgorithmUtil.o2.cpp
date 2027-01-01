@@ -13,39 +13,22 @@ __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
 {
     __int64 v1005;
     unsigned int v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1010;
-    __int64 v1011;
     __int64 v1012;
     __int64 v1013;
     __int64 v1014;
     __int64 v1019;
 
-    __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
-    __int64 v1032;
     __int64 v1033;
     __int64 v1034;
-    __int64 v1035;
     unsigned int v1040;
     __int64 v1049;
-    __int64 v1050;
-    __int64 v1051;
     __int64 v1052;
     v1005 = *(__int64*)((char*)(a0));
     v1006 = (unsigned int)(*(int*)((char*)(a2)));
-    v1007 = a1;
-    v1008 = a0 + (__int64)8;
-    v1009 = v1005 << (unsigned char)4;
-    v1010 = a2;
-    v1011 = a0;
     {
         __int64& v1012_in1 = v1012;
-        __int64 v1008_in1 = v1008;
-        __int64 v1009_in1 = v1009;
+        __int64 v1008_in1 = a0 + (__int64)8;
+        __int64 v1009_in1 = v1005 << (unsigned char)4;
         __int64& v1013_in1 = v1013;
         __int64 a0_in1 = a0;
         __int64& v1014_in1 = v1014;
@@ -53,27 +36,20 @@ __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
         unsigned int v1006_in1 = v1006;
         v1012_in1 = v1008_in1 + v1009_in1;
         v1013_in1 = a0_in1 + (__int64)8;
-        v1014_in1 = (v1007);
+        v1014_in1 = (a1);
         v1019_in1 = std_Lower_bound_StringCountryPair(v1013_in1, v1012_in1, v1014_in1, (int)(v1006_in1), (__int64)0);
     }
-    __int64 v1028 = *(__int64*)((char*)(v1011));
-    v1029 = v1011 + (__int64)8;
-    v1030 = v1028 << (unsigned char)4;
-    v1031 = v1019;
-    v1032 = v1029 + v1030;
-    if (v1019 != v1032) {
-        v1033 = (__int64)(*(int*)((char*)(v1010)));
-        v1034 = *(__int64*)((char*)(v1007));
-        v1035 = *(__int64*)((char*)(v1033) + v1019);
-        v1040 = bnet_impl_StringUtil_Compare_char(v1034, v1035);
+    __int64 v1028 = *(__int64*)((char*)(a0));
+    if (v1019 != ((a0 + (__int64)8) + (v1028 << (unsigned char)4))) {
+        v1033 = (__int64)(*(int*)((char*)(a2)));
+        v1034 = *(__int64*)((char*)(a1));
+        v1040 = bnet_impl_StringUtil_Compare_char(v1034, *(__int64*)((char*)(v1033) + v1019));
         if ((int)(v1040) < 0) {
-            v1049 = *(__int64*)((char*)(v1011));
-            v1050 = v1049 << (unsigned char)4;
-            v1051 = v1050 + (__int64)8;
-            v1052 = v1051 + v1011;
+            v1049 = *(__int64*)((char*)(a0));
+            v1052 = ((v1049 << (unsigned char)4) + (__int64)8) + a0;
             return v1052;
         }
     }
-    v1052 = v1031;
+    v1052 = v1019;
     return v1052;
 }

@@ -5079,16 +5079,14 @@ public:
 uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVObject* arspIn)
 {
     uint64_t outputValue1;
-    NiAVObject* value151 = self->spData.m_pObject;
-    if (value151 != 0) {
-        outputValue1 = reinterpret_cast<uint64_t>(value151);
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
+    if (self->spData.m_pObject != 0) {
+        outputValue1 = reinterpret_cast<uint64_t>(self->spData.m_pObject);
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(self->spData.m_pObject)->value);
         NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value491 = outputValue1;
         if (value491 != 0) {
             const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
             if (atomicValue591 == 0) {
-                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value491);
                 reinterpret_cast<DispatchInterface_44*>(value491)->DeleteThis();
             }
         }
@@ -5109,7 +5107,6 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
             if (atomicValue1011 != 0) {
                 return reinterpret_cast<uint64_t>(in);
             } else {
-                const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
                 const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
                 return callResult1101;
             }

@@ -5391,17 +5391,11 @@ static __forceinline void Help_2(__int64 v1004, __int64& v1024)
 
 __int64 Indenter_right(Indenter* self)
 {
-    unsigned int v1006;
     unsigned int v1005;
 
-    __int64 v1008;
-    unsigned int v1009;
 
     __int64 v1024;
-    unsigned int v1026;
     unsigned int v1025;
-    __int64 v1027;
-    unsigned int v1028;
 
     __int64 v1044;
     __int64 v1004;
@@ -5413,13 +5407,8 @@ __int64 Indenter_right(Indenter* self)
         *(unsigned char*)(a0_in1->m_indent.m_data + (__int64)(a0_in1->m_indent.m_size) - 1) = (unsigned char)32;
         v1005_in1 = (unsigned int)(a0_in1->m_indent.m_capacityAndFlags);
     }
-    v1006 = v1005 & 1073741823;
-    if (self->m_indent.m_size == (int)(v1006)) {
-        Indenter* v1007;
-        v1007 = self;
-        v1008 = (__int64)hkContainerDebugAllocator_s_alloc;
-        v1009 = (unsigned int)(1);
-        hkArrayUtil_reserveMore(v1008, (__int64)(v1007), (int)(v1009));
+    if (self->m_indent.m_size == (int)(v1005 & 1073741823)) {
+        hkArrayUtil_reserveMore((__int64)hkContainerDebugAllocator_s_alloc, (__int64)(self), (int)(1));
     }
     {
         __int64 v1004_in1 = v1004;
@@ -5433,13 +5422,8 @@ __int64 Indenter_right(Indenter* self)
     *(int*)((char*)(v1004) + 8) += (unsigned int)1;
     auto t1 = *(int*)((char*)(v1004) + 12);
     v1025 = (unsigned int)(t1);
-    v1026 = v1025 & (unsigned int)1073741823;
-    if (*(int*)((char*)(v1004) + 8) == (int)(v1026)) {
-        __int64 v1029;
-        v1027 = (__int64)hkContainerDebugAllocator_s_alloc;
-        v1028 = (unsigned int)(1);
-        v1029 = v1004;
-        hkArrayUtil_reserveMore(v1027, v1029, (int)(v1028));
+    if (*(int*)((char*)(v1004) + 8) == (int)(v1025 & (unsigned int)1073741823)) {
+        hkArrayUtil_reserveMore((__int64)hkContainerDebugAllocator_s_alloc, v1004, (int)(1));
     }
     __int64 v1043;
     Help_1(v1043, v1004, v1044);

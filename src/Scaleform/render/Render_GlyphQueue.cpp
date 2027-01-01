@@ -1731,10 +1731,9 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Scaleform_ListAllocBase* apThis)
 {
-	Type1_0* v0 = apThis->FirstPage;
-	if (v0)
+	if (apThis->FirstPage)
 	{
-	Type1_0* v1 = v0;
+	Type1_0* v1 = apThis->FirstPage;
 	do
 	{
 	unsigned __int64 u33982 = v1->u3398;
@@ -3068,9 +3067,8 @@ void* Scaleform_ListAllocBase_allocate_GlyphSlot(Scaleform_ListAllocBase* apArg1
         ++apArg1->NumElementsInPage;
         return value2;
     }
-    void* value4 = apArg1->pHeapOrPtr;
     int tmp = 0x4b;
-    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp);
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1->pHeapOrPtr, 0x33a0, &tmp);
     result->m3398 = 0;
     if (apArg1->LastPage != 0)
     {

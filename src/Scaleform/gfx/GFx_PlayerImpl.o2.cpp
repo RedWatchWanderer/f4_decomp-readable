@@ -2331,8 +2331,7 @@ void Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 // @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
 void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t ch)
 {
-    layout::InteractiveObject* value1 = self->CurrentDragStates[0].pCharacter;
-    if (reinterpret_cast<uint64_t>(value1) == ch) {
+    if (reinterpret_cast<uint64_t>(self->CurrentDragStates[0].pCharacter) == ch) {
         self->CurrentDragStates[0].MouseIndex = 0xffffffffu;
         self->CurrentDragStates[0].pCharacter = nullptr;
         self->CurrentDragStates[0].pTopmostEntity = nullptr;

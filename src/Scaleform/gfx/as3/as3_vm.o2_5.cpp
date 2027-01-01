@@ -8359,8 +8359,7 @@ void* Scaleform_GFx_AS3_VM_MakeArray(Scaleform_GFx_AS3_VM* apArg1, Scaleform_Pic
     void* result = value->ITraits->pVM->MHeap->Alloc(value->ITraits->MemSize, &tmp);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, iTraits);
-        apArg2->pV = result2;
+        apArg2->pV = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, iTraits);
         return apArg2;
     }
     apArg2->pV = 0;

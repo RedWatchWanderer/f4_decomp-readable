@@ -12387,10 +12387,9 @@ Result0* Scaleform_Render_Text_TextFormat_GetFontHandle(unsigned __int64);
 unsigned char Scaleform_GFx_AS3_MovieRoot_UnloadMovie_TextFormatVisitor_Visit(Object* apThis, unsigned __int64 tf)
 {
 	Result0* fontHandle = Scaleform_Render_Text_TextFormat_GetFontHandle(tf);
-	Result0* v0 = fontHandle;
-	if (v0)
+	if (fontHandle)
 	{
-	if (v0->u38 == apThis->pDefImpl)
+	if (fontHandle->u38 == apThis->pDefImpl)
 	{
 	return 0;
 	}
@@ -14072,12 +14071,10 @@ void Scaleform_GFx_AS3_VM_exec_convert_d(VM* self)
     double outputValue2;
     layout::AS3_Value* current = self->OpStack.pCurrent;
     Scaleform_GFx_AS3_Value_Convert2NumberInline(current, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value3 = outputValue1;
-    if (value3 == 0) {
+    if (outputValue1 == 0) {
         return;
     }
-    const double value4 = outputValue2;
-    Scaleform_GFx_AS3_Value_SetNumber(current, value4);
+    Scaleform_GFx_AS3_Value_SetNumber(current, outputValue2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_convert_d
 
@@ -19420,15 +19417,12 @@ void Scaleform_GFx_AS3_VM_exec_increment(uint64_t self)
     double outputValue2;
     const uint64_t current = *reinterpret_cast<const uint64_t*>(self + 0x40);
     Scaleform_GFx_AS3_Value_Convert2NumberInline(current, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value281 = outputValue1;
-    if (value281 == 0) {
+    if (outputValue1 == 0) {
         return;
     } else {
-        const double value351 = outputValue2;
-        Scaleform_GFx_AS3_Value_SetNumber(current, value351);
+        Scaleform_GFx_AS3_Value_SetNumber(current, outputValue2);
         const double value491 = *reinterpret_cast<const double*>(current + 0x10);
-        const double value541 = 1.0;
-        *reinterpret_cast<double*>(current + 0x10) = (value491 + value541);
+        *reinterpret_cast<double*>(current + 0x10) = (value491 + 1.0);
         return;
     }
 }
@@ -19969,7 +19963,6 @@ int32_t VM::exec_lookupswitch()
         if (((uint8_t)(OpStack_pCurrent->Flags >> 9) & 1) != 0)
         {
             Scaleform_GFx_AS3_Value* value = OpStack_pCurrent;
-            int value3 = value14;
             void* oldBonus = OpStack_pCurrent->Bonus;
             if (--OpStack_pCurrent->Bonus->RefCount == 0)
             {
@@ -19980,15 +19973,14 @@ int32_t VM::exec_lookupswitch()
             (*(void**)&value->m10) = 0;
             (&value->m18)[0] = 0;
             value11 = value;
-            value12 = value3;
+            value12 = value14;
         }
         else
         {
             void* current = OpStack_pCurrent;
-            int value8 = value14;
             Scaleform_GFx_AS3_Value_ReleaseInternal(OpStack_pCurrent);
             value11 = current;
-            value12 = value8;
+            value12 = value14;
             value13 = value11;
         }
         value14 = value12;
@@ -24950,7 +24942,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal1()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k20, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent += 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal1
@@ -25063,7 +25054,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal2()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k40, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent += 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal2
@@ -25154,7 +25144,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal3()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k60, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent += 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal3

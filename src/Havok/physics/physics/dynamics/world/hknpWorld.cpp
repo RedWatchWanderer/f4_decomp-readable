@@ -3053,8 +3053,7 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(body) + 0x40);
     const int32_t id = body->m_id.m_value;
     if ((value3 & 8) != 0) {
-        const uint32_t value5 = body->m_nextAttachedBodyId.m_value;
-        if (value5 == static_cast<uint32_t>(static_cast<int64_t>(id))) {
+        if (body->m_nextAttachedBodyId.m_value == static_cast<uint32_t>(static_cast<int64_t>(id))) {
             hknpBodyManager_removeActiveBodyGroup(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(id)));
             return;
         }

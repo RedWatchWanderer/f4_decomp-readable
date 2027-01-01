@@ -529,15 +529,12 @@ uint64_t Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor(uint64
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_RenderBuffer_vftable);
     if (value291 != 0) {
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value291);
         delete reinterpret_cast<RenderTargetData*>(value291);
         *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
     }
     Scaleform_RefCountImplCore_dtor(arg1);
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
-        const uint64_t value801 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value901 = *reinterpret_cast<const uint64_t*>(value801);
-        reinterpret_cast<MemoryHeap*>(value801)->Free(arg1);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     }
     return arg1;
 }

@@ -13276,8 +13276,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
     void* value16;
     if (result8 != 0)
     {
-        void* result9 = Scaleform_GFx_AS3_InstanceTraits_Thunk_ctor(result8, vm);
-        value16 = result9;
+        value16 = Scaleform_GFx_AS3_InstanceTraits_Thunk_ctor(result8, vm);
     }
     else
     {
@@ -13986,9 +13985,8 @@ FunctionBase* Scaleform_GFx_AS3_Instances_FunctionBase_ctor(FunctionBase* apArg1
                 void* value7 = (&result->pV)[0];
                 if (((&apArg1->Prototype->m20)[0] & 0x3fffff) != 0)
                 {
-                    void* value5 = (&result->pV)[0];
                     void* oldPrototype = (&apArg1->Prototype)[0];
-                    value7 = value5;
+                    value7 = (&result->pV)[0];
                     --(&apArg1->Prototype->m20)[0];
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldPrototype);
                 }

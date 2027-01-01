@@ -1994,8 +1994,7 @@ uint64_t BSGraphics_Utility_GetCustomizationRemapExtraData(uint64_t apSrcTriShap
 {
     const uint64_t callResult1 = NiObjectNET_GetExtraData(apSrcTriShape, reinterpret_cast<uintptr_t>(CustomizationRemapExtraDataKey));
     if (callResult1 != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x18);
-        return value2;
+        return *reinterpret_cast<const uint64_t*>(callResult1 + 0x18);
     }
     return callResult1;
 }

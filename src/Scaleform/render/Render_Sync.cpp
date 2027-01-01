@@ -1584,9 +1584,8 @@ void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg
         ++apArg1->NumElementsInPage;
         return value2;
     }
-    void* value4 = apArg1->pHeapOrPtr;
     int tmp = 2;
-    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp);
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1->pHeapOrPtr, 0x1fc8, &tmp);
     result->m1fc0 = 0;
     if (apArg1->LastPage != 0)
     {

@@ -72,14 +72,11 @@ uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, FillStyleType* source)
 {
     if (p != 0) {
-        const uint32_t value211 = source->Color;
-        *reinterpret_cast<uint32_t*>(p) = value211;
-        layout::Render_ComplexFill* value251 = source->pFill.pObject;
-        if (value251 != 0) {
-            Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(value251));
+        *reinterpret_cast<uint32_t*>(p) = source->Color;
+        if (source->pFill.pObject != 0) {
+            Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(source->pFill.pObject));
         }
-        layout::Render_ComplexFill* value391 = source->pFill.pObject;
-        *reinterpret_cast<uint64_t*>(p + 0x8) = reinterpret_cast<uint64_t>(value391);
+        *reinterpret_cast<uint64_t*>(p + 0x8) = reinterpret_cast<uint64_t>(source->pFill.pObject);
         return p;
     } else {
         return static_cast<uint64_t>(0);

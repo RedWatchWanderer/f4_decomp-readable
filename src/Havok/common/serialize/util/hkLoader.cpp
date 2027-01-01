@@ -230,8 +230,7 @@ void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* file
     void* result;
     if (result2->m_bool != 0)
     {
-        void* result3 = apArg1->load(fileIn.m_streamReader, expectedClass, finish);
-        result = result3;
+        result = apArg1->load(fileIn.m_streamReader, expectedClass, finish);
     }
     else
     {

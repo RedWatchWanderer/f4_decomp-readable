@@ -11029,46 +11029,37 @@ struct ObservedLayout1 {
 
 uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(ObservedLayout1* typed1, const Scaleform_HashNode* src)
 {
-    const uint32_t value1 = src->First_Flags;
-    typed1->First_Flags = value1;
+    typed1->First_Flags = src->First_Flags;
     const uint64_t value71 = src->First_Name;
     typed1->First_Name = value71;
     *reinterpret_cast<uint32_t*>(value71 + 0x18) = (*reinterpret_cast<const uint32_t*>(value71 + 0x18) + 1);
-    const uint32_t value181 = src->Second_Flags;
-    typed1->Second_Flags = value181;
-    const uint64_t value241 = src->Second_Bonus;
-    typed1->Second_Bonus = value241;
-    const uint64_t value321 = src->field20;
-    typed1->field20 = value321;
-    const uint64_t value401 = src->Second_value_2;
-    typed1->Second_value_2 = value401;
+    typed1->Second_Flags = src->Second_Flags;
+    typed1->Second_Bonus = src->Second_Bonus;
+    typed1->field20 = src->field20;
+    typed1->Second_value_2 = src->Second_value_2;
     const uint32_t value481 = src->Second_Flags;
     if (!(static_cast<int32_t>((value481 & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((value481 >> 9)) & 1) != 0) {
-            const uint64_t value691 = src->Second_Bonus;
-            *reinterpret_cast<uint32_t*>(value691) = (*reinterpret_cast<const uint32_t*>(value691) + 1);
+            *reinterpret_cast<uint32_t*>(src->Second_Bonus) = (*reinterpret_cast<const uint32_t*>(src->Second_Bonus) + 1);
         } else {
             if ((value481 & 0x1f) != 10) {
                 if (!(static_cast<int32_t>((value481 & 0x1f)) <= 10)) {
                     if (!(static_cast<int32_t>((value481 & 0x1f)) <= 15)) {
                         if (!(static_cast<int32_t>((value481 & 0x1f)) > 0x11)) {
-                            const uint64_t value961 = src->Second_value_2;
-                            if (value961 != 0) {
-                                const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value961 + 0x20);
-                                *reinterpret_cast<uint32_t*>(value961 + 0x20) = ((value1111 + 1) & 0x8fbfffffu);
+                            if (src->Second_value_2 != 0) {
+                                const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(src->Second_value_2 + 0x20);
+                                *reinterpret_cast<uint32_t*>(src->Second_value_2 + 0x20) = ((value1111 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
-                        const uint64_t value1021 = src->field20;
-                        if (value1021 != 0) {
-                            const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value1021 + 0x20);
-                            *reinterpret_cast<uint32_t*>(value1021 + 0x20) = ((value1111 + 1) & 0x8fbfffffu);
+                        if (src->field20 != 0) {
+                            const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(src->field20 + 0x20);
+                            *reinterpret_cast<uint32_t*>(src->field20 + 0x20) = ((value1111 + 1) & 0x8fbfffffu);
                         }
                     }
                 }
             } else {
-                const uint64_t value1281 = src->field20;
-                *reinterpret_cast<uint32_t*>(value1281 + 0x18) = (*reinterpret_cast<const uint32_t*>(value1281 + 0x18) + 1);
+                *reinterpret_cast<uint32_t*>(src->field20 + 0x18) = (*reinterpret_cast<const uint32_t*>(src->field20 + 0x18) + 1);
             }
         }
     }
@@ -11097,20 +11088,15 @@ struct Scaleform_HashNode {
 uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_NodeRef(Scaleform_HashNode* typed1, const ObservedLayout2* src)
 {
     const uint64_t value1 = src->pFirst;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(value1);
-    typed1->First_Flags = value61;
+    typed1->First_Flags = *reinterpret_cast<const uint32_t*>(value1);
     const uint64_t value111 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
     typed1->First_Name = value111;
     *reinterpret_cast<uint32_t*>(value111 + 0x18) = (*reinterpret_cast<const uint32_t*>(value111 + 0x18) + 1);
     const uint64_t value221 = src->pSecond;
-    const uint32_t value261 = *reinterpret_cast<const uint32_t*>(value221);
-    typed1->Second_Flags = value261;
-    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value221 + 0x8);
-    typed1->Second_Bonus = value321;
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
-    typed1->field20 = value401;
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value221 + 0x18);
-    typed1->Second_value_2 = value481;
+    typed1->Second_Flags = *reinterpret_cast<const uint32_t*>(value221);
+    typed1->Second_Bonus = *reinterpret_cast<const uint64_t*>(value221 + 0x8);
+    typed1->field20 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
+    typed1->Second_value_2 = *reinterpret_cast<const uint64_t*>(value221 + 0x18);
     const uint32_t flags = *reinterpret_cast<const uint32_t*>(value221);
     if (!(static_cast<int32_t>((flags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((flags >> 9)) & 1) != 0) {
@@ -11515,41 +11501,33 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(ObservedLayout1* typed
     const uint64_t value1 = src->First;
     typed1->First = value1;
     *reinterpret_cast<uint32_t*>(value1 + 0x18) = (*reinterpret_cast<const uint32_t*>(value1 + 0x18) + 1);
-    const uint32_t value121 = src->Second_Flags;
-    typed1->Second_Flags = value121;
-    const uint64_t value181 = src->Second_Bonus;
-    typed1->Second_Bonus = value181;
-    const uint64_t value261 = src->field18;
-    typed1->field18 = value261;
-    const uint64_t value341 = src->Second_value_2;
-    typed1->Second_value_2 = value341;
+    typed1->Second_Flags = src->Second_Flags;
+    typed1->Second_Bonus = src->Second_Bonus;
+    typed1->field18 = src->field18;
+    typed1->Second_value_2 = src->Second_value_2;
     const uint32_t value421 = src->Second_Flags;
     if (!(static_cast<int32_t>((value421 & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((value421 >> 9)) & 1) != 0) {
-            const uint64_t value631 = src->Second_Bonus;
-            *reinterpret_cast<uint32_t*>(value631) = (*reinterpret_cast<const uint32_t*>(value631) + 1);
+            *reinterpret_cast<uint32_t*>(src->Second_Bonus) = (*reinterpret_cast<const uint32_t*>(src->Second_Bonus) + 1);
         } else {
             if ((value421 & 0x1f) != 10) {
                 if (!(static_cast<int32_t>((value421 & 0x1f)) <= 10)) {
                     if (!(static_cast<int32_t>((value421 & 0x1f)) <= 15)) {
                         if (!(static_cast<int32_t>((value421 & 0x1f)) > 0x11)) {
-                            const uint64_t value901 = src->Second_value_2;
-                            if (value901 != 0) {
-                                const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value901 + 0x20);
-                                *reinterpret_cast<uint32_t*>(value901 + 0x20) = ((value1051 + 1) & 0x8fbfffffu);
+                            if (src->Second_value_2 != 0) {
+                                const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(src->Second_value_2 + 0x20);
+                                *reinterpret_cast<uint32_t*>(src->Second_value_2 + 0x20) = ((value1051 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
-                        const uint64_t value961 = src->field18;
-                        if (value961 != 0) {
-                            const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value961 + 0x20);
-                            *reinterpret_cast<uint32_t*>(value961 + 0x20) = ((value1051 + 1) & 0x8fbfffffu);
+                        if (src->field18 != 0) {
+                            const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(src->field18 + 0x20);
+                            *reinterpret_cast<uint32_t*>(src->field18 + 0x20) = ((value1051 + 1) & 0x8fbfffffu);
                         }
                     }
                 }
             } else {
-                const uint64_t value1221 = src->field18;
-                *reinterpret_cast<uint32_t*>(value1221 + 0x18) = (*reinterpret_cast<const uint32_t*>(value1221 + 0x18) + 1);
+                *reinterpret_cast<uint32_t*>(src->field18 + 0x18) = (*reinterpret_cast<const uint32_t*>(src->field18 + 0x18) + 1);
             }
         }
     }
@@ -11575,19 +11553,14 @@ struct Scaleform_HashNode {
 
 uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_NodeRef(Scaleform_HashNode* typed1, const ObservedLayout2* src)
 {
-    const uint64_t value1 = src->pFirst;
-    const uint64_t node = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t node = *reinterpret_cast<const uint64_t*>(src->pFirst);
     typed1->First = node;
     *reinterpret_cast<uint32_t*>(node + 0x18) = (*reinterpret_cast<const uint32_t*>(node + 0x18) + 1);
     const uint64_t value161 = src->pSecond;
-    const uint32_t value201 = *reinterpret_cast<const uint32_t*>(value161);
-    typed1->Second_Flags = value201;
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
-    typed1->Second_Bonus = value261;
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
-    typed1->field18 = value341;
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
-    typed1->Second_value_2 = value421;
+    typed1->Second_Flags = *reinterpret_cast<const uint32_t*>(value161);
+    typed1->Second_Bonus = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
+    typed1->field18 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
+    typed1->Second_value_2 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
     const uint32_t flags = *reinterpret_cast<const uint32_t*>(value161);
     if (!(static_cast<int32_t>((flags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((flags >> 9)) & 1) != 0) {
@@ -12854,8 +12827,7 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2(Hashset
 
   self->NextInChain = next;
   self->Value.First = *(uint32_t *)keyRef->pFirst;
-  Scaleform_AutoPtr *value1 = (Scaleform_AutoPtr *)keyRef->pSecond;
-  destHandle = *value1;
+  destHandle = *(Scaleform_AutoPtr *)keyRef->pSecond;
   return reinterpret_cast<uint64_t*>(self);
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2
@@ -15066,63 +15038,45 @@ uint64_t Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* typed1, const Scale
     const uint8_t discardResult = other->DiscardResult;
     typed1->ACopy = 1;
     typed1->DiscardResult = static_cast<uint8_t>(static_cast<uint32_t>(discardResult));
-    const uint64_t value91 = other->ScopeStackBaseInd;
-    typed1->ScopeStackBaseInd = value91;
-    const uint64_t value171 = other->CP;
-    typed1->CP = value171;
-    const uint64_t value251 = other->pRegisterFile;
-    typed1->pRegisterFile = value251;
-    const uint64_t value331 = other->pHeap;
-    typed1->pHeap = value331;
-    const uint64_t value411 = other->pFile;
-    typed1->pFile = value411;
-    const uint32_t value491 = other->MBIIndex;
-    typed1->MBIIndex = value491;
-    const uint64_t value551 = other->pSavedScope;
-    typed1->pSavedScope = value551;
-    const uint64_t value631 = other->OriginationTraits;
-    typed1->OriginationTraits = value631;
-    const uint64_t value711 = other->pScopeStack;
-    typed1->pScopeStack = value711;
-    const uint64_t value791 = other->PrevInitialStackPos;
-    typed1->PrevInitialStackPos = value791;
+    typed1->ScopeStackBaseInd = other->ScopeStackBaseInd;
+    typed1->CP = other->CP;
+    typed1->pRegisterFile = other->pRegisterFile;
+    typed1->pHeap = other->pHeap;
+    typed1->pFile = other->pFile;
+    typed1->MBIIndex = other->MBIIndex;
+    typed1->pSavedScope = other->pSavedScope;
+    typed1->OriginationTraits = other->OriginationTraits;
+    typed1->pScopeStack = other->pScopeStack;
+    typed1->PrevInitialStackPos = other->PrevInitialStackPos;
     const uint64_t defXMLNamespace = other->DefXMLNamespace;
     typed1->DefXMLNamespace = defXMLNamespace;
     if (defXMLNamespace != 0) {
         const uint32_t refCount = *reinterpret_cast<const uint32_t*>(defXMLNamespace + 0x20);
         *reinterpret_cast<uint32_t*>(defXMLNamespace + 0x20) = ((refCount + 1) & 0x8fbfffffu);
     }
-    const uint64_t value1151 = other->PrevFirstStackPos;
-    typed1->PrevFirstStackPos = value1151;
-    const uint32_t value1231 = other->Invoker_Flags;
-    typed1->Invoker_Flags = value1231;
-    const uint64_t value1291 = other->Invoker_Bonus;
-    typed1->Invoker_Bonus = value1291;
-    const uint64_t value1371 = other->field78;
-    typed1->Invoker_value_VNumber = value1371;
-    const uint64_t value1451 = other->Invoker_value_2;
-    typed1->Invoker_value_2 = value1451;
+    typed1->PrevFirstStackPos = other->PrevFirstStackPos;
+    typed1->Invoker_Flags = other->Invoker_Flags;
+    typed1->Invoker_Bonus = other->Invoker_Bonus;
+    typed1->Invoker_value_VNumber = other->field78;
+    typed1->Invoker_value_2 = other->Invoker_value_2;
     const uint32_t invokerFlags = other->Invoker_Flags;
     if (!(static_cast<int32_t>((invokerFlags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((invokerFlags >> 9)) & 1) != 0) {
-            const uint64_t value1841 = other->Invoker_Bonus;
-            *reinterpret_cast<uint32_t*>(value1841) = (*reinterpret_cast<const uint32_t*>(value1841) + 1);
+            *reinterpret_cast<uint32_t*>(other->Invoker_Bonus) = (*reinterpret_cast<const uint32_t*>(other->Invoker_Bonus) + 1);
         } else {
             if ((invokerFlags & 0x1f) != 10) {
                 if (!(static_cast<int32_t>((invokerFlags & 0x1f)) <= 10)) {
                     if (!(static_cast<int32_t>((invokerFlags & 0x1f)) <= 15)) {
                         if (!(static_cast<int32_t>((invokerFlags & 0x1f)) > 0x11)) {
-                            const uint64_t value2111 = other->Invoker_value_2;
-                            if (value2111 != 0) {
-                                const uint32_t value2231 = *reinterpret_cast<const uint32_t*>(value2111 + 0x20);
-                                *reinterpret_cast<uint32_t*>(value2111 + 0x20) = ((value2231 + 1) & 0x8fbfffffu);
+                            if (other->Invoker_value_2 != 0) {
+                                const uint32_t value2231 = *reinterpret_cast<const uint32_t*>(other->Invoker_value_2 + 0x20);
+                                *reinterpret_cast<uint32_t*>(other->Invoker_value_2 + 0x20) = ((value2231 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
-                        const uint64_t value2421 = other->field78;
-                        if (value2421 != 0) {
-                            const uint32_t value2511 = *reinterpret_cast<const uint32_t*>(value2421 + 0x20);
-                            *reinterpret_cast<uint32_t*>(value2421 + 0x20) = ((value2511 + 1) & 0x8fbfffffu);
+                        if (other->field78 != 0) {
+                            const uint32_t value2511 = *reinterpret_cast<const uint32_t*>(other->field78 + 0x20);
+                            *reinterpret_cast<uint32_t*>(other->field78 + 0x20) = ((value2511 + 1) & 0x8fbfffffu);
                         }
                     }
                 }
@@ -15159,26 +15113,19 @@ static inline void Help_1(__int64& a0, __int64& v1009, __int64& v1010, __int64& 
 
 __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __int64 file, int mbi_ind, bool discard_result, __int64 _saved_scope, __int64 ot)
 {
-    unsigned int v1004;
-    __int64 v1005;
     __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
     __int64 v1009;
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
-    __int64 v1013;
-    __int64 v1014;
     __int64 v1015;
     unsigned int v1016;
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
     unsigned int v1020;
-    unsigned int v1021;
     unsigned int v1022;
-    unsigned int v1023;
     __int64 v1024;
     __int64 v1025;
     unsigned int v1026;
@@ -15199,29 +15146,20 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
     unsigned int v1054;
     __int64 v1069;
     __int64 registerFile;
-    __int64 v1070;
     __int64 v1071;
     __int64 v1072;
-    __int64 v1073;
-    __int64 v1087;
     __int64 v1088;
     unsigned int v1090;
-    __int64 v1089;
-    unsigned int v1091;
-    __int64 v1107;
     unsigned char t2;
     unsigned char t19;
     unsigned int t21;
-    v1004 = (unsigned int)((unsigned char)(discard_result));
     *(unsigned char*)((char*)(self) + 1) = (unsigned char)0;
-    v1005 = self;
-    *(unsigned char*)((char*)(self)) = (unsigned char)(v1004);
+    *(unsigned char*)((char*)(self)) = (unsigned char)(discard_result);
     v1006 = *(__int64*)((char*)(file) + 40);
     v1007 = *(__int64*)((char*)(v1006) + 144);
     *(__int64*)((char*)(self) + 16) = (__int64)0;
     *(__int64*)((char*)(self) + 8) = v1007;
-    v1008 = *(__int64*)((char*)(file) + 40);
-    v1009 = v1008 + (__int64)96;
+    v1009 = *(__int64*)((char*)(file) + 40) + (__int64)96;
     {
         __int64& a0_in1 = self;
         __int64& v1009_in1 = v1009;
@@ -15235,31 +15173,26 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
         v1011_in1 = *(__int64*)((char*)(v1010_in1) + 48);
         v1012_in1 = a5_in1;
     }
-    *(__int64*)((char*)(v1005) + 40) = file;
-    *(__int64*)((char*)(v1005) + 56) = v1012;
-    v1013 = ot;
-    *(__int64*)((char*)(v1005) + 32) = v1011;
-    *(__int64*)((char*)(v1005) + 64) = v1013;
-    *(int*)((char*)(v1005) + 48) = (int)((unsigned int)(mbi_ind));
-    v1014 = *(__int64*)((char*)(file) + 40);
-    v1015 = v1014 + (__int64)136;
-    *(__int64*)((char*)(v1005) + 72) = v1015;
-    (&((CallFrameStub*)v1005)->DefXMLNamespace)[0] = (__int64)0;
+    *(__int64*)((char*)(self) + 40) = file;
+    *(__int64*)((char*)(self) + 56) = v1012;
+    *(__int64*)((char*)(self) + 32) = v1011;
+    *(__int64*)((char*)(self) + 64) = ot;
+    *(int*)((char*)(self) + 48) = (int)((unsigned int)(mbi_ind));
+    v1015 = *(__int64*)((char*)(file) + 40) + (__int64)136;
+    *(__int64*)((char*)(self) + 72) = v1015;
+    (&((CallFrameStub*)self)->DefXMLNamespace)[0] = (__int64)0;
     v1016 = (unsigned int)(*(int*)((char*)(invoker)));
-    *(int*)((char*)(v1005) + 104) = (int)(v1016);
+    *(int*)((char*)(self) + 104) = (int)(v1016);
     v1017 = *(__int64*)((char*)(invoker) + 8);
-    *(__int64*)((char*)(v1005) + 112) = v1017;
+    *(__int64*)((char*)(self) + 112) = v1017;
     v1018 = *(__int64*)((char*)(invoker) + 16);
-    *(__int64*)((char*)(v1005) + 120) = v1018;
+    *(__int64*)((char*)(self) + 120) = v1018;
     v1019 = *(__int64*)((char*)(invoker) + 24);
-    *(__int64*)((char*)(v1005) + 128) = v1019;
+    *(__int64*)((char*)(self) + 128) = v1019;
     v1020 = (unsigned int)(*(int*)((char*)(invoker)));
-    v1021 = v1020;
-    v1022 = v1021 & (unsigned int)31;
-    unsigned int v1027;
+    v1022 = v1020 & (unsigned int)31;
     if ((int)(v1022) > 9) {
-        v1023 = v1020 >> (unsigned char)9;
-        t2 = (unsigned char)((unsigned char)(v1023) & (unsigned char)1);
+        t2 = (unsigned char)((unsigned char)(v1020 >> (unsigned char)9) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             v1024 = *(__int64*)((char*)(invoker) + 8);
             *(int*)((char*)(v1024)) += 1;
@@ -15275,8 +15208,7 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
             }
             if (v1025 == (__int64)0) goto LocalL;
             v1026 = (unsigned int)(*(int*)((char*)(v1025) + 32));
-            v1027 = v1026 + (unsigned int)1;
-            v1028 = v1027 & (unsigned int)(-1883242497);
+            v1028 = (v1026 + (unsigned int)1) & (unsigned int)(-1883242497);
             *(int*)((char*)(v1025) + 32) = (int)(v1028);
             goto LocalL;
         }
@@ -15285,13 +15217,13 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
     }
     LocalL:;
     v1030 = *(__int64*)((char*)(file) + 40);
-    v1031 = (__int64)(*(int*)((char*)(v1005) + 48));
+    v1031 = (__int64)(*(int*)((char*)(self) + 48));
     current = *(__int64*)((char*)(v1030) + 64);
     v1033 = v1030 + (__int64)64;
-    *(__int64*)((char*)(v1005) + 80) = current;
+    *(__int64*)((char*)(self) + 80) = current;
     v1034 = *(__int64*)((char*)(v1033) + 8);
-    *(__int64*)((char*)(v1005) + 96) = v1034;
-    v1035 = *(__int64*)((char*)(v1005) + 40);
+    *(__int64*)((char*)(self) + 96) = v1034;
+    v1035 = *(__int64*)((char*)(self) + 40);
     v1036 = *(__int64*)((char*)(v1035) + 152);
     info = *(__int64*)((char*)(v1036) + 344);
     v1038 = *(__int64*)((char*)(info) + (v1031)*8);
@@ -15299,30 +15231,25 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
     v1040 = (unsigned short)((unsigned short)(v1039) + (unsigned short)1);
     Scaleform_GFx_AS3_ValueStack_Reserve(v1033, v1040, v1031);
     v1054 = (unsigned int)(*(unsigned short*)((char*)(v1038) + 32));
-    registerFile = *(__int64*)((char*)(v1005) + 24);
+    registerFile = *(__int64*)((char*)(self) + 24);
     Scaleform_GFx_AS3_ValueRegisterFile_Reserve(registerFile, (int)(v1054));
-    v1069 = *(__int64*)((char*)(v1005) + 40);
-    v1070 = *(__int64*)((char*)(v1069) + 40);
-    v1071 = v1070 + (__int64)640;
+    v1069 = *(__int64*)((char*)(self) + 40);
+    v1071 = *(__int64*)((char*)(v1069) + 40) + (__int64)640;
     v1072 = *(__int64*)((char*)(v1071));
     if (v1072 != (__int64)0) {
-        v1073 = v1005 + (__int64)88;
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(v1073, v1072);
-        v1087 = (__int64)&_saved_scope;
-        if (v1087 != v1071) {
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(self + (__int64)88, v1072);
+        if ((__int64)&_saved_scope != v1071) {
             v1088 = *(__int64*)((char*)(v1071));
             if (v1088 != (__int64)0) {
                 t19 = (unsigned char)((unsigned char)(v1088) & (unsigned char)1);
                 if (t19 != (unsigned char)0) {
-                    v1089 = v1088 + (__int64)(-1);
-                    *(__int64*)((char*)(v1071)) = v1089;
+                    *(__int64*)((char*)(v1071)) = v1088 + (__int64)(-1);
                     goto LCopy;
                 }
                 v1090 = (unsigned int)(*(int*)((char*)(v1088) + 32));
                 t21 = v1090 & (unsigned int)4194303;
                 if (t21 != (unsigned int)0) {
-                    v1091 = v1090 - (unsigned int)1;
-                    *(int*)((char*)(v1088) + 32) = (int)(v1091);
+                    *(int*)((char*)(v1088) + 32) = (int)(v1090 - (unsigned int)1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(v1088);
                 }
             }
@@ -15330,8 +15257,7 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
             *(__int64*)((char*)(v1071)) = (__int64)0;
         }
     }
-    v1107 = v1005;
-    return v1107;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_CallFrame_ctor_Value
 
@@ -17370,43 +17296,35 @@ struct Multiname {
 
 uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scaleform_GFx_AS3_Multiname* other)
 {
-    const uint32_t value1 = other->Kind;
-    typed1->Kind = value1;
+    typed1->Kind = other->Kind;
     const uint64_t value41 = other->Obj;
     typed1->Obj = value41;
     if (value41 != 0) {
         const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value41 + 0x20);
         *reinterpret_cast<uint32_t*>(value41 + 0x20) = ((refCount + 1) & 0x8fbfffffu);
     }
-    const uint32_t value321 = other->Name_Flags;
-    typed1->Name_Flags = value321;
-    const uint64_t value381 = other->Name_Bonus;
-    typed1->Name_Bonus = value381;
-    const uint64_t value461 = other->field20;
-    typed1->field20 = value461;
-    const uint64_t value541 = other->Name_value_2;
-    typed1->Name_value_2 = value541;
+    typed1->Name_Flags = other->Name_Flags;
+    typed1->Name_Bonus = other->Name_Bonus;
+    typed1->field20 = other->field20;
+    typed1->Name_value_2 = other->Name_value_2;
     const uint32_t nameFlags = other->Name_Flags;
     if (!(static_cast<int32_t>((nameFlags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((nameFlags >> 9)) & 1) != 0) {
-            const uint64_t value871 = other->Name_Bonus;
-            *reinterpret_cast<uint32_t*>(value871) = (*reinterpret_cast<const uint32_t*>(value871) + 1);
+            *reinterpret_cast<uint32_t*>(other->Name_Bonus) = (*reinterpret_cast<const uint32_t*>(other->Name_Bonus) + 1);
         } else {
             if ((nameFlags & 0x1f) != 10) {
                 if (!(static_cast<int32_t>((nameFlags & 0x1f)) <= 10)) {
                     if (!(static_cast<int32_t>((nameFlags & 0x1f)) <= 15)) {
                         if (!(static_cast<int32_t>((nameFlags & 0x1f)) > 0x11)) {
-                            const uint64_t value1141 = other->Name_value_2;
-                            if (value1141 != 0) {
-                                const uint32_t value1231 = *reinterpret_cast<const uint32_t*>(value1141 + 0x20);
-                                *reinterpret_cast<uint32_t*>(value1141 + 0x20) = ((value1231 + 1) & 0x8fbfffffu);
+                            if (other->Name_value_2 != 0) {
+                                const uint32_t value1231 = *reinterpret_cast<const uint32_t*>(other->Name_value_2 + 0x20);
+                                *reinterpret_cast<uint32_t*>(other->Name_value_2 + 0x20) = ((value1231 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
-                        const uint64_t value1421 = other->field20;
-                        if (value1421 != 0) {
-                            const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(value1421 + 0x20);
-                            *reinterpret_cast<uint32_t*>(value1421 + 0x20) = ((value1511 + 1) & 0x8fbfffffu);
+                        if (other->field20 != 0) {
+                            const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(other->field20 + 0x20);
+                            *reinterpret_cast<uint32_t*>(other->field20 + 0x20) = ((value1511 + 1) & 0x8fbfffffu);
                         }
                     }
                 }
@@ -17650,12 +17568,10 @@ uint64_t Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All(uint64_t, uint64_t);
 
 layout::SlotContainerType_Pair* Scaleform_GFx_AS3_SlotContainerType_Pair_ctor_AS3_All(layout::SlotContainerType_Pair* self, layout::SlotContainerType_Pair* arg2)
 {
-    layout::ASStringNode* value61 = arg2->Key.pObject;
-    if (value61 != 0) {
-        value61->RefCount = (value61->RefCount + 1);
+    if (arg2->Key.pObject != 0) {
+        arg2->Key.pObject->RefCount = (arg2->Key.pObject->RefCount + 1);
     }
-    layout::ASStringNode* value201 = arg2->Key.pObject;
-    self->Key.pObject = value201;
+    self->Key.pObject = arg2->Key.pObject;
     const uint64_t prev = arg2->Prev;
     self->Prev = prev;
     Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((reinterpret_cast<uint64_t>(&self->Value)), (reinterpret_cast<uint64_t>(&arg2->Value)));
@@ -17692,12 +17608,10 @@ uint64_t Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All(uint64_t, uint64_t);
 
 layout::Slots_Pair* Scaleform_GFx_AS3_Slots_Pair_ctor_AS3_All(layout::Slots_Pair* self, layout::Slots_Pair* arg2)
 {
-    layout::ASStringNode* value61 = arg2->Key.pObject;
-    if (value61 != 0) {
-        value61->RefCount = (value61->RefCount + 1);
+    if (arg2->Key.pObject != 0) {
+        arg2->Key.pObject->RefCount = (arg2->Key.pObject->RefCount + 1);
     }
-    layout::ASStringNode* value201 = arg2->Key.pObject;
-    self->Key.pObject = value201;
+    self->Key.pObject = arg2->Key.pObject;
     const uint64_t prev = arg2->Prev;
     self->Prev = prev;
     Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((reinterpret_cast<uint64_t>(&self->Value)), (reinterpret_cast<uint64_t>(&arg2->Value)));
@@ -17754,35 +17668,28 @@ uint64_t Scaleform_GFx_AS3_PropRef_ctor_Value(PropRef* typed1, const Value* _thi
 {
     typed1->field0 = si;
     typed1->SlotIndex = index;
-    const uint32_t value71 = _this->Flags;
-    typed1->This_Flags = value71;
-    const uint64_t value121 = _this->Bonus;
-    typed1->This_Bonus = value121;
-    const uint64_t value231 = _this->field10;
-    typed1->field20 = value231;
-    const uint64_t value311 = _this->value_2;
-    typed1->This_value_2 = value311;
+    typed1->This_Flags = _this->Flags;
+    typed1->This_Bonus = _this->Bonus;
+    typed1->field20 = _this->field10;
+    typed1->This_value_2 = _this->value_2;
     const uint32_t flags = _this->Flags;
     if (!(static_cast<int32_t>((flags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((flags >> 9)) & 1) != 0) {
-            const uint64_t value591 = _this->Bonus;
-            *reinterpret_cast<uint32_t*>(value591) = (*reinterpret_cast<const uint32_t*>(value591) + 1);
+            *reinterpret_cast<uint32_t*>(_this->Bonus) = (*reinterpret_cast<const uint32_t*>(_this->Bonus) + 1);
         } else {
             if ((flags & 0x1f) != 10) {
                 if (!(static_cast<int32_t>((flags & 0x1f)) <= 10)) {
                     if (!(static_cast<int32_t>((flags & 0x1f)) <= 15)) {
                         if (!(static_cast<int32_t>((flags & 0x1f)) > 0x11)) {
-                            const uint64_t value861 = _this->value_2;
-                            if (value861 != 0) {
-                                const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(value861 + 0x20);
-                                *reinterpret_cast<uint32_t*>(value861 + 0x20) = ((value1011 + 1) & 0x8fbfffffu);
+                            if (_this->value_2 != 0) {
+                                const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(_this->value_2 + 0x20);
+                                *reinterpret_cast<uint32_t*>(_this->value_2 + 0x20) = ((value1011 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
-                        const uint64_t value921 = _this->field10;
-                        if (value921 != 0) {
-                            const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(value921 + 0x20);
-                            *reinterpret_cast<uint32_t*>(value921 + 0x20) = ((value1011 + 1) & 0x8fbfffffu);
+                        if (_this->field10 != 0) {
+                            const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(_this->field10 + 0x20);
+                            *reinterpret_cast<uint32_t*>(_this->field10 + 0x20) = ((value1011 + 1) & 0x8fbfffffu);
                         }
                     }
                 }

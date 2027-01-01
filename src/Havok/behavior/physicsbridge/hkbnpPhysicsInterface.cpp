@@ -6606,7 +6606,6 @@ public:
 void hknpStepInput_calcNumberOfThreads(hknpStepInput* self, uint64_t threadPool)
 {
     if (threadPool != 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(threadPool);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->getNumThreads();
         self->m_numSpuThreads = 0;
         self->m_numCpuThreads = (static_cast<uint32_t>(callResult1) + 1);

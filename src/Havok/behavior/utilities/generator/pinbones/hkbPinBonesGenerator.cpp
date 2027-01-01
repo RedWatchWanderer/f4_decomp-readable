@@ -316,8 +316,7 @@ void hkbPinBonesGenerator::updateSync(const hkbContext& context)
         void* value5 = memory;
         if (memory != 0)
         {
-            void* result3 = hkbGeneratorSyncInfo_ctor(memory);
-            value5 = result3;
+            value5 = hkbGeneratorSyncInfo_ctor(memory);
         }
         this->m_syncInfo = (hkbGeneratorSyncInfo*)value5;
     }

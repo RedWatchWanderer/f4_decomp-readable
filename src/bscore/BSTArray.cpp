@@ -73,7 +73,6 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, uint64_t arFunctor, u
         self->iSize = static_cast<uint32_t>(static_cast<uint64_t>(iret) + 0x1);
         return iret;
     } else {
-        const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
         if (auiAllocSize == 0) {
             const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arFunctor)->Allocate(1, auiElemSize);
             if (static_cast<uint8_t>(callResult561) != 0) {
@@ -86,8 +85,7 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, uint64_t arFunctor, u
             const uint64_t callResult961 = reinterpret_cast<DispatchInterface_60*>(arFunctor)->Reallocate(static_cast<uint32_t>(static_cast<uint64_t>(iret) + 0x1), iret, 0, 0, auiElemSize);
             if (static_cast<uint8_t>(callResult961) != 0) {
                 self->iSize = (self->iSize + 1);
-                const uint32_t value1051 = self->iSize;
-                return (value1051 - 1);
+                return (self->iSize - 1);
             } else {
                 return (static_cast<uint32_t>(callResult961) | 0xffffffffu);
             }

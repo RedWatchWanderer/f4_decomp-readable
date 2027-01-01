@@ -1039,14 +1039,11 @@ uint64_t BShkbAnimationGraph_SyncNonTransControllers(uint64_t, uint64_t);
 void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
 {
     if (apResults != 0) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value141);
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x390));
         *reinterpret_cast<uint32_t*>(value211 + 0x38) = 0x3f800000;
-        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        BShkbAnimationGraph_SyncNonTransControllers(self, value311);
+        BShkbAnimationGraph_SyncNonTransControllers(self, *reinterpret_cast<const uint64_t*>(self + 0x390));
     }
-    const uint16_t value431 = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
-    BShkbAnimationGraph_InterpPose(self, static_cast<uint32_t>(value431), 0);
+    BShkbAnimationGraph_InterpPose(self, static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0x3c0)), 0);
     const uint64_t callResult671 = reinterpret_cast<BSIRagdollDriver*>(self)->IsPhysicsDrivenImpl();
     if (static_cast<uint8_t>(callResult671) != 0) {
         return;
@@ -1055,8 +1052,7 @@ void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
         if (static_cast<uint16_t>(static_cast<uint32_t>(numBones)) == 0) {
             return;
         } else {
-            const uint64_t value891 = *reinterpret_cast<const uint64_t*>(self + 0x1f8);
-            const uint64_t tracks = *reinterpret_cast<const uint64_t*>(value891);
+            const uint64_t tracks = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x1f8));
             const int16_t value1171 = *reinterpret_cast<const int16_t*>(tracks + 0x34);
             BShkbUtils_SyncSceneGraphs((static_cast<uint64_t>(static_cast<int64_t>(value1171)) + tracks), self + 0x2a0, static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(numBones))), self + 0x360);
             return;

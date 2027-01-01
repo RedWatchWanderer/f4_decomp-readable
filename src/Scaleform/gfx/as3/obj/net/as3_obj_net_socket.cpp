@@ -5927,7 +5927,6 @@ struct Scaleform_GFx_AS3_UnboxArgV1 *Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_
     const struct Scaleform_GFx_AS3_Value *argv,
     const struct Scaleform_GFx_AS3_DefArgs1_unsigned_long *da)
 {
-    const struct Scaleform_GFx_AS3_DefArgs1_unsigned_long *v6 = da;
     unsigned int argca;
 
     pThis->Vm = vm;
@@ -5936,7 +5935,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1 *Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_
     struct ASStringNode *p_EmptyStringNode = (struct ASStringNode *)((char *)pStringManager + 0x40);
     pThis->pNode = p_EmptyStringNode;
     ++p_EmptyStringNode->RefCount;
-    pThis->a0 = v6->_0;
+    pThis->a0 = da->_0;
     if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32((struct Scaleform_GFx_AS3_Value *)argv, (struct Scaleform_GFx_AS3_CheckResult *)&argca, &pThis->a0);

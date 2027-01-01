@@ -911,9 +911,8 @@ int64_t Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef(Strin
 
   Scaleform_StringLH_CopyConstructHelper((uint64_t)(self), (uint64_t)(src->pFirst));
   const layout::Ptr_ImageDesc* value2 = src->pSecond;
-  layout::Text_ImageDesc* value3 = value2->pObject;
-  if (value3 != 0) {
-    value1 = (int *)(reinterpret_cast<int64_t>(value3) + 8);
+  if (value2->pObject != 0) {
+    value1 = (int *)(reinterpret_cast<int64_t>(value2->pObject) + 8);
     ++*value1;
   }
   self->Second.pObject = value2->pObject;

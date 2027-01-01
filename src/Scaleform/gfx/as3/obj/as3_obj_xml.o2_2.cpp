@@ -1499,8 +1499,7 @@ void SparseArray::CutMultipleAt(unsigned __int64 pos, unsigned __int64 count, Sc
                 {
                     unsigned __int64 value = value11;
                     unsigned __int64 cur = pos << 5;
-                    unsigned __int64 value2 = value10 - pos;
-                    unsigned __int64 cur2 = value2;
+                    unsigned __int64 cur2 = value10 - pos;
                     do
                     {
                         void* old = deleted->Length;
@@ -10174,22 +10173,16 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
     __int64 v1008;
     __int64 v1009;
     unsigned int v1010;
-    __int64 v1014;
     __int64 v1011;
     unsigned int v1012;
     __int64 v1013;
 
-    unsigned int v1015;
     __int64 v1016;
-    __int64 v1017;
     __int64 v1018;
 
-    __int64 v1032;
     __int64 v1033;
     __int64 v1034;
     unsigned int v1035;
-    __int64 v1036;
-    __int64 v1053;
     {
         __int64& v1006_in1 = v1006;
         __int64& a2_in1 = uri;
@@ -10208,15 +10201,11 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
     if (v1009 != (__int64)0) {
         v1012 = (unsigned int)(*(int*)((char*)(v1006) + 28));
         v1013 = (unsigned int)(kind);
-        v1014 = (__int64)&key;
-        v1015 = v1012 & (unsigned int)16777215;
-        v1016 = v1015 << (unsigned char)2;
-        v1017 = v1016 ^ v1013;
-        v1018 = v1017 & *(__int64*)((char*)(v1009) + 8);
-        indexCore = Scaleform_HashSetBase_findIndexCore_Namespace(v1008, v1014, v1018);
+        v1016 = (v1012 & (unsigned int)16777215) << (unsigned char)2;
+        v1018 = (v1016 ^ v1013) & *(__int64*)((char*)(v1009) + 8);
+        indexCore = Scaleform_HashSetBase_findIndexCore_Namespace(v1008, (__int64)&key, v1018);
         if (indexCore >= (__int64)0) {
-            v1032 = indexCore + indexCore;
-            v1011 = *(__int64*)((char*)(v1009) + (v1032)*8 + 24);
+            v1011 = *(__int64*)((char*)(v1009) + (indexCore + indexCore)*8 + 24);
             goto LocalL;
         }
     }
@@ -10230,11 +10219,9 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
     v1035 = v1010 + (unsigned int)(-1);
     *(int*)((char*)(v1006) + 24) = (int)(v1035);
     if (v1035 == (unsigned int)0) {
-        v1036 = v1006;
-        Scaleform_GFx_ASStringNode_ReleaseNode(v1036, (int)(v1035));
+        Scaleform_GFx_ASStringNode_ReleaseNode(v1006, (int)(v1035));
     }
-    v1053 = v1011;
-    return v1053;
+    return v1011;
 }
 }   // namespace ns_Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace
 
@@ -21070,8 +21057,7 @@ void* Scaleform_GFx_AS3_Classes_fl_Array_MakePrototype(Scaleform_GFx_AS3_Classes
     void* result = Scaleform_GFx_AS3_Traits_Alloc(apArg1->pTraits->mc8, apArg2);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, value);
-        apArg2->pV = result2;
+        apArg2->pV = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, value);
         return apArg2;
     }
     apArg2->pV = 0;
@@ -21175,8 +21161,7 @@ void* Scaleform_GFx_AS3_Classes_fl_Error_MakePrototype(Scaleform_GFx_AS3_Classes
     void* result = Scaleform_GFx_AS3_Traits_Alloc(apArg1->pTraits->mc8, apArg2);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Error_ctor(result, value);
-        apArg2->pV = result2;
+        apArg2->pV = Scaleform_GFx_AS3_Instances_fl_Error_ctor(result, value);
         return apArg2;
     }
     apArg2->pV = 0;
@@ -21216,8 +21201,7 @@ void* Scaleform_GFx_AS3_Classes_Function_MakePrototype(Scaleform_GFx_AS3_Classes
     void* result = Scaleform_GFx_AS3_Traits_Alloc(apArg1->pTraits->mc8, apArg2);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_FunctionBase_ctor(result, value);
-        apArg2->pV = result2;
+        apArg2->pV = Scaleform_GFx_AS3_Instances_FunctionBase_ctor(result, value);
         return apArg2;
     }
     apArg2->pV = 0;
@@ -23796,7 +23780,6 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Triple(uint64_t, uint64_t,
 
 void Scaleform_ArrayBase_PushBack_Triple(int64_t *self,int64_t *val)
 {
-  int *value1;
   int64_t value3;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Triple((uint64_t)(self), (uint64_t)(self[3]), (uint64_t)(self[1] + 1));
@@ -23804,8 +23787,7 @@ void Scaleform_ArrayBase_PushBack_Triple(int64_t *self,int64_t *val)
   if (value2 != nullptr) {
     value3 = *val;
     *value2 = value3;
-    value1 = (int *)(value3 + 0x18);
-    ++*value1;
+    ++*(int *)(value3 + 0x18);
     value2[1] = val[1];
     *(int *)(value2 + 2) = (int)val[2];
   }
@@ -24316,7 +24298,6 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Triple(uint64_t, uint64_t,
 
 void Scaleform_ArrayDataDH_PushBack_Triple(int64_t *self,int64_t *val)
 {
-  int *value1;
   int64_t value3;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Triple((uint64_t)(self), (uint64_t)(self[3]), (uint64_t)(self[1] + 1));
@@ -24324,8 +24305,7 @@ void Scaleform_ArrayDataDH_PushBack_Triple(int64_t *self,int64_t *val)
   if (value2 != nullptr) {
     value3 = *val;
     *value2 = value3;
-    value1 = (int *)(value3 + 0x18);
-    ++*value1;
+    ++*(int *)(value3 + 0x18);
     value2[1] = val[1];
     *(int *)(value2 + 2) = (int)val[2];
   }
