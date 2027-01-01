@@ -323,14 +323,12 @@ extern void hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones(uint64_t, 
 void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,short numLodBones)
 {
   short countOnes;
-  int value2;
 
-  value2 = (int)numLodBones;
-  countOnes = (short)hkBitFieldBase_countOnes((uint64_t)(self), (uint32_t)(value2));
+  countOnes = (short)hkBitFieldBase_countOnes((uint64_t)(self), (uint32_t)(numLodBones));
   if (countOnes != ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones) {
     ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = countOnes;
-    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(value2));
-    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), (uint64_t)(skeleton), (uint32_t)(value2));
+    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(numLodBones));
+    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), (uint64_t)(skeleton), (uint32_t)(numLodBones));
   }
   return;
 }

@@ -81,8 +81,7 @@ void* hkbGenerator_updateSync(hkbGenerator* apArg1)
         void* value4 = result2;
         if (result2 != 0)
         {
-            void* result3 = hkbGeneratorSyncInfo_ctor(result2);
-            value4 = result3;
+            value4 = hkbGeneratorSyncInfo_ctor(result2);
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value4;
     }

@@ -4128,8 +4128,7 @@ void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
     void* value5;
     if (result2 != 0)
     {
-        void* result3 = hkbBehaviorGraph_ctor(result2, apArg1);
-        value5 = result3;
+        value5 = hkbBehaviorGraph_ctor(result2, apArg1);
     }
     else
     {
@@ -4251,8 +4250,7 @@ void hkbBehaviorGraph::updateSync(const hkbContext& context)
         void* value7 = result3;
         if (result3 != 0)
         {
-            void* result4 = hkbGeneratorSyncInfo_ctor(result3);
-            value7 = result4;
+            value7 = hkbGeneratorSyncInfo_ctor(result3);
         }
         this->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;

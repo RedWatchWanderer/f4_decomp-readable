@@ -43,7 +43,6 @@ uint64_t hclSphereShape_ctor_hkSphere(uint64_t self, uint64_t sp)
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0xffff0001u;
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hclSphereShape_vftable);
-    const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(sp));
-    _mm_storeu_ps(reinterpret_cast<float*>(self + 0x20), value4);
+    _mm_storeu_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(sp)));
     return self;
 }

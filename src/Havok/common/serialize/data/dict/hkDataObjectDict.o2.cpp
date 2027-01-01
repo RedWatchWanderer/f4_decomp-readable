@@ -3134,8 +3134,7 @@ void hkDataClassDict::selfDestruct()
 {
     int value2 = m_memberInfo_m_capacityAndFlags;
     hkMemoryAllocator* value3 = m_world->m_allocator;
-    int value4 = 0;
-    m_memberInfo_m_size = value4;
+    m_memberInfo_m_size = 0;
     if (value2 >= 0)
     {
         value3->bufFree(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
@@ -4826,7 +4825,6 @@ void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64
         *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     reinterpret_cast<DispatchInterface_2a*>(self)->setInt64(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
 }
@@ -4911,19 +4909,16 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
     int value7;
     int value;
     __int64 value2;
-    void* value3;
     int cur;
     __int64 cur2;
     Object2* cur3;
-    void* value8;
     value = m_memberInfo_m_size - 1;
     value2 = (__int64)value;
-    value3 = (uint8_t*)m_memberInfo_m_data + (value2 << 5);
     if (value >= 0)
     {
         cur = value;
         cur2 = value2;
-        cur3 = (Object2*)value3;
+        cur3 = (Object2*)((uint8_t*)m_memberInfo_m_data + (value2 << 5));
         do
         {
             if (cur3->m0 == name)
@@ -4938,8 +4933,7 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
     }
     value7 = -1;
 L_35: ;
-    value8 = m_memberInfo_m_data;
-    (*(void**)((uint8_t*)value8 + ((__int64)value7 << 5) + 0x18)) = valuePtr;
+    (*(void**)((uint8_t*)m_memberInfo_m_data + ((__int64)value7 << 5) + 0x18)) = valuePtr;
 }
 }   // namespace ns_hkDataClassDict_setMemberDefault
 

@@ -331,8 +331,7 @@ Object3* hkgpConvexHull::clone() const
     Object3* value5;
     if (result2 != 0)
     {
-        Object3* result3 = hkgpConvexHull_ctor(result2);
-        value5 = result3;
+        value5 = hkgpConvexHull_ctor(result2);
     }
     else
     {
@@ -354,8 +353,7 @@ Object3* hkgpConvexHull::clone() const
     value5->m_userData = this->m_userData;
     if (this->m_userObject != 0)
     {
-        void* result8 = this->m_userObject->clone();
-        value5->m_userObject = result8;
+        value5->m_userObject = this->m_userObject->clone();
         return value5;
     }
     value5->m_userObject = 0;
@@ -1299,8 +1297,7 @@ int hkgpConvexHull::getPlaneIndex(Object3* triangle) const
     {
         hkgpConvexHullImpl* value = m_data;
         hkErrStream_ctor(tmp2, tmp, 0x200);
-        void* result2 = hkOstream_operator_shl_char_2(tmp2, "No index available (");
-        void* result3 = hkOstream_operator_shl_uint(result2, value->m_uid);
+        void* result3 = hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(tmp2, "No index available ("), value->m_uid);
         hkOstream_operator_shl_char_2(result3, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         int result5 = hkError_messageError(0x79f9d886, tmp, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166);
         if (result5 != 0)
@@ -10850,8 +10847,7 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
             }
             else
             {
-                void* value3 = this->m_allocator;
-                value6 = (Object4*)value3;
+                value6 = (Object4*)this->m_allocator;
                 this->m_allocator = (Object2*)this->m_allocator->m1010;
             }
             if (value6->m1010 != 0)

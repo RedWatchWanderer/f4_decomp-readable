@@ -7307,19 +7307,17 @@ void hkbInternal_hks_StringTable_shutdown(layout::hks_StringTable* obj, layout::
 {
     __int64 cursor;
     __int64 count;
-    __int64 value2;
     __int64 ptr;
     __int64 value3;
     unsigned int value = (unsigned int)obj->m_mask + 1;
     if (value != 0) {
         cursor = 0;
         count = value;
-        value2 = -9223372036854775807 - 1;
         do {
             ptr = *(__int64*)(cursor + reinterpret_cast<__int64>(obj->m_data));
             if (ptr != 0) {
                 value3 = *(__int64*)(ptr + 8);
-                if ((value2 & value3) == 0) {
+                if (((-9223372036854775807 - 1) & value3) == 0) {
                     hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(s->m_global), ptr, (value3 & 4611686018427387903) + 27, hkbInternal::hks::Alloc_String);
                 }
             }
@@ -10328,9 +10326,8 @@ void hkbInternal_hks_GarbageCollector_markCClosure_common(void* apArg1, cclosure
     if (visitData->m_data_m_upvalueIndex != 0)
     {
         int value = visitData->m_data_m_upvalueIndex;
-        int value2 = visitData->m_data_m_upvalueIndex - 1;
         int cur = value;
-        int cur2 = value2;
+        int cur2 = visitData->m_data_m_upvalueIndex - 1;
         do
         {
             visitData->m_data_m_upvalueIndex = cur2;
@@ -11660,8 +11657,7 @@ void GarbageCollector::markStateStacks(unsigned __int64 depthCount)
                 void* value5 = cur->m60;
                 if (cur->m60 < (void*)(*(void**)&cur->m48))
                 {
-                    void* value3 = cur->m60;
-                    void* cur2 = value3;
+                    void* cur2 = cur->m60;
                     do
                     {
                         hkbInternal_hks_GarbageCollector_markTObject(this, cur2, 0, depthCount - 1);
@@ -21120,16 +21116,15 @@ extern "C" int hkbInternal_hks_Breakpoint_containedInMethod(void*, void*);
 int BreakpointList::ValidateContainedBreakpoints(bool setValidity, void* method)
 {
     int value6 = 0;
-    unsigned char value2 = setValidity;
     Object2* value5 = (Object2*)m_first;
     while (value5 != 0)
     {
         if (hkbInternal_hks_Breakpoint_containedInMethod(value5, method) != 0)
         {
-            if (value2 != 0)
+            if (setValidity != 0)
             {
                 ++value5->m424;
-                m_parent->SendValidateBreakpoint(value5, value2);
+                m_parent->SendValidateBreakpoint(value5, setValidity);
                 value6 = 1;
             }
             else

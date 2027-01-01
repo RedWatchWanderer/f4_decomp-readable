@@ -232,8 +232,7 @@ void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, const hkbContext&
         void* value7 = result3;
         if (result3 != 0)
         {
-            void* result4 = hkbGeneratorSyncInfo_ctor(result3);
-            value7 = result4;
+            value7 = hkbGeneratorSyncInfo_ctor(result3);
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;

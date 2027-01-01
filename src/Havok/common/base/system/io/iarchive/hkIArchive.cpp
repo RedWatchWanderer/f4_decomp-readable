@@ -120,8 +120,7 @@ hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* mem, int memSize, unsi
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkMemoryStreamReader_ctor(result2, mem, memSize, 0 + 2);
-        value4 = result3;
+        value4 = hkMemoryStreamReader_ctor(result2, mem, memSize, 0 + 2);
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
     {

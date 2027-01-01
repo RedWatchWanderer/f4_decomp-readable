@@ -489,8 +489,7 @@ void* hkDataWorldNative_findObject(void* apArg1, hkDataObject* apArg2, void* han
     Object4* value4 = (Object4*)result2;
     if (result2 != 0)
     {
-        Object4* result3 = (Object4*)(hkDataObjectNative_ctor(result2, handle, apArg1));
-        value4 = result3;
+        value4 = (Object4*)(hkDataObjectNative_ctor(result2, handle, apArg1));
     }
     apArg2->m_impl = value4;
     if (value4 != 0)
@@ -2279,8 +2278,7 @@ void hkDataObjectNative_assign_float_int(hkDataObjectNative* apArg1, Object2* ha
     hkClassMemberAccessor_ctor_hkClassMember(acc, apArg1->m_object_m_variant_m_object, handle, nreal);
     int value2 = handle->m_type;
     void* result2 = hkClassMemberAccessor_getAddress(acc);
-    int result3 = hkClassMember_getCstyleArraySize(handle);
-    hkVariantDataUtil_setReals(value2, result3, r, result2, nreal);
+    hkVariantDataUtil_setReals(value2, hkClassMember_getCstyleArraySize(handle), r, result2, nreal);
 }
 }   // namespace ns_hkDataObjectNative_assign_float_int
 
@@ -2364,8 +2362,7 @@ void hkDataObjectNative_assign_int64(hkDataObjectNative* apArg1, Object2* handle
     hkClassMemberAccessor_ctor_hkClassMember(acc, t1, handle);
     int value3 = handle->m_subtype;
     int value2 = handle->m_type;
-    void* result2 = hkClassMemberAccessor_getAddress(acc);
-    hkVariantDataUtil_setInt_2(value2, value3, result2, valueIn);
+    hkVariantDataUtil_setInt_2(value2, value3, hkClassMemberAccessor_getAddress(acc), valueIn);
 }
 }   // namespace ns_hkDataObjectNative_assign_int64
 

@@ -209,8 +209,7 @@ hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* buf)
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkArrayStreamWriter_ctor(result2, buf, 0 + 1);
-        value4 = result3;
+        value4 = hkArrayStreamWriter_ctor(result2, buf, 0 + 1);
     }
     if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
     {

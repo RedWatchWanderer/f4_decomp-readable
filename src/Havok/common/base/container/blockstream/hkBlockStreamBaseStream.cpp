@@ -188,8 +188,6 @@ __declspec(noalias) void hkBlockStreamBase_Stream_blockAlloc(__int64, __int64, _
 
 void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stream* self, __int64 tlAllocator)
 {
-    __int64 v1004;
-    layout::hkBlockStreamBase_Stream* v1005;
     unsigned int v1006;
     __int64 v1007;
     int v1008;
@@ -201,10 +199,6 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stre
     unsigned int v1014;
     __int64 v1015;
     __int64 v1017;
-    __int64 v1018;
-    layout::hkBlockStreamBase_Stream* v1019;
-    v1004 = (__int64)((__int64)(tlAllocator));
-    v1005 = self;
     if ((unsigned char)self->m_partiallyFreed.m_bool != (unsigned char)0) {
         v1006 = (unsigned int)(self->m_blocks.m_size);
         v1007 = (__int64)(self->m_blocks.m_data);
@@ -235,16 +229,14 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stre
                 *(__int64*)((char*)(v1010) + 8) = (__int64)(v1012);
             }
         }
-        v1015 = (__int64)(v1011 - (__int64)v1005->m_blocks.m_data);
-        v1005->m_numTotalElements = (int)(v1009);
+        v1015 = (__int64)(v1011 - (__int64)self->m_blocks.m_data);
+        self->m_numTotalElements = (int)(v1009);
         v1017 = (__int64)(v1015 >> (unsigned char)3);
-        v1005->m_blocks.m_size = (int)((unsigned int)(v1017));
+        self->m_blocks.m_size = (int)((unsigned int)(v1017));
         if ((unsigned int)(v1017) == (unsigned int)0) {
-            v1018 = (__int64)(v1004);
-            v1019 = v1005;
-            hkBlockStreamBase_Stream_blockAlloc((__int64)(v1019), (__int64)(v1018), (__int64)(v1017), (__int64)(v1007));
+            hkBlockStreamBase_Stream_blockAlloc((__int64)(self), (__int64)(tlAllocator), (__int64)(v1017), (__int64)(v1007));
         }
-        v1005->m_partiallyFreed.m_bool = 0;
+        self->m_partiallyFreed.m_bool = 0;
     }
     return;
 }

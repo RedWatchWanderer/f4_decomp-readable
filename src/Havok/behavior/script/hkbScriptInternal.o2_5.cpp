@@ -4211,8 +4211,6 @@ void memset_2(__int64, int, __int64);
 void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 value, __int64 value2, __int64 value3, __int64 obj2)
 {
     layout::hks_HksGlobal* value4;
-    __int64 value5;
-    __int64 value6;
     __int64 value7;
     __int64 value8;
     unsigned int index;
@@ -4224,10 +4222,8 @@ void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 
     __int64 value14;
     __int64 value15;
     value4 = obj->m_global;
-    value5 = value + value2 + value3;
-    value6 = reinterpret_cast<__int64>(&value4->m_collector);
-    value7 = value5;
-    hkbInternal_hks_GarbageCollector_checkStep(value6, obj, 3);
+    value7 = value + value2 + value3;
+    hkbInternal_hks_GarbageCollector_checkStep(reinterpret_cast<__int64>(&value4->m_collector), obj, 3);
     value8 = 0;
     again:
     index = (unsigned int)value8;
@@ -10960,8 +10956,7 @@ void* hkbInternal_hks_CodeGenerator_dtor(CodeGenerator* apArg1)
     hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(&apArg1->m560, value);
     if (apArg1->m_functionNameStack_m_firstNode->m_nextNode != 0)
     {
-        void* value3 = apArg1->m_functionNameStack_m_firstNode->m_nextNode;
-        Object5* cur = (Object5*)value3;
+        Object5* cur = (Object5*)apArg1->m_functionNameStack_m_firstNode->m_nextNode;
         void* value5;
         do
         {
@@ -11097,8 +11092,7 @@ void hkbInternal_hks_CodeGenerator_onParseStart(CodeGenerator* apArg1)
     }
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     result4->m_flags = 2;
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(result5);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(hkbInternal_hks_CodeGenerator_getTopFun(apArg1));
     if (apArg1->m_settings__m_isHksGlobalMemoTestingMode != 0)
     {
         hkbInternal_hks_CodeGenerator_appendCodeABC(apArg1, 1 + 8, 0, 1, 0);
@@ -12294,10 +12288,8 @@ void hkbInternal_hks_CodeGenerator_onForListIterSourceStart(CodeGenerator* apArg
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     Object4* value2 = result->m_loopStack_m_bufferCurrentPlace;
-    int result2 = apArg1->m_stateInterface->getCurrentLine();
-    value2->m4 = result2;
-    void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
-    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
+    value2->m4 = apArg1->m_stateInterface->getCurrentLine();
+    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(apArg1));
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     void* result6 = hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(&result5->m17c0);
     if (result6 != 0)
@@ -12391,8 +12383,7 @@ void hkbInternal_hks_CodeGenerator_onRepeatStart(void* apArg1)
     }
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     Object3* value4 = result3->m_loopStack_m_bufferCurrentPlace;
-    int result4 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(apArg1);
-    value4->m4 = result4;
+    value4->m4 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(apArg1);
     hkbInternal_hks_CodeGenerator_enterBlock(apArg1, 1);
     hkbInternal_hks_CodeGenerator_enterBlock(apArg1, 0);
 }
@@ -12710,8 +12701,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionFirstName(CodeGenerator* apArg1, vo
         result->m0 = name;
         result->m_type = 0;
     }
-    void* result2 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
-    hkbInternal_hks_CodeGenerator_resolveVariable(apArg1, name, result2);
+    hkbInternal_hks_CodeGenerator_resolveVariable(apArg1, name, hkbInternal_hks_CodeGenerator_getTopExp(apArg1));
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionFirstName
 
@@ -12777,8 +12767,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(CodeGenerator* apArg1, vo
         result->m0 = name;
         result->m_type = 2;
     }
-    void* result2 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
-    hkbInternal_hks_CodeGenerator_generateField(apArg1, name, result2);
+    hkbInternal_hks_CodeGenerator_generateField(apArg1, name, hkbInternal_hks_CodeGenerator_getTopExp(apArg1));
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf
 
@@ -13130,8 +13119,7 @@ void CodeGenerator::onLocalFunctionName(void* name)
     }
     hkbInternal_hks_CodeGenerator_growStack(this, 1);
     hkbInternal_hks_CodeGenerator_updateBlockVars(this, 1);
-    void* result8 = hkbInternal_hks_CodeGenerator_getExpStack(this);
-    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result8);
+    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(this));
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onLocalFunctionName
 
@@ -13308,8 +13296,7 @@ void hkbInternal_hks_CodeGenerator_onLocalDefEnd(CodeGenerator* apArg1)
     hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(apArg1, result->m_localsLHSCount, apArg1->m_assignmentNumExpressions);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_updateBlockVars(apArg1, result3->m_localsLHSCount);
-    void* result5 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
-    hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(result5);
+    hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(hkbInternal_hks_CodeGenerator_getExpStack(apArg1));
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result7 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_HksDynamicVector_reset(result7->m_assignmentLHSTypes);
     if (apArg1->m_assignmentNumExpressions != 0)

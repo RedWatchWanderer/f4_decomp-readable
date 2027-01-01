@@ -1283,8 +1283,7 @@ uint64_t hkRealArrayImplementation_getReals(uint64_t arrayIn, uint64_t numReals)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arrayIn + 0x18);
     if (!(static_cast<int32_t>(value1) < static_cast<int32_t>(static_cast<uint32_t>(numReals)))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arrayIn + 0x10);
-        return value2;
+        return *reinterpret_cast<const uint64_t*>(arrayIn + 0x10);
     }
     return static_cast<uint64_t>(0);
 }
@@ -4355,9 +4354,7 @@ uint64_t hkDataClassDict_Enum_scalar_deleting_dtor(uint64_t arg1, uint64_t arg2)
         if (!(arg1 == 0)) {
             const uint32_t value191 = hkMemoryRouter_s_memoryRouter;
             const uint64_t callResult251 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value191)));
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(callResult251 + 0x58);
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401);
-            reinterpret_cast<hkMemoryAllocator*>(value401)->blockFree(arg1, 0x18);
+            reinterpret_cast<hkMemoryAllocator*>(*reinterpret_cast<const uint64_t*>(callResult251 + 0x58))->blockFree(arg1, 0x18);
         }
     }
     return arg1;
@@ -4401,12 +4398,11 @@ InternedStringRefCounted* InternedStringRefCounted_scalar_deleting_dtor(Interned
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)auiArg1 & 1))
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1;
 	v1 = 0x18;
-	if ((unsigned short)v0 != 0xffff)
+	if ((unsigned short)apThis->ua != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = (unsigned short)apThis->ua;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -4650,12 +4646,11 @@ RealArrayView* RealArrayView_scalar_deleting_dtor(RealArrayView* apThis, unsigne
 	apThis->pVtable = hkDataRefCounted_vftable;
 	if (((unsigned char)auiArg1 & 1))
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1;
 	v1 = 0x28;
-	if ((unsigned short)v0 != 0xffff)
+	if ((unsigned short)apThis->ua != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = (unsigned short)apThis->ua;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -6385,9 +6380,6 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     __int64 value2;
     __int64 value3;
     __int64 strDup;
-    __int64 value5;
-    __int64 value6;
-    __int64 value7;
     __int64 ptr3;
     __int64 value8;
     unsigned int index;
@@ -6402,11 +6394,8 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
         value3 = ptr;
         if (ptr == 0) {
             strDup = hkString_strDup(value);
-            value5 = value2 + 120;
-            value6 = strDup;
-            value7 = strDup;
             value3 = strDup;
-            ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value5, value7, value6);
+            ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value2 + 120, strDup, strDup);
         }
     } else {
         value3 = 0;

@@ -1002,7 +1002,6 @@ unsigned __int64 hkString_memCpy(hkbGeneratorSyncInfo*, unsigned __int64, unsign
 void hkbGeneratorSyncInfo_operator_assign(hkbGeneratorSyncInfo* apThis, unsigned __int64 syncInfo)
 {
 	unsigned __int64 memCpy = hkString_memCpy(apThis, syncInfo, 0xa8);
-	unsigned __int64 v0 = memCpy;
 	apThis->m_isMirrored = 0;
 }
 }   // namespace ns_hkbGeneratorSyncInfo_operator_assign

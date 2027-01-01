@@ -377,17 +377,15 @@ Object6* hkbBehaviorGraph_getNodeClone(void*, void*, void*);
 void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* __restrict context, void* syncInfo)
 {
     __int64 tmp;
-    void* result2;
     Object6* result;
     hkbBehaviorGraph* value4;
     unsigned char result3;
-    void* __restrict result4;
     void* result5;
     if (apArg1->m_isActive != 0 && apArg1->m_modifier->m_enable != 0)
     {
         auto t2 = apArg1->m_modifier;
         result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != context->m_rootBehavior ? (context->m_rootBehavior) : (context->m_character->m_behaviorGraph), t2, syncInfo));
-        result2 = hkStringPtr_ctor(&tmp);
+        hkStringPtr_ctor(&tmp);
         auto t3 = context->m_character->m_behaviorGraph;
         value4 = context->m_rootBehavior != 0 ? context->m_rootBehavior : t3;
         if (value4->m_checkNodeValidity != 0)
@@ -400,7 +398,7 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
                 return;
             }
         }
-        result4 = result->modifySyncInfo(context, syncInfo);
+        result->modifySyncInfo(context, syncInfo);
         result5 = hkStringPtr_dtor(&tmp);
     }
 }

@@ -259,8 +259,7 @@ uint64_t hkbContext_getPhysicsInterface(uint64_t self)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
         if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf8);
-            return value4;
+            return *reinterpret_cast<const uint64_t*>(value3 + 0xf8);
         }
         return value3;
     }
@@ -309,8 +308,7 @@ uint64_t hkbContext_getAttachmentManager(uint64_t self)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
         if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf0);
-            return value4;
+            return *reinterpret_cast<const uint64_t*>(value3 + 0xf0);
         }
         return value3;
     }

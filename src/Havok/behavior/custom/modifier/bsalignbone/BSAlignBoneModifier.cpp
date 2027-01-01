@@ -217,12 +217,11 @@ BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifie
 	hkbNode_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1;
 	v1 = 0xe0;
-	if ((unsigned short)v0 != 0xffff)
+	if ((unsigned short)apThis->ua != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = (unsigned short)apThis->ua;
 	}
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r2->p58->blockFree(apThis, v1);

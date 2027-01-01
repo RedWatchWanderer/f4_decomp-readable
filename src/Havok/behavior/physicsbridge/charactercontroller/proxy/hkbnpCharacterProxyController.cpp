@@ -88,8 +88,7 @@ void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, 
     void* value5 = 0;
     if (result3 != 0)
     {
-        void* result4 = hknpCharacterProxy_ctor(result3, &characterProxyCinfo);
-        value5 = result4;
+        value5 = hknpCharacterProxy_ctor(result3, &characterProxyCinfo);
     }
     if (apArg1->m_characterProxy != 0 && apArg1->m_characterProxy != value5)
     {

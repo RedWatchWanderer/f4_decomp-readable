@@ -137,8 +137,7 @@ void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, const hkbCont
         __int64 byteOffset = ((__int64)rangeIndex) << 5;
         if ((*(int*)((uint8_t*)ranges + byteOffset)) != -1)
         {
-            hkbBehaviorGraph* value3 = context.m_behavior;
-            hkbSymbolIdMap* value5 = value3->m_eventIdMap;
+            hkbSymbolIdMap* value5 = context.m_behavior->m_eventIdMap;
             void* value2 = context.m_rootBehavior;
             if (value2 == 0)
             {

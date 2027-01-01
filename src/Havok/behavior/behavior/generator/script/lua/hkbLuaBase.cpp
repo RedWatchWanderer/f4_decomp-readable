@@ -4098,8 +4098,7 @@ int hkbLuaBase_hkVector4_setRotatedDir(void* L)
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setRotatedDir");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
     void* result3 = hkbLuaBase_hkQuaternion_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setRotatedDir_hkQuaternionf(result4, result3, result2);
+    hkVector4f_setRotatedDir_hkQuaternionf(hkbLuaBase_hkVector4_check(L, 1), result3, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setRotatedDir
@@ -4116,8 +4115,7 @@ int hkbLuaBase_hkVector4_setRotatedInverseDir(void* L)
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setRotatedInverseDir");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
     void* result3 = hkbLuaBase_hkQuaternion_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setRotatedInverseDir_hkQuaternionf(result4, result3, result2);
+    hkVector4f_setRotatedInverseDir_hkQuaternionf(hkbLuaBase_hkVector4_check(L, 1), result3, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setRotatedInverseDir
@@ -4134,8 +4132,7 @@ int hkbLuaBase_hkVector4_setTransformedPos(void* L)
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setTransformedPos");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
     void* result3 = hkbLuaBase_hkQsTransform_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setTransformedPos_hkQsTransformf(result4, result3, result2);
+    hkVector4f_setTransformedPos_hkQsTransformf(hkbLuaBase_hkVector4_check(L, 1), result3, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setTransformedPos
@@ -4152,8 +4149,7 @@ int hkbLuaBase_hkVector4_setTransformedInversePos(void* L)
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setTransformedInversePos");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
     void* result3 = hkbLuaBase_hkQsTransform_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setTransformedInversePos_hkQsTransformf(result4, result3, result2);
+    hkVector4f_setTransformedInversePos_hkQsTransformf(hkbLuaBase_hkVector4_check(L, 1), result3, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setTransformedInversePos
@@ -4264,12 +4260,9 @@ int hkbLuaBase_hkVector4_dot4(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 2, "hkVector4:dot4");
     __m128 value4 = _mm_mul_ps(((Object*)(hkbLuaBase_hkVector4_check(L, 2)))->m0, ((Object*)(hkbLuaBase_hkVector4_check(L, 1)))->m0);
-    __m128 value5 = _mm_shuffle_ps(value4, value4, 0x4e);
-    __m128 value6 = _mm_add_ps(value5, value4);
-    __m128 value7 = _mm_shuffle_ps(value6, value6, 0xb1);
+    __m128 value6 = _mm_add_ps(_mm_shuffle_ps(value4, value4, 0x4e), value4);
     {
-      __m128 value8 = _mm_add_ps(value6, value7);
-      hkbLuaBase_hkReal_push(L, _mm_cvtss_f32(value8));
+      hkbLuaBase_hkReal_push(L, _mm_cvtss_f32(_mm_add_ps(value6, _mm_shuffle_ps(value6, value6, 0xb1))));
     }
     return 1;
 }
@@ -6080,8 +6073,7 @@ int hkbLuaBase_hkQuaternion_removeAxisComponent(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 2, "hkQuaternion:removeAxisComponent");
     void* result2 = hkbLuaBase_hkVector4_check(L, 2);
-    void* result3 = hkbLuaBase_hkQuaternion_check(L, 1);
-    hkQuaternionf_removeAxisComponent(result3, result2);
+    hkQuaternionf_removeAxisComponent(hkbLuaBase_hkQuaternion_check(L, 1), result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_removeAxisComponent

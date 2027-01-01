@@ -1058,8 +1058,7 @@ void hkbProjectAssetManager::init(hkbAssetLoader* assetLoader, hkbPhysicsInterfa
     void* value6;
     if (result3 != 0)
     {
-        void* result4 = hkbScriptAssetLoader_ctor(result3);
-        value6 = result4;
+        value6 = hkbScriptAssetLoader_ctor(result3);
     }
     else
     {

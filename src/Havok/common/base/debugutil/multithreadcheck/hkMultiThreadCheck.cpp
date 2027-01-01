@@ -115,8 +115,7 @@ void hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
     void* result2 = result->m58->blockAlloc(0x28);
     if (result2 != 0)
     {
-        void* result3 = hkCriticalSection_ctor(result2, 0x3e8);
-        hkMultiThreadCheck_m_criticalSection = result3;
+        hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(result2, 0x3e8);
     }
     else
     {

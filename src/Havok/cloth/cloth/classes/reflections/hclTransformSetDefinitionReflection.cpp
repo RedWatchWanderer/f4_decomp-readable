@@ -153,12 +153,11 @@ hclTransformSetDefinition* hclTransformSetDefinition_scalar_deleting_dtor(hclTra
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1;
 	v1 = 0x20;
-	if ((unsigned short)v0 != 0xffff)
+	if ((unsigned short)apThis->ua != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = (unsigned short)apThis->ua;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);

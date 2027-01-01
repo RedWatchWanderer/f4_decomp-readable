@@ -139,7 +139,6 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
     unsigned int index2;
     unsigned char flag;
     __int64 index3;
-    __int64 ptr2;
     __int64 value2;
     __int64 value3;
     __int64 value4;
@@ -159,9 +158,8 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
             if (*(int*)(ptr + 0x48) > (int)index2) {
                 index3 = 0;
                 do {
-                    ptr2 = *(__int64*)(ptr + 0x40);
                     value2 = *(__int64 *)&((fields::hkaSkeleton *)obj)->m_bones_m_data;
-                    value3 = *(__int64*)(ptr2 + index3 + 32);
+                    value3 = *(__int64*)(*(__int64*)(ptr + 0x40) + index3 + 32);
                     value4 = *(__int64*)(cursor + value2);
                     value5 = value3 & -2;
                     value6 = value4 & -2;
