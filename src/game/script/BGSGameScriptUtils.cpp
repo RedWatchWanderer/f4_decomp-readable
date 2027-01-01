@@ -11937,12 +11937,12 @@ struct KeywordStoryEventArgumentsFuncImpl
     virtual ~KeywordStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    RefStoryEventArgConverter _Callee__Object_Arg3Converter;
+    RefStoryEventArgConverter Arg3Converter;
 };
 
 void KeywordStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    RefStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    RefStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12073,12 +12073,12 @@ struct LocationFormUIntUIntStoryEventArgumentsFuncImpl
     virtual ~LocationFormUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    UIntStoryEventArgConverter _Callee__Object_Arg3Converter;
+    UIntStoryEventArgConverter Arg3Converter;
 };
 
 void LocationFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    UIntStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    UIntStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12123,12 +12123,12 @@ struct LocationRefRefStoryEventArgumentsFuncImpl
     virtual ~LocationRefRefStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    RefStoryEventArgConverter _Callee__Object_Arg3Converter;
+    RefStoryEventArgConverter Arg3Converter;
 };
 
 void LocationRefRefStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    RefStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    RefStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12273,12 +12273,12 @@ struct RefRefFormUIntUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefFormUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    FormStoryEventArgConverter _Callee__Object_Arg3Converter;
+    FormStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    FormStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    FormStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12323,12 +12323,12 @@ struct RefRefFormUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefFormUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    FormStoryEventArgConverter _Callee__Object_Arg3Converter;
+    FormStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    FormStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    FormStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12373,12 +12373,12 @@ struct RefRefLocationBoolStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationBoolStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefLocationBoolStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12423,12 +12423,12 @@ struct RefRefLocationStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefLocationStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12473,12 +12473,12 @@ struct RefRefLocationFormStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationFormStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12523,12 +12523,12 @@ struct RefRefLocationFormUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationFormUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefLocationFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12573,12 +12573,12 @@ struct RefRefLocationUIntUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefLocationUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12623,12 +12623,12 @@ struct RefRefLocationUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12673,12 +12673,12 @@ struct RefRefUIntUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    UIntStoryEventArgConverter _Callee__Object_Arg3Converter;
+    UIntStoryEventArgConverter Arg3Converter;
 };
 
 void RefRefUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    UIntStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    UIntStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12873,12 +12873,12 @@ struct RefFormLocationUIntStoryEventArgumentsFuncImpl
     virtual ~RefFormLocationUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefFormLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -12923,12 +12923,12 @@ struct RefLocationLocationStoryEventArgumentsFuncImpl
     virtual ~RefLocationLocationStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    LocationStoryEventArgConverter _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter Arg3Converter;
 };
 
 void RefLocationLocationStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    LocationStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    LocationStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -13023,12 +13023,12 @@ struct RefLocationFormStoryEventArgumentsFuncImpl
     virtual ~RefLocationFormStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    FormStoryEventArgConverter _Callee__Object_Arg3Converter;
+    FormStoryEventArgConverter Arg3Converter;
 };
 
 void RefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 {
-    FormStoryEventArgConverter al = _Callee__Object_Arg3Converter;
+    FormStoryEventArgConverter al = Arg3Converter;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);

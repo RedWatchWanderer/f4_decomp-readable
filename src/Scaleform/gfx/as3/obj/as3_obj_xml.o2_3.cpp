@@ -121,7 +121,7 @@ struct Value {
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 struct VM {
@@ -143,7 +143,7 @@ void VM::PushResult(Value* value)
     dest->Flags = value->Flags;
     dest->Bonus = value->Bonus;
     dest->unk10 = value->unk10;
-    dest->value_VS__2 = value->value_VS__2;
+    dest->value_2 = value->value_2;
 
     uint32_t flags = value->Flags;
     int32_t kind = (int32_t)(flags & 0x1f);

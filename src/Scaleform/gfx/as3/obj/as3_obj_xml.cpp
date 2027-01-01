@@ -3583,7 +3583,7 @@ struct Value
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Scaleform_GFx_AS3_Value_bool(Value* to, const Payload* from)
@@ -3599,7 +3599,7 @@ void Scaleform_GFx_AS3_ConvertUnsafe_Scaleform_GFx_AS3_Value_bool(Value* to, con
     *reinterpret_cast<uint8_t*>(&buffer[0]) = first;
 
     to->unk10 = buffer[0];
-    to->value_VS__2 = buffer[1];
+    to->value_2 = buffer[1];
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Scaleform_GFx_AS3_Value_bool
 
@@ -10529,7 +10529,7 @@ struct Value
     uint32_t unk04;
     uint64_t _0_Bonus;
     uint64_t unk10;
-    uint64_t _0_value_VS__2;
+    uint64_t _0_value_2;
 };
 
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Value* value);
@@ -10540,7 +10540,7 @@ Value* Scaleform_GFx_AS3_DefArgs1_Scaleform_GFx_AS3_Value_ctor(Value* dest, Valu
     dest->flags = a0->flags;
     dest->_0_Bonus = a0->_0_Bonus;
     dest->unk10 = a0->unk10;
-    dest->_0_value_VS__2 = a0->_0_value_VS__2;
+    dest->_0_value_2 = a0->_0_value_2;
 
     uint32_t flags = a0->flags;
     if ((int)(flags & 0x1F) > 9)
@@ -10621,7 +10621,7 @@ struct Value {
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 struct Result {
@@ -10629,7 +10629,7 @@ struct Result {
     uint32_t unk04;
     uint64_t _0_Bonus;
     uint64_t unk10;
-    uint64_t _0_value_VS__2;
+    uint64_t _0_value_2;
     uint32_t value;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Value*);
@@ -10640,7 +10640,7 @@ Result* Scaleform_GFx_AS3_DefArgs2_Scaleform_GFx_AS3_Value_long_ctor(Result* res
     result->flags = a0->Flags;
     result->_0_Bonus = a0->Bonus;
     result->unk10 = a0->unk10;
-    result->_0_value_VS__2 = a0->value_VS__2;
+    result->_0_value_2 = a0->value_2;
 
     uint32_t flags = a0->Flags;
     if ((int32_t)(flags & 0x1f) > 9)
@@ -11088,7 +11088,7 @@ struct Scaleform_HashsetCachedNodeEntry
     uint8_t pad1c[0x4];
     void* Value_Second_Bonus;
     void* m28;
-    void* Value_Second_value_VS__2;
+    void* Value_Second_value_2;
 };
 
 struct Object3
@@ -11112,7 +11112,7 @@ void* Scaleform_HashsetCachedNodeEntry_ctor_uint64_GFx_AS3_Value(Scaleform_Hashs
     Object3* sub = (Object3*)&e->Value_Second_Flags;
     apArg1->Value_Second_Bonus = sub->m8;
     apArg1->m28 = sub->m10;
-    apArg1->Value_Second_value_VS__2 = sub->m18;
+    apArg1->Value_Second_value_2 = sub->m18;
     unsigned int temp = *reinterpret_cast<int*>(sub);
     int masked = temp & 0x1f;
     if (masked > 9)
@@ -15512,7 +15512,7 @@ struct Namespace
     uint8_t pad4c[0x4];
     void* Prefix_Bonus;
     void* m58;
-    void* Prefix_value_VS__2;
+    void* Prefix_value_2;
 };
 
 struct ASString
@@ -15527,7 +15527,7 @@ struct Value
     uint8_t pad4[0x4];
     void* Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_Namespace_vftable[];
@@ -15555,7 +15555,7 @@ Namespace* Scaleform_GFx_AS3_Instances_fl_Namespace_ctor(Namespace* apArg1, VM* 
     apArg1->Prefix_Flags = (int)prefix->Flags;
     apArg1->Prefix_Bonus = prefix->Bonus;
     apArg1->m58 = prefix->m10;
-    apArg1->Prefix_value_VS__2 = prefix->value_VS__2;
+    apArg1->Prefix_value_2 = prefix->value_2;
     uint32_t flags = prefix->Flags;
     if ((int)(flags & 0x1f) > 9)
     {

@@ -2794,7 +2794,7 @@ struct Value {
     uint32_t unk04;
     uint32_t* Bonus;
     uint64_t unk10;
-    uint64_t value_VS__2;
+    uint64_t value_2;
     void Pick(Value** source);
 };
 
@@ -2829,7 +2829,7 @@ void Value::Pick(Value** v)
                 Scaleform_Memory_pGlobalHeap->Free(count);
             Bonus = 0;
             unk10 = 0;
-            value_VS__2 = 0;
+            value_2 = 0;
             this->Flags &= 0xfffffde0;
         } else {
             Scaleform_GFx_AS3_Value_ReleaseInternal(this);
@@ -2839,7 +2839,7 @@ void Value::Pick(Value** v)
     this->Flags = next->Flags;
     Bonus = next->Bonus;
     unk10 = next->unk10;
-    value_VS__2 = next->value_VS__2;
+    value_2 = next->value_2;
     --(*v);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_VSBase
@@ -3003,7 +3003,7 @@ struct Value
     uint8_t pad4[0x4];
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 struct Scaleform_GFx_AS3_WeakProxy
@@ -3041,7 +3041,7 @@ struct Scaleform_GFx_AS3_Value
     uint8_t pad4[0x4];
     void* Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3062,7 +3062,7 @@ void VM::PickResult(Value* result)
             result->Bonus = 0;
             result->Flags &= -0x220;
             result->m10 = 0;
-            result->value_VS__2 = 0;
+            result->value_2 = 0;
         }
         else
         {
@@ -3073,7 +3073,7 @@ void VM::PickResult(Value* result)
     result->Flags = value6->Flags;
     result->Bonus = (Scaleform_GFx_AS3_WeakProxy*)value6->Bonus;
     result->m10 = value6->m10;
-    result->value_VS__2 = value6->value_VS__2;
+    result->value_2 = value6->value_2;
     (*(__int64*)&OpStack_pCurrent) += -0x20;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PickResult

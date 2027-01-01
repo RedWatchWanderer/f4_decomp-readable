@@ -1038,7 +1038,7 @@ struct Value
     uint32_t unk04;
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* unk10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 struct MemoryHeap
@@ -1077,7 +1077,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Destruct(Value* p)
         p->Bonus = 0;
         p->Flags &= 0xfffffde0;
         p->unk10 = 0;
-        p->value_VS__2 = 0;
+        p->value_2 = 0;
     }
     else
     {
@@ -16649,7 +16649,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -16674,7 +16674,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -16802,7 +16802,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -16827,7 +16827,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17274,7 +17274,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17402,7 +17402,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17524,7 +17524,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -17549,7 +17549,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17657,7 +17657,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -17682,7 +17682,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -18186,7 +18186,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;

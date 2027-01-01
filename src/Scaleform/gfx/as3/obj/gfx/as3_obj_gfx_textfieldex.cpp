@@ -4481,7 +4481,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -4497,7 +4497,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_SystemEx(Scalefo
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->value_VS__2 = source->value_VS__2;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -4516,7 +4516,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -4532,7 +4532,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFieldEx(Scal
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->value_VS__2 = source->value_VS__2;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);

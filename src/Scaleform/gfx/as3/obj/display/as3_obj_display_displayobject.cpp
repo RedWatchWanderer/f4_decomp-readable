@@ -12892,7 +12892,7 @@ struct Descr {
     int32_t Method_Flags;
     uint64_t Method_Bonus;
     uint64_t Method_value_VNumber;
-    uint64_t Method_value_VS__2;
+    uint64_t Method_value_2;
     uint32_t Frame;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Source*);
@@ -12907,7 +12907,7 @@ void Scaleform_Alg_Swap_Instances(Descr* a, Descr* b)
     temp.Method_Flags = a->Method_Flags;
     temp.Method_Bonus = a->Method_Bonus;
     temp.Method_value_VNumber = a->Method_value_VNumber;
-    temp.Method_value_VS__2 = a->Method_value_VS__2;
+    temp.Method_value_2 = a->Method_value_2;
 
     int bitsCopy = a->Method_Flags;
     if ((bitsCopy & 0x1f) > 9) {
@@ -13230,7 +13230,7 @@ struct Scaleform_GFx_AS3_DefArgs3
     uint32_t unk14;
     uint64_t _2_Bonus;
     uint64_t unk20;
-    uint64_t _2_value_VS__2;
+    uint64_t _2_value_2;
 };
 
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Value* source);
@@ -13243,7 +13243,7 @@ Scaleform_GFx_AS3_DefArgs3* Scaleform_GFx_AS3_DefArgs3_ctor_Instances(Scaleform_
     dest->_2_Flags = a2->Flags;
     dest->_2_Bonus = a2->Bonus;
     dest->unk20 = a2->unk10;
-    dest->_2_value_VS__2 = a2->unk18;
+    dest->_2_value_2 = a2->unk18;
 
     uint32_t flags = a2->Flags;
     if ((int)(flags & 0x1f) > 9)
@@ -13330,7 +13330,7 @@ struct Scaleform_GFx_AS3_DefArgs5
     uint32_t unk14;
     uint64_t _2_Bonus;
     uint64_t unk20;
-    uint64_t _2_value_VS__2;
+    uint64_t _2_value_2;
     uint64_t _3;
     unsigned long _4;
 };
@@ -13344,7 +13344,7 @@ Scaleform_GFx_AS3_DefArgs5* Scaleform_GFx_AS3_DefArgs5_ctor_Instances(Scaleform_
     self->_2_Flags = a2->bits;
     self->_2_Bonus = a2->value_VNumber;
     self->unk20 = a2->extra0;
-    self->_2_value_VS__2 = a2->extra1;
+    self->_2_value_2 = a2->extra1;
 
     int bitsCopy = a2->bits;
     if ((bitsCopy & 0x1F) > 9)
@@ -21269,7 +21269,7 @@ struct Descr {
     int32_t Method_Flags;
     uint64_t Method_Bonus;
     uint64_t Method_value_VNumber;
-    uint64_t Method_value_VS__2;
+    uint64_t Method_value_2;
     uint32_t Frame;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Source*);
@@ -21280,7 +21280,7 @@ Descr* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_Descr_ctor_f
     dest->Method_Flags = o->Method_Flags;
     dest->Method_Bonus = o->Method_Bonus;
     dest->Method_value_VNumber = o->Method_value_VNumber;
-    dest->Method_value_VS__2 = o->Method_value_VS__2;
+    dest->Method_value_2 = o->Method_value_2;
 
     int32_t bitsCopy = o->Method_Flags;
     if ((bitsCopy & 0x1f) > 9)
@@ -21305,7 +21305,7 @@ struct Value {
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 struct Descr {
@@ -21313,7 +21313,7 @@ struct Descr {
     uint32_t unk04;
     uint64_t Method_Bonus;
     uint64_t unk10;
-    uint64_t Method_value_VS__2;
+    uint64_t Method_value_2;
     uint32_t Frame;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Source*);
@@ -21324,7 +21324,7 @@ Descr* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_Descr_ctor_u
     result->Method_Flags = frMethod->Flags;
     result->Method_Bonus = frMethod->Bonus;
     result->unk10 = frMethod->unk10;
-    result->Method_value_VS__2 = frMethod->value_VS__2;
+    result->Method_value_2 = frMethod->value_2;
 
     uint32_t flags = frMethod->Flags;
     if ((int)(flags & 0x1f) > 9)

@@ -2444,7 +2444,7 @@ struct Target
     uint64_t Bonus;
     uint32_t unk10;
     uint32_t unk14;
-    void* value_VS__2;
+    void* value_2;
     uint32_t unk20;
 };
 
@@ -2461,7 +2461,7 @@ Target* Scaleform_GFx_AS3_Value_ctor_long(Target* target, Object* p, long ind, b
 {
     target->flags = 0x11;
     target->Bonus = 0;
-    target->value_VS__2 = p;
+    target->value_2 = p;
     target->unk10 = ind;
 
     if (p != 0)
@@ -12690,7 +12690,7 @@ public:
     uint32_t unk10 : 22;
     WeakProxy* Bonus;
     uint64_t value_VNumber;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 // Lets go of what the value holds. Simple kinds hold nothing; a weak reference drops its proxy and becomes
@@ -12705,7 +12705,7 @@ void Value::Scaleform_GFx_AS3_Value_dtor() throw()
             }
             Bonus = 0;
             value_VNumber = 0;
-            value_VS__2 = 0;
+            value_2 = 0;
             weakRef = 0;
             kind = 0;
         } else {

@@ -6857,9 +6857,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arMenuName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_abOpening;
+    void* arMenuName;
+    void* aVM;
+    void* abOpening;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6875,9 +6875,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3f5623e4_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3f5623e4;
-        copy->_Callee__Object_arMenuName = impl->_Callee__Object_arMenuName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_abOpening = impl->_Callee__Object_abOpening;
+        copy->arMenuName = impl->arMenuName;
+        copy->aVM = impl->aVM;
+        copy->abOpening = impl->abOpening;
     }
     return copy;
 }
@@ -6911,8 +6911,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvent;
-    void* _Callee__Object___this;
+    void* arEvent;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6928,8 +6928,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_55872eda_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_55872eda;
-        copy->_Callee__Object_arEvent = impl->_Callee__Object_arEvent;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvent = impl->arEvent;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -6963,9 +6963,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arEventName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_apAssocMessage;
+    void* arEventName;
+    void* aVM;
+    void* apAssocMessage;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6981,9 +6981,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_756bd238_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_756bd238;
-        copy->_Callee__Object_arEventName = impl->_Callee__Object_arEventName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_apAssocMessage = impl->_Callee__Object_apAssocMessage;
+        copy->arEventName = impl->arEventName;
+        copy->aVM = impl->aVM;
+        copy->apAssocMessage = impl->apAssocMessage;
     }
     return copy;
 }
@@ -7026,7 +7026,7 @@ struct Lambda3f5623e4FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda3f5623e4FuncImpl() {}
 
-    void* _Callee__Object_arMenuName;
+    void* arMenuName;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7111,7 +7111,7 @@ struct Lambda756bd238FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda756bd238FuncImpl() {}
 
-    void* _Callee__Object_arEventName;
+    void* arEventName;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7278,9 +7278,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arMenuName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_abOpening;
+    void* arMenuName;
+    void* aVM;
+    void* abOpening;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7296,9 +7296,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3f5623e4_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3f5623e4;
-        copy->_Callee__Object_arMenuName = impl->_Callee__Object_arMenuName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_abOpening = impl->_Callee__Object_abOpening;
+        copy->arMenuName = impl->arMenuName;
+        copy->aVM = impl->aVM;
+        copy->abOpening = impl->abOpening;
     }
     return copy;
 }
@@ -7372,9 +7372,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arEventName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_apAssocMessage;
+    void* arEventName;
+    void* aVM;
+    void* apAssocMessage;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7390,9 +7390,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_756bd238_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_756bd238;
-        copy->_Callee__Object_arEventName = impl->_Callee__Object_arEventName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_apAssocMessage = impl->_Callee__Object_apAssocMessage;
+        copy->arEventName = impl->arEventName;
+        copy->aVM = impl->aVM;
+        copy->apAssocMessage = impl->apAssocMessage;
     }
     return copy;
 }

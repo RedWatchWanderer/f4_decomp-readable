@@ -5747,7 +5747,7 @@ struct Value
     uint32_t Flags;
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* unk10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
@@ -5771,7 +5771,7 @@ void Scaleform_GFx_AS3_Value_SetUndefined(Value* object)
             object->Bonus = 0;
             object->Flags &= 0xfffffde0;
             object->unk10 = 0;
-            object->value_VS__2 = 0;
+            object->value_2 = 0;
             return;
         }
         Scaleform_GFx_AS3_Value_ReleaseInternal(object);
@@ -18106,7 +18106,7 @@ struct Scaleform_GFx_AS3_Value
     uint8_t pad4[0x4];
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 struct Scaleform_GFx_AS3_WeakProxy
@@ -18162,7 +18162,7 @@ unsigned int VM::exec_ifeq(long v)
                 value12->Flags &= 0xfffffde0;
                 value12->Bonus = 0;
                 value12->m10 = 0;
-                value12->value_VS__2 = 0;
+                value12->value_2 = 0;
             }
             else
             {
@@ -18421,7 +18421,7 @@ struct Scaleform_GFx_AS3_Value
     uint8_t pad4[0x4];
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 struct Scaleform_GFx_AS3_WeakProxy
@@ -18483,7 +18483,7 @@ int32_t VM::exec_ifle(long v)
                 stackValue->Flags &= 0xfffffde0;
                 stackValue->Bonus = 0;
                 stackValue->m10 = 0;
-                stackValue->value_VS__2 = 0;
+                stackValue->value_2 = 0;
             }
             else
             {
@@ -18522,7 +18522,7 @@ struct Scaleform_GFx_AS3_Value
     uint8_t pad4[0x4];
     Scaleform_GFx_AS3_WeakProxy* __restrict Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 struct Scaleform_GFx_AS3_WeakProxy
@@ -18580,7 +18580,7 @@ int VM::exec_iflt(long v)
                 value12->Flags &= 0xfffffde0;
                 value12->Bonus = 0;
                 value12->m10 = 0;
-                value12->value_VS__2 = 0;
+                value12->value_2 = 0;
             }
             else
             {
@@ -18996,7 +18996,7 @@ struct Scaleform_GFx_AS3_Value
     uint8_t pad4[0x4];
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 struct Scaleform_GFx_AS3_WeakProxy
@@ -19042,7 +19042,7 @@ int32_t VM::exec_ifnlt(long v)
                 value12->Flags &= 0xfffffde0;
                 value12->Bonus = 0;
                 value12->m10 = 0;
-                value12->value_VS__2 = 0;
+                value12->value_2 = 0;
             }
             else
             {
@@ -19085,7 +19085,7 @@ struct Scaleform_GFx_AS3_Value
     uint8_t pad4[0x4];
     void* Bonus;
     void* m10;
-    void* value_VS__2;
+    void* value_2;
 };
 
 struct VM
@@ -19126,7 +19126,7 @@ int VM::exec_ifstricteq(long v)
             (&value->Flags)[0] &= -0x220;
             (&value->Bonus)[0] = 0;
             (&value->m10)[0] = 0;
-            (&value->value_VS__2)[0] = 0;
+            (&value->value_2)[0] = 0;
         }
         else
         {
@@ -19148,7 +19148,7 @@ int VM::exec_ifstricteq(long v)
             (&value6->Flags)[0] &= -0x220;
             (&value6->Bonus)[0] = 0;
             (&value6->m10)[0] = 0;
-            (&value6->value_VS__2)[0] = 0;
+            (&value6->value_2)[0] = 0;
         }
         else
         {

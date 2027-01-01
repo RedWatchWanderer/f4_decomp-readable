@@ -11370,13 +11370,13 @@ extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
 struct FuncImpl
 {
     void* m_pVtable;       // 0x00
-    uint8_t _Callee__Object_arg1[0x8]; // 0x08
+    uint8_t arg1[0x8]; // 0x08
 };
 
 // src: reasoned name — the deleting destructor for the implementation object.
 void* std_Func_impl_scalar_deleting_dtor_lambda_d82ec403(FuncImpl* self, uint32_t flags)
 {
-    uint8_t* string = self->_Callee__Object_arg1;
+    uint8_t* string = self->arg1;
     self->m_pVtable = std_Func_impl_vftable_lambda_d82ec403;
     BSFixedString_dtor(string);
     self->m_pVtable = std_Func_base_vftable_ExtraDataList;

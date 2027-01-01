@@ -25736,7 +25736,7 @@ struct SparseArray {
     uint64_t unk18;
     uint64_t DefaultValue_Bonus;
     uint64_t DefaultValue_value_VNumber;
-    uint64_t DefaultValue_value_VS__2;
+    uint64_t DefaultValue_value_2;
     uint64_t ValueA_Data_Data;
     uint64_t ValueA_Data_Size;
     uint64_t ValueA_Data_Policy;

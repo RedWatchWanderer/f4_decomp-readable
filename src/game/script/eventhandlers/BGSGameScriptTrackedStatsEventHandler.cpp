@@ -4523,9 +4523,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_aStat;
+    void* aStat;
     void* capture1;
-    void* _Callee__Object_arVM;
+    void* arVM;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -4541,9 +4541,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_1591a3a9_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1591a3a9;
-        copy->_Callee__Object_aStat = impl->_Callee__Object_aStat;
+        copy->aStat = impl->aStat;
         copy->capture1 = impl->capture1;
-        copy->_Callee__Object_arVM = impl->_Callee__Object_arVM;
+        copy->arVM = impl->arVM;
     }
     return copy;
 }
@@ -4586,13 +4586,13 @@ struct Lambda1591a3a9FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda1591a3a9FuncImpl() {}
 
-    void* _Callee__Object_aStat;
-    BSTThreadScrapSTLAllocator _Callee__Object_aValue;
+    void* aStat;
+    BSTThreadScrapSTLAllocator aValue;
 };
 
 void Lambda1591a3a9FuncImpl::_Delete_this(bool _Deallocate)
 {
-    BSTThreadScrapSTLAllocator al = _Callee__Object_aValue;
+    BSTThreadScrapSTLAllocator al = aValue;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -4667,9 +4667,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_aStat;
+    void* aStat;
     void* capture1;
-    void* _Callee__Object_arVM;
+    void* arVM;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -4685,9 +4685,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_1591a3a9_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1591a3a9;
-        copy->_Callee__Object_aStat = impl->_Callee__Object_aStat;
+        copy->aStat = impl->aStat;
         copy->capture1 = impl->capture1;
-        copy->_Callee__Object_arVM = impl->_Callee__Object_arVM;
+        copy->arVM = impl->arVM;
     }
     return copy;
 }
