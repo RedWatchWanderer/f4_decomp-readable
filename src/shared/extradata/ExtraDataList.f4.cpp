@@ -60,6 +60,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140080160  shared/extradata/ExtraDataList.cpp:413
 namespace ns_BaseExtraList_RemoveAll {
@@ -9412,55 +9413,6 @@ struct SubGraphData {
 };
 
 
-template <class T, class Alloc, int N>
-class BSTObjectArena : public Alloc {
-public:
-    struct Page {
-        Page() : pNext(0) {}
-
-        char data[N * sizeof(T)];
-        Page* pNext;
-    };
-
-    __forceinline Page* AllocatePage()
-    {
-        Page* pMem = pAvail;
-        if (pMem)
-            pAvail = pMem->pNext;
-        else
-            pMem = static_cast<Page*>(this->Allocate(sizeof(Page)));
-        Page* pPage = new (pMem) Page;
-        if (pPage) {
-            *ppTail = pPage;
-            ppTail = &pPage->pNext;
-        }
-        return pPage;
-    }
-
-    __forceinline void Add(const T& arValue)
-    {
-        if (!pCurr || pCurrAddPos == pCurr->data + sizeof(pCurr->data)) {
-            Page* pPage = AllocatePage();
-            pCurr = pPage;
-            pCurrAddPos = reinterpret_cast<char*>(pPage);
-            if (!pCurrHeadPos)
-                pCurrHeadPos = reinterpret_cast<char*>(pPage);
-        }
-        char* pPos = pCurrAddPos;
-        ++uiSize;
-        pCurrAddPos = pPos + sizeof(T);
-        new (pPos) T(arValue);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int uiSize;
-};
-
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -9487,7 +9439,7 @@ public:
     __forceinline const T* data() const { return static_cast<const T*>(this->QBuffer()); }
 
     template <class U, class Alloc, int N>
-    bool AppendTo(BSTObjectArena<U, Alloc, N>& arDestObjectArena) const;
+    bool AppendTo(BSTObjectArena<U, BSTObjectArenaScrapAlloc, 32>& arDestObjectArena) const;
 
     __forceinline const T* begin() const
     {
@@ -9505,7 +9457,7 @@ public:
 
 template <class T, class Allocator>
 template <class U, class Alloc, int N>
-bool BSTArray<T, Allocator>::AppendTo(BSTObjectArena<U, Alloc, N>& arDestObjectArena) const
+bool BSTArray<T, Allocator>::AppendTo(BSTObjectArena<U, BSTObjectArenaScrapAlloc, 32>& arDestObjectArena) const
 {
     for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         arDestObjectArena.Add(*it);

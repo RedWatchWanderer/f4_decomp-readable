@@ -61,6 +61,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1408ab830  game/ai/combat/CombatCoveredPath.cpp:654
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -2083,48 +2084,6 @@ public:
 };
 typedef BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> MeshPtr;
 
-template <class T, class Allocator, unsigned Capacity> class BSTObjectArena : public Allocator {
-  struct Page {
-    T entries[Capacity];
-    Page *next;
-  };
-  Page *pHead, **ppTail, *pCurr, *pAvail;
-  // Both cursors advance by complete elements and stop at the page boundary.
-  T *pCurrAddPos, *pCurrHeadPos;
-  unsigned Size;
-
-public:
-  BSTObjectArena()
-      : pHead(nullptr), ppTail(&pHead), pCurr(nullptr), pAvail(nullptr), pCurrAddPos(nullptr),
-        pCurrHeadPos(nullptr), Size(0) {}
-  ~BSTObjectArena();
-
-  struct Iterator {
-    T *entry;
-    Page *block;
-    Iterator(T *position, Page *page) : entry(position), block(page) {}
-    T &operator*() const { return *entry; }
-    bool operator!=(const Iterator &other) const { return entry != other.entry; }
-    Iterator &operator++() {
-      if (++entry >= block->entries + Capacity) {
-        block = block->next;
-        if (block)
-          entry = block->entries;
-      }
-      return *this;
-    }
-  };
-
-  Iterator end() const {
-    T *limit = pCurrAddPos;
-    if (pCurr && limit >= pCurr->entries + Capacity && pCurr->next)
-      limit = pCurr->next->entries;
-    return Iterator(limit, nullptr);
-  }
-  Iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : nullptr, pHead);
-  }
-};
 typedef BSTObjectArena<MeshPtr, BSTObjectArenaScrapAlloc, 32> NavmeshArena;
 
 template <class Key, class Value> class BSTScrapHashMap;

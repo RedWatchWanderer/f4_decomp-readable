@@ -103,6 +103,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1401ee010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -7358,65 +7359,6 @@ enum ForEachResult {
 }
 
 
-template <class T, class Alloc, int N>
-class BSTObjectArena {
-public:
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    struct iterator {
-        T* item;
-        Page* page;
-
-        iterator(T* i, Page* p) : item(i), page(p) {}
-        iterator(const iterator& rhs) : item(rhs.item), page(rhs.page) {}
-        T& operator*() const { return *item; }
-        bool operator!=(const iterator& rhs) const { return item != rhs.item; }
-        iterator& operator++()
-        {
-            ++item;
-            if (item >= page->cBuffer + N) {
-                page = page->pNext;
-                if (page) {
-                    item = page->cBuffer;
-                }
-            }
-            return *this;
-        }
-    };
-
-    iterator begin()
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    iterator end()
-    {
-        return iterator(Normalize(pCurrAddPos), 0);
-    }
-
-    T* Normalize(T* p)
-    {
-        if (pCurr && p >= pCurr->cBuffer + N) {
-            Page* n = pCurr->pNext;
-            if (n) {
-                p = n->cBuffer;
-            }
-        }
-        return p;
-    }
-
-    void* pScrapHeap;
-    Page* pHead;
-    void* ppTail;
-    Page* pCurr;
-    void* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-};
-
 typedef BSTObjectArena<PowerUtils::GridSaveLoadData, BSTObjectArenaScrapAlloc, 32> GridSaveLoadArena;
 
 // reserve a slot in the arena
@@ -7436,8 +7378,8 @@ BSContainer::ForEachResult GridConnectionLambda::Workshop_lambda_0fbe6c20_operat
     unsigned int extra = arGridConnection.uiConnector;
     GridSaveLoadArena& arena = *this->arOutArray;
     int index = 0;
-    const GridSaveLoadArena::iterator& first = arena.begin();
-    for (GridSaveLoadArena::iterator it = first, e = arena.end(); it != e; ++it) {
+    const GridSaveLoadArena::Iterator& first = arena.begin();
+    for (GridSaveLoadArena::Iterator it = first, e = arena.end(); it != e; ++it) {
         PowerUtils::GridSaveLoadData& d = *it;
         if ((d.first == key && d.second == other) || (d.first == other && d.second == key)) {
             goto found;

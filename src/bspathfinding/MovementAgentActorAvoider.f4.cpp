@@ -22,6 +22,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/MovementAvoidancePriority.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x142543b70  bspathfinding/MovementAgentActorAvoider.cpp:169
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -461,74 +462,6 @@ public:
 };
 
 
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator {
-public:
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    // src: reasoned (the game's Add(const T&) returns an index; its body is inlined here)
-    unsigned int Add(const T& rObject)
-    {
-        void* pMem = Reserve();
-        if (pMem)
-            new (pMem) T(rObject);
-        return Size - 1;
-    }
-
-    void RemoveHeadPage(bool bFree)
-    {
-        Page* pNext = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        } else {
-            pCurrHeadPos = (char*)pNext;
-        }
-        if (!bFree) {
-            pHead->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = pNext;
-    }
-
-    void ClearFront(bool bFree)
-    {
-        ((T*)pCurrHeadPos)->~T();
-        pCurrHeadPos += sizeof(T);
-        if (pCurrHeadPos >= (char*)&pHead->pNext)
-            RemoveHeadPage(bFree);
-        --Size;
-    }
-
-    void Clear(bool bFree)
-    {
-        while (Size)
-            ClearFront(bFree);
-        while (pHead)
-            RemoveHeadPage(bFree);
-        ppTail = &pHead;
-        pCurr = 0;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-
-private:
-    void* Reserve();
-};
-
 namespace VelocityObstacle {
 class ObstacleMovingSphere {
 public:
@@ -635,7 +568,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(BSTObjectArena<VelocityObstac
             }
         }
     }
-    return arMovingSphereObstacles.Size != 0;
+    return arMovingSphereObstacles.QSize() != 0;
 }
 }   // namespace ns_MovementAgentActorAvoider_GetSphereObstacles
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

@@ -18,6 +18,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1424fba90  bspathfinding/BSNavmeshInfoSearch.cpp:52
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -308,20 +309,10 @@ public:
     AStarNode* pNext;
 };
 
-template <class T, class Alloc, unsigned int N>
-class BSTObjectArena
-{
-public:
-    T* New() { return new (Reserve()) T(); }
-
-private:
-    void* Reserve();
-};
-
 template <class Data, class Edge>
 struct DefaultConstructNodeHelper
 {
-    AStarNode<Data, Edge>* CreateNode() const { return pArena->New(); }
+    AStarNode<Data, Edge>* CreateNode() const { return pArena->Allocate(); }
 
     BSTObjectArena<AStarNode<Data, Edge>, BSTObjectArenaHeapAlloc, 512>* pArena;
 };

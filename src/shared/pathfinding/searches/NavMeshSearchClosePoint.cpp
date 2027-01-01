@@ -29,6 +29,7 @@
 #include "types/PathingRequestClosePoint.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -2551,27 +2552,10 @@ public:
         iKey(0), pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
 };
 
-template<class T, class Alloc, int N>
-class BSTObjectArena : public Alloc {
-    struct Page;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned Size;
-    void* Reserve();
-public:
-    template<class U> T* Allocate(const U& data) {
-        return new (Reserve()) T(data);
-    }
-};
-
 template<class T, class E, int N>
 class AStarNodeHeap {
 public:
-    BSTObjectArena<AStarNode<T,E>,BSTObjectArenaHeapAlloc,N> Arena;
+    BSTObjectArena<AStarNode<T,E>, BSTObjectArenaHeapAlloc, 512> Arena;
     AStarNode<T,E>* AllocateNode(const T& data) { return Arena.Allocate(data); }
 };
 

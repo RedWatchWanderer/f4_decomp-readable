@@ -47,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1406784e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -1019,18 +1020,6 @@ public:
     Pool* pLLQueue;
 };
 
-template <class T, class Allocator, unsigned Capacity> class BSTObjectArena {
-    struct Page { T records[Capacity]; Page* next; };
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-public:
-    unsigned Size;
-};
-
 class BSFaceGenManager {
     struct PendingCustomizationData {
         TESNPC* pNPC;
@@ -1052,7 +1041,7 @@ class BSFaceGenManager {
 
 // src: PC_PDB_2019 0x14067a7e0
 bool BSFaceGenManager::HasNextPendingCustomization() {
-    return (next.pNPC && next.spGeom) || queue.pLLQueue->Queued.Count() || overflow.Size;
+    return (next.pNPC && next.spGeom) || queue.pLLQueue->Queued.Count() || overflow.QSize();
 }
 }   // namespace ns_BSFaceGenManager_HasNextPendingCustomization
 

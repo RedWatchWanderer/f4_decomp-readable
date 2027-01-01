@@ -1663,60 +1663,6 @@ public:
 };
 
 
-template <class T, class Alloc, unsigned int N>
-class BSTObjectArena : public Alloc
-{
-public:
-    struct Page
-    {
-        char uiUnknown00[sizeof(T) * N];   // meaning unknown. Storage for N objects constructed by Add
-        Page* uiUnknown100;   // meaning unknown
-    };
-
-    unsigned int Add(const T& aItem)
-    {
-        void* pSlot = Reserve();
-        if (pSlot)
-            new (pSlot) T(aItem);
-        return Size - 1;
-    }
-
-private:
-    void* Reserve()
-    {
-        if (!pCurr || pCurrAddPos == pCurr->uiUnknown00 + sizeof(pCurr->uiUnknown00))
-        {
-            Page* pPage = pAvail;
-            if (pPage)
-                pAvail = pPage->uiUnknown100;
-            else
-                pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
-            if (pPage)
-            {
-                pPage->uiUnknown100 = 0;
-                *ppTail = pPage;
-                ppTail = &pPage->uiUnknown100;
-            }
-            pCurr = pPage;
-            pCurrAddPos = reinterpret_cast<char*>(pPage);
-            if (!pCurrHeadPos)
-                pCurrHeadPos = reinterpret_cast<char*>(pPage);
-        }
-        ++Size;
-        char* pSlot = pCurrAddPos;
-        pCurrAddPos += sizeof(T);
-        return pSlot;
-    }
-
-    Page* pHead;           // +08
-    Page** ppTail;         // +10
-    Page* pCurr;           // +18
-    Page* pAvail;          // +20
-    char* pCurrAddPos;     // +28
-    char* pCurrHeadPos;    // +30
-    unsigned int Size;     // +38
-};
-
 template <class K, class V> struct BSTScatterTableDefaultKVStorage
 {
     K Key;

@@ -10,6 +10,7 @@
 #include "shared/AStarSearchBase.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "NiPointer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1411ee870  game/ai/combat/CombatPathingRequest.cpp:507
 namespace ns_CombatPathingRequestMultiGoal_StartSearch {
@@ -264,23 +265,10 @@ public:
 };
 
 
-template <class T, class TAlloc, unsigned int UI_PAGE_SIZE>
-class BSTObjectArena : public TAlloc {
-public:
-    struct Page;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
-
 template <class TNode, class TLink, unsigned int UI_PAGE_SIZE>
 class AStarNodeHeap {
 public:
-    BSTObjectArena<AStarNode<TNode, TLink>, BSTObjectArenaHeapAlloc, UI_PAGE_SIZE> Arena;
+    BSTObjectArena<AStarNode<TNode, TLink>, BSTObjectArenaHeapAlloc, 512> Arena;
 };
 
 struct AStarNodeMapStorage {

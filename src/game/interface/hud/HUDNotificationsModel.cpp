@@ -721,13 +721,6 @@ bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& arData
 
 // @f4 0x140a66ab0  game/interface/hud/HUDNotificationsModel.cpp:600
 namespace ns_HUDNotificationsModel_OnExperienceRollupComplete {
-struct BSTObjectArenaHeapAlloc {
-public:
-    BSTObjectArenaHeapAlloc() {}
-    ~BSTObjectArenaHeapAlloc() {}
-    void *Allocate(unsigned int) const throw();
-    void Deallocate(void *) const throw();
-};
 struct XPChangeData {
     XPChangeData(unsigned level, float previousExperience, float experienceDelta, bool syncWithNotification);
 
@@ -747,46 +740,6 @@ struct ExperienceModelData {
     float PointsInThisLevel;
     float InitialLevelProgress;
     float FinalLevelProgress;
-};
-
-template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : public Allocator {
-    struct Page {
-        T cBuffer[PageSize];
-        Page* pNext;
-    };
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-
-public:
-    T& Front() { return *pCurrHeadPos; }
-    uint32_t size() const { return Size; }
-
-    void PopFront()
-    {
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= pHead->cBuffer + PageSize) {
-            Page* next = pHead->pNext;
-            if (pHead == pCurr) {
-                ppTail = &pHead;
-                pCurrAddPos = nullptr;
-                pCurrHeadPos = nullptr;
-                pCurr = nullptr;
-            } else {
-                pCurrHeadPos = next->cBuffer;
-            }
-            pHead->pNext = pAvail;
-            Page* page = pHead;
-            pHead = next;
-            pAvail = page;
-        }
-        --Size;
-    }
 };
 
 extern SettingT<INISettingCollection> uXPNormalDelay;
@@ -844,16 +797,16 @@ class HUDNotificationsModel {
 // src: PC_PDB_2019 0x140a66ab0
 void HUDNotificationsModel::OnExperienceRollupComplete()
 {
-    const ExperienceModelData oldFrontCopy = ExperienceUpdatesA.Front();
-    ExperienceUpdatesA.PopFront();
+    const ExperienceModelData oldFrontCopy = ExperienceUpdatesA.QFront();
+    ExperienceUpdatesA.ClearFront(false);
     const XPChangeData& change = oldFrontCopy.ChangeData;
-    if (!ExperienceUpdatesA.size()) {
+    if (!ExperienceUpdatesA.QSize()) {
         const unsigned delay = !(experienceMeterDisplay.OptionalValue.value.progress < 1.0f)
                                    ? uXPLevelUpDelay.uValue.u
                                    : uXPNormalDelay.uValue.u;
         experienceDisplayTimer.Emplace(delay);
     } else {
-        ExperienceModelData& rNewFront = ExperienceUpdatesA.Front();
+        ExperienceModelData& rNewFront = ExperienceUpdatesA.QFront();
         if (experienceMeterDisplay.OptionalValue.value.progress < 1.0f &&
             change.PlayerLevel == rNewFront.ChangeData.PlayerLevel) {
             if (!change.SyncedXP && CanDisplayXPChange(rNewFront)) {

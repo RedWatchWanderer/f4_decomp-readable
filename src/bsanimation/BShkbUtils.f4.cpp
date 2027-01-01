@@ -36,6 +36,7 @@
 #include "types/hkbAssetLoader.h"
 #include "enums/hkbNodeType.h"
 #include "BSTScrapHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141703050  bsanimation/BShkbUtils.cpp:309
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1787,14 +1788,6 @@ public:
 };
 
 
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena
-{
-public:
-	~BSTObjectArena();
-	char pad00[0x40];
-};
-
 template <class T>
 struct BSTScrapSetEntry
 {
@@ -3389,16 +3382,6 @@ struct BSTTuple {
     Second second;
 };
 
-
-template <class T, class Alloc, unsigned int BlockSize>
-class BSTObjectArena {
-public:
-    void Add(const T& value) { new (Reserve()) T(value); }
-
-private:
-    void* Reserve();
-    unsigned char arenaState[0x40];
-};
 
 class hkbVariableValueSet : public hkReferencedObject {
 public:

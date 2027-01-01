@@ -9,72 +9,12 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "NiAVObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141627370  bsanimation/BShkbAnimationGraph.cpp:3842
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_BShkbAnimationGraph_ChangeMotionOnAttachmentsImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-
-template <class T, class Allocator, int PageSize>
-class BSTObjectArena : private Allocator {
-public:
-  struct Page {
-    char cBuffer[sizeof(T) * PageSize];
-    Page *pNext;
-  };
-
-  struct const_iterator {
-    const T *pPos;
-    const Page *pPage;
-
-    const_iterator(const T *apPos, const Page *apPage)
-        : pPos(apPos), pPage(apPage) {}
-    const_iterator(const const_iterator &aRhs)
-        : pPos(aRhs.pPos), pPage(aRhs.pPage) {}
-
-    const T &operator*() const { return *pPos; }
-    bool operator!=(const const_iterator &aRhs) const {
-      return pPos != aRhs.pPos;
-    }
-    const_iterator &operator++() {
-      ++pPos;
-      if (reinterpret_cast<const char *>(pPos) >=
-          pPage->cBuffer + sizeof(pPage->cBuffer)) {
-        pPage = pPage->pNext;
-        if (pPage)
-          pPos = reinterpret_cast<const T *>(pPage);
-      }
-      return *this;
-    }
-  };
-
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
-        Size(0) {}
-  ~BSTObjectArena();
-
-  const_iterator end() const {
-    const T *pPos = pCurrAddPos;
-    if (pCurr &&
-        reinterpret_cast<const char *>(pPos) >=
-            pCurr->cBuffer + sizeof(pCurr->cBuffer) &&
-        pCurr->pNext)
-      pPos = reinterpret_cast<const T *>(pCurr->pNext);
-    return const_iterator(pPos, 0);
-  }
-  const_iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-
-private:
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  T *pCurrAddPos;
-  T *pCurrHeadPos;
-  unsigned Size;
-};
 
 struct hknpMotionPropertiesId { enum Preset { DYNAMIC = 1 }; };
 
@@ -219,7 +159,7 @@ void BShkbAnimationGraph::ChangeMotionOnAttachmentsImpl(hknpMotionPropertiesId::
     hknpRagdoll* ragdoll = iface->m_ragdoll;
     if (!ragdoll)
         return;
-    for (BodyArena::const_iterator it = bodyA.begin(), end = bodyA.end(); it != end; ++it) {
+    for (BodyArena::Iterator it = bodyA.begin(), end = bodyA.end(); it != end; ++it) {
         const hknpBody* body = *it;
         if (ragdoll->m_bodyIds.indexOf(body->m_id) != -1)
             continue;

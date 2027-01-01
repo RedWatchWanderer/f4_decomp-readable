@@ -141,6 +141,7 @@
 #include "enums/PackageNS.h"
 #include "enums/MODEL_STATE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140f03a20  game/ai/ProcessLists.cpp:2606
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -7722,68 +7723,6 @@ public:
 
 
 
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator
-{
-    struct Page
-    {
-        T items[N];
-        Page* pNext;
-    };
-
-public:
-    struct iterator
-    {
-        iterator(T* apCurrent, Page* apPage) : pCurrent(apCurrent), pPage(apPage) {}
-        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        const T& operator*() const { return *pCurrent; }
-
-        iterator& operator++()
-        {
-            T* pPageEnd = pPage->items + N;
-            ++pCurrent;
-            if (pCurrent >= pPageEnd) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pCurrent = pPage->items;
-            }
-            return *this;
-        }
-
-        T* pCurrent;
-        Page* pPage;
-    };
-
-    BSTObjectArena()
-        : pHead(0), ppTail(&pHead), pTail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
-    {}
-    ~BSTObjectArena();
-
-    __forceinline iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    __forceinline iterator end() const
-    {
-        T* p = pCurrAddPos;
-        if (pTail && p >= pTail->items + N && pTail->pNext)
-            p = pTail->pNext->items;
-        return iterator(p, 0);
-    }
-
-    bool empty() const { return Size == 0; }
-
-private:
-    Page* pHead;
-    Page** ppTail;
-    Page* pTail;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    unsigned int Size;
-};
-
 namespace BSJobs
 {
     enum SyncType
@@ -7899,7 +7838,7 @@ void ProcessLists::QueueActorProcesses(BSJobs::JobList& arProcessJobList, BSJobs
         index.handles.ForEach(gather);
     }
 
-    if (!dependentA.empty()) {
+    if (!dependentA.QEmpty()) {
         arProcessJobList.InsertSyncPoint(BSJobs::kSyncStart);
         arProcessJobList.InsertSyncPoint(BSJobs::kSyncEnd);
         arSGUpdateJobList.InsertSyncPoint(BSJobs::kSyncStart);
@@ -13106,12 +13045,6 @@ public:
 };
 
 
-template <class T, class Alloc, unsigned N>
-class BSTObjectArena {
-public:
-    unsigned Add(T &&amValue);
-};
-
 class TES {
 public:
     bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
@@ -13920,39 +13853,6 @@ public:
 
 
 
-// src: PDB 1.10.155 (class template, the base, the members, the nested Page, Reserve; the size, 0x40)
-template <class T, class TAllocator, unsigned int BufferCount>
-class BSTObjectArena : protected TAllocator
-{
-public:
-    struct Page
-    {
-        char cBuffer[BufferCount * sizeof(T)];
-        Page* pNext;
-    };
-
-    static const unsigned __int64 BufferSizeC;
-
-    unsigned int Add(const T& arElem)
-    {
-        T* pElem = static_cast<T*>(Reserve());
-        new (pElem) T(arElem);
-        return Size - 1;
-    }
-
-private:
-    void* Reserve();
-
-public:
-
-    Page* pHead;        // 08
-    Page** ppTail;      // 10
-    Page* pCurr;        // 18
-    Page* pAvail;       // 20
-    char* pCurrAddPos;  // 28
-    char* pCurrHeadPos; // 30
-    unsigned int Size;  // 38
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>

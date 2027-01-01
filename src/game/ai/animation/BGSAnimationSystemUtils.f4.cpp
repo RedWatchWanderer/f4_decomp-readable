@@ -54,6 +54,7 @@
 #include "types/NiCamera.h"
 #include "types/BGSAction.h"
 #include "TESObjectREFR.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140f90350  game/ai/animation/BGSAnimationSystemUtils.cpp:192
 namespace ns_BGSAnimationSystemUtils_InitSDM {
@@ -282,73 +283,6 @@ public:
   const char *QString() const;
 };
 class ScrapHeap;
-class BSTObjectArenaScrapAllocBase {
-public:
-  ScrapHeap* pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
-template <class T, class Allocator, int PageSize>
-class BSTObjectArena : private Allocator {
-public:
-  struct Page {
-    char cBuffer[sizeof(T) * PageSize];
-    Page *pNext;
-  };
-
-  struct const_iterator {
-    const T *pPos;
-    const Page *pPage;
-
-    const_iterator(const T *apPos, const Page *apPage)
-        : pPos(apPos), pPage(apPage) {}
-    const_iterator(const const_iterator &aRhs)
-        : pPos(aRhs.pPos), pPage(aRhs.pPage) {}
-
-    const T &operator*() const { return *pPos; }
-    bool operator!=(const const_iterator &aRhs) const {
-      return pPos != aRhs.pPos;
-    }
-    const_iterator &operator++() {
-      ++pPos;
-      if (reinterpret_cast<const char *>(pPos) >=
-          pPage->cBuffer + sizeof(pPage->cBuffer)) {
-        pPage = pPage->pNext;
-        if (pPage)
-          pPos = reinterpret_cast<const T *>(pPage);
-      }
-      return *this;
-    }
-  };
-
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
-        Size(0) {}
-  ~BSTObjectArena();
-
-  unsigned size() const { return Size; }
-  const_iterator end() const {
-    const T *pPos = pCurrAddPos;
-    if (pCurr &&
-        reinterpret_cast<const char *>(pCurrAddPos) >=
-            pCurr->cBuffer + sizeof(pCurr->cBuffer) &&
-        pCurr->pNext)
-      pPos = reinterpret_cast<const T *>(pCurr->pNext);
-    return const_iterator(pPos, 0);
-  }
-  const_iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-
-private:
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  T *pCurrAddPos;
-  T *pCurrHeadPos;
-  unsigned Size;
-};
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>
     FilenameArena;
 
@@ -433,9 +367,9 @@ void SaveActiveDynamicIdlesForActor(const Actor &arActorC,
     BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(spmanager.pPtr, myhkbVisitor);
   }
   apSaveGameBuffer->SaveString(projectName.QString(), 0);
-  unsigned uinumIdle = dynamicFilenameA.size();
+  unsigned uinumIdle = dynamicFilenameA.QSize();
   apSaveGameBuffer->SaveData(&uinumIdle, 4);
-  for (FilenameArena::const_iterator it = dynamicFilenameA.begin(),
+  for (FilenameArena::Iterator it = dynamicFilenameA.begin(),
                                      last = dynamicFilenameA.end();
        it != last; ++it)
     apSaveGameBuffer->SaveString((*it).QString(), 0);
@@ -448,37 +382,6 @@ namespace ns_BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor {
 class AIProcess;
 
 
-
-template <class T, class Alloc, uint32_t N>
-class BSTObjectArena : public Alloc
-{
-public:
-    struct Page
-    {
-        T Items[N];
-        Page* pNext;
-    };
-
-    BSTObjectArena() :
-        pHead(nullptr),
-        ppTail(&pHead),
-        pCurr(nullptr),
-        pAvail(nullptr),
-        pCurrAddPos(nullptr),
-        pCurrHeadPos(nullptr),
-        Size(0)
-    {
-    }
-    ~BSTObjectArena();
-
-    Page* pHead;          // +0x08
-    Page** ppTail;        // +0x10
-    Page* pCurr;          // +0x18
-    Page* pAvail;         // +0x20
-    T* pCurrAddPos;       // +0x28
-    T* pCurrHeadPos;      // +0x30
-    uint32_t Size;        // +0x38
-};
 
 typedef BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32> BehaviorRootArena;
 
@@ -661,11 +564,11 @@ void BGSAnimationSystemUtils::SaveUnrecoverableSubgraphsForActor(const Actor& ar
         pprocess->GetLoadedButToBeReplacedRootData(loadedButToBeReplacedBehaviorRootA);
     }
 
-    uint32_t numActiveButReleasedSubgraph = activeButReleasedBehaviorRootA.Size;
+    uint32_t numActiveButReleasedSubgraph = activeButReleasedBehaviorRootA.QSize();
     apSaveGameBuffer->SaveData(&numActiveButReleasedSubgraph, 1, 0);
     BSTObjectArena_ForEach_lambda_338fdea3(activeButReleasedBehaviorRootA, SaveSubgraphsFunctor(apSaveGameBuffer, pvisualsRace));
 
-    uint32_t numLoadedToBeReplacedSubgraph = loadedButToBeReplacedBehaviorRootA.Size;
+    uint32_t numLoadedToBeReplacedSubgraph = loadedButToBeReplacedBehaviorRootA.QSize();
     apSaveGameBuffer->SaveData(&numLoadedToBeReplacedSubgraph, 1, 0);
     BSTObjectArena_ForEach_lambda_d31be99f(loadedButToBeReplacedBehaviorRootA, SaveSubgraphsFunctor(apSaveGameBuffer, pvisualsRace));
 }
@@ -3696,50 +3599,7 @@ struct BSTTuple
     TSecond second;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
 
-    ScrapHeap* pScrapHeap;
-};
-
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
-
-template <class T, class TAllocator, int Count>
-class BSTObjectArena : public TAllocator
-{
-public:
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-private:
-    void* Reserve();
-
-public:
-    unsigned int Add(T&& aValue)
-    {
-        T* pValue = static_cast<T*>(Reserve());
-        if (pValue)
-            new (pValue) T(static_cast<T&&>(aValue));
-        return 0;
-    }
-
-    struct Page
-    {
-        uint8_t unknown000[Count * sizeof(T)];
-    };
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-    uint32_t unknown03c;
-};
 
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> BSFixedStringArena;
 

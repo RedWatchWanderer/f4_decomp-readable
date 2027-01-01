@@ -85,6 +85,7 @@
 #include "enums/WEAPON_TYPE.h"
 #include "types/ActionInput.h"
 #include "types/MovementMessageFreezeDirection.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -1362,68 +1363,7 @@ private:
     const char* pData;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    class ScrapHeap* heap;
-};
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
-
-template <class T, class Allocator, unsigned int BlockSize>
-class BSTObjectArena : public Allocator {
-    struct Block {
-        T items[BlockSize];
-        Block* next;
-    };
-
-public:
-    struct Iterator {
-        T* item;
-        Block* block;
-        Iterator(T* position, Block* page) : item(position), block(page) {}
-        Iterator(const Iterator& other) : item(other.item), block(other.block) {}
-
-        const T& operator*() const { return *item; }
-        bool operator!=(const Iterator& other) const { return item != other.item; }
-        Iterator& operator++()
-        {
-            ++item;
-            if (item >= block->items + BlockSize) {
-                block = block->next;
-                if (block)
-                    item = block->items;
-            }
-            return *this;
-        }
-    };
-
-    BSTObjectArena()
-        : pHead(0), ppTail(&pHead), lastBlock(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
-    {}
-    ~BSTObjectArena();
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    Iterator end() const
-    {
-        T* item = pCurrAddPos;
-        if (lastBlock && item >= lastBlock->items + BlockSize && lastBlock->next)
-            item = lastBlock->next->items;
-        return Iterator(item, 0);
-    }
-
-private:
-    Block* pHead;
-    Block** ppTail;
-    Block* lastBlock;
-    Block* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    unsigned int Size;
-};
 
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> IdleRoots;
 

@@ -794,44 +794,6 @@ public:
       delete p;
   }
 };
-template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
-  struct Page {
-    T cBuffer[N];
-    Page *pNext;
-  };
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  T *pCurrAddPos;
-  T *pCurrHeadPos;
-
-public:
-  unsigned Size;
-  BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-  ~BSTObjectArena();
-  void Push(const T &value) {
-    if (!pCurr || pCurrAddPos == pCurr->cBuffer + N) {
-      Page *page = pAvail;
-      if (page)
-        pAvail = page->pNext;
-      else
-        page = static_cast<Page *>(Allocate(sizeof(Page)));
-      if (page) {
-        page->pNext = 0;
-        *ppTail = page;
-        ppTail = &page->pNext;
-      }
-      pCurr = page;
-      pCurrAddPos = reinterpret_cast<T *>(page);
-      if (!pCurrHeadPos)
-        pCurrHeadPos = pCurrAddPos;
-    }
-    ++Size;
-    T *entry = pCurrAddPos++;
-    new (entry) T(value);
-  }
-};
 typedef BSTSmartPointer<BShkbAnimationGraph> GraphPointer;
 typedef BSTObjectArena<GraphPointer, BSTObjectArenaScrapAlloc, 32> GraphArena;
 class BSAnimationGraphManager {
@@ -883,9 +845,9 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraphManager(
     } else
       DoFailedToLoadGraph();
     if (spnewGraph.ptr)
-      spgraphA.Push(spnewGraph);
+      spgraphA.Add(spnewGraph);
   }
-  if (initialized && spgraphA.Size > 0) {
+  if (initialized && spgraphA.QSize() > 0) {
     ManagerPointer spnewAnimGraphManager(new BSAnimationGraphManager(spgraphA, GetGraphVariableCacheSize()));
     InitializeGraphManager(spnewAnimGraphManager);
     {

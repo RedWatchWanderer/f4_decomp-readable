@@ -31,6 +31,7 @@
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140198e80  shared/misc/BGSInteractionUtils.cpp:399
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -562,23 +563,6 @@ public:
 
 
 
-// Objects kept in pages of PageSize.  src: PC_PDB_2019 BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>
-template <class T, class Allocator, uint32_t PageSize>
-class BSTObjectArena : public Allocator {
-public:
-    struct Page;
-
-    BSTObjectArena() : pHead(nullptr), ppTail(&pHead), pCurr(nullptr), pAvail(nullptr), pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0) {}
-    ~BSTObjectArena();
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
 
 // The animation subgraph data of every race.  src: f4decomp_symbols.json (BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData)
 class BGSAnimationSubGraphDataSingleton {

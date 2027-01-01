@@ -211555,7 +211555,7 @@
 "symbols":{
 "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ":"0x141b13830",
 "??0BSTObjectArenaScrapAllocBase@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@QEAA@XZ":"0x141b13830",
-"??1?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTObjectArenaScrapAlloc@@$0CA@@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@QEAA@XZ":"0x14001fe60",
+"??1?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAA@XZ":"0x14001fe60",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "?AITimer_fTimer@ns_RangeLeaderInfo_AddFollower@@3MA":"0x145ac7a08",
 "?Actor_GetActorHandle@RangeActor@ns_CalculateRangingSpeed@@QEBA?AUActorHandle@2@XZ":"0x140d89690",

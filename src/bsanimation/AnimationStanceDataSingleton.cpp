@@ -39,6 +39,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1416ab540  bsanimation/AnimationStanceDataSingleton.cpp:191
 namespace ns_AnimationStanceDataSingleton_InitSDM {
@@ -731,57 +732,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class P> class BSTSmartPointer {
 public:
     T* pPtr;
-};
-
-template<class T, class A, unsigned N> class BSTObjectArena : public A {
-public:
-    struct Page {
-        T Items[N]; // element storage for one arena page
-        Page* pNext;
-    };
-
-    struct Iterator {
-        Iterator(char* pos, Page* page) : pPos(pos), pPage(page) {}
-        const T& operator*() const { return *reinterpret_cast<const T*>(pPos); }
-        bool operator!=(const Iterator& other) const { return pPos != other.pPos; }
-        Iterator& operator++()
-        {
-            pPos += sizeof(T);
-            if (pPos >= reinterpret_cast<char*>(pPage->Items + N)) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pPos = reinterpret_cast<char*>(pPage->Items);
-            }
-            return *this;
-        }
-
-        char* pPos;
-        Page* pPage;
-    };
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    Iterator end() const
-    {
-        char* pos = pCurrAddPos;
-        if (pCurr && pos >= reinterpret_cast<char*>(pCurr->Items + N) && pCurr->pNext)
-            pos = reinterpret_cast<char*>(pCurr->pNext->Items);
-        return Iterator(pos, 0);
-    }
-
-    BSTObjectArena() throw() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0),
-        pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena() throw();
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
 };
 
 typedef BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32> StanceArena;

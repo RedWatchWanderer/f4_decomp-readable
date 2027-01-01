@@ -36,6 +36,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "enums/BSStorageDefs.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1412c8bb0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:246
 namespace ns_GameScript_Internal_LatentAnimationCallback_Send {
@@ -4186,61 +4187,6 @@ public:
 extern BSFixedString FixedStrings_strGraphDeleting;
 
 
-template <class T, class Alloc, int N>
-class BSTObjectArena : public Alloc {
-public:
-    struct Page {
-        char cBuffer[N * sizeof(T)];
-        Page* pNext;
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    void* Reserve()
-    {
-        if (!pCurr || pCurrAddPos == pCurr->cBuffer + sizeof(pCurr->cBuffer)) {
-            Page* pPage = pAvail;
-            if (pPage)
-                pAvail = pPage->pNext;
-            else
-                pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
-            if (pPage) {
-                pPage->pNext = 0;
-                *ppTail = pPage;
-                ppTail = &pPage->pNext;
-            }
-            pCurr = pPage;
-            pCurrAddPos = pPage->cBuffer;
-            pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pPage->cBuffer;
-        }
-        ++Size;
-        char* pRet = pCurrAddPos;
-        pCurrAddPos += sizeof(T);
-        return pRet;
-    }
-
-    void Add(const T& arValue)
-    {
-        void* pMem = Reserve();
-        if (pMem)
-            new (pMem) T(arValue);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    union {
-        __m128i unk20;   // Q14: pAvail and pCurrAddPos, zeroed in one SSE store
-        struct {
-            Page* pAvail;
-            char* pCurrAddPos;
-        };
-    };
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
-
 namespace GameScript {
 
 class AnimCallbackMgr {
@@ -4337,20 +4283,6 @@ public:
     T* pPtr;
 };
 
-
-template <class T, class Allocator, int N>
-class BSTObjectArena : public Allocator {
-public:
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    uint64_t pHead;
-    uint64_t* ppTail;
-    uint64_t pCurr;
-    __m128i unk20;   // Q14: a 16-byte field the game zeroes in one SSE store; its real type is not known
-    uint64_t pCurrHeadPos;
-    uint32_t Size;
-};
 
 namespace GameScript {
 namespace Internal {

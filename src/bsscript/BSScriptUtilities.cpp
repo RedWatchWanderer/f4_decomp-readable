@@ -66,6 +66,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -118,16 +119,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-
-template <class T, class Allocator, unsigned int PageCount>
-class BSTObjectArena
-{
-public:
-    T* Allocate() { return new (Reserve()) T; }
-
-private:
-    void* Reserve();
-};
 
 namespace BSScript
 {

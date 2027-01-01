@@ -3005,27 +3005,7 @@ public:
     T* m_pObject;
 };
 
-template <unsigned int ALIGN>
-struct BSTObjectArenaScrapAlignAlloc
-{
-};
 
-// src: PC_PDB_2019 (BSTObjectArena<T, Allocator, PAGE>; only what this function uses)
-template <class T, class Allocator, unsigned int PAGE>
-class BSTObjectArena
-{
-public:
-    template <class Arg>
-    void Add(Arg arg)
-    {
-        void* pSlot = Reserve();
-        if (pSlot)
-            new (pSlot) T(arg);
-    }
-
-private:
-    void* Reserve();
-};
 
 namespace BSVisit
 {

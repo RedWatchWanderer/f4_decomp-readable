@@ -27,6 +27,7 @@
 #include "types/hkLoader.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141710dc0  bsanimation/BSSubBehaviorGraphSingleton.cpp:398
 namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph {
@@ -1334,13 +1335,6 @@ public:
 };
 
 
-
-template <class T, class ALLOC, unsigned int PAGE_SIZE>
-class BSTObjectArena
-{
-public:
-    ~BSTObjectArena();
-};
 
 namespace BSTLocklessQueue
 {

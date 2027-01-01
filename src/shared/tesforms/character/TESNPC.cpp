@@ -10911,68 +10911,12 @@ public:
 };
 
 
-template <class T, class A, int N>
-class BSTObjectArena : public A
-{
-public:
-    struct Page
-    {
-        char cBuffer[sizeof(T) * N];
-        Page* pNext;
-    };
-
-    class iterator
-    {
-    public:
-        iterator(char* apPos, Page* apPage) : pPos(apPos), pPage(apPage) {}
-
-        bool operator!=(const iterator& arOther) const { return pPos != arOther.pPos; }
-        T& operator*() const { return *reinterpret_cast<T*>(pPos); }
-        iterator& operator++()
-        {
-            pPos += sizeof(T);
-            if (pPos >= pPage->cBuffer + sizeof(T) * N) {
-                pPage = pPage->pNext;
-                if (pPage) {
-                    pPos = pPage->cBuffer;
-                }
-            }
-            return *this;
-        }
-
-        char* pPos;
-        Page* pPage;
-    };
-
-    iterator end() const
-    {
-        char* pPos = pCurrAddPos;
-        if (pCurr && pPos >= pCurr->cBuffer + sizeof(T) * N && pCurr->pNext) {
-            pPos = pCurr->pNext->cBuffer;
-        }
-        return iterator(pPos, 0);
-    }
-
-    iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    Page* pHead;          // 0x08
-    Page** ppTail;        // 0x10
-    Page* pCurr;          // 0x18
-    Page* pAvail;         // 0x20
-    char* pCurrAddPos;    // 0x28
-    char* pCurrHeadPos;   // 0x30
-    unsigned int Size;    // 0x38
-};
-
 typedef BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6> ObjectArena;
 
 __forceinline unsigned int FindIndex(const ObjectArena& arArena, const NiAVObject* apObject)
 {
     unsigned int uiIndex = 0;
-    for (ObjectArena::iterator it = arArena.begin(), itEnd = arArena.end(); it != itEnd; ++uiIndex, ++it) {
+    for (ObjectArena::Iterator it = arArena.begin(), itEnd = arArena.end(); it != itEnd; ++uiIndex, ++it) {
         if (*it == apObject) {
             return uiIndex;
         }

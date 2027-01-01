@@ -36,6 +36,7 @@
 #include "types/TESConditionItem.h"
 #include "types/DestructibleObjectData.h"
 #include "types/BGSPropertySheet.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1406189c0  shared/tesforms/character/TESTopic.cpp:467
 namespace ns_TESTopic_ctor {
@@ -1186,65 +1187,6 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
 // @f4 0x14061ba30  shared/tesforms/character/TESTopic.cpp:1585
 namespace ns_TESTopic_GetAllMatchingInfosHelper {
 class TESTopicInfo;
-template <class T, class Allocator, unsigned N> class BSTObjectArena {
-public:
-  struct Chunk {
-    T entries[N];
-    Chunk *next;
-  };
-  struct Iterator {
-    T *entry;
-    Chunk *block;
-    Iterator(T *p, Chunk *c) : entry(p), block(c) {}
-    T &operator*() const { return *entry; }
-    bool operator!=(const Iterator &other) const { return entry != other.entry; }
-    Iterator &operator++() {
-      if (++entry >= block->entries + N) {
-        block = block->next;
-        if (block)
-          entry = block->entries;
-      }
-      return *this;
-    }
-  };
-  Allocator allocator;
-  Chunk *pHead, **ppTail, *tail, *pAvail;
-  T *pCurrAddPos, *pCurrHeadPos;
-  unsigned Size;
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-  ~BSTObjectArena();
-  __forceinline void Push(T value) {
-    if (!tail || pCurrAddPos == tail->entries + N) {
-      Chunk *page = pAvail;
-      if (page)
-        pAvail = page->next;
-      else
-        page = static_cast<Chunk *>(allocator.Allocate(sizeof(Chunk)));
-      if (page) {
-        page->next = 0;
-        *ppTail = page;
-        ppTail = &page->next;
-        tail = page;
-      } else
-        tail = 0;
-      pCurrAddPos = reinterpret_cast<T *>(tail);
-      if (!pCurrHeadPos)
-        pCurrHeadPos = pCurrAddPos;
-    }
-    T *slot = pCurrAddPos++;
-    ++Size;
-    if (slot)
-      new (slot) T(value);
-  }
-  Iterator end() const {
-    T *limit = pCurrAddPos;
-    if (tail && limit >= tail->entries + N && tail->next)
-      limit = tail->next->entries;
-    return Iterator(limit, 0);
-  }
-  Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
-};
 
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1366,7 +1308,7 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
             if (info->Flag(5))
               done = true;
           if ((m_Data.cFlags & 1) && info->Flag(15))
-            sayallA.Push(info);
+            sayallA.Add(info);
           else {
             if (!apAddToArray->size || info->Flag(1) || info->Flag(5))
               apAddToArray->Add(info);

@@ -1866,14 +1866,6 @@ struct BSTScrapSet
     struct Entry {};
 };
 
-template <class T, class A, int N>
-class BSTObjectArena
-{
-public:
-    ~BSTObjectArena() throw();
-    char pad[0x40];
-};
-
 template <class K, class V, class E, class A, int N, int M>
 class BSTBTreePolicy
 {

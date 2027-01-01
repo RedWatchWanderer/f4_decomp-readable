@@ -688,7 +688,7 @@
 },
 {
 "address":"0x14251bea0",
-"symbol":"?Setup@BSPathingLOSGridMap@ns_BSPathingLOSGridMap_Setup@@IEAA_NAEBV?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@ns_BSPathingLOSGridMap_Setup@@UBSTSmartPointerIntrusiveRefCount@@@ns_BSPathingLOSGridMap_Setup@@UBSTObjectArenaScrapAlloc@@$0CA@@2@@Z",
+"symbol":"?Setup@BSPathingLOSGridMap@ns_BSPathingLOSGridMap_Setup@@IEAA_NAEBV?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@ns_BSPathingLOSGridMap_Setup@@UBSTSmartPointerIntrusiveRefCount@@@ns_BSPathingLOSGridMap_Setup@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z",
 "size":679
 },
 {
@@ -17204,7 +17204,7 @@
 },
 {
 "address":"0x142544920",
-"symbol":"?GetSphereObstacles@MovementAgentActorAvoider@ns_MovementAgentActorAvoider_GetSphereObstacles@@UEBA_NAEAV?$BSTObjectArena@VObstacleMovingSphere@VelocityObstacle@ns_MovementAgentActorAvoider_GetSphereObstacles@@UBSTObjectArenaScrapAlloc@@$0CA@@2@@Z",
+"symbol":"?GetSphereObstacles@MovementAgentActorAvoider@ns_MovementAgentActorAvoider_GetSphereObstacles@@UEBA_NAEAV?$BSTObjectArena@VObstacleMovingSphere@VelocityObstacle@ns_MovementAgentActorAvoider_GetSphereObstacles@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z",
 "size":615
 },
 {
@@ -17248,7 +17248,7 @@
 "?QActorAvoidanceParameters@BSPathingRequest@ns_MovementAgentActorAvoider_AddRestrictionsForRepath@@QEAAAEAVMovementActorAvoidanceParameters@2@XZ":"0x1424c28a0",
 "?QActorAvoidanceParameters@BSPathingRequest@ns_MovementAgentActorAvoider_GetSphereObstacles@@QEAAAEAVMovementActorAvoidanceParameters@2@XZ":"0x1424c28a0",
 "?Reserve@?$BSTObjectArena@VObstacleMovingSphere@VelocityObstacle@ns_MovementAgentActorAvoider_GetSphereObstacles@@UBSTObjectArenaScrapAlloc@3@$0CA@@ns_MovementAgentActorAvoider_GetSphereObstacles@@AEAAPEAXXZ":"0x142546b90",
-"?Reserve@?$BSTObjectArena@VObstacleMovingSphere@VelocityObstacle@ns_MovementAgentActorAvoider_GetSphereObstacles@@UBSTObjectArenaScrapAlloc@@$0CA@@ns_MovementAgentActorAvoider_GetSphereObstacles@@AEAAPEAXXZ":"0x142546b90",
+"?Reserve@?$BSTObjectArena@VObstacleMovingSphere@VelocityObstacle@ns_MovementAgentActorAvoider_GetSphereObstacles@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAAPEAXXZ":"0x142546b90",
 "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z":"0x141b10f40",
 "?SetSize@?$BSTArray@UAvoidActorInfo@ns_BSTArray_CopyTo_AvoidActorInfo@@VBSScrapArrayAllocator@@@ns_BSTArray_CopyTo_AvoidActorInfo@@QEAA_NI@Z":"0x142546c60",
 "?ShouldAvoidActor@MovementActorAvoidanceParameters@ns_MovementAgentActorAvoider_AddRestrictionsForRepath@@QEBA_NIAEBVMovementAvoidancePriority@2@I0@Z":"0x1425626d0",
@@ -117435,7 +117435,7 @@
 "??0ID@BSResource@ns_BSResource_Archive2_Manager_RegisterBSA@@QEAA@PEIBD0@Z":"0x141b6f110",
 "??0ID@BSResource@ns_BSResource_Archive2_Register@@QEAA@PEBD@Z":"0x141b6f0e0",
 "??1?$BSTObjectArena@VEntry@Index@Archive2@BSResource@ns_BSResource_SDirectory2_ReplicateDirTo@@UBSTObjectArenaScrapAlloc@5@$0CA@@ns_BSResource_SDirectory2_ReplicateDirTo@@QEAA@XZ":"0x141b752c0",
-"??1?$BSTObjectArena@VEntry@Index@Archive2@BSResource@ns_BSResource_SDirectory2_ReplicateDirTo@@UBSTObjectArenaScrapAlloc@@$0CA@@ns_BSResource_SDirectory2_ReplicateDirTo@@QEAA@XZ":"0x141b752c0",
+"??1?$BSTObjectArena@VEntry@Index@Archive2@BSResource@ns_BSResource_SDirectory2_ReplicateDirTo@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAA@XZ":"0x141b752c0",
 "??1ArchiveRegisteredEvent@BSResource@ns_BSResource_Archive2_Register@@QEAA@XZ":"0x141b7cee0",
 "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ":"0x141b0ed40",
 "??1BSFixedString@@QEAA@XZ":"0x141b41e60",
@@ -131706,7 +131706,7 @@
 "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ":"0x141b13830",
 "??0BSTObjectArenaScrapAllocBase@ns_BSScript_FormatError_Stack@@QEAA@XZ":"0x141b13830",
 "??1?$BSTObjectArena@VBSFixedString@ns_BSScript_FormatError_Stack@@UBSTObjectArenaScrapAlloc@2@$0CA@@ns_BSScript_FormatError_Stack@@QEAA@XZ":"0x1400390c0",
-"??1?$BSTObjectArena@VBSFixedString@ns_BSScript_FormatError_Stack@@UBSTObjectArenaScrapAlloc@@$0CA@@ns_BSScript_FormatError_Stack@@QEAA@XZ":"0x1400390c0",
+"??1?$BSTObjectArena@VBSFixedString@ns_BSScript_FormatError_Stack@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAA@XZ":"0x1400390c0",
 "??1BSFixedString@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_BSScript_FormatError_Stack@@QEAA@XZ":"0x141b41e60",
 "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z":"0x141b41ed0",
@@ -195355,7 +195355,7 @@
 "?GetRawType@TypeInfo@BSScript@ns_BSScript_TypeAsString@@QEBA?AW4RawType@123@XZ":"0x1404de1a0",
 "?GetSaveTypeInfo@ReadableTypeTable@Internal@BSScript@ns_BSScript_Internal_ReadableTypeTable_ReadObjTable@@AEAAAEAV?$BSTScrapHashMap@VBSFixedString@ns_BSScript_Internal_ReadableTypeTable_ReadObjTable@@V?$BSTSmartPointer@VSaveTypeInfo@ReadableTypeTable@Internal@BSScript@ns_BSScript_Internal_ReadableTypeTable_ReadObjTable@@UBSTSmartPointerIntrusiveRefCount@5@@2@@4@XZ":"0x14270f340",
 "?GetScrapPageArena@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@AEAAAEAV?$BSTObjectArena@VStringTableScrapPage@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@UBSTObjectArenaScrapAlloc@5@$00@4@XZ":"0x14270e570",
-"?GetScrapPageArena@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@AEAAAEAV?$BSTObjectArena@VStringTableScrapPage@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@UBSTObjectArenaScrapAlloc@@$00@4@XZ":"0x14270e570",
+"?GetScrapPageArena@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@AEAAAEAV?$BSTObjectArena@VStringTableScrapPage@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@UBSTObjectArenaScrapAlloc@@$00@@XZ":"0x14270e570",
 "?GetString@StringEntry@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_ReadString@@QEBAAEBVBSFixedString@5@XZ":"0x14270e340",
 "?GetStructTypeInfo@TypeInfo@BSScript@ns_BSScript_TypeAsString@@QEBAPEAVStructTypeInfo@23@XZ":"0x1426fcca0",
 "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ":"0x141b0e470",
@@ -195540,7 +195540,7 @@
 "?Reallocate@BSScrapArrayAllocator@ns_BSTArray_SetSize_Internal@@QEAA_NIIIII@Z":"0x141b11360",
 "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@V?$BSTSmartPointer@VObjectTypeInfo@BSScript@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@UBSTSmartPointerIntrusiveRefCount@3@@2@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@@2@V?$BSTScatterTableScrapAllocator@U?$BSTScatterTableEntry@VBSFixedString@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@V?$BSTSmartPointer@VObjectTypeInfo@BSScript@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@UBSTSmartPointerIntrusiveRefCount@3@@2@UBSTScatterTableDefaultKVStorage@2@@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@@2@$07@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@@ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo@@AEAAXXZ":"0x142717260",
 "?Reserve@?$BSTObjectArena@VStringTableScrapPage@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@UBSTObjectArenaScrapAlloc@5@$00@ns_BSScript_Internal_ReadableStringTable_Init@@AEAAPEAXXZ":"0x142717540",
-"?Reserve@?$BSTObjectArena@VStringTableScrapPage@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@UBSTObjectArenaScrapAlloc@@$00@ns_BSScript_Internal_ReadableStringTable_Init@@AEAAPEAXXZ":"0x142717540",
+"?Reserve@?$BSTObjectArena@VStringTableScrapPage@ReadableStringTable@Internal@BSScript@ns_BSScript_Internal_ReadableStringTable_Init@@UBSTObjectArenaScrapAlloc@@$00@@AEAAPEAXXZ":"0x142717540",
 "?ScrapHeap_Allocate@ns_BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo@@YAPEAXPEAXII@Z":"0x141b13f70",
 "?ScrapHeap_Allocate@ns_BSScript_Internal_WritableTypeTable_GetObjMap@@YAPEAXPEAXII@Z":"0x141b13f70",
 "?ScrapHeap_Allocate@ns_BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator@@YAPEAUBSTScatterTableEntry@1@PEAX_KH@Z":"0x141b13f70",

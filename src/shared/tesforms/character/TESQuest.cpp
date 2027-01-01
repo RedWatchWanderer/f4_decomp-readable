@@ -1893,65 +1893,6 @@ public:
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 
-// Objects stored in pages of PAGE_SIZE, each page ending with the link to the next.
-// src: PC_PDB_2019 (BSTObjectArena<T, Allocator, PAGE_SIZE>)
-template <class T, class Allocator, int PAGE_SIZE>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        Page() : pNext(0) {}
-
-        char* Begin() { return cBuffer; }
-        char* End() { return cBuffer + sizeof(T) * PAGE_SIZE; }
-
-        char cBuffer[sizeof(T) * PAGE_SIZE];
-        Page* pNext;
-    };
-
-    // Takes a free page, or allocates one, and links it at the tail.
-    __forceinline Page* NewPage()
-    {
-        void* pMemory = pAvail;
-        if (pMemory)
-            pAvail = pAvail->pNext;
-        else
-            pMemory = this->Allocate(sizeof(Page));
-        Page* pPage = new (pMemory) Page;
-        if (pPage)
-        {
-            *ppTail = pPage;
-            ppTail = &pPage->pNext;
-        }
-        return pPage;
-    }
-
-    __forceinline void push_back(const T& arItem)
-    {
-        if (!pCurr || pCurrAddPos == pCurr->End())
-        {
-            Page* pPage = NewPage();
-            pCurr = pPage;
-            pCurrAddPos = reinterpret_cast<char*>(pPage);
-            if (!pCurrHeadPos)
-                pCurrHeadPos = reinterpret_cast<char*>(pPage);
-        }
-        char* pPos = pCurrAddPos;
-        ++Size;
-        pCurrAddPos = pPos + sizeof(T);
-        if (pPos)
-            new (pPos) T(arItem);
-    }
-
-    Page* pHead;          // 0x08
-    Page** ppTail;        // 0x10
-    Page* pCurr;          // 0x18
-    Page* pAvail;         // 0x20
-    char* pCurrAddPos;    // 0x28
-    char* pCurrHeadPos;   // 0x30
-    unsigned int Size;    // 0x38
-};
 
 // src: PC_PDB_2019 (BSTSmallIndexScatterTable<...TESQuest::ListObjectivesAccess...>, 32 bytes: a slot per index hash,
 // each holding the objective's position in its high half and the next slot of the chain in its low half, 0xffff
@@ -2023,7 +1964,7 @@ void TESQuest::GetObjectiveORBlock(BSTObjectArena<BGSQuestObjective*, BSTObjectA
         do
         {
             BGSQuestObjective** ppObjectives = m_listObjectives.pBuffer;
-            arArray.push_back(ppObjectives[uiStart]);
+            arArray.Add(ppObjectives[uiStart]);
             ++uiStart;
         } while (uiStart < uiend);
     }

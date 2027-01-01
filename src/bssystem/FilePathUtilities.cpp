@@ -321,65 +321,6 @@ struct BSTTuple
     B Second;
 };
 
-template<class T, class Allocator, unsigned N>
-class BSTObjectArena : public Allocator
-{
-    struct Page
-    {
-        T cBuffer[N]; // Fixed-capacity storage for the arena elements.
-        Page* pNext;
-    };
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-
-    // Helper name inferred from its page allocation and linking behavior.
-    Page* AllocatePage()
-    {
-        Page* page = pAvail;
-        if (page)
-            pAvail = page->pNext;
-        else
-            page = static_cast<Page*>(this->Allocate(sizeof(Page)));
-
-        if (page) {
-            page->pNext = 0;
-            *ppTail = page;
-            ppTail = &page->pNext;
-            return page;
-        }
-        return 0;
-    }
-
-    void* Reserve()
-    {
-        if (!pCurr || pCurrAddPos == reinterpret_cast<char*>(pCurr->cBuffer + N)) {
-            Page* page = AllocatePage();
-            pCurr = page;
-            pCurrAddPos = reinterpret_cast<char*>(page);
-            if (!pCurrHeadPos)
-                pCurrHeadPos = pCurrAddPos;
-        }
-        char* slot = pCurrAddPos;
-        pCurrAddPos += sizeof(T);
-        ++Size;
-        return slot;
-    }
-
-public:
-    template<class A, class B>
-    unsigned int Add(A a, B b)
-    {
-        new (Reserve()) T(a, b);
-        return Size - 1;
-    }
-};
-
 namespace {
 typedef BSTObjectArena<BSTTuple<const char*, size_t>, BSTObjectArenaScrapAlloc, 32> PathArena;
 

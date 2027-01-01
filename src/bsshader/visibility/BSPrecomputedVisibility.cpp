@@ -44,6 +44,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
 #include "BSTSet.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Umbra { class Tome; }
@@ -1086,21 +1087,7 @@ struct ObjectRecord {
 
 }  // namespace BSPreCulledObjects
 
-// src: PC_PDB_2019
-struct BSTObjectArenaScrapAlloc;
 
-// src: PC_PDB_2019
-template <class T, class Allocator, unsigned int PageSize>
-class BSTObjectArena {
-    void* Reserve();
-
-public:
-    void Add(const T& item)
-    {
-        if (void* storage = Reserve())
-            ::new (storage) T(item);
-    }
-};
 
 uint32_t BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add(BSTArray<Umbra::Vector3, BSScrapArrayAllocator>* array,
                         const Umbra::Vector3& item);
@@ -1298,19 +1285,6 @@ namespace BSPreCulledObjects
     };
 }
 
-struct BSTObjectArenaScrapAlloc;
-
-template <class T, class Alloc, unsigned int PageSize>
-class BSTObjectArena
-{
-    void* Reserve();
-
-public:
-    void Add(T item)
-    {
-        new (Reserve()) T(item);
-    }
-};
 
 struct BSFadeNode_FlattenedGeometryData
 {

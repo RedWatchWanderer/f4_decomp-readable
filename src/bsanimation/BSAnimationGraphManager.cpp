@@ -645,17 +645,6 @@ namespace ns_BSAnimationGraphManager_QueryAnimations {
 namespace AnimationGraphData {
 struct WeightedClipData;
 }
-template <class T, class Alloc, int N>
-class BSTObjectArena : public Alloc {
-public:
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
 
 class BSAnimationGraphManager;
 class BShkbAnimationGraph {

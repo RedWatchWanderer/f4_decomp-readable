@@ -40,6 +40,7 @@
 #include "types/RADIO_DATA.h"
 #include "types/TeleportPath.h"
 #include "shared/BSPathingLockData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140cc0bc0  game/misc/RadioManager.cpp:1895
 namespace ns_RadioManager_Reset {
@@ -2530,29 +2531,6 @@ namespace ns_UpdateInteriorReception {
 
 
 
-template <class T, class Alloc, int N>
-class BSTObjectArena : public BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArena()
-        : pHead(0)
-        , ppTail(&pHead)
-        , pCurr(0)
-        , pAvail(0)
-        , pCurrAddPos(0)
-        , pCurrHeadPos(0)
-        , Size(0)
-    {}
-    ~BSTObjectArena();
-
-    void* pHead;
-    void** ppTail;
-    void* pCurr;
-    long long pAvail;
-    long long pCurrAddPos;
-    void* pCurrHeadPos;
-    unsigned int Size;
-};
-
 class TESObjectCELL {
 public:
     char unk00[0x40];
@@ -2877,59 +2855,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-
-template <class T, class Alloc, int N>
-class BSTObjectArena : public Alloc {
-public:
-    struct Page {
-        char data[N * sizeof(T)];
-        Page* pNext;
-    };
-
-    class const_iterator {
-    public:
-        const_iterator(const T* apElement, const Page* apPage) : pElement(apElement), pPage(apPage) {}
-        bool operator!=(const const_iterator& arOther) const { return pElement != arOther.pElement; }
-        const T& operator*() const { return *pElement; }
-        const_iterator& operator++()
-        {
-            ++pElement;
-            if (reinterpret_cast<const char*>(pElement) >= pPage->data + sizeof(pPage->data)) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pElement = reinterpret_cast<const T*>(pPage->data);
-            }
-            return *this;
-        }
-
-        const T* pElement;
-        const Page* pPage;
-    };
-
-    const T* EndPos() const
-    {
-        const char* pPos = pCurrAddPos;
-        if (pCurr && pPos >= pCurr->data + sizeof(pCurr->data)) {
-            Page* pNext = pCurr->pNext;
-            if (pNext)
-                pPos = pNext->data;
-        }
-        return reinterpret_cast<const T*>(pPos);
-    }
-    const_iterator end() const { return const_iterator(EndPos(), 0); }
-    const_iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? reinterpret_cast<const T*>(pCurrHeadPos) : 0, pHead);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int uiSize;
-};
 
 typedef BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> ReceiverArena;
 

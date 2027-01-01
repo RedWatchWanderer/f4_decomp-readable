@@ -37,6 +37,7 @@
 #include "enums/MODEL_STATE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140d24b50  game/misc/DeferredDeleter.cpp:614
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
@@ -413,16 +414,6 @@ public:
 
 extern void BSTObjectArena_dtor_BSAnimationGraphManager(void* apArena);
 
-template <class T, int PageSize>
-class BSTObjectArena {
-public:
-    uint64_t pHead;
-
-    ~BSTObjectArena() {
-        BSTObjectArena_dtor_BSAnimationGraphManager(this);
-    }
-};
-
 template <class T, int Size>
 class QueueWithOverflow {
 public:
@@ -430,7 +421,7 @@ public:
 
     T ItemQueue_ObjectA[Size];
     uint64_t m_aQueueMeta[385];
-    BSTObjectArena<T, 256> m_Overflow;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> m_Overflow;
 };
 
 extern const void* const CleanupQueue_vftable_AnimationQueuePolicy[];
@@ -542,32 +533,6 @@ namespace BSTLocklessQueue
     };
 }
 
-
-template <class T, class ALLOCATOR, int PAGE_SIZE>
-class BSTObjectArena
-{
-public:
-    BSTObjectArena() :
-        pHead(0),
-        pTail(this),
-        unk10(0),
-        unk18(0),
-        unk20(0),
-        unk28(0),
-        unk30(0)
-    {
-    }
-
-    ~BSTObjectArena();
-
-    void* pHead;
-    void* pTail;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
-};
 
 struct QueueCounts
 {
@@ -922,32 +887,6 @@ namespace BSTLocklessQueue
     };
 }
 
-
-template <class T, class ALLOCATOR, int PAGE_SIZE>
-class BSTObjectArena
-{
-public:
-    BSTObjectArena() :
-        pHead(0),
-        pTail(this),
-        unk10(0),
-        unk18(0),
-        unk20(0),
-        unk28(0),
-        unk30(0)
-    {
-    }
-
-    ~BSTObjectArena();
-
-    void* pHead;
-    void* pTail;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
-};
 
 struct QueueCounts
 {
