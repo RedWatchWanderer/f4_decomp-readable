@@ -485,7 +485,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
                                                  logf(arParams.fSegmentLengthMult));
     NiPoint3 directionVectorC = arParams.EndPos - arParams.StartPos;
     // Q14: the squared length as its ground part plus the height
-    float fSqrLength = directionVectorC.x * directionVectorC.x + directionVectorC.y * directionVectorC.y + directionVectorC.z * directionVectorC.z;
+    float fSqrLength = directionVectorC.SqrXYLength() + directionVectorC.z * directionVectorC.z;
     float directionVectorLengthC = directionVectorC.Length();
     if (usSegments < 8)
     {
