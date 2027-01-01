@@ -22,6 +22,8 @@
 #include "layout/hks_HksGlobal.h"
 #include "layout/hks_StringTable.h"
 
+namespace hkbInternal { struct lua_State; }
+
 // @f4 0x141a12310  Havok/script/vm/debugger/Debugger.cpp:60
 namespace ns_hkbInternal_hks_Debugger_Init {
 struct Debugger;
@@ -5188,10 +5190,10 @@ bool hkbInternal::hks::HashTable::isUsedForReffing(lua_State* s) const
 namespace ns_hkbInternal_hks_HashTable_assertCanUseForReffing {
 struct HashTable
 {
-    void hkbInternal_hks_HashTable_assertCanUseForReffing();
+    void hkbInternal_hks_HashTable_assertCanUseForReffing(hkbInternal::lua_State* s);
 };
 
-void HashTable::hkbInternal_hks_HashTable_assertCanUseForReffing()
+void HashTable::hkbInternal_hks_HashTable_assertCanUseForReffing(hkbInternal::lua_State* s)
 {
 }
 }   // namespace ns_hkbInternal_hks_HashTable_assertCanUseForReffing

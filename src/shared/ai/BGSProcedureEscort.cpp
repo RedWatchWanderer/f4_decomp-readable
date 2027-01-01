@@ -46,6 +46,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1406cd2f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -1960,7 +1962,8 @@ namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFu
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_TESObjectREFR(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
+int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_TESObjectREFR(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {

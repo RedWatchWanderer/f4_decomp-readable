@@ -43,7 +43,7 @@ extern "C" {
 
 extern "C" void ProcessLists_UpdateGlobalEffects(void* rcx, float xmm1);
 
-void JobListManager_UpdateProcessListsGlobalEffects() {
+void JobListManager_UpdateProcessListsGlobalEffects(void*) {
     void* rcx = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     float xmm1 = appTimer_fDelta;
 
@@ -58,7 +58,7 @@ extern "C" {
 
 extern "C" void ProcessLists_UpdateMagicEffects(void* rcx, float xmm1);
 
-void JobListManager_UpdateProcessListsMagicEffects() {
+void JobListManager_UpdateProcessListsMagicEffects(void*) {
     void* rcx = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     float xmm1 = appTimer_fDelta;
 
@@ -162,7 +162,7 @@ class Main;
 extern Main* appMain;
 void Main_OnIdle_UpdateAudio(void*);
 
-void JobListManager_AudioUpdate()
+void JobListManager_AudioUpdate(void*)
 {
     Main_OnIdle_UpdateAudio(appMain);
 }
@@ -171,7 +171,7 @@ void JobListManager_AudioUpdate()
 // @f4 0x140cbe2b0  game/misc/JobListManager.cpp:1360
 void ActorKnowledge_UpdateQueuedDetectionListeners();
 
-void JobListManager_QueuedDetection(void)
+void JobListManager_QueuedDetection(void*)
 {
     ActorKnowledge_UpdateQueuedDetectionListeners();
     return;
@@ -184,7 +184,7 @@ extern "C" {
     extern void TESObjectCELL_DispatchQueuedChildAttachesToJobs(void* rcx);
 }
 
-void JobListManager_FillCellAttachJobList() {
+void JobListManager_FillCellAttachJobList(void*) {
     uint32_t index = JobListManager_CellAttachJobListIndex;
     void** base_ptr = (void**)JobListManager_pJobListA;
     void* rcx = base_ptr[index];
@@ -231,7 +231,7 @@ void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 extern char* appMain;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void JobListManager_AllRenderEndJob()
+void JobListManager_AllRenderEndJob(void*)
 {
     char* value1 = appMain;
     Main_StartOfFrameUpdate(value1);
@@ -281,7 +281,7 @@ extern JobListManager_SerializePipboyChanges_Object* BSTSingletonSDMBase_pinstan
 void PipboyCompanionService_SendDataUpdate(JobListManager_SerializePipboyChanges_Object* object);
 
 // Reasoned: calls PipboyCompanionService_SendDataUpdate on the singleton when it exists.
-void JobListManager_SerializePipboyChanges()
+void JobListManager_SerializePipboyChanges(void*)
 {
     if (BSTSingletonSDMBase_pinstanceS_PipboyCompanionService)
         PipboyCompanionService_SendDataUpdate(BSTSingletonSDMBase_pinstanceS_PipboyCompanionService);

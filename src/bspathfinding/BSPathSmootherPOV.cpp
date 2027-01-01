@@ -46,6 +46,8 @@
 #include "layout/BSPathSmootherPOVNode.h"
 #include "layout/BSPrecisionTimer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1424cc740  bspathfinding/BSPathSmootherPOV.cpp:75
 namespace ns_BSPathSmootherPOVSearch_ctor {
 struct BSPathSmootherPOVSearch;
@@ -1498,11 +1500,11 @@ struct PtrArray {
     uint32_t capacity; // +0x10
     uint32_t pad14;
     uint32_t size;     // +0x18
-    int Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start) const;
+    int Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start, const ArrayEqualFunctor<BSNavmesh*,BSNavmesh*>& arFunctor) const;
 };
 
 // Returns the index of the first item equal to item at or after start, or -1.
-int PtrArray::Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start) const
+int PtrArray::Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start, const ArrayEqualFunctor<BSNavmesh*,BSNavmesh*>& arFunctor) const
 {
     int result = -1;
     for (uint32_t i = start; i < size && result == -1; ++i) {
@@ -1555,7 +1557,8 @@ struct BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator
     uint32_t iSize;
 };
 
-uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator* arArray, const BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex)
+uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator* arArray, const BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSFastNavmeshEdgeHandle,BSFastNavmeshEdgeHandle>& arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t index = aiStartIndex;

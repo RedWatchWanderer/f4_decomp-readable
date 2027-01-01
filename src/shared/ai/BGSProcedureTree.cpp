@@ -363,13 +363,13 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual Value* unknown028();
-    virtual Value* unknown030();
+    virtual Value* QType();
 };
 
 bool BGSProcedureTreeConditionalItem_ValidateExecState(Object* object, Object* arState)
 {
     Value* otherValue = arState->unknown028();
-    Value* objectValue = object->unknown030();
+    Value* objectValue = object->QType();
     return objectValue->unknown000 == otherValue->unknown000;
 }
 }   // namespace ns_BGSProcedureTreeConditionalItem_ValidateExecState

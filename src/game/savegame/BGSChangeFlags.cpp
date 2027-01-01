@@ -194,7 +194,7 @@ const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
 // kinds (0x40-0x49 and 0x50), with a narrower set for kind 0x41.
 // src: reasoned name from the accepted value sets
 
-bool BGSChangeFlags_IsForcedChange(int aiFlags, int aiFormType)
+bool BGSChangeFlags_IsForcedChange(int aiFlags, int aiFormType, unsigned int)
 {
     if (aiFormType >= 0x40)
     {

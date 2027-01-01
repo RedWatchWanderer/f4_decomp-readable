@@ -44,6 +44,7 @@
 #include "layout/BSTBTreePolicy_TESObjectREFR.h"
 #include "layout/BSTBTree_TESObjectREFR.h"
 #include "layout/BSTScrapSet_TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140060f10  shared/havok/HeightFieldCaster.cpp:539
 class HeightField {
@@ -4874,12 +4875,6 @@ namespace BSCRC32 {
 // src: PC_PDB_2019
 class TESObjectREFR;
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 // src: PC_PDB_2019
 template <class Key>

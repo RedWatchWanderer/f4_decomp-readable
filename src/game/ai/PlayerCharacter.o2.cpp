@@ -49,6 +49,10 @@
 #include "layout/hkRefPtr_hkbFootIkDriver.h"
 #include "layout/hkbCharacter.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace SpeechChallengeSucceeded { struct Event; }
+class TESCameraState;
+
 // @f4 0x140ed2b00  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerCharacterQuestEvent_Event {
 struct BSTEventSinkPlayerCharacterQuestEvent_Event;  // BSTEventSink<PlayerCharacterQuestEvent::Event>
@@ -425,7 +429,8 @@ struct BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_SpeechChallengeSucceeded(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* arArray, void* const* arValue)
+bool IsInArray_SpeechChallengeSucceeded(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTEventSink<SpeechChallengeSucceeded::Event>*,BSTEventSink<SpeechChallengeSucceeded::Event>*>& arFunctor)
 {
     int found = -1;
 
@@ -629,7 +634,8 @@ bool ContainsDwordKeyAt0Stride8(const BSTArrayHeapAllocator* arArray, const uint
 
 // @f4 0x140ed3400  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_PlayerCharacter {
-bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_PlayerCharacter(uint8_t* arArray, const uint64_t* arValue)
+bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_PlayerCharacter(uint8_t* arArray, const uint64_t* arValue,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,TESCameraState const*>& arFunctor)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -1395,10 +1401,12 @@ public:
     }
 
     void BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);   // RemoveAt
-    bool Remove(const BSTTuple_NiPointer_NiLight_bool& item);
+    bool Remove(const BSTTuple_NiPointer_NiLight_bool& item,
+    const ArrayEqualFunctor<BSTTuple<NiPointer<NiLight>,bool>,BSTTuple<NiPointer<NiLight>,bool> >& arFunctor);
 };
 
-bool KeyFlagPairArray::Remove(const BSTTuple_NiPointer_NiLight_bool& arValue)
+bool KeyFlagPairArray::Remove(const BSTTuple_NiPointer_NiLight_bool& arValue,
+    const ArrayEqualFunctor<BSTTuple<NiPointer<NiLight>,bool>,BSTTuple<NiPointer<NiLight>,bool> >& arFunctor)
 {
     uint32_t index = GetItemIndex(arValue);
     if (index != (uint32_t)-1)

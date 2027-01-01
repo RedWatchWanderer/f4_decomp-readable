@@ -2728,7 +2728,7 @@ uint16_t MeshOffsetsEntry::QValue()
 
 // @f4 0x142841280  bscore/bstscrapset.h:35
 namespace ns_BSTScrapSet_Entry_Set_BSTriShape {
-void BSTScrapSet_Entry_Set_BSTriShape(unsigned __int64* destination, const unsigned __int64* arKey)
+void BSTScrapSet_Entry_Set_BSTriShape(unsigned __int64* destination, const unsigned __int64* arKey, const BSTriShape* const&)
 {
     *destination = *arKey;
 }

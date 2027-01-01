@@ -70,6 +70,9 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
+class hkbCharacter;
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14080bea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -565,10 +568,6 @@ namespace ns_BGSSynchronizedAnimationInstance_SwitchPlayerPerspective {
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, layouts)
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
 // src: PDB 1.10.155 (member, the default and copy constructors, the dereference, the conversion and the comparison
 // with a pointer, Acquire); the smallest stand-in this function needs, with no destructor member declared
 template <class TObject>
@@ -990,10 +989,10 @@ struct BGSSynchronizedAnimationInstance
 
     CharacterData* begin() const { return CurSceneCharactersA_iSize == 0 ? 0 : CurSceneCharactersA_pBuffer; }
     CharacterData* end() const { return CurSceneCharactersA_iSize == 0 ? 0 : CurSceneCharactersA_pBuffer + CurSceneCharactersA_iSize; }
-    void BGSSynchronizedAnimationInstance_characterFailedSceneImpl();
+    void BGSSynchronizedAnimationInstance_characterFailedSceneImpl(const hkbCharacter* apCharacter);
 };
 
-void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_characterFailedSceneImpl()
+void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_characterFailedSceneImpl(const hkbCharacter* apCharacter)
 {
     BSAutoWriteLock guard(&CharacterALock);
     CharacterData* it = begin();
@@ -2948,7 +2947,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTransformDeltaEvent>*,BSTEventSink<BSTransformDeltaEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -3054,7 +3054,8 @@ int SegmentedRecordArray_IndexOfId(BSTObjectArena_CharacterData_BSTObjectArenaSc
 
 // @f4 0x1408150e0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
         const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
@@ -3754,7 +3755,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTransformDeltaEvent>*,BSTEventSink<BSTransformDeltaEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3799,7 +3801,8 @@ struct KeyCollection
     uint32_t count;
 };
 
-bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const KeyCollection* collection, const int32_t& key)
+bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const KeyCollection* collection, const int32_t& key,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     const uint32_t count = collection->count;
     int32_t foundIndex = -1;

@@ -12,7 +12,6 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
-#include "layout/NiBinaryStream.h"
 
 // @f4 0x141bd8f90  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:965
 void NiObject_LinkObject();
@@ -348,100 +347,23 @@ struct NiAGDDataStream   // the members used here
     unsigned char m_uiStride;   // 0x03
 };
 
-class DispatchInterface_2d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_54 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_7a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_99 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_c0 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_de {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_fb {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, NiStream* kStream)
 {
     uint8_t uivalue;
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    kStream->m_pkIstr->Read(&uivalue, 4);
     const uint8_t value5 = uivalue;
     self->m_uiType = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-    layout::NiBinaryStream* value7 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_54*>(value7)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
-    value7->m_uiAbsoluteCurrentPos = (value7->m_uiAbsoluteCurrentPos + callResult2);
+    kStream->m_pkIstr->Read(&uivalue, 4);
     const uint8_t value11 = uivalue;
     self->m_uiUnitSize = static_cast<uint8_t>(static_cast<uint32_t>(value11));
-    layout::NiBinaryStream* value13 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_7a*>(value13)->Invoke(reinterpret_cast<uint64_t>(self) + 0x4, 4);
-    value13->m_uiAbsoluteCurrentPos = (value13->m_uiAbsoluteCurrentPos + callResult3);
-    layout::NiBinaryStream* value17 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_99*>(value17)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
-    value17->m_uiAbsoluteCurrentPos = (value17->m_uiAbsoluteCurrentPos + callResult4);
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x4, 4);
+    kStream->m_pkIstr->Read(&uivalue, 4);
     const uint8_t value21 = uivalue;
     self->m_uiStride = static_cast<uint8_t>(static_cast<uint32_t>(value21));
-    layout::NiBinaryStream* value23 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_c0*>(value23)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
-    value23->m_uiAbsoluteCurrentPos = (value23->m_uiAbsoluteCurrentPos + callResult5);
-    layout::NiBinaryStream* value27 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_de*>(value27)->Invoke(reinterpret_cast<uint64_t>(self) + 0x8, 4);
-    value27->m_uiAbsoluteCurrentPos = (value27->m_uiAbsoluteCurrentPos + callResult6);
-    layout::NiBinaryStream* value31 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_fb*>(value31)->Invoke(reinterpret_cast<uint64_t>(self), 1);
-    value31->m_uiAbsoluteCurrentPos = (value31->m_uiAbsoluteCurrentPos + callResult7);
+    kStream->m_pkIstr->Read(&uivalue, 4);
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x8, 4);
+    const uint64_t callResult7 = kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
     return callResult7;
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataStream_LoadBinary

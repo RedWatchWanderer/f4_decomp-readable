@@ -174,7 +174,7 @@ extern const char* Macros_BSMeshCombinerComputeShader[5];
 
 // Fills the defines of a compute shader variant: GROUP_DIM_X with the group size, then one define per flag bit set
 // (bits 0 to 4), and ends the list with an empty name.
-void BSMeshCombinerComputeShader_PrepareMeshCombinerMacros(unsigned int aTechnique, ShaderMacro* apMacros)
+void BSMeshCombinerComputeShader_PrepareMeshCombinerMacros(unsigned int aTechnique, ShaderMacro* apMacros, unsigned int aMacroSize)
 {
 	unsigned int count = 1;
 	apMacros[0].Name = "GROUP_DIM_X";
@@ -230,7 +230,7 @@ struct ShaderMacro
     const char* Definition;
 };
 
-void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int aTechnique, ShaderMacro* apMacros)
+void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int aTechnique, ShaderMacro* apMacros, unsigned int aMacroSize)
 {
     unsigned int idx = 1;
     apMacros[0].Name = "GROUP_DIM_X";

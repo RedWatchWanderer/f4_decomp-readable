@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -41,17 +42,6 @@
 
 // @f4 0x140d77690  game/ai/Actor.cpp:27814
 namespace ns_Actor_SetPosition {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 class NiAVObject {
 public:

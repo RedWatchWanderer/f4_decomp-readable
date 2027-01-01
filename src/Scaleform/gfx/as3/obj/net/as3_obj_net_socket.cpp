@@ -20,6 +20,8 @@
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 #include "layout/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1421ba950  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30 {
 struct Value
@@ -653,7 +655,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLLoader(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLLoader(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader(Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1819,7 +1821,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_8(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_8(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8(Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1836,7 +1839,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_9(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_9(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9(Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9_at_8 + obj->unknown010, result, obj, result);
 }
@@ -2990,7 +2994,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_13(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_13(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13(Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13_at_8 + obj->unknown010, result, obj, result);
 }
@@ -3181,7 +3185,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_15(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_15(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15(Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15_at_8 + obj->unknown010, result, obj, result);
 }
@@ -3354,7 +3358,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_13(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_13(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13(Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13_at_8 + obj->unknown010, result, obj, result);
 }
@@ -3661,7 +3666,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_6(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_6(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6(Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6_at_8 + obj->unknown010, result, obj, result);
 }
@@ -3743,7 +3748,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_23(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_23(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23(Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23_at_8 + obj->unknown010, result, obj, result);
 }
@@ -4189,7 +4194,8 @@ struct UnboxArgV0
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27)(char* instance, unsigned long* result);
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27_at_8;
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_27(const void* formal, VM* vm, const Value* obj, Value* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_27(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     UnboxArgV0<unsigned long> args;
 
@@ -17138,7 +17144,7 @@ template struct ConstructorMov<GFx::AS3::Instances::fl::Object*>;
 
 // @f4 0x1421c6ab0  Scaleform/kernel/sf_allocator.h:338
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_ConstructArray_AS3() {
+void Scaleform_ConstructorMov_ConstructArray_AS3(void* p, unsigned __int64 count) {
 }
 
 // @f4 0x1421c6ac0  Scaleform/gfx/as3/as3_vm.h:2411

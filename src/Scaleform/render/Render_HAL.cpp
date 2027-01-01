@@ -2005,7 +2005,7 @@ void InitializeFields10And8And0(uint8_t* fields) {
 
 // @f4 0x142331ba0  Scaleform/kernel/sf_allocator.h:321
 // Does nothing (an empty override or callback).
-void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL()
+void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL(void* p)
 {
 }
 

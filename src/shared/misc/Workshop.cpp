@@ -119,6 +119,10 @@
 #include "layout/PowerUtils_GridAdjacencyMapNode.h"
 #include "layout/hknpBodyId.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace PowerUtils { struct GridConnection; }
+namespace Workshop { struct IsMovingStackedItemVisitor; }
+
 // @f4 0x14021d3b0  shared/misc/Workshop.cpp:1062
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
 // Object reached through the second argument: a two-qword engine header
@@ -3131,7 +3135,7 @@ uint32_t Find_BSTEventSink_Workshop_WorkshopModeEvent(BSTEventSinkWorkshop_Works
 }   // namespace ns_Find_BSTEventSink_Workshop_WorkshopModeEvent
 
 // @f4 0x140220ea0  bscore/bstarrayalg.h:197
-int32_t Find_BGSLocation(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BGSLocation(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<BGSLocation*,BGSLocation*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -3283,7 +3287,8 @@ int SegmentedPointerArray_IndexOf(BSTObjectArena_TESObjectREFR_ptr_BSTObjectAren
 }   // namespace ns_Find_TESObjectREFR_ArrayEqualFunctor_BSTObjectArenaScrapAlloc_Workshop
 
 // @f4 0x1402210b0  bscore/bstarrayalg.h:197
-int32_t Find_TESObjectREFR_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESObjectREFR_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -3490,7 +3495,8 @@ struct GridConnection
     uint32_t uiConnector;
 };
 
-int Find_PowerUtils_GridConnection_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator* arArray, GridConnection* arValue, uint32_t aiStartIndex)
+int Find_PowerUtils_GridConnection_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator* arArray, GridConnection* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<PowerUtils::GridConnection,PowerUtils::GridConnection>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -3619,7 +3625,8 @@ int SegmentedEdgeArray_IndexOf(BSTObjectArena* arObjectArena, const IdPair* arVa
 
 // @f4 0x140221520  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt60Stride70FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt60Stride70FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+    const Workshop::IsMovingStackedItemVisitor& arFunctor) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
@@ -21710,7 +21717,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTree_ctor_TESObjectREFR_uint(BlockTree* tree)
+BlockTree* BSTBTree_ctor_TESObjectREFR_uint(BlockTree* tree, unsigned int auiBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -21762,7 +21769,7 @@ struct ArenaTable
 ArenaAllocator* BSTObjectArenaScrapAllocBase_ctor(ArenaAllocator* allocator);
 TableStorage* BSTObjectArenaScrapAlloc_Allocate(ArenaAllocator* allocator, uint32_t size);
 
-ArenaTable* BSTBTreePolicy_ctor_TESObjectREFR_uint(ArenaTable* table)
+ArenaTable* BSTBTreePolicy_ctor_TESObjectREFR_uint(ArenaTable* table, unsigned int)
 {
     BSTObjectArenaScrapAllocBase_ctor(&table->allocator);
     table->bucketShift = 6;
@@ -22495,7 +22502,7 @@ void BSTObjectArenaScrapAllocBase_ctor(PooledBlockAllocator* allocator);
 PooledBlock* BSTObjectArenaScrapAlloc_Allocate(PooledBlockAllocator* allocator, uint32_t size);
 
 // src: reasoned name (sets up the allocator and its first empty block)
-PooledBlockAllocator* InitPooledBlockAllocator(PooledBlockAllocator* allocator)
+PooledBlockAllocator* InitPooledBlockAllocator(PooledBlockAllocator* allocator, unsigned int auiBaseSize)
 {
     BSTObjectArenaScrapAllocBase_ctor(allocator);
     allocator->growShift = 6;
@@ -22640,7 +22647,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTScrapSet_TESObjectREFR_ctor_uint(BlockTree* tree)
+BlockTree* BSTScrapSet_TESObjectREFR_ctor_uint(BlockTree* tree, unsigned int aBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;

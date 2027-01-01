@@ -23,6 +23,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSScript_Variable.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x14144f930  game/script/bindings/BGSTESWeatherBindings.cpp:28
 namespace ns_GameScript_mem_Weather_ForceActive {
 namespace BSScript { class IVirtualMachine; }
@@ -2211,7 +2213,7 @@ public:
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // True when the variable holds a script object bound to a form of type 0x39.
-bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar)
+bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
 {
     ScriptObject* object = 0;
     bool valid = akVar->IsObject();

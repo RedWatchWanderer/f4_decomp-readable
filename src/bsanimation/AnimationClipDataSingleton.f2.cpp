@@ -1,20 +1,15 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "types/ScrapHeap.h"
+#include "NiPoint3.h"
 
 // @f4 0x141611750  bsanimation/AnimationClipDataSingleton.cpp:1086
 namespace ns_AddDataToBoundAnimArray {
-// src: PC_PDB_2019 (class names)
-class NiPoint3 {
-public:
-    bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
-
-    float x, y, z;
-};
 
 class NiQuaternion {
 public:

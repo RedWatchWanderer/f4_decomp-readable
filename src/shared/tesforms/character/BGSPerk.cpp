@@ -42,6 +42,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace PerkAdded { struct Event; }
+
 // @f4 0x14056f1c0  bsmain/BSModelDB.h:365
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2975,7 +2978,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PerkAdded_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PerkAdded_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PerkAdded::Event>*,BSTEventSink<PerkAdded::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3013,7 +3017,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*,BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3051,7 +3056,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSPerkEntry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSPerkEntry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSPerkEntry*,BGSPerkEntry*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3765,7 +3771,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PerkAdded_Event_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_PerkAdded_Event_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<PerkAdded::Event>*,BSTEventSink<PerkAdded::Event>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3805,7 +3812,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*,BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3859,7 +3867,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BGSPerkEntry(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_BGSPerkEntry(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<BGSPerkEntry*,BGSPerkEntry*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {

@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorFindAttackLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -419,13 +422,6 @@ struct NiRefObject {
   void release() throw() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
-  }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 operator-(const NiPoint3 &right) const {
-    NiPoint3 p = {x - right.x, y - right.y, z - right.z};
-    return p;
   }
 };
 struct AimQuery {

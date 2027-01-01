@@ -50,6 +50,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/hknpBodyId.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140fa7660  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -304,7 +306,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -1089,7 +1091,7 @@ struct UInt32Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<uint32_t>::Find: index of the first matching item at or after startIndex, or -1)
-int UInt32Array_Find(UInt32Array* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
+int UInt32Array_Find(UInt32Array* arArray, const uint32_t& arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<hknpBodyId,hknpBodyId>& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {

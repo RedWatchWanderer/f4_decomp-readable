@@ -158,7 +158,7 @@ struct NiBinaryStream {
     virtual void unused3() {}
     virtual void unused4() {}
     virtual void unused5() {}
-    virtual uint64_t append(const void* data, uint64_t size) { return size; }
+    virtual uint64_t DoWrite(const void* data, uint64_t size) { return size; }
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -178,13 +178,13 @@ void NiTCBFloatKey_SaveToStream(NiStream& owner, Record* pkKeys, uint32_t uiNumK
         NiFloatKey_SaveBinary(&owner, record);
 
         NiBinaryStream* stream = owner.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->append(&record->word08, 4);
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->word08, 4);
 
         stream = owner.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->append(&record->word0C, 4);
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->word0C, 4);
 
         stream = owner.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->append(&record->word10, 4);
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->word10, 4);
 
         ++record;
         --remaining;

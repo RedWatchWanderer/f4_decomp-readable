@@ -21,6 +21,9 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BackgroundColorTypes.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct ApplyColorUpdateEvent;
+
 // @f4 0x1420f16d0  bsmenu/components/BSGFxShaderFXTarget.cpp:85
 namespace ns_BSGFxShaderFXTarget_dtor {
 struct ApplyColorUpdateEvent;
@@ -798,7 +801,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ApplyColorUpdateEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ApplyColorUpdateEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<ApplyColorUpdateEvent>*,BSTEventSink<ApplyColorUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -869,7 +873,8 @@ struct BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor(BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr* arArray, void* const* arValue)
+bool IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor(BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTEventSink<ApplyColorUpdateEvent>*,BSTEventSink<ApplyColorUpdateEvent>*>& arFunctor)
 {
     int found = -1;
 

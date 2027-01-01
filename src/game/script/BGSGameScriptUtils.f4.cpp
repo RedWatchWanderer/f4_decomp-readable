@@ -1050,79 +1050,6 @@ public:
 extern TES* tes;   // the TES singleton
 
 // src: PC_PDB_2019 (TESObjectREFR; only the slot this function calls is named, the others keep their index)
-class TESObjectREFR : public TESForm
-{
-public:
-    virtual void UnresolvedSlot74();
-    virtual void UnresolvedSlot75();
-    virtual void UnresolvedSlot76();
-    virtual void UnresolvedSlot77();
-    virtual void UnresolvedSlot78();
-    virtual void UnresolvedSlot79();
-    virtual void UnresolvedSlot80();
-    virtual void UnresolvedSlot81();
-    virtual void UnresolvedSlot82();
-    virtual void UnresolvedSlot83();
-    virtual void UnresolvedSlot84();
-    virtual void UnresolvedSlot85();
-    virtual void UnresolvedSlot86();
-    virtual void UnresolvedSlot87();
-    virtual void UnresolvedSlot88();
-    virtual void UnresolvedSlot89();
-    virtual void UnresolvedSlot90();
-    virtual void UnresolvedSlot91();
-    virtual void UnresolvedSlot92();
-    virtual void UnresolvedSlot93();
-    virtual void UnresolvedSlot94();
-    virtual void UnresolvedSlot95();
-    virtual void UnresolvedSlot96();
-    virtual void UnresolvedSlot97();
-    virtual void UnresolvedSlot98();
-    virtual void UnresolvedSlot99();
-    virtual void UnresolvedSlot100();
-    virtual void UnresolvedSlot101();
-    virtual void UnresolvedSlot102();
-    virtual void UnresolvedSlot103();
-    virtual void UnresolvedSlot104();
-    virtual void UnresolvedSlot105();
-    virtual void UnresolvedSlot106();
-    virtual void UnresolvedSlot107();
-    virtual void UnresolvedSlot108();
-    virtual void UnresolvedSlot109();
-    virtual void UnresolvedSlot110();
-    virtual void UnresolvedSlot111();
-    virtual void UnresolvedSlot112();
-    virtual void UnresolvedSlot113();
-    virtual void UnresolvedSlot114();
-    virtual void UnresolvedSlot115();
-    virtual void UnresolvedSlot116();
-    virtual void UnresolvedSlot117();
-    virtual void UnresolvedSlot118();
-    virtual void UnresolvedSlot119();
-    virtual void UnresolvedSlot120();
-    virtual void UnresolvedSlot121();
-    virtual void UnresolvedSlot122();
-    virtual void UnresolvedSlot123();
-    virtual void UnresolvedSlot124();
-    virtual void UnresolvedSlot125();
-    virtual void UnresolvedSlot126();
-    virtual void UnresolvedSlot127();
-    virtual void UnresolvedSlot128();
-    virtual void UnresolvedSlot129();
-    virtual void UnresolvedSlot130();
-    virtual void UnresolvedSlot131();
-    virtual void UnresolvedSlot132();
-    virtual void UnresolvedSlot133();
-    virtual void UnresolvedSlot134();
-    virtual void UnresolvedSlot135();
-    virtual void UnresolvedSlot136();
-    virtual void UnresolvedSlot137();
-    virtual void UnresolvedSlot138();
-    virtual void UnresolvedSlot139();
-    virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)
-
-    static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObject);   // src: PC_PDB_2019 0x140408580
-};
 
 namespace GameScript
 {
@@ -2127,7 +2054,7 @@ struct IVirtualMachine {
     virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
     virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
     virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
     virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
@@ -2141,7 +2068,7 @@ struct IVirtualMachine {
     virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
     virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -2205,7 +2132,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x0, &tp.pPtr)) {
+            if (arVM->GetScriptObjectType(0x0, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2216,11 +2143,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x0, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -2266,7 +2193,7 @@ struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -2280,7 +2207,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -2344,7 +2271,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x4, &tp.pPtr)) {
+            if (arVM->GetScriptObjectType(0x4, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2355,11 +2282,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x4, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x4, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

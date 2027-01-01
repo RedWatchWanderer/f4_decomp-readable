@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "NiPoint2.h"
@@ -20,6 +22,7 @@
 #include "shared/DFALL.h"
 #include "BSHandleRefObject.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "NiPoint3.h"
 
 // @f4 0x1404902c0  shared/tesforms/world/TESWorldSpace.cpp:194
 namespace ns_TESWorldSpace_ctor {
@@ -1059,12 +1062,6 @@ void TESWorldSpace::LoadAllSkyCellIDs(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x1404976f0  shared/tesforms/world/TESWorldSpace.cpp:4976
 namespace ns_TESWorldSpace_FindQualifyingFlightMaxHeightLocationsFromPoint {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:

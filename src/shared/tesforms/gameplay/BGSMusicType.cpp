@@ -16,6 +16,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/BSIMusicType.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1404bb220  shared/tesforms/gameplay/BGSMusicType.cpp:60
 namespace ns_BGSMusicType_DoUpdate {
 enum MusicStatus
@@ -891,7 +893,8 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_uint_BSScrapArrayAllocator(BSTArray_unsigned_int_BSScrapArrayAllocator* arArray, SearchValue* arValue)
+bool IsInArray_uint_BSScrapArrayAllocator(BSTArray_unsigned_int_BSScrapArrayAllocator* arArray, SearchValue* arValue,
+    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     uint32_t count = arArray->iSize;
     int found = -1;

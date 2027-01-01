@@ -3711,11 +3711,6 @@ extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMult
 // @f4 0x140480620  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2191
 namespace ns_TESObjectREFR_QCenterInsideMultibound {
 class BSMultiBound;
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern "C" void BSMultiBound_GetPointWithin(void* self, NiPoint3* vec);
 
@@ -8901,7 +8896,7 @@ void BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator()
 
 // @f4 0x1404869c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator {
-void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator()
+void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(TESObjectREFR* const&, const bool&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator

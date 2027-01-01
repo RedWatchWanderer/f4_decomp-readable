@@ -369,7 +369,8 @@ void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<c
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation_BSScrapArrayAllocator
 
 // @f4 0x140781ee0  bscore/bstarrayalg.h:197
-int32_t Find_NavMeshSearchClosePoint(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_NavMeshSearchClosePoint(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSNavmeshInfo const*,BSNavmeshInfo*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -841,11 +842,11 @@ struct PointerArrayHolder {
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_BSNavmeshInfo(void* const& item);
+    bool IsInArray_BSNavmeshInfo(void* const& item, const ArrayEqualFunctor<BSNavmeshInfo const*,BSNavmeshInfo*>& arFunctor);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_BSNavmeshInfo(void* const& arValue)
+bool PointerArrayHolder::IsInArray_BSNavmeshInfo(void* const& arValue, const ArrayEqualFunctor<BSNavmeshInfo const*,BSNavmeshInfo*>& arFunctor)
 {
     uint32_t size = count.size;
     int32_t index = -1;
@@ -3362,7 +3363,7 @@ struct EntryHolder;
 // does not apply to what is being asked about".
 int BSNavmesh_GetEdgeType(EntryLookup* entry);
 
-bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* arTraversalData)
+bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* arTraversalData, float&)
 {
     int edgeType = BSNavmesh_GetEdgeType((EntryLookup*)((char*)arTraversalData + 0x18));
 

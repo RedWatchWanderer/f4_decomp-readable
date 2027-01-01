@@ -4939,18 +4939,18 @@ public:
     void* unk00;
     void* unk08;
 
-    void* Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage();
+    void* Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage(unsigned __int64 maskValue);
 };
 
 // Returns the pointer stored at 0x08.
-void* Unknown::Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage()
+void* Unknown::Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage(unsigned __int64 maskValue)
 {
     return unk08;
 }
 
 // @f4 0x14232cf50  Scaleform/kernel/sf_hash.h:162
 // Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill: returns the 64-bit value stored at offset 8 of its argument.
-int64_t Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill(int64_t* a)
+int64_t Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill(int64_t* a, unsigned __int64 maskValue)
 {
     return a[1];
 }

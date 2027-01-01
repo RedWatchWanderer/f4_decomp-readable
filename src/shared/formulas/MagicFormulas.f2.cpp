@@ -21,7 +21,7 @@ int MagicFormulas::CalcWortcraftMagnitude(float afEffectStrength, int aiEffectCo
 extern float fMagicCEEnchantMagOffset_uValue_str;
 extern float real_3f800000;
 
-float MagicFormulas_CalcConstantEffectMagnitude(float afEffectBaseCost, float afConstantEffectEnchantFactor)
+float MagicFormulas_CalcConstantEffectMagnitude(float afEffectBaseCost, float afConstantEffectEnchantFactor, int)
 {
     float v = afEffectBaseCost * afConstantEffectEnchantFactor;
     v = v + fMagicCEEnchantMagOffset_uValue_str;

@@ -13,6 +13,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "types/GameScript_DelayFunctor.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1414449c0  bsscript/bsscripttypetraitsarray.inl:23
 void BSScript_ArrayWrapper_BGSLocationRefType_QTypeInfo(void* apThis);
 
@@ -525,7 +527,7 @@ ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
-bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVar)
+bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVar, BSScript::IVirtualMachine&)
 {
     bool bisObj = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (bisObj)
@@ -556,7 +558,7 @@ ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
-bool BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches(void* aVar)
+bool BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches(void* aVar, BSScript::IVirtualMachine& arVM)
 {
     bool result = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (result)
@@ -2342,7 +2344,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_2836ae45(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_2836ae45(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2366,7 +2368,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_ad0c2d3e(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_ad0c2d3e(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2391,7 +2393,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_454aa4e7(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_454aa4e7(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2414,10 +2416,10 @@ void* ScrapHeap_Allocate(ScratchHeap* heap, size_t bytes, size_t alignment);
 
 struct ScriptScratchAllocator
 {
-    void* BSTThreadScrapSTLAllocator_allocate_lambda_d82ec403(size_t count);
+    void* BSTThreadScrapSTLAllocator_allocate_lambda_d82ec403(size_t count, const void*);
 };
 
-void* ScriptScratchAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_d82ec403(size_t aiCount)
+void* ScriptScratchAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_d82ec403(size_t aiCount, const void*)
 {
     const size_t entrySize = 32;
     const size_t uiallocSizeC = aiCount * entrySize;
@@ -2443,7 +2445,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_cb557151(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_cb557151(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2468,7 +2470,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_08aeb2b6(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_08aeb2b6(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2493,7 +2495,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_c385c76f(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_c385c76f(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2518,7 +2520,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_95c29fd7(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_95c29fd7(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2543,7 +2545,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_2836ae45(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_2836ae45(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2566,7 +2568,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_ad0c2d3e(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_ad0c2d3e(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2589,7 +2591,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_454aa4e7(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_454aa4e7(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2613,7 +2615,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_d82ec403(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_d82ec403(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2637,7 +2639,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_cb557151(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_cb557151(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2661,7 +2663,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_08aeb2b6(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_08aeb2b6(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2685,7 +2687,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_c385c76f(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_c385c76f(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2709,7 +2711,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_95c29fd7(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_95c29fd7(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

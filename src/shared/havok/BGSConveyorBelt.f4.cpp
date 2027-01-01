@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BGSConveyorBelt.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140057080  shared/havok/BGSConveyorBelt.cpp:510
 namespace ns_BGSConveyorBelt_Remove {
@@ -717,16 +718,9 @@ uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
 namespace ns_BGSConveyorBelt_ConveyorBelt_Remove {
 class hknpLinearSurfaceVelocity : public hkReferencedObject {};
 
-class TESObjectREFR;
 struct ReferenceVTable {
     void* slotsBeforeGet3D[140];
     NiAVObject* (*Get3D)(const TESObjectREFR*);
-};
-class TESObjectREFR {
-public:
-    NiAVObject* Get3D() const { return vtable->Get3D(this); }
-private:
-    const ReferenceVTable* vtable;
 };
 
 class BSFlattenedBoneRef {

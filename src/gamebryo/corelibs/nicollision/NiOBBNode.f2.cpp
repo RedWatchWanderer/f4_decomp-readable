@@ -1,8 +1,12 @@
 // Functions of gamebryo/corelibs/nicollision/NiOBBNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint4.h"
 #include "NiAVObject.h"
 #include "types/NiOBBRoot.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c04140  gamebryo/corelibs/nicollision/NiOBBNode.cpp:142
 namespace ns_NiOBBNode_ComputeOBB {
@@ -258,32 +262,6 @@ namespace ns_NiOBBNode_BoxBoxCollision {
 // src: PC_PDB_2019 0x141c04fe0
 // NiOBBNode::BoxBoxCollision
 
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    bool operator!=(const NiPoint3& pt) const { return !(*this == pt); }
-    NiPoint3 operator*(float scalar) const { return NiPoint3(x * scalar, y * scalar, z * scalar); }
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    friend NiPoint3 operator*(float scalar, const NiPoint3& pt)
-    {
-        return NiPoint3(scalar * pt.x, scalar * pt.y, scalar * pt.z);
-    }
-};
 
 extern NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 

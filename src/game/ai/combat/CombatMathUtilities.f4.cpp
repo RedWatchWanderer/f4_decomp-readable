@@ -1,8 +1,13 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "NiPoint3.h"
 
 // @f4 0x14094ce70  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3 {
@@ -701,22 +706,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_6 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -803,22 +792,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -1084,22 +1057,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -1186,22 +1143,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_4 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -1290,22 +1231,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_4 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -1392,22 +1317,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -1496,22 +1405,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -1598,22 +1491,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -1897,22 +1774,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_4 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -1999,22 +1860,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_4 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -2887,22 +2732,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -2989,22 +2818,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -3093,22 +2906,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -3195,22 +2992,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -3299,22 +3080,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -3402,22 +3167,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -3504,22 +3253,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -4535,22 +4268,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -4637,22 +4354,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -4741,22 +4442,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -4843,22 +4528,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -4947,22 +4616,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -5049,22 +4702,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -6107,22 +5744,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -6209,22 +5830,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -6313,22 +5918,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -6415,22 +6004,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -6519,22 +6092,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -6621,22 +6178,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -7659,22 +7200,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -7761,22 +7286,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -7865,22 +7374,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -7967,22 +7460,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -8071,22 +7548,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -8173,22 +7634,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -9223,22 +8668,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -9324,22 +8753,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2 {
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
@@ -9428,22 +8841,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -9531,22 +8928,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2 {
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
-
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 
@@ -9633,22 +9014,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2 
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);

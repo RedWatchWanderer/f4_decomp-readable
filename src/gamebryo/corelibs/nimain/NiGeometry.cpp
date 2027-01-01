@@ -106,32 +106,21 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
     uint32_t uiNumMaterials;
     uint8_t uiMaterialExtraData[4];
     uint64_t v0;
-    layout::NiBinaryStream* v1;
+    NiBinaryStream* v1;
     uint32_t i;
-    layout::NiBinaryStream* v3;
+    NiBinaryStream* v3;
     uint32_t v4;
-    layout::NiBinaryStream* t0;
-    uint64_t t1;
+    NiBinaryStream* t0;
     uint64_t r2;
-    uint8_t* t3;
-    layout::NiBinaryStream* t4;
-    uint64_t t5;
-    uint64_t r6;
-    layout::NiBinaryStream* t7;
-    uint64_t t8;
-    uint64_t r9;
-    layout::NiBinaryStream* t10;
-    uint64_t t11;
-    uint64_t r12;
+    NiBinaryStream* t4;
+    NiBinaryStream* t7;
+    NiBinaryStream* t10;
     NiAVObject_LoadBinary(self, kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    t0 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    t0 = kStream->m_pkIstr;
     uiNumMaterials = 0;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(reinterpret_cast<uint64_t>(t0), (uint8_t*)&uiNumMaterials, (0 + 4));
-    t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28);
-    t0->m_uiAbsoluteCurrentPos = (t0->m_uiAbsoluteCurrentPos + r2);
+    r2 = t0->Read(&uiNumMaterials, 4);
     if ((uiNumMaterials > 0)) {
         v0 = r2;
         v1 = t0;
@@ -139,10 +128,8 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
         do {
             BSFixedString_ctor(((uint8_t*)kName));
             NiStream_LoadFixedString(kStream, ((uint8_t*)kName));
-            t4 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-            t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t4);
-            r6 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x28))(reinterpret_cast<uint64_t>(t4), (uiMaterialExtraData), 4);
-            t4->m_uiAbsoluteCurrentPos = (t4->m_uiAbsoluteCurrentPos + r6);
+            t4 = kStream->m_pkIstr;
+            t4->Read(reinterpret_cast<void*>(uiMaterialExtraData), 4);
             BSFixedString_dtor(((uint8_t*)kName));
             v1 = t4;
             i = (i + 1);
@@ -153,15 +140,11 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
         v3 = t0;
         v4 = 0;
     }
-    t7 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    t8 = *(uint64_t*)((uint8_t*)(uint8_t*)t7);
-    r9 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0x28))(reinterpret_cast<uint64_t>(t7), (m_uiActiveMaterial_notused), 4);
-    t7->m_uiAbsoluteCurrentPos = (t7->m_uiAbsoluteCurrentPos + r9);
-    t10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    t7 = kStream->m_pkIstr;
+    t7->Read(reinterpret_cast<void*>(m_uiActiveMaterial_notused), 4);
+    t10 = kStream->m_pkIstr;
     bDefaultMaterialDirtyFlag = (uint8_t)0x0;
-    t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
-    r12 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x28))(reinterpret_cast<uint64_t>(t10), (uint8_t*)&bDefaultMaterialDirtyFlag, 1);
-    t10->m_uiAbsoluteCurrentPos = (t10->m_uiAbsoluteCurrentPos + r12);
+    t10->Read(&bDefaultMaterialDirtyFlag, 1);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
 }

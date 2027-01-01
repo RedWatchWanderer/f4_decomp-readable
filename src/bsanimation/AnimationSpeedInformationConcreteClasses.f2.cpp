@@ -16,6 +16,8 @@
 #include "enums/AnimationSpeedInformationTypes.h"
 #include "types/IndividualClipAnimationSpeedContour.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1416ef000  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:97
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
 
@@ -882,10 +884,12 @@ struct FloatArray
     char pad10[8];
     uint32_t size;          // 0x18
 
-    uint32_t Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start);
+    uint32_t Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start,
+    const ArrayEqualFunctor<AnimationSpeedInformationTypes::RequestedSpeed,AnimationSpeedInformationTypes::RequestedSpeed>& arFunctor);
 };
 
-uint32_t FloatArray::Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start)
+uint32_t FloatArray::Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start,
+    const ArrayEqualFunctor<AnimationSpeedInformationTypes::RequestedSpeed,AnimationSpeedInformationTypes::RequestedSpeed>& arFunctor)
 {
     uint32_t found = 0xffffffff;
     for (uint32_t i = start; i < size && found == 0xffffffff; ++i)

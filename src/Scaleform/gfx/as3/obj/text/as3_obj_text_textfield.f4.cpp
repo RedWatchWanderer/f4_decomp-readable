@@ -11,6 +11,8 @@
 #include "shared/CheckResult.h"
 #include "shared/ThunkInfo.h"
 
+namespace Scaleform { namespace GFx { class ASString; } }
+
 // @f4 0x1423a1f40  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_17 {
 namespace Scaleform {
@@ -12568,13 +12570,13 @@ struct ObjectPointer
 
 struct TextField
 {
-    ObjectPointer Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All();
+    ObjectPointer Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All(const Scaleform::GFx::ASString& id);
 
     uint8_t unknown00[0x28];
     Traits* type;
 };
 
-ObjectPointer TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All()
+ObjectPointer TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All(const Scaleform::GFx::ASString& id)
 {
     ObjectPointer result;
     type->machine->output->Output(2, "The method TextField::getImageReference() is not implemented\n");

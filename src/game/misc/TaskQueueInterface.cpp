@@ -1208,15 +1208,6 @@ struct Message {
     uint64_t unk78;
 };
 
-// Reference-counted source object; the counter lives at offset 0x28.
-struct TESObjectREFR {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    volatile long m_uiRefCount;
-};
 
 // The sink interface: the second virtual slot handles a message.
 struct BSPackedTaskQueue {
@@ -3252,8 +3243,6 @@ struct Actor
     volatile long m_uiRefCount;
 };
 
-struct NiPoint3 { float x, y, z; };
-
 struct Request
 {
     uint32_t type;
@@ -3947,12 +3936,6 @@ extern uint32_t ActiveQueueLock_uiLockCount;       // its lock count
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
-struct TESObjectREFR
-{
-    char pad00[0x28];
-    volatile long m_uiRefCount;
-};
-
 struct Request
 {
     uint32_t type;
@@ -4026,12 +4009,6 @@ extern BSSpinLock ActiveQueueLock;
 extern uint32_t ActiveQueueLock_uiLockCount;       // its lock count
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
-
-struct TESObjectREFR
-{
-    char pad00[0x28];
-    volatile long m_uiRefCount;
-};
 
 struct Request
 {

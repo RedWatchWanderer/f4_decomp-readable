@@ -33,6 +33,8 @@
 #include "layout/BSTSmartPointer_BSPathingSolution.h"
 #include "layout/BSTSmartPointer_MovementMessage.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1424fee20  bspathfinding/MovementPathManagerArbiter.cpp:49
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
 class IMovementPathManagerAgent;
@@ -2236,11 +2238,13 @@ void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t
 namespace ns_Find_IMovementPathManagerAgent_ArrayEqualFunctor {
 // An array of pointer-sized items: BSTArray<T*> layout (data +0, capacity +8, size +0x10).
 struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    int Find_IMovementPathManagerAgent(void* const& item, uint32_t start) const;
+    int Find_IMovementPathManagerAgent(void* const& item, uint32_t start,
+    const ArrayEqualFunctor<IMovementPathManagerAgent*,IMovementPathManagerAgent*>& arFunctor) const;
 };
 
 // Returns the index of the first item equal to item at or after start, or -1.
-int PtrArray::Find_IMovementPathManagerAgent(void* const& arValue, uint32_t aiStartIndex) const
+int PtrArray::Find_IMovementPathManagerAgent(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<IMovementPathManagerAgent*,IMovementPathManagerAgent*>& arFunctor) const
 {
     int result = -1;
     for (uint32_t i = aiStartIndex; i < size && result == -1; ++i) {

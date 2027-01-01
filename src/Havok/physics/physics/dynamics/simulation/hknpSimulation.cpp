@@ -24,18 +24,19 @@ public:
     static void checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags,
                                               hkBlockStream<hknpCollisionCache>& cacheStream,
                                               hknpCollisionCacheStream& childCacheStream,
-                                              bool allowUnusedData);
+                                              bool allowUnusedData, hknpGrid<hkBlockStreamBase::Range>* ppuGrid, bool allowUnsusedData);
 };
 
 // src: PC_PDB_2019 0x1418f9610
 void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags,
                                                    hkBlockStream<hknpCollisionCache>& cacheStream,
                                                    hknpCollisionCacheStream& childCacheStream,
-                                                   bool grid)
+                                                   bool grid, hknpGrid<hkBlockStreamBase::Range>* ppuGrid, bool allowUnsusedData)
 {
 }
 
 // @f4 0x1418f9620  Havok/physics/physics/dynamics/simulation/hknpSimulation.cpp:167
-void hknpSimulation_checkConsistencyOfCacheStream()
+void hknpSimulation_checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags, hkBlockStream<hknpCollisionCache>& cacheStream,
+    hknpCollisionCacheStream& childCacheStream, bool allowUnsusedData)
 {
 }

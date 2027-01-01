@@ -21,6 +21,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413e70b0  bsmain/BSModelDB.h:365
 TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
@@ -759,7 +761,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_SpellItem_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+Function* BSScript_NativeFunction0_SpellItem_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_SpellItem_bool_vftable;

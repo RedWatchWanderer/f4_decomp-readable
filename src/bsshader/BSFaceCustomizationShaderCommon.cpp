@@ -53,7 +53,7 @@ const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t auiIndex)
 }
 
 // @f4 0x1428df060  bsshader/BSFaceCustomizationShaderCommon.cpp:73
-int BSFaceCustomizationShaderPixelConstants_GetSize(int auiIndex)
+int BSFaceCustomizationShaderPixelConstants_GetSize(int auiIndex, unsigned int auiTechnique)
 {
     switch (auiIndex) {
     case 0:

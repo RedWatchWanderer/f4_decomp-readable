@@ -997,16 +997,7 @@ int AIProcess_High_lambda_a0e9cc4b_operator_call(Target** slot)
 
 // @f4 0x140e61140  game/ai/AIProcess_High.cpp:6827
 namespace ns_AIProcessPriv_FindDoorsToSendYellAlarm {
-struct TESObjectREFR;
 struct TESBoundObject;
-
-struct TESObjectREFR
-{
-	char pad00[0x10];
-	unsigned int iFormFlags;
-	char pad14[0xcc];
-	TESBoundObject* data_pObjectReference;
-};
 
 struct TESBoundObject
 {
@@ -1026,7 +1017,7 @@ unsigned char AIProcessPriv_FindDoorsToSendYellAlarm(TESObjectREFR* apRef, __int
 	{
 	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
-	if (apRef->data_pObjectReference->cFormType == DOOR_ID)
+	if (apRef->data.pObjectReference->cFormType == DOOR_ID)
 	{
 	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apRef, aiFilterData, u102 >> 0xe);
 	if (teleport)
@@ -2161,17 +2152,10 @@ void SetupEyeTrackingTarget(HighProcessData& arData, const Actor* apActor, NiAVO
 
 // @f4 0x140e62e30  game/ai/AIProcess_High.cpp:1327
 namespace ns_SetHeadTrackTargetUtil {
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference);
 void OnNewHeadTrackTarget(void* self, void* a, void* b, void* c);
-
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct HighProcessData
 {

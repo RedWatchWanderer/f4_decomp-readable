@@ -9,6 +9,8 @@
 #include "layout/hkArray_hkaBone.h"
 #include "layout/hkaSkeleton.h"
 
+class hkbBehaviorGraph;
+
 // @f4 0x142020580  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:630
 namespace ns_hkbCpuUtils_canModifyOnSpu {
 struct hkbModifier;
@@ -20,7 +22,7 @@ struct hkbModifier
 };
 
 
-bool hkbCpuUtils_canModifyOnSpu(hkbModifier* mod)
+bool hkbCpuUtils_canModifyOnSpu(hkbModifier* mod, hkbBehaviorGraph& rootBehavior)
 {
     return (mod->m_type < 0x5c);
 }

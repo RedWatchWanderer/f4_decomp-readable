@@ -1559,7 +1559,7 @@ struct MovieDef {
     virtual void GetExporterInfo() = 0;
     virtual void CreateMemoryContext() = 0;
     virtual void unkb8() = 0;
-    virtual void unkc0(Scaleform_GFx_MemoryParams& config, uint8_t flag, void* arg4, void* arg5) = 0;
+    virtual void CreateInstance(Scaleform_GFx_MemoryParams& config, uint8_t flag, void* arg4, void* arg5) = 0;
 };
 
 void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, bool initFirstFrame, void* memoryArena, void* actionControl, void* queue)
@@ -1580,7 +1580,7 @@ void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, bool initF
     memParams.RunsToUpgradeGen = 0xffffffff;
     memParams.RunsToCollectYoung = 0xffffffff;
     memParams.RunsToCollectOld = 0xffffffff;
-    self->unkc0(memParams, initFirstFrame, actionControl, queue);
+    self->CreateInstance(memParams, initFirstFrame, actionControl, queue);
 }
 }   // namespace ns_Scaleform_GFx_MovieDef_CreateInstance
 

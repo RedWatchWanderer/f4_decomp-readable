@@ -1,4 +1,8 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <math.h>
@@ -551,14 +555,6 @@ bool CalculateIntersection(const Line& arLine, const Sphere& arSphere, float& ar
 
 // @f4 0x1408c7790  game/ai/combat/CombatMathUtilities.cpp:979
 namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Sphere {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& arPoint) const { return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z); }
-    float operator*(const NiPoint3& arPoint) const { return x * arPoint.x + y * arPoint.y + z * arPoint.z; }
-};
 
 namespace CombatMathUtilities
 {
@@ -976,15 +972,6 @@ bool Calculate2DIntersection(const LineSegment& arSegment1, const LineSegment& a
 
 // @f4 0x1408c8b50  game/ai/combat/CombatMathUtilities.cpp:1365
 namespace ns_CombatMathUtilities_CreateCapsule {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator-(const NiPoint3& arPoint) const { return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z); }
-    float x;
-    float y;
-    float z;
-};
 
 enum ACTOR_LOS_LOCATION {
     LOS_LOCATION_EYE = 0,
@@ -1269,26 +1256,6 @@ bool CombatMathUtilities_CalculateIntersectionInternal(const LineSegment* arSegm
 // @f4 0x1408cb7c0  game/ai/combat/CombatMathUtilities.cpp:1509
 namespace ns_CombatMathUtilities_CalculateSupport_Sphere {
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator+(const NiPoint3& rhs) const { return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    void Unitize() {   // same body as the game's out-of-line NiPoint3::Unitize (0x1400269b0)
-        float fLength = Length();
-        if (fLength > 0.000001f) {
-            float fInv = 1.0f / fLength;
-            x *= fInv; y *= fInv; z *= fInv;
-        } else {
-            x = 0.0f; y = 0.0f; z = 0.0f;
-        }
-    }
-};
-
 namespace CombatMathUtilities
 {
     template <class T> class ShapeT {
@@ -1416,15 +1383,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &arBox, const NiPoin
 
 // @f4 0x1408ce760  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -1536,15 +1494,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408cead0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -1659,15 +1608,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408cee40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -1782,15 +1722,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408cf1b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -1902,15 +1833,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408cf520  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2022,15 +1944,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408cf890  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2142,15 +2055,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408cfc00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2265,15 +2169,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408cff70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2388,15 +2283,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d02e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2511,15 +2397,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d0650  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2634,15 +2511,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d09c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2754,15 +2622,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d0d30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_2 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -2886,15 +2745,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d10a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_2 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -3018,15 +2868,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d1410  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -3148,15 +2989,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const AABB
 
 // @f4 0x1408d1780  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -3279,15 +3111,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Box 
 
 // @f4 0x1408d1af0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -3410,15 +3233,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Caps
 
 // @f4 0x1408d1e60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -3533,15 +3347,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d21d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -3664,33 +3469,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Half
 
 // @f4 0x1408d2540  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -3875,15 +3653,6 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 
 // @f4 0x1408d2a70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -3998,15 +3767,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d2de0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -4121,15 +3881,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d3150  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -4253,15 +4004,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d34c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -4385,17 +4127,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d3830  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -4515,17 +4246,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d3ba0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -4645,17 +4365,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d3f10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -4775,15 +4484,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d4280  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -4898,17 +4598,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d45f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5027,17 +4716,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d4960  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5157,17 +4835,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d4cd0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5287,17 +4954,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d5040  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5417,17 +5073,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d53b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5547,15 +5192,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d5720  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5670,17 +5306,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d5a90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5799,17 +5424,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d5e00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -5929,17 +5543,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d6170  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6059,17 +5662,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d64e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6189,15 +5781,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 
 // @f4 0x1408d6850  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6314,17 +5897,6 @@ float CalculateDistance(const SweptShape<SweptShape<Box> > &arShape1,
 
 // @f4 0x1408d6bc0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6443,17 +6015,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d6f30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6573,17 +6134,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d72a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6703,15 +6253,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d7610  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6828,17 +6369,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 
 // @f4 0x1408d7980  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -6958,15 +6488,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d7cf0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7078,15 +6599,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d8060  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7210,15 +6722,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d83d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7330,15 +6833,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d8740  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7450,15 +6944,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d8ab0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7575,15 +7060,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 
 // @f4 0x1408d8e20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7695,15 +7171,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d9190  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7820,15 +7287,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 
 // @f4 0x1408d9500  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -7940,15 +7398,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d9870  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8060,15 +7509,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408d9be0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8185,15 +7625,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 
 // @f4 0x1408d9f50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8304,15 +7735,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408da2c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8424,15 +7846,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408da630  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8556,15 +7969,6 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 
 // @f4 0x1408daf20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8687,15 +8091,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408db290  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8812,15 +8207,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408db600  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -8944,15 +8330,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408db970  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9069,15 +8446,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408dbce0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9201,15 +8569,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408dc050  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9333,15 +8692,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408dc3c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9458,15 +8808,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408dc730  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9583,15 +8924,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408dcaa0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_2 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9715,15 +9047,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408dce10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9840,17 +9163,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408dd180  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -9969,15 +9281,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408dd4f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10094,17 +9397,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408dd860  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10224,15 +9516,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408ddbd0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10355,17 +9638,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1, const AABB
 
 // @f4 0x1408ddf40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10485,15 +9757,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408de2b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10610,17 +9873,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408de620  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10739,15 +9991,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 
 // @f4 0x1408de990  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10864,15 +10107,6 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 
 // @f4 0x1408df1c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -10989,17 +10223,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 
 // @f4 0x1408df530  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -11119,17 +10342,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408df8a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -11249,15 +10461,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408dfc10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -11374,17 +10577,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 
 // @f4 0x1408dff80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -11504,15 +10696,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e02f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -11629,15 +10812,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 
 // @f4 0x1408e0660  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -11754,17 +10928,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 
 // @f4 0x1408e09d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -11884,15 +11047,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e0d40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12009,15 +11163,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 
 // @f4 0x1408e10b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12129,15 +11274,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e1420  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12249,15 +11385,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e1790  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12374,15 +11501,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 
 // @f4 0x1408e1b00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12494,15 +11612,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e1e70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12614,15 +11723,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e21e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12734,15 +11834,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e2550  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12854,15 +11945,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e28c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -12974,15 +12056,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e2c30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13093,15 +12166,6 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 
 // @f4 0x1408e3460  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13218,15 +12282,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 
 // @f4 0x1408e37d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13338,15 +12393,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e3b40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13458,15 +12504,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e3eb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13578,15 +12615,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e4220  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13698,15 +12726,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e4590  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13818,15 +12837,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e4900  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -13938,15 +12948,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e4c70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14063,15 +13064,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 
 // @f4 0x1408e4fe0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14188,15 +13180,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 
 // @f4 0x1408e5350  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14308,15 +13291,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e56c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14433,15 +13407,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 
 // @f4 0x1408e5a30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14553,15 +13518,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 
 // @f4 0x1408e5da0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14678,15 +13634,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 
 // @f4 0x1408e6110  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14809,15 +13756,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const AAB
 
 // @f4 0x1408e6480  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -14940,15 +13878,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Box
 
 // @f4 0x1408e67f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15071,15 +14000,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Cap
 
 // @f4 0x1408e6b60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15202,15 +14122,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Con
 
 // @f4 0x1408e6ed0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15333,15 +14244,6 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Hal
 
 // @f4 0x1408e7750  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15464,15 +14366,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e7ac0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15596,15 +14489,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e7e30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15728,15 +14612,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e81a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15848,15 +14723,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e8510  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -15973,15 +14839,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 
 // @f4 0x1408e8880  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16093,15 +14950,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e8bf0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16213,15 +15061,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e8f60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16333,15 +15172,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e92d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16453,15 +15283,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408e9640  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16578,15 +15399,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 
 // @f4 0x1408e99b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16703,15 +15515,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 
 // @f4 0x1408e9d20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16823,15 +15626,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408ea090  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -16943,15 +15737,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408ea400  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17068,15 +15853,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 
 // @f4 0x1408ea770  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17188,15 +15964,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408eaae0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17308,15 +16075,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408eae50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17428,15 +16186,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408eb1c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17548,15 +16297,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408eb530  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17668,15 +16408,6 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 
 // @f4 0x1408eb8a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17793,15 +16524,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ebc10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -17918,15 +16640,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ebf80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18038,15 +16751,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ec2f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18158,15 +16862,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ec660  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18278,15 +16973,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ec9d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18403,15 +17089,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ecd40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18523,15 +17200,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ed0b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18643,15 +17311,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ed420  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18763,15 +17422,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ed790  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -18883,15 +17533,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408edb00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19003,15 +17644,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408ede70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19128,15 +17760,6 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 
 // @f4 0x1408f04b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19247,15 +17870,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f0820  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19372,15 +17986,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f0b90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19491,15 +18096,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f0f00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19616,15 +18212,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f1270  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19736,15 +18323,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f15e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19856,15 +18434,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f1950  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -19988,15 +18557,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f1cc0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -20113,15 +18673,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f2030  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -20244,15 +18795,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<AABB> 
 
 // @f4 0x1408f23a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -20375,15 +18917,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Capsul
 
 // @f4 0x1408f2710  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -20506,15 +19039,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Cone> 
 
 // @f4 0x1408f2a80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -20637,15 +19161,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<HalfSp
 
 // @f4 0x1408f2df0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -20768,15 +19283,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Point>
 
 // @f4 0x1408f3160  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_6 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -20899,15 +19405,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const AABB &arShape2) {
 
 // @f4 0x1408f34d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_6 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21029,15 +19526,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const Box &arShape2) {
 
 // @f4 0x1408f3840  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21149,15 +19637,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f3bb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21269,15 +19748,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f3f20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21389,15 +19859,6 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 
 // @f4 0x1408f4700  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21514,15 +19975,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f4a70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21634,15 +20086,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f4de0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21759,15 +20202,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f5150  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21878,15 +20312,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f54c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -21998,15 +20423,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f5830  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -22118,15 +20534,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f5ba0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -22238,15 +20645,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f5f10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -22363,15 +20761,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f6280  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -22494,15 +20883,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<AA
 
 // @f4 0x1408f65f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -22625,15 +21005,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Bo
 
 // @f4 0x1408f6960  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -22750,15 +21121,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f6cd0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -22882,15 +21244,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f7040  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23013,15 +21366,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Po
 
 // @f4 0x1408f73b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23138,15 +21482,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f7720  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23269,15 +21604,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const Box &arShape2
 
 // @f4 0x1408f7a90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23394,15 +21720,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 
 // @f4 0x1408f7e00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23525,15 +21842,6 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const HalfSpace &ar
 
 // @f4 0x1408f86b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23655,15 +21963,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Cone>
 
 // @f4 0x1408f8a20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23787,15 +22086,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408f8d90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -23907,15 +22197,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408f9100  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24032,15 +22313,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408f9470  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24151,15 +22423,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408f97e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24271,15 +22534,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408f9b50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24391,15 +22645,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408f9ec0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24511,15 +22756,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408fa230  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24631,15 +22867,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408fa5a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24762,15 +22989,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Box> 
 
 // @f4 0x1408fa910  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -24887,15 +23105,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408fac80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25007,15 +23216,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408faff0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25138,15 +23338,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Point
 
 // @f4 0x1408fb360  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25258,15 +23449,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408fb6d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25389,15 +23571,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Box &arShape2) {
 
 // @f4 0x1408fba40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25520,15 +23693,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Capsule &arShape
 
 // @f4 0x1408fbdb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_6 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25650,15 +23814,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Cone &arShape2) 
 
 // @f4 0x1408fc120  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25775,15 +23930,6 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 
 // @f4 0x1408fc900  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -25906,15 +24052,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fcc70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26038,15 +24175,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fcfe0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26163,15 +24291,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fd350  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26295,15 +24414,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fd6c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26427,15 +24537,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fda30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26558,15 +24659,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fdda0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_4 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26690,15 +24782,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fe110  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere_2 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26822,15 +24905,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408fe480  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -26953,15 +25027,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 
 // @f4 0x1408fe7f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27084,15 +25149,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 
 // @f4 0x1408feb60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27216,15 +25272,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408feed0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_5 {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27347,15 +25394,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 
 // @f4 0x1408ff240  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27467,15 +25505,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408ff5b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27587,15 +25616,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408ff920  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27707,15 +25727,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1408ffc90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27827,15 +25838,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x140900000  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -27947,15 +25949,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x140900370  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -28066,27 +26059,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x1409006e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -28263,15 +26235,6 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 
 // @f4 0x140900b50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -28382,15 +26345,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140900ec0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -28502,15 +26456,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140901230  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -28622,15 +26567,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x1409015a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -28742,15 +26678,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140901910  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -28867,15 +26794,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140901c80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_4 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -28987,15 +26905,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140901ff0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -29106,15 +27015,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140902360  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -29226,15 +27126,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x1409026d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -29346,15 +27237,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140902a40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -29471,15 +27353,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140902db0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -29591,15 +27464,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140903120  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -29711,15 +27575,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140903490  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_5 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -29831,27 +27686,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140904ee0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -30010,15 +27844,6 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 
 // @f4 0x140905300  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30129,15 +27954,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x140905670  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30254,15 +28070,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x1409059e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30379,15 +28186,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x140905d50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30499,15 +28297,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x1409060c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30619,15 +28408,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x140906430  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30744,15 +28524,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x1409067a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30864,15 +28635,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x140906b10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -30983,15 +28745,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x140906e80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31103,15 +28856,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x1409071f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31228,15 +28972,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x140907560  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31353,15 +29088,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x1409078d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31473,26 +29199,6 @@ float CalculateDistance(const AABB &arShape1,
 
 // @f4 0x140909240  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31624,15 +29330,6 @@ float CalculateDistance(const Box &arShape1, const Box &arShape2) {
 
 // @f4 0x140909670  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31749,15 +29446,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x1409099e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31868,15 +29556,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x140909d50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -31988,15 +29667,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090a0c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32108,15 +29778,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090a430  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32228,15 +29889,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090a7a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32348,15 +30000,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090ab10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32468,15 +30111,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090ae80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32588,15 +30222,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090b1f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32707,15 +30332,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090b560  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32827,15 +30443,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090b8d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -32947,15 +30554,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090bc40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -33067,38 +30665,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090bfb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -33262,26 +30828,6 @@ float CalculateDistance(const Box &arShape1,
 
 // @f4 0x14090cde0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -33415,26 +30961,6 @@ float CalculateDistance(const Box &arShape1, const Cone &arShape2) {
 
 // @f4 0x14090d210  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -33568,15 +31094,6 @@ float CalculateDistance(const Box &arShape1, const HalfSpace &arShape2) {
 
 // @f4 0x14090d640  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -33688,15 +31205,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090d9b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -33808,15 +31316,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090dd20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -33927,15 +31426,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090e090  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -34047,15 +31537,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090e400  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -34167,15 +31648,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090e770  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -34287,15 +31759,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090eae0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -34407,15 +31870,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090ee50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -34527,15 +31981,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090f1c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -34652,15 +32097,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090f530  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -34772,15 +32208,6 @@ float CalculateDistance(const Capsule &arShape1,
 
 // @f4 0x14090f8a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -35530,26 +32957,6 @@ float CalculateDistance(const Capsule &arShape1, const HalfSpace &arShape2) {
 
 // @f4 0x140911570  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -35681,15 +33088,6 @@ float CalculateDistance(const Cone &arShape1, const Cone &arShape2) {
 
 // @f4 0x1409119a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -35801,15 +33199,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140911d10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -35926,15 +33315,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140912080  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36046,15 +33426,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x1409123f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36165,15 +33536,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140912760  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36285,15 +33647,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140912ad0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36410,15 +33763,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140912e40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36530,15 +33874,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x1409131b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36650,15 +33985,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140913520  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36770,15 +34096,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140913890  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -36890,15 +34207,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140913c00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -37009,15 +34317,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140913f70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -37341,26 +34640,6 @@ float CalculateDistance(const Cone &arShape1,
 
 // @f4 0x140914bb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -37494,26 +34773,6 @@ float CalculateDistance(const Cone &arShape1, const Box &arShape2) {
 
 // @f4 0x140915540  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -37647,26 +34906,6 @@ float CalculateDistance(const Cone &arShape1, const HalfSpace &arShape2) {
 
 // @f4 0x140915970  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -37798,15 +35037,6 @@ float CalculateDistance(const HalfSpace &arShape1, const HalfSpace &arShape2) {
 
 // @f4 0x140915da0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -37918,15 +35148,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140916110  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38043,15 +35264,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140916480  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38168,15 +35380,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x1409167f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38288,15 +35491,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140916b60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38413,15 +35607,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140916ed0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38533,15 +35718,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140917240  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38653,15 +35829,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x1409175b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38773,15 +35940,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140917920  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -38898,15 +36056,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140917c90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -39018,15 +36167,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140918000  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -39138,15 +36278,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140918370  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -39489,26 +36620,6 @@ float CalculateDistance(const HalfSpace &arShape1,
 
 // @f4 0x140918fb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -39642,26 +36753,6 @@ float CalculateDistance(const HalfSpace &arShape1, const Box &arShape2) {
 
 // @f4 0x140919940  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Dot(const NiPoint3 &other) const {
-    return x * other.x + y * other.y + z * other.z;
-  }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -39795,15 +36886,6 @@ float CalculateDistance(const HalfSpace &arShape1, const Cone &arShape2) {
 
 // @f4 0x14091a100  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -39920,15 +37002,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091a470  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40040,15 +37113,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091a7e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40160,15 +37224,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091ab50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40280,15 +37335,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091aec0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40400,15 +37446,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091b230  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40519,15 +37556,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091b5a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40639,15 +37667,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091b910  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40759,15 +37778,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091bc80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -40884,15 +37894,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091bff0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -41004,15 +38005,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091c360  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -41124,15 +38116,6 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091c6d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float Dot(const NiPoint3 &other) const { return x * other.x + y * other.y + z * other.z; }
-  float Length() const { return sqrtf(Dot(*this)); }
-};
 
 extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -42189,53 +39172,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(const Round
 // @f4 0x14092b330  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
-
 namespace CombatMathUtilities {
 
 template <class Derived>
@@ -42847,53 +39783,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(cons
 // @f4 0x14092c360  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
-
 namespace CombatMathUtilities {
 
 template <class Derived>
@@ -43015,53 +39904,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c560  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3 {
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -43185,53 +40027,6 @@ NiPoint3 CalculateSupport<
 // @f4 0x14092c740  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
-
 namespace CombatMathUtilities {
 
 template <class Derived>
@@ -43353,53 +40148,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c920  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3 {
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -43523,53 +40271,6 @@ NiPoint3 CalculateSupport<
 // @f4 0x14092cb00  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
-
 namespace CombatMathUtilities {
 
 template <class Derived>
@@ -43691,53 +40392,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092cce0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3 {
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -44432,53 +41086,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2(cons
 
 // @f4 0x140937160  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere_2 {
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 

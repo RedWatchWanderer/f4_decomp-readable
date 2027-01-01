@@ -16,7 +16,6 @@
 #include "NiPointer.h"
 #include "shared/NiTFlags.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
 
 // @f4 0x141bd1ca0  gamebryo/corelibs/nimain/NiFogProperty.cpp:29
 namespace ns_NiFogProperty_CreateClone {
@@ -201,37 +200,13 @@ void NiFogProperty_RegisterStreamables(void)
 
 // @f4 0x141bd1e80  gamebryo/corelibs/nimain/NiFogProperty.cpp:88
 uint64_t NiProperty_SaveBinary();
-class DispatchInterface_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_4f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 uint64_t NiColor_SaveBinary(uint64_t, NiStream*);
 
 uint64_t NiFogProperty_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiProperty_SaveBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x28, 2);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
-    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(self + 0x2c, 4);
-    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x28), 2);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x2c), 4);
     return NiColor_SaveBinary(self + 0x30, kStream);
 }
 

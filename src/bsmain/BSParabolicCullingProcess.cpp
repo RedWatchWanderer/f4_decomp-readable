@@ -1,4 +1,5 @@
 // Functions of bsmain/BSParabolicCullingProcess in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -14,6 +15,7 @@
 #include "types/NiAccumulator.h"
 #include "types/BSParabolicCullingProcess.h"
 #include "NiAVObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x1429771c0  bsmain/BSParabolicCullingProcess.cpp:39
 namespace ns_BSParabolicCullingProcess_ctor {
@@ -315,17 +317,6 @@ void Context::BSParabolicCullingProcess_Process(Worker* current,Handler* handler
 // @f4 0x1429775c0  bsmain/BSParabolicCullingProcess.cpp:233
 namespace ns_BSParabolicCullingProcess_SetCamera {
 // src: PC_PDB_2019 0x1429775c0
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class NiMatrix3
 {

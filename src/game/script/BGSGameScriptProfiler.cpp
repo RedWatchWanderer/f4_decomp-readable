@@ -32,6 +32,9 @@
 #include "layout/BSTScatterTableKernel_unsigned_int64_BSLog.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_BSLog.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0, class T1> struct BSTTuple;
+
 // @f4 0x1413422f0  game/script/BGSGameScriptProfiler.cpp:156
 namespace ns_GameScript_Profiler_dtor {
 struct ProfileName
@@ -1154,7 +1157,8 @@ struct BSTArray_BSTTuple_BSFixedString_unsigned___int64
     uint32_t iSize;
 };
 
-uint32_t Find_BSTTuple_BSFixedString_uint64_ArrayEqualFunctor(BSTArray_BSTTuple_BSFixedString_unsigned___int64* arArray, const BSTTuple_BSFixedString_unsigned___int64* arValue, uint32_t aiStartIndex)
+uint32_t Find_BSTTuple_BSFixedString_uint64_ArrayEqualFunctor(BSTArray_BSTTuple_BSFixedString_unsigned___int64* arArray, const BSTTuple_BSFixedString_unsigned___int64* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<BSFixedString,unsigned __int64>,BSTTuple<BSFixedString,unsigned __int64> >& arFunctor)
 {
     uint32_t found = UINT32_MAX;
     uint32_t isize = arArray->iSize;

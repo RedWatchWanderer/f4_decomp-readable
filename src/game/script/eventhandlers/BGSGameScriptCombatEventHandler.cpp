@@ -15624,7 +15624,7 @@ namespace ns_BSTSetKeyValuePolicy_ctor {
 void BSScript_Object_IncRef(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSetKeyValuePolicy_ctor(char* self, char* arKey)
+char* BSTSetKeyValuePolicy_ctor(char* self, char* arKey, const BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>&)
 {
     char* value1 = *reinterpret_cast<char**>(arKey);
     *reinterpret_cast<char**>(self) = value1;

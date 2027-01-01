@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/Projectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1161,23 +1163,6 @@ public:
   }
 };
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &pt) : x(pt.x), y(pt.y), z(pt.z) {}
-  NiPoint3 &operator=(const NiPoint3 &pt) {
-    x = pt.x;
-    y = pt.y;
-    z = pt.z;
-    return *this;
-  }
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3 operator-(const NiPoint3 &pt) const {
-    return NiPoint3(x - pt.x, y - pt.y, z - pt.z);
-  }
-  float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
   NiPoint3A() {}

@@ -780,7 +780,7 @@ void BSTextureStreamer_SetThreadAffinityEnabled()
 
 // @f4 0x141caf2b0  bsmain/BSTextureStreamer.cpp:56
 // Always false (a trivial override).
-bool BSTextureStreamer_CanUseHardwareDecompression()
+bool BSTextureStreamer_CanUseHardwareDecompression(unsigned int aTextureSize)
 {
     return false;
 }

@@ -22,6 +22,8 @@
 #include "types/TESConditionItem.h"
 #include "enums/BSContainer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14056a660  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSLocAlias_lambda_95457f20_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -759,7 +761,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSBaseAlias(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSBaseAlias(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSBaseAlias*,BGSBaseAlias*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -819,14 +822,14 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGS
 namespace ns_RemoveFirstEqual_BGSBaseAlias {
 // A BSTArray of 8-byte elements on the heap allocator.
 struct BSTPointerArray {
-    bool Remove(void* const& item);
+    bool Remove(void* const& item, const ArrayEqualFunctor<BGSBaseAlias*,BGSBaseAlias*>& arFunctor);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
 // src: reasoned name (BSTArray remove of the first element equal to item)
-bool BSTPointerArray::Remove(void* const& arValue)
+bool BSTPointerArray::Remove(void* const& arValue, const ArrayEqualFunctor<BGSBaseAlias*,BGSBaseAlias*>& arFunctor)
 {
     uint32_t index = 0xffffffff;
     for (int i = 0; (uint32_t)i < base.size && index == 0xffffffff; ++i) {

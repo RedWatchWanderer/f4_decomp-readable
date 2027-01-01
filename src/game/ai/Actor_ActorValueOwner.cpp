@@ -78,6 +78,9 @@
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace DragonSoulGained { struct Event; }
+
 // @f4 0x140df6010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -1315,7 +1318,7 @@ unsigned __int64 Actor_NotifyOfActorValueChanged(unsigned __int64, unsigned __in
 unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
 void PowerArmor_HandleActionPointsModified(unsigned __int64, float, float);
 
-void Actor_APModifiedCallback(unsigned __int64 apActor, unsigned __int64 arInfo, float afOriginalValue, float afDelta)
+void Actor_APModifiedCallback(unsigned __int64 apActor, unsigned __int64 arInfo, float afOriginalValue, float afDelta, Actor*)
 {
 	Actor_CheckActorValueDamaged_float();
 	unsigned __int64 notifyOfActorValueChanged = Actor_NotifyOfActorValueChanged(apActor, arInfo);
@@ -1454,7 +1457,7 @@ extern char* TESObjectREFR_pPlayerRefr;
 extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void Actor_ExperienceModifiedCallback(char* apActor, char* arInfo, float afOriginalValue, float afDelta)
+void Actor_ExperienceModifiedCallback(char* apActor, char* arInfo, float afOriginalValue, float afDelta, Actor*)
 {
     char* value1 = TESObjectREFR_pPlayerRefr;
     if (apActor == value1) {
@@ -1545,7 +1548,7 @@ class Actor;
 class TESObjectREFR
 {
 private:
-    friend void Actor_TelekinesisModifiedCallback(Actor* actor, const ActorValueInfo& info, float oldValue, float change);
+    friend void Actor_TelekinesisModifiedCallback(Actor* actor, const ActorValueInfo& info, float oldValue, float change, Actor*);
     static TESObjectREFR* pPlayerRefr;      // the player reference
 };
 class Actor : public TESObjectREFR
@@ -1561,7 +1564,7 @@ extern NiPointer<PlayerCharacter> pPlayer;
 void PlayerCharacter_SetTelekinesis(PlayerCharacter* player, float newValue);
 
 // Actor value callback: gives the new value to the player character, for the player only.
-void Actor_TelekinesisModifiedCallback(Actor* apActor, const ActorValueInfo&, float afOriginalValue, float afDelta)
+void Actor_TelekinesisModifiedCallback(Actor* apActor, const ActorValueInfo&, float afOriginalValue, float afDelta, Actor*)
 {
     if (apActor && apActor == TESObjectREFR::pPlayerRefr)
         PlayerCharacter_SetTelekinesis(pPlayer, afOriginalValue + afDelta);
@@ -3888,7 +3891,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<DragonSoulGained::Event>*,BSTEventSink<DragonSoulGained::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

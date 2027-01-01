@@ -8948,7 +8948,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -13964,12 +13964,6 @@ void Array::BSTArray_InsertUninitialized_TESObjectREFR(uint32_t aiIndex)
 namespace ns_PowerUtils_PowerGrid_IsPowered_TESObjectREFR {
 // addr: 0x140244a00
 // src: reasoned
-
-struct TESObjectREFR
-{
-    uint8_t  unk00[0x14];
-    uint32_t iFormID;
-};
 
 template <class T>
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase

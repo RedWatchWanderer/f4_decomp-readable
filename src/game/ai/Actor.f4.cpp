@@ -29063,7 +29063,7 @@ public:
     virtual void Unk00();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual IMovementSetWarp* QueryInterface(const void* apID);
+    virtual IMovementSetWarp* GetInterface(const void* apID);
 };
 
 extern char IMovementSetWarp_TypeString;
@@ -29334,7 +29334,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
         }
 
         if (spMovementController) {
-            IMovementSetWarp* pfailSafeWarp = spMovementController->QueryInterface(&IMovementSetWarp_TypeString);
+            IMovementSetWarp* pfailSafeWarp = spMovementController->GetInterface(&IMovementSetWarp_TypeString);
             if (pfailSafeWarp)
                 pfailSafeWarp->OnPathRequest(sprequest);
         }

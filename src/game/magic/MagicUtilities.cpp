@@ -403,15 +403,6 @@ struct TESForm {
     uint8_t cFormType;           // +0x1a
 };
 
-struct TESObjectREFR {
-    virtual void Unused000();
-
-    NiAVObject* Get3D() { return ((::TESObjectREFR *)this)->Get3D(); }
-
-    char unknown08[0xe0 - 8];
-    TESForm* data_pObjectReference; // +0xe0
-};
-
 extern "C" TESObjectREFR* pcachedREFR;
 extern "C" bool bcachedResult;
 
@@ -429,7 +420,7 @@ bool MagicUtilities_IsValidTelekinesisRef(TESObjectREFR* apRef)
         return bcachedResult;
     }
     if (apRef) {
-        if (apRef->data_pObjectReference->cFormType != 0x1f) {
+        if (apRef->data.pObjectReference->cFormType != 0x1f) {
             bhkNPCollisionObject* pcol = bhkUtilFunctions_FindFirstCollisionObject(apRef->Get3D());
             hknpBodyId bodyId;
             if (pcol && bhkNPCollisionObject_GetBodyId(pcol, &bodyId)->m_value != 0x7fffffff) {

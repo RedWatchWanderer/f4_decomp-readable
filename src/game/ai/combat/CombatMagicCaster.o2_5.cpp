@@ -1506,7 +1506,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 
 // @f4 0x141083fc0  game/ai/combat/CombatMagicCaster.h:125
 // Does nothing (an empty override or callback).
-void CombatMagicCaster_Unequip()
+void CombatMagicCaster_Unequip(const CombatController*, const CombatInventoryItemMagic*)
 {
 }
 

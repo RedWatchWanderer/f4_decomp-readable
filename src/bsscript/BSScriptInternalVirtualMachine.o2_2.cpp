@@ -58,6 +58,9 @@
 #include "enums/BSStorageDefs.h"
 #include "layout/BSTSmartPointer_Object.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BSScript { struct StatsEvent; }
+
 // @f4 0x142730650  bsscript/BSScriptInternalVirtualMachine.cpp:1416
 namespace ns_BSScript_Internal_FunctionMessage_PreSave {
 void BSScript_Internal_IFuncCallQuery_PreSave(void* apObject);
@@ -8051,7 +8054,8 @@ struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32 {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue)
+int SegmentedDwordArray_IndexOf(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue,
+    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
@@ -8082,7 +8086,8 @@ struct BSTArray_BSTEventSink_BSScript_StatsEvent__ptr
     uint32_t iSize;
 };
 
-int Find_BSScript_StatsEvent(BSTArray_BSTEventSink_BSScript_StatsEvent__ptr* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_BSScript_StatsEvent(BSTArray_BSTEventSink_BSScript_StatsEvent__ptr* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSScript::StatsEvent>*,BSTEventSink<BSScript::StatsEvent>*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;

@@ -29,6 +29,8 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/BSEventNotifyControl.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140a23970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCrosshair_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -384,7 +386,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDRolloverIsCrime_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_HUDRolloverIsCrime_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDRolloverIsCrime>*,BSTEventSink<HUDRolloverIsCrime>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -424,7 +427,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime> >*,BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -549,10 +553,12 @@ struct EventSinkArray
     uint32_t allocationFlags;
     uint32_t count;
 
-    bool IsInArray_HUDRolloverIsCrime_ArrayEqualFunctor(EventSink* const& sink) const;
+    bool IsInArray_HUDRolloverIsCrime_ArrayEqualFunctor(EventSink* const& sink,
+    const ArrayEqualFunctor<BSTEventSink<HUDRolloverIsCrime>*,BSTEventSink<HUDRolloverIsCrime>*>& arFunctor) const;
 };
 
-bool EventSinkArray::IsInArray_HUDRolloverIsCrime_ArrayEqualFunctor(EventSink* const& arValue) const
+bool EventSinkArray::IsInArray_HUDRolloverIsCrime_ArrayEqualFunctor(EventSink* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<HUDRolloverIsCrime>*,BSTEventSink<HUDRolloverIsCrime>*>& arFunctor) const
 {
     const uint32_t size = count;
     int32_t found = -1;
@@ -605,7 +611,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime> >*,BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {

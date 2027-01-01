@@ -147,7 +147,7 @@ typedef int64_t code_t(...);
 
 
 hkPackfileSectionHeader* hkPackfileHeader_getSectionHeader(uint64_t a1,int64_t a2,int a3) throw();
-int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t packfileData)
+int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t packfileData, int packfileSize)
 {
   hkPackfileSectionHeader* sectionHeader;
   uint32_t u2;

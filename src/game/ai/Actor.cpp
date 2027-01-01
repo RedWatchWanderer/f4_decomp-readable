@@ -4187,18 +4187,10 @@ NiPoint3& Actor::GetActorRotation(NiPoint3& arRotation) const
 // @f4 0x140d707c0  game/ai/Actor.cpp:20132
 namespace ns_Actor_GetActorOrientation {
 struct Localm18;
-struct NiPoint3;
 
 struct Localm18
 {
 	char pad00[0x10];
-};
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
 };
 
 NiPoint3* Actor_GetActorRotation(unsigned __int64, void*);

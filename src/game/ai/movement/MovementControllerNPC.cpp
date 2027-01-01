@@ -9248,7 +9248,7 @@ struct BSPathingStreamWrite
     virtual void* vf1(float);
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(int);
+    virtual void* DoWrite(int);
 };
 
 struct Object3
@@ -9265,7 +9265,7 @@ extern "C" void BSPathingLocation_Write(void*, BSPathingStreamWrite*);
 bool BSPathingStream_Trait_Write_BSTArray_OptWarpToMessage(BSPathingStreamWrite* arStream, BSTArray_OptWarpToMessage* arVal)
 {
     int countValue = arVal->iSize;
-    arStream->vf4(arVal->iSize);
+    arStream->DoWrite(arVal->iSize);
     if (countValue != 0)
     {
         __int64 offset = 0;
@@ -9278,7 +9278,7 @@ bool BSPathingStream_Trait_Write_BSTArray_OptWarpToMessage(BSPathingStreamWrite*
             arStream->vf1(element->m30);
             arStream->vf1(element->m34);
             arStream->vf1(element->m38);
-            arStream->vf4(element->m3c);
+            arStream->DoWrite(element->m3c);
             offset = offset + 0x40;
             count = count - 1;
         } while (count != 0);

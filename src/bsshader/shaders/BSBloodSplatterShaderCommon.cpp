@@ -71,7 +71,7 @@ const char* BSBloodSplatterShaderPixelConstants_GetString(uint32_t auiIndex)
 // @f4 0x1428dc0c0  bsshader/shaders/BSBloodSplatterShaderCommon.cpp:86
 // BSBloodSplatterShaderPixelConstants_GetSize: returns 1 when a_value is zero, otherwise 0.
 
-int BSBloodSplatterShaderPixelConstants_GetSize(int auiIndex)
+int BSBloodSplatterShaderPixelConstants_GetSize(int auiIndex, unsigned int)
 {
     return auiIndex == 0;
 }

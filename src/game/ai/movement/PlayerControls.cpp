@@ -63,6 +63,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace SpellAttack { struct Event; }
+
 // @f4 0x140f421e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -2405,7 +2408,8 @@ void Object::DeleteAndClear_ToggleRunHandler()
 // @f4 0x140f46ee0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<SpellAttack::Event>*,BSTEventSink<SpellAttack::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;
@@ -2442,7 +2446,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HeldStateHandler(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_HeldStateHandler(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<HeldStateHandler*,PlayerInputHandler*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2483,7 +2488,7 @@ struct PointerSearchArray
 
 // src: reasoned name; searches pointer entries from a supplied starting index.
 unsigned int FindPointerEntryFromIndex(PointerSearchArray* array, void* const* value,
-                                       unsigned int start)
+                                       unsigned int start, const ArrayEqualFunctor<PlayerInputHandler*,PlayerInputHandler*>& arFunctor)
 {
     unsigned int result = 0xffffffffu;
     for (unsigned int index = start;

@@ -101,7 +101,7 @@ void hkbLuaBase::closeLuaDebugger(void* vL)
 }
 
 // @f4 0x141a02b80  Havok/behavior/script/hkbscriptinit.cxx:106
-bool hkbLuaBase_isLuaDebuggerConnected()
+bool hkbLuaBase_isLuaDebuggerConnected(void* vL)
 {
     return false;
 }
@@ -1213,10 +1213,10 @@ void hkbInternal_hks_pushnamedcclosure(void)
 // @f4 0x141a03470  Havok/script/vm/virtualmachine/debug/vm-debug.cpp:1162
 struct Obj
 {
-    void hkbInternal_hks_profile();
+    void hkbInternal_hks_profile(int action);
 };
 
-void Obj::hkbInternal_hks_profile()
+void Obj::hkbInternal_hks_profile(int action)
 {
 }
 
@@ -16416,12 +16416,12 @@ struct StructProto {
     uint32_t m_hasBacking;
     uint8_t unk10[0x1c];
     uint32_t entries[1];
-    void addBacking();
+    void addBacking(hkbInternal::lua_State* s);
 };
 
 uint8_t hkbInternal_hks_StructProto_addSlotImpl(StructProto* self, const void* table, int a3, int a4);
 
-void StructProto::addBacking()
+void StructProto::addBacking(hkbInternal::lua_State* s)
 {
     uint8_t index = hkbInternal_hks_StructProto_addSlotImpl(this, &hkbInternal_hks_StaticStringCache_s_strings_24_m_flags, hkbInternal::TTABLE, 0xffff);
     entries[index * 6] = 2;

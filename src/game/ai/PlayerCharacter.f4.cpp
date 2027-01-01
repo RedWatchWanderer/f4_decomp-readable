@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSReadWriteLock.h"
@@ -12344,16 +12345,6 @@ public:
     uint64_t form18;
 };
 
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 class TESObjectREFR : public TESForm
 {

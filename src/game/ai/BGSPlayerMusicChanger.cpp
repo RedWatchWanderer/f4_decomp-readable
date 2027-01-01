@@ -15,6 +15,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct BGSActorDeathEvent;
+
 // @f4 0x140e8fe80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -351,7 +354,8 @@ bool BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl(ManagedObject* cons
 // @f4 0x140e90510  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<BGSActorDeathEvent>*,BSTEventSink<BGSActorDeathEvent>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;

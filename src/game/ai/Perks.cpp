@@ -22,6 +22,8 @@
 #include "types/Perks.h"
 #include "types/ReferenceCountedPerk.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1409c87e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Perks_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -1301,7 +1303,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_PerkRankData(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_PerkRankData(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<PerkRankData*,PerkRankData*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -1321,7 +1324,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BGSPerk_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BGSPerk_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSPerk*,BGSPerk*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -1428,7 +1432,7 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_PerkRankData(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_PerkRankData(const PointerArray* arArray, void* const& arValue, const ArrayEqualFunctor<PerkRankData*,PerkRankData*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -1486,7 +1490,8 @@ struct ListedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::Remove, one instance of the template). Removes the first occurrence of the
 // item, keeping the order of the rest; returns whether it was there.
-bool RemoveFirstEqual_PerkRankData(ListedItemArray* arArray, ListedItem* const* arValue)
+bool RemoveFirstEqual_PerkRankData(ListedItemArray* arArray, ListedItem* const* arValue,
+    const ArrayEqualFunctor<PerkRankData*,PerkRankData*>& arFunctor)
 {
     uint32_t index = static_cast<uint32_t>(-1);
     uint32_t count = arArray->size;

@@ -1437,11 +1437,13 @@ struct NativeNpcFunction
     const char* sDocString;
     NpcCallback predicate;
 
-    NativeNpcFunction* BSScript_NativeFunction0_TESNPC_int_ctor(const char* name, const char* scriptClass, NpcCallback callback);
+    NativeNpcFunction* BSScript_NativeFunction0_TESNPC_int_ctor(const char* name, const char* scriptClass, NpcCallback callback,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM);
 };
 
 NativeNpcFunction* NativeNpcFunction::BSScript_NativeFunction0_TESNPC_int_ctor(const char* asName, const char* asObjName,
-                                                          NpcCallback apStub)
+                                                          NpcCallback apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
     predicate = apStub;
@@ -1491,7 +1493,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESNPC_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_TESNPC_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -1540,7 +1543,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_TESNPC_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+Function* BSScript_NativeFunction0_TESNPC_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_TESNPC_bool_vftable;
@@ -1601,7 +1605,8 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_TESNPC_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
+ScopeObject* BSScript_NativeFunction1_TESNPC_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESNPC_void_bool_vftable;

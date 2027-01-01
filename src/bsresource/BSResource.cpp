@@ -23,6 +23,10 @@
 #include "shared/FixedString.h"
 #include "enums/BSResource.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+namespace BSResource { struct NameFoundEvent; }
+
 // @f4 0x141b7cd40  bsresource/BSResource.cpp:1619
 namespace ns_BSResource_PrepareName {
 inline bool IsPathSeparator(char character)
@@ -1211,7 +1215,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSResource_NameFoundEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSResource_NameFoundEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSResource::NameFoundEvent>*,BSTEventSink<BSResource::NameFoundEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

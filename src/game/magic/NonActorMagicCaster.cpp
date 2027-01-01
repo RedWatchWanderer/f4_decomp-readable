@@ -953,7 +953,7 @@ public:
 int NonActorMagicCaster_lambda_ada12217_operator_call(void* context, uint32_t* item, int flags);
 
 // src: reasoned name (visits each element until the visitor stops returning 1)
-void VisitArrayElements(FormIDArray* items, void* aFunctor)
+void VisitArrayElements(FormIDArray* items, void* aFunctor, bool abRemoveFast)
 {
     FormIDArrayIterator it = items->begin();
     int result = 1;

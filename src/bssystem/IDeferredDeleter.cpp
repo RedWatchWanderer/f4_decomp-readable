@@ -15,6 +15,8 @@
 #include "types/ct_data_s.h"
 #include "types/tree_desc_s.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141b657d0
 #pragma push_macro("Assert")
 #pragma push_macro("BL_CODES")
@@ -20421,7 +20423,7 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Index of the first element equal to item at or after start, or -1.
-int Find_IGCQueue(const ItemArray* arArray, ArrayItem* const* arValue, uint32_t aiStartIndex)
+int Find_IGCQueue(const ItemArray* arArray, ArrayItem* const* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<IGCQueue*,IGCQueue*>& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i)
@@ -20443,7 +20445,7 @@ struct ObjectArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqualFast_IGCQueue(ObjectArray* array, ListedObject** object)
+bool RemoveFirstEqualFast_IGCQueue(ObjectArray* array, ListedObject** object, const ArrayEqualFunctor<IGCQueue*,IGCQueue*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {

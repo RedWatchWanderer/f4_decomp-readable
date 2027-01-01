@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -3482,7 +3484,8 @@ static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
 
 // src: PC_PDB_2019 0x141260df0
 // SortedFind<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int> in the 2019 PC symbols; placeholder name kept (template: SortedFind<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int>)
-unsigned int SortedFind_uint_ArrayQuickSortFunctor(const RefArray& arArray, const RefHandle& arValue)
+unsigned int SortedFind_uint_ArrayQuickSortFunctor(const RefArray& arArray, const RefHandle& arValue,
+    const ArrayQuickSortFunctor<unsigned int>& arFunctor)
 {
     int high = (int)arArray.size;
     unsigned int foundIndex = 0xFFFFFFFFu;
@@ -13891,18 +13894,6 @@ void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocat
 
 // @f4 0x1410a1780  game/ai/combat/CombatPathBuilder.inl:305
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct Triangle {
   void *mesh;
   unsigned short index;
@@ -14090,18 +14081,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
 
 // @f4 0x1410a1a70  game/ai/combat/CombatPathBuilder.inl:305
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct Triangle {
   void *mesh;
   unsigned short index;

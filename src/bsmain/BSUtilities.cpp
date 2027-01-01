@@ -506,12 +506,6 @@ namespace ns_BSUtilities_RotateVector_2 {
 extern "C" float sinf(float value);
 extern "C" float cosf(float value);
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 extern int32_t uiaxisTable[][2];
 
 void BSUtilities_RotateVector_2(const NiPoint3& arVector, float afAngle, NiPoint3& arRotatedVector, unsigned int auiAxis)

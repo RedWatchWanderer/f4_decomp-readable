@@ -25472,7 +25472,8 @@ struct Handle {
 };
 
 // src: reasoned; address of entry i (a 16-bit index) of the held table. Name unknown.
-hknpShapeInstance* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals(const Handle* handle, short index)
+hknpShapeInstance* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals(const Handle* handle, short index,
+    signed char* buffer)
 {
     return &handle->table->m_instances_m_elements_m_data[index];
 }
@@ -25518,7 +25519,7 @@ struct hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16
 	Codec32* m_nodes_m_data;  // 00
 
 	Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index);
-	const Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const;
+	const Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index, bool useCache) const;
 };
 
 // Address of slot a_index.
@@ -25545,12 +25546,12 @@ struct SlotTable
 	Codec32* m_slots;  // 00
 
 	Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index);
-	const Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const;
+	const Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index, bool useCache) const;
 };
 
 
 // Address of slot a_index (read-only).
-const Codec32* SlotTable::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short node) const
+const Codec32* SlotTable::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short node, bool useCache) const
 {
 	return &m_slots[node];
 }
@@ -26145,10 +26146,10 @@ struct Array
     char pad[0x18];
     uint16_t current;           // 0x20
 
-    void hkcdDynamicTree_Tree_initializeRootContext(hkcdDynamicTree_Tree_NodeContext* out) const;
+    void hkcdDynamicTree_Tree_initializeRootContext(hkcdDynamicTree_Tree_NodeContext* out, bool useCache) const;
 };
 
-void Array::hkcdDynamicTree_Tree_initializeRootContext(hkcdDynamicTree_Tree_NodeContext* context) const
+void Array::hkcdDynamicTree_Tree_initializeRootContext(hkcdDynamicTree_Tree_NodeContext* context, bool useCache) const
 {
     context->m_index = current;
     Codec32* entry = context->m_node = &entries[current];

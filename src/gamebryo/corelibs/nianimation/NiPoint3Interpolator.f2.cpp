@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiPoint3Interpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -51,21 +53,6 @@ bool IsEqual(NiPoint3Interpolator* interpolator, NiPoint3Interpolator* pkObject)
 
 // @f4 0x141c42db0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:194
 namespace ns_NiPoint3Interpolator_Update_NiPoint3 {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 class NiAnimationKey {

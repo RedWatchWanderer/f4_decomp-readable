@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -13,15 +14,6 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* pData;
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    float x;
-    float y;
-    float z;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -394,15 +386,6 @@ float CombatAnimation_GetDistance(ScaledObject* self)
 
 // @f4 0x140ff9fd0  game/ai/combat/CombatAnimation.cpp:324
 namespace ns_CombatAnimation_GetDirection {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3& operator*=(const float& scale) { x *= scale; y *= scale; z *= scale; return *this; }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    float GetZAngleFromVector() const;
-};
 inline NiPoint3 operator*(const float& scale, const NiPoint3& v) { return NiPoint3(v.x * scale, v.y * scale, v.z * scale); }
 template<class T> class BSScrapArray { void* pScrapHeap; size_t allocator[3]; };
 namespace AnimationSystemUtils {

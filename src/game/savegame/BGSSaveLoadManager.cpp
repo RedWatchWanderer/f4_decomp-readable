@@ -82,6 +82,9 @@
 #include "layout/BSTSmartPointer_BoundScript.h"
 #include "layout/TES.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class BGSSaveLoadFileEntry;
+
 // @f4 0x140cec3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -654,13 +657,13 @@ struct BGSSaveLoadManager {
     char unknown000[0x130];
     Item* pSaveLoadFile;
 
-    bool BGSSaveLoadManager_SaveGameOnDisk(Item* item);
+    bool BGSSaveLoadManager_SaveGameOnDisk(Item* item, bool abAutoSave);
 };
 
 void BGSSaveLoadManager_CloseSaveFile(BGSSaveLoadManager* owner, Item* item, bool notify);
 
 // Switches to the item unless it is already current.
-bool BGSSaveLoadManager::BGSSaveLoadManager_SaveGameOnDisk(Item* apfile)
+bool BGSSaveLoadManager::BGSSaveLoadManager_SaveGameOnDisk(Item* apfile, bool abAutoSave)
 {
     if (apfile != pSaveLoadFile)
         BGSSaveLoadManager_CloseSaveFile(this, apfile, true);
@@ -4539,7 +4542,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSSaveLoadFileEntry(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSSaveLoadFileEntry(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BGSSaveLoadFileEntry*,BGSSaveLoadFileEntry*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -5585,7 +5589,8 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BGSSaveLoadFileEntry_ArrayEqualFunctor(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_BGSSaveLoadFileEntry_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BGSSaveLoadFileEntry*,BGSSaveLoadFileEntry*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {

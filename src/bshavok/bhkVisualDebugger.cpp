@@ -11,6 +11,11 @@
 #include "Setting.h"
 #include "layout/NiPointer_BSGeometry.h"
 
+struct hknpBodyId;
+class hkbCharacter;
+class NiNode;
+class bhkWorld;
+
 // @f4 0x141dc92b0  bshavok/bhkVisualDebugger.cpp:707
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_KillSDM()
@@ -19,13 +24,13 @@ void bhkVisualDebugger_KillSDM()
 
 // @f4 0x141dc92c0  bshavok/bhkVisualDebugger.cpp:732
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_AddWorld()
+void bhkVisualDebugger_AddWorld(bhkWorld& arWorld)
 {
 }
 
 // @f4 0x141dc92d0  bshavok/bhkVisualDebugger.cpp:748
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_RemoveWorld()
+void bhkVisualDebugger_RemoveWorld(bhkWorld& arWorld)
 {
 }
 
@@ -40,7 +45,7 @@ namespace ns_bhkVisualDebugger_SetObjectColor {
 extern __declspec(thread) volatile int etMemContextS;
 
 // src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
-void bhkVisualDebugger_SetObjectColor()
+void bhkVisualDebugger_SetObjectColor(const hknpBodyId& arBodyId, unsigned int auiColor)
 {
     etMemContextS = etMemContextS;
 }
@@ -48,13 +53,14 @@ void bhkVisualDebugger_SetObjectColor()
 
 // @f4 0x141dc9320  bshavok/bhkVisualDebugger.cpp:953
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_UpdateCamera()
+void bhkVisualDebugger_UpdateCamera(const hkVector4f& arhkvFrom, const hkVector4f& arhkvTo, const hkVector4f& arhkvUp, float afNearPlane,
+    float afFarPlane, float afFov, const char* apName)
 {
 }
 
 // @f4 0x141dc9330  bshavok/bhkVisualDebugger.cpp:972
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_CaptureMovie()
+void bhkVisualDebugger_CaptureMovie(const char* apFilename, unsigned int auiCaptureTimeSec)
 {
 }
 
@@ -66,7 +72,7 @@ void bhkVisualDebugger_EndCurrentCapture()
 
 // @f4 0x141dc9350  bshavok/bhkVisualDebugger.cpp:629
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_SetPortNumber()
+void bhkVisualDebugger_SetPortNumber(int aiPort)
 {
 }
 
@@ -101,18 +107,18 @@ bool bhkVisualDebugger_QShowDisabledAsserts()
 
 // @f4 0x141dc93a0  bshavok/bhkVisualDebugger.cpp:1007
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_DrawFootIKGeometry()
+void bhkVisualDebugger_DrawFootIKGeometry(hkbCharacter& arCharacter, const hkQsTransformf& arGameWorldFromModel)
 {
 }
 
 // @f4 0x141dc93b0  bshavok/bhkVisualDebugger.cpp:1047
-void bhkVisualDebugger_SetDebugDisplayNode()
+void bhkVisualDebugger_SetDebugDisplayNode(NiNode* apNode, const bhkWorld* apDisplayWorld)
 {
 }
 
 // @f4 0x141dc93c0  bshavok/bhkVisualDebugger.cpp:1088
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_UpdateDebugDisplay()
+void bhkVisualDebugger_UpdateDebugDisplay(const bhkWorld* apDisplayWorld)
 {
 }
 
@@ -124,7 +130,7 @@ void bhkVisualDebugger_RefreshBody()
 
 // @f4 0x141dc93e0  bshavok/bhkVisualDebugger.cpp:1133
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_ToggleLocalProcess()
+void bhkVisualDebugger_ToggleLocalProcess(int aiProcessTag)
 {
 }
 

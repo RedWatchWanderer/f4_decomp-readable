@@ -25,6 +25,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413e9df0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -282,7 +284,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
+    virtual uint64_t Read(uint32_t, uint64_t) = 0;
 };
 
 uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aStorage, uint64_t arg3, uint64_t arg4)
@@ -291,7 +293,7 @@ uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aSto
     const uint64_t callResult1 = GameScript_ReadFormIDFromSave(aStorage, self + 0x10, arg3, arg4);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aStorage);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_30*>(aStorage)->Invoke(1, reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_30*>(aStorage)->Read(1, reinterpret_cast<uintptr_t>(&outputValue1));
         if (!(static_cast<uint32_t>(callResult2) != 0)) {
             const uint8_t value4 = outputValue1;
             *reinterpret_cast<uint8_t*>(self + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
@@ -1685,7 +1687,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESFaction_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_TESFaction_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -1757,11 +1760,13 @@ struct NativeFactionFunction
     const char* sDocString;
     FactionCallback callback;
 
-    NativeFactionFunction* BSScript_NativeFunction0_TESFaction_void_ctor(const char* name, const char* scriptClass, FactionCallback invoke);
+    NativeFactionFunction* BSScript_NativeFunction0_TESFaction_void_ctor(const char* name, const char* scriptClass, FactionCallback invoke,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM);
 };
 
 NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction0_TESFaction_void_ctor(const char* asName, const char* asObjName,
-                                                           FactionCallback apStub)
+                                                           FactionCallback apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
     callback = apStub;
@@ -1811,7 +1816,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_TESFaction_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+Function* BSScript_NativeFunction0_TESFaction_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_TESFaction_bool_vftable;
@@ -1901,11 +1907,13 @@ struct NativeFactionFunction
     const char* sDocString;
     FactionCallback callback;
 
-    NativeFactionFunction* BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor(const char* name, const char* scriptClass, FactionCallback function);
+    NativeFactionFunction* BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor(const char* name, const char* scriptClass, FactionCallback function,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM);
 };
 
 NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor(const char* asName, const char* asObjName,
-                                                            FactionCallback apStub)
+                                                            FactionCallback apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 1);
     callback = apStub;
@@ -1969,7 +1977,8 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_TESFaction_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
+ScopeObject* BSScript_NativeFunction1_TESFaction_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESFaction_void_bool_vftable;
@@ -2018,7 +2027,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_TESFaction_void_int_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction2_TESFaction_void_int_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 2);
 	apThis->pCallback = apStub;
@@ -2070,7 +2080,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_TESFaction_void_bool_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction2_TESFaction_void_bool_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 2);
 	apThis->pCallback = apStub;

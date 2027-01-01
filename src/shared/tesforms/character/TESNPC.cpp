@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/character/TESNPC in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -113,6 +115,10 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/BSTArray_BGSHeadPart.h"
 #include "layout/TESNPC.h"
+#include "TESObjectREFR.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
+class MenuOpenCloseEvent;
 
 // @f4 0x1405ae4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -5071,7 +5077,6 @@ namespace ns_TESNPC_CalculateDoFavor {
 class Actor;
 class BGSDialogueBranch;
 class TESFaction;
-class TESObjectREFR;
 
 enum COMMAND_REFUSAL_TYPE { COMMAND_REFUSAL_NONE = 0, COMMAND_REFUSAL_ANY = 1, COMMAND_REFUSAL_MORAL = 3 };
 enum FIGHT_REACTION { kAlly = 2, kFriend = 3 };
@@ -5083,19 +5088,6 @@ public:
     bool ProcessGreet(Actor* actor, DIALOGUE_TYPE type, DIALOGUE_SUBTYPE subtype, TESObjectREFR* target,
                       BGSDialogueBranch* branch, bool force, bool allowCombat, bool command, bool forceSubtitle);
     void SetPCapLineFired(bool fired);
-};
-
-class TESObjectREFR {
-public:
-    bool IsDead(bool includeDying) const { return vtable->isDead(this, includeDying); }
-
-private:
-    struct VTable {
-        const void* precedingEntries[0x600 / sizeof(void*)];
-        bool (*isDead)(const TESObjectREFR*, bool);
-    };
-    const VTable* vtable;
-    unsigned char referenceData[0x110 - sizeof(void*)];
 };
 
 class Actor : public TESObjectREFR {
@@ -6145,18 +6137,6 @@ namespace ns_TESNPC_ConvertFloatToMorphWeight {
 // addr: 0x1405bac70
 // src: PC_PDB_2019 0x1405bac70
 // src: reasoned from the name TESNPC::ConvertFloatToMorphWeight(afWeight, arkWeight), blends the three body morph corners over a weight of 0 to 100
-
-struct NiPoint3
-{
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    NiPoint3& operator=(const NiPoint3& arPt) { x = arPt.x; y = arPt.y; z = arPt.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-};
 
 extern NiPoint3 NiPoint3_UNIT_X;     // morph weight at 0
 extern NiPoint3 NiPoint3_UNIT_Y;     // morph weight at 100
@@ -13496,7 +13476,8 @@ struct ObjectArray
     uint32_t count;
 };
 
-int32_t Find_MenuOpenCloseEvent_ArrayEqualFunctor(const ObjectArray* arArray, Object* const& arValue, uint32_t aiStartIndex)
+int32_t Find_MenuOpenCloseEvent_ArrayEqualFunctor(const ObjectArray* arArray, Object* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MenuOpenCloseEvent>*,BSTEventSink<MenuOpenCloseEvent>*>& arFunctor)
 {
     const uint32_t isize = arArray->count;
     int32_t found = -1;
@@ -13530,7 +13511,8 @@ int32_t Find_BSTEventSink_MenuOpenCloseEvent(BSTArray_BSTEventSink_MenuOpenClose
 }   // namespace ns_Find_BSTEventSink_MenuOpenCloseEvent
 
 // @f4 0x1405c5600  bscore/bstarrayalg.h:197
-int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BGSHeadPart*,BGSHeadPart*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -13551,7 +13533,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSHeadPart_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSHeadPart_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSHeadPart*,BGSHeadPart*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -13643,7 +13626,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSRelationship(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSRelationship(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSRelationship*,BGSRelationship*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -13813,7 +13797,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESNPC(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESNPC(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESBoundObject*,TESBoundObject*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -17443,7 +17428,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_MenuOpenCloseEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_MenuOpenCloseEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<MenuOpenCloseEvent>*,BSTEventSink<MenuOpenCloseEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -17948,7 +17934,8 @@ struct BSTArray_TESBoundObject_ptr
 };
 
 // Removes the first occurrence of the item, keeping the order; true when it was found.
-bool RemoveFirstEqual_TESBoundObject(BSTArray_TESBoundObject_ptr* arArray, void* const* arValue)
+bool RemoveFirstEqual_TESBoundObject(BSTArray_TESBoundObject_ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<TESBoundObject*,TESBoundObject*>& arFunctor)
 {
     uint32_t count = arArray->base.size;
     int index = -1;

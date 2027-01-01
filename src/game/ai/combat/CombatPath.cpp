@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatPath in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -3268,7 +3271,7 @@ struct BSPathingRequest
     virtual void vf10();
     virtual void FinishedPath(BSPathingSolution**);
     virtual void vf12();
-    virtual void vf13(int);
+    virtual void FinishedBuilding(int);
     long refCount;
     uint32_t unk_c;
     uint8_t loc1[0x48];
@@ -3332,7 +3335,7 @@ bool CombatPathRequestStraightPath::Build(CombatPath* apPath)
         _InterlockedIncrement((long*)&sppath->refCount);
     }
     this->spRequest->FinishedPath(&sppath);
-    this->spRequest->vf13(0);
+    this->spRequest->FinishedBuilding(0);
     BSPathingRequest* req = this->spRequest;
     if (req)
     {
@@ -5079,17 +5082,6 @@ void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor*
 
 // @f4 0x1411de4b0  game/ai/combat/CombatPath.cpp:1676
 namespace ns_CombatPathDestinationActor_CalculateActorLocation {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-
-    float x, y, z;
-};
 
 class CombatPath;
 
@@ -5263,12 +5255,6 @@ extern float DEG_5_CombatPath;
 
 float GetAngleDelta_BGSProcedureActivate(float a, float b);
 float Actor_GetAimHeading(void* form);
-
-struct TESObjectREFR
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 class CombatPathDestinationFollowActor
 {

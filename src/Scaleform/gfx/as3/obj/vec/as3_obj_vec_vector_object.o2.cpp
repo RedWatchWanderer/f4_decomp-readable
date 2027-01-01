@@ -1103,7 +1103,7 @@ struct Traits
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
-    virtual VMAbcFile* unknown038();
+    virtual VMAbcFile* GetFilePtr();
 };
 
 struct Vector_object
@@ -1116,7 +1116,7 @@ VMAbcFile* Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_object_GetFilePtr(const V
 {
     Traits* enclosedClassTraits = object->EnclosedClassTraits;
     if (enclosedClassTraits != nullptr)
-        return enclosedClassTraits->unknown038();
+        return enclosedClassTraits->GetFilePtr();
     return nullptr;
 }
 

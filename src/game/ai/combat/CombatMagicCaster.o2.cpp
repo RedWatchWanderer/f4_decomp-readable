@@ -821,7 +821,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual float ClearData(uint64_t, uint64_t, uint32_t) = 0;
+    virtual float CheckResistance(uint64_t, uint64_t, uint32_t) = 0;
 };
 
 float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t arg3, float afMagnitude)
@@ -836,7 +836,7 @@ float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t a
                 const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
                 const uint64_t value611 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x10);
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>((value571 + 0x110));
-                const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->ClearData(value611, apEffect, 0);
+                const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->CheckResistance(value611, apEffect, 0);
                 return (fresistance * afMagnitude);
             } else {
                 return afMagnitude;

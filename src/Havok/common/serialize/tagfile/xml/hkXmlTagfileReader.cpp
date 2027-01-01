@@ -1582,7 +1582,7 @@ public:
     virtual void setString();
     virtual void asReal();
     virtual void setReal();
-    virtual void setHandle(const void* handle, void* obj);
+    virtual void assign(const void* handle, void* obj);
 };
 
 // src: PC_PDB_2019 (hkDataObject_Value)
@@ -1591,7 +1591,7 @@ struct hkDataObject_Value
     hkDataArrayImpl* m_impl;
     const void* m_handle;
 
-    void setNull() { m_impl->setHandle(m_handle, 0); }
+    void setNull() { m_impl->assign(m_handle, 0); }
 };
 
 struct ReferenceInfo
@@ -1800,23 +1800,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkXmlTagfileReader
 
@@ -1829,23 +1812,6 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
     uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
 };
 
 template struct hkArray<Elem>;

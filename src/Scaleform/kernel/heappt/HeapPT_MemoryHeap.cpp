@@ -686,7 +686,8 @@ struct Object
 
 void Scaleform_HeapPT_AllocEngine_Alloc(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, unsigned __int64 size, unsigned __int64 align)
+void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, unsigned __int64 size, unsigned __int64 align,
+    const Scaleform::AllocInfo* info)
 {
 	Scaleform_HeapPT_AllocEngine_Alloc(apThis->uc8, size, align);
 }
@@ -704,7 +705,7 @@ struct Object
 
 void Scaleform_HeapPT_AllocEngine_Alloc_2(unsigned __int64, unsigned __int64);
 
-void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2(Object* apThis, void*, unsigned __int64 size)
+void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2(Object* apThis, void*, unsigned __int64 size, const Scaleform::AllocInfo* info)
 {
 	Scaleform_HeapPT_AllocEngine_Alloc_2(apThis->uc8, size);
 }
@@ -717,7 +718,7 @@ void* Scaleform_HeapPT_AllocEngine_Alloc(Allocator* a_allocator, size_t a_size, 
 
 struct MemoryHeapPT
 {
-	void* Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t a_size, size_t a_alignment);
+	void* Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t a_size, size_t a_alignment, const Scaleform::AllocInfo* info);
 
 	void* unk000;  // 00
 	void* pPrev;  // 08
@@ -748,7 +749,7 @@ struct MemoryHeapPT
 };
 
 // Allocates through the allocator held at +0xC8 (size and alignment passed on).
-void* MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t size, size_t align)
+void* MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t size, size_t align, const Scaleform::AllocInfo* info)
 {
 	return Scaleform_HeapPT_AllocEngine_Alloc(pEngine, size, align);
 }

@@ -47,6 +47,8 @@
 #include "layout/BSTArray_CollectQualifyingIdlesHelperData.h"
 #include "layout/BSTArray_CollectQualifyingSubgraphsHelperData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140198cb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInteractionUtils_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2418,7 +2420,8 @@ uint32_t Find_CollectQualifyingSubgraphsHelperData(SearchCollection* arArray, vo
 }   // namespace ns_Find_CollectQualifyingSubgraphsHelperData
 
 // @f4 0x14019f110  bscore/bstarrayalg.h:197
-int32_t Find_SubgraphIdentifier(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_SubgraphIdentifier(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<SubgraphIdentifier,SubgraphIdentifier>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

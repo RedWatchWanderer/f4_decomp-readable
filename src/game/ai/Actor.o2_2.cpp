@@ -121,6 +121,16 @@
 #include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
 #include "layout/bhkNPCollisionObject.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace ActorItemEquipped { struct Event; }
+namespace ActorKill { struct Event; }
+namespace AssaultCrime { struct Event; }
+namespace AttachReference { struct Event; }
+namespace DisarmedEvent { struct Event; }
+namespace FactionRankChange { struct Event; }
+namespace GrandTheftHorse { struct Event; }
+namespace MurderCrime { struct Event; }
+
 // @f4 0x140dc9270  game/ai/Actor.cpp:19032
 namespace ns_Actor_lambda_0b9c2137_operator_call {
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -5385,7 +5395,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSMovementDataChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSMovementDataChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSMovementDataChangedEvent>*,BSTEventSink<BSMovementDataChangedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5423,7 +5434,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSSubGraphActivationUpdate_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSSubGraphActivationUpdate_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSSubGraphActivationUpdate>*,BSTEventSink<BSSubGraphActivationUpdate>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5461,7 +5473,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ActorItemEquipped_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ActorItemEquipped_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ActorItemEquipped::Event>*,BSTEventSink<ActorItemEquipped::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5499,7 +5512,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ActorKill_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ActorKill_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ActorKill::Event>*,BSTEventSink<ActorKill::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5537,7 +5551,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_AssaultCrime_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_AssaultCrime_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<AssaultCrime::Event>*,BSTEventSink<AssaultCrime::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5575,7 +5590,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_AttachReference_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_AttachReference_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<AttachReference::Event>*,BSTEventSink<AttachReference::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5613,7 +5629,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DisarmedEvent_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_DisarmedEvent_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<DisarmedEvent::Event>*,BSTEventSink<DisarmedEvent::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5652,10 +5669,12 @@ struct PointerArray {
     uint32_t capacity;
     uint32_t size;
 
-    uint32_t Find_FactionRankChange_Event_ArrayEqualFunctor(void* const& value, uint32_t first) const;
+    uint32_t Find_FactionRankChange_Event_ArrayEqualFunctor(void* const& value, uint32_t first,
+    const ArrayEqualFunctor<BSTEventSink<FactionRankChange::Event>*,BSTEventSink<FactionRankChange::Event>*>& arFunctor) const;
 };
 
-uint32_t PointerArray::Find_FactionRankChange_Event_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex) const {
+uint32_t PointerArray::Find_FactionRankChange_Event_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FactionRankChange::Event>*,BSTEventSink<FactionRankChange::Event>*>& arFunctor) const {
     uint32_t foundIndex = uint32_t(-1);
     for (uint32_t index = aiStartIndex; index < size && foundIndex == uint32_t(-1); ++index) {
         if (entries[index] == arValue)
@@ -5692,7 +5711,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_GrandTheftHorse(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_GrandTheftHorse(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<GrandTheftHorse::Event>*,BSTEventSink<GrandTheftHorse::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5734,7 +5754,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MurderCrime_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_MurderCrime_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MurderCrime::Event>*,BSTEventSink<MurderCrime::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5772,7 +5793,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkCharacterMoveFinishEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_bhkCharacterMoveFinishEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<bhkCharacterMoveFinishEvent>*,BSTEventSink<bhkCharacterMoveFinishEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5810,7 +5832,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkCharacterStateChangeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_bhkCharacterStateChangeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<bhkCharacterStateChangeEvent>*,BSTEventSink<bhkCharacterStateChangeEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5906,7 +5929,7 @@ namespace ns_Find_TESPackage_BSScrapArrayAllocator {
 // src: reasoned (an array of pointers at 0x08, its size at 0x18)
 struct PointerList
 {
-    uint32_t Find_TESPackage_BSScrapArrayAllocator(void* const* item, uint32_t start) const;
+    uint32_t Find_TESPackage_BSScrapArrayAllocator(void* const* item, uint32_t start, const ArrayEqualFunctor<TESPackage*,TESPackage*>& arFunctor) const;
 
     uint64_t unk00;
     void**   items; // 0x08
@@ -5915,7 +5938,8 @@ struct PointerList
 };
 
 // The index of the item at or after the start, or 0xFFFFFFFF.
-uint32_t PointerList::Find_TESPackage_BSScrapArrayAllocator(void* const* arValue, uint32_t aiStartIndex) const
+uint32_t PointerList::Find_TESPackage_BSScrapArrayAllocator(void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESPackage*,TESPackage*>& arFunctor) const
 {
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = aiStartIndex; i < size && index == 0xFFFFFFFF; ++i)
@@ -5935,7 +5959,8 @@ struct BSTArray_TESPackage_ptr {
     uint32_t iSize;
 };
 
-uint32_t Find_TESPackage_ArrayEqualFunctor(const BSTArray_TESPackage_ptr* arArray, void* const* arValue, uint32_t aiStartIndex)
+uint32_t Find_TESPackage_ArrayEqualFunctor(const BSTArray_TESPackage_ptr* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESPackage*,TESPackage const*>& arFunctor)
 {
     uint32_t index = UINT32_MAX;
     for (uint32_t current = aiStartIndex; current < arArray->iSize && index == UINT32_MAX; ++current) {
@@ -17113,7 +17138,8 @@ struct BSTArray_BSTEventSink_MurderCrime_Event__ptr {
 };
 
 // src: reasoned from loop semantics - linear search of a pointer array for a value
-bool PointerArrayContains(const BSTArray_BSTEventSink_MurderCrime_Event__ptr* arArray, void* const* arValue)
+bool PointerArrayContains(const BSTArray_BSTEventSink_MurderCrime_Event__ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTEventSink<MurderCrime::Event>*,BSTEventSink<MurderCrime::Event>*>& arFunctor)
 {
     uint32_t count = arArray->iSize;
     uint32_t i = 0;
@@ -17270,13 +17296,13 @@ struct PointerArray
 
 struct PointerArrayOwner
 {
-	bool IsInArray_TESBoundObject(void* const& a_item);
+	bool IsInArray_TESBoundObject(void* const& a_item, const ArrayEqualFunctor<TESBoundObject*,TESBoundObject*>& arFunctor);
 
 	uint64_t unk00;        // 00
 	PointerArray items;    // 08
 };
 
-bool PointerArrayOwner::IsInArray_TESBoundObject(void* const& arValue)
+bool PointerArrayOwner::IsInArray_TESBoundObject(void* const& arValue, const ArrayEqualFunctor<TESBoundObject*,TESBoundObject*>& arFunctor)
 {
 	return items.IndexOf(arValue) != 0xFFFFFFFF;
 }
@@ -17315,11 +17341,11 @@ struct PointerArrayHolder {
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_TESPackage(void* const& item);
+    bool IsInArray_TESPackage(void* const& item, const ArrayEqualFunctor<TESPackage*,TESPackage*>& arFunctor);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_TESPackage(void* const& arValue)
+bool PointerArrayHolder::IsInArray_TESPackage(void* const& arValue, const ArrayEqualFunctor<TESPackage*,TESPackage*>& arFunctor)
 {
     uint32_t size = count.size;
     int32_t index = -1;
@@ -17450,7 +17476,8 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 {
 };
 
 // src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
+bool SegmentedPointerArray_Contains(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue,
+    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor)
 {
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);

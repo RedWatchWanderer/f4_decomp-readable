@@ -1158,7 +1158,7 @@ struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_LeafData
 void hkAlgorithm_insertionSort_hkAabb16(void*, int);
 void hkAabb16_setExtents(void*, void*, int);
 
-void buildLeafIncremental(void* leaf, hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_LeafData* leafData)
+void buildLeafIncremental(void* leaf, hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_LeafData* leafData, hknpBody* bodies)
 {
     hkAabb16_setExtents(leaf, leafData->m_aabbs, leafData->m_numAabbs);
     hkAlgorithm_insertionSort_hkAabb16(leafData->m_aabbs, leafData->m_numAabbs);

@@ -19,6 +19,8 @@
 #include "layout/Ptr_Palette.h"
 #include "layout/Render_ImageData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14204d5b0  bsmenu/win32/BSScaleformRenderer_Win32.cpp:60
 namespace ns_BSScaleformRenderer_dtor {
 // Forward declarations for callees
@@ -629,7 +631,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SFRendererInitializedEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_SFRendererInitializedEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<SFRendererInitializedEvent>*,BSTEventSink<SFRendererInitializedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

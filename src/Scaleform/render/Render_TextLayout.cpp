@@ -1704,7 +1704,7 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
 // Reasoned: Scaleform::Memory::Realloc on the global heap.
-void* Scaleform_AllocatorBaseLH_74_Realloc(void* p, uint64_t newSize)
+void* Scaleform_AllocatorBaseLH_74_Realloc(void* p, uint64_t newSize, const char*, unsigned int)
 {
     return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize);
 }

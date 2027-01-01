@@ -27,6 +27,8 @@
 #include "types/NiRTTI.h"
 #include "types/bhkCharacterRigidBody.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141dc98f0  bshavok/bhkCharRigidBodyController.cpp:48
 namespace ns_bhkCharRigidBodyControllerCinfo_ctor {
 // Constructors initialising the rigid-body controller's cinfo object.  src: RTTI
@@ -3300,7 +3302,7 @@ void bhkCharRigidBodyController::CheckStickyCollisions()
 }   // namespace ns_bhkCharRigidBodyController_CheckStickyCollisions
 
 // @f4 0x141dccd30  bscore/bstarrayalg.h:197
-int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<hknpBody const*,hknpBody const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

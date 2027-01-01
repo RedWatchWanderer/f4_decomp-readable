@@ -128,6 +128,10 @@
 #include "layout/BSTTuple_BGSLocationRefType.h"
 #include "layout/TESQuest.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace QuestStatus { struct Event; }
+namespace TESQuestEvent { struct Event; }
+
 // @f4 0x1405d3f40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuest_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -9880,13 +9884,6 @@ struct RefHeader {
     volatile long refs; // +8
 };
 
-// Resolved object.  src: reasoned name
-struct TESObjectREFR {
-    char pad000[0x10];
-    uint32_t iFormFlags;     // +0x10
-    char pad014[0xa4];
-    void* pParentCell;      // +0xb8
-};
 
 // Flushes the queued reference and releases it.  src: reasoned name
 int TESQuest_lambda_70f841fb_operator_call(void* self, void* parameter0, layout::BSPointerHandle_TESObjectREFR* ahRef)
@@ -12757,7 +12754,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_QuestStatus_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_QuestStatus_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<QuestStatus::Event>*,BSTEventSink<QuestStatus::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -12795,7 +12793,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuestEvent_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESQuestEvent_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<TESQuestEvent::Event>*,BSTEventSink<TESQuestEvent::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -12856,10 +12855,10 @@ struct EntryArray
     size_t capacity;
     uint32_t count;
 
-    uint32_t Find_BGSScene(CollectionEntry* const& entry, uint32_t start) const;
+    uint32_t Find_BGSScene(CollectionEntry* const& entry, uint32_t start, const ArrayEqualFunctor<BGSScene*,BGSScene*>& arFunctor) const;
 };
 
-uint32_t EntryArray::Find_BGSScene(CollectionEntry* const& arValue, uint32_t aiStartIndex) const
+uint32_t EntryArray::Find_BGSScene(CollectionEntry* const& arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<BGSScene*,BGSScene*>& arFunctor) const
 {
     const uint32_t missing = uint32_t(-1);
     uint32_t found = missing;
@@ -12899,7 +12898,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESGlobal(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESGlobal(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESGlobal*,TESGlobal*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -12961,7 +12961,7 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESTopic(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESTopic(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<TESTopic*,TESTopic*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -12994,7 +12994,8 @@ int32_t Find_TESTopic_BSTArrayHeapAllocator_TESTopic(BSTArray_TESTopic_ptr* arAr
 
 // @f4 0x1405e6e60  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
         const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
@@ -19797,7 +19798,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_QuestStatus_Event_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_QuestStatus_Event_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<QuestStatus::Event>*,BSTEventSink<QuestStatus::Event>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -19837,7 +19839,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuestEvent_Event_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_TESQuestEvent_Event_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<TESQuestEvent::Event>*,BSTEventSink<TESQuestEvent::Event>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -19877,7 +19880,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESGlobal(PointerArray* arArray, void** arValue) {
+bool IsInArray_TESGlobal(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<TESGlobal*,TESGlobal*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -19916,11 +19919,12 @@ struct PointerArrayHolder {
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_TESQuestTarget_BSScrapArrayAllocator(void* const& item);
+    bool IsInArray_TESQuestTarget_BSScrapArrayAllocator(void* const& item, const ArrayEqualFunctor<TESQuestTarget*,TESQuestTarget*>& arFunctor);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_TESQuestTarget_BSScrapArrayAllocator(void* const& arValue)
+bool PointerArrayHolder::IsInArray_TESQuestTarget_BSScrapArrayAllocator(void* const& arValue,
+    const ArrayEqualFunctor<TESQuestTarget*,TESQuestTarget*>& arFunctor)
 {
     uint32_t size = count.size;
     int32_t index = -1;
@@ -19942,7 +19946,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuestTarget_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_TESQuestTarget_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<TESQuestTarget*,TESQuestTarget*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -20010,10 +20015,12 @@ struct EntryArray
     uint32_t growth;
     uint32_t count;
 
-    bool IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor(const BGSInstancedQuestObjective& key) const;
+    bool IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor(const BGSInstancedQuestObjective& key,
+    const ArrayEqualFunctor<BGSInstancedQuestObjective,BGSInstancedQuestObjective>& arFunctor) const;
 };
 
-bool EntryArray::IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor(const BGSInstancedQuestObjective& arValue) const
+bool EntryArray::IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor(const BGSInstancedQuestObjective& arValue,
+    const ArrayEqualFunctor<BGSInstancedQuestObjective,BGSInstancedQuestObjective>& arFunctor) const
 {
     const uint32_t end = count;
     const uint32_t missing = uint32_t(-1);
@@ -20244,7 +20251,8 @@ struct BSTArray {
 
 extern void BSTArray_Remove_BSPointerHandle_4(BSTArray* arr, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTSmallArrayHeapAllocator(BSTArray* arArray, const uint32_t* arValue) {
+bool RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTSmallArrayHeapAllocator(BSTArray* arArray, const uint32_t* arValue,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor) {
     int32_t idx = -1;
     uint32_t count = arArray->iSize;
     for (uint32_t i = 0; i < count && idx == -1; ++i) {
@@ -21772,11 +21780,11 @@ struct NodeList : BlockAllocatorBase
         head = node;
     }
 
-    NodeList* BSTBTree_ctor_BSPointerHandle_TESQuest();
+    NodeList* BSTBTree_ctor_BSPointerHandle_TESQuest(unsigned int auiBaseSize);
 };
 
 // Constructor.
-NodeList* NodeList::BSTBTree_ctor_BSPointerHandle_TESQuest()
+NodeList* NodeList::BSTBTree_ctor_BSPointerHandle_TESQuest(unsigned int auiBaseSize)
 {
     this->NodeList::NodeList();
     return this;
@@ -21826,7 +21834,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTBTreePolicy_ctor_BSPointerHandle(Object* object)
+Object* BSTBTreePolicy_ctor_BSPointerHandle(Object* object, unsigned int)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
@@ -21958,10 +21966,10 @@ struct BlockPool : PoolAllocator {
     PoolBlock* first;
     PoolBlock* freeBlocks;
 
-    BlockPool* BSTHashMapBase_ctor_BSPointerHandle_TESQuest();
+    BlockPool* BSTHashMapBase_ctor_BSPointerHandle_TESQuest(unsigned int auiBaseSize);
 };
 
-BlockPool* BlockPool::BSTHashMapBase_ctor_BSPointerHandle_TESQuest() {
+BlockPool* BlockPool::BSTHashMapBase_ctor_BSPointerHandle_TESQuest(unsigned int auiBaseSize) {
     BSTObjectArenaScrapAllocBase_ctor();
     blockCapacity = 8;
     count = 0;

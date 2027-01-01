@@ -37,6 +37,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140fba9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1875,13 +1877,6 @@ struct Object5
     unsigned int m360; // +0x360
 };
 
-struct NiPoint3
-{
-    float x; // +0x0
-    float y; // +0x4
-    float z; // +0x8
-};
-
 struct UpdateData
 {
     float fTime; // +0x0
@@ -2866,7 +2861,8 @@ namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard_2 {
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_Hazard(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
+int Find_Hazard(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2950,7 +2946,8 @@ uint32_t BSTArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5::BSTArray_F
 
 struct UIntArray
 {
-    bool IsInArray_Hazard(const uint32_t& a_item) const;
+    bool IsInArray_Hazard(const uint32_t& a_item,
+    const ArrayEqualFunctor<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> > >& arFunctor) const;
 
     uint32_t* data;
     unsigned int capacity;
@@ -2958,7 +2955,8 @@ struct UIntArray
     unsigned int size;
 };
 
-bool UIntArray::IsInArray_Hazard(const uint32_t& a_item) const
+bool UIntArray::IsInArray_Hazard(const uint32_t& a_item,
+    const ArrayEqualFunctor<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> > >& arFunctor) const
 {
     unsigned int count = size;
     int found = -1;

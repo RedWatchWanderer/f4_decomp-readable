@@ -2776,7 +2776,7 @@ struct CombatPathingSearchPolicyStandard
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
 
@@ -2832,7 +2832,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindCover_Com
     {
         if (_InterlockedDecrement(&request.GoalData_spCoverSearch->m_uiRefCount) == 0)
         {
-            request.GoalData_spCoverSearch->vf1();
+            request.GoalData_spCoverSearch->DeleteThis();
         }
     }
 
@@ -2880,7 +2880,7 @@ struct CombatPathingSearchPolicyStandard
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -2925,7 +2925,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindCover_Com
     {
         if (_InterlockedDecrement((long*)&tmp.GoalData_spCoverSearch->m_uiRefCount) == 0)
         {
-            tmp.GoalData_spCoverSearch->vf1();
+            tmp.GoalData_spCoverSearch->DeleteThis();
         }
     }
     if (tmp.spRequest != 0)

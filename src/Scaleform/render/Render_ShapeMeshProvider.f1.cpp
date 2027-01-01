@@ -2475,9 +2475,9 @@ class VertexOutput
 public:
     virtual void unk00();
     virtual bool BeginOutput(const VertexFill* apFill, unsigned int auiCount, const void* apData);
-    virtual void unk10();
-    virtual void addTriangles(void* apA, unsigned int auiB, void* apOut, int aiCount);
-    virtual void addIndices(void* apA, unsigned int auiB, void* apOut, int aiCount);
+    virtual void EndOutput();
+    virtual void SetVertices(void* apA, unsigned int auiB, void* apOut, int aiCount);
+    virtual void SetIndices(void* apA, unsigned int auiB, void* apOut, int aiCount);
 };
 class ShapeMeshProvider
 {
@@ -2499,9 +2499,9 @@ bool ShapeMeshProvider::createNullMesh(VertexOutput* pout, unsigned int drawLaye
     vfill.unk18 = 0;
     if (!pout->BeginOutput(&vfill, 1, Scaleform_Render_Matrix2x4_float_Identity))
         return false;
-    pout->addTriangles(0, 0, &ver, 1);
-    pout->addIndices(0, 0, tri, 3);
-    pout->unk10();
+    pout->SetVertices(0, 0, &ver, 1);
+    pout->SetIndices(0, 0, tri, 3);
+    pout->EndOutput();
     return true;
 }
 }}

@@ -17,6 +17,8 @@
 #include "types/bhkPhysicsSystem.h"
 #include "types/hkpConstraintData.h"
 
+class bhkNPCollisionObjectUnlinked;
+
 // @f4 0x141d80350  bshavok/bhkNPCollisionObject.cpp:774
 namespace ns_bhkNPCollisionObject_SetTransform {
 struct hknpBodyId { hknpBodyId() : m_value(0x7fffffff) {} uint32_t m_value; };
@@ -1689,7 +1691,8 @@ void bhkNPCollisionObjectBase_LockMotion(Object* apArg1)
 
 // @f4 0x141d83220  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked()
+void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(const NiPointer<bhkNPCollisionObjectUnlinked>&,
+    const NiPointer<bhkNPCollisionObjectUnlinked>&)
 {
 }
 

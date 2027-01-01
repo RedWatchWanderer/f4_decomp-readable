@@ -13,6 +13,7 @@
 #include <string.h>
 #include "fields/LoadedReferenceMap.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140379a70  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:46
 namespace ns_LoadedReferenceMap_AddReference {
@@ -346,18 +347,6 @@ public:
             DeleteThis();
     }
     long uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
 };
 
 template <class T, class M>

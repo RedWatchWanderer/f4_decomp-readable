@@ -37,7 +37,7 @@ void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
 
 // @f4 0x141b1f640  bscore/HeapBlocks.cpp:69
 // Returns zero.
-int HeapBlock_VerifyMemoryCommitted()
+int HeapBlock_VerifyMemoryCommitted(const HeapBlock* apBlock, unsigned __int64 auiExpectedSize, unsigned int auiPageSize)
 {
     return 0;
 }
