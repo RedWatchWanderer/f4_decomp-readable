@@ -6070,7 +6070,7 @@
 "?hkbEventSequencedData_vftable@ns_getVtablehkbEventSequencedData@@3PAEA":"0x142def1c8",
 "?hkbEventSequencedData_vftable@ns_hkbEventSequencedData_ctor_hkFinishLoadedObjectFlag@@3PAEA":"0x142def1c8",
 "?hkbEvent_Members@ns_init_hkbEventClass@@3PAEA":"0x142dee8b0",
-"?hkbIntVariableSequencedDataClass@ns_init_hkbIntVariableSequencedDataClass@@3PAEA":"0x145b09ef0",
+"?hkbIntVariableSequencedDataClass@ns_init_hkbIntVariableSequencedDataClass@@3UhkClass@1@A":"0x145b09ef0",
 "?hkbIntVariableSequencedDataClass_Members@ns_init_hkbIntVariableSequencedDataClass@@3QBEB":"0x142deef20",
 "?hkbIntVariableSequencedDataSampleClass@ns_init_hkbIntVariableSequencedDataSampleClass@@3VhkClass@1@A":"0x145b09ea0",
 "?hkbIntVariableSequencedDataSample_Default@ns_init_hkbIntVariableSequencedDataSampleClass@@3QBEB":"0x142deee48",

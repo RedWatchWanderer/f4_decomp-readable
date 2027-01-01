@@ -62164,7 +62164,7 @@ public:
 
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern uint64_t BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 
 namespace BSScript {
@@ -62238,7 +62238,7 @@ static inline const BSFixedString& GetDefaultString() {
         new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    return *reinterpret_cast<const BSFixedString*>(&BSFixedString_QEmptyString_empty);
+    return BSFixedString_QEmptyString_empty;
 }
 
 static inline const BSFixedString& GetStringParam(
@@ -62430,7 +62430,7 @@ public:
 
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern uint64_t BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 
 namespace BSScript {
@@ -62504,7 +62504,7 @@ static inline const BSFixedString& GetDefaultString() {
         new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    return *reinterpret_cast<const BSFixedString*>(&BSFixedString_QEmptyString_empty);
+    return BSFixedString_QEmptyString_empty;
 }
 
 static inline const BSFixedString& GetStringParam(

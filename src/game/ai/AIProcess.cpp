@@ -3747,7 +3747,7 @@ class TESPackage;
 class BSFixedString;
 class UI;
 
-extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 bool Actor_GetCommandState(Actor* actor);
@@ -3778,7 +3778,7 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
     {
         if (Actor_GetCommandState(apActor))
         {
-            UI* ui = (UI*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+            UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QMultiActivateMenu()))
             {
                 Actor_StopMoving(apActor, 1.0f);

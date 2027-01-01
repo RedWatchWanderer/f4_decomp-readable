@@ -229,7 +229,7 @@ extern "C" {
     extern float NiPoint3_INFINITY_POINT3;
     extern float NiPoint3_INFINITY_POINT3_y;
     extern float NiPoint3_INFINITY_POINT3_z;
-    extern char IMovementSetState_TypeString[];
+    extern BSFixedString IMovementSetState_TypeString;
 }
 
 void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
@@ -252,7 +252,7 @@ void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> controller(pActor->QMovementControllerNPC());
     if (controller.ptr)
     {
-        void* result = ((::MovementControllerNPC *)controller.ptr)->GetInterface(*(const BSFixedString *)IMovementSetState_TypeString);
+        void* result = ((::MovementControllerNPC *)controller.ptr)->GetInterface(IMovementSetState_TypeString);
         if (result)
         {
             LookAtTargetParams params = {

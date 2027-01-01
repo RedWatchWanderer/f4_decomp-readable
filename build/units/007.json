@@ -144629,7 +144629,7 @@
 "?IPackageDataTypeCheck_vftable@ns_atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt@@3DA":"0x142c49858",
 "?IPackageDataTypeCheck_vftable@ns_atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector@@3DA":"0x142c49858",
 "?IPackageDataTypeCheck_vftable@ns_atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef@@3DA":"0x142c49858",
-"?IRendererResourceManager_pInstance@ns_BSDynamicLines_CopyMembers@@3PEA_JEA":"0x145c08f08",
+"?IRendererResourceManager_pInstance@ns_BSDynamicLines_CopyMembers@@3PEAVIRendererResourceManager@@EA":"0x145c08f08",
 "?IRendererResourceManager_pInstance@ns_BSDynamicLines_LoadBinary@@3PEAUIRendererResourceManager@1@EA":"0x145c08f08",
 "?IRendererResourceManager_pInstance@ns_BSDynamicLines_scalar_deleting_dtor@@3PEAUIRendererResourceManager@1@EA":"0x145c08f08",
 "?IsValid@BSResourceNiBinaryStream@ns_BSResourceStreamParser_Begin@@QEAA_NXZ":"0x141b93b20",

@@ -4705,7 +4705,7 @@ Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_Value_HashFunctor(Sc
 
 // @f4 0x14229ffe0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -4952,7 +4952,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_scalar_deleting_dtor(
 // @f4 0x1422a01d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_scalar_deleting_dtor {
 extern void* Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_Value_HashFunctor(void* object);
 void Scaleform_GFx_AS3_Instance_dtor(void* object);
@@ -5083,7 +5083,7 @@ void* Scaleform_GFx_AS3_Classes_fl_utils_Endian_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1422a02d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_IDataInput_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -5117,7 +5117,7 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_delet
 struct Scaleform__Memory__Heap {
     void *vtable;
 };
-extern "C" Scaleform__Memory__Heap *Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     char pad0[0x20];
@@ -5150,7 +5150,7 @@ void *Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_deleting_dto
     }
     Scaleform_GFx_AS3_Traits_dtor(thisptr);
     if ((flags & 1) != 0) {
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(thisptr);
+        Scaleform_Memory_pGlobalHeap->Free(thisptr);
     }
     return thisptr;
 }
@@ -5158,7 +5158,7 @@ void *Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_deleting_dto
 
 // @f4 0x1422a0420
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Proxy_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -5257,7 +5257,7 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Proxy_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1422a0510
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 

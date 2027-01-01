@@ -191,11 +191,11 @@ void Scaleform_DelegatedFile_Read(Object* apArg1)
 
 // @f4 0x14219aef0  Scaleform/kernel/sf_allocator.h:158
 namespace ns_Scaleform_AllocatorBaseLH_328_Realloc {
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
-                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, (uint64_t)(newSize));
+                     Scaleform_Memory_pGlobalHeap->Realloc((void *)p, (uint64_t)(newSize));
   return;
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_328_Realloc
@@ -10979,7 +10979,7 @@ struct GlobalObjectCPP { char pad00[0x28]; Scaleform_GFx_AS3_SPtr_Scaleform_GFx_
 
 // src: PC_PDB_2019 0x1421a4be0 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 uint8_t* Scaleform_String_ctor_SF_String_2(uint8_t*);
 ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_GFx_ASStringNode_ReleaseNode(uint8_t*);
@@ -11023,7 +11023,7 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent(GlobalObj
     }
     t10 = h8;
     if ((_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)(t10 & 0xfffffffffffffffcull) + 0x8)) == 0)) {
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(t10 & 0xfffffffffffffffcull));
+        Scaleform_Memory_pGlobalHeap->Free((void *)(t10 & 0xfffffffffffffffcull));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent

@@ -395,7 +395,7 @@ extern unsigned NiColorA_BLACK;  // NiColorA::BLACK.r  (src: PDB 1.10.155)
 extern unsigned NiColorA_BLACK_g;  // NiColorA::BLACK.g  (src: PDB 1.10.155)
 extern unsigned NiColorA_BLACK_b;  // NiColorA::BLACK.b  (src: PDB 1.10.155)
 extern unsigned NiColorA_BLACK_a;  // NiColorA::BLACK.a  (src: PDB 1.10.155)
-extern unsigned __int64 NiPoint2_ZERO;  // NiPoint2::ZERO  (src: PDB 1.10.155)
+extern NiPoint2 NiPoint2_ZERO; // NiPoint2::ZERO  (src: PDB 1.10.155)
 }
 
 // BSShaderManager::State::State  (src: PDB 1.10.155)
@@ -435,8 +435,8 @@ State* BSShaderManager_State_ctor(State* pState)
     st->fLeafAnimDampenDistStartSPU = 0.0f;
 
     st->fLeafAnimDampenDistEndSPU = 0.0f;
-    st->kOldGridArrayCenter = *reinterpret_cast<NiPoint2*>(&NiPoint2_ZERO);
-    NiPoint2 zeroPoint = *reinterpret_cast<NiPoint2*>(&NiPoint2_ZERO);
+    st->kOldGridArrayCenter = NiPoint2_ZERO;
+    NiPoint2 zeroPoint = NiPoint2_ZERO;
     st->kfGriddArrayLerpStart = 0.0f;
     st->kGridArrayCenter = zeroPoint;
     std::atomic_signal_fence(std::memory_order_release);

@@ -2231,11 +2231,11 @@ namespace ns_GameScript_st_Game_IsActivateControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsActivateControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->OtherEventEnabled(2);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(2);
 }
 }   // namespace ns_GameScript_st_Game_IsActivateControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2246,11 +2246,11 @@ namespace ns_GameScript_st_Game_IsVATSControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsVATSControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->OtherEventEnabled(0x10);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x10);
 }
 }   // namespace ns_GameScript_st_Game_IsVATSControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2272,11 +2272,11 @@ namespace ns_GameScript_st_Game_IsFastTravelControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsFastTravelControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->OtherEventEnabled(4);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(4);
 }
 }   // namespace ns_GameScript_st_Game_IsFastTravelControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2322,11 +2322,11 @@ namespace ns_GameScript_st_Game_IsFavoritesControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsFavoritesControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->OtherEventEnabled(0x20);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x20);
 }
 }   // namespace ns_GameScript_st_Game_IsFavoritesControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2337,11 +2337,11 @@ namespace ns_GameScript_st_Game_IsFightingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsFightingControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->UserEventEnabled(0x40);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x40);
 }
 }   // namespace ns_GameScript_st_Game_IsFightingControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2352,11 +2352,11 @@ namespace ns_GameScript_st_Game_IsJournalControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsJournalControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->OtherEventEnabled(1);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(1);
 }
 }   // namespace ns_GameScript_st_Game_IsJournalControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2367,11 +2367,11 @@ namespace ns_GameScript_st_Game_IsJumpingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsJumpingControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->UserEventEnabled(0x400);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x400);
 }
 }   // namespace ns_GameScript_st_Game_IsJumpingControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2382,11 +2382,11 @@ namespace ns_GameScript_st_Game_IsLookingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsLookingControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->UserEventEnabled(2);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(2);
 }
 }   // namespace ns_GameScript_st_Game_IsLookingControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2397,18 +2397,18 @@ namespace ns_GameScript_st_Game_IsMenuControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsMenuControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->UserEventEnabled(0x100);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x100);
 }
 }   // namespace ns_GameScript_st_Game_IsMenuControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
 
 // @f4 0x1413c1ac0  game/script/bindings/BGSGameBindings.cpp:887
 namespace ns_GameScript_st_Game_IsMovementControlsEnabled {
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 uint8_t BSInputEnableManager_UserEventEnabled(void*, uint32_t);
 
@@ -2449,11 +2449,11 @@ namespace ns_GameScript_st_Game_IsSneakingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
 #endif
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool GameScript_st_Game_IsSneakingControlsEnabled()
 {
-    return static_cast<const BSInputEnableManager*>(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)->UserEventEnabled(0x80);
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x80);
 }
 }   // namespace ns_GameScript_st_Game_IsSneakingControlsEnabled
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
@@ -2931,7 +2931,7 @@ namespace ns_GameScript_st_Game_SetSittingRotation {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
 extern float DEG_TO_RAD_BGSGameBindings;
-extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_SetSittingRotation(void*, float);
 
 void GameScript_st_Game_SetSittingRotation(void* apVM, void* auiStackID, void* apArg3, float arg1)
@@ -2967,7 +2967,7 @@ struct MessageTarget
 
 extern "C" {
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_PlayDialogueCameraEventCam(void* global, void* cameraShot, void* attach, void* attach2);
 }
 
@@ -3600,7 +3600,7 @@ void GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_For
 namespace ns_GameScript_BindGameToScript_st_Game_ForceThirdPerson_Game_ForceThirdPerson {
 // Same code as 0x140181c00 (matched). Original name unknown.
 
-extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_Force3rdPerson(void*);
 
 void GameScript_BindGameToScript_st_Game_ForceThirdPerson_Game_ForceThirdPerson()
@@ -3613,7 +3613,7 @@ void GameScript_BindGameToScript_st_Game_ForceThirdPerson_Game_ForceThirdPerson(
 namespace ns_GameScript_BindGameToScript_st_Game_ForceFirstPerson_Game_ForceFirstPerson {
 // Same code as 0x140181c00 (matched). Original name unknown.
 
-extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_Force1stPerson(void*);
 
 void GameScript_BindGameToScript_st_Game_ForceFirstPerson_Game_ForceFirstPerson()
@@ -3740,11 +3740,11 @@ void GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime()
 
 // @f4 0x1413c5910  game/script/bindings/BGSGameBindings.cpp:1273
 namespace ns_GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget {
-extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget(void*, void*, void*, Actor* arg1)
 {
-    static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->SetCameraTarget(arg1);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetCameraTarget(arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget
 

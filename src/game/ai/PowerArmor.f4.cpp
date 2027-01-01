@@ -219,7 +219,7 @@ public:
     FormArray kArmorForms;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 (IKeywordFormBase, slot 1)
 class BGSKeywordForm
@@ -371,7 +371,7 @@ TESObjectARMO* GetPowerArmorArmorObject(Actor& arForActor, bool abIgnoreInArmor)
     else
     {
         BSScrapArray<TESObjectARMO*> framesA(5);
-        for (TESForm* pform : static_cast<TESDataHandler*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler)->kArmorForms)
+        for (TESForm* pform : BSTSingletonSDMBase_pinstanceS_TESDataHandler->kArmorForms)
         {
             ArmorKeywordView* parmor = static_cast<ArmorKeywordView*>(pform);
             if (parmor && parmor->kKeywords.HasKeyword(PowerArmor_GetFrameKeyword(), 0))

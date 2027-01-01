@@ -133,7 +133,7 @@ void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
 namespace ns_Scaleform_GFx_DisplayObjContainer_dtor {
 extern uint8_t Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport[];
 extern uint8_t Scaleform_GFx_DisplayObjContainer_vftable_LogBase[];
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_dtor(uint64_t);
 extern void Scaleform_ArrayDataBase_dtor_DisplayEntry(uint64_t);
@@ -164,8 +164,8 @@ void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
   Scaleform_GFx_DisplayObjectBase_SetDirtyFlag((uint64_t)(self));
   value3 = (uint64_t *)self[0x1e];
   if (value3 != (uint64_t *)0x0) {
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value3);
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value3);
+    Scaleform_Memory_pGlobalHeap->Free((void *)*value3);
+    Scaleform_Memory_pGlobalHeap->Free((void *)value3);
   }
   Scaleform_ArrayDataBase_dtor_DisplayEntry((uint64_t)(self + 0x1b));
   Scaleform_GFx_InteractiveObject_dtor((uint64_t)(self));

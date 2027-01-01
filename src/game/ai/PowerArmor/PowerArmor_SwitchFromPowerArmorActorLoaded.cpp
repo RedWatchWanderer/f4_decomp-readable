@@ -306,7 +306,7 @@ void Actor_DisableCollision(const Actor* apActor);
 void Actor_DeleteModifiers(Actor* apActor, const ActorValueInfo& arInfo);
 void RedoUndoLimbCrippledEffects(Actor& arActor, bool abRedo);
 
-extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 extern float fAPRestoredOnPowerArmorExit_uValue_str;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -350,7 +350,7 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
         {
             Actor_DisableCollision(&arWearer);
             NiPointer<Actor> spcameraTarget;
-            static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->GetCameraTarget(spcameraTarget);
+            BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraTarget(spcameraTarget);
             if (spcameraTarget == &arWearer)
             {
                 ExtraDataList* pExtraList = arWearer.spExtraList.pPtr;

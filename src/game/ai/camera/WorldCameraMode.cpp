@@ -1054,7 +1054,7 @@ struct CullCellNodeFunctor
 
 extern void* pPlayer;
 extern void* tes_2;
-extern void* BGSTerrainManager_pActiveManager;
+extern BGSTerrainManager* BGSTerrainManager_pActiveManager;
 extern uint32_t WorldCameraMode_CulledCellNodes;
 
 void* WorldCameraMode_DetermineMapWorld();
@@ -1090,7 +1090,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         pnonMapworld = TESWorldSpace_GetParentWorldSimple(pnonMapworld);
     }
 
-    BGSTerrainManager* pactiveManager = (BGSTerrainManager*)BGSTerrainManager_pActiveManager;
+    BGSTerrainManager* pactiveManager = BGSTerrainManager_pActiveManager;
     if (pactiveManager != 0 && pworld != 0)
     {
         if (pactiveManager != TESWorldSpace_GetTerrainManager(pworld, false))

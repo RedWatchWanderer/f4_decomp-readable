@@ -1439,7 +1439,7 @@ struct Context {
     uint8_t m_bool;
 };
 
-extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 uint8_t* hkClass_isSuperClass(Item* first, Context* context, Item* second);
 
@@ -1447,7 +1447,7 @@ void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(hkNativeResource* sourc
 {
     if (arg != 0)
     {
-        hkClassNameRegistry* resolver = (*reinterpret_cast<hkBuiltinTypeRegistry**>(&hkSingleton_hkBuiltinTypeRegistry_s_instance))->getClassNameRegistry();
+        hkClassNameRegistry* resolver = hkSingleton_hkBuiltinTypeRegistry_s_instance->getClassNameRegistry();
         Item* firstItem = resolver->getClassByName(source->m_contentsTypeName);
         Item* secondItem = resolver->getClassByName(arg);
         if (firstItem != 0 && secondItem != 0)

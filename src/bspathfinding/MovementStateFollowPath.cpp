@@ -265,7 +265,7 @@ namespace ns_MovementStateFollowPath_DoGetLocation {
 
 class IMovementState;
 
-extern unsigned char IMovementQueryPathFollowing_TypeString[];  // IMovementQueryPathFollowing::TypeString, src: PDB 1.10.155
+extern BSFixedString IMovementQueryPathFollowing_TypeString; // IMovementQueryPathFollowing::TypeString, src: PDB 1.10.155
 
 
 class IMovementState : public IMovementInterface
@@ -343,7 +343,7 @@ void MovementStateFollowPath::DoGetLocation(NiPoint3* arRetLocation)
 
     if (pRegisterInterface != nullptr &&
         ((pqueryFollowPath = reinterpret_cast<IMovementQueryPathFollowing*>(pRegisterInterface->GetInterface(
-              (const BSFixedString*)IMovementQueryPathFollowing_TypeString))) != nullptr) &&
+              &IMovementQueryPathFollowing_TypeString))) != nullptr) &&
         pqueryFollowPath->FindClosestPointOnPath(&actorLoc, 0.0f, &tempLocation, &ignoreTangent)) {
         arRetLocation->x = tempLocation.x;
         arRetLocation->y = tempLocation.y;

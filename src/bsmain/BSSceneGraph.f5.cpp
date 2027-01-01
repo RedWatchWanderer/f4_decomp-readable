@@ -9,7 +9,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSSceneGraph_fDefault1stPersonFOV();
 extern "C" uint8_t BSSceneGraph_fDefault1stPersonFOV[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -17,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fDefault1stPersonFOV);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSSceneGraph_fDefault1stPersonFOV);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fDefault1stPersonFOV);
 }
@@ -30,7 +30,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSSceneGraph_fDefaultWorldFOV();
 extern "C" uint8_t BSSceneGraph_fDefaultWorldFOV[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -38,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fDefaultWorldFOV);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSSceneGraph_fDefaultWorldFOV);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fDefaultWorldFOV);
 }
@@ -51,7 +51,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSSceneGraph_fNear1stPersonDistance();
 extern "C" uint8_t BSSceneGraph_fNear1stPersonDistance[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -59,7 +59,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNear1stPersonDistance);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSSceneGraph_fNear1stPersonDistance);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNear1stPersonDistance);
 }
@@ -72,7 +72,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSSceneGraph_fNearDistance();
 extern "C" uint8_t BSSceneGraph_fNearDistance[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -80,7 +80,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNearDistance);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSSceneGraph_fNearDistance);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNearDistance);
 }
@@ -92,7 +92,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSSceneGraph_fNoLODFarDistanceMax();
 extern "C" uint8_t BSSceneGraph_fNoLODFarDistanceMax[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -100,7 +100,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNoLODFarDistanceMax);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSSceneGraph_fNoLODFarDistanceMax);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNoLODFarDistanceMax);
 }
@@ -112,7 +112,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSSceneGraph_fNoLODFarDistanceMin();
 extern "C" uint8_t BSSceneGraph_fNoLODFarDistanceMin[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -120,7 +120,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNoLODFarDistanceMin);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSSceneGraph_fNoLODFarDistanceMin);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNoLODFarDistanceMin);
 }
@@ -133,7 +133,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSSceneGraph_fNoLODFarDistancePct();
 extern "C" uint8_t BSSceneGraph_fNoLODFarDistancePct[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -141,7 +141,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNoLODFarDistancePct);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSSceneGraph_fNoLODFarDistancePct);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNoLODFarDistancePct);
 }

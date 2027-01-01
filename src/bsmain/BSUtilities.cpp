@@ -340,7 +340,7 @@ public:
 	BSFixedString m_kName;          // 10
 };
 
-extern "C" unsigned char NiTexture_ms_RTTI[];     // NiTexture::ms_RTTI
+extern "C" NiRTTI NiTexture_ms_RTTI; // NiTexture::ms_RTTI
 extern "C" void* BSFixedString_QString(const BSFixedString* apName);
 
 // Returns the name of a texture object, or null when it is not one.
@@ -352,7 +352,7 @@ void* BSUtilities_GetTextureName(NiTexture* apTexture)
 		char isTexture;
 		if (rtti != nullptr) {
 			do {
-				if (rtti == reinterpret_cast<const NiRTTI*>(NiTexture_ms_RTTI)) {
+				if (rtti == &NiTexture_ms_RTTI) {
 					isTexture = 1;
 					goto haveResult;
 				}

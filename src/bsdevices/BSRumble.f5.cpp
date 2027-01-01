@@ -9,7 +9,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBigVibrationFactor();
 extern "C" uint8_t fBigVibrationFactor[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -17,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fBigVibrationFactor);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fBigVibrationFactor);
     etMemContextS = prev;
     atexit_atonexit(atexit_fBigVibrationFactor);
 }
@@ -29,7 +29,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSmallVibrationFactor();
 extern "C" uint8_t fSmallVibrationFactor[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -37,7 +37,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSmallVibrationFactor);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSmallVibrationFactor);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSmallVibrationFactor);
 }

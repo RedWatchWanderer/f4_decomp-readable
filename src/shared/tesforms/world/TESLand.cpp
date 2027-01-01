@@ -2925,7 +2925,7 @@ void TESObjectLAND::RunGeometryEnum(const NiPoint3& epicenter, float affectradiu
 
 // @f4 0x1403a5fd0  shared/tesforms/world/TESLand.cpp:5561
 namespace ns_TESObjectLAND_RunGeometryEnum_NiBound {
-extern float NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 struct NiBound
 {
@@ -2984,7 +2984,7 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
             blockbound.radius = geometryBound->radius;
             blockbound.radiusBits = geometryBound->radiusBits;
 
-            const NiPoint3& offset = *(const NiPoint3*)&NiPoint3_ZERO;
+            const NiPoint3& offset = NiPoint3_ZERO;
             if (NiBound_TestIntersect(0.0f, affectbound, offset, blockbound, offset))
             {
                 TESObjectLAND_RunGeometryEnumBlock(this, i, affectbound, EnumFunc, param);

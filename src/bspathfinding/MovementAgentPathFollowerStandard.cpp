@@ -3675,7 +3675,7 @@ public:
     void PlayActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int auiNodeIndex);
 };
 
-extern unsigned char IMovementMessageInterface_TypeString[]; // IMovementMessageInterface::TypeString
+extern BSFixedString IMovementMessageInterface_TypeString; // IMovementMessageInterface::TypeString
 extern void BSPathingLocation_ctor(BSPathingLocation* self);   // BSPathingLocation::BSPathingLocation
 extern void BSPathingLocation_dtor(BSPathingLocation* self);   // BSPathingLocation::~BSPathingLocation
 
@@ -3701,7 +3701,7 @@ void MovementAgentPathFollowerStandard::PlayActionAtNode(const PathFollowerState
                 IMovementControllerRegisterInterface* pRegisterInterface = this->pRegisterInterface;
                 if (pRegisterInterface != nullptr) {
                     IMovementMessageInterface* pmessageInterface = pRegisterInterface->GetInterface_2(
-                        (const BSFixedString*)IMovementMessageInterface_TypeString);
+                        &IMovementMessageInterface_TypeString);
                     if (pmessageInterface != nullptr) {
                         IPathFollowerAction* paction = (IPathFollowerAction*)((void*(__fastcall*)(MovementMessage*))
                             spactionAtNode.pPtr->__vftable[6])(spactionAtNode.pPtr);

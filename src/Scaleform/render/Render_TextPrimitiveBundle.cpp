@@ -1992,13 +1992,13 @@ void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool
 
 // @f4 0x142478ee0  Scaleform/render/render_containers.h:1147
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr {
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
   int64_t value1;
 
-  value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
+  value1 = (uint64_t)Scaleform_Memory_pGlobalHeap->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
       memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));

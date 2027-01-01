@@ -9230,7 +9230,7 @@ extern "C" {
     void ExtraDataList_SetInputEnableLayer(ExtraDataList* self, void const* in);
     bool BSInputEnableManager_AllocateNewLayerImpl(BSInputEnableManager* self, void* out, void const* fn);
     void BSInputEnableManager_EnableUserEvent(BSInputEnableManager* self, unsigned int, unsigned int, bool, int);
-    extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+    extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
     extern unsigned int MemoryManager_Instance_uiinitFence;
     extern char MemoryManager_Instance_cbuffer[];
     extern char BSInputEnableManager_DebugNameFunctor_lambda_9011be17_vftable[];
@@ -9271,13 +9271,13 @@ void TESObjectREFR::DisableInputForPlayer(char const* astrDisableReason, unsigne
         DisableFunctor fn;
         fn.vptr = BSInputEnableManager_DebugNameFunctor_lambda_9011be17_vftable;
         fn.lambda = &lam;
-        BSInputEnableManager_AllocateNewLayerImpl((BSInputEnableManager*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &penableLayer, &fn);
+        BSInputEnableManager_AllocateNewLayerImpl(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &penableLayer, &fn);
         if (!penableLayer) return;
         ((void (*)(TESObjectREFR*, unsigned int))vtbl[0x68/8])(this, 0x80000000);
         ExtraDataList_SetInputEnableLayer(this->spExtraList, &penableLayer);
         if (!penableLayer) return;
     }
-    BSInputEnableManager_EnableUserEvent((BSInputEnableManager*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, penableLayer.pPtr->uiLayerID, auiDisableFlags, false, 1);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, penableLayer.pPtr->uiLayerID, auiDisableFlags, false, 1);
 }
 }   // namespace ns_TESObjectREFR_DisableInputForPlayer
 
@@ -9956,7 +9956,7 @@ void TESObjectREFR_SetSayToTopic(TESObjectREFR* refr, unsigned int value);
 void* TESObjectREFR_SetSayToTopicInfo(TESObjectREFR* refr, unsigned int a, unsigned int b, unsigned int c);
 
 extern void* BSSoundHandle_NullHandle[];
-extern void* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
+extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 
 class TESObjectREFR
 {
@@ -9990,7 +9990,7 @@ void TESObjectREFR::StopCurrentDialogue(bool aForce)
         if (psayextra->pItem)
         {
             psayextra->pItem->RunStartSceneOnEndResult();
-            ((SubtitleManager*)BSTSingletonSDMBase_pinstanceS_SubtitleManager)->HideSubtitle(this);
+            BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
         }
         DialogueItem* pitem = spExtraList->GetExtraSayToTopicDialogueItem();
         if (pitem)

@@ -930,7 +930,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
 
 // BGSProcedureSandboxExecState::IsActivityFinished  // src: PDB 1.10.155
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern const float real_c1c00000;  // -24.0f
 
 uint32_t Calendar_GetMidnightsPassed(Calendar* calendar);
@@ -939,8 +939,8 @@ float Calendar_GetHour(Calendar* calendar);
 
 bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
 {
-    unsigned int ithisDay = Calendar_GetMidnightsPassed(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
-    float fthisHour = Calendar_GetHour(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
+    unsigned int ithisDay = Calendar_GetMidnightsPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
+    float fthisHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     bool justEndedToday = false;
 
     if (eActivity == BGSSandbox::ACTIVITY_NONE)

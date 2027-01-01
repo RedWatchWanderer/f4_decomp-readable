@@ -34088,7 +34088,7 @@
 "?hkRootLevelContainerNamedVariantClass@ns_hkRootLevelContainer_NamedVariant_staticClass@@3PAEA":"0x145b06a60",
 "?hkRootLevelContainer_NamedVariant_ctor_hkFinishLoadedObjectFlag@ns_finishLoadedObjecthkRootLevelContainerNamedVariant@@YAXPEAX@Z":"0x141748e80",
 "?hkRootLevelContainer_ctor@ns_finishLoadedObjecthkRootLevelContainer@@YAXPEAX@Z":"0x141748c50",
-"?hkSingleton_hkBuiltinTypeRegistry_s_instance@ns_LOCALNAMESPACE_hkNativeResource_getContentsPointer@@3PEAUGlobalObject@1@EA":"0x145b02b90",
+"?hkSingleton_hkBuiltinTypeRegistry_s_instance@ns_LOCALNAMESPACE_hkNativeResource_getContentsPointer@@3PEAUhkBuiltinTypeRegistry@1@EA":"0x145b02b90",
 "?hkSingleton_hkFileSystem_s_instance@ns_hkOstream_ctor_char@@3PEAVhkFileSystem@1@EA":"0x145b03138",
 "?hkStringPtr_dtor@ns_cleanupLoadedObjecthkRootLevelContainerNamedVariant@@YAXPEAX@Z":"0x1414b01c0",
 "?hkString_memCpy@@YAXPEAXPEBXI@Z":"0x1416550a0",

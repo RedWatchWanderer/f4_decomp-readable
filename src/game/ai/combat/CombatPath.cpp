@@ -5426,7 +5426,7 @@ enum AVOID_NODE_TYPE {};
 }
 bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *a1, uint8_t *a2);
 
-extern uint8_t IMovementSetGoal_TypeString;
+extern BSFixedString IMovementSetGoal_TypeString;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint8_t *, uint8_t *);
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 bool CombatPathManager_QueueRequest(uint8_t *, uint8_t *, uint8_t *);
@@ -5455,7 +5455,7 @@ bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *apPath, uint8_t *arspReq
     v2 = spactor[0];
     if (spactor[0] != (uint8_t *)0x0) {
         movementControllerNPC = Actor_QMovementControllerNPC(spactor[0]);
-        v7 = (int64_t *)(*(MovementControllerNPC **)movementControllerNPC)->GetInterface(*(const BSFixedString *)&IMovementSetGoal_TypeString);
+        v7 = (int64_t *)(*(MovementControllerNPC **)movementControllerNPC)->GetInterface(IMovementSetGoal_TypeString);
         if (v7 != (int64_t *)0x0) {
             ((BSPathingRequest *)(*(uint8_t **)arspRequest))->RemoveAvoidNodes((BSPathingAvoidNode::AVOID_NODE_TYPE)(2));
             (*(void (**)(int64_t *, uint8_t *))(*v7 + 0x10))(v7,arspRequest);

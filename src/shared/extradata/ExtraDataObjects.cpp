@@ -15635,7 +15635,7 @@ struct NiAVObject {
     virtual void* GetObjectByName(void*);
 };
 
-extern char DestructionNodeNameSC;
+extern BSFixedString DestructionNodeNameSC;
 
 bool ExtraObjectBreakable_ContainsBreakableData(NiAVObject& ar3d)
 {
@@ -16363,7 +16363,7 @@ bool ExtraObjectBreakable::CompareImpl(const BSExtraData& arCompare) const {
 
 // @f4 0x1400c7970  shared/extradata/ExtraDataObjects.cpp:6299
 extern "C" {
-extern uint8_t DestructionNodeNameSC;
+extern BSFixedString DestructionNodeNameSC;
 void BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(void* source, void** context);
 void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 }
@@ -16372,7 +16372,7 @@ void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 bool ValidateAndProcessEntries(void* self, void* owner)
 {
     bool bvalidBreakableData = true;
-    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
+    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(pdestructionNode, context);

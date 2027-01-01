@@ -3091,7 +3091,7 @@ struct ActorValue { // src: PDB 1.10.155
 extern "C" {
 extern const unsigned char BGSActionData_vftable[];
 extern const unsigned char TESActionData_vftable[];
-extern const unsigned char FixedStrings_ActorMobilityNotFullyCrippled[];
+extern BSFixedString FixedStrings_ActorMobilityNotFullyCrippled;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern BGSKeyword* MobilityInjuredRight_pForm;
@@ -3194,14 +3194,14 @@ SetMovementState:
             apActor->State.uFlags |= 0xE00000;
         }
         IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
-                      (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
+                      &FixedStrings_ActorMobilityNotFullyCrippled, false);
     }
     else if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
     {
         if (apActor != TESObjectREFR_pPlayerRefr && Actor_IsKnockedDown(apActor))
             apActor->State.nKnockState = 0;
         IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
-                      (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, true);
+                      &FixedStrings_ActorMobilityNotFullyCrippled, true);
 
         Data actionData;
         actionData.fData = 0.0f;

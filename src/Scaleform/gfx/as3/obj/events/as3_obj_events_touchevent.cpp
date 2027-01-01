@@ -12333,7 +12333,7 @@ struct ListenersHash { char pad00[0x8]; };   // the members used here
 struct EventDispatcherImpl { char pad00[0x8]; ListenersHash Listeners; };   // the members used here
 struct Scaleform_AutoPtr { EventDispatcherImpl* pObject; bool Owner; };   // the members used here
 
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(uint64_t);
 
 Scaleform_AutoPtr* Scaleform_AutoPtr_operator_assign_fl_events(Scaleform_AutoPtr* self,int64_t p)
@@ -12346,7 +12346,7 @@ Scaleform_AutoPtr* Scaleform_AutoPtr_operator_assign_fl_events(Scaleform_AutoPtr
       self->Owner = false;
       Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(&value1->Listeners));
       Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(value1));
-      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
+      Scaleform_Memory_pGlobalHeap->Free((void *)value1);
     }
     self->pObject = reinterpret_cast<EventDispatcherImpl*>(p);
   }
@@ -12607,7 +12607,7 @@ void* Scaleform_GFx_AS3_SPtr_scalar_deleting_dtor_fl_display(Scaleform_GFx_AS3_S
 
 // @f4 0x14221a6f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_AccelerometerEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -12741,7 +12741,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_scalar_deleting_d
 
 // @f4 0x14221a820
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ActivityEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -12805,7 +12805,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_scalar_deleting_dtor(voi
 
 // @f4 0x14221a8d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_AppLifecycleEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -12961,7 +12961,7 @@ AppLifecycleEvent* Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_scala
 
 // @f4 0x14221aa30
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_AsyncErrorEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13150,7 +13150,7 @@ AsyncErrorEvent* Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_scalar_de
 
 // @f4 0x14221aba0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ContextMenuEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13214,7 +13214,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_scalar_deleting_dtor(
 
 // @f4 0x14221ac50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_DataEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13278,7 +13278,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_DataEvent_scalar_deleting_dtor(void* a
 
 // @f4 0x14221ad00
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ErrorEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13414,7 +13414,7 @@ ErrorEvent* Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_scalar_deleting_dto
 
 // @f4 0x14221ae40
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_Event_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13548,7 +13548,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_Event_scalar_deleting_dtor(void* apA
 
 // @f4 0x14221af70
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13650,7 +13650,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_scalar_deleti
 struct Manager;
 
 extern void* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_vftable;
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AutoPtr_dtor_fl_events(void* object);
 void Scaleform_GFx_AS3_Instance_dtor(void* object);
@@ -13724,7 +13724,7 @@ EventDispatcherImpl* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Event
 
 // @f4 0x14221b100
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_EventPhase_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13788,7 +13788,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_EventPhase_scalar_deleting_dtor(void* 
 
 // @f4 0x14221b1b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -13953,7 +13953,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_scalar_deleting_dtor(Focu
 
 // @f4 0x14221b310
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_FullScreenEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14017,7 +14017,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_scalar_deleting_dtor(v
 
 // @f4 0x14221b3c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GeolocationEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14151,7 +14151,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_scalar_deleting_dto
 
 // @f4 0x14221b4f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GestureEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14285,7 +14285,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_scalar_deleting_dtor(vo
 
 // @f4 0x14221b620
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GesturePhase_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14349,7 +14349,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_scalar_deleting_dtor(void
 
 // @f4 0x14221b6d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_HTTPStatusEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14413,7 +14413,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_scalar_deleting_dtor(v
 
 // @f4 0x14221b780
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_IEventDispatcher_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14575,7 +14575,7 @@ void* IMEEvent::Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_scalar_deleting_d
 
 // @f4 0x14221b930
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_IOErrorEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14740,7 +14740,7 @@ IOErrorEvent* Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_scalar_deleting
 
 // @f4 0x14221ba80
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_KeyboardEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -14944,7 +14944,7 @@ namespace Scaleform
 
 // @f4 0x14221bc10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_MouseEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -15109,7 +15109,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_scalar_deleting_dtor(Mous
 
 // @f4 0x14221bd70
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_NetStatusEvent_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 

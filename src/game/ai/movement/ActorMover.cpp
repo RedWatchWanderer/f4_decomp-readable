@@ -659,7 +659,7 @@ public:
     void SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW, float afToleranceCW, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration);
 };
 
-extern uint8_t IMovementSetState_TypeString;
+extern BSFixedString IMovementSetState_TypeString;
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 
 // src: PC_PDB_2019 0x140f1f920
@@ -677,7 +677,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
         if (v1 != (int64_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v1 + 1));
             if (v1 > 0) {
-                v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(*(const BSFixedString *)&IMovementSetState_TypeString);
+                v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(IMovementSetState_TypeString);
                 if (v3 != (int64_t *)0x0) {
                     struct { uint32_t f0; float f1; float f2; float f3; float f4; float f5; float f6; } ft;
                     ft.f1 = *(float *)a1;
@@ -757,7 +757,7 @@ public:
 extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
-extern uint8_t IMovementSetState_TypeString;
+extern BSFixedString IMovementSetState_TypeString;
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 
 // src: PC_PDB_2019 0x140f1fbc0
@@ -773,7 +773,7 @@ void ActorMover::ClearLookAtTarget()
     if (v1 != (int64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {
-            v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(*(const BSFixedString *)&IMovementSetState_TypeString);
+            v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(IMovementSetState_TypeString);
             if (v3 != (int64_t *)0x0) {
                 struct { uint32_t f0; float f1; float f2; float f3; float f4; uint32_t f5; uint32_t f6; } none;
                 none.f0 = 0;

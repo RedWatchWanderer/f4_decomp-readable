@@ -3753,7 +3753,7 @@ float Actor::CalculateNormalizedLightLevel() const
 
 // @f4 0x140dac3b0  game/ai/Actor.cpp:16082
 namespace ns_Actor_GetHeadTrackConeAngle {
-extern uint8_t FixedStrings_strMaxHeadTrackAngle;
+extern BSFixedString FixedStrings_strMaxHeadTrackAngle;
 inline bool HasNumericQueryFlag(uint32_t flags) { return (flags >> 15) & 1; }
 // src: reasoned — evaluates a flagged numeric property and applies its unit
 // conversion.
@@ -3763,7 +3763,7 @@ float GetConvertedNumericProperty(Actor* object) {
   float fresult = 0.0f;
   if (HasNumericQueryFlag(static_cast<uint32_t>(state->Data.iFlags))) {
     void *component = reinterpret_cast<uint8_t*>(data) + 0x48;
-    reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(*reinterpret_cast<const BSFixedString*>(&FixedStrings_strMaxHeadTrackAngle), fresult);
+    reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(FixedStrings_strMaxHeadTrackAngle, fresult);
   }
   fresult *= 2.0f;
   return fresult;
@@ -7043,12 +7043,12 @@ void Actor::PrecalculateCachedValues()
 
 // @f4 0x140db0f00  game/ai/Actor.cpp:5106
 namespace ns_Actor_SetAllowWarpOnFailureInDialogue {
-extern "C" void* IMovementSetWarp_TypeString;
+extern "C" BSFixedString IMovementSetWarp_TypeString;
 
 extern "C" void Actor_SetAllowWarpOnFailureInDialogue(Actor* self, bool aValue)
 {
     void* inner = self->spMovementController.pPtr;
-    void* pfailSafeWarp = reinterpret_cast<MovementControllerNPC*>(inner)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
+    void* pfailSafeWarp = reinterpret_cast<MovementControllerNPC*>(inner)->GetInterface(IMovementSetWarp_TypeString);
     if (pfailSafeWarp != nullptr) {
         void** rvt = *reinterpret_cast<void***>(pfailSafeWarp);
         reinterpret_cast<void (*)(void*, uint8_t)>(rvt[5])(pfailSafeWarp, aValue);
@@ -7342,7 +7342,7 @@ uint32_t Actor_OnUpdateRequestImmediate(char* self)
 
 // @f4 0x140db1f10  game/ai/Actor.cpp:32696
 namespace ns_Actor_OnPathFailed {
-extern "C" void* IMovementSetWarp_TypeString;
+extern "C" BSFixedString IMovementSetWarp_TypeString;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 extern "C" void BSPathEventManager_TriggerEvents(void* a, void* b, void* c);
 
@@ -7362,7 +7362,7 @@ struct MovementMessagePathFailed {
 extern "C" uint32_t Actor_OnPathFailed(Actor* self, MovementMessagePathFailed* arPathFailedMessage)
 {
     void* obj = self->spMovementController;
-    void* pfailSafeWarp = reinterpret_cast< ::MovementControllerNPC*>(obj)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
+    void* pfailSafeWarp = reinterpret_cast< ::MovementControllerNPC*>(obj)->GetInterface(IMovementSetWarp_TypeString);
     if (pfailSafeWarp != nullptr) {
         void** vtbl2 = *reinterpret_cast<void***>(pfailSafeWarp);
         typedef void (__fastcall *Fn8)(void*, void*, void*);

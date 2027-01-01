@@ -530,7 +530,7 @@ void* DestructedObject_Delete(Scaleform_Render_D3D1x_MeshBufferImpl* self, uint3
 
 // @f4 0x142337410
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_VertexBuffer {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_MeshBuffer_vftable;
 
 struct Scaleform_Render_D3D1x_MeshBufferImpl
@@ -554,7 +554,7 @@ extern "C" Scaleform_Render_D3D1x_MeshBufferImpl* Scaleform_Render_D3D1x_MeshBuf
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
-        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     }
     return self;
 }
@@ -672,7 +672,7 @@ void* TrackedObject_Delete(Scaleform_Render_D3D1x_MeshBufferSetImpl* self, uint3
 
 // @f4 0x142337500
 namespace ns_Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_MeshBuffer_vftable;
 
 struct IndexBuffer
@@ -696,7 +696,7 @@ extern "C" IndexBuffer* Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor(
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
-        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     }
     return self;
 }
@@ -736,7 +736,7 @@ extern "C" void* Scaleform_Render_MeshBuffer_scalar_deleting_dtor(void* self, ui
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_scalar_deleting_dtor {
 extern "C" void* Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 extern "C" void Scaleform_AllocAddr_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct MeshBufferSet {
@@ -776,7 +776,7 @@ void* Scaleform_Render_D3D1x_MeshCache_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x142337650
 namespace ns_Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_MeshBuffer_vftable;
 
 struct VertexBuffer
@@ -800,7 +800,7 @@ extern "C" VertexBuffer* Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dto
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
-        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     }
     return self;
 }

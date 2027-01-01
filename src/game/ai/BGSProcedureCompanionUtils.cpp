@@ -180,7 +180,7 @@ bool CompanionWarpUtil::CompanionWarpUtil_ProcessPathFailureWarpRequest(Movement
 namespace ns_CompanionWarpUtil_GetDistanceToCurrentGoal {
 class CompanionWarpUtil;
 extern "C" void* Actor_QMovementControllerNPC(void* self);
-extern "C" void* IMovementQueryPathFollowing_TypeString;
+extern "C" BSFixedString IMovementQueryPathFollowing_TypeString;
 
 extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* self, void* aActor)
 {
@@ -189,7 +189,7 @@ extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* s
     if (*reinterpret_cast<void**>(p) != nullptr) {
         void* q = Actor_QMovementControllerNPC(aActor);
         void* v = *reinterpret_cast<void**>(q);
-        void* r = reinterpret_cast<MovementControllerNPC*>(v)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementQueryPathFollowing_TypeString));
+        void* r = reinterpret_cast<MovementControllerNPC*>(v)->GetInterface(IMovementQueryPathFollowing_TypeString);
         if (r != nullptr) {
             void** vtbl2 = *reinterpret_cast<void***>(r);
             typedef void (__fastcall *Fn48)(void*, float*);

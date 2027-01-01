@@ -7477,7 +7477,7 @@ struct Actor { // src: PDB 1.10.155
 extern "C" {
 extern const unsigned char BGSActionData_vftable[];
 extern const unsigned char TESActionData_vftable[];
-extern unsigned char FlavorIdleFilterIndexStrSC[];
+extern BSFixedString FlavorIdleFilterIndexStrSC;
 
 int BSFixedString_QLength(void* aPayload);                       // BSFixedString::QLength  // src: PDB 1.10.155
 const char* BSFixedString_QString(void* aPayload);               // BSFixedString::QString  // src: PDB 1.10.155
@@ -7497,7 +7497,7 @@ bool IdleFlavorHandler_executeHandler(IdleFlavorHandler* aThis, Actor& arActor, 
     {
         const char* payloadString = BSFixedString_QString(arPayload);
         int flavorIndex = atoi(payloadString);
-        IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, flavorIndex);
+        IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.IAnimationGraphManagerHolder, &FlavorIdleFilterIndexStrSC, flavorIndex);
     }
 
     Data actionInputData;
@@ -7516,7 +7516,7 @@ bool IdleFlavorHandler_executeHandler(IdleFlavorHandler* aThis, Actor& arActor, 
     actionData.uiFlags = 0;
 
     bool bsuccess = BGSAnimationSystemUtils_RunActionOnActor_bool(&arActor, &actionData, false);
-    IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, -1);
+    IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.IAnimationGraphManagerHolder, &FlavorIdleFilterIndexStrSC, -1);
     actionData.vftable = (void**)BGSActionData_vftable;
     BSFixedString_dtor(&actionData.TargetAnimEvent);
     BSFixedString_dtor(&actionData.AnimEvent);
@@ -9726,7 +9726,7 @@ namespace ns_GetUpEndImpl {
 
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 extern uint64_t TaskQueueInterface_pInstance;
-extern uint8_t FixedStrings_strGetUpType[];
+extern BSFixedString FixedStrings_strGetUpType;
 uint8_t* Actor_GetRoot3D(uint8_t*);
 uint8_t* Actor_GetCharController(uint8_t*);
 void TaskQueueInterface_QueueActorClearKnock(uint64_t, uint64_t, uint8_t);
@@ -9749,7 +9749,7 @@ bool GetUpEndImpl(uint64_t arActor)
                 GetUpStartImpl(arActor);
             }
         }
-        ((IAnimationGraphManagerHolder *)(arActor + (uint64_t)0x48))->GetGraphVariableImpl(*(const BSFixedString *)FixedStrings_strGetUpType, *(int *)((uint8_t*)&igetupType));
+        ((IAnimationGraphManagerHolder *)(arActor + (uint64_t)0x48))->GetGraphVariableImpl(FixedStrings_strGetUpType, *(int *)((uint8_t*)&igetupType));
         r1 = ((Actor *)arActor)->DoesFloat();
         if (((uint8_t)r1 != (uint8_t)0x0)) {
             charController = Actor_GetCharController((uint8_t*)arActor);

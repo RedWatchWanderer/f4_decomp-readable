@@ -20852,7 +20852,7 @@ struct SayOnceTimeStampStruct
 };
 
 extern float AIProcess_fCurrentGameHour;
-extern int CurrentSayOnceInfosMapLock;
+extern BSSpinLock CurrentSayOnceInfosMapLock;
 int AIProcess_GetPackedDate();
 unsigned char BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(BSTScatterTableBase*, void*, int, void*, void*, void*);
 void* BSTScatterTableBase_Rehash_SayOnceTimeStampStruct(BSTScatterTableBase*);
@@ -20865,7 +20865,7 @@ void PlayerCharacter::AddSayOnceTopicInfo(const TESTopicInfo* apTopicInfo)
     char tmp4;
     if (apTopicInfo != 0)
     {
-        BSSpinLock* __restrict lock = (BSSpinLock*)&CurrentSayOnceInfosMapLock;
+        BSSpinLock* __restrict lock = &CurrentSayOnceInfosMapLock;
         lock->Lock();
         int result2 = AIProcess_GetPackedDate();
         int value3 = apTopicInfo->iFormID;
@@ -25723,7 +25723,7 @@ extern "C" void Actor_CreateMovementController(void* self);
 extern "C" void* Actor_QMovementControllerNPC(void* self);
 extern "C" void MovementControllerNPC_OnMoveToHigh(void* state);
 extern "C" void MovementControllerNPC_SetControlsDriven(void* state);
-extern "C" void* IMovementPlayerControlsFilter_TypeString;
+extern "C" BSFixedString IMovementPlayerControlsFilter_TypeString;
 
 extern "C" void PlayerCharacter_CreateMovementController(PlayerCharacter* self)
 {
@@ -25739,7 +25739,7 @@ extern "C" void PlayerCharacter_CreateMovementController(PlayerCharacter* self)
             rdi = nullptr;
         }
         void* obj = *reinterpret_cast<void**>(Actor_QMovementControllerNPC(self));
-        reinterpret_cast<MovementControllerNPC*>(obj)->RegisterInterface(*reinterpret_cast<const BSFixedString*>(&IMovementPlayerControlsFilter_TypeString), *reinterpret_cast<IMovementInterface*>(rdi));
+        reinterpret_cast<MovementControllerNPC*>(obj)->RegisterInterface(IMovementPlayerControlsFilter_TypeString, *reinterpret_cast<IMovementInterface*>(rdi));
     }
 }
 }   // namespace ns_PlayerCharacter_CreateMovementController
