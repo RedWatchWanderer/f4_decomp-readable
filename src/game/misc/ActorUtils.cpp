@@ -3774,7 +3774,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSDamageType(EntryDestr
 {
     TableEntry* pentry = pTable;
     if (pentry) {
-        for (unsigned int uisize = uiSize; uisize-- != 0;) {
+        unsigned int uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->next) {
                 aFunctor(pentry, &pentry->value);
                 pentry->next = 0;

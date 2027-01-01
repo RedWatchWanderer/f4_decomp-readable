@@ -408,7 +408,9 @@ void BarterMenu::ClearTradingData()
 
     Slot* slot = self->BarteredItems_pTable;
     if (slot) {
-        for (unsigned int n = self->BarteredItems_uiSize; n-- != 0;) {
+        unsigned int n = self->BarteredItems_uiSize;
+        while (n != 0) {
+            --n;
             if (slot->used) {
                 ItemBarterData* item = slot->item;
                 if (item) {
@@ -5858,7 +5860,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_uint_int(void (*aFunctor
     BSTScatterTableEntry_unsigned_int_int *pentry = this->pTable;
 
     if (pentry != 0) {
-        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
+        unsigned int uisize = this->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -6635,7 +6639,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_uint_int(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t i = self->uiSize; i-- != 0;) {
+        uint32_t i = self->uiSize;
+        while (i != 0) {
+            --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_uint_int(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

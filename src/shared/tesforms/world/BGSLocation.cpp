@@ -7225,8 +7225,10 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_TESObje
     BSTScatterTableEntry* pentry = table->buckets;
     if (pentry != 0)
     {
-        for (uint32_t uisize = table->count; uisize-- != 0;)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
+            --uisize;
             if (pentry->pNext != 0)
             {
                 uint32_t key = pentry->Key;
@@ -8519,7 +8521,9 @@ void BSTScatterTableBase_dtor_EnableParentData(uint8_t* self)
 {
     uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (entries) {
-        for (uint32_t count = *reinterpret_cast<uint32_t*>(self + 4); count-- != 0;) {
+        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 16)) {
                 BSTScatterTableKernel_NoOpFunctor_EnableParentData(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 16) = nullptr;
@@ -8555,7 +8559,9 @@ void BSTScatterTableBase_dtor_SpecialRefMetaData(uint8_t* self)
 {
     uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (entries) {
-        for (uint32_t count = *reinterpret_cast<uint32_t*>(self + 4); count-- != 0;) {
+        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 16)) {
                 BSTScatterTableKernel_NoOpFunctor_SpecialRefMetaData(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 16) = nullptr;
@@ -8613,8 +8619,10 @@ void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREF
     BSTScatterTableEntry* entry = table->buckets;
     if (entry != 0)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining != 0)
         {
+            --remaining;
             if (entry->pNext != 0)
             {
                 uint32_t key = entry->Key;

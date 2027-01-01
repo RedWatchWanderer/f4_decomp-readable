@@ -438,7 +438,9 @@ template <>
 BSTScatterTableBase<SavedSyncClipGenDataTraits>::~BSTScatterTableBase() {
     BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedSyncClipGenData, BSTScatterTableDefaultKVStorage>* pEntries = this->pTable;
     if (pEntries) {
-        for (uint32_t uiCount = this->uiSize; uiCount-- != 0;) {
+        uint32_t uiCount = this->uiSize;
+        while (uiCount) {
+            --uiCount;
             if (pEntries->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_SavedSyncClipGenData(&pEntries->key, &pEntries->value);
                 pEntries->pNext = 0;

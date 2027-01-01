@@ -1129,7 +1129,9 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_MovementAgent() {
     ScatterEntry* cur = pTable;
     if (cur != nullptr) {
-        for (uint32_t n = uiSize; n-- != 0;) {
+        uint32_t n = uiSize;
+        while (n != 0) {
+            --n;
             if (cur->next != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_MovementAgent(cur, &cur->val);
                 cur->next = nullptr;

@@ -2602,7 +2602,9 @@ void ClearHashSlotStorage(void* table, DestroyHashEntry aFunctor, bool abFreeMem
     char* state = static_cast<char*>(table);
     HashCleanupSlot* pentry = *reinterpret_cast<HashCleanupSlot**>(state + 0x20);
     if (pentry) {
-        for (unsigned int uisize = *reinterpret_cast<unsigned int*>(state + 4); uisize-- != 0;) {
+        unsigned int uisize = *reinterpret_cast<unsigned int*>(state + 4);
+        while (uisize) {
+            --uisize;
             if (pentry->next) {
                 aFunctor(pentry, &pentry->value);
                 pentry->next = 0;
@@ -2640,7 +2642,9 @@ void BSTScatterTableBase_KillTable_SpellItem(PoolOwner* owner, void (*aFunctor)(
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2678,7 +2682,9 @@ void BSTScatterTableBase_KillTable_BGSRefAlias_TESFaction(PoolOwner* owner, void
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2716,7 +2722,9 @@ void BSTScatterTableBase_KillTable_TESPackage(PoolOwner* owner, void (*aFunctor)
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2754,7 +2762,9 @@ void BSTScatterTableBase_KillTable_BGSRefAlias_BGSKeyword(PoolOwner* owner, void
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2792,7 +2802,9 @@ void BSTScatterTableBase_KillTable_BGSRefAlias_BGSKeywordForm(PoolOwner* owner, 
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2830,7 +2842,9 @@ void BSTScatterTableBase_KillTable_BGSMessage(PoolOwner* owner, void (*aFunctor)
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2868,7 +2882,9 @@ void BSTScatterTableBase_KillTable_BGSOverridePackCollection(PoolOwner* owner, v
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2906,7 +2922,9 @@ void BSTScatterTableBase_KillTable_BGSVoiceType(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2944,7 +2962,9 @@ void BSTScatterTableBase_KillTable_BGSRefAlias_TESContainer(PoolOwner* owner, vo
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2982,7 +3002,9 @@ void BSTScatterTableBase_KillTable_BGSRefAlias_TESLevItem(PoolOwner* owner, void
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;

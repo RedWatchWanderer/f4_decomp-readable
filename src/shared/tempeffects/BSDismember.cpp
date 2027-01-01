@@ -10586,8 +10586,10 @@ void ScatterTable::BSTScatterTableBase_dtor_FinalizeDismembermentData()
     BSTScatterTableEntry* entry = entries;
     if (entry)
     {
-        for (uint32_t remaining = capacity; remaining-- != 0;)
+        uint32_t remaining = capacity;
+        while (remaining)
         {
+            --remaining;
             if (entry->pNext)
             {
                 uint32_t key = entry->Key;

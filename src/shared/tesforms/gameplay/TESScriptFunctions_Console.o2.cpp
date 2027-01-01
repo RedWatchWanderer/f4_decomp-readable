@@ -14119,8 +14119,10 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiObjectNET(Callback aFu
     BSTScatterTableEntry* pentry = pTable;
     if (pentry)
     {
-        for (uint32_t uisize = uiSize; uisize-- != 0;)
+        uint32_t uisize = uiSize;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry->key, pentry->value);
@@ -14184,8 +14186,10 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyV
     BSTScatterTableEntry* pentry = pTable;
     if (pentry)
     {
-        for (uint32_t uisize = uiSize; uisize-- != 0;)
+        uint32_t uisize = uiSize;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry, pentry);

@@ -739,8 +739,10 @@ void BSTScatterTableBase_KillTable_BGSSoundCategory_float(HashTable* table, Dest
     BSTScatterTableEntry_BGSSoundCategory_ptr_float* pentry = table->entries;
     if (pentry)
     {
-        for (uint32_t uisize = table->capacity; uisize-- != 0;)
+        uint32_t uisize = table->capacity;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(&pentry->key, &pentry->value);

@@ -6768,7 +6768,9 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_NiAVObject_NiNode()
 {
     Entry* e = pTable;
     if (e) {
-        for (uint32_t n = uiSize; n-- != 0;) {
+        uint32_t n = uiSize;
+        while (n) {
+            --n;
             if (e->next) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode(e, &e->key);
                 NiAVObject* o = e->object;

@@ -7448,7 +7448,9 @@ void BSTScatterTableBase_KillTable_BGSScene_float_BSTScatterTableHeapAllocator(P
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -7510,8 +7512,10 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSScene_BGSKeywordForm(
     HashEntry* pentry = pTable;
     if (pentry)
     {
-        for (uint32_t uisize = uiSize; uisize-- != 0;)
+        uint32_t uisize = uiSize;
+        while (uisize)
         {
+            --uisize;
             if (pentry->next)
             {
                 aFunctor(pentry, &pentry->value);
@@ -7549,7 +7553,9 @@ void BSTScatterTableBase_KillTable_BGSScene_SCENE_QUESTSTAGEDATA(PoolOwner* owne
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;

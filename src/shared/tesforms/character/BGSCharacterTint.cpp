@@ -4901,7 +4901,9 @@ typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_BGSCharacterTint_Entry(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pentry = m->pTable;
     if (pentry) {
-        for (uint32_t uisize = m->uiSize; uisize-- != 0;) {
+        uint32_t uisize = m->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->val);
                 pentry->pNext = 0;

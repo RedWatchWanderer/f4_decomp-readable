@@ -184,7 +184,9 @@ public:
     {
         if (pEntries) {
             Entry* pEntry = pEntries;
-            for (uint32_t uiCount = uiSize; uiCount-- != 0;) {
+            uint32_t uiCount = uiSize;
+            while (uiCount) {
+                --uiCount;
                 if (pEntry->pNext) {
                     NoOpFunctor(pEntry->key, pEntry->value);
                     pEntry->pNext = 0;

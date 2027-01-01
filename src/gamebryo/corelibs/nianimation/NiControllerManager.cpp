@@ -4339,8 +4339,10 @@ void BSTScatterTableBase_dtor_NiControllerSequence(HashTable* table)
     BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry = table->buckets;
     if (entry != 0)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining != 0)
         {
+            --remaining;
             if (entry->pNext != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_NiControllerSequence(entry, &entry->Value);

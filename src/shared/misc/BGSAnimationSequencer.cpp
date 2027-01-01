@@ -521,8 +521,10 @@ void BSTScatterTableBase_KillTable_ClearFunctor(HashTable* table, void* aFunctor
     BSTScatterTableEntry_BSFixedString_BGSActionData_ptr* pentry = table->buckets;
     if (pentry)
     {
-        for (uint32_t uisize = table->capacity; uisize-- != 0;)
+        uint32_t uisize = table->capacity;
+        while (uisize)
         {
+            --uisize;
             pentry->Clear();
             ++pentry;
         }

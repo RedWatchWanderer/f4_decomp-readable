@@ -1040,7 +1040,9 @@ void BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer(PoolOwner* owner
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1078,7 +1080,9 @@ void BSTScatterTableBase_KillTable_BSGraphics_TriShape(PoolOwner* owner, void (*
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;

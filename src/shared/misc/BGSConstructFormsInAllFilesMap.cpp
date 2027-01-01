@@ -2892,7 +2892,9 @@ void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSTScatter
 {
     BSTScatterTableEntry_TESFile_ptr_BGSConstructFormsInFileMap_ptr* pentry = a_map->pTable;
     if (pentry) {
-        for (unsigned int uisize = a_map->uiSize; uisize-- != 0;) {
+        unsigned int uisize = a_map->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -4252,8 +4254,10 @@ void ScatterTable::BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap()
     ScatterEntry* entry = entries;
     if (entry)
     {
-        for (uint32_t remaining = counts.uiSize; remaining-- != 0;)
+        uint32_t remaining = counts.uiSize;
+        while (remaining)
         {
+            --remaining;
             entry->Clear();
             ++entry;
         }
@@ -4411,7 +4415,9 @@ void BSTScatterTableBase_dtor_ConstructFormData(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 0x18)) {
                 BSTScatterTableKernel_NoOpFunctor_ConstructFormData(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 0x18) = nullptr;

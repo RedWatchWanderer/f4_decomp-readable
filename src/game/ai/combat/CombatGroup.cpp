@@ -8996,7 +8996,9 @@ void BSTSetBase_CopyTo_Actor(BSTSetBase* holder, BSTSetBase* other)
 
     Entry* entry = other->pTable;
     if (entry != 0) {
-        for (uint32_t remaining = other->uiSize; remaining-- != 0;) {
+        uint32_t remaining = other->uiSize;
+        while (remaining != 0) {
+            --remaining;
             if (entry->second != 0) {
                 BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSPointerHandle_Actor(entry, entry);
                 entry->second = 0;

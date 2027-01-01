@@ -1182,7 +1182,9 @@ BSEventNotifyControl PipboyMapData::PipboyMapData_ProcessEvent_LocationMarkerArr
     if (arEvent.ShouldClearMapMarkers != 0) {
         Entry* cursor = entries;
         if (cursor != 0) {
-            for (uint32_t count = capacity; count-- != 0;) {
+            uint32_t count = capacity;
+            while (count != 0) {
+                --count;
                 if (cursor->next != 0) {
                     BSTScatterTableKernel_NoOpFunctor_MapMarkerData(cursor->handle, cursor->marker);
                     cursor->next = 0;

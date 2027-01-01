@@ -569,7 +569,9 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(BSTScatterTableBase* se
 {
     Entry* e = self->pTable;
     if (e) {
-        for (uint32_t n = self->uiSize; n-- != 0;) {
+        uint32_t n = self->uiSize;
+        while (n != 0) {
+            --n;
             if (e->unk10 != 0) {
                 BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController(e, &e->unk08);
                 e->unk10 = 0;

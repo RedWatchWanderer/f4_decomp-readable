@@ -2432,8 +2432,10 @@ void BSTScatterTableBase_dtor_BSFixedString_uint(HashTable* table)
     BSTScatterTableEntry_BSFixedString_unsigned_int* entry = table->buckets;
     if (entry != 0)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining != 0)
         {
+            --remaining;
             if (entry->pNext != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(entry, &entry->value);

@@ -9269,7 +9269,9 @@ void BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllo
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -9326,7 +9328,9 @@ void BSTScatterTableBase_Rehash_ReadableTypeTable(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -9383,7 +9387,9 @@ void BSTScatterTableBase_Rehash_BSScript_StructTypeInfo_BSTScatterTableScrapAllo
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);

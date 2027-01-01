@@ -20075,7 +20075,9 @@ void BSTScatterTableBase_KillTable_BGSDialogueBranch(PoolOwner* owner, void (*aF
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -20113,7 +20115,9 @@ void BSTScatterTableBase_KillTable_TESQuest_TESFile(PoolOwner* owner, void (*aFu
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;

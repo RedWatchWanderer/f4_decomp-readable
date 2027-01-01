@@ -2255,7 +2255,9 @@ typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_NiNode_TESObjectREFR(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* pentry = m->pTable;
     if (pentry) {
-        for (uint32_t uisize = m->uiSize; uisize-- != 0;) {
+        uint32_t uisize = m->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->Value);
                 pentry->pNext = 0;
@@ -2296,7 +2298,9 @@ typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_bhkPhysicsSystem_BSTScatterTableScrapAllocator(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* pentry = m->pTable;
     if (pentry) {
-        for (uint32_t uisize = m->uiSize; uisize-- != 0;) {
+        uint32_t uisize = m->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->Value);
                 pentry->pNext = 0;
@@ -2462,8 +2466,10 @@ void BSTScatterTableBase_KillTable_NiPointer_BSMultiBoundNode(HashTable* table, 
     HashEntry* pentry = table->buckets;
     if (pentry != 0)
     {
-        for (uint32_t uisize = table->count; uisize-- != 0;)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
+            --uisize;
             if (pentry->pNext != 0)
             {
                 uint32_t key = pentry->key;
@@ -2538,7 +2544,9 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSWaterCollisionManager(EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t remaining = uiSize; remaining-- != 0;) {
+        uint32_t remaining = uiSize;
+        while (remaining) {
+            --remaining;
             if (pentry->pNext) {
                 aFunctor(pentry, pentry);
                 BGSWaterUpdateI* value = pentry->Item;
@@ -5918,7 +5926,9 @@ void BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle(BSTScatterTableBa
 {
     MapEntry* entry = a_map->pTable;
     if (entry) {
-        for (unsigned int remaining = a_map->uiSize; remaining-- != 0;) {
+        unsigned int remaining = a_map->uiSize;
+        while (remaining) {
+            --remaining;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_BSMultiBoundNode_BSPointerHandle(entry, &entry->value);
                 entry->next = 0;
@@ -6133,7 +6143,9 @@ void BSTScatterTableBase_dtor_BSPointerHandle_TESForm(BSTScatterTableBase* table
 {
     BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+        uint32_t remaining = table->uiSize;
+        while (remaining != 0) {
+            --remaining;
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_TESForm(&key, &entries->Value);

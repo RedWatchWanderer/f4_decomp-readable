@@ -1968,8 +1968,10 @@ void BSTScatterTableBase_dtor_PerThreadErrorCounts(HashTable* table)
     HashEntry* entry = table->buckets;
     if (entry != 0)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining != 0)
         {
+            --remaining;
             if (entry->next != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_PerThreadErrorCounts(entry, (uint32_t*)&entry->key + 1);

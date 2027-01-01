@@ -519,7 +519,9 @@ template <class Value> struct QuestStateTable {
     void Clear(void (*release)(TESQuest**, Value*)) {
         if (entries) {
             QuestStateEntry<Value>* entry = entries;
-            for (unsigned int remaining = capacity; remaining-- != 0;) {
+            unsigned int remaining = capacity;
+            while (remaining) {
+                --remaining;
                 if (entry->next) {
                     release(&entry->quest, &entry->value);
                     entry->next = 0;
@@ -1797,7 +1799,9 @@ void BSTScatterTableBase_KillTable_TESQuest_uint(PoolOwner* owner, void (*aFunct
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1835,7 +1839,9 @@ void BSTScatterTableBase_KillTable_TESQuest_float(PoolOwner* owner, void (*aFunc
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;

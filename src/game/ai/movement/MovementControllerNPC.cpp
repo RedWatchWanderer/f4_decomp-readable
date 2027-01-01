@@ -5596,8 +5596,10 @@ void BSTScatterTableBase_dtor_MovementMessage(layout::BSTScatterTableBase_unsign
     char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        for (unsigned int count = map->uiSize; count-- != 0;)
+        unsigned int count = map->uiSize;
+        while (count)
         {
+            --count;
             if (*(void**)(entry + 0x10))
             {
                 BSTScatterTableKernel_NoOpFunctor_MovementMessage(entry, (void**)(entry + 8));
@@ -5648,8 +5650,10 @@ void EffectCollection::BSTScatterTableBase_dtor_MovementArbiter()
     EffectEntry* entry = entries;
     if (entry)
     {
-        for (uint32_t remaining = count; remaining-- != 0;)
+        uint32_t remaining = count;
+        while (remaining)
         {
+            --remaining;
             if (entry->owner)
             {
                 BSTScatterTableKernel_NoOpFunctor_MovementArbiter(entry, &entry->registration);

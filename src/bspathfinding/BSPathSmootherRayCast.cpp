@@ -896,8 +896,10 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSNavmeshTriangle(EntryD
     if (pTable)
     {
         MapEntry* pentry = pTable;
-        for (uint32_t uisize = uiSize; uisize-- != 0;)
+        uint32_t uisize = uiSize;
+        while (uisize)
         {
+            --uisize;
             if (pentry->next)
             {
                 aFunctor(&pentry->key, &pentry->value);

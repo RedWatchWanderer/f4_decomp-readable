@@ -2723,7 +2723,9 @@ void BSTScatterTableBase_dtor_int64(BSTScatterTableBase* table)
 {
     BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+        uint32_t remaining = table->uiSize;
+        while (remaining != 0) {
+            --remaining;
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_int64(&key, &entries->Value);

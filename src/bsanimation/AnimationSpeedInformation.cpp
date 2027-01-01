@@ -1285,7 +1285,9 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(BSTScat
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+        uint32_t uisize = table->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 RefCountedObject* object = pentry->Value.pPtr;
@@ -1927,7 +1929,9 @@ void BSTScatterTableBase_dtor_AnimationSpeedContour(BSTScatterTableBase* table)
 {
     NamedScatterEntry* entry = table->pTable;
     if (entry) {
-        for (uint32_t count = table->uiSize; count-- != 0;) {
+        uint32_t count = table->uiSize;
+        while (count) {
+            --count;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_32(entry, &entry->value);
                 entry->next = 0;

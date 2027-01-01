@@ -1678,7 +1678,9 @@ void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(NameOwner* 
 
     NameEntry* entry = arRhs->table.entries;
     if (entry != 0) {
-        for (uint32_t count = arRhs->table.count; count-- > 0;) {
+        uint32_t count = arRhs->table.count;
+        while (count > 0) {
+            --count;
             if (entry->ptr10 != 0) {
                 BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(entry, &entry->unk08);
                 entry->ptr10 = 0;

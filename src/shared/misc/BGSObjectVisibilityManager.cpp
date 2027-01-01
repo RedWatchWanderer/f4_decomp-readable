@@ -1302,8 +1302,10 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
     BSTScatterTableEntry* pentry = table->buckets;
     if (pentry != 0)
     {
-        for (uint32_t uisize = table->count; uisize-- != 0;)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
+            --uisize;
             if (pentry->pNext != 0)
             {
                 uint32_t key = pentry->Key;
@@ -1408,7 +1410,9 @@ void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(BSTScatterTableBase* se
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 32)) {
                 BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 32) = nullptr;

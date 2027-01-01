@@ -9541,7 +9541,9 @@ void BSTScatterTableBase_dtor_ushort_BSTScatterTableHeapAllocator(layout::BSTSca
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 8)) {
                 BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator(entries, entries + 2);
                 *reinterpret_cast<void**>(entries + 8) = nullptr;
@@ -9644,8 +9646,10 @@ void BSTScatterTableBase_dtor_ushort_uint_BSTScatterTableScrapAllocator(BSTScatt
 	HashEntry* entry = table->pTable;
 	if (entry)
 	{
-		for (uint32_t remaining = table->uiSize; remaining-- != 0;)
+		uint32_t remaining = table->uiSize;
+		while (remaining)
 		{
+			--remaining;
 			if (entry->next)
 			{
 				BSTScatterTableKernel_NoOpFunctor_ushort_uint_BSTScatterTableScrapAllocator(entry, &entry->value);
@@ -9729,8 +9733,10 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_ushort_BSNavmeshObstacleData(
     if (pTable)
     {
         HashEntry* entry = pTable;
-        for (uint32_t count = uiSize; count-- != 0;)
+        uint32_t count = uiSize;
+        while (count)
         {
+            --count;
             if (entry->next)
             {
                 BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData(entry, &entry->value);
@@ -9814,8 +9820,10 @@ void ScatterTable::BSTScatterTableBase_dtor_BSTArray_ushort()
     ScatterEntry* entry = entries;
     if (entry)
     {
-        for (uint32_t remaining = counts.uiSize; remaining-- != 0;)
+        uint32_t remaining = counts.uiSize;
+        while (remaining)
         {
+            --remaining;
             entry->Clear();
             ++entry;
         }

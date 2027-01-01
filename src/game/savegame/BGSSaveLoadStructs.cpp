@@ -1602,7 +1602,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_BGSSaveLoadBaseObjectStats(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        for (uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4); uisize-- != 0;) {
+        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 32) != nullptr) {
                 aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 32) = nullptr;
@@ -2361,7 +2363,9 @@ void BSTScatterTableBase_dtor_BGSSaveLoadBaseObjectStats(BSTScatterTableBase* se
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 32)) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadBaseObjectStats(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 32) = nullptr;

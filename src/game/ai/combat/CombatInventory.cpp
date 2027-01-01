@@ -9270,7 +9270,9 @@ void CombatInventoryItemDataMap::CombatInventoryItemDataMap_Clear()
 {
     Entry* it = Map_pTable;
     if (it) {
-        for (uint32_t n = Map_uiSize; n-- != 0;) {
+        uint32_t n = Map_uiSize;
+        while (n) {
+            --n;
             if (it->used) {
                 BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_uint(it, it->value);
                 it->used = 0;

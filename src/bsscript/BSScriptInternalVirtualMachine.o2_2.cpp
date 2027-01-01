@@ -12514,8 +12514,10 @@ void NameTable::BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_ObjectTyp
     BSTScatterTableEntry* pentry = entries;
     if (pentry)
     {
-        for (uint32_t uisize = capacity; uisize-- != 0;)
+        uint32_t uisize = capacity;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
                 pentry->Clear(aFunctor);
             ++pentry;
@@ -12667,7 +12669,9 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_StructTypeInfo(BSTSc
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+        uint32_t uisize = table->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 RefCountedObject* object = pentry->Value.pPtr;
@@ -12785,7 +12789,9 @@ void BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine(PoolOwner* own
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -12856,7 +12862,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_VirtualMachine(EntryVisi
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value_pArray);
                 Array* object = pentry->Value_pArray;
@@ -12943,7 +12951,9 @@ struct ScatterTableBase {
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = entries;
     if (pentry) {
-        for (uint32_t uisize = capacity; uisize-- != 0;) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry->Key, pentry->Value);
                 pentry->~BSTScatterTableEntry();

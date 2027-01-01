@@ -1278,8 +1278,10 @@ void ScatterTable::BSTScatterTableBase_KillTable_BGSSceneActionTimer(void (*aFun
     BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* pentry = entries;
     if (pentry)
     {
-        for (uint32_t uisize = capacity; uisize-- != 0;)
+        uint32_t uisize = capacity;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry->Key, pentry->value);

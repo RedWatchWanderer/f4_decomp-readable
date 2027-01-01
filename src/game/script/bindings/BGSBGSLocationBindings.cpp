@@ -1087,7 +1087,9 @@ void BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator(Pool
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1505,8 +1507,10 @@ void BSTScatterTableBase_dtor_BGSLocation_bool(ScatterTable* table)
     const uint64_t emptySize = 0;
     if (entry)
     {
-        for (uint32_t remaining = table->size.uiSize; remaining-- != 0;)
+        uint32_t remaining = table->size.uiSize;
+        while (remaining)
         {
+            --remaining;
             if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool(&entry->key, &entry->value);

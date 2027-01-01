@@ -18304,8 +18304,10 @@ int VM::exec_ifge(long v)
         if (result == kTrue)
             branch = v;
     }
-    for (unsigned int n = 2; n-- != 0;)
+    unsigned int n = 2;
+    while (n)
     {
+        --n;
         OpStack.PopBack();
     }
     return branch;
@@ -18697,8 +18699,10 @@ int VM::exec_ifne(long v)
         if (!result)
             branch = v;
     }
-    for (unsigned int n = 2; n-- != 0;)
+    unsigned int n = 2;
+    while (n)
     {
+        --n;
         OpStack.PopBack();
     }
     return branch;
@@ -18875,8 +18879,10 @@ int VM::exec_ifngt(long v)
         if (result != kFalse)
             branch = v;
     }
-    for (unsigned int n = 2; n-- != 0;)
+    unsigned int n = 2;
+    while (n)
     {
+        --n;
         OpStack.PopBack();
     }
     return branch;

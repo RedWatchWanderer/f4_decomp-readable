@@ -1301,7 +1301,9 @@ void BSTScatterTableBase_KillTable_PipboyInventoryData(PoolOwner* owner, void (*
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1339,7 +1341,9 @@ void BSTScatterTableBase_KillTable_uint_PipboyObject(PoolOwner* owner, void (*aF
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1377,7 +1381,9 @@ void BSTScatterTableBase_KillTable_MagicItem_PipboyObject(PoolOwner* owner, void
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1415,7 +1421,9 @@ void BSTScatterTableBase_KillTable_BGSComponent(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1453,7 +1461,9 @@ void BSTScatterTableBase_KillTable_MapMarkerData(PoolOwner* owner, void (*aFunct
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1496,7 +1506,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+        uint32_t uisize = self->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
                 aFunctor(table, table + 16);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
@@ -2174,7 +2186,9 @@ void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(layout::BSTScatterTable
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
                 BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(entries, entries + 16);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;
@@ -2227,7 +2241,9 @@ void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(BSTScatterTableBase* 
 {
     BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+        uint32_t remaining = table->uiSize;
+        while (remaining != 0) {
+            --remaining;
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(&key, &entries->Value);

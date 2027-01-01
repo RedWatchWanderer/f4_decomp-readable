@@ -2497,8 +2497,10 @@ void BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator(BSTScatte
 	HashEntry* entry = table->pTable;
 	if (entry)
 	{
-		for (uint32_t remaining = table->uiSize; remaining-- != 0;)
+		uint32_t remaining = table->uiSize;
+		while (remaining)
 		{
+			--remaining;
 			if (entry->next)
 			{
 				BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator(entry, &entry->value);

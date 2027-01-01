@@ -2348,8 +2348,10 @@ void ResourceTable::BSTScatterTableBase_dtor_QueuedPromoteLargeReferencesTask()
     ResourceEntry* entry = entries;
     if (entry)
     {
-        for (uint32_t remaining = capacity; remaining-- != 0;)
+        uint32_t remaining = capacity;
+        while (remaining)
         {
+            --remaining;
             if (entry->next)
             {
                 BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask(entry, &entry->value);

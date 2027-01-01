@@ -1447,7 +1447,9 @@ void BSTScatterTableBase_KillTable_BGSGrassManager_2(BSTScatterTableBase* a_map,
 {
     BSTScatterTableEntry_NiObject_ptr_bool* pentry = a_map->pTable;
     if (pentry) {
-        for (unsigned int uisize = a_map->uiSize; uisize-- != 0;) {
+        unsigned int uisize = a_map->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->key);
                 pentry->pNext = 0;

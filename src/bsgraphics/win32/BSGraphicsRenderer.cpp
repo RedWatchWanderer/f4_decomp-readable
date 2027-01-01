@@ -20654,7 +20654,9 @@ void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapA
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -21654,8 +21656,10 @@ void BSTScatterTableBase_dtor_ID3D11InputLayout(HashTable* table)
     BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entry = table->entries;
     if (entry)
     {
-        for (uint32_t remaining = table->capacity; remaining-- != 0;)
+        uint32_t remaining = table->capacity;
+        while (remaining)
         {
+            --remaining;
             if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout(entry->Key, entry->Value);

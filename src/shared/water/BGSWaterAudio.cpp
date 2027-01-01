@@ -629,7 +629,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiNode_BSSoundHandle(voi
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize.size; uisize-- != 0;) {
+        uint32_t uisize = uiSize.size;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = NULL;

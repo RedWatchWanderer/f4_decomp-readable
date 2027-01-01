@@ -3181,7 +3181,9 @@ void BSTScatterTableBase_KillTable_uint64_uint(PoolOwner* owner, void (*release)
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 release(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3309,8 +3311,10 @@ void BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor(EntryTable* table, 
     BSTScatterTableEntry_unsigned___int64_bool* pentry = table->entries;
     if (pentry)
     {
-        for (uint32_t uisize = table->capacity; uisize-- != 0;)
+        uint32_t uisize = table->capacity;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 GameScript_MergeHandlePromoteFunctor_operator_call(aFunctor, pentry->Key, pentry->Value);

@@ -2772,7 +2772,9 @@ void BSTHashMapBase_CopyTo_BSFixedString_uchar(NameOwner* self, NameOwner* arRhs
 
     NameEntry* entry = arRhs->table.pTable;
     if (entry != 0) {
-        for (uint32_t count = arRhs->table.uiSize; count-- > 0;) {
+        uint32_t count = arRhs->table.uiSize;
+        while (count > 0) {
+            --count;
             if (entry->ptr10 != 0) {
                 BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(entry, &entry->unk08);
                 entry->ptr10 = 0;
@@ -4587,7 +4589,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSTScrapHashMap_BSScript
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->Value);
                 pentry->pNext = 0;
@@ -4727,7 +4731,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_PropertyTypeInfo(EntryVi
 {
     BSTScatterTableEntry_BSFixedString_BSScript_PropertyTypeInfo* pentry = pTable;
     if (pentry) {
-        for (unsigned int uisize = uiSize; uisize-- != 0;) {
+        unsigned int uisize = uiSize;
+        while (uisize) {
+            --uisize;
             PropertyTypeInfo& value = pentry->Value;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &value);
@@ -13551,7 +13557,9 @@ void BSTScatterTableBase_Rehash_BSTScrapHashMap_IFunction(BSTScatterTableBase* t
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -13608,7 +13616,9 @@ void BSTScatterTableBase_Rehash_BSScript_IFunction(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -13804,7 +13814,9 @@ void BSTScatterTableBase_Rehash_TypeInfo(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry_BSFixedString_BSScript_TypeInfo* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);

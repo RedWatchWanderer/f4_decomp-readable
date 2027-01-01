@@ -1071,8 +1071,10 @@ void BSTScatterTableBase_dtor_BGSKeywordFunc(EntryTable* table)
     TableEntry* entry = table->entries;
     if (entry)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining)
         {
+            --remaining;
             DestroyEntry(entry);
             ++entry;
         }

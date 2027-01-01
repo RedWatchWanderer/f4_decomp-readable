@@ -9690,7 +9690,9 @@ void BSTScatterTableBase_KillTable_BGSCharacterMorph_Group(PoolOwner* owner, voi
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -9728,7 +9730,9 @@ void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Group(PoolOwner* ow
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -9805,7 +9809,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSChargenUtils(ScatterE
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->value);
                 pentry->pNext = 0;
@@ -9858,7 +9864,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_LooksMenuEvent(void (*aF
     BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType *pentry = this->pTable;
 
     if (pentry != 0) {
-        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
+        unsigned int uisize = this->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -9898,7 +9906,9 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BGSCharacterMorph_Group
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -9936,7 +9946,9 @@ void BSTScatterTableBase_KillTable_BGSCharacterTint_Template_Entry(PoolOwner* ow
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -11244,8 +11256,10 @@ void BSTScatterTableBase_dtor_BSFixedString_float(HashTable* table)
     BSTScatterTableEntry_BSFixedString_ptr_float* entry = table->buckets;
     if (entry != 0)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining != 0)
         {
+            --remaining;
             if (entry->pNext != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_BSFixedString_float(entry->Key, &entry->unk08);
@@ -11400,7 +11414,9 @@ void BSTScatterTableBase_dtor_BGSChargenUtils(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 32)) {
                 BSTScatterTableKernel_NoOpFunctor_BGSChargenUtils(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 32) = nullptr;
@@ -11455,7 +11471,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_LooksMenuEvent(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t i = self->uiSize; i-- != 0;) {
+        uint32_t i = self->uiSize;
+        while (i != 0) {
+            --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_LooksMenuEvent(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

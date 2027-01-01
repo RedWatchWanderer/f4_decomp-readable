@@ -5314,7 +5314,10 @@ void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(BS
     BSTScatterTableEntry_BSFixedString_BSFixedString* pentry = table->pTable;
 
     if (pentry != 0) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+        uint32_t uisize = table->uiSize;
+        while (uisize != 0) {
+            --uisize;
+
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;

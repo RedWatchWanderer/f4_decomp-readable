@@ -918,8 +918,10 @@ void BSTScatterTableBase_dtor_BSPathingCell(layout::BSTScatterTableBase_unsigned
     char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        for (unsigned int count = map->uiSize; count-- != 0;)
+        unsigned int count = map->uiSize;
+        while (count)
         {
+            --count;
             if (*(void**)(entry + 0x10))
             {
                 BSTScatterTableKernel_NoOpFunctor_BSPathingCell(entry, (void**)(entry + 8));

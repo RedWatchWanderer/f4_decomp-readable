@@ -5886,7 +5886,9 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_ByteCode()
 {
     BSTScatterTableEntry_BSFixedString_BSScript_ByteCode_Argument* entries = pTable;
     if (entries) {
-        for (uint32_t count = uiSize; count-- != 0;) {
+        uint32_t count = uiSize;
+        while (count) {
+            --count;
             if (entries->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_ByteCode(entries->Key, entries->Value);
                 entries->pNext = 0;
@@ -10115,7 +10117,9 @@ void BSTScatterTableBase_Rehash_uchar_BSTScatterTableScrapAllocator(BSTScatterTa
     }
     if (poldTable != 0) {
         BSTScatterTableEntry_BSFixedString_unsigned_char* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10172,7 +10176,9 @@ void BSTScatterTableBase_Rehash_ObjStruct(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10229,7 +10235,9 @@ void BSTScatterTableBase_Rehash_Property(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10286,7 +10294,9 @@ void BSTScatterTableBase_Rehash_BSTScrapHashMap_Function(BSTScatterTableBase* ta
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10343,7 +10353,9 @@ void BSTScatterTableBase_Rehash_UnlinkedTypes_Function(BSTScatterTableBase* tabl
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
+        uint32_t uioldsize = oldCount;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);

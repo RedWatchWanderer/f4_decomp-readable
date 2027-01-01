@@ -1145,8 +1145,10 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSShaderParticleGeometr
     BSTScatterTableEntry* pentry = pTable;
     if (pentry)
     {
-        for (uint32_t uisize = uiSize; uisize-- != 0;)
+        uint32_t uisize = uiSize;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(&pentry->key, &pentry->Value);

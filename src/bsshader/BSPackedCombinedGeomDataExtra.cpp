@@ -2849,8 +2849,10 @@ void Table::BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool
     BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pentry = pTable;
     if (pentry)
     {
-        for (uint32_t uisize = uiSize; uisize-- != 0;)
+        uint32_t uisize = uiSize;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry->Key, pentry->Value);

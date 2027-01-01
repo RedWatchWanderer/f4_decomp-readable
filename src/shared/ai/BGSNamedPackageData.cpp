@@ -1604,7 +1604,9 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_IPackageData() {
     NamedEntry* entry = pTable;
     if (entry) {
-        for (uint32_t remaining = uiSize; remaining-- != 0;) {
+        uint32_t remaining = uiSize;
+        while (remaining) {
+            --remaining;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_IPackageData(entry, &entry->value);
                 entry->next = 0;

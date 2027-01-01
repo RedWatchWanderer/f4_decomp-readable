@@ -647,7 +647,9 @@ uint32_t BSTScatterTableBase::BSTScatterTableBase_KillTable_ushort_BSTScatterTab
 {
     Elem119* pentry = (Elem119*)pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext != 0) {
                 aFunctor(pentry, (char*)pentry + 2);
                 pentry->pNext = 0;
@@ -1826,8 +1828,10 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_ushort_BSTScatterTableDefault
     BSTScatterTableEntry_unsigned_short_unsigned_short* entry = pTable;
     if (entry)
     {
-        for (uint32_t remaining = uiSize; remaining-- != 0;)
+        uint32_t remaining = uiSize;
+        while (remaining)
         {
+            --remaining;
             if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(&entry->key, &entry->Value);

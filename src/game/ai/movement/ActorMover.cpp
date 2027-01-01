@@ -2491,7 +2491,9 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_IMovementParameters()
 {
     HashEntry* entry = pTable;
     if (entry) {
-        for (uint32_t remaining = uiSize; remaining-- != 0;) {
+        uint32_t remaining = uiSize;
+        while (remaining) {
+            --remaining;
             if (entry->next) {
                 entry->BSTScatterTableKernel_NoOpFunctor_IMovementParameters(&entry->value);
                 entry->next = 0;

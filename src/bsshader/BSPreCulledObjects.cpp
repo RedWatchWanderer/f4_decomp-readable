@@ -2329,7 +2329,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_uint_BSTTuple(BSTScatterTableBase* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+        uint32_t uisize = self->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
                 aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
@@ -2862,7 +2864,9 @@ void BSTScatterTableBase_dtor_BSTTuple_bool(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple_bool(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;
@@ -2910,7 +2914,9 @@ void BSTScatterTableBase_dtor_NiAVObject_BSTTuple(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTTuple(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;

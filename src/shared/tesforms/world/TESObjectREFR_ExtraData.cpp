@@ -7543,7 +7543,9 @@ typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_TESObjectREFR_BSTScatterTableScrapAllocator(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry_TESObjectREFR_ptr_bool* pentry = m->pTable;
     if (pentry) {
-        for (uint32_t uisize = m->uiSize; uisize-- != 0;) {
+        uint32_t uisize = m->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->val);
                 pentry->pNext = 0;
@@ -8314,8 +8316,10 @@ void BSTScatterTableBase_dtor_uint_bool_BSTScatterTableScrapAllocator(BSTScatter
 	HashEntry* entry = table->pTable;
 	if (entry)
 	{
-		for (uint32_t remaining = table->uiSize; remaining-- != 0;)
+		uint32_t remaining = table->uiSize;
+		while (remaining)
 		{
+			--remaining;
 			if (entry->next)
 			{
 				BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator(entry, &entry->value);

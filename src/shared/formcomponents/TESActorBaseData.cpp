@@ -2716,7 +2716,9 @@ typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_TESLevCharacter(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pentry = m->pTable;
     if (pentry) {
-        for (uint32_t uisize = m->uiSize; uisize-- != 0;) {
+        uint32_t uisize = m->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->Value);
                 pentry->pNext = 0;

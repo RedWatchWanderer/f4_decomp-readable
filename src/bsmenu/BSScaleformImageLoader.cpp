@@ -1136,8 +1136,10 @@ BSTScatterTableBase<TextureEntryTraits>::~BSTScatterTableBase()
     entry_type* e = pTable;
     if (e)
     {
-        for (uint32_t n = this->uiCapacity; n-- != 0;)
+        uint32_t n = this->uiCapacity;
+        while (n)
         {
+            --n;
             if (e->next)
             {
                 BSTScatterTableKernel<TextureEntryTraits>::NoOpFunctor(e->key, e->value);

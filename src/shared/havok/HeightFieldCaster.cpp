@@ -3473,7 +3473,9 @@ public:
 BSTScatterTableBase::~BSTScatterTableBase() {
     if (pTable) {
         BSTScatterTableEntry* pEntry = pTable;
-        for (uint32_t uiRemaining = uiSize; uiRemaining-- != 0;) {
+        uint32_t uiRemaining = uiSize;
+        while (uiRemaining) {
+            --uiRemaining;
             if (pEntry->pNext) {
                 CellSetKernel::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy(pEntry->Item, pEntry->Item);
                 pEntry->pNext = 0;

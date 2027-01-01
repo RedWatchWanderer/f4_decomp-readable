@@ -4588,7 +4588,9 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_929c5b2e(MapVisitor* aFunctor, bool abFreeMemory) {
     MapEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->next) {
                 BSTTuple key = pentry->key;
                 TESObjectCELL_Reference_lambda_929c5b2e_operator_call(aFunctor, &key, pentry->value);

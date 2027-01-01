@@ -2582,7 +2582,9 @@ void TESWorldSpace::TESWorldSpace_ClearMultiBoundRefs() {
     ClearRefList clearRefList;
     if (OverlappedMultiboundMap.pTable) {
         LocalBSTHashMap<unsigned int, LocalBSSimpleList<TESObjectREFR*>*>::Entry* pEntry = OverlappedMultiboundMap.pTable;
-        for (uint32_t uiCount = OverlappedMultiboundMap.uiCapacity; uiCount-- != 0;) {
+        uint32_t uiCount = OverlappedMultiboundMap.uiCapacity;
+        while (uiCount) {
+            --uiCount;
             if (pEntry->pNext) {
                 clearRefList(pEntry->key, pEntry->value);
                 pEntry->pNext = nullptr;

@@ -375,8 +375,10 @@ void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(NiDefaultAVObjectPalett
         Entry* entry = table->m_kHash_pTable;
         if (entry)
         {
-            for (uint32_t remaining = table->m_kHash_uiSize; remaining-- != 0;)
+            uint32_t remaining = table->m_kHash_uiSize;
+            while (remaining)
             {
+                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(entry, &entry->value);

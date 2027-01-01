@@ -1260,7 +1260,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_NiAVObject_BST
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uiCount = uiSize; uiCount-- != 0;) {
+        uint32_t uiCount = uiSize;
+        while (uiCount) {
+            --uiCount;
             if (pentry->pNext) {
                 aFunctor(pentry->Key, pentry->Value);
                 NiAVObject* pObject = pentry->Key.m_pObject;
@@ -1738,7 +1740,9 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_NiAVObject_BSTArray()
 {
     Entry* e = pTable;
     if (e) {
-        for (uint32_t n = uiSize; n-- != 0;) {
+        uint32_t n = uiSize;
+        while (n) {
+            --n;
             if (e->handle) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTArray(e, &e->data);
                 NiAVObject* owner = e->owner;
@@ -1813,8 +1817,10 @@ void NameTable::BSTScatterTableBase_dtor_BSAttachTechniques()
     NameEntry* entry = entries;
     if (entry)
     {
-        for (uint32_t count = capacity; count-- != 0;)
+        uint32_t count = capacity;
+        while (count)
         {
+            --count;
             entry->Clear();
             ++entry;
         }

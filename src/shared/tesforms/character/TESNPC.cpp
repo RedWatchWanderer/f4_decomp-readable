@@ -4037,7 +4037,9 @@ void TESNPC::ResetFacialBoneValues()
     if (table) {
         Entry* entry = table->pTable;
         if (entry) {
-            for (uint32_t count = table->uiSize; count-- != 0;) {
+            uint32_t count = table->uiSize;
+            while (count) {
+                --count;
                 if (entry->object) {
                     BSTScatterTableKernel_NoOpFunctor_Transform(entry, &entry->key);
                     entry->object = 0;
@@ -17487,7 +17489,9 @@ void BSTScatterTableBase::ClearEntries(void (*aFunctor)(BSTScatterTableEntry_uns
     BSTScatterTableEntry_unsigned_int_float *pentry = this->pTable;
 
     if (pentry != 0) {
-        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
+        unsigned int uisize = this->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -17532,7 +17536,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_Transform(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        for (uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4); uisize-- != 0;) {
+        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 0x28) != nullptr) {
                 aFunctor(table, table + 4);
                 *reinterpret_cast<void**>(table + 0x28) = nullptr;
@@ -17567,7 +17573,9 @@ void BSTScatterTableBase_KillTable_TESNPC_float(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -17659,7 +17667,9 @@ void BSTScatterTableBase_KillTable_TESNPC_Actor(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -19551,7 +19561,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_uint_float(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t i = self->uiSize; i-- != 0;) {
+        uint32_t i = self->uiSize;
+        while (i != 0) {
+            --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_uint_float(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;
@@ -19596,7 +19608,9 @@ void BSTScatterTableBase_dtor_Transform(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 40)) {
                 BSTScatterTableKernel_NoOpFunctor_Transform(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 40) = nullptr;
@@ -19648,8 +19662,10 @@ void EntryTable::BSTScatterTableBase_dtor_TESNPC_float()
     TableEntry* entry = entries;
     if (entry)
     {
-        for (uint32_t remaining = capacity; remaining-- != 0;)
+        uint32_t remaining = capacity;
+        while (remaining)
         {
+            --remaining;
             if (entry->next)
             {
                 BSTScatterTableKernel_NoOpFunctor_TESNPC_float(&entry->key, &entry->value);

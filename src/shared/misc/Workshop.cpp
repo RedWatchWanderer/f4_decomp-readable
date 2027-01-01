@@ -13108,8 +13108,10 @@ void BSTScatterTableBase_KillTable_PowerUtils_GridConnection(ScatterTable* table
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry)
     {
-        for (uint32_t uisize = table->capacity; uisize-- != 0;)
+        uint32_t uisize = table->capacity;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry, pentry);

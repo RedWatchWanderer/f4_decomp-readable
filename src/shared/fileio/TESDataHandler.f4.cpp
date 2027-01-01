@@ -6467,7 +6467,9 @@ struct ScatterTableBase {
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = entries;
     if (pentry) {
-        for (uint32_t uisize = capacity; uisize-- != 0;) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry->Key, pentry->Value);
                 pentry->~BSTScatterTableEntry();

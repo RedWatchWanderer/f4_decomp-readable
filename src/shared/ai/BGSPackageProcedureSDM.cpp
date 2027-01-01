@@ -4762,7 +4762,9 @@ void BSTScatterTableBase_dtor_IProcedureTreeItem(BSTScatterTableBase* table)
 {
     NamedScatterEntry* entry = table->pTable;
     if (entry) {
-        for (uint32_t count = table->uiSize; count-- != 0;) {
+        uint32_t count = table->uiSize;
+        while (count) {
+            --count;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_IProcedureTreeItem(entry, &entry->value);
                 entry->next = 0;

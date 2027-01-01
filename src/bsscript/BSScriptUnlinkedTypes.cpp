@@ -2998,7 +2998,9 @@ void BSTScatterTableBase_KillTable_BSScriptUnlinkedTypes(BSTScatterTableBase* se
 {
     BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = (BSTScatterTableEntry_unsigned_int_unsigned_int*)self->allocator.pTable;
     if (pentry != 0) {
-        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+        uint32_t uisize = self->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -3563,7 +3565,9 @@ void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSContainer(B
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr) {
-        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+        uint32_t uisize = self->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext != 0) {
                 BSScript_UnlinkedTypes_Property* node = pentry->Value;
                 if (node != nullptr) {
@@ -4748,8 +4752,10 @@ void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(BSTScatterTable
 	HashEntry* entry = table->pTable;
 	if (entry)
 	{
-		for (uint32_t remaining = table->uiSize; remaining-- != 0;)
+		uint32_t remaining = table->uiSize;
+		while (remaining)
 		{
+			--remaining;
 			if (entry->next)
 			{
 				BSTScatterTableKernel_NoOpFunctor_uint_BSTScatterTableScrapAllocator(entry, &entry->value);
@@ -4807,8 +4813,10 @@ void BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator(StringTable* t
     BSTScatterTableEntry_BSFixedString_unsigned_char* entry = table->entries;
     if (entry)
     {
-        for (uint32_t remaining = table->size.uiSize; remaining-- != 0;)
+        uint32_t remaining = table->size.uiSize;
+        while (remaining)
         {
+            --remaining;
             if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(&entry->key, &entry->value);

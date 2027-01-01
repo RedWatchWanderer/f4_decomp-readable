@@ -149,7 +149,9 @@ struct BGSMaterialSwap {
 void BGSMaterialSwap::BGSMaterialSwap_ClearData() {
     NameEntry* entry = SwapMap_pTable;
     if (entry) {
-        for (uint32_t remaining = SwapMap_uiSize; remaining-- != 0;) {
+        uint32_t remaining = SwapMap_uiSize;
+        while (remaining) {
+            --remaining;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap(entry, &entry->value);
                 entry->next = 0;

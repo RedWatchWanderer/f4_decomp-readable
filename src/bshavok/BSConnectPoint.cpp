@@ -5258,8 +5258,10 @@ BSTScatterTableBase<BoneMapTraits>::~BSTScatterTableBase()
 	BoneMapEntry* pentry = pTable;
 	if (pentry)
 	{
-		for (uint32_t uiRemaining = uiSize; uiRemaining-- != 0;)
+		uint32_t uiRemaining = uiSize;
+		while (uiRemaining)
 		{
+			--uiRemaining;
 			if (pentry->pNext)
 			{
 				NoOpFunctor(pentry->key, pentry->value);

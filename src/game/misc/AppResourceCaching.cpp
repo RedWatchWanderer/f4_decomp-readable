@@ -406,7 +406,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_AppResourceCaching_HPol(
     BSTScatterTableEntry_unsigned_int_unsigned_int *pentry = this->pTable;
 
     if (pentry != 0) {
-        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
+        unsigned int uisize = this->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -512,7 +514,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_ID_AppResourceCaching(layout::BSTScatterTableBase_ID_unsigned_int* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+        uint32_t uisize = self->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 16) != nullptr) {
                 aFunctor(table, table + 12);
                 *reinterpret_cast<void**>(table + 16) = nullptr;
@@ -964,7 +968,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_AppResourceCaching_HPol(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t i = self->uiSize; i-- != 0;) {
+        uint32_t i = self->uiSize;
+        while (i != 0) {
+            --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_AppResourceCaching_HPol(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;
@@ -998,7 +1004,9 @@ void BSTScatterTableBase_dtor_ID_AppResourceCaching(layout::BSTScatterTableBase_
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 16)) {
                 BSTScatterTableKernel_NoOpFunctor_ID_AppResourceCaching(entries, entries + 12);
                 *reinterpret_cast<void**>(entries + 16) = nullptr;
@@ -1051,8 +1059,10 @@ void BSTScatterTableBase_dtor_BSResource_ID(HashTable* table)
     HashEntry* entry = table->buckets;
     if (entry != 0)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining != 0)
         {
+            --remaining;
             if (entry->next != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_BSResource_ID(entry, entry);

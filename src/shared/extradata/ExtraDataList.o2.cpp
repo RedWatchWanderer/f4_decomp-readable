@@ -6650,8 +6650,10 @@ void BSTScatterTableBase_KillTable_BSFixedString_NiPoint3(HashTable* table, Clea
     BSTScatterTableEntry_BSFixedString_NiPoint3* pentry = table->slots;
     if (pentry)
     {
-        for (uint32_t uisize = table->capacity; uisize-- != 0;)
+        uint32_t uisize = table->capacity;
+        while (uisize != 0)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(&pentry->key, pentry->value);
@@ -9633,7 +9635,9 @@ void BSTScatterTableBase_dtor_BSCurrent(BSTScatterTableBase* table)
 {
     BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+        uint32_t remaining = table->uiSize;
+        while (remaining != 0) {
+            --remaining;
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_BSCurrent(&key, &entries->Value);

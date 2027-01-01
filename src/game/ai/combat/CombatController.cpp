@@ -6833,8 +6833,10 @@ void ScatterTable::BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelega
     BSTScatterTableEntry* pentry = entries;
     if (pentry)
     {
-        for (uint32_t uisize = capacity; uisize-- != 0;)
+        uint32_t uisize = capacity;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry->key, pentry->Value);

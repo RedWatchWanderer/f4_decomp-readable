@@ -2155,7 +2155,9 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::ClearEntries(void (*aFunctor)(TableEntry*, uint64_t*), bool abFreeMemory) {
     TableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->next != 0) {
                 aFunctor(pentry, &pentry->value);
                 pentry->next = 0;
@@ -3593,7 +3595,9 @@ void BSTScatterTableBase_dtor_BSAnimationDBData(BSTScatterTableBase* table)
 {
     NamedScatterEntry* entry = table->pTable;
     if (entry) {
-        for (uint32_t count = table->uiSize; count-- != 0;) {
+        uint32_t count = table->uiSize;
+        while (count) {
+            --count;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_BSAnimationDBData(entry, &entry->value);
                 entry->next = 0;

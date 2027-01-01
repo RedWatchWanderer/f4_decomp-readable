@@ -4871,8 +4871,10 @@ void BSTScatterTableBase_KillTable_Actor_AITimeStamp(HashTable* table, ReleaseEn
     BSTScatterTableEntry* pentry = table->buckets;
     if (pentry != 0)
     {
-        for (uint32_t uisize = table->count; uisize-- != 0;)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
+            --uisize;
             if (pentry->pNext != 0)
             {
                 uint32_t key = pentry->Key;
@@ -9755,8 +9757,10 @@ void BSTScatterTableBase_dtor_Actor_AITimeStamp(HashTable* table)
     BSTScatterTableEntry* entry = table->buckets;
     if (entry != 0)
     {
-        for (uint32_t remaining = table->count; remaining-- != 0;)
+        uint32_t remaining = table->count;
+        while (remaining != 0)
         {
+            --remaining;
             if (entry->pNext != 0)
             {
                 uint32_t key = entry->Key;

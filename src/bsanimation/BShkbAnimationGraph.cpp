@@ -17641,8 +17641,10 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_BSFixedString_float_BSTScatte
     ScatterEntry* entry = pTable;
     if (entry)
     {
-        for (uint32_t remaining = uiSize; remaining-- != 0;)
+        uint32_t remaining = uiSize;
+        while (remaining)
         {
+            --remaining;
             if (entry->next)
             {
                 BSTScatterTableKernel_NoOpFunctor_BSFixedString_float_BSTScatterTableScrapAllocator(entry, &entry->value);

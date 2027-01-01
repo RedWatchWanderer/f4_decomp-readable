@@ -1869,7 +1869,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
-		for (uint32_t uisize = table->count; uisize-- != 0;) {
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->pNext != 0) {
 				uint32_t* key = entry->Value;
 				uint32_t value = *key;
@@ -1908,7 +1910,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1945,7 +1949,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 release(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2001,7 +2007,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
-		for (uint32_t uisize = table->count; uisize-- != 0;) {
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->pNext != 0) {
 				uint32_t* key = entry->Value;
 				uint32_t value = *key;
@@ -2059,7 +2067,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
-		for (uint32_t uisize = table->count; uisize-- != 0;) {
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->pNext != 0) {
 				uint32_t* key = entry->Value;
 				uint32_t value = *key;
@@ -2305,7 +2315,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
-		for (uint32_t uisize = table->count; uisize-- != 0;) {
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->pNext != 0) {
 				BSGraphics_Renderer_DestroyShader_PixelShader(&BSGraphics_gRenderer, entry->Value);
 				entry->pNext = 0;
@@ -2361,7 +2373,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
-		for (uint32_t uisize = table->count; uisize-- != 0;) {
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->pNext != 0) {
 				BSGraphics_Renderer_DestroyShader_VertexShader(&BSGraphics_gRenderer, entry->Value);
 				entry->pNext = 0;
@@ -3105,8 +3119,10 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_VertexShader()
     BSTScatterTableEntry* it = pTable;
     if (it)
     {
-        for (uint32_t n = uiSize; n-- != 0;)
+        uint32_t n = uiSize;
+        while (n)
         {
+            --n;
             if (it->pNext)
             {
                 VertexShader* source = it->Value;

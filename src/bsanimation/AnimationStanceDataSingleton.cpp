@@ -492,7 +492,9 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_IAnimationStanceData(BSTSc
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+        uint32_t uisize = table->uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 RefCountedObject* object = pentry->Value.pPtr;

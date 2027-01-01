@@ -1184,7 +1184,9 @@ struct BSTScatterTableBase {  // src: reasoned
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_CachedShape(EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->Value);
                 pentry->pNext = nullptr;
@@ -1242,8 +1244,10 @@ void BSTScatterTableBase_KillTable_ShapeRef(EntryTable* table, void (*aFunctor)(
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry)
     {
-        for (uint32_t uisize = table->count; uisize-- != 0;)
+        uint32_t uisize = table->count;
+        while (uisize)
         {
+            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry, &pentry->Value);
@@ -2898,7 +2902,9 @@ void BSTScatterTableBase_dtor_CachedShape(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        for (uint32_t count = self->uiSize; count-- != 0;) {
+        uint32_t count = self->uiSize;
+        while (count) {
+            --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
                 BSTScatterTableKernel_NoOpFunctor_CachedShape(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;
@@ -2993,7 +2999,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_hknpBodyId_uint(layout::BSTScatterTableBase_hknpBodyId_unsigned_int* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t i = self->uiSize; i-- != 0;) {
+        uint32_t i = self->uiSize;
+        while (i != 0) {
+            --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_hknpBodyId_uint(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

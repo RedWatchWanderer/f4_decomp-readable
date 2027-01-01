@@ -1560,7 +1560,9 @@ template <>
 void BSTScatterTableBase<RefAnimSoundsTraits>::KillTable<RefAnimSoundsFunctor>(RefAnimSoundsFunctor& aFunctor, bool abFreeMemory) {
     if (pEntries) {
         EntryType* pentry = pEntries;
-        for (uint32_t uisize = uiCapacity; uisize-- != 0;) {
+        uint32_t uisize = uiCapacity;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry->GetKey(), pentry->value);
                 RefAnimSounds* pSounds = pentry->value.pObject;

@@ -2054,7 +2054,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestr
 {
 	if (pTable) {
 		TableEntry* pentry = pTable;
-		for (uint32_t uisize = uiSize; uisize-- != 0;) {
+		uint32_t uisize = uiSize;
+		while (uisize) {
+			--uisize;
 			if (pentry->next) {
 				aFunctor(pentry->key, pentry->value);
 				pentry->next = 0;
@@ -2088,7 +2090,9 @@ void BSTScatterTableBase_KillTable_TESTopic_BGSScene(PoolOwner* owner, void (*aF
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;

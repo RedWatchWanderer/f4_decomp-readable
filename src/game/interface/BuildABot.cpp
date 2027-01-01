@@ -9181,7 +9181,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_uint_uchar(void (*aFunct
     BSTScatterTableEntry_unsigned_int_unsigned_char *pentry = this->pTable;
 
     if (pentry != 0) {
-        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
+        unsigned int uisize = this->uiSize;
+        while (uisize != 0) {
+            --uisize;
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->field4);
                 pentry->pNext = 0;
@@ -10598,7 +10600,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_uint_uchar(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        for (uint32_t i = self->uiSize; i-- != 0;) {
+        uint32_t i = self->uiSize;
+        while (i != 0) {
+            --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_uint_uchar(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

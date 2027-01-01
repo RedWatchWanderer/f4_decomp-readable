@@ -5043,8 +5043,10 @@ void BSTScatterTableBase_dtor_BGSTypedKeywordValueArray(ScatterTable* table)
     const uint64_t emptySize = 0;
     if (entry)
     {
-        for (uint32_t remaining = table->size.uiSize; remaining-- != 0;)
+        uint32_t remaining = table->size.uiSize;
+        while (remaining)
         {
+            --remaining;
             if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_BGSTypedKeywordValueArray(&entry->key, &entry->Value);

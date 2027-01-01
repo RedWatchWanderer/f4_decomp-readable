@@ -6491,7 +6491,9 @@ void BSTScatterTableBase_KillTable_ObstacleTaskData(PoolOwner* owner, void (*aFu
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -8016,7 +8018,9 @@ void BSTScatterTableBase_dtor_ObstacleTaskData(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        for (uint32_t count = table->uiSize; count-- != 0;) {
+        uint32_t count = table->uiSize;
+        while (count) {
+            --count;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(entry, entry->value);
                 entry->next = nullptr;

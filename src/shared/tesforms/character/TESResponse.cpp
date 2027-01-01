@@ -3375,7 +3375,9 @@ void BSTScatterTableBase_KillTable_TESResponse_uint(PoolOwner* owner, void (*aFu
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3413,7 +3415,9 @@ void BSTScatterTableBase_KillTable_BGSCameraPath(PoolOwner* owner, void (*aFunct
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3451,7 +3455,9 @@ void BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm(PoolOwner*
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3553,7 +3559,9 @@ void BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator(Pool
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        for (uint32_t uisize = owner->count; uisize-- != 0;) {
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -4358,7 +4366,9 @@ void BSTScatterTableBase_dtor_TESResponse_bool(BSTScatterTableBase* a_map)
 {
     MapEntry* entry = a_map->pTable;
     if (entry) {
-        for (unsigned int remaining = a_map->uiSize; remaining-- != 0;) {
+        unsigned int remaining = a_map->uiSize;
+        while (remaining) {
+            --remaining;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_TESResponse_bool(entry, &entry->value);
                 entry->next = 0;

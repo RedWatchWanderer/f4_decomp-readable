@@ -7501,7 +7501,9 @@ void BSTScatterTableBase::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (pTable) {
         BSTScatterTableEntry* pentry = pTable;
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject* value = &pentry->Value;
                 aFunctor(pentry, value);
@@ -7594,7 +7596,9 @@ struct ScatterTableBase {
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = entries;
     if (pentry) {
-        for (uint32_t uisize = capacity; uisize-- != 0;) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry->Key, pentry->Value);
                 pentry->~BSTScatterTableEntry();

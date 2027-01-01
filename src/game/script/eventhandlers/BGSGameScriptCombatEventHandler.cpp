@@ -12123,7 +12123,9 @@ void BSTScatterTableBase::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (pTable) {
         BSTScatterTableEntry* pentry = pTable;
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Item);
                 Unknown_Object* held = pentry->Item;
@@ -12254,7 +12256,9 @@ void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (pTable) {
         Unknown_Entry* pentry = pTable;
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -12389,7 +12393,9 @@ void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (pTable) {
         Unknown_Entry* pentry = pTable;
-        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;

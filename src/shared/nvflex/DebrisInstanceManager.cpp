@@ -776,7 +776,9 @@ void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory
 {
     if (entries) {
         entry_type* pentry = entries;
-        for (uint32_t uisize = capacity; uisize-- != 0;) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (pentry->next) {
                 aFunctor(pentry->key, pentry->value);
                 pentry->next = 0;
