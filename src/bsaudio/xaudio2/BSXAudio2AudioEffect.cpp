@@ -489,7 +489,7 @@ struct BSStateVariableFilter_XAPO
     void* m60; // +0x60
     void* m68; // +0x68
     int fCenterFrequency; // +0x70
-    float m74; // +0x74
+    float fFrequencyControl; // +0x74
     __int64 m78; // +0x78
     int eFilterMode; // +0x80
 };
@@ -514,7 +514,7 @@ void* BSStateVariableFilter_XAPO_ctor(BSStateVariableFilter_XAPO* apArg1)
     apArg1->m58 = 0;
     apArg1->m60 = 0;
     (&apArg1->m68)[0] = 0;
-    apArg1->m74 = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
+    apArg1->fFrequencyControl = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
     return apArg1;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_ctor

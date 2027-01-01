@@ -3342,7 +3342,7 @@ struct ByteArray
     uint32_t flags;
     uint32_t Position;
     uint32_t Length;
-    uint64_t unk50;
+    uint64_t Data_Data_Data;
     uint64_t Data_Data_Size;
     uint64_t Data_Data_Policy;
 };
@@ -3373,7 +3373,7 @@ ByteArray* Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ctor_AS3_Obj_Utils_All
     object->Position = 0;
     object->Length = 0;
     object->flags = newFlags;
-    (&object->unk50)[0] = 0;
+    (&object->Data_Data_Data)[0] = 0;
     object->Data_Data_Size = 0;
     object->Data_Data_Policy = 0;
     return object;
@@ -3725,8 +3725,8 @@ struct Timer
     void* m0; // +0x0
     uint8_t pad8[0x50];
     void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
+    void* Delay; // +0x60
+    void* pCoreTimer; // +0x68
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable[];
@@ -3737,8 +3737,8 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor(Timer* apArg1, Scaleform::
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable;
     apArg1->m58 = 0;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
+    apArg1->Delay = 0;
+    apArg1->pCoreTimer = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor

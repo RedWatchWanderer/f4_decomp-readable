@@ -1028,11 +1028,11 @@ uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 struct PrimitiveFillData {
     uint32_t Type;
     uint32_t SolidColor;
-    uint8_t field8;
-    uint8_t field9;
+    uint8_t FillModes_0;
+    uint8_t FillModes_1;
     uint8_t unknowna[6];
-    uint64_t field10;
-    uint64_t field18;
+    uint64_t Textures_0;
+    uint64_t Textures_1;
     uint64_t pFormat;
 };
 
@@ -1047,11 +1047,11 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     const uint64_t value401 = src->pFormat;
     *reinterpret_cast<uint64_t*>(self + 0x20) = value401;
-    const uint8_t value481 = src->field8;
+    const uint8_t value481 = src->FillModes_0;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
-    const uint8_t value551 = src->field9;
+    const uint8_t value551 = src->FillModes_1;
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value551));
-    const uint64_t value621 = src->field10;
+    const uint64_t value621 = src->Textures_0;
     if (value621 != 0) {
         Scaleform_RefCountImpl_AddRef(value621);
     }
@@ -1059,9 +1059,9 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
     if (value761 != 0) {
         Scaleform_RefCountImpl_Release(value761);
     }
-    const uint64_t value901 = src->field10;
+    const uint64_t value901 = src->Textures_0;
     *reinterpret_cast<uint64_t*>(self + 0x10) = value901;
-    const uint64_t value981 = src->field18;
+    const uint64_t value981 = src->Textures_1;
     if (value981 != 0) {
         Scaleform_RefCountImpl_AddRef(value981);
     }
@@ -1069,7 +1069,7 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
     if (value1121 != 0) {
         Scaleform_RefCountImpl_Release(value1121);
     }
-    const uint64_t value1261 = src->field18;
+    const uint64_t value1261 = src->Textures_1;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value1261;
     return self;
 }

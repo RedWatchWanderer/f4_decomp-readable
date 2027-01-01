@@ -8066,7 +8066,7 @@ struct lua_State
     HksObject* m_apistack_base;
     uint8_t unk58[0x18];
     HksObject globals;
-    uint32_t field80;
+    uint32_t m_cEnv_t;
     uint32_t unk84;
     uint64_t m_cEnv_v;
 };
@@ -8113,7 +8113,7 @@ int hkbInternal_hksi_lua_toboolean(lua_State* s, int index)
         else if (index == -10001)
         {
             uint64_t value = ((Owner*)getOwner(s->m_apistack_base))->unk18;
-            entry = (HksObject*)&s->field80;
+            entry = (HksObject*)&s->m_cEnv_t;
             entry->flags = 5;
             s->m_cEnv_v = value;
         }

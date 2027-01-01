@@ -2238,7 +2238,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiActiveEntry; // +0x8
     unsigned int uiAllocatedSize; // +0xc
     uint8_t pad10[0x8];
     Object3* pAvailNodes; // +0x18
@@ -2312,7 +2312,7 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
         value5->m38 = accum.pNode;
         arKey->m0 = value5;
     }
-    arpNode->m8 += pvhid.uiUniqueKey;
+    arpNode->uiActiveEntry += pvhid.uiUniqueKey;
     return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet

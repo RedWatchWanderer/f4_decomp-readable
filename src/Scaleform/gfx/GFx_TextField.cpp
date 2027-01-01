@@ -11513,8 +11513,8 @@ struct TextFilter
     int ShadowParams_Offset_x; // +0x2c
     float ShadowParams_Offset_y; // +0x30
     int ShadowParams_Strength; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int ShadowParams_Colors_0; // +0x38
+    int ShadowParams_Colors_1; // +0x3c
     int ShadowFlags; // +0x40
     int ShadowAngle; // +0x44
     int ShadowDistance; // +0x48
@@ -11562,8 +11562,8 @@ bool DocView::SetFilters(TextFilter* f)
     sub->m2c = f->ShadowParams_Offset_x;
     sub->m30 = value2;
     sub->m34 = f->ShadowParams_Strength;
-    sub->m38 = f->m38;
-    sub->m3c = f->m3c;
+    sub->m38 = f->ShadowParams_Colors_0;
+    sub->m3c = f->ShadowParams_Colors_1;
     sub->ShadowFlags = f->ShadowFlags;
     sub->ShadowAngle = f->ShadowAngle;
     sub->ShadowDistance = f->ShadowDistance;

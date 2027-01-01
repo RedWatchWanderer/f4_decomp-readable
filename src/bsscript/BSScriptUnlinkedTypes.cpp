@@ -119,7 +119,7 @@ struct InstructionStream
     uint32_t uiNumArguments;
     uint32_t unk0c;
     uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiMemberVarBitCount;
     InstructionInfo* buffer;
     InstructionInfo* begin;
     InstructionInfo* current;
@@ -149,7 +149,7 @@ InstructionStream* BSScript_UnlinkedTypes_InstructionStream_ctor_BSTArray(Instru
     result->uiNumArguments = akInstructions->count;
     result->unk0c = 0;
     result->unk10 = 0;
-    result->unk14 = 0;
+    result->uiMemberVarBitCount = 0;
 
     uint64_t size = (uint64_t)akInstructions->count * 12;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&result->buffer, size, 8);

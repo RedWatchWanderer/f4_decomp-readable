@@ -8172,7 +8172,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_long_long_long
 
 struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
     long _1; // +0x4
 };
 
@@ -8211,7 +8211,7 @@ Scaleform_GFx_AS3_UnboxArgV2_long_long_long* Scaleform_GFx_AS3_UnboxArgV2_long_l
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);

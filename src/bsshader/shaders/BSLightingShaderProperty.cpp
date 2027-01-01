@@ -694,9 +694,9 @@ struct BSLightingShaderProperty
     int volatile kProjectedUVColor_g;
     int volatile kProjectedUVColor_b;
     int volatile kProjectedUVColor_a;
-    void* volatile m90;
-    void* volatile m98;
-    void* volatile ma0;
+    void* volatile kDepthMapRenderPassListA_0;
+    void* volatile kDepthMapRenderPassListA_1;
+    void* volatile kDepthMapRenderPassListA_2;
     void* volatile pDepthRenderPass;
     void* volatile kForwardPassList;
     void* volatile pEmitColor;
@@ -739,9 +739,9 @@ void* BSLightingShaderProperty_ctor(BSLightingShaderProperty* apArg1)
     apArg1->m0 = BSLightingShaderProperty_vftable;
     apArg1->m70 = 0;
     apArg1->m78 = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->ma0 = 0;
+    apArg1->kDepthMapRenderPassListA_0 = 0;
+    apArg1->kDepthMapRenderPassListA_1 = 0;
+    apArg1->kDepthMapRenderPassListA_2 = 0;
     apArg1->kProjectedUVColor_r = 0x3f19999a;
     apArg1->kProjectedUVColor_g = 0x3f333333;
     apArg1->kProjectedUVColor_b = 0x3f4ccccd;

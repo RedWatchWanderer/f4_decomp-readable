@@ -10,8 +10,8 @@ namespace ns_ImageSpaceBaseData_ctor {
 struct ImageSpaceBaseData
 {
 	unsigned int fHDRDataA[9]; // +0x0
-	unsigned int u24;
-	unsigned int u28;
+	unsigned int fCinematicDataA_0;
+	unsigned int fCinematicDataA_1;
 	unsigned __int64 u2c;
 	unsigned __int64 u34;
 	unsigned __int64 u3c;
@@ -36,8 +36,8 @@ ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 	apThis->fHDRDataA[7] = 0x3fc00000;
 	apThis->fHDRDataA[6] = 0x3fe66666;
 	apThis->fHDRDataA[8] = 0x40600000;
-	apThis->u24 = 0x3f666666;
-	apThis->u28 = 0x3fc00000;
+	apThis->fCinematicDataA_0 = 0x3f666666;
+	apThis->fCinematicDataA_1 = 0x3fc00000;
 	apThis->u2c = 0x3f8ccccd;
 	apThis->u4c = 0x40000000;
 	return apThis;

@@ -298,10 +298,10 @@ struct QueuedReference
     uint8_t pad8[0x58u];
     void* m60; // +0x60
     uint8_t pad68[376];
-    void* m1e0; // +0x1e0
+    void* ProjectToLoadA_0_pString; // +0x1e0
     int m1e8; // +0x1e8
     uint8_t pad1ec[0x10c];
-    void* m2f8; // +0x2f8
+    void* ProjectToLoadA_1_pString; // +0x2f8
     int32_t m300; // +0x300
     uint8_t pad304[0x4];
     int hRef; // +0x308
@@ -325,9 +325,9 @@ void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREF
     QueuedModel_ctor(apArg1, aePriority);
     apArg1->m0 = QueuedReference_vftable_QueuedFile;
     apArg1->m60 = QueuedReference_vftable_BSResource;
-    (&apArg1->m1e0)[0] = 0;
+    (&apArg1->ProjectToLoadA_0_pString)[0] = 0;
     apArg1->m1e8 = 0;
-    (&apArg1->m2f8)[0] = 0;
+    (&apArg1->ProjectToLoadA_1_pString)[0] = 0;
     (&apArg1->m300)[0] = 0;
     apArg1->hRef = (&ahRef->m0)[0];
     apArg1->spCloned3D = 0;

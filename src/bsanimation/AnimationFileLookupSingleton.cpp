@@ -853,7 +853,7 @@ struct HashTable
     int unk00;
     uint32_t count;      // 0x04
     uint32_t limit;      // 0x08
-    uint32_t unk0C;      // 0x0C
+    uint32_t uiLastFree;      // 0x0C
     void* end;           // 0x10
     int m_version;
     BSTScatterTableEntry* buckets;   // 0x20
@@ -899,7 +899,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer(HashT
         table->count = 0;
     }
     table->limit = table->count;
-    table->unk0C = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer
 

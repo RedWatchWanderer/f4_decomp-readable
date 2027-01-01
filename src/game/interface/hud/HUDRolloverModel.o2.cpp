@@ -10513,7 +10513,7 @@ uint64_t BSFixedStringCS_operator_assign();
 
 struct BSTOptional_BSTOptional_BGSLocalizedString {
     uint8_t unknown0[8];
-    uint8_t field8;
+    uint8_t AlignedBuffer__Pad_8;
     uint8_t unknown9[7];
     uint8_t hasValue;
 };
@@ -10525,27 +10525,27 @@ void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(BSTOptional_BSTOptional
         if (arValue != reinterpret_cast<uintptr_t>(typed1)) {
             const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
             if (value201 != 0) {
-                const uint8_t value261 = typed1->field8;
+                const uint8_t value261 = typed1->AlignedBuffer__Pad_8;
                 if (value261 != 0) {
                     BSFixedStringCS_operator_assign();
                 } else {
                     BSFixedStringCS_ctor_2();
-                    typed1->field8 = 1;
+                    typed1->AlignedBuffer__Pad_8 = 1;
                 }
             } else {
-                const uint8_t value571 = typed1->field8;
+                const uint8_t value571 = typed1->AlignedBuffer__Pad_8;
                 if (value571 != 0) {
                     BSFixedStringCS_dtor();
-                    typed1->field8 = 0;
+                    typed1->AlignedBuffer__Pad_8 = 0;
                 }
             }
         }
     } else {
-        typed1->field8 = 0;
+        typed1->AlignedBuffer__Pad_8 = 0;
         const uint8_t value821 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
         if (value821 != 0) {
             BSFixedStringCS_ctor_2();
-            typed1->field8 = 1;
+            typed1->AlignedBuffer__Pad_8 = 1;
         }
         typed1->hasValue = 1;
     }

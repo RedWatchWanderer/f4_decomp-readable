@@ -588,7 +588,7 @@ ArrayDataBase::~ArrayDataBase()
 namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_dtor {
 struct Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource {
     int HType;
-    void* unk08;
+    void* pResource;
 };
 
 void Scaleform_GFx_Resource_Release(void* object);
@@ -597,7 +597,7 @@ void Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_dtor(Scaleform_GFx_Res
 {
     if (object->HType != 0)
         return;
-    void* target = object->unk08;
+    void* target = object->pResource;
     if (target != 0)
         Scaleform_GFx_Resource_Release(target);
 }

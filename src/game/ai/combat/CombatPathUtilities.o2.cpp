@@ -6482,7 +6482,7 @@ struct CombatPathT
     uint64_t Destination_pSpace;
     float fRadius;
     uint32_t unk64;
-    uint32_t unk68;
+    uint32_t hRef;
     float UpdateRefTimer_fStartTime;
     float UpdateRefTimer_fTargetTime;
     uint32_t unk74;
@@ -6509,7 +6509,7 @@ CombatPathT* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDes
     object->Destination_Point_z = NiPoint3_ZERO_z;
     object->Destination_pSpace = 0;
     object->fRadius = CombatPath_DEFAULT_RADIUS;
-    (&object->unk68)[0] = 0;
+    (&object->hRef)[0] = 0;
     object->UpdateRefTimer_fStartTime = -3.4028234663852886e38f;
     (&object->UpdateRefTimer_fTargetTime)[0] = -3.4028234663852886e38f;
 

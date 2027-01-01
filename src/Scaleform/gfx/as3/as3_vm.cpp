@@ -10638,10 +10638,10 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 Size;
+	unsigned __int64 NumPages;
+	unsigned __int64 MaxPages;
+	unsigned __int64 Pages;
 	Member28_Object k28;
 };
 
@@ -10649,10 +10649,10 @@ void Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(void*, const Scaleform::GFx::AS3::
 
 Object* Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_ctor(Object* apThis, const Scaleform::GFx::AS3::CallFrame& v)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->Size = 0;
+	apThis->NumPages = 0;
+	apThis->MaxPages = 0;
+	apThis->Pages = 0;
 	Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(&apThis->k28, v);
 	return apThis;
 }
@@ -10719,7 +10719,7 @@ struct Value
     uint32_t Flags;             // 0x00
     uint8_t pad[12];
     uint64_t volatile p10;      // 0x10
-    uint64_t volatile p18;      // 0x18
+    uint64_t volatile value_VS__2;      // 0x18
 };
 struct SrcObj
 {
@@ -10739,14 +10739,14 @@ void* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ASString(void* ret, Value* to, S
         to->Flags &= 0xffffffec;
         to->Flags |= 0xc;
         to->p10 = 0;
-        to->p18 = v;
+        to->value_VS__2 = v;
     }
     else
     {
         to->Flags &= 0xffffffea;
         to->Flags |= 0xa;
         to->p10 = (uint64_t)(*from);
-        to->p18 = vu.q[1];
+        to->value_VS__2 = vu.q[1];
         ++*(uint32_t*)(to->p10 + 0x18);
     }
     return ret;

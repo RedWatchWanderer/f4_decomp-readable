@@ -2258,10 +2258,10 @@ void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& arPlane
 namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj {
 struct XMMATRIX
 {
-    __m128 data0;
-    __m128 data1;
-    __m128 data2;
-    __m128 data3;
+    __m128 r_0;
+    __m128 r_1;
+    __m128 r_2;
+    __m128 r_3;
 };
 
 struct BSParticleShaderCubeEmitter
@@ -2276,10 +2276,10 @@ struct BSParticleShaderCubeEmitter
 
 void BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj(const XMMATRIX* aOcclusionWorldViewProj)
 {
-    data0 = aOcclusionWorldViewProj->data0;
-    data1 = aOcclusionWorldViewProj->data1;
-    data2 = aOcclusionWorldViewProj->data2;
-    data3 = aOcclusionWorldViewProj->data3;
+    data0 = aOcclusionWorldViewProj->r_0;
+    data1 = aOcclusionWorldViewProj->r_1;
+    data2 = aOcclusionWorldViewProj->r_2;
+    data3 = aOcclusionWorldViewProj->r_3;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj
 

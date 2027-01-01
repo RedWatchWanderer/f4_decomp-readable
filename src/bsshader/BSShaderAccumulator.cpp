@@ -1943,8 +1943,8 @@ struct Manager;
 struct BSShaderAccumulator
 {
     uint8_t unk00[0x4a0];
-    void* unk4a0;
-    void* unk4a8;
+    void* BatchRenderer_pGeometryGroupsA_16;
+    void* BatchRenderer_pGeometryGroupsA_17;
 };
 void BSShaderManager_SetRenderMode(uint32_t);
 void BSShaderAccumulator_RenderGeometryGroup(Manager*,uint32_t,uint32_t);
@@ -1957,12 +1957,12 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
     BSShaderManager_SetRenderMode(0x23);
     BSShaderAccumulator_RenderGeometryGroup((Manager*)apAccumulator, 0x10, 0);
 
-    if (apAccumulator->unk4a0)
-        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->unk4a0, 0xd);
+    if (apAccumulator->BatchRenderer_pGeometryGroupsA_16)
+        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->BatchRenderer_pGeometryGroupsA_16, 0xd);
 
     BSShaderManager_SetRenderMode(0x21);
 
-    void* obj = apAccumulator->unk4a8;
+    void* obj = apAccumulator->BatchRenderer_pGeometryGroupsA_17;
     if (obj)
     {
         if ((*((uint8_t*)obj + 0x20) & 1) > 0u)
@@ -1976,7 +1976,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
         }
     }
 
-    void* obj2 = apAccumulator->unk4a8;
+    void* obj2 = apAccumulator->BatchRenderer_pGeometryGroupsA_17;
     if (obj2)
         BSBatchRenderer_GeometryGroup_ClearAndFreePasses(obj2, 0xd);
 }
@@ -1986,7 +1986,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
 namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug {
 struct BSShaderAccumulator {
     uint8_t unk00[0x4a0];
-    void* unk4a0;
+    void* BatchRenderer_pGeometryGroupsA_16;
     void* unk4a8;
 };
 
@@ -2006,8 +2006,8 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(BSShaderAccumulator* a
     BSShaderManager_SetRenderMode(0x23);
     BSShaderAccumulator_RenderGeometryGroup(apAccumulator, 0x10, 0);
 
-    if (apAccumulator->unk4a0)
-        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->unk4a0, 0xd);
+    if (apAccumulator->BatchRenderer_pGeometryGroupsA_16)
+        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->BatchRenderer_pGeometryGroupsA_16, 0xd);
 
     BSShaderManager_SetRenderMode(0x22);
 

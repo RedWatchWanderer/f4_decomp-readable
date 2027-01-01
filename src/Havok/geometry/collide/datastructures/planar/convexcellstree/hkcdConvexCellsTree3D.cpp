@@ -76,24 +76,24 @@ struct hkcdConvexCellsTree3D
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int m_boundingPolys_0; // +0x28
+    int m_boundingPolys_1; // +0x2c
+    int m_boundingPolys_2; // +0x30
+    int m_boundingPolys_3; // +0x34
+    int m_boundingPolys_4; // +0x38
+    int m_boundingPolys_5; // +0x3c
     unsigned char m_buildCellConnectivity; // +0x40
 };
 
 struct Object2
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int m_boundingPolys_0; // +0x28
+    int m_boundingPolys_1; // +0x2c
+    int m_boundingPolys_2; // +0x30
+    int m_boundingPolys_3; // +0x34
+    int m_boundingPolys_4; // +0x38
+    int m_boundingPolys_5; // +0x3c
     unsigned char m_buildCellConnectivity; // +0x40
 };
 
@@ -105,12 +105,12 @@ void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(hk
     hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(apArg1, cells, geom, other);
     apArg1->m0 = hkcdConvexCellsTree3D_vftable;
     apArg1->m_buildCellConnectivity = other->m_buildCellConnectivity;
-    apArg1->m28 = other->m28;
-    apArg1->m2c = other->m2c;
-    apArg1->m30 = other->m30;
-    apArg1->m34 = other->m34;
-    apArg1->m38 = other->m38;
-    apArg1->m3c = other->m3c;
+    apArg1->m_boundingPolys_0 = other->m_boundingPolys_0;
+    apArg1->m_boundingPolys_1 = other->m_boundingPolys_1;
+    apArg1->m_boundingPolys_2 = other->m_boundingPolys_2;
+    apArg1->m_boundingPolys_3 = other->m_boundingPolys_3;
+    apArg1->m_boundingPolys_4 = other->m_boundingPolys_4;
+    apArg1->m_boundingPolys_5 = other->m_boundingPolys_5;
     return apArg1;
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry
@@ -144,12 +144,12 @@ struct hkcdConvexCellsTree3D
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int m_boundingPolys_0; // +0x28
+    int m_boundingPolys_1; // +0x2c
+    int m_boundingPolys_2; // +0x30
+    int m_boundingPolys_3; // +0x34
+    int m_boundingPolys_4; // +0x38
+    int m_boundingPolys_5; // +0x3c
     unsigned char m_buildCellConnectivity; // +0x40
 };
 
@@ -162,12 +162,12 @@ void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, hkcdConvexCellsT
     hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(apArg1, other);
     apArg1->m0 = hkcdConvexCellsTree3D_vftable;
     apArg1->m_buildCellConnectivity = other->m_buildCellConnectivity;
-    apArg1->m28 = other->m28;
-    apArg1->m2c = other->m2c;
-    apArg1->m30 = other->m30;
-    apArg1->m34 = other->m34;
-    apArg1->m38 = other->m38;
-    apArg1->m3c = other->m3c;
+    apArg1->m_boundingPolys_0 = other->m_boundingPolys_0;
+    apArg1->m_boundingPolys_1 = other->m_boundingPolys_1;
+    apArg1->m_boundingPolys_2 = other->m_boundingPolys_2;
+    apArg1->m_boundingPolys_3 = other->m_boundingPolys_3;
+    apArg1->m_boundingPolys_4 = other->m_boundingPolys_4;
+    apArg1->m_boundingPolys_5 = other->m_boundingPolys_5;
     return apArg1;
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor

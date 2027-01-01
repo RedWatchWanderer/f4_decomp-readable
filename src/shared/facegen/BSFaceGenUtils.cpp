@@ -127,10 +127,10 @@ struct FaceGenData
 {
 	unsigned int uiRefCount;
 	char pad04[0x4];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 spTexturesA_0;
+	unsigned __int64 spTexturesA_1;
+	unsigned __int64 spTexturesA_2;
+	unsigned __int64 spTexturesA_3;
 	unsigned __int64 HairLookupTexture;
 	unsigned int LayerCount;
 	char pad34[0x200];
@@ -141,10 +141,10 @@ void BSFaceGenUtils_FaceGenData_Reset(FaceGenData* apThis);
 FaceGenData* BSFaceGenUtils_FaceGenData_ctor(FaceGenData* apThis)
 {
 	apThis->uiRefCount = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->spTexturesA_0 = 0;
+	apThis->spTexturesA_1 = 0;
+	apThis->spTexturesA_2 = 0;
+	apThis->spTexturesA_3 = 0;
 	apThis->HairLookupTexture = 0;
 	apThis->LayerCount = 0;
 	apThis->Stamp = 0;
@@ -3032,7 +3032,7 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 arFaceGenData;
 	unsigned __int64 u8;
 	unsigned __int64 u10;
 	unsigned __int64 uimapIndex;
@@ -3041,7 +3041,7 @@ struct Object
 
 Object* BSFaceGenUtils_lambda_5f145208_ctor(Object* apThis, unsigned __int64 _ArFaceGenData, unsigned __int64 _LayerTexIDA, unsigned __int64 _TexIDA, unsigned __int64 _UimapIndex, unsigned __int64 _LayerCount)
 {
-	apThis->u0 = _ArFaceGenData;
+	apThis->arFaceGenData = _ArFaceGenData;
 	apThis->u8 = _LayerTexIDA;
 	apThis->uimapIndex = _UimapIndex;
 	apThis->u10 = _TexIDA;

@@ -19765,11 +19765,11 @@ int32_t Actor_lambda_777d0212_helper_func_cdecl(void* arEquippedWeapon)
 {
     struct ParamRCX {
         uint8_t unk00[0x20];
-        void* field_0x20;
+        void* spData;
     };
 
     ParamRCX* self = (ParamRCX*)arEquippedWeapon;
-    void* param_rcx_deref = self->field_0x20;
+    void* param_rcx_deref = self->spData;
 
     EquippedWeaponData_ReleaseSounds(param_rcx_deref, 1);
 

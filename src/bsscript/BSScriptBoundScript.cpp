@@ -827,8 +827,8 @@ struct Object3
     unsigned short m0;
     unsigned short m2;
     uint8_t pad4[0x4];
-    void* m8;
-    void* m10;
+    void* data_0;
+    void* data_1;
 };
 
 void BSFixedString_operator_assign(void*, void*, void*, void*);
@@ -848,11 +848,11 @@ unsigned char BoundScript::ReplaceProperty(unsigned int auiPropToReplaceIndex, v
         int value5 = rproperty->m22;
         rproperty->m22 = value4;
         aNewPropValue->m2 = value5;
-        void* value6 = (&aNewPropValue->m8)[0];
-        aNewPropValue->m8 = rproperty->m28;
+        void* value6 = (&aNewPropValue->data_0)[0];
+        aNewPropValue->data_0 = rproperty->m28;
         rproperty->m28 = value6;
-        void* value8 = aNewPropValue->m10;
-        aNewPropValue->m10 = (&rproperty->m30)[0];
+        void* value8 = aNewPropValue->data_1;
+        aNewPropValue->data_1 = (&rproperty->m30)[0];
         rproperty->m30 = value8;
     }
     BSScript_BoundScript_SimpleValue_DestructValue(aNewPropValue);

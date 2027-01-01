@@ -7547,12 +7547,12 @@ struct Data
     int field08;      // 0x08
     __m128 v10;       // 0x10
     __m128 v20;       // 0x20
-    uint64_t field30; // 0x30
+    uint64_t pPhysicsWorld; // 0x30
 };
 
 Data* DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld(Data* self, Data* arNPCommand, uint64_t apPhysicsWorld)
 {
-    uint64_t* tail = &self->field30;
+    uint64_t* tail = &self->pPhysicsWorld;
     self->field00 = arNPCommand->field00;
     self->field04 = arNPCommand->field04;
     self->field08 = arNPCommand->field08;

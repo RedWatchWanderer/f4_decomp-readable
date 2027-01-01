@@ -1283,7 +1283,7 @@ struct HashTable
     int unk00;
     uint32_t count;
     uint32_t limit;
-    uint32_t unk0C;
+    uint32_t uiLastFree;
     void* end;
     int m_version;
     BSTScatterTableEntry* buckets;
@@ -1329,7 +1329,7 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
         table->count = 0;
     }
     table->limit = table->count;
-    table->unk0C = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CombatMathUtilities
 

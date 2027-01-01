@@ -4020,7 +4020,7 @@ struct Arg1;
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pEntry;
 };
 
 void BSResource_REntryCache_Remove_BSShaderData(unsigned __int64, unsigned __int64);
@@ -4028,7 +4028,7 @@ void BSResource_RHandleType_operator_assign_BSShaderData(Arg1*, unsigned int);
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Forget(unsigned __int64 auiArg0, Arg1* arHandle)
 {
-	unsigned __int64 v0 = arHandle->u0;
+	unsigned __int64 v0 = arHandle->pEntry;
 	BSResource_REntryCache_Remove_BSShaderData(auiArg0 + 0x180, v0);
 	BSResource_RHandleType_operator_assign_BSShaderData(arHandle, 0);
 }

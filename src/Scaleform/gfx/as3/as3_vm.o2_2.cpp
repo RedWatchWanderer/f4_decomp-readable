@@ -9913,26 +9913,26 @@ void Scaleform_ArrayDataDH_Append_AS3(layout::ArrayDataDH_Value* self,uint64_t o
 // @f4 0x142080610  Scaleform/render/Render_Matrix2x4.h:645
 namespace ns_Scaleform_Render_Matrix2x4_float_AppendScaling {
 struct Object {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
+    float M_0_0;
+    float M_0_1;
+    float M_0_2;
+    float M_0_3;
+    float M_1_0;
+    float M_1_1;
+    float M_1_2;
+    float M_1_3;
 };
 
 Object* Scaleform_Render_Matrix2x4_float_AppendScaling(Object* matrix, float sx, float sy)
 {
-    matrix->m00 *= sx;
-    matrix->m01 *= sx;
-    matrix->m02 *= sx;
-    matrix->m03 *= sx;
-    matrix->m10 *= sy;
-    matrix->m11 *= sy;
-    matrix->m12 *= sy;
-    matrix->m13 *= sy;
+    matrix->M_0_0 *= sx;
+    matrix->M_0_1 *= sx;
+    matrix->M_0_2 *= sx;
+    matrix->M_0_3 *= sx;
+    matrix->M_1_0 *= sy;
+    matrix->M_1_1 *= sy;
+    matrix->M_1_2 *= sy;
+    matrix->M_1_3 *= sy;
     return matrix;
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_AppendScaling
@@ -12084,7 +12084,7 @@ void Scaleform_GFx_AS3_Object_Call() {
 namespace ns_Scaleform_GFx_AS3_TR_State_CanBeNull {
 struct Node
 {
-    Node* unk00;
+    Node* pTracer;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -12154,7 +12154,7 @@ struct Node
 
 int Scaleform_GFx_AS3_TR_State_CanBeNull(Node* root, uint64_t tr)
 {
-    Node* first = root->unk00;
+    Node* first = root->pTracer;
     Node* second = first->unk20;
     Node* third = second->unk28;
     Node* fourth = third->unk28;

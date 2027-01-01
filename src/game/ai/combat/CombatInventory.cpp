@@ -7792,7 +7792,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pNext;
 };
 
 void BGSObjectInstance_ctor(Object*, unsigned __int64);
@@ -7801,7 +7801,7 @@ Object* BSTScatterTableEntry_ctor_BGSObjectInstance_BSTSetKeyValuePolicy(Object*
     const BGSObjectInstance& aValue)
 {
 	BGSObjectInstance_ctor(apThis, aKey);
-	apThis->u10 = apNext;
+	apThis->pNext = apNext;
 	return apThis;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BGSObjectInstance_BSTSetKeyValuePolicy

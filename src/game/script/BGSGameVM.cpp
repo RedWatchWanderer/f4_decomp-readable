@@ -6821,8 +6821,8 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 struct EntryTable {
     uint32_t unk00;
     uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -6889,8 +6889,8 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTab
     {
         self->count = 0;
     }
-    self->unk08 = self->count;
-    self->unk0c = self->count;
+    self->uiFree = self->count;
+    self->uiLastFree = self->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
@@ -7002,8 +7002,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSy
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -7041,8 +7041,8 @@ void BSTScatterTableBase_KillTable_PerkFragments(EntryTable* table, EntryCallbac
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_PerkFragments
 
@@ -7073,8 +7073,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, QuestFragments** shar
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -7112,8 +7112,8 @@ void BSTScatterTableBase_KillTable_QuestFragments(EntryTable* table, EntryCallba
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_QuestFragments
 
@@ -7225,8 +7225,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSy
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -7264,8 +7264,8 @@ void BSTScatterTableBase_KillTable_TerminalFragments(EntryTable* table, EntryCal
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TerminalFragments
 

@@ -7418,7 +7418,7 @@ struct CombatBehaviorThread
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorMovementIdle_float
 {
 	char pad00[0x28];
-	float f28;
+	float Data1;
 };
 
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread*, unsigned int);
@@ -7434,7 +7434,7 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorMovementIdle_float_Enter(Combat
 	unsigned __int64 v2 = (unsigned __int64)v1 + apThread->Stack_pBuffer;
 	if (v2)
 	{
-	CombatBehaviorIdle_ctor(v2, apThis->f28);
+	CombatBehaviorIdle_ctor(v2, apThis->Data1);
 	}
 	CombatBehaviorMovementIdle_Enter((unsigned __int64)apThread->uiStackPosition + apThread->Stack_pBuffer);
 }

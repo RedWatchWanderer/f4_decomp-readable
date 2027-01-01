@@ -1362,9 +1362,9 @@ extern "C" bool BGSConstructibleObject_RefHasRequiredItems_BSTArray(void* apRequ
 namespace ns_BGSConstructibleObject_ListHasRequiredItems {
 struct Node {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pBuffer;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t iSize;
 };
 
 struct CallArgs {
@@ -1382,9 +1382,9 @@ bool BGSConstructibleObject_ListHasRequiredItems(void* apRequiredItemA, void* ar
 {
     bool bhasall = true;
     Node* activeNode = apOutItemA;
-    if (apOutItemA != 0 && apOutItemA->unk08 != 0) {
+    if (apOutItemA != 0 && apOutItemA->pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(activeNode);
-        activeNode->unk18 = 0;
+        activeNode->iSize = 0;
     }
     if (apRequiredItemA != 0) {
         CallArgs args;

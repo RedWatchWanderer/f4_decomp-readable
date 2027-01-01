@@ -6885,10 +6885,10 @@ struct DrawableImage
 
 struct Scaleform_Render_Rect_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int x1; // +0x0
+    int y1; // +0x4
+    int x2; // +0x8
+    int y2; // +0xc
 };
 
 struct Object4
@@ -6908,10 +6908,10 @@ void* Scaleform_Render_DICommand_FillRect_ctor_DrawableImage(DICommand_FillRect*
     }
     apArg1->pImage = image;
     apArg1->m0 = Scaleform_Render_DICommand_FillRect_vftable;
-    int value = rect->mc;
-    int value2 = rect->m8;
-    int value3 = rect->m4;
-    apArg1->ApplyRect_x1 = rect->m0;
+    int value = rect->y2;
+    int value2 = rect->x2;
+    int value3 = rect->y1;
+    apArg1->ApplyRect_x1 = rect->x1;
     apArg1->ApplyRect_y1 = value3;
     apArg1->ApplyRect_x2 = value2;
     apArg1->ApplyRect_y2 = value;
@@ -7442,10 +7442,10 @@ struct DrawableImage
 
 struct Scaleform_Render_Rect_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int x1; // +0x0
+    int y1; // +0x4
+    int x2; // +0x8
+    int y2; // +0xc
 };
 
 struct Scaleform_Render_Point_long
@@ -7467,10 +7467,10 @@ void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableIm
     this->pImage = image;
     this->m0 = Scaleform_Render_DICommand_HitTest_vftable;
     this->SecondImage = 0;
-    int value3 = secondImage->mc;
-    int value2 = secondImage->m4;
-    int value4 = secondImage->m8;
-    this->SecondArea_x1 = secondImage->m0;
+    int value3 = secondImage->y2;
+    int value2 = secondImage->y1;
+    int value4 = secondImage->x2;
+    this->SecondArea_x1 = secondImage->x1;
     this->SecondArea_y1 = value2;
     this->SecondArea_x2 = value4;
     this->SecondArea_y2 = value3;
@@ -12556,17 +12556,17 @@ struct DICommand_CopyPixels
 
 struct DISourceImages
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pImages_0; // +0x0
+    void* pImages_1; // +0x8
 };
 
 
 int Scaleform_Render_DICommand_CopyPixels_GetSourceImages(DICommand_CopyPixels* apArg1, DISourceImages* ps)
 {
-    ps->m0 = apArg1->pSource;
+    ps->pImages_0 = apArg1->pSource;
     if (apArg1->pAlphaSource != 0)
     {
-        ps->m8 = apArg1->pAlphaSource;
+        ps->pImages_1 = apArg1->pAlphaSource;
         return 2;
     }
     return 1;
@@ -12622,13 +12622,13 @@ struct DICommand_PixelDissolve
 
 struct DISourceImages
 {
-    void* m0; // +0x0
+    void* pImages_0; // +0x0
 };
 
 
 int Scaleform_Render_DICommand_PixelDissolve_GetSourceImages(DICommand_PixelDissolve* apArg1, DISourceImages* ps)
 {
-    ps->m0 = apArg1->pSource;
+    ps->pImages_0 = apArg1->pSource;
     return 1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_GetSourceImages
@@ -12646,13 +12646,13 @@ struct DICommand_SourceRect
 
 struct DISourceImages
 {
-    void* m0; // +0x0
+    void* pImages_0; // +0x0
 };
 
 
 int Scaleform_Render_DICommand_SourceRect_GetSourceImages(DICommand_SourceRect* apArg1, DISourceImages* ps)
 {
-    ps->m0 = apArg1->pSource;
+    ps->pImages_0 = apArg1->pSource;
     return 1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SourceRect_GetSourceImages

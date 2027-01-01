@@ -3137,7 +3137,7 @@ struct PlayerCharacter
 struct Actor
 {
     uint8_t pad0[0xd0];
-    __m128 md0;
+    __m128 data_Location;
 };
 
 struct TESPackage
@@ -3202,7 +3202,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
             this->mdfe |= 2;
             PlayerCamera_StartTempForced3rdPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-            tmp = _mm_sub_ps(apArg2->md0, this->md0);
+            tmp = _mm_sub_ps(apArg2->data_Location, this->md0);
             float result7 = NiPoint3_GetZAngleFromVector(&tmp);
             tmp2.m0 = 0;
             tmp2.z = result7;

@@ -1256,7 +1256,7 @@ struct Object3;
 struct Object
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int iAllocSize; // +0x8
     uint32_t mpad; // +0xc
     unsigned char m10; // +0x10
 };
@@ -1287,7 +1287,7 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
 {
     StackObj20 tmp;
-    int value = apArg1->m8;
+    int value = apArg1->iAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x30);

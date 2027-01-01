@@ -2454,7 +2454,7 @@ struct Value
     uint8_t pad[4];
     uint64_t volatile Bonus;           // 0x08
     uint64_t volatile p10;          // 0x10
-    uint64_t volatile p18;          // 0x18
+    uint64_t volatile value_VS__2;          // 0x18
 };
 union VU { uint64_t volatile q[2]; uint32_t d[4]; };
 
@@ -2471,7 +2471,7 @@ Value* Scaleform_GFx_AS3_Value_ctor_ASStringNode(Value* self, ASStringNode* v)
         {
             uint64_t x = vu.q[1];
             self->p10 = 0;
-            self->p18 = x;
+            self->value_VS__2 = x;
         }
         else
         {
@@ -10110,9 +10110,9 @@ struct MovieRoot
     void* BuiltinsMgr_pStringManager;
     uint8_t pad370[0x10];
     void* __restrict m380;
-    unsigned __int64 m388;
+    unsigned __int64 mMouseState_0_RolloverStack_Data_Size;
     uint8_t pad390[0x8];
-    void* m398;
+    void* mMouseState_0_LastMouseOverObj;
     uint8_t pad3a0[0xc8];
     uint8_t m468;
     uint8_t pad469[0xf];
@@ -10224,13 +10224,13 @@ void Scaleform_GFx_AS3_MovieRoot_dtor(MovieRoot* apArg1)
 
     Scaleform_HashSetBase_dtor_MovieDefImpl(&apArg1->m468);
 
-    if (apArg1->m398 != 0)
+    if (apArg1->mMouseState_0_LastMouseOverObj != 0)
     {
-        auto t1 = apArg1->m398;
+        auto t1 = apArg1->mMouseState_0_LastMouseOverObj;
         Scaleform_RefCountNTSImpl_Release(t1);
     }
 
-    unsigned __int64 count = apArg1->m388;
+    unsigned __int64 count = apArg1->mMouseState_0_RolloverStack_Data_Size;
     RefObj** cur = (RefObj**)apArg1->m380 + (count - 1);
     while (0 != count)
     {
@@ -11215,7 +11215,7 @@ struct Value
     uint8_t pad4[0x4];
     WeakProxy* ref;
     void* field10;
-    void* field18;
+    void* value_value_VS__2;
 };
 
 struct ReadArgsObjectValue
@@ -11267,7 +11267,7 @@ void Scaleform_GFx_AS3_TR_ReadArgsObjectValue_dtor(ReadArgsObjectValue* apArg1)
             value->flags &= 0xfffffde0;
             value->ref = 0;
             value->field10 = 0;
-            value->field18 = 0;
+            value->value_value_VS__2 = 0;
             Scaleform_GFx_AS3_TR_ReadArgsObject_dtor(apArg1);
             return;
         }

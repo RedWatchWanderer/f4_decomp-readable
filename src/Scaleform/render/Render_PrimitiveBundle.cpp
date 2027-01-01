@@ -370,7 +370,7 @@ struct DrawableBundle
     void* __restrict m0; // +0x0
     uint32_t RefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* Entries_Data_Data; // +0x10
     void* Entries_Data_Size; // +0x18
     void* Entries_Data_Policy; // +0x20
     uint8_t pad28[0x8];
@@ -388,7 +388,7 @@ DrawableBundle* Scaleform_Render_DrawableBundle_ctor(DrawableBundle* apArg1, voi
 {
     apArg1->RefCount = 1;
     (&apArg1->m0)[0] = Scaleform_Render_Bundle_vftable;
-    (&apArg1->m10)[0] = 0;
+    (&apArg1->Entries_Data_Data)[0] = 0;
     (&apArg1->Entries_Data_Size)[0] = 0;
     (&apArg1->Entries_Data_Policy)[0] = 0;
     apArg1->NeedUpdate = 1u;

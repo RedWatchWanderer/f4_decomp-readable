@@ -48,9 +48,9 @@ struct BSBloodSplatterShaderProperty
 {
 	void** pVtable;
 	char pad08[0x68];
-	unsigned __int64 u70;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
+	unsigned __int64 spTexture_0;
+	unsigned __int64 spTexture_1;
+	unsigned __int64 spTexture_2;
 	unsigned int eTextureClampMode;
 	char pad8c[0x4];
 	unsigned __int64 pfFadeAlpha;
@@ -62,9 +62,9 @@ BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(BSBloodSplatte
 {
 	BSShaderProperty_ctor(apThis);
 	apThis->pVtable = BSBloodSplatterShaderProperty_vftable;
-	apThis->u70 = 0;
-	apThis->u78 = 0;
-	apThis->u80 = 0;
+	apThis->spTexture_0 = 0;
+	apThis->spTexture_1 = 0;
+	apThis->spTexture_2 = 0;
 	apThis->eTextureClampMode = BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
 	apThis->pfFadeAlpha = 0;
 	return apThis;

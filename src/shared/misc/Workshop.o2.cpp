@@ -467,18 +467,18 @@ struct S
     int field00;        // 0x00
     int field04;        // 0x04
     float field08;      // 0x08
-    int field0C;        // 0x0C
-    unsigned char field10;  // 0x10
+    int uiPrimitiveCount;        // 0x0C
+    unsigned char bValid;  // 0x10
 };
 
 S* Workshop_IsLocationValidPrimitiveVisitor_ctor(S* self, S* arLocation)
 {
-    int* counter = &self->field0C;
+    int* counter = &self->uiPrimitiveCount;
     self->field00 = arLocation->field00;
     self->field04 = arLocation->field04;
     self->field08 = arLocation->field08;
     *counter = 0;
-    self->field10 = 0;
+    self->bValid = 0;
     self->field08 += 3.0f;
     return self;
 }

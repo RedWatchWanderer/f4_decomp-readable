@@ -490,7 +490,7 @@ struct lua_State
 
 struct Object4
 {
-    uint32_t m0;
+    uint32_t t;
     uint8_t pad4[0x4];
     uint32_t m8;
     uint64_t m10;
@@ -520,7 +520,7 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* s, Object* k, unsigned __in
         uint32_t value = *(uint32_t*)((uint8_t*)k + 8);
         Object4* obj = *(Object4**)((uint8_t*)s + 0x48);
         obj->m8 = value;
-        obj->m0 = 3;
+        obj->t = 3;
         Object4* end = (Object4*)((uint8_t*)obj + 0x10);
         *(Object4**)((uint8_t*)s + 0x48) = end;
         Object4* begin = (Object4*)((uint8_t*)end - 0x10);

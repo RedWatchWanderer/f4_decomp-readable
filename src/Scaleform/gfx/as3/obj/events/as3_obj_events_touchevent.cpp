@@ -7921,7 +7921,7 @@ struct Value
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t field10;
-    uint64_t field18;
+    uint64_t value_VS__2;
 };
 
 struct Listener
@@ -7930,9 +7930,9 @@ struct Listener
     uint32_t unk04;
     uint32_t flags;
     uint32_t unk0c;
-    uint64_t field10;
+    uint64_t mFunction_Bonus;
     uint64_t field18;
-    uint64_t field20;
+    uint64_t mFunction_value_VS__2;
 };
 
 void Scaleform_GFx_AS3_Value_AddRefInternal(Value* source);
@@ -7942,9 +7942,9 @@ Listener* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Listener_ctor_ui
 {
     destination->value = p;
     destination->flags = v->Flags;
-    destination->field10 = v->Bonus;
+    destination->mFunction_Bonus = v->Bonus;
     destination->field18 = v->field10;
-    destination->field20 = v->field18;
+    destination->mFunction_value_VS__2 = v->value_VS__2;
 
     uint32_t flags = v->Flags;
     if ((int)(flags & 0x1f) > 9) {

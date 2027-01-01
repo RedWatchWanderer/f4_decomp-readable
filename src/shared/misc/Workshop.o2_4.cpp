@@ -6079,7 +6079,7 @@ struct TESObjectREFR {
     uint8_t unk00[0x58];
     SubObject unk58;
     uint8_t unk60[0x70];
-    __m128 unkd0;
+    __m128 data_Location;
 };
 
 struct QueryResult {
@@ -6095,7 +6095,7 @@ bool PowerUtils_IsWithinRadiatorRange(TESObjectREFR& arRadiator, TESObjectREFR& 
     QueryResult* result = BSTSingletonImplicit_ActorValue_QInstance(&arRadiator);
     float fradius = arRadiator.unk58.GetBaseActorValue(result->unk348);
     if (fradius > 0.0f) {
-        __m128 delta = _mm_sub_ps(arRadiator.unkd0, arCheck.unkd0);
+        __m128 delta = _mm_sub_ps(arRadiator.data_Location, arCheck.data_Location);
         float reach = TESObjectREFR_GetModelBoundSize(&arCheck) + fradius;
         float dy = delta.m128_f32[1];
         float dx = delta.m128_f32[0];

@@ -991,8 +991,8 @@ struct FontGlyphPacker
     void* unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* unk30;
-    void* unk38;
+    void* pImageCreator;
+    void* pLog;
     uint8_t unk40[0x20];
     uint64_t unk60;
     uint8_t unk68[0x20];
@@ -1036,10 +1036,10 @@ void Scaleform_GFx_FontGlyphPacker_dtor(FontGlyphPacker* object)
     Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&object->unk88);
     Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&object->unk60);
 
-    if (object->unk38)
-        Scaleform_RefCountImpl_Release(object->unk38);
-    if (object->unk30)
-        Scaleform_RefCountImpl_Release(object->unk30);
+    if (object->pLog)
+        Scaleform_RefCountImpl_Release(object->pLog);
+    if (object->pImageCreator)
+        Scaleform_RefCountImpl_Release(object->pImageCreator);
 
     Scaleform_RefCountNTSImplCore_dtor(object);
 }

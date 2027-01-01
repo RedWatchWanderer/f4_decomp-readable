@@ -2025,7 +2025,7 @@ struct TimelineIODef
 struct LoadProcess
 {
     uint8_t unk00[0x18];
-    LoadStates* unk18;
+    LoadStates* pLoadStates;
     OutParam unk20;
     LoadTaskData* pLoadData;
     uint8_t unk40[0x10];
@@ -2053,7 +2053,7 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::Ta
         target = &p->unk50;
     Scaleform_GFx_Stream_ReadString(target, &name);
 
-    LoadStates* holder = p->unk18;
+    LoadStates* holder = p->pLoadStates;
     void* extra = holder->unk18;
     if (p->unk3b8 == 1)
         p->pTimelineDef->dispatch(&name, extra);

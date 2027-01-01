@@ -10677,7 +10677,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1
 
 struct Scaleform_GFx_AS3_DefArgs1_unsigned_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
 };
 
 struct Object3
@@ -10697,7 +10697,7 @@ Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Val
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(argv, &tmp, sub, apArg4);
@@ -10721,7 +10721,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _0; // +0x0
 };
 
 struct Object3
@@ -10741,7 +10741,7 @@ Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* Scaleform_GFx_AS3_U
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub, apArg4);
@@ -10878,8 +10878,8 @@ struct Result
 {
     void* Vm;
     void* unk08;
-    double unk10;
-    void* unk18;
+    double r;
+    void* a0;
 };
 
 double Scaleform_GFx_NumberUtil_NaN();
@@ -10889,8 +10889,8 @@ Result* Scaleform_GFx_AS3_UnboxArgV1_double_Scaleform_GFx_AS3_Value_ctor(Result*
     result->Vm = vm;
     result->unk08 = b;
     double value = Scaleform_GFx_NumberUtil_NaN();
-    result->unk10 = value;
-    result->unk18 = (argc != 0) ? argv : da;
+    result->r = value;
+    result->a0 = (argc != 0) ? argv : da;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_double_Scaleform_GFx_AS3_Value_ctor
@@ -11286,7 +11286,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1_bool_double
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _0; // +0x0
 };
 
 struct Object3
@@ -11307,7 +11307,7 @@ Scaleform_GFx_AS3_UnboxArgV1_bool_double* Scaleform_GFx_AS3_UnboxArgV1_bool_doub
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub, apArg4);
@@ -11777,7 +11777,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_double_double_double
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _0; // +0x0
     void* _1; // +0x8
 };
 
@@ -11818,7 +11818,7 @@ void* Scaleform_GFx_AS3_UnboxArgV2_double_double_double_ctor(Scaleform_GFx_AS3_U
     double result = Scaleform_GFx_NumberUtil_NaN(apArg1, vm, apArg3, apArg4);
     apArg1->r = result;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
@@ -11854,7 +11854,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2
 
 struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
     long _1; // +0x4
 };
 
@@ -11893,7 +11893,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Array(Scaleform_
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
@@ -12052,9 +12052,9 @@ struct Array
     uint8_t pad8[0x48];
     unsigned long CASEINSENSITIVE; // +0x50
     unsigned long DESCENDING; // +0x54
-    int m58; // +0x58
-    int m5c; // +0x5c
-    int m60; // +0x60
+    int UNIQUESORT; // +0x58
+    int RETURNINDEXEDARRAY; // +0x5c
+    int NUMERIC; // +0x60
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_Array_vftable[];
@@ -12066,9 +12066,9 @@ void* Scaleform_GFx_AS3_Classes_fl_Array_ctor(Array* apArg1, Scaleform::GFx::AS3
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_Array_vftable;
     apArg1->CASEINSENSITIVE = 1;
     apArg1->DESCENDING = 2;
-    apArg1->m58 = 4;
-    apArg1->m5c = 8;
-    apArg1->m60 = 0x10;
+    apArg1->UNIQUESORT = 4;
+    apArg1->RETURNINDEXEDARRAY = 8;
+    apArg1->NUMERIC = 0x10;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Array_ctor

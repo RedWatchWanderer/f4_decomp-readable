@@ -980,7 +980,7 @@ struct RenderTargetEntry;
 
 struct RenderTargetEntry
 {
-    void* m0; // +0x0
+    void* pRenderTarget; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
     uint8_t pad11[0x2bf];
@@ -988,28 +988,28 @@ struct RenderTargetEntry
     void* m2d8; // +0x2d8
     void* m2e0; // +0x2e0
     void* m2e8; // +0x2e8
-    int m2f0; // +0x2f0
-    int m2f4; // +0x2f4
+    int OldViewport_Width; // +0x2f0
+    int OldViewport_Height; // +0x2f4
     void* m2f8; // +0x2f8
     void* m300; // +0x300
-    int m308; // +0x308
+    int OldViewport_Flags; // +0x308
 };
 
 void Scaleform_Render_MatrixState_ctor_Render_HAL(void*);
 
 void* Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL_2(RenderTargetEntry* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->pRenderTarget = 0;
     Scaleform_Render_MatrixState_ctor_Render_HAL(&apArg1->m10);
     apArg1->m2d0 = 0;
     (&apArg1->m2d8)[0] = 0;
     apArg1->m2e0 = 0;
     apArg1->m2e8 = 0;
-    apArg1->m2f4 = 1;
-    apArg1->m2f0 = 1;
+    apArg1->OldViewport_Height = 1;
+    apArg1->OldViewport_Width = 1;
     apArg1->m300 = 0;
     apArg1->m2f8 = 0;
-    apArg1->m308 = 0;
+    apArg1->OldViewport_Flags = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL_2

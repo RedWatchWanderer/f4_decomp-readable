@@ -823,8 +823,8 @@ struct BSGeometry
 	char pad00[0x108];
 	unsigned __int64 m_uFlags;
 	char pad110[0x20];
-	Type2_130* p130;
-	NiProperty* p138;
+	Type2_130* spProperties_0;
+	NiProperty* spProperties_1;
 };
 
 class NiProperty
@@ -929,7 +929,7 @@ void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 U
 {
 	if ((unsigned char)(apThis->m_uFlags >> 0x2e) & 1)
 	{
-	NiProperty* p1382 = apThis->p138;
+	NiProperty* p1382 = apThis->spProperties_1;
 	if (p1382)
 	{
 	if (p1382->m_spControllers)
@@ -937,7 +937,7 @@ void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 U
 	p1382->Update();
 	}
 	}
-	Type2_130* p1302 = apThis->p130;
+	Type2_130* p1302 = apThis->spProperties_0;
 	if (p1302)
 	{
 	if (p1302->u18)

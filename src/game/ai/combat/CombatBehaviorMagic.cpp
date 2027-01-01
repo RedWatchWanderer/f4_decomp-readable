@@ -3210,7 +3210,7 @@ struct CombatBehaviorTreeNodeObject1
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned char u28;
+	unsigned char Data1;
 };
 
 struct Arg1
@@ -3225,7 +3225,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_ctor_CombatBehavior
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastConcentrationSpell;
-	apThis->u28 = arData1->u0;
+	apThis->Data1 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorCastConcentrationSpell
@@ -3239,7 +3239,7 @@ struct CombatBehaviorTreeNodeObject1
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned char u28;
+	unsigned char Data1;
 };
 
 struct Arg1
@@ -3254,7 +3254,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_CombatBehaviorCastI
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastImmediateSpell;
-	apThis->u28 = arData1->u0;
+	apThis->Data1 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorCastImmediateSpell_bool_ctor

@@ -9126,7 +9126,7 @@ struct BSScript_UnlinkedTypes_FunctionDebugInfo
     uint8_t pad11[0x7];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    void* m20; // +0x20
+    void* InstructionLineNumberA_pScrapHeap; // +0x20
     void* InstructionLineNumberA_pBuffer; // +0x28
     int InstructionLineNumberA_uiAllocSize; // +0x30
     uint8_t pad34[0x4];
@@ -9158,8 +9158,8 @@ void FunctionDebugInfo::Swap(BSScript_UnlinkedTypes_FunctionDebugInfo* arOther)
     int value3 = arOther->InstructionLineNumberA_iSize;
     arOther->InstructionLineNumberA_iSize = InstructionLineNumberA_iSize;
     InstructionLineNumberA_iSize = value3;
-    void* value5 = (&arOther->m20)[0];
-    (&arOther->m20)[0] = (&InstructionLineNumberA_pScrapHeap)[0];
+    void* value5 = (&arOther->InstructionLineNumberA_pScrapHeap)[0];
+    (&arOther->InstructionLineNumberA_pScrapHeap)[0] = (&InstructionLineNumberA_pScrapHeap)[0];
     (&InstructionLineNumberA_pScrapHeap)[0] = value5;
     void* value7 = arOther->InstructionLineNumberA_pBuffer;
     arOther->InstructionLineNumberA_pBuffer = InstructionLineNumberA_pBuffer;

@@ -6296,7 +6296,7 @@ struct StyleSheet
 	void** pVtable;
 	char pad08[0x50];
 	void** pVtable58;
-	volatile unsigned __int64 u60;
+	volatile unsigned __int64 CSS_Styles;
 	volatile unsigned int u68;
 	char pad6c[0x4];
 	Member70 k70;
@@ -6312,7 +6312,7 @@ StyleSheet* Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_ctor(StyleSheet* apTh
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable;
 	apThis->pVtable58 = Scaleform_GFx_Text_StyleManager_vftable;
-	apThis->u60 = 0;
+	apThis->CSS_Styles = 0;
 	apThis->u68 = 2;
 	Scaleform_StringLH_ctor_SF_String(&apThis->k70);
 	apThis->u80 = 0;

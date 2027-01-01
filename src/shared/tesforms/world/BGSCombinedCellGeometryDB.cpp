@@ -13299,7 +13299,7 @@ struct Arg1;
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pEntry;
 };
 
 void BSResource_REntryCache_Remove_BGSCombinedCellGeometryDB(unsigned __int64, unsigned __int64);
@@ -13307,7 +13307,7 @@ void BSResource_RHandleType_operator_assign_ModelDB(Arg1*, unsigned int);
 
 void BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Forget(unsigned __int64 auiArg0, Arg1* arHandle)
 {
-	unsigned __int64 v0 = arHandle->u0;
+	unsigned __int64 v0 = arHandle->pEntry;
 	BSResource_REntryCache_Remove_BGSCombinedCellGeometryDB(auiArg0 + 0x180, v0);
 	BSResource_RHandleType_operator_assign_ModelDB(arHandle, 0);
 }
@@ -14267,7 +14267,7 @@ struct Type4_8;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pFPol;
 	Type4_8* pRoot;
 	char pad10[0xc];
 	unsigned int uiDepth;
@@ -14309,7 +14309,7 @@ void BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB(Object* apThis, BGSCom
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pFPol;
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
 	unsigned char r0 = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
@@ -15903,11 +15903,11 @@ struct TESObjectCELL {
     uint64_t GrassCreateLock;
     uint64_t GrassTaskLock;
     uint64_t unk40;
-    void* unk48;
+    void* spExtraList;
 };
 
 void* TESObjectCELL_QExtra(TESObjectCELL* self) {
-    return self->unk48;
+    return self->spExtraList;
 }
 }   // namespace ns_TESObjectCELL_QExtra
 

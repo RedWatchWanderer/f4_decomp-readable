@@ -7711,7 +7711,7 @@ struct ChunkQueue {
     ChunkSlot** headLink;
     ChunkSlot* current;
     ChunkSlot* freeList;
-    uint64_t field_28;
+    uint64_t pCurrAddPos;
     ChunkSlot* cursor;
     uint32_t count;
 };
@@ -7728,7 +7728,7 @@ void BSTObjectArena_Clear_CoordData(ChunkQueue* queue, bool abFreeMemory)
             if (queue->cursor >= end) {
                 ChunkSlot* next = end->link;
                 if (block == queue->current) {
-                    queue->field_28 = 0;
+                    queue->pCurrAddPos = 0;
                     queue->cursor = 0;
                     queue->headLink = &queue->head;
                     queue->current = 0;
@@ -7750,7 +7750,7 @@ void BSTObjectArena_Clear_CoordData(ChunkQueue* queue, bool abFreeMemory)
         do {
             ChunkSlot* next = queue->head[128].link;
             if (queue->head == queue->current) {
-                queue->field_28 = 0;
+                queue->pCurrAddPos = 0;
                 queue->cursor = 0;
                 queue->headLink = &queue->head;
                 queue->current = 0;
@@ -7767,7 +7767,7 @@ void BSTObjectArena_Clear_CoordData(ChunkQueue* queue, bool abFreeMemory)
         } while (queue->head);
     }
     queue->current = 0;
-    queue->field_28 = 0;
+    queue->pCurrAddPos = 0;
     queue->cursor = 0;
     queue->headLink = &queue->head;
     if (abFreeMemory && queue->freeList) {

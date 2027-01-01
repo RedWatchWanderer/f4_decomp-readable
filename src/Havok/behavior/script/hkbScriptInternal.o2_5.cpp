@@ -3592,34 +3592,34 @@ namespace ns_hkbInternal_hks_BytecodeReader_Reader_ctor {
 
 struct Reader
 {
-    void* m00;          // 00
+    void* m_owner;          // 00
     void* m08;          // 08
     void* m10;          // 10
     void* m18;          // 18
-    uint64_t m20;       // 20
-    void* m28;          // 28
+    uint64_t m_bytesRemaining;       // 20
+    void* m_bufferPos;          // 28
     uint32_t m30;       // 30
     char pad34[4];      // 34
-    uint32_t m38;       // 38
+    uint32_t m_sizeTSize;       // 38
     char pad3c[4];      // 3c
-    uint64_t m40;       // 40
-    uint64_t m48;       // 48
-    uint64_t m50;       // 50
+    uint64_t m_stringbuffer;       // 40
+    uint64_t m_stringbuffersize;       // 48
+    uint64_t m_offset;       // 50
 };
 
 Reader* hkbInternal_hks_BytecodeReader_Reader_ctor(Reader* self, void* s, void* reader, void* readerData, void* lastFetchedData, uint64_t lastFetchedSize)
 {
-    self->m00 = 0;
+    self->m_owner = 0;
     self->m08 = s;
     self->m10 = reader;
     self->m18 = readerData;
-    self->m20 = lastFetchedSize;
-    self->m28 = lastFetchedData;
+    self->m_bytesRemaining = lastFetchedSize;
+    self->m_bufferPos = lastFetchedData;
     self->m30 = 0;
-    self->m38 = 0;
-    self->m40 = 0;
-    self->m48 = 0;
-    self->m50 = 0;
+    self->m_sizeTSize = 0;
+    self->m_stringbuffer = 0;
+    self->m_stringbuffersize = 0;
+    self->m_offset = 0;
     return self;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeReader_Reader_ctor
@@ -4000,9 +4000,9 @@ struct LookaheadReader
     void* unk00;
     void* unk08;
     void* unk10;
-    uint32_t unk18;
+    uint32_t m_read;
     uint32_t unk1c;
-    void* unk20;
+    void* m_lastReadData;
     uint8_t unk28;
 };
 
@@ -4013,9 +4013,9 @@ LookaheadReader* hkbInternal_hks_LookaheadReader_ctor(LookaheadReader* self, voi
     self->unk08 = readerFunction;
     self->unk00 = s;
     self->unk10 = userData;
-    self->unk18 = 1;
+    self->m_read = 1;
     Callback callback = (Callback)readerFunction;
-    self->unk20 = callback(s, userData, &self->unk28);
+    self->m_lastReadData = callback(s, userData, &self->unk28);
     return self;
 }
 }   // namespace ns_hkbInternal_hks_LookaheadReader_ctor

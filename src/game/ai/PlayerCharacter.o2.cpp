@@ -2052,15 +2052,15 @@ struct Object2;
 struct Object
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int uiRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int iValue; // +0x18
     uint8_t pad1c[0x4];
     void* m20; // +0x20
     uint8_t pad28[0x18];
-    void* m40; // +0x40
+    void* rotObject; // +0x40
 };
 
 struct Object2
@@ -2076,15 +2076,15 @@ void BSFixedString_ctor_2(void*, void*, void*, void*);
 
 void* BSTAnimationGraphDataChannel_ctor_PlayerControllerXSmoothedChannel(Object* arChannelName, void* arObject, void* arInitialVal, Object2* apArg1)
 {
-    arChannelName->m8 = 0;
+    arChannelName->uiRefCount = 0;
     (&arChannelName->m0)[0] = BSAnimationGraphChannel_vftable;
     BSFixedString_ctor_2(&arChannelName->m10, arObject, arInitialVal, apArg1);
-    arChannelName->m18 = 0;
+    arChannelName->iValue = 0;
     PlayerControllerXSmoothedChannel_Actor_float_ctor(&arChannelName->m20);
-    arChannelName->m40 = arInitialVal;
+    arChannelName->rotObject = arInitialVal;
     arChannelName->m0 = BSTAnimationGraphDataChannel_vftable_PlayerControllerXSmoothedChannel_BSAnimationGraphChannel;
     arChannelName->m20 = BSTAnimationGraphDataChannel_vftable_PlayerControllerXSmoothedChannel;
-    arChannelName->m18 = apArg1->m0;
+    arChannelName->iValue = apArg1->m0;
     return arChannelName;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerXSmoothedChannel

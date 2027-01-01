@@ -3648,10 +3648,10 @@ struct AllocNode {
 
 struct Target {
     void* unk00;
-    int unk08;
-    int unk0C;
+    int uiActiveEntry;
+    int uiAllocatedSize;
     AllocNode* pRoot;
-    void* unk18;
+    void* pAvailNodes;
 };
 
 void BSTObjectArenaScrapAllocBase_ctor(Target* p);
@@ -3659,10 +3659,10 @@ AllocNode* BSTObjectArenaScrapAlloc_Allocate(Target* p, uint32_t count);
 
 Target* BSTHashMapBase_ctor_uint_TESObjectCELL(Target* p, unsigned int auiBaseSize) {
     BSTObjectArenaScrapAllocBase_ctor(p);
-    p->unk08 = 0;
-    p->unk0C = 8;
+    p->uiActiveEntry = 0;
+    p->uiAllocatedSize = 8;
     p->pRoot = 0;
-    p->unk18 = 0;
+    p->pAvailNodes = 0;
     AllocNode* node = BSTObjectArenaScrapAlloc_Allocate(p, 0x80);
     node->unk68 = 0;
     node->unk20 = 0;
@@ -9930,7 +9930,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiActiveEntry;
     unsigned int uiAllocatedSize;
     void* pRoot;
     Object2* pAvailNodes;
@@ -10033,7 +10033,7 @@ int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, vo
         value9->ma8 = tmp3.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL
@@ -10048,7 +10048,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiActiveEntry; // +0x8
     unsigned int uiAllocatedSize; // +0xc
     void* pRoot; // +0x10
     Object2* pAvailNodes; // +0x18
@@ -10146,7 +10146,7 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
         value9->m28 = tmp3.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_TESObjectCELL_2

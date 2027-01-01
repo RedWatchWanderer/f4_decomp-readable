@@ -287,7 +287,7 @@ struct SysAllocMapper;
 struct SysAllocMapper
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* Segments_0_Memory; // +0x38
     uint8_t pad40[0x2f8];
     void* NumSegments; // +0x338
 };
@@ -297,7 +297,7 @@ void* Scaleform_SysAllocMapper_GetBase(SysAllocMapper* apArg1)
 {
     if (apArg1->NumSegments != 0)
     {
-        return apArg1->m38;
+        return apArg1->Segments_0_Memory;
     }
     return 0;
 }

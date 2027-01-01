@@ -740,8 +740,8 @@ struct LoadNIFData
 	char pad0c[0x4];
 	TESModel CameraPath;
 	unsigned __int64 pTransform;
-	unsigned int u48;
-	unsigned int u4c;
+	unsigned int pZoomConstraintsA_0;
+	unsigned int pZoomConstraintsA_1;
 };
 void TESModel_ctor(void* apThis);
 
@@ -751,8 +751,8 @@ LoadNIFData* TESLoadScreen_LoadNIFData_ctor(LoadNIFData* apThis)
 	TESModel_ctor(&apThis->CameraPath);
 	apThis->pTransform = 0;
 	apThis->pRotationConstraintsA = 0xb4ff4c;
-	apThis->u48 = 0xbf800000;
-	apThis->u4c = 0x3f800000;
+	apThis->pZoomConstraintsA_0 = 0xbf800000;
+	apThis->pZoomConstraintsA_1 = 0x3f800000;
 	return apThis;
 }
 }   // namespace ns_TESLoadScreen_LoadNIFData_ctor

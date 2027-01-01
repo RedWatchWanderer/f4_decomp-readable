@@ -3157,11 +3157,11 @@ struct Object4
 struct hclBufferDefinition
 {
     uint8_t pad0[0x2c];
-    unsigned char m2c;
+    unsigned char m_bufferLayout_m_elementsLayout_1_m_vectorConversion;
     uint8_t pad2d[0x3];
-    unsigned char m30;
+    unsigned char m_bufferLayout_m_elementsLayout_2_m_vectorConversion;
     uint8_t pad31[0x3];
-    unsigned char m34;
+    unsigned char m_bufferLayout_m_elementsLayout_3_m_vectorConversion;
 };
 
 extern unsigned char BSClothUtils_BSTriShapeBuffer_vftable[];
@@ -3194,17 +3194,17 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     apArg1->m_triangles_m_use16BitsIndices = 0x1;
     apArg1->m_triangles_m_numElements = value3;
     mask = 0x200800000000000;
-    if (arBufferDefinition->m2c != 0xfa && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask) != 0)
+    if (arBufferDefinition->m_bufferLayout_m_elementsLayout_1_m_vectorConversion != 0xfa && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask) != 0)
     {
         BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m38, apArg1->spTriShape->VertexCount, &apArg1->pNormalBuffer);
     }
     int64_t mask2 = 0x401000000000000;
-    if ((&arBufferDefinition->m34)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->spTriShape)[0])) != 0)
+    if ((&arBufferDefinition->m_bufferLayout_m_elementsLayout_3_m_vectorConversion)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->spTriShape)[0])) != 0)
     {
         auto t1 = apArg1->spTriShape->VertexCount;
         BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, apArg1->m_biTangents, ((t1)), &apArg1->pBiNormalBuffer);
     }
-    if (0xfa != arBufferDefinition->m30 && (mask & BSGeometry_GetVertexDesc(apArg1->spTriShape)) != 0 && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask2) != 0)
+    if (0xfa != arBufferDefinition->m_bufferLayout_m_elementsLayout_2_m_vectorConversion && (mask & BSGeometry_GetVertexDesc(apArg1->spTriShape)) != 0 && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask2) != 0)
     {
         BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m50, (apArg1->spTriShape->VertexCount), &apArg1->pTangentBuffer);
     }

@@ -108,22 +108,22 @@ struct BGSMovementType
 {
     uint8_t unk00[0x20];
     void* unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t MovementTypeData_DefaultData_Speeds_0_0;
+    uint32_t MovementTypeData_DefaultData_Speeds_0_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_0_2;
     uint32_t unk34;
     uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
+    uint32_t MovementTypeData_DefaultData_Speeds_1_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_1_2;
     uint32_t unk44;
     uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
+    uint32_t MovementTypeData_DefaultData_Speeds_2_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_2_2;
     uint32_t unk54;
     uint32_t unk58;
-    uint32_t unk5c;
-    uint32_t unk60;
-    uint32_t unk64;
+    uint32_t MovementTypeData_DefaultData_Speeds_3_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_3_2;
+    uint32_t MovementTypeData_DefaultData_Speeds_3_3;
     float matrix[3][4];
     uint32_t MovementTypeData_fFloatHeight;
     uint32_t MovementTypeData_fFlightAngleGain;
@@ -143,27 +143,27 @@ void BGSMovementType_InitializeData(BGSMovementType* __restrict object)
     BSFixedString_operator_assign_2(&object->unk20, str);
     BSFixedString_dtor(&temp);
 
-    object->unk2c = 0x42c80000;
-    object->unk28 = 0;
-    object->unk30 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_0_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_0_0 = 0;
+    object->MovementTypeData_DefaultData_Speeds_0_2 = 0x43c80000;
     object->unk34 = 0x442f0000;
     object->unk38 = 0;
 
     uint32_t count = 4;
 
-    object->unk3c = 0x42c80000;
-    object->unk40 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_1_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_1_2 = 0x43c80000;
     object->unk44 = 0x442f0000;
     object->unk48 = 0;
 
-    object->unk4c = 0x42c80000;
-    object->unk50 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_2_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_2_2 = 0x43c80000;
     object->unk54 = 0x442f0000;
     object->unk58 = 0;
 
-    object->unk5c = 0x42c80000;
-    object->unk60 = 0x43c80000;
-    object->unk64 = 0x442f0000;
+    object->MovementTypeData_DefaultData_Speeds_3_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_3_2 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_3_3 = 0x442f0000;
 
     for (uint32_t i = 0; i < count; ++i) {
         object->matrix[0][i] = fDefaultPitchSpeedC;

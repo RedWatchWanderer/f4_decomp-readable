@@ -2216,10 +2216,10 @@ struct Mesh
     void* unk10;
     NodeLink* prev;
     NodeLink* next;
-    uint64_t unk28;
+    uint64_t StagingBufferSize;
     uint8_t unk30[0x28];
-    RefCountVImpl* unk58;
-    void* unk60;
+    RefCountVImpl* pProvider;
+    void* pScale9Grid;
     uint8_t unk68[0x38];
     uint64_t count;
     void** first;
@@ -2258,7 +2258,7 @@ void Scaleform_Render_Mesh_dtor(Mesh* obj)
         ++items;
     }
 
-    if (self->unk28 != 0) {
+    if (self->StagingBufferSize != 0) {
         self->prev->unk10 = self->next;
         self->next->unk08 = self->prev;
         self->prev = (NodeLink*)(uintptr_t)-1;
@@ -2268,11 +2268,11 @@ void Scaleform_Render_Mesh_dtor(Mesh* obj)
     if (self->count > 2)
         Scaleform_Memory_pGlobalHeap->Free(self->first);
 
-    if (self->unk60 != 0)
-        Scaleform_RefCountImpl_Release(self->unk60);
+    if (self->pScale9Grid != 0)
+        Scaleform_RefCountImpl_Release(self->pScale9Grid);
 
-    if (self->unk58 != 0)
-        self->unk58->Release();
+    if (self->pProvider != 0)
+        self->pProvider->Release();
 
     self->unk10 = Scaleform_Render_MeshStagingNode_vftable;
     Scaleform_RefCountImplCore_dtor(self);
@@ -2972,7 +2972,7 @@ struct Scaleform_Render_FillData
 {
 	unsigned int Type;
 	char pad04[0x4];
-	unsigned int u8;
+	unsigned int Color;
 	char pad0c[0x4];
 	unsigned int PrimFill;
 	unsigned char FillMode;
@@ -2984,7 +2984,7 @@ extern void* Scaleform_Render_VertexXY16iCF32_Format[];
 void Scaleform_Render_FillData_default_ctor_closure(Scaleform_Render_FillData* apThis)
 {
 	apThis->Type = 3;
-	apThis->u8 = 0;
+	apThis->Color = 0;
 	apThis->PrimFill = 4;
 	apThis->FillMode = 0;
 	apThis->pVFormat = Scaleform_Render_VertexXY16iCF32_Format;

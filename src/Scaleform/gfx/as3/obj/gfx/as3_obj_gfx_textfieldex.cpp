@@ -7933,8 +7933,8 @@ struct SystemEx
 	char pad08[0x48];
 	unsigned long REPORT_SHORT_FILENAMES;
 	unsigned long REPORT_NO_CIRCULAR_REFERENCES;
-	unsigned int u58;
-	unsigned int u5c;
+	unsigned int REPORT_SUPPRESS_OVERALL_STATS;
+	unsigned int REPORT_ONLY_ANON_OBJ_ADDRESSES;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_vftable[];
 void Scaleform_GFx_AS3_Class_ctor(SystemEx* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
@@ -7945,8 +7945,8 @@ SystemEx* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor(SystemEx* apThis, Scale
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_vftable;
 	apThis->REPORT_SHORT_FILENAMES = 1;
 	apThis->REPORT_NO_CIRCULAR_REFERENCES = 2;
-	apThis->u58 = 4;
-	apThis->u5c = 8;
+	apThis->REPORT_SUPPRESS_OVERALL_STATS = 4;
+	apThis->REPORT_ONLY_ANON_OBJ_ADDRESSES = 8;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor

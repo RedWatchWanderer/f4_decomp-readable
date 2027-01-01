@@ -3408,19 +3408,19 @@ struct DisplayObjectContainer
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pContextMenu;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_dtor(DisplayObjectContainer* object)
 {
     *(void**)object = &Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_vftable;
 
-    uint64_t handle = object->unk70;
+    uint64_t handle = object->pContextMenu;
     if (handle != 0)
     {
         if ((handle & 1) != 0)
         {
-            object->unk70 = handle - 1;
+            object->pContextMenu = handle - 1;
             Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_dtor(object);
             return;
         }
@@ -4093,19 +4093,19 @@ struct InteractiveObject
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pContextMenu;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_dtor(InteractiveObject* object)
 {
     *(void**)object = &Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_vftable;
 
-    uint64_t handle = object->unk70;
+    uint64_t handle = object->pContextMenu;
     if (handle != 0)
     {
         if ((handle & 1) != 0)
         {
-            object->unk70 = handle - 1;
+            object->pContextMenu = handle - 1;
             Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_dtor(object);
             return;
         }
@@ -4949,19 +4949,19 @@ struct Shape
     uint64_t pLoaderInfo;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pGraphics;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_Shape_dtor(Shape* object)
 {
     *(void**)object = &Scaleform_GFx_AS3_Instances_fl_display_Shape_vftable;
 
-    uint64_t handle = object->unk70;
+    uint64_t handle = object->pGraphics;
     if (handle != 0)
     {
         if ((handle & 1) != 0)
         {
-            object->unk70 = handle - 1;
+            object->pGraphics = handle - 1;
             Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_dtor(object);
             return;
         }
@@ -5363,19 +5363,19 @@ struct Stage
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pContextMenu;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_dtor(Stage* object)
 {
     *(void**)object = &Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_vftable;
 
-    uint64_t handle = object->unk70;
+    uint64_t handle = object->pContextMenu;
     if (handle != 0)
     {
         if ((handle & 1) != 0)
         {
-            object->unk70 = handle - 1;
+            object->pContextMenu = handle - 1;
             Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_dtor(object);
             return;
         }

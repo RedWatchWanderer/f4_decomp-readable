@@ -2030,7 +2030,7 @@ struct Object;
 
 struct Scaleform_Render_Rect_int
 {
-	unsigned int u0;
+	unsigned int x1;
 	unsigned int u4;
 	unsigned int u8;
 	unsigned int uc;
@@ -2052,7 +2052,7 @@ unsigned char Scaleform_Render_Rect_int_Intersects(Object* apThis, Scaleform_Ren
 	{
 	if ((int)r->u8 >= (int)apThis->u0)
 	{
-	unsigned int v0 = r->u0;
+	unsigned int v0 = r->x1;
 	if ((int)apThis->u8 >= (int)v0)
 	{
 	return 1;

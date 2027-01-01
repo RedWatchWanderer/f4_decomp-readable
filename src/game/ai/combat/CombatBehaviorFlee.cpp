@@ -6322,8 +6322,8 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned __int64 Data1;
+	unsigned int Data2;
 };
 
 struct Arg1
@@ -6343,8 +6343,8 @@ Object* CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorMoveToReference(Object*
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorMoveToReference;
-	apThis->u28 = arData1->Value;
-	apThis->u30 = arData2->u0;
+	apThis->Data1 = arData1->Value;
+	apThis->Data2 = arData2->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorMoveToReference

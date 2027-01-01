@@ -820,7 +820,7 @@ struct Object2;
 struct MappedTexture
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* pTexture; // +0x8
     void* m10; // +0x10
     void* m18; // +0x18
     int m20; // +0x20
@@ -830,21 +830,21 @@ struct MappedTexture
     unsigned char m38; // +0x38
     uint8_t pad39[0x1f];
     void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
-    void* m70; // +0x70
+    void* Planes_0_Pitch; // +0x60
+    void* Planes_0_DataSize; // +0x68
+    void* Planes_0_pData; // +0x70
     void* m78; // +0x78
-    void* m80; // +0x80
-    void* m88; // +0x88
-    void* m90; // +0x90
+    void* Planes_1_Pitch; // +0x80
+    void* Planes_1_DataSize; // +0x88
+    void* Planes_1_pData; // +0x90
     void* m98; // +0x98
-    void* ma0; // +0xa0
-    void* ma8; // +0xa8
-    void* mb0; // +0xb0
+    void* Planes_2_Pitch; // +0xa0
+    void* Planes_2_DataSize; // +0xa8
+    void* Planes_2_pData; // +0xb0
     void* mb8; // +0xb8
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
+    void* Planes_3_Pitch; // +0xc0
+    void* Planes_3_DataSize; // +0xc8
+    void* Planes_3_pData; // +0xd0
 };
 
 struct Object2
@@ -859,7 +859,7 @@ extern unsigned char Scaleform_Render_D3D1x_MappedTexture_vftable[];
 
 MappedTexture* Scaleform_Render_D3D1x_MappedTexture_ctor(MappedTexture* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->pTexture = 0;
     apArg1->m10 = 0;
     (&apArg1->Data_pPlanes)[0] = &apArg1->m38;
     apArg1->m18 = 0;
@@ -871,21 +871,21 @@ MappedTexture* Scaleform_Render_D3D1x_MappedTexture_ctor(MappedTexture* apArg1)
     sub->m10 = 0;
     sub->m18 = 0;
     apArg1->m58 = 0;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m70 = 0;
+    apArg1->Planes_0_Pitch = 0;
+    apArg1->Planes_0_DataSize = 0;
+    apArg1->Planes_0_pData = 0;
     apArg1->m78 = 0;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m90 = 0;
+    apArg1->Planes_1_Pitch = 0;
+    apArg1->Planes_1_DataSize = 0;
+    apArg1->Planes_1_pData = 0;
     apArg1->m98 = 0;
-    apArg1->ma0 = 0;
-    apArg1->ma8 = 0;
-    apArg1->mb0 = 0;
+    apArg1->Planes_2_Pitch = 0;
+    apArg1->Planes_2_DataSize = 0;
+    apArg1->Planes_2_pData = 0;
     apArg1->mb8 = 0;
-    apArg1->mc0 = 0;
-    apArg1->mc8 = 0;
-    apArg1->md0 = 0;
+    apArg1->Planes_3_Pitch = 0;
+    apArg1->Planes_3_DataSize = 0;
+    apArg1->Planes_3_pData = 0;
     (&apArg1->m0)[0] = Scaleform_Render_D3D1x_MappedTexture_vftable;
     return apArg1;
 }

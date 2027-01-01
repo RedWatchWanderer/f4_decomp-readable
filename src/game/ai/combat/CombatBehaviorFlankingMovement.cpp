@@ -9050,7 +9050,7 @@ struct CombatPathT
     void* Destination_pSpace;
     float fRadius;
     uint8_t padf4[0x4];
-    int32_t mf8;
+    int32_t hRef;
     uint32_t UpdateRefTimer_fStartTime;
     unsigned int UpdateRefTimer_fTargetTime;
     char pad104[0x4];
@@ -9106,7 +9106,7 @@ void* CombatPathT_ctor_CombatBehaviorFlankingMovement_2(CombatPathT* apArg1)
     (&apArg1->Destination_Point_z)[0] = NiPoint3_ZERO_z;
     (&apArg1->Destination_pSpace)[0] = 0;
     apArg1->fRadius = CombatPath_DEFAULT_RADIUS;
-    (&apArg1->mf8)[0] = 0;
+    (&apArg1->hRef)[0] = 0;
     apArg1->UpdateRefTimer_fStartTime = 0xff7fffff;
     apArg1->UpdateRefTimer_fTargetTime = 0xff7fffff;
     apArg1->fHeight = 0;
@@ -10652,7 +10652,7 @@ struct CombatPathT
     void* Destination_pSpace;
     float fRadius;
     uint32_t unk9c;
-    uint32_t unka0;
+    uint32_t hRef;
     uint32_t UpdateRefTimer_fStartTime;
     uint32_t UpdateRefTimer_fTargetTime;
     uint32_t unkac;
@@ -10712,7 +10712,7 @@ CombatPathT* CombatPathT_ctor_CombatBehaviorFlankingMovement_16(CombatPathT* sta
     state->origin.Point_z = NiPoint3_ZERO_z;
     state->Destination_pSpace = 0;
     state->fRadius = CombatPath_DEFAULT_RADIUS;
-    (&state->unka0)[0] = 0;
+    (&state->hRef)[0] = 0;
     state->UpdateRefTimer_fStartTime = 0xff7fffff;
     state->UpdateRefTimer_fTargetTime = 0xff7fffff;
     (&state->fHeight)[0] = 0;

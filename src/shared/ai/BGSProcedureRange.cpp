@@ -3625,8 +3625,8 @@ struct BSTScatterTableEntry {
 struct Self {
     uint32_t a;
     uint32_t count;
-    uint32_t f8;
-    uint32_t fc;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     char pad[0x10];
     BSTScatterTableEntry* list;
 };
@@ -3662,8 +3662,8 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_B
         self->count = 0;
     }
     uint32_t v = self->count;
-    self->f8 = v;
-    self->fc = v;
+    self->uiFree = v;
+    self->uiLastFree = v;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange
 
@@ -4210,10 +4210,10 @@ struct BSTBTreePolicy_Node {
 };
 
 struct OuterEc60 {
-    uint32_t f0;
-    uint32_t f4;
-    uint64_t f8;
-    uint64_t f10;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    uint64_t pRoot;
+    uint64_t pAvailNodes;
 };
 
 extern "C" BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
@@ -4221,14 +4221,14 @@ extern "C" BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t
 OuterEc60* BSTBTreePolicy_ctor_Setting(OuterEc60* self, unsigned int)
 {
     uint64_t zero = 0;
-    self->f0 = (uint32_t)zero;
-    self->f8 = zero;
-    self->f10 = zero;
-    self->f4 = 4;
+    self->uiActiveEntry = (uint32_t)zero;
+    self->pRoot = zero;
+    self->pAvailNodes = zero;
+    self->uiAllocatedSize = 4;
     BSTBTreePolicy_Node* pnode = BSTObjectArenaHeapAlloc_Allocate(self, 0x80);
     pnode->uiUsedEntries = (uint32_t)zero;
     pnode->f40 = (void*)zero;
-    self->f8 = (uint64_t)pnode;
+    self->pRoot = (uint64_t)pnode;
     return self;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_Setting
@@ -4315,7 +4315,7 @@ struct Obj {
     char pad0[8];
     bool flag8;
     char pad09[0x107];
-    void* field110;
+    void* pHandle;
     char pad118[8];
     SubMap map;
 };
@@ -4324,7 +4324,7 @@ struct Obj {
 // fields, and allocates and links an empty table into the embedded map.
 // src: RTTI (vftable of SettingCollectionMap<Setting>)
 void* SettingCollectionMapCtor(Obj* self, unsigned int auiMapSize) {
-    self->field110 = nullptr;
+    self->pHandle = nullptr;
     self->flag8 = false;
     ((void**)self)[0] = SettingCollectionMap_Setting_vftable;
     SubMap* map = &self->map;
@@ -7390,9 +7390,9 @@ struct Node {
     char pad[8];
     Node* head;
     char pad2[0x28];
-    void* f40;
+    void* pNodes_0;
     char pad3[0x20];
-    int f68;
+    int uiUsedEntries;
 };
 
 void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* apNode, bool abFreeMemory)
@@ -7402,8 +7402,8 @@ void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* apNode, bool abFreeMemo
         self->count -= 4;
     } else {
         Node* old = self->head;
-        apNode->f68 = 0;
-        apNode->f40 = old;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes_0 = old;
         self->head = apNode;
     }
 }

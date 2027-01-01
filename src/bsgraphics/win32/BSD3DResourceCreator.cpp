@@ -3042,8 +3042,8 @@ public:
 
 struct Request
 {
-    void* unk00;
-    void* unk08;
+    void* pSRView;
+    void* pTexture2D;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
@@ -3052,11 +3052,11 @@ struct Request
     uint32_t unk24;
     uint32_t unk28;
     uint8_t unk2c;
-    uint8_t unk2d;
-    uint8_t unk2e;
+    uint8_t Header_uiFormat;
+    uint8_t Header_uiFlags;
     uint8_t unk2f;
     long refCount;
-    uint32_t unk34;
+    uint32_t uiRefCount;
     uint32_t unk38;
     uint8_t unk3c;
     uint8_t unk3d;
@@ -3101,11 +3101,11 @@ public:
 void BSD3DResourceCreator::CreateSRVRequested(BSGraphics::Texture* apTexture)
 {
     Request* request = (Request*)apTexture;
-    if (request->unk00 == 0 && request->unk34 > 1)
+    if (request->pSRView == 0 && request->uiRefCount > 1)
     {
         D3D11_SHADER_RESOURCE_VIEW_DESC SRVDesc = {};
-        SRVDesc.Format = request->unk2d;
-        SRVDesc.ViewDimension = (request->unk2e & 1) ? 9 : 4;
+        SRVDesc.Format = request->Header_uiFormat;
+        SRVDesc.ViewDimension = (request->Header_uiFlags & 1) ? 9 : 4;
         SRVDesc.unk0c = (uint32_t)((int)request->unk2c - (int)request->unk3d);
 
         int spin = BSGraphics_PresentBarrier;
@@ -3115,7 +3115,7 @@ void BSD3DResourceCreator::CreateSRVRequested(BSGraphics::Texture* apTexture)
             spin = BSGraphics_PresentBarrier;
         }
 
-        pDeviceProxy->process(request->unk08, &SRVDesc, request);
+        pDeviceProxy->process(request->pTexture2D, &SRVDesc, request);
     }
     _InterlockedDecrement(&request->refCount);
     BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, apTexture);

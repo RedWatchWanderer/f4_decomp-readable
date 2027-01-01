@@ -305,7 +305,7 @@ struct DebrisInstanceNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x140];
-    void* m148; // +0x148
+    void* m_geom; // +0x148
     uint8_t pad150[0x70];
     void* m1c0; // +0x1c0
     void* m1c8; // +0x1c8
@@ -328,7 +328,7 @@ void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
     (&apArg1->m1c8)[0] = 0;
     apArg1->m1d0 = 0;
     apArg1->m1d8 = 0;
-    apArg1->m148 = 0;
+    apArg1->m_geom = 0;
     void* result2 = BSFixedString_ctor_char(&tmp, "FLEX");
     NiObjectNET_SetName_2(apArg1, result2);
     BSFixedString_dtor(&tmp);

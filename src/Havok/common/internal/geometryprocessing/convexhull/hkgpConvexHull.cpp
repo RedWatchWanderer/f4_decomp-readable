@@ -10212,8 +10212,8 @@ struct hkMemoryAllocator;
 struct Object
 {
     uint8_t pad0[0x1008];
-    Object2* m1008; // +0x1008
-    Object4* m1010; // +0x1010
+    Object2* m_links_0; // +0x1008
+    Object4* m_links_1; // +0x1010
 };
 
 struct Object2
@@ -10244,17 +10244,17 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkGeometryProcessing_PoolAllocator_releasePool_Triangle(hkGeometryProcessing_PoolAllocator* apArg1, Object* pool)
 {
-    if (pool->m1008 != 0)
+    if (pool->m_links_0 != 0)
     {
-        pool->m1008->m1010 = pool->m1010;
+        pool->m_links_0->m1010 = pool->m_links_1;
     }
     else
     {
-        apArg1->m_firstPool = pool->m1010;
+        apArg1->m_firstPool = pool->m_links_1;
     }
-    if (pool->m1010 != 0)
+    if (pool->m_links_1 != 0)
     {
-        pool->m1010->m1008 = pool->m1008;
+        pool->m_links_1->m1008 = pool->m_links_0;
     }
     ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(pool, 0x1020);
 }

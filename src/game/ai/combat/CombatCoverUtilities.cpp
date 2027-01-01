@@ -11848,8 +11848,8 @@ struct Object
 {
     int hActor; // +0x0
     int Flags; // +0x4
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* OptimalRange; // +0x8
+    void* MaximumRange; // +0x10
     int fActorRadius; // +0x18
     int fActorHighAttackOffset; // +0x1c
     int fActorLowAttackOffset; // +0x20
@@ -11926,8 +11926,8 @@ CombatCoverSearchData::CombatCoverSearchData(Object* __that)
 {
     this->hActor_iBits = __that->hActor;
     this->Flags_Flags = __that->Flags;
-    this->m8 = __that->m8;
-    this->m10 = __that->m10;
+    this->m8 = __that->OptimalRange;
+    this->m10 = __that->MaximumRange;
     this->fActorRadius = __that->fActorRadius;
     this->fActorHighAttackOffset = __that->fActorHighAttackOffset;
     this->fActorLowAttackOffset = __that->fActorLowAttackOffset;

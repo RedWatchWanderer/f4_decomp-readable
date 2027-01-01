@@ -1265,8 +1265,8 @@ void BSFixedStringCS_ctor_2(FlagsRecordB* self, const FlagsRecordB* rhs);
 
 struct FlagsRecordB {
     uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
+    uint8_t OptionalValue_AlignedBuffer__Pad_8;
+    uint8_t OptionalValue_AlignedBuffer__Pad_9;
     uint8_t unk0a;
     uint8_t unk0b;
     uint32_t unk0c;
@@ -1283,8 +1283,8 @@ struct FlagsRecordB {
 
 static inline void CopyTwoFlags(FlagsRecordB* dst, const FlagsRecordB* src)
 {
-    dst->unk08 = src->unk08;
-    dst->unk09 = src->unk09;
+    dst->OptionalValue_AlignedBuffer__Pad_8 = src->OptionalValue_AlignedBuffer__Pad_8;
+    dst->OptionalValue_AlignedBuffer__Pad_9 = src->OptionalValue_AlignedBuffer__Pad_9;
 }
 
 FlagsRecordB* BSTValueEventSink_BSTEventValueData_ctor_HUDObjectiveDisplayEvent(FlagsRecordB* self, const FlagsRecordB* rhs)

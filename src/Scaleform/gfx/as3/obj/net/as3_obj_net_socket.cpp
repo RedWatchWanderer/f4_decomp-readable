@@ -5695,7 +5695,7 @@ struct Scaleform_GFx_AS3_DefArgs5 {
     uint64_t _1_Bonus;
     uint64_t unk18;
     uint64_t _1_value_2;
-    uint8_t unk28;
+    uint8_t _2;
     uint8_t unk29[7];
     uint32_t _3;
     uint8_t unk34[4];
@@ -5724,7 +5724,7 @@ Scaleform_GFx_AS3_DefArgs5* Scaleform_GFx_AS3_DefArgs5_ctor_ASString(Scaleform_G
             Scaleform_GFx_AS3_Value_AddRefInternal(reinterpret_cast<LocalSource*>(a1));
     }
 
-    result->unk28 = a2;
+    result->_2 = a2;
     result->_3 = a3;
     result->_4 = a4;
     return result;
@@ -7621,7 +7621,7 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_SPtr_AS3_Obj_Net_All {
 struct Scaleform_GFx_AS3_UnboxArgV3
 {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* a2;
 };
 
 void Scaleform_GFx_AS3_UnboxArgV2_ctor_SharedObject(Scaleform_GFx_AS3_UnboxArgV3* self, void* arg1, void* arg2, uint32_t mode, void* arg4, void* arg5);
@@ -7636,7 +7636,7 @@ Scaleform_GFx_AS3_UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_net(Scaleform
     else
         result = (uint8_t*)da + 0x10;
 
-    self->unk28 = result;
+    self->a2 = result;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_SPtr_AS3_Obj_Net_All
@@ -8956,7 +8956,7 @@ struct Outer
 struct Base
 {
     uint8_t unk00[0x28];
-    Outer* unk28;
+    Outer* pTraits;
 };
 
 struct URLLoader
@@ -8964,9 +8964,9 @@ struct URLLoader
     void* vtable;
     uint8_t unk08[0x50];
     uint64_t unk58;
-    uint32_t unk60;
+    uint32_t data_Flags;
     uint32_t unk64;
-    uint64_t unk68;
+    uint64_t data_Bonus;
     uint8_t unk70[0x10];
     RefCounted* dataFormat;
 };
@@ -8981,11 +8981,11 @@ URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object, 
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable;
     object->unk58 = 0;
-    object->unk60 = 0;
-    object->unk68 = 0;
+    object->data_Flags = 0;
+    object->data_Bonus = 0;
 
     Base* base = (Base*)object;
-    Outer* outer = base->unk28;
+    Outer* outer = base->pTraits;
     Mid* mid = outer->unk80;
     Inner* inner = mid->unk10;
     RefCounted* ref = (RefCounted*)((uint8_t*)inner->unk208 + 0x40);

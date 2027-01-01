@@ -62,8 +62,8 @@ struct SlotOwner
     uint32_t unk04;
     uint32_t unk08;
     uint32_t count;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t unk18;
     uint64_t unk20;
     SlotEntry* entries;
@@ -105,8 +105,8 @@ void BGSCellNumericIDArrayMap_Clear(BGSCellNumericIDArrayMap* object)
     {
         owner->count = 0;
     }
-    owner->unk10 = owner->count;
-    owner->unk14 = owner->count;
+    owner->uiFree = owner->count;
+    owner->uiLastFree = owner->count;
 }
 }   // namespace ns_BGSCellNumericIDArrayMap_Clear
 
