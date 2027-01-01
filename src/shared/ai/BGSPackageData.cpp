@@ -1244,7 +1244,7 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
     if (iAIWorldLocation2 != (int64_t *)0x0) {
-      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
   }
   self[1] = (uint64_t)IPackageData_vftable;
