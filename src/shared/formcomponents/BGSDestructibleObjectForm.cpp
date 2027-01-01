@@ -60,7 +60,7 @@ public:
 
 uint64_t DestructibleObjectStage_dtor(uint64_t self)
 {
-    const uint64_t replacementModel = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t replacementModel =reinterpret_cast<const uint64_t&>(reinterpret_cast<DestructibleObjectStage*>(self)->pReplacementModel);
     if (replacementModel == 0) {
         return BSFixedString_dtor(self + 0x28);
     }
@@ -902,7 +902,7 @@ public:
     virtual void unknown000();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual float ClearDataComponent(uint64_t value);
+    virtual float GetBaseActorValue(uint64_t value);
 };
 
 struct TESObjectREFR
@@ -929,7 +929,7 @@ int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* contex
         if (selected != NULL)
         {
             Manager* manager = BSTSingletonImplicit_ActorValue_QInstance();
-            return (int64_t)selected->unknown058.ClearDataComponent(manager->unknown0d8);
+            return (int64_t)selected->unknown058.GetBaseActorValue(manager->unknown0d8);
         }
     }
     return *context->pData;

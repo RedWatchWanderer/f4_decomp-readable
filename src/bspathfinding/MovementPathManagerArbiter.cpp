@@ -391,13 +391,13 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
 namespace ns_MovementPathManagerArbiter_GetPipelineStage {
 extern char IMovementPathManagerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementPathManagerArbiter
 {
 public:
     const void* MovementPathManagerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementPathManagerArbiter_GetPipelineStage() const
+const void* MovementPathManagerArbiter::MovementPathManagerArbiter_GetPipelineStage() const
 {
     return &IMovementPathManagerAgent_StageString;
 }
@@ -536,8 +536,9 @@ extern unsigned char IMovementQueryPathingState_TypeString[];
 
 uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t self)
 {
+    fields::MovementPathManagerArbiter* pThis = reinterpret_cast<fields::MovementPathManagerArbiter*>(self);
     const uint64_t callResult1 = BSReadWriteLock_LockForWrite(self + 0x68);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(pThis->pRegisterInterface);
     if (value2 == 0) {
         if (self + 0x68 == 0) {
             return callResult1;
@@ -546,9 +547,9 @@ uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t self)
         return callResult2;
     }
     const uint64_t callResult2 = reinterpret_cast<IMovementControllerRegisterInterface*>(value2)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementSetGoal_TypeString));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(pThis->pRegisterInterface);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_3d*>(value5)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryPathingState_TypeString));
-    *reinterpret_cast<uint64_t*>(self + 0x40) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pRegisterInterface) = 0;
     if (self + 0x68 == 0) {
         return callResult3;
     }
@@ -1639,6 +1640,7 @@ __int64 MovementPathManagerArbiter_ProcessAgentResult(__int64, int, __int64);
 
 struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter_UpdateProcessingPath(__int64 self, __int64 arUpdateData)
 {
+    fields::MovementPathManagerArbiter* pThis = reinterpret_cast<fields::MovementPathManagerArbiter*>(self);
     U_lframe lframe;
     unsigned int agentsSize; int v_pre108;
     __int64 v1012; int v_pre102;
@@ -1681,13 +1683,13 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1158;
     unsigned char t22;
     unsigned char t30;
-    agentsSize = (unsigned int)(*(int*)((char*)(self) + 56));
+    agentsSize = (unsigned int)(pThis->pAgentsA_iSize);
     v1012 = (unsigned int)0;
     v1014 = (__int64)&lframe + (__int64)40;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1012;
     *(__int64*)((char*)((__int64)&lframe) + 24) = v1012;
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1012));
-    v_pre102 = *(int*)((char*)(self) + 56); v_pre108 = *(int*)((char*)(self) + 56); BSTArrayBase_ctor(v1014);
+    v_pre102 = pThis->pAgentsA_iSize; v_pre108 = pThis->pAgentsA_iSize; BSTArrayBase_ctor(v1014);
     v1029 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     *(__int64*)((char*)((__int64)&lframe)) = v1029;
     v1031 = (__int64)&lframe + (__int64)16;

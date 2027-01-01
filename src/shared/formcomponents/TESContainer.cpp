@@ -184,13 +184,13 @@ void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult291);
     const uint64_t callResult511 = TESForm_GetFormByNumericID(tempint);
     const uint64_t callResult831 = RTDynamicCast(callResult511, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<ContainerObject*>(self)->pObj) = callResult831;
     if (callResult831 == 0) {
         if (apOwner != 0) {
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
         }
     }
-    const uint64_t itemExtra = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t itemExtra =reinterpret_cast<const uint64_t&>(reinterpret_cast<ContainerObject*>(self)->pItemExtra);
     if (itemExtra != 0) {
         ContainerItemExtra_InitItem(itemExtra, apOwner);
     }

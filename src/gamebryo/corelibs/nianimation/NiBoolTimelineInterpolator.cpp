@@ -43,11 +43,11 @@ void NiBoolTimelineInterpolator_SaveBinary(void)
 }
 
 // @f4 0x141c34910  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:172
-void NiBoolInterpolator_IsEqual();
+bool NiBoolInterpolator_IsEqual();
 
-void NiBoolTimelineInterpolator_IsEqual(void)
+bool NiBoolTimelineInterpolator_IsEqual(void)
 {
-    NiBoolInterpolator_IsEqual();
+    return NiBoolInterpolator_IsEqual();
 }
 
 // @f4 0x141c34920  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:148

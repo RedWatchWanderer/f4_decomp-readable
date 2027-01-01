@@ -945,11 +945,11 @@ bool BGSCameraPath_GetAllowNoShots(const void* record)
 
 // @f4 0x1404a0350  shared/tesforms/gameplay/BGSCameraPath.cpp:605
 // src: PDB 1.10.155 name BGSCameraPath::SetAllowNoShots; description (ours): sets or clears one field bit according to the requested state.
-void BGSCameraPath_SetAllowNoShots(uint8_t* fields, bool enabled) {
+void BGSCameraPath_SetAllowNoShots(BGSCameraPath* fields, bool enabled) {
     if (enabled) {
-        fields[56] |= 0x80;
+        reinterpret_cast<uint8_t&>(fields->data) |= 0x80;
     } else {
-        fields[56] &= ~0x80;
+        reinterpret_cast<uint8_t&>(fields->data) &= ~0x80;
     }
 }
 
@@ -971,11 +971,11 @@ bool BGSCameraPath::GetRandomPaths() const
 
 // @f4 0x1404a0380  shared/tesforms/gameplay/BGSCameraPath.cpp:625
 // src: PDB 1.10.155 name BGSCameraPath::SetRandomPaths; description (ours): sets or clears one field bit according to the requested state.
-void BGSCameraPath_SetRandomPaths(uint8_t* fields, bool enabled) {
+void BGSCameraPath_SetRandomPaths(BGSCameraPath* fields, bool enabled) {
     if (enabled) {
-        fields[56] |= 0x40;
+        reinterpret_cast<uint8_t&>(fields->data) |= 0x40;
     } else {
-        fields[56] &= ~0x40;
+        reinterpret_cast<uint8_t&>(fields->data) &= ~0x40;
     }
 }
 
@@ -1343,7 +1343,7 @@ uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
 void BGSCameraPath_RemoveChild(uint64_t self, uint64_t apChild)
 {
     if (apChild != 0) {
-        const uint64_t childPaths = *reinterpret_cast<const uint64_t*>(self + 0x40);
+        const uint64_t childPaths =reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSCameraPath*>(self)->pChildPaths);
         if (childPaths != 0) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(childPaths);
             BGSCameraPath_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));

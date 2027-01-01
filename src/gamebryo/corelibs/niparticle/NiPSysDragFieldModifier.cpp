@@ -185,7 +185,7 @@ void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
   uint8_t bBool [8];
   NiPSysFieldModifier_SaveBinary();
   bBool[0] = *(uint8_t *)&((fields::NiPSysDragFieldModifier *)self)->m_bUseDirection;
-  int64_t *ostr = *(int64_t **)(kStream + 0x3a0);
+  int64_t *ostr = reinterpret_cast<int64_t *&>(reinterpret_cast<NiStream*>(kStream)->m_pkOstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
   ostr[1] += value2;
   NiPoint3_SaveBinary((uint64_t)(self + 0x54),(uint64_t)(kStream));

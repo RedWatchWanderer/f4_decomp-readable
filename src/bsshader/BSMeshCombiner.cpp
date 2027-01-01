@@ -1077,7 +1077,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1388,7 +1388,7 @@ void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t id);
 void** BSMeshCombinerUtility_AutoBuffer_ctor(AutoBuffer* result, uint32_t aSize)
 {
     result->pBuffer = BSMeshCombinerUtility_TryScrapAlloc(aSize);
-    return reinterpret_cast<void**>(result);
+    return &result->pBuffer;
 }
 }   // namespace ns_BSMeshCombinerUtility_AutoBuffer_ctor
 

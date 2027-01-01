@@ -497,7 +497,7 @@ namespace ns_Workshop_GetHappiness {
 struct Callback
 {
     virtual void unknown000();
-    virtual float GetFormComponentType(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct TESObjectREFR
@@ -513,7 +513,7 @@ int Workshop_GetHappiness(TESObjectREFR* arWorkshop)
     void* pinfo = WorkshopHappiness_DO_pForm;
     if (pinfo != NULL)
     {
-        return (int)arWorkshop->unknown058.GetFormComponentType(pinfo);
+        return (int)arWorkshop->unknown058.GetActorValue(pinfo);
     }
     return 0;
 }
@@ -524,7 +524,7 @@ namespace ns_Workshop_GetHappinessRatingTarget {
 struct Callback
 {
     virtual void unknown000();
-    virtual float GetFormComponentType(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct TESObjectREFR
@@ -540,7 +540,7 @@ int Workshop_GetHappinessRatingTarget(TESObjectREFR* arWorkshop)
     void* pinfo = WorkshopRatingHappinessTarget_DO_pForm;
     if (pinfo != NULL)
     {
-        return (int)arWorkshop->unknown058.GetFormComponentType(pinfo);
+        return (int)arWorkshop->unknown058.GetActorValue(pinfo);
     }
     return 0;
 }
@@ -555,7 +555,7 @@ class Source
 {
 public:
     virtual void Dummy0();
-    virtual float GetValue(void* key);
+    virtual float GetActorValue(void* key);
 };
 
 class TESObjectREFR
@@ -572,9 +572,9 @@ int TESObjectREFR::Workshop_GetHappinessTarget()
     int b = 0;
     int a = b;
     if (WorkshopRatingHappinessTarget_DO_pForm)
-        a = (int)source.GetValue(WorkshopRatingHappinessTarget_DO_pForm);
+        a = (int)source.GetActorValue(WorkshopRatingHappinessTarget_DO_pForm);
     if (WorkshopHappiness_DO_pForm)
-        b = (int)source.GetValue(WorkshopHappiness_DO_pForm);
+        b = (int)source.GetActorValue(WorkshopHappiness_DO_pForm);
     return a - b;
 }
 }   // namespace ns_Workshop_GetHappinessTarget
@@ -1045,7 +1045,7 @@ namespace ns_Workshop_IsWorkshopActi {
 struct Interface
 {
     virtual void unknown000();
-    virtual bool GetFormComponentType(void* pointer, uint32_t value);
+    virtual bool HasKeyword(void* pointer, uint32_t value);
 };
 
 struct TESObjectREFR
@@ -1059,7 +1059,7 @@ extern void* Workshop_WorkshopKeyword_pForm;
 bool Workshop_IsWorkshopActi(TESObjectREFR* arRefr)
 {
     void* pointer = Workshop_WorkshopKeyword_pForm;
-    if (pointer != NULL && arRefr->unknown050.GetFormComponentType(pointer, 0))
+    if (pointer != NULL && arRefr->unknown050.HasKeyword(pointer, 0))
         return true;
     return false;
 }
@@ -5465,15 +5465,15 @@ void SplineUtils_ConnectSpline(int64_t *arEndpoint0,uint32_t aLinkType0,int64_t 
                   int64_t *arSpline)
 
 {
-  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint0[0x20]),(uint64_t)(arSpline),aLinkType0);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arEndpoint0)->spExtraList)),(uint64_t)(arSpline),aLinkType0);
   reinterpret_cast<TESObjectREFR*>(arEndpoint0)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint1[0x20]),(uint64_t)(arSpline),aLinkType1);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arEndpoint1)->spExtraList)),(uint64_t)(arSpline),aLinkType1);
   reinterpret_cast<TESObjectREFR*>(arEndpoint1)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint0),aLinkType0);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arSpline)->spExtraList)),(uint64_t)(arEndpoint0),aLinkType0);
   reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint1),aLinkType1);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arSpline)->spExtraList)),(uint64_t)(arEndpoint1),aLinkType1);
   reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
-  int64_t *linkedRef = (int64_t *)ExtraDataList_GetLinkedRef((uint64_t)(arEndpoint0[0x20]),Workshop_WorkshopItemKeyword_pForm,(uint8_t)(1));
+  int64_t *linkedRef = (int64_t *)ExtraDataList_GetLinkedRef((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arEndpoint0)->spExtraList)),Workshop_WorkshopItemKeyword_pForm,(uint8_t)(1));
   if (linkedRef != nullptr) {
     reinterpret_cast<TESObjectREFR*>(linkedRef)->AddChange(0x200);
   }
@@ -6001,7 +6001,7 @@ struct TESObjectREFR {
     uint8_t unk00[0x58];
     SubObject unk58;
     uint8_t unk60[0x70];
-    __m128 unkd0;
+    __m128 data_Location;
 };
 
 struct QueryResult {
@@ -6017,7 +6017,7 @@ bool PowerUtils_IsWithinRadiatorRange(TESObjectREFR& arRadiator, TESObjectREFR& 
     QueryResult* result = BSTSingletonImplicit_ActorValue_QInstance(&arRadiator);
     float fradius = arRadiator.unk58.GetBaseActorValue(result->unk348);
     if (fradius > 0.0f) {
-        __m128 delta = _mm_sub_ps(arRadiator.unkd0, arCheck.unkd0);
+        __m128 delta = _mm_sub_ps(arRadiator.data_Location, arCheck.data_Location);
         float reach = TESObjectREFR_GetModelBoundSize(&arCheck) + fradius;
         float dy = delta.m128_f32[1];
         float dx = delta.m128_f32[0];
@@ -11487,7 +11487,7 @@ namespace ns_Workshop_IsInteractionBlocked {
 struct Interface
 {
     virtual void unknown000();
-    virtual bool GetFormComponentType(void* pointer, uint32_t value);
+    virtual bool HasKeyword(void* pointer, uint32_t value);
 };
 
 struct TESObjectREFR
@@ -11501,7 +11501,7 @@ extern void* Workshop_WorkshopBlockInteractionKeyword_pForm;
 bool Workshop_IsInteractionBlocked(TESObjectREFR* arRefr)
 {
     void* pointer = Workshop_WorkshopBlockInteractionKeyword_pForm;
-    if (pointer != NULL && arRefr->unknown050.GetFormComponentType(pointer, 0))
+    if (pointer != NULL && arRefr->unknown050.HasKeyword(pointer, 0))
         return true;
     return false;
 }
@@ -13433,7 +13433,7 @@ public:
     virtual void InitiateCannibalPackage();
     virtual void GetEyeHeading();
     virtual void GetEyeAngles();
-    virtual void Apply(Workshop_ContextData* params, float* b, void* unused) throw();
+    virtual void GetEyeVector(Workshop_ContextData* params, float* b, void* unused) throw();
     char pad[0xb8 - 8];
     TESObjectCELL* pParentCell;              // 0xb8
     char padc0[8];
@@ -13467,7 +13467,7 @@ void Workshop_ForceCloseWorkshop() throw()
     workshopContext.fZAngle = actor->data_Angle_z;
     workshopContext.pParentCell = actor->pParentCell;
     workshopContext.pWorldSpace = TESObjectREFR_GetWorldSpace(actor);
-    actor->Apply(&workshopContext, workshopContext.LookDir, 0);
+    actor->GetEyeVector(&workshopContext, workshopContext.LookDir, 0);
 }
 }   // namespace ns_Workshop_ForceCloseWorkshop
 

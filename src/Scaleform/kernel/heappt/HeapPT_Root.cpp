@@ -472,17 +472,17 @@ public:
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    SysAllocPaged* pSrcAlloc;      // 148
+    SysAllocPaged* pSysAlloc;      // 148
     uint64_t unk150;
     uint64_t unk158;
-    size_t SysDirectFootprint;     // 160
+    size_t UsedSpace;     // 160
 };
 }}
 
 // src: PC_PDB_2019 0x1422f4200
 bool Scaleform::HeapPT::SysAllocWrapper::FreeSysDirect(void* ptr, size_t size, size_t alignment) {
-    SysDirectFootprint -= size;
-    return pSrcAlloc->FreeSysDirect(ptr, size, alignment);
+    UsedSpace -= size;
+    return pSysAlloc->FreeSysDirect(ptr, size, alignment);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root_2
 
@@ -817,6 +817,18 @@ unsigned __int64 Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator*
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 
 // @f4 0x1422f43e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:380
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct HeapRoot
+{
+    char pad0[0x8B0];
+    int64_t pArenas; // +0x8B0
+};
+}
+}
+
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
@@ -827,7 +839,7 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
     w_lpCriticalSection.v = self + 0x888;
     EnterCriticalSection(w_lpCriticalSection.v);
     if (arena != 0) {
-        self = *(uint8_t **)(*(int64_t *)(self + 0x8b0) - 8 + arena * 8);
+        self = *(uint8_t **)(reinterpret_cast<Scaleform::HeapPT::HeapRoot*>(self)->pArenas - 8 + arena * 8);
     }
     LeaveCriticalSection(w_lpCriticalSection.v);
     return self;

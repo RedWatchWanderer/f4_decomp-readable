@@ -960,23 +960,24 @@ extern void hkbReferencePoseGenerator_ctor(void);
 
 uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *self)
 {
+  fields::hkbCustomTestGeneratorSimpleTypes* pThis = reinterpret_cast<fields::hkbCustomTestGeneratorSimpleTypes*>(self);
   hkbReferencePoseGenerator_ctor();
-  self[0x13] = 0;
-  self[0x14] = 0;
+  pThis->m_simpleTypeHkInt64 = 0;
+  pThis->m_simpleTypeHkUint64 = 0;
   *(uint16_t *)((int64_t)self + 0xa9) = 0;
-  self[0x16] = 0;
+  reinterpret_cast<uint64_t&>(pThis->m_simpleTypeCString) = 0;
   *self = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorSimpleTypes_vftable);
   hkStringPtr_ctor((uint64_t)(self + 0x17));
-  *(uint8_t *)(self + 0x18) = 0;
+  pThis->m_simpleTypeHkInt8 = 0;
   *(uint16_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt16 = 0;
   *(uint32_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt32 = 0;
-  *(uint8_t *)(self + 0x19) = 0;
+  pThis->m_simpleTypeHkUint8 = 0;
   ((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkUint16 = 0;
   *(uint64_t *)((int64_t)self + 0xcc) = 0;
-  *(uint8_t *)(self + 0x1d) = 0;
+  pThis->m_simpleTypeHkInt8Clamp = 0;
   *(uint16_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt16Clamp = 0;
   *(uint32_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt32Clamp = 0;
-  *(uint8_t *)(self + 0x1e) = 0;
+  pThis->m_simpleTypeHkUint8Clamp = 0;
   ((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkUint16Clamp = 0;
   *(uint64_t *)((int64_t)self + 0xf4) = 0;
   return self;

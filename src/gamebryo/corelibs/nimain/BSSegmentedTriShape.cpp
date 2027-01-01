@@ -85,11 +85,11 @@ extern "C" void BSSegmentedTriShape_SaveBinary(Cls* self, void* arg)
 }
 
 // @f4 0x141bc5160  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:93
-void NiTriShape_IsEqual();
+bool NiTriShape_IsEqual();
 
-void BSSegmentedTriShape_IsEqual(void)
+bool BSSegmentedTriShape_IsEqual(void)
 {
-    NiTriShape_IsEqual();
+    return NiTriShape_IsEqual();
 }
 
 // @f4 0x141bc5170  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:68

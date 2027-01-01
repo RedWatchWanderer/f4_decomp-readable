@@ -30,30 +30,31 @@ extern char StreamingInstallMenu_vftable_BSInputEventUser[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void StreamingInstallMenu_dtor(char* self)
 {
+    StreamingInstallMenu* pThis = reinterpret_cast<StreamingInstallMenu*>(self);
     *reinterpret_cast<char**>(((self + 0x128) - 0x128)) = StreamingInstallMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x128) - 0x118)) = StreamingInstallMenu_vftable_BSInputEventUser;
     BSTArray_dtor_CreationClubMenu((self + 0x128));
-    char* value2 = *reinterpret_cast<char**>((self + 0x110));
+    char* value2 = reinterpret_cast<char*&>(pThis->pBackgroundScreen);
     if (value2 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value2);
     }
-    char* value6 = *reinterpret_cast<char**>((self + 0x108));
+    char* value6 = reinterpret_cast<char*&>(pThis->pLoadingIcon);
     if (value6 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value6);
     }
-    char* value10 = *reinterpret_cast<char**>((self + 0x100));
+    char* value10 = reinterpret_cast<char*&>(pThis->pFilterHolder);
     if (value10 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value10);
     }
-    char* value14 = *reinterpret_cast<char**>((self + 0xF8));
+    char* value14 = reinterpret_cast<char*&>(pThis->pProgressPercentCharTextbox);
     if (value14 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value14);
     }
-    char* value18 = *reinterpret_cast<char**>((self + 0xF0));
+    char* value18 = reinterpret_cast<char*&>(pThis->pProgressNumberTextbox);
     if (value18 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value18);
     }
-    char* value22 = *reinterpret_cast<char**>((self + 0xE8));
+    char* value22 = reinterpret_cast<char*&>(pThis->pProgressTextTextbox);
     if (value22 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value22);
     }

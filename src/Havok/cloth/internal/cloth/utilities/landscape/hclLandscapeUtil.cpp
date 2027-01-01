@@ -1353,6 +1353,7 @@ void hkLocalBuffer_unsigned_short::hkLocalBuffer_unsigned_short_dtor()
 // @f4 0x141fbd6c0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:223
 void IteratorAB_next(__int64 self)
 {
+    IteratorAB* pThis = reinterpret_cast<IteratorAB*>(self);
     unsigned int v1004;
     __int64 v1003;
 
@@ -1368,11 +1369,11 @@ void IteratorAB_next(__int64 self)
     __int64 pb;
     unsigned int v1020;
     unsigned int t2;
-    *(__int64*)((char*)(self) + 16) += (__int64)16;
-    v1003 = *(__int64*)((char*)(self) + 8);
-    v1004 = (unsigned int)(*(int*)((char*)(self)));
+    reinterpret_cast<__int64&>(pThis->m_potentialPtr) += (__int64)16;
+    v1003 = reinterpret_cast<__int64&>(pThis->m_currentPtr);
+    v1004 = (unsigned int)(pThis->m_aIsBigger);
     __int64 v1005;
-    v1005 = *(__int64*)((char*)(self) + 16);
+    v1005 = reinterpret_cast<__int64&>(pThis->m_potentialPtr);
     do {
         v1007 = (unsigned int)(*(unsigned short*)((char*)(v1003) + 8));
         v1008 = (unsigned int)(*(unsigned short*)((char*)(v1005)));

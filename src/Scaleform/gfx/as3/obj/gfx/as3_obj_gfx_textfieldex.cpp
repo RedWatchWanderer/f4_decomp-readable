@@ -6990,16 +6990,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_vftable[];
 
-struct CombatInventoryItem {
+struct DisplayObjectEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    DisplayObjectEx* Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(DisplayObjectEx* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+DisplayObjectEx* DisplayObjectEx::Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_vftable;
@@ -7146,16 +7146,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_vftable[];
 
-struct CombatInventoryItem {
+struct FocusManager {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    FocusManager* Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(FocusManager* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+FocusManager* FocusManager::Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_vftable;
@@ -7590,16 +7590,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_vftable[];
 
-struct CombatInventoryItem {
+struct IMEEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    IMEEx* Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(IMEEx* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+IMEEx* IMEEx::Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_vftable;
@@ -7634,16 +7634,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_vftable[];
 
-struct CombatInventoryItem {
+struct InteractiveObjectEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    InteractiveObjectEx* Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(InteractiveObjectEx* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+InteractiveObjectEx* InteractiveObjectEx::Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_vftable;
@@ -7933,8 +7933,8 @@ struct SystemEx
 	char pad08[0x48];
 	unsigned long REPORT_SHORT_FILENAMES;
 	unsigned long REPORT_NO_CIRCULAR_REFERENCES;
-	unsigned int u58;
-	unsigned int u5c;
+	unsigned int REPORT_SUPPRESS_OVERALL_STATS;
+	unsigned int REPORT_ONLY_ANON_OBJ_ADDRESSES;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_vftable[];
 void Scaleform_GFx_AS3_Class_ctor(SystemEx* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
@@ -7945,8 +7945,8 @@ SystemEx* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor(SystemEx* apThis, Scale
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_vftable;
 	apThis->REPORT_SHORT_FILENAMES = 1;
 	apThis->REPORT_NO_CIRCULAR_REFERENCES = 2;
-	apThis->u58 = 4;
-	apThis->u5c = 8;
+	apThis->REPORT_SUPPRESS_OVERALL_STATS = 4;
+	apThis->REPORT_ONLY_ANON_OBJ_ADDRESSES = 8;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor
@@ -9473,15 +9473,35 @@ void Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_dtor(FocusEventEx* owner)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_dtor
 
 // @f4 0x142410950
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_gfx
+{
+struct FocusEventEx
+{
+    char pad0[0x68];
+    uint64_t RelatedObj; // +0x68
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_dtor(uint64_t self)
 {
-    const uint64_t oldRelatedObj = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t oldRelatedObj =reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx*>(self)->RelatedObj;
     if (oldRelatedObj != 0) {
-        if ((static_cast<uint8_t>(oldRelatedObj) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x68) = oldRelatedObj - 0x1;
+        if ((static_cast<uint8_t>(oldRelatedObj) & 1) != 0) {reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx*>(self)->RelatedObj = oldRelatedObj - 0x1;
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
         const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldRelatedObj + 0x20);

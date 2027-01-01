@@ -1428,7 +1428,7 @@ class hkbContext
 {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 namespace BGSAnimationSystemUtils
@@ -1439,7 +1439,7 @@ void TransformCharacterWorldSpacePoseToWorldSpace(const hkbContext& arContext, h
     if (!arContext.m_character) {
         return;
     }
-    const hkbBehaviorGraph* behavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph;
+    const hkbBehaviorGraph* behavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
     if (!behavior) {
         return;
     }

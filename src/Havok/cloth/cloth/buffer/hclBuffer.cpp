@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "types/hclTriangleBuffer.h"
 
 // @f4 0x141e18a80  Havok/cloth/cloth/buffer/hclBuffer.cpp:13
 // hclBuffer::hclBuffer (src: RTTI vtable name stored). Clears the element descriptors and
@@ -99,8 +100,8 @@ void hclBuffer_dtor(void* self)
 // @f4 0x141e18b60  Havok/cloth/cloth/buffer/hclTriangleBuffer.inl:11
 // src: PDB 1.10.155 name hclTriangleBuffer::hclTriangleBuffer; description (ours): initializes the selected object fields to their observed default values.
 uint8_t* hclTriangleBuffer_ctor(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<hclTriangleBuffer*>(fields)->m_bufferStart) = 0;
+    reinterpret_cast<hclTriangleBuffer*>(fields)->m_numElements = 0;
     *reinterpret_cast<uint16_t*>(fields + 12) = 0;
     return fields;
 }

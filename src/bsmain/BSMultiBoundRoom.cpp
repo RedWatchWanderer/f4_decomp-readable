@@ -60,11 +60,11 @@ void BSMultiBoundRoom_SaveBinary(BSMultiBoundRoom*)
 }
 
 // @f4 0x141caaa70  bsmain/BSMultiBoundRoom.cpp:349
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSMultiBoundRoom_IsEqual(void)
+bool BSMultiBoundRoom_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141caaa80  bsmain/BSMultiBoundRoom.cpp:34

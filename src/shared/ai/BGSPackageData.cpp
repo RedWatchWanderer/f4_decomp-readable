@@ -1222,6 +1222,12 @@ BGSPackageDataLocationWrapper* BGSPackageDataLocationWrapper_ctor(BGSPackageData
 
 // @f4 0x1406a9fb0  shared/ai/BGSPackageData.cpp:363
 namespace ns_BGSPackageDataLocationWrapper_dtor {
+struct BGSPackageDataLocationWrapper
+{
+    char pad0[0x10];
+    uint64_t pLocation; // +0x10
+};
+
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IPackageData_vftable[];
 extern uint8_t IAIWorldLocationHandle_vftable[];
@@ -1237,7 +1243,7 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
   uint64_t iAIWorldLocation;
   int64_t *iAIWorldLocation2;
 
-  int64_t *oldLocation = (int64_t *)self[2];
+  int64_t *oldLocation = (int64_t *)reinterpret_cast<BGSPackageDataLocationWrapper*>(self)->pLocation;
   *self = (uint64_t)BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_IPackageData;
   if (oldLocation != nullptr) {

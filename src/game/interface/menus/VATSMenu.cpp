@@ -99,6 +99,7 @@
 #include "layout/hknpBodyManager.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "types/VATSMenu.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -237,7 +238,7 @@ void VATSMenu_dtor(char* self)
     if (value5 != 0) {
         BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (self + 0xE0));
     }
-    char* value8 = *reinterpret_cast<char**>((self + 0xE8));
+    char* value8 = reinterpret_cast<char*&>(reinterpret_cast<VATSMenu*>(self)->pVatsMenuObj);
     if (value8 != 0) {
         delete reinterpret_cast<BSGFxDisplayObject*>(value8);
     }

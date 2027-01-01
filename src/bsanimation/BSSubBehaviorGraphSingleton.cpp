@@ -1049,20 +1049,20 @@ public:
     char data[0xF00];
 };
 
-class IGCQueue
+class IDDQueueCollection
 {
 public:
     virtual bool IsEnabled();
 };
 
-class CleanupQueue : public IGCQueue
+class CleanupQueue : public IDDQueueCollection
 {
 public:
     char pad08[0x80 - 8];
     QueueWithOverflow<NiPointer<BSSubBehaviorGraphSingletonData>, 64> ItemQueue;   // 0x80
 };
 
-void IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData(IGCQueue* collection, const NiPointer<BSSubBehaviorGraphSingletonData>& aObject, CleanupQueue& aQueue)
+void IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData(IDDQueueCollection* collection, const NiPointer<BSSubBehaviorGraphSingletonData>& aObject, CleanupQueue& aQueue)
 {
     if (collection->IsEnabled())
     {
@@ -2356,7 +2356,7 @@ struct HashMap
     uint32_t unk00;
     uint32_t count;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiLastFree;
     uint32_t unk10;
     uint32_t unk14;
     void* allocator;
@@ -2387,11 +2387,11 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     } else {
         map->count = 0;
         map->unk08 = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_SubgraphHandle

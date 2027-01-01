@@ -64,6 +64,7 @@
 #include "layout/BSTSmartPointer_BSPathingRequest.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/MovementTweenerAgentOutputData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -535,6 +536,12 @@ ConstructedObject* CheckStoppedMovingFunctor_ctor(ConstructedObject* object)
 
 // @f4 0x142504080  bspathfinding/MovementAgentPathFollowerStandard.cpp:3392
 namespace ns_CheckStoppedMovingFunctor_IsEndReached {
+struct PathFollowerStateUpdateData
+{
+    char pad0[0x30];
+    IMovementState* rMovementState; // +0x30
+};
+
 struct CheckStoppedMovingFunctor;
 
 
@@ -551,7 +558,7 @@ struct IMovementState {
 // the context's mover (+0x30) reports is below the threshold real_40a00000.
 bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* object, char* arUpdateData)
 {
-    return !((*reinterpret_cast<IMovementState**>(arUpdateData + 0x30))->DoGetMovementSpeed() >= 5.0f);
+    return !((reinterpret_cast<PathFollowerStateUpdateData*>(arUpdateData)->rMovementState)->DoGetMovementSpeed() >= 5.0f);
 }
 }   // namespace ns_CheckStoppedMovingFunctor_IsEndReached
 
@@ -1516,13 +1523,14 @@ class MovementAgentPathFollowerStandard;
 // 32-bit values at +0x108 (two points) into the output.
 void MovementAgentPathFollowerStandard_Update(MovementAgentPathFollowerStandard* object, void* unused, uint32_t* arRetData)
 {
+    MovementTweenerAgentOutputData* pMovementTweenerAgentOutputData = reinterpret_cast<MovementTweenerAgentOutputData*>(arRetData);
     const uint32_t* values = reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(object) + 0x108);
-    arRetData[0] = values[0];
-    arRetData[1] = values[1];
-    arRetData[2] = values[2];
-    arRetData[3] = values[3];
-    arRetData[4] = values[4];
-    arRetData[5] = values[5];
+    reinterpret_cast<uint32_t&>(pMovementTweenerAgentOutputData->DeltaVector.x) = values[0];
+    reinterpret_cast<uint32_t&>(pMovementTweenerAgentOutputData->DeltaVector.y) = values[1];
+    reinterpret_cast<uint32_t&>(pMovementTweenerAgentOutputData->DeltaVector.z) = values[2];
+    reinterpret_cast<uint32_t&>(pMovementTweenerAgentOutputData->DeltaRotation.x) = values[3];
+    reinterpret_cast<uint32_t&>(pMovementTweenerAgentOutputData->DeltaRotation.y) = values[4];
+    reinterpret_cast<uint32_t&>(pMovementTweenerAgentOutputData->DeltaRotation.z) = values[5];
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_Update
 
@@ -2311,7 +2319,7 @@ public:
     uint64_t spActionAtNode_pPtr[47];
     PATH_FOLLOWER_STATE eState;
     uint32_t unk1AC;
-    void* spRequest;
+    void* Lock;
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;
     uint64_t unk1C0[5];
     uint32_t unk1E8;

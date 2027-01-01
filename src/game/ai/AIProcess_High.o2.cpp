@@ -7126,7 +7126,7 @@ namespace ns_RequestLoadSubgraphChange {
 
 enum IO_TASK_PRIORITY
 {
-    IO_TASK_PRIORITY_INVALID = 0
+    IO_TASK_PRIORITY_CRITICAL
 };
 
 // The storage of a small array: the elements live in the inline buffer until they outgrow it.
@@ -7209,7 +7209,7 @@ bool RequestLoadSubgraphChange(Actor const& arActor,
 
         IO_TASK_PRIORITY epriority;
         if ((void*)&arActor == TESObjectREFR_pPlayerRefr)
-            epriority = IO_TASK_PRIORITY_INVALID;
+            epriority = IO_TASK_PRIORITY_CRITICAL;
         else
             epriority = tes->GetCellPriority(arActor.pParentCell, 0);
 
@@ -9487,22 +9487,22 @@ void BSTArray_Clear_AnimationStateAdjustment(BSTArray_AnimationSpeedInformationT
 
 // @f4 0x140e6bff0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AttractData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_AttractData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_AttractData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_AttractData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

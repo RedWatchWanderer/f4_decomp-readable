@@ -1814,22 +1814,22 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_IMovementAvoidanceMa
 
 // @f4 0x140f27010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

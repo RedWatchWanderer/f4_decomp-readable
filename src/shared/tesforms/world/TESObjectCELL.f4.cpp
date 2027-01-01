@@ -7438,7 +7438,7 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 class NiAVObject {
 public:
     virtual void VSlot000(); virtual void VSlot001(); virtual void VSlot002(); virtual void VSlot003();
-    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* GetShape();
+    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* IsMultiBoundNode();
 };
 
 class TESObjectREFRFormPart {
@@ -7995,7 +7995,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
                     CollisionLambda kLambda = { &pcol };
                     BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(spref->Get3D(), kLambda);
                     NiNode* pRoot = spref->Get3D()->AsNode();
-                    BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->GetShape();
+                    BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->IsMultiBoundNode();
                     if (pcol && bhkNPCollisionObject_GetBody(pcol)) {
                         hknpAnyHitCollector collector;
                         __m128 targetPointHK;

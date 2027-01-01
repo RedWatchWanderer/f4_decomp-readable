@@ -19712,7 +19712,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_64299df6(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -19850,7 +19850,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {

@@ -2191,13 +2191,13 @@ namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceGroup_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class DebrisInstanceGroup
 {
 public:
     const void* NVFlex_DebrisInstanceGroup_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceGroup_GetRTTI() const
+const void* DebrisInstanceGroup::NVFlex_DebrisInstanceGroup_GetRTTI() const
 {
     return &NVFlex_DebrisInstanceGroup_ms_RTTI;
 }

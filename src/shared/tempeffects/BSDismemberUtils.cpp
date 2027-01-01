@@ -4381,16 +4381,16 @@ extern "C" {
 struct ConnectedTRI {
     uint64_t field_00;
     uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
+    uint64_t EdgeIndex_pBuffer;
+    uint32_t EdgeIndex_iSize;
 };
 
 void BSDismember_ConnectedTRI_dtor(ConnectedTRI* self) {
     ConnectedTRI* sub_obj = reinterpret_cast<ConnectedTRI*>(reinterpret_cast<uint8_t*>(self) + 8);
 
-    if (self->field_10 != 0) {
+    if (self->EdgeIndex_pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
+        sub_obj->EdgeIndex_iSize = 0;
     }
 
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
@@ -5628,7 +5628,7 @@ template bool BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32
 
 // @f4 0x1402a1920  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSSubIndexTriShape {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSSubIndexTriShape();
 
@@ -5637,7 +5637,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSSubIndexTriShape()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSSubIndexTriShape()
 {
     return Size == 0;
 }
@@ -5645,7 +5645,7 @@ bool NiAVObject::BSTObjectArena_QEmpty_BSSubIndexTriShape()
 
 // @f4 0x1402a1930  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSDismember {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSDismember();
 
@@ -5654,7 +5654,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSDismember()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSDismember()
 {
     return Size == 0;
 }

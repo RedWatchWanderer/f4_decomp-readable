@@ -81,6 +81,15 @@ TeleportEventHandler::TeleportEventHandler() {
 
 // @f4 0x14146c0a0  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:39
 namespace ns_GameScript_TeleportEventHandler_dtor {
+namespace GameScript
+{
+struct TeleportEventHandler
+{
+    char pad0[0x10];
+    uint64_t spVM; // +0x10
+};
+}
+
 uint64_t BSTArray_Clear_BSScript_Object(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -99,7 +108,7 @@ uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
     BSTArray_Clear_BSScript_Object((self + 0x20), 1);
     BSTArrayBase_dtor(self + 0x30);
     const uint64_t callResult3 = BSTArrayHeapAllocator_dtor(self + 0x20);
-    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t vm =reinterpret_cast<GameScript::TeleportEventHandler*>(self)->spVM;
     if (vm == 0) {
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;

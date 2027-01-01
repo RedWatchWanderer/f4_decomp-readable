@@ -780,7 +780,7 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* OwnedController_GetAttachRoot(char* self)
 {
-    char* attachRootOverride = *reinterpret_cast<char**>((self + 0x18));
+    char* attachRootOverride =reinterpret_cast<char*&>(reinterpret_cast<OwnedController*>(self)->spAttachRootOverride);
     if (attachRootOverride == 0) {
         char* targetReference = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
         if (targetReference != 0) {
@@ -1006,12 +1006,12 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0x28), 1, 1);
     OwnedController_LoadGame(self, apLoadGameBuffer);
     char* weatherRoot = Main_spWeatherRoot;
-    char* oldAttachRootOverride = *reinterpret_cast<char**>((self + 0x18));
+    char* oldAttachRootOverride =reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride);
     if (oldAttachRootOverride != weatherRoot) {
         if (weatherRoot != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((weatherRoot + 0x8)));
         }
-        *reinterpret_cast<char**>((self + 0x18)) = weatherRoot;
+reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride) = weatherRoot;
         if (oldAttachRootOverride != 0) {
             reinterpret_cast<NiRefObject*>(oldAttachRootOverride)->DecRefCount();
         }
@@ -2410,11 +2410,11 @@ void* SkyEffectController_GetTargetReference()
 }   // namespace ns_SkyEffectController_GetTargetReference
 
 // @f4 0x140c7e250  game/magic/ReferenceEffectControllers.cpp:832
-void Sky_GetCurrentEffectArt();
+BGSArtObject* Sky_GetCurrentEffectArt();
 
-void SkyEffectController_GetHitEffectArt(void)
+BGSArtObject* SkyEffectController_GetHitEffectArt(void)
 {
-    Sky_GetCurrentEffectArt();
+    return Sky_GetCurrentEffectArt();
 }
 
 // @f4 0x140c7e260  game/magic/ReferenceEffectControllers.cpp:855

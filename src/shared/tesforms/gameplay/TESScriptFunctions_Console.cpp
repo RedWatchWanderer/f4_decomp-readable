@@ -8056,7 +8056,7 @@ struct BSShader {
     virtual void RestoreGeometry();
     virtual void GetTechniqueName();
     virtual void RecreateRendererData();
-    virtual void Reload(bool reportErrors);
+    virtual void ReloadShaders(bool reportErrors);
     char shaderState[0x110];
 };
 struct ImageEffect { const void* dispatch; };
@@ -8119,7 +8119,7 @@ bool Script_ReloadShaders(const SCRIPT_PARAMETER* apParameters, const uint8_t* a
             pshader = BSShaderManager_GetShader(7);
         }
         else if (_strnicmp("lmap", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[152])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[152])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("imagespace", cshaderNameA, 4) == 0) {
@@ -8127,52 +8127,52 @@ bool Script_ReloadShaders(const SCRIPT_PARAMETER* apParameters, const uint8_t* a
             return true;
         }
         else if (_strnicmp("sao", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[176])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[177])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[178])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[179])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[180])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[176])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[177])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[178])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[179])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[180])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("saocs", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[182])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[183])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[186])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[187])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[188])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[182])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[183])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[186])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[187])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[188])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("mb", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[189])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[189])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("taa", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[190])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[191])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[192])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[190])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[191])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[192])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("ssr", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[195])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[196])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[185])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[197])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[198])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[195])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[196])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[185])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[197])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[198])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("udr", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[204])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[204])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("hdr", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[99])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[100])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[102])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[106])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[105])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[104])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[99])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[100])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[102])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[106])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[105])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[104])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("dfp", cshaderNameA, 3) == 0) {
@@ -8219,7 +8219,7 @@ bool Script_ReloadShaders(const SCRIPT_PARAMETER* apParameters, const uint8_t* a
         if (pshader) {
             ErrorReporter previous = BSShaderManager_pShaderErrorCallback;
             BSShaderManager_pShaderErrorCallback = ConsoleShaderError;
-            pshader->Reload(true);
+            pshader->ReloadShaders(true);
             BSShaderManager_pShaderErrorCallback = previous;
         }
     } else {

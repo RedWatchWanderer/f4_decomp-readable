@@ -83,9 +83,9 @@ void CombatProjectileAimController::CalculateFireLocation(
         (((*(const uint32_t*)((const uint8_t*)apActor + 0x134) >> 14) & 0xfU) - 5U) <= 3U)
     {
         NiPoint3 offsetVector;
-        offsetVector.x = ((NiAVObject*)fireNode)->m_kWorld_m_Translate_x - *(const float*)((const uint8_t*)apActor + 0xd0);
-        offsetVector.y = *(float*)((uint8_t*)fireNode + 0xa4) - *(const float*)((const uint8_t*)apActor + 0xd4);
-        offsetVector.z = *(float*)((uint8_t*)fireNode + 0xa8) - *(const float*)((const uint8_t*)apActor + 0xd8);
+        offsetVector.x = ((NiAVObject*)fireNode)->m_kWorld_m_Translate_x - apActor->data.Location.x;
+        offsetVector.y = *(float*)((uint8_t*)fireNode + 0xa4) - apActor->data.Location.y;
+        offsetVector.z = *(float*)((uint8_t*)fireNode + 0xa8) - apActor->data.Location.z;
 
         float fcurrentHeading = Actor_GetAimHeading(apActor);
         NiPoint3 headingVector;

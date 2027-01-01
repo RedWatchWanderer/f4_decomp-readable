@@ -268,7 +268,8 @@ void TES_AddToExteriorBuffer(void* owner, void* entry);
 // src: reasoned name
 bool TrySetEntryStateFour(void* owner, uint8_t* apInterior)
 {
-    if (!apInterior || (static_cast<uint8_t>(apInterior[0x44] - 4) & 0xFB) == 0 ||
+    TESObjectCELL* pTESObjectCELL = reinterpret_cast<TESObjectCELL*>(apInterior);
+    if (!apInterior || (static_cast<uint8_t>(pTESObjectCELL->cCellState - 4) & 0xFB) == 0 ||
         !TESObjectCELL_LoadAllTempData(apInterior))
     {
         return false;
@@ -278,12 +279,12 @@ bool TrySetEntryStateFour(void* owner, uint8_t* apInterior)
     if (apInterior[0x40] & 1)
     {
         TES_AddToInteriorBuffer(owner, apInterior);
-        apInterior[0x44] = 4;
+        pTESObjectCELL->cCellState = 4;
         return true;
     }
 
     TES_AddToExteriorBuffer(owner, apInterior);
-    apInterior[0x44] = 4;
+    pTESObjectCELL->cCellState = 4;
     return true;
 }
 }   // namespace ns_TES_LoadAndBufferInterior
@@ -2489,10 +2490,11 @@ extern void GridCellArray_ShowLandBorders(void* object);
 void SetNodeStateAndNotify(TES* node, uint8_t abShow)
 {
     uint8_t* fields = reinterpret_cast<uint8_t*>(node);
-    if (fields[0xc1] != abShow) {
-        fields[0xc1] = abShow;
-        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !*reinterpret_cast<void**>(fields + 0x58))
-            GridCellArray_ShowLandBorders(*reinterpret_cast<void**>(fields + 0x18));
+    fields::TES* pTES = reinterpret_cast<fields::TES*>(fields);
+    if (reinterpret_cast<uint8_t&>(pTES->bShowLANDborders) != abShow) {
+        reinterpret_cast<uint8_t&>(pTES->bShowLANDborders) = abShow;
+        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !reinterpret_cast<void*&>(pTES->pInteriorCell))
+            GridCellArray_ShowLandBorders(reinterpret_cast<void*&>(pTES->pGridCellA));
     }
 }
 }   // namespace ns_TES_ShowLandBorders
@@ -4335,6 +4337,12 @@ void TES::UpdateFadeNodesForAttachedCells() {
 
 // @f4 0x1400fd350  shared/fileio/TES.cpp:8608
 namespace ns_TES_UnloadAddonNodes {
+struct TES
+{
+    char pad0[0xF8];
+    uint64_t spPreloadedAddonNodes; // +0xF8
+};
+
 class IOTask {
 public:
 
@@ -4343,11 +4351,11 @@ public:
 
 void TES_UnloadAddonNodes(uint64_t self)
 {
-    const uint64_t oldPreloadedAddonNodes = *reinterpret_cast<const uint64_t*>(self + 0xf8);
+    const uint64_t oldPreloadedAddonNodes =reinterpret_cast<TES*>(self)->spPreloadedAddonNodes;
     if (oldPreloadedAddonNodes == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0xf8) = 0;
+reinterpret_cast<TES*>(self)->spPreloadedAddonNodes = 0;
     const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(oldPreloadedAddonNodes + 0x30)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return;
@@ -4400,6 +4408,12 @@ void TES_UnloadDefaultModels(uint64_t self)
 
 // @f4 0x1400fd940  shared/fileio/TES.cpp:8634
 namespace ns_TES_UnPreloadForms {
+struct TES
+{
+    char pad0[0x108];
+    uint64_t spPreloadedForms; // +0x108
+};
+
 class IOTask {
 public:
 
@@ -4408,11 +4422,11 @@ public:
 
 void TES_UnPreloadForms(uint64_t self)
 {
-    const uint64_t oldPreloadedForms = *reinterpret_cast<const uint64_t*>(self + 0x108);
+    const uint64_t oldPreloadedForms =reinterpret_cast<TES*>(self)->spPreloadedForms;
     if (oldPreloadedForms == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x108) = 0;
+reinterpret_cast<TES*>(self)->spPreloadedForms = 0;
     const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(oldPreloadedForms + 0x30)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return;
@@ -7626,6 +7640,12 @@ void TES_HideUnneededLandPasses(__int64 self)
 
 // @f4 0x140100cc0  shared/fileio/TES.cpp:9713
 namespace ns_TES_SetHideLandBlendPassForGridCell {
+struct TES
+{
+    char pad0[0x18];
+    void* pGridCellA; // +0x18
+};
+
 extern "C" {
 void** GridCellArray_Get(void* owner, void* context, void* argument);
 void* TESObjectCELL_GetLand(void* object);
@@ -7636,7 +7656,7 @@ void BSShaderProperty_SetFlag(void* object, int flag, bool value);
 // src: reasoned name
 void UpdateFlagAcrossFourEntries(unsigned char* self, void* aiGridX, void* aiGridY, uint8_t abFlag)
 {
-    void** pgcell = GridCellArray_Get(*reinterpret_cast<void**>(self + 0x18), aiGridX, aiGridY);
+    void** pgcell = GridCellArray_Get(reinterpret_cast<TES*>(self)->pGridCellA, aiGridX, aiGridY);
     if (pgcell && *pgcell) {
         for (int i = 0; i < 4; ++i) {
             unsigned char* pgeom = TESObjectLAND_GetGeometry_uint(TESObjectCELL_GetLand(*pgcell), i);

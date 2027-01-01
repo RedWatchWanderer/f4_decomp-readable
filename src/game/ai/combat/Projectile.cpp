@@ -3178,18 +3178,18 @@ public:
 
 extern uint64_t BSShaderManager_St;
 
-void Projectile_DetachLight(uint64_t self)
+void Projectile_DetachLight(Projectile* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->spLight);
     if (value1 == 0) {
         return;
     }
     ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->spLight);
     if (value4 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x198) = 0;
+    reinterpret_cast<uint64_t&>(self->spLight) = 0;
     const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
@@ -3959,11 +3959,11 @@ void Projectile_CleanUpPointersOnDisable(Projectile* self)
 
 // @f4 0x140fd0840  game/ai/combat/Projectile.cpp:667
 namespace ns_Projectile_GetMagicCaster {
-void Projectile_DetermineMagicCaster();
+MagicCaster* Projectile_DetermineMagicCaster();
 
-void Projectile_GetMagicCaster(void)
+MagicCaster* Projectile_GetMagicCaster(void)
 {
-    Projectile_DetermineMagicCaster();
+    return Projectile_DetermineMagicCaster();
 }
 }   // namespace ns_Projectile_GetMagicCaster
 
@@ -4133,9 +4133,10 @@ bool Projectile::Projectile_ShouldBeRemoved()
 // @f4 0x140fd0d10  game/ai/combat/Projectile.cpp:4898
 // src: PDB 1.10.155 name Projectile::GetLinearVelocity; description (ours): copies the observed fields in order.
 void Projectile_GetLinearVelocity(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[99];
-    dest[1] = src[100];
-    dest[2] = src[101];
+    NiPoint3* arVelocity = reinterpret_cast<NiPoint3*>(dest);
+    reinterpret_cast<uint32_t&>(arVelocity->x) = src[99];
+    reinterpret_cast<uint32_t&>(arVelocity->y) = src[100];
+    reinterpret_cast<uint32_t&>(arVelocity->z) = src[101];
 }
 
 // @f4 0x140fd0d40  game/ai/combat/Projectile.cpp:4902
@@ -4190,7 +4191,7 @@ class NiNode;
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {
-    LIMB_NONE = 0
+    LIMB_NONE = -1
 };
 }
 
@@ -7095,7 +7096,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -7538,7 +7539,7 @@ void hknpCastShapeFuncs_castShapeConvex_Projectile(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;

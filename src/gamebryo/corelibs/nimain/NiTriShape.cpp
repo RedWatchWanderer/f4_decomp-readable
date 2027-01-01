@@ -108,11 +108,11 @@ void NiTriShape_SaveBinary(void)
 }
 
 // @f4 0x141bc9dc0  gamebryo/corelibs/nimain/NiTriShape.cpp:161
-void NiTriBasedGeom_IsEqual();
+bool NiTriBasedGeom_IsEqual();
 
-void NiTriShape_IsEqual(void)
+bool NiTriShape_IsEqual(void)
 {
-    NiTriBasedGeom_IsEqual();
+    return NiTriBasedGeom_IsEqual();
 }
 
 // @f4 0x141bc9dd0  gamebryo/corelibs/nimain/NiTriShape.cpp:138
@@ -367,19 +367,19 @@ void NiTriShape_CopyTo(void)
 
 // @f4 0x141bca4a0  gamebryo/corelibs/nimain/NiTriShape.cpp:104
 namespace ns_NiTriShape_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiTriShape.  src: RTTI
 extern const void* const NiTriShape_vftable[];
 
-struct CombatInventoryItem {
+struct NiTriShape {
     const void* const* vftable;
 
-    CombatInventoryItem* NiTriShape_ctor();
+    NiTriShape* NiTriShape_ctor();
 };
 // Base class constructor.
-void NiTriBasedGeom_ctor(CombatInventoryItem* item);
+void NiTriBasedGeom_ctor(NiTriShape* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor()
+// src: RTTI - NiTriShape constructor.
+NiTriShape* NiTriShape::NiTriShape_ctor()
 {
     NiTriBasedGeom_ctor(this);
     vftable = NiTriShape_vftable;

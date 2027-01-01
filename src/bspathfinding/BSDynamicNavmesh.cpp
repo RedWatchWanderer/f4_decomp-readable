@@ -2934,22 +2934,22 @@ void BSTArray_Clear_InjectedNavmeshRecord(BSTArray_DynamicNavmesh_BuildThread_In
 
 // @f4 0x1424e4fb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_InjectNewNavmeshes {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_InjectNewNavmeshes(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_InjectNewNavmeshes(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_InjectNewNavmeshes(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -3016,22 +3016,22 @@ template void BSTArray<ns_BSTArray_Clear_PrecutActivationRecord::PrecutActivatio
 
 // @f4 0x1424e50c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ConnectExternalPortals {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_ConnectExternalPortals(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_ConnectExternalPortals(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_ConnectExternalPortals(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -3499,7 +3499,7 @@ uint32_t BSTArray_QAllocSize_BSNavmeshObstacleData(const BSTArray_NiPointer_BSNa
 
 // @f4 0x1424e5c20  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_NavMesh {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_NavMesh();
 
@@ -3508,7 +3508,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_NavMesh()
+bool BSTObjectArena::BSTObjectArena_QEmpty_NavMesh()
 {
     return Size == 0;
 }

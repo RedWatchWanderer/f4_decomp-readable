@@ -26,6 +26,7 @@
 #include "types/TESRace.h"
 #include "types/BGSAttackDataMap.h"
 #include "enums/BSContainer.h"
+#include "fields/TESNPC.h"
 
 // @f4 0x1405b4500  shared/tesforms/character/TESNPC.cpp:5991
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
@@ -85,7 +86,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
         afValue = afValue;
         v1005 = ((unsigned int)(auiSliderID));
         if (afValue != (float)0) {
-            if (*(__int64*)((char*)(self) + 760) == (__int64)0) {
+            if (reinterpret_cast<__int64&>(reinterpret_cast<fields::TESNPC*>(self)->pMorphSliderValues) == (__int64)0) {
                 if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
@@ -125,7 +126,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
             }
         } else {
-        morphSliderValues = *(__int64*)((char*)(self) + 760);
+        morphSliderValues = reinterpret_cast<__int64&>(reinterpret_cast<fields::TESNPC *>(self)->pMorphSliderValues);
         if (morphSliderValues != (__int64)0) {
             v1116 = (__int64)&auiSliderID;
             v1117 = (unsigned int)0;

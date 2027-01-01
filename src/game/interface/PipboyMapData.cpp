@@ -6733,16 +6733,16 @@ bool std_Func_impl_Do_call_lambda_203712f3(char* self, char* _V0, char* _V1)
 
 // @f4 0x140c309f0  VC/functional:516
 namespace ns_std_Func_class_Empty_uchar {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_uchar();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_uchar()
+bool std___Func_class::std_Func_class_Empty_uchar()
 {
     return _Impl == 0;
 }
@@ -6750,16 +6750,16 @@ bool NiRefObject::std_Func_class_Empty_uchar()
 
 // @f4 0x140c30a00  VC/functional:516
 namespace ns_std_Func_class_Empty_float {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_float();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_float()
+bool std___Func_class::std_Func_class_Empty_float()
 {
     return _Impl == 0;
 }
@@ -6767,16 +6767,16 @@ bool NiRefObject::std_Func_class_Empty_float()
 
 // @f4 0x140c30a10  VC/functional:516
 namespace ns_std_Func_class_Empty_bool {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_bool();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_bool()
+bool std___Func_class::std_Func_class_Empty_bool()
 {
     return _Impl == 0;
 }

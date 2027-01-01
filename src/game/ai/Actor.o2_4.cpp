@@ -71,6 +71,9 @@
 #include "NiPointer.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "BSTObjectArena.h"
+#include "MagicTarget.h"
+#include "fields/HitData.h"
+#include "types/TESPackage.h"
 
 // @f4 0x140deabc0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -6377,9 +6380,9 @@ namespace ns_Actor_SetActorGuard {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask40000000(uint32_t* fields, bool abGuard) {
     if (abGuard) {
-        fields[180] |= 0x40000000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x40000000;
     } else {
-        fields[180] &= ~0x40000000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x40000000;
     }
 }
 }   // namespace ns_Actor_SetActorGuard
@@ -6786,9 +6789,9 @@ void Script_SetCrimeVictim(uint64_t apform)
 // src: PDB 1.10.155 name Actor::SetDeadFlag; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetDeadFlag(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x800;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x800;
     } else {
-        fields[180] &= ~0x800;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x800;
     }
 }
 
@@ -6797,9 +6800,9 @@ namespace ns_Actor_SetDelayUpdateScenegraph {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask1(uint32_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[180] |= 0x1;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x1;
     } else {
-        fields[180] &= ~0x1;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x1;
     }
 }
 }   // namespace ns_Actor_SetDelayUpdateScenegraph
@@ -6847,9 +6850,9 @@ namespace ns_TESPackage_SetDialogueWait {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt20Mask20(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[8] |= 0x20;
+        reinterpret_cast<TESPackage*>(fields)->PackData.iPackFlags |= 0x20;
     } else {
-        fields[8] &= ~0x20;
+        reinterpret_cast<TESPackage*>(fields)->PackData.iPackFlags &= ~0x20;
     }
 }
 }   // namespace ns_TESPackage_SetDialogueWait
@@ -6874,9 +6877,9 @@ void CachedValues::SetDirty(unsigned int aiFlag)
 // src: PDB 1.10.155 name Actor::SetDoNotPadDuration; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetDoNotPadDuration(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x1000000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x1000000;
     } else {
-        fields[180] &= ~0x1000000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x1000000;
     }
 }
 
@@ -6884,9 +6887,9 @@ void Actor_SetDoNotPadDuration(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name Actor::SetDoNotRunSayToCallBack; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetDoNotRunSayToCallBack(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x400;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x400;
     } else {
-        fields[180] &= ~0x400;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x400;
     }
 }
 
@@ -6894,9 +6897,9 @@ void Actor_SetDoNotRunSayToCallBack(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name Actor::SetEVPBuffered; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetEVPBuffered(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x10000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x10000;
     } else {
-        fields[180] &= ~0x10000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x10000;
     }
 }
 
@@ -6968,9 +6971,9 @@ namespace ns_Actor_SetEvalSceneStopCombat {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt440Mask4000(uint32_t* fields, bool abValue) {
     if (abValue) {
-        fields[272] |= 0x4000;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x4000;
     } else {
-        fields[272] &= ~0x4000;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x4000;
     }
 }
 }   // namespace ns_Actor_SetEvalSceneStopCombat
@@ -7144,9 +7147,9 @@ extern "C" void ActorPackage_SetFOEnableWorldInteractions(ActorPackage* rcx, boo
 // src: PDB 1.10.155 name Actor::SetFadingVoice; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetFadingVoice(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[272] |= 0x80;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x80;
     } else {
-        fields[272] &= ~0x80;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x80;
     }
 }
 
@@ -7327,9 +7330,9 @@ void Crime::SetGuardResponding(bool abflag)
 // src: PDB 1.10.155 name Actor::SetHasSceneExtra; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetHasSceneExtra(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x8;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x8;
     } else {
-        fields[180] &= ~0x8;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x8;
     }
 }
 
@@ -7338,9 +7341,9 @@ namespace ns_Actor_SetHeadingFixed {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask10(uint32_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[180] |= 0x10;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x10;
     } else {
-        fields[180] &= ~0x10;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x10;
     }
 }
 }   // namespace ns_Actor_SetHeadingFixed
@@ -7401,9 +7404,10 @@ extern "C" void HitData_SetHitDirection(HitData* dest, const NiPoint3& arVal)
 // @f4 0x140df35c0  game/ai/combat/HitData.h:138
 // src: PDB 1.10.155 name HitData::SetHitLocation; description (ours): copies the observed fields in order.
 void HitData_SetHitLocation(uint32_t* dest, const uint32_t* arVal) {
-    dest[0] = arVal[0];
-    dest[1] = arVal[1];
-    dest[2] = arVal[2];
+    fields::HitData* pThis = reinterpret_cast<fields::HitData*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->ImpactData_kLocation_x) = arVal[0];
+    reinterpret_cast<uint32_t&>(pThis->ImpactData_kLocation_y) = arVal[1];
+    reinterpret_cast<uint32_t&>(pThis->ImpactData_kLocation_z) = arVal[2];
 }
 
 // @f4 0x140df35e0  bshavok/bhkCharacterController.h:328
@@ -7422,9 +7426,9 @@ namespace ns_Actor_SetInDialoguewithPlayer {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt440Mask8(uint32_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[272] |= 0x8;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x8;
     } else {
-        fields[272] &= ~0x8;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x8;
     }
 }
 }   // namespace ns_Actor_SetInDialoguewithPlayer
@@ -7433,9 +7437,9 @@ void SetDwordBitAt440Mask8(uint32_t* fields, bool abFlag) {
 // src: PDB 1.10.155 name Actor::SetInWater; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetInWater(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x40000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x40000;
     } else {
-        fields[180] &= ~0x40000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x40000;
     }
 }
 
@@ -7503,11 +7507,11 @@ void GuardActorPackageData::SetInterruptMode(bool abmode)
 // @f4 0x140df3680  game/magic/MagicTarget.h:276
 namespace ns_MagicTarget_SetInvisible {
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt10Mask2(uint8_t* fields, bool abInvisible) {
+void SetByteBitAt10Mask2(MagicTarget* fields, bool abInvisible) {
     if (abInvisible) {
-        fields[16] |= 0x2;
+        fields->ucFlags |= 0x2;
     } else {
-        fields[16] &= ~0x2;
+        fields->ucFlags &= ~0x2;
     }
 }
 }   // namespace ns_MagicTarget_SetInvisible
@@ -7516,9 +7520,9 @@ void SetByteBitAt10Mask2(uint8_t* fields, bool abInvisible) {
 // src: PDB 1.10.155 name Actor::SetIsMount; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetIsMount(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x2;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x2;
     } else {
-        fields[271] &= ~0x2;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x2;
     }
 }
 
@@ -7626,9 +7630,9 @@ void bhkCharacterControllerCinfo::bhkCharacterControllerCinfo_SetPosition(const 
 // src: PDB 1.10.155 name Actor::SetSpeakingDone; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetSpeakingDone(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x20;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x20;
     } else {
-        fields[180] &= ~0x20;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x20;
     }
 }
 
@@ -7681,9 +7685,9 @@ namespace ns_Actor_SetVoiceFileDone {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask100(uint32_t* fields, bool abFlags) {
     if (abFlags) {
-        fields[180] |= 0x100;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x100;
     } else {
-        fields[180] &= ~0x100;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x100;
     }
 }
 }   // namespace ns_Actor_SetVoiceFileDone
@@ -7692,9 +7696,9 @@ void SetDwordBitAt2D0Mask100(uint32_t* fields, bool abFlags) {
 // src: PDB 1.10.155 name Actor::SetWasInFrustum; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetWasInFrustum(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x200000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x200000;
     } else {
-        fields[180] &= ~0x200000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x200000;
     }
 }
 
@@ -7796,11 +7800,11 @@ uint8_t PlayerCharacter_ShouldFollowerSupressIdleChatter_Object::PlayerCharacter
 }
 
 // @f4 0x140df4000  game/ai/Actor.h:1004
-void Actor_IsEquipReady();
+bool Actor_IsEquipReady();
 
-void Actor_ShouldHandleEquipNow(void)
+bool Actor_ShouldHandleEquipNow(void)
 {
-    Actor_IsEquipReady();
+    return Actor_IsEquipReady();
 }
 
 // @f4 0x140df4010  game/misc/ActorUtils.h:134

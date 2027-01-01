@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
+#include "types/NiStream.h"
 
 // @f4 0x141baa230  gamebryo/corelibs/nimain/BSPositionData.cpp:56
 namespace ns_BSPositionData_CreateClone {
@@ -40,7 +41,7 @@ uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 void BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
     NiExtraData_LoadBinary();
-    const uint64_t istr = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    const uint64_t istr =reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStream*>(arStream)->m_pkIstr);
     uint32_t uisize = 0;
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
@@ -102,11 +103,11 @@ void BSPositionData::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSPositionData_SaveBinary
 
 // @f4 0x141baa350  gamebryo/corelibs/nimain/BSPositionData.cpp:134
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSPositionData_IsEqual(void)
+bool BSPositionData_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141baa360  gamebryo/corelibs/nimain/BSPositionData.cpp:143

@@ -143,8 +143,8 @@ namespace ns_hclBoneSpaceSkinOperator_getTransformSetUsage {
 // of the transform set (+0x34) the operator reads: each listed bone index when the subset (+0x20) is non-empty,
 // otherwise everything the member at +0x38 describes. Real Havok names unknown.
 
-struct hclTransformSetUsage;
-void hclTransformSetUsageTracker_flagTransformRead(hclTransformSetUsage* usage, uint32_t transformSetIndex, uint32_t transformIndex,
+struct hclTransformSetUsageTracker;
+void hclTransformSetUsageTracker_flagTransformRead(hclTransformSetUsageTracker* usage, uint32_t transformSetIndex, uint32_t transformIndex,
                    uint32_t flags);
 
 // src: Havok (hkArray<T>)
@@ -161,7 +161,7 @@ struct LocalHkArray
 
 struct hclBoneSpaceDeformer
 {
-    void hclBoneSpaceDeformer_flagTransformsRead(hclTransformSetUsage* usage, uint32_t transformSetIndex);
+    void hclBoneSpaceDeformer_flagTransformsRead(hclTransformSetUsageTracker* usage, uint32_t transformSetIndex);
 };
 
 // src: RTTI (hclBoneSpaceSkinOperator)
@@ -176,7 +176,7 @@ public:
     virtual void spuElfsSupported();
     virtual void notifyPreExecution();
     virtual void getBufferUsage();
-    virtual void UpdateTransformUsage(hclTransformSetUsage* usage);   // slot 8
+    virtual void UpdateTransformUsage(hclTransformSetUsageTracker* usage);   // slot 8
 
     char unk08[0x20 - 0x08];
     LocalHkArray<uint16_t> m_transformSubset;   // 20
@@ -185,7 +185,7 @@ public:
     hclBoneSpaceDeformer m_skinning;                  // 38
 };
 
-void hclBoneSpaceSkinOperator::UpdateTransformUsage(hclTransformSetUsage* tracker)
+void hclBoneSpaceSkinOperator::UpdateTransformUsage(hclTransformSetUsageTracker* tracker)
 {
     const int numTransforms = m_transformSubset.getSize();
     if (numTransforms > 0) {

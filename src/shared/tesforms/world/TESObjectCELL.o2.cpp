@@ -2403,7 +2403,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_c8770e55(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -3546,10 +3546,10 @@ struct AllocNode {
 
 struct Target {
     void* unk00;
-    int unk08;
-    int unk0C;
+    int uiActiveEntry;
+    int uiAllocatedSize;
     AllocNode* pRoot;
-    void* unk18;
+    void* pAvailNodes;
 };
 
 void BSTObjectArenaScrapAllocBase_ctor(Target* p);
@@ -3557,10 +3557,10 @@ AllocNode* BSTObjectArenaScrapAlloc_Allocate(Target* p, uint32_t count);
 
 Target* BSTHashMapBase_ctor_uint_TESObjectCELL(Target* p, unsigned int auiBaseSize) {
     BSTObjectArenaScrapAllocBase_ctor(p);
-    p->unk08 = 0;
-    p->unk0C = 8;
+    p->uiActiveEntry = 0;
+    p->uiAllocatedSize = 8;
     p->pRoot = 0;
-    p->unk18 = 0;
+    p->pAvailNodes = 0;
     AllocNode* node = BSTObjectArenaScrapAlloc_Allocate(p, 0x80);
     node->unk68 = 0;
     node->unk20 = 0;
@@ -7096,22 +7096,22 @@ template void BSTArray<ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHe
 
 // @f4 0x1403d8b20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESObjectCELL {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_TESObjectCELL(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_TESObjectCELL(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_TESObjectCELL(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -7943,11 +7943,11 @@ int64_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_GetIndex(BSTArray
 
 // @f4 0x1403dafb0  bscore/bstscrapset.h:56
 namespace ns_BSTScrapSet_GetIsElement {
-void BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
+bool BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
 
-void BSTScrapSet_GetIsElement(void)
+bool BSTScrapSet_GetIsElement(void)
 {
-    BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
+    return BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
 }
 }   // namespace ns_BSTScrapSet_GetIsElement
 
@@ -9442,7 +9442,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiActiveEntry;
     unsigned int uiAllocatedSize;
     void* pRoot;
     Object2* pAvailNodes;
@@ -9545,7 +9545,7 @@ int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, vo
         value9->ma8 = tmp3.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL
@@ -9560,7 +9560,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiActiveEntry; // +0x8
     unsigned int uiAllocatedSize; // +0xc
     void* pRoot; // +0x10
     Object2* pAvailNodes; // +0x18
@@ -9658,7 +9658,7 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
         value9->m28 = tmp3.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_TESObjectCELL_2

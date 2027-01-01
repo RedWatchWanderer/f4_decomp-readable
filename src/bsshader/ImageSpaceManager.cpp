@@ -2006,6 +2006,12 @@ void ImageSpaceManager::ShutdownGeometry()
 
 // @f4 0x1427e13e0  bsshader/ImageSpaceManager.cpp:925
 namespace ns_ImageSpaceManager_PrepareEndOfFrameEffects {
+struct ImageSpaceManager
+{
+    char pad0[0x18];
+    uint64_t pEffectList_m_pBase; // +0x18
+};
+
 class ImageSpaceEffect {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2029,7 +2035,7 @@ void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
     uint32_t loopValue1 = 0;
     uint64_t loopValue2 = static_cast<uint64_t>(0);
     for (;;) {
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+        const uint64_t value481 = reinterpret_cast<ImageSpaceManager*>(self)->pEffectList_m_pBase;
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
         if (value521 != 0) {
             const uint64_t callResult641 = reinterpret_cast<ImageSpaceEffect*>(value521)->IsActive();

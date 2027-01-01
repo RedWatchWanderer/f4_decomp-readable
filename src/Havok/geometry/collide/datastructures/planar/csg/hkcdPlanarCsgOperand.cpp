@@ -122,13 +122,14 @@ extern uint8_t hkcdPlanarCsgOperand_vftable[];
 
 uint64_t * hkcdPlanarCsgOperand_ctor(uint64_t *self)
 {
-  *(uint32_t *)(self + 1) = 0xffff0001;
+  fields::hkcdPlanarCsgOperand* pThis = reinterpret_cast<fields::hkcdPlanarCsgOperand*>(self);
+  pThis->m_memSizeAndRefCount = 0xffff0001;
   *self = reinterpret_cast<uint64_t>(hkcdPlanarCsgOperand_vftable);
   self[2] = 0;
   self[3] = 0;
   self[4] = 0;
-  self[5] = 0;
-  *(uint32_t *)(self + 6) = 0;
+  reinterpret_cast<uint64_t&>(pThis->m_geomSources_m_data) = 0;
+  pThis->m_geomSources_m_size = 0;
   *(uint32_t *)&((fields::hkcdPlanarCsgOperand *)self)->m_geomSources_m_capacityAndFlags = 0x80000000;
   self[7] = 0;
   return self;

@@ -29,6 +29,8 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
+#include "NiAVObject.h"
+#include "fields/IOManager.h"
 #include "MemoryManager.h"
 
 // @f4 0x14010a5f0  bscore/BSTArray.inl:1024
@@ -318,7 +320,7 @@ uint64_t IOManager_Pause(uint64_t);
 uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    const uint32_t ioManagerThreadID = *reinterpret_cast<const uint32_t*>(self + 0x1420);
+    const uint32_t ioManagerThreadID =reinterpret_cast<fields::IOManager*>(self)->iIOManagerThreadID;
     if (callResult1 != ioManagerThreadID) {
         IOManager_Pause(self);
         return 1;
@@ -2104,9 +2106,9 @@ namespace ns_NiAVObject_SetWorldBoundChange {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetQwordBitAt108Mask40000000(uint64_t* fields, bool abBit) {
     if (abBit) {
-        fields[33] |= 0x40000000;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(fields)->m_uFlags) |= 0x40000000;
     } else {
-        fields[33] &= ~0x40000000;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(fields)->m_uFlags) &= ~0x40000000;
     }
 }
 }   // namespace ns_NiAVObject_SetWorldBoundChange

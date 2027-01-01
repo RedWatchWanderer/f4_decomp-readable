@@ -501,8 +501,8 @@ void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_
 layout::BSPathingLocation* BSPathingLocation_ctor_NiPoint3(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc)
 {
   *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
-  *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
-  *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
+  *reinterpret_cast<uint32_t*>(&self->Location.y) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->y);
+  *reinterpret_cast<uint32_t*>(&self->Location.z) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->z);
   self->pNavMesh = nullptr;
   self->pNavMeshes = nullptr;
   self->spCell.pPtr = nullptr;
@@ -517,8 +517,8 @@ void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_
 layout::BSPathingLocation* BSPathingLocation_ctor_FindTriangleForLocationFilter(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc,uint64_t arFilter)
 {
   *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
-  *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
-  *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
+  *reinterpret_cast<uint32_t*>(&self->Location.y) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->y);
+  *reinterpret_cast<uint32_t*>(&self->Location.z) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->z);
   self->pNavMesh = nullptr;
   self->pNavMeshes = nullptr;
   self->spCell.pPtr = nullptr;
@@ -1636,7 +1636,7 @@ public:
     virtual bool operator==(const PathingCellHandle& other) const = 0;
     virtual void GetSpace(BSTSmartPointer<BSPathingSpace>& space) const = 0;
     virtual bhkWorld* GetHavokWorld() const = 0;
-    virtual bool IsValid() const = 0;
+    virtual bool QValid() const = 0;
 
     unsigned int DecRef() { return _InterlockedDecrement(&refCount); }
     long refCount;
@@ -1684,7 +1684,7 @@ void BSPathingLocation::Read(BSPathingStreamRead& aStream)
     aStream.ReadFloat(Location.y);
     aStream.ReadFloat(Location.z);
     BSTPathingFactoryManager<BSPathingCell, BSTSmartPointerIntrusiveRefCount, 64>::Read(aStream, spCell);
-    if (spCell.get() && !spCell->IsValid())
+    if (spCell.get() && !spCell->QValid())
         spCell.reset();
 
     unsigned int formID = 0;

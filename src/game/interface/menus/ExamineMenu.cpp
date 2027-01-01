@@ -73,6 +73,7 @@
 #include "layout/BSTTuple_TESBoundObject.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b17620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
@@ -13724,14 +13725,14 @@ struct Inventory3DManager {
     virtual void a1();
     virtual void a2();
     virtual void a3();
-    virtual void target();
+    virtual void HandleEvent();
 };
 struct WorkbenchMenuBase {
     char m_pad_0[0x100];
     Inventory3DManager m_base;
 };
 
-void WorkbenchMenuBase_HandleEvent_ThumbstickEvent(WorkbenchMenuBase* self) { self->m_base.target(); }
+void WorkbenchMenuBase_HandleEvent_ThumbstickEvent(WorkbenchMenuBase* self) { self->m_base.HandleEvent(); }
 }   // namespace ns_WorkbenchMenuBase_HandleEvent_ThumbstickEvent
 
 // @f4 0x140b30ae0  bscore/BSTArray.inl:745

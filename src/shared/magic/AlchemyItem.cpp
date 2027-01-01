@@ -2276,12 +2276,18 @@ bool TESForm_QAvailableInGame()
 
 // @f4 0x14006b1b0  shared/magic/AlchemyItem.h:135
 namespace ns_AlchemyItem_QConsumptionSound {
+struct AlchemyItem
+{
+    char pad0[0x1C0];
+    void* const data_pConsumptionSound; // +0x1C0
+};
+
 class BGSSoundDescriptorForm;
 struct AlchemyItem;
 
 void* AlchemyItem_QConsumptionSound(const AlchemyItem* resources)
 {
-    return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x1c0);
+    return resources->data_pConsumptionSound;
 }
 }   // namespace ns_AlchemyItem_QConsumptionSound
 
@@ -2554,7 +2560,7 @@ void BGSEquipType_SetEquipSlot(BGSEquipType* self, BGSEquipSlot* apSlot)
 // Stores a 32-bit value in the field after the first one in the object.
 void MagicItem_Data_SetFlags(int* object, unsigned int auiFlags)
 {
-    object[1] = auiFlags;
+    reinterpret_cast<MagicItem::Data*>(object)->iFlags = auiFlags;
 }
 
 // @f4 0x14006b420  shared/formcomponents/TESForm.h:716

@@ -5266,10 +5266,10 @@ struct CombinedData
     void* m0;
     uint32_t Geometry_m_memSizeAndRefCount;
     uint32_t mc;
-    void* m10;
+    void* Geometry_m_vertices_m_data;
     uint32_t Geometry_m_vertices_m_size;
     uint32_t Geometry_m_vertices_m_capacityAndFlags;
-    void* m20;
+    void* Geometry_m_triangles_m_data;
     uint32_t Geometry_m_triangles_m_size;
     uint32_t Geometry_m_triangles_m_capacityAndFlags;
     void* ConvexShapesA_m_data;
@@ -5282,7 +5282,7 @@ struct CombinedData
     uint32_t MaterialMap_uiFree;
     uint32_t MaterialMap_uiLastFree;
     void* MaterialMap_pTerminator;
-    void* m60;
+    void* MaterialMap_pThreadScrapHeap;
     void* MaterialMap_pTable;
 };
 
@@ -5298,11 +5298,11 @@ CombinedData* CombinedData_ctor(CombinedData* apArg1)
     uint32_t zero = 0;
     apArg1->Geometry_m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkGeometry_vftable;
-    (&apArg1->m10)[0] = (void*)zero;
+    (&apArg1->Geometry_m_vertices_m_data)[0] = (void*)zero;
     zero = 0;
     (&apArg1->Geometry_m_vertices_m_size)[0] = zero;
     apArg1->Geometry_m_vertices_m_capacityAndFlags = 0x80000000;
-    (&apArg1->m20)[0] = (void*)zero;
+    (&apArg1->Geometry_m_triangles_m_data)[0] = (void*)zero;
     (&apArg1->Geometry_m_triangles_m_size)[0] = zero;
     auto t1 = apArg1->Geometry_m_triangles_m_capacityAndFlags;
     (*(decltype(t1)*)(0x2c + (char*)apArg1)) = 0x80000000;
@@ -5317,7 +5317,7 @@ CombinedData* CombinedData_ctor(CombinedData* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    auto* fieldPtr1 = &apArg1->m60;
+    auto* fieldPtr1 = &apArg1->MaterialMap_pThreadScrapHeap;
     (fieldPtr1)[0] = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
     (&apArg1->MaterialMap_pTable)[0] = (void*)zero;
     return apArg1;

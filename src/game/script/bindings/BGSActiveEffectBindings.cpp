@@ -1650,7 +1650,8 @@ Variable* BSScript_TypeTraits_Actor_QTypeInfo(Variable* out, void* source)
 
 // @f4 0x141386100  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_ActiveEffect_TypeMatches {
-struct ScriptVariable;
+struct TypeInfo;
+struct Variable;
 struct BSScript_Object;
 
 struct IObjectHandlePolicy
@@ -1661,16 +1662,16 @@ struct IObjectHandlePolicy
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
-BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
+uint32_t BSScript_TypeInfo_GetRawType(const TypeInfo* value);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const Variable* value);
 uint64_t BSScript_Object_GetHandle(const BSScript_Object* object);
 
-inline bool IsObject(const ScriptVariable* value)
+inline bool IsObject(const Variable* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
+    return BSScript_TypeInfo_GetRawType(reinterpret_cast<const TypeInfo*>(value)) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
+bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const Variable* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsObject(akVar);
     if (bisObj)

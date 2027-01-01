@@ -1502,13 +1502,13 @@ namespace ns_bhkNPCollisionObjectUnlinked_GetRTTI {
 class NiRTTI;
 extern char bhkNPCollisionObjectUnlinked_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class bhkNPCollisionObjectUnlinked
 {
 public:
     const void* bhkNPCollisionObjectUnlinked_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::bhkNPCollisionObjectUnlinked_GetRTTI() const
+const void* bhkNPCollisionObjectUnlinked::bhkNPCollisionObjectUnlinked_GetRTTI() const
 {
     return &bhkNPCollisionObjectUnlinked_ms_RTTI;
 }

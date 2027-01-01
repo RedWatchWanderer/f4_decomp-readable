@@ -394,11 +394,11 @@ void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& k
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
 // @f4 0x1427ca9d0  bsshader/shaders/BSEffectShaderProperty.cpp:185
-void BSShaderProperty_IsEqual();
+bool BSShaderProperty_IsEqual();
 
-void BSEffectShaderProperty_IsEqual(void)
+bool BSEffectShaderProperty_IsEqual(void)
 {
-    BSShaderProperty_IsEqual();
+    return BSShaderProperty_IsEqual();
 }
 
 // @f4 0x1427ca9e0  bsshader/shaders/BSEffectShaderProperty.cpp:38
@@ -1156,7 +1156,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, Do
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1184,7 +1184,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {

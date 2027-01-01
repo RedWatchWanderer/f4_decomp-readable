@@ -498,7 +498,7 @@ public:
     virtual void GetDurationImpl();
     virtual void GetType();
     virtual void TestCanPlay();
-    virtual int32_t GetKind(int32_t argument);  // 0x40
+    virtual int32_t GetMusicStatus(int32_t argument);  // 0x40
 
     int32_t state;        // 0x08
     uint8_t pad0c[0x54];  // 0x0c
@@ -510,7 +510,7 @@ public:
 // src: RTTI (BGSMusicSingleTrack, virtual function slot 3)
 void BGSMusicSingleTrack_ApplySettings(Track* self, int32_t argument)
 {
-    if (self->GetKind(argument) == 3) {
+    if (self->GetMusicStatus(argument) == 3) {
         self->state = 4;
         BSSoundHandle_FadeOutAndRelease(self->value60, 0x1f4);
         BSSoundHandle_FadeOutAndRelease(self->value68, 0x1f4);

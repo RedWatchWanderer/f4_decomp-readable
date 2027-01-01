@@ -1366,19 +1366,19 @@ struct Entry;
 void GetEntry_wchar_t(BSStringPool::Entry*& result, const wchar_t* string, bool unk);
 
 // A pooled string: the pool entry it holds.  src: Fallout 3 twin (BSFixedString), modding community (F4SE StringCache::Ref)
-class BSFixedString {
+class BSFixedStringWCS {
 public:
-    BSFixedString(const wchar_t* apString);
+    BSFixedStringWCS(const wchar_t* apString);
 
-    BSStringPool::Entry* data;
+    BSStringPool::Entry* pData;
 };
 
 // Looks the wide text up in the string pool (empty for a null pointer).  src: modding community (F4SE 0.6.23, Ref::ctor_w)
-BSFixedString::BSFixedString(const wchar_t* apString)
-    : data(0)
+BSFixedStringWCS::BSFixedStringWCS(const wchar_t* apString)
+    : pData(0)
 {
     if (apString) {
-        GetEntry_wchar_t(data, apString, true);
+        GetEntry_wchar_t(pData, apString, true);
     }
 }
 

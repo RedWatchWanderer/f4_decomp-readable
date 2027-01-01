@@ -2681,7 +2681,7 @@ void NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kSt
 {
     reinterpret_cast<NiStream*>(kStream)->SaveLinkID(*reinterpret_cast<const uint64_t*>(self));
     reinterpret_cast<DispatchInterface_26*>(kStream)->SaveLinkID(*reinterpret_cast<const uint64_t*>(self + 0x8));
-    const uint64_t ostr = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t ostr =reinterpret_cast<const uint64_t&>(reinterpret_cast<::NiStream*>(kStream)->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self + 0x19, 1);
     *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult3);
 }
@@ -4468,10 +4468,10 @@ NiTextKeyExtraData* NiSequence::NiSequence_GetTextKeys()
 // @f4 0x141c1a1a0  gamebryo/corelibs/nianimation/NiTextKeyMatch.inl:28
 uint64_t BSFixedString_operator_assign(uint64_t);
 
-uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t self, uint64_t kTextKey)
+uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t self, BSFixedString* kTextKey)
 {
-    const uint64_t matchKey = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t textKey = *reinterpret_cast<const uint64_t*>(kTextKey);
+    const uint64_t matchKey =reinterpret_cast<const uint64_t&>(reinterpret_cast<NiTextKeyMatch*>(self)->m_kMatchKey);
+    const uint64_t textKey =reinterpret_cast<const uint64_t&>(kTextKey->pData);
     if (textKey == matchKey) {
         BSFixedString_operator_assign((self + 16));
         return 1;

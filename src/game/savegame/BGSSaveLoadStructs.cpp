@@ -562,13 +562,19 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
 
 // @f4 0x140cffe00  game/savegame/BGSSaveLoadStructs.cpp:398
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
+struct BGSSaveLoadStatsMap
+{
+    char pad0[0x30];
+    char* pFile; // +0x30
+};
+
 void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
-    char* oldFile = *reinterpret_cast<char**>((self + 0x30));
+    char* oldFile =reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile;
     if (oldFile != 0) {
         delete reinterpret_cast<NiFile*>(oldFile);
     }
-    *reinterpret_cast<char**>((self + 0x30)) = 0;
+    reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile = 0;
 }
 
 // @f4 0x140cffe30  game/savegame/BGSSaveLoadStructs.cpp:840
@@ -2064,7 +2070,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint6
     *apEntry = *aKey;
     apEntry[2] = *aValue;
     *(uint64_t *)(apEntry + 4) = 0;
-    *(uint64_t *)(apEntry + 4) = *(uint64_t *)(aValue + 2);
+    *(uint64_t *)(apEntry + 4) = reinterpret_cast<uint64_t&>(reinterpret_cast<BGSFormChanges*>(aValue)->UnloadedFormBuffer);
     *(uint64_t *)(apEntry + 6) = apNext;
   }
 }

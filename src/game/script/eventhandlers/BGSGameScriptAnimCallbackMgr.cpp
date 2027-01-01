@@ -4877,7 +4877,7 @@ void BSFixedString_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableDefaultKVStorage_dtor_CallbackList(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSTSmartPointer<GameScript::Internal::CallbackList,BSTSmartPointerIntrusiveRefCount> >*>(self)->Value);
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
@@ -4972,6 +4972,18 @@ void BSTSmartPointer_GameScript_Internal_AnimationEventCallback::BSTSmartPointer
 
 // @f4 0x1412d01a0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_LatentAnimationCallback {
+namespace GameScript
+{
+namespace Internal
+{
+struct LatentAnimationCallback
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4984,7 +4996,7 @@ void BSTSmartPointer_dtor_LatentAnimationCallback(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
-            char* vm = *reinterpret_cast<char**>((value1 + 0x10));
+            char* vm =reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(value1)->pVM;
             if (vm != 0) {
                 long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
                 if (interlockedDecrement2 == 0) {
@@ -7052,6 +7064,18 @@ void ReleaseReferencedResourceStorage(AnimationEventCallback* apPtr)
 
 // @f4 0x1412d32f0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback {
+namespace GameScript
+{
+namespace Internal
+{
+struct LatentAnimationCallback
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7063,7 +7087,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(char* apPt
     if (apPtr != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
-            char* vm = *reinterpret_cast<char**>((apPtr + 0x10));
+            char* vm =reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(apPtr)->pVM;
             if (vm != 0) {
                 long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
                 if (interlockedDecrement2 == 0) {

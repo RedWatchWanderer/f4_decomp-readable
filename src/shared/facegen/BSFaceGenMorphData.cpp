@@ -93,7 +93,7 @@ struct Object3
     int m0;
     uint8_t pad4[0x4];
     void* m8;
-    int m10;
+    int DynamicMorphA_iSize;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -150,7 +150,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
     if (data != 0)
     {
         BSTSmallArrayHeapAllocatorCore_Deallocate(dyn);
-        dyn->m10 = 0;
+        dyn->DynamicMorphA_iSize = 0;
     }
     BSTArrayBase_dtor((uint8_t*)dyn + 0x10);
     apThis->m0 = NiRefObject_vftable;

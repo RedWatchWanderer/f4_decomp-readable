@@ -1256,11 +1256,12 @@ class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 void ExtraDataList_SetInteriorLODWorldSpaceOffset(ExtraDataList* unused, uint32_t* arkOffset)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arkOffset);
     void* p = ExtraDataList_GetExtraData(unused, EXTRA_INTERIOR_LOD_WORLDSPACE);
     if (p) {
-        *(uint32_t*)((char*)p + 0x20) = arkOffset[0];
-        *(uint32_t*)((char*)p + 0x24) = arkOffset[1];
-        *(uint32_t*)((char*)p + 0x28) = arkOffset[2];
+        *(uint32_t*)((char*)p + 0x20) = reinterpret_cast<uint32_t&>(pNiPoint3->x);
+        *(uint32_t*)((char*)p + 0x24) = reinterpret_cast<uint32_t&>(pNiPoint3->y);
+        *(uint32_t*)((char*)p + 0x28) = reinterpret_cast<uint32_t&>(pNiPoint3->z);
     }
 }
 }   // namespace ns_ExtraDataList_SetInteriorLODWorldSpaceOffset

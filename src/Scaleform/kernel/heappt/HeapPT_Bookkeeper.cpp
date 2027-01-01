@@ -352,6 +352,18 @@ void Scaleform_HeapPT_Bookkeeper::Accept(MemVisitor* visitor, uint32_t flags)
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem
 
 // @f4 0x14241e910  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:168
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct Bookkeeper
+{
+    char pad0[0x20];
+    unsigned __int64 Allocator_MinAlignShift; // +0x20
+};
+}
+}
+
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
@@ -362,7 +374,7 @@ void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
       value1 = *(int64_t *)(value1 + 8)) {
     ((Scaleform::Heap::SegVisitor *)visitor)->Visit(3, nullptr, (uint64_t)(value1), *(uint64_t *)(value1 + 0x10));
   }
-  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), *(uint64_t *)(self + 0x20), (uint64_t)(0x83));
+  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), reinterpret_cast<Scaleform::HeapPT::Bookkeeper*>(self)->Allocator_MinAlignShift, (uint64_t)(0x83));
 }
 
 // @f4 0x14241e9a0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:50

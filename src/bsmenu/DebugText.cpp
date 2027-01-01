@@ -236,7 +236,7 @@ struct Log
     virtual void unk02();
     virtual void unk03();
     virtual void unk04();
-    virtual void Print(void* channel, int a, int b, const char* format, va_list args, void* extra); // slot 5
+    virtual void VAPrintX(void* channel, int a, int b, const char* format, va_list args, void* extra); // slot 5
 };
 
 // printf-style front end for slot 5.
@@ -244,7 +244,7 @@ void DebugText_PrintX(Log* log, void* aiX, const char* apFormatString, ...)
 {
     va_list args;
     va_start(args, apFormatString);
-    log->Print(aiX, 0, 1, apFormatString, args, NULL);
+    log->VAPrintX(aiX, 0, 1, apFormatString, args, NULL);
 }
 
 // @f4 0x14211acd0  bsmenu/DebugText.cpp:406

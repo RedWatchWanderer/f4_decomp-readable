@@ -26,13 +26,12 @@ struct BSActiveGraphIfInactiveEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 
-// The change flags of a saved form's header that this function tests. The enumerator names are the ones the series'
-// TESObjectREFR.h gives these three bits; the values are the masks this function applies.
+// The change flags of a saved form's header that this function tests.
 enum CHANGE_TYPE
 {
-	CHANGE_REFR_LEVELED_ITEM = 0x00000020,        // bit 5
-	CHANGE_REFR_INVENTORY = 0x08000000,           // bit 27
-	CHANGE_REFR_CREATE_EXTRADATA = 0x10000000,    // bit 28: with it the saved animation (extra data) of the reference
+	CHANGE_REFR_INVENTORY = 0x00000020,
+	CHANGE_REFR_LEVELED_INVENTORY = 0x08000000,
+	CHANGE_REFR_ANIMATION = 0x10000000,
 };
 
 // src: PDB 1.10.155 (members; the change flags of a form header, tested, added and removed as a unit)
@@ -204,26 +203,26 @@ bool TESObjectREFR::CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
 	bool bresult = TESForm_CheckSaveGame(apSaveGameBuffer);
 	BGSSaveLoadFormHeader& header = apSaveGameBuffer->Header;
-	if (header.iChangeFlags.CheckFlags(CHANGE_REFR_CREATE_EXTRADATA))
+	if (header.iChangeFlags.CheckFlags(CHANGE_REFR_ANIMATION))
 	{
 		if (!spExtraList.pPtr->GetSavedAnimation())
 		{
 			if (!Get3D())
-				header.iChangeFlags.RemoveFlags(CHANGE_REFR_CREATE_EXTRADATA);
+				header.iChangeFlags.RemoveFlags(CHANGE_REFR_ANIMATION);
 			else
 			{
 				// Q14: the flag goes into a bool that two separate checks test, one per case; an if/else on it, a
 				// ternary or one combined condition gives other bytes (a test instead of the and, another prologue).
 				const bool bSavingIn = pSaveLoadGame->GetSaveGameInProgress();
 				if (!bSavingIn && !ShouldSaveAnimationOnUnloading())
-					header.iChangeFlags.RemoveFlags(CHANGE_REFR_CREATE_EXTRADATA);
+					header.iChangeFlags.RemoveFlags(CHANGE_REFR_ANIMATION);
 				if (bSavingIn && !ShouldSaveAnimationOnSaving())
-					header.iChangeFlags.RemoveFlags(CHANGE_REFR_CREATE_EXTRADATA);
+					header.iChangeFlags.RemoveFlags(CHANGE_REFR_ANIMATION);
 			}
 		}
 	}
-	if (header.iChangeFlags.CheckFlags(CHANGE_REFR_INVENTORY | CHANGE_REFR_LEVELED_ITEM) && !pInventoryList)
-		header.iChangeFlags.RemoveFlags(CHANGE_REFR_INVENTORY | CHANGE_REFR_LEVELED_ITEM);
+	if (header.iChangeFlags.CheckFlags(CHANGE_REFR_LEVELED_INVENTORY | CHANGE_REFR_INVENTORY) && !pInventoryList)
+		header.iChangeFlags.RemoveFlags(CHANGE_REFR_LEVELED_INVENTORY | CHANGE_REFR_INVENTORY);
 	if (IsDeleted())
 		bresult = false;
 	return bresult;

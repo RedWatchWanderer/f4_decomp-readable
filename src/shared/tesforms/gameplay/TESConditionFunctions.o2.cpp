@@ -2877,6 +2877,14 @@ extern "C" bool ActorState_GetFlying(TargetStruct* self)
 
 // @f4 0x1404de1a0  bsscript/BSScriptTypeInfo.h:227
 namespace ns_BSScript_TypeInfo_GetRawType {
+namespace BSScript
+{
+struct TypeInfo
+{
+    __int64 pComplexTypeInfo; // +0x0
+};
+}
+
 struct IComplexType {
     virtual void s0();
     virtual int s1(__int64, int);
@@ -2922,14 +2930,14 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
         if (Cond_1(v1002 + -11)) {
-            complexTypeInfo = *(__int64*)((char*)(self));
+            complexTypeInfo = reinterpret_cast<BSScript::TypeInfo *>(self)->pComplexTypeInfo;
             t3 = (unsigned char)((unsigned char)(complexTypeInfo) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
                 pcomplexType = complexTypeInfo;
                 goto LocalL;
             }
         }
-        complexTypeInfo = (*(__int64*)((char*)(self)));
+        complexTypeInfo = (reinterpret_cast<BSScript::TypeInfo*>(self)->pComplexTypeInfo);
         pcomplexType = complexTypeInfo & (__int64)(-2);
         LocalL:;
         v1007 = (unsigned int)(*(int*)((char*)(self)) + -11);

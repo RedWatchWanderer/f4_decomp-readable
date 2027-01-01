@@ -205,7 +205,7 @@ public:
     virtual void UpdateRigidDownwardPass();
     virtual void UpdateWorldBound();
     virtual void UpdateWorldData();
-    virtual void Update(NiUpdateData& arData);
+    virtual void UpdateTransformAndBounds(NiUpdateData& arData);
 };
 
 class NiControllerSequence {
@@ -311,7 +311,7 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
         if (rJobData.uiFlags != 0) {
             TransUpdateWithParticlesAndMorphs(rJobData, updateData);
         } else {
-            p3d->Update(updateData);
+            p3d->UpdateTransformAndBounds(updateData);
         }
         hknpBSWorld::DeferPhysicsCommands(false);
         TESObjectREFR_FinishDeferredTransChangeCallback();

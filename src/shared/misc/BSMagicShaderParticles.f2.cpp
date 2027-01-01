@@ -5,6 +5,7 @@
 #include "fields/BSMagicShaderParticles.h"
 #include "fields/NiNode.h"
 #include "types/NiNode.h"
+#include "types/BSMagicShaderParticles.h"
 
 // @f4 0x1401cc790  shared/misc/BSMagicShaderParticles.cpp:156
 extern uint8_t MSParticleRootName;
@@ -21,13 +22,14 @@ inline uint8_t *name_of(uint8_t *owner) { return *(uint8_t **)(owner + 0x20); }
 
 void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t auiBoneDepth)
 {
+    BSMagicShaderParticles* pThis = reinterpret_cast<BSMagicShaderParticles*>(self);
     uint8_t *spParticlesRoot_m_pObject2;
     int64_t *spParticlesRoot_m_pObject3;
     int64_t v3;
     uint8_t *v4;
     uint64_t home_8;
 
-    if (((self[0x10] != (uint8_t)0x0) && (self[0x11] == (uint8_t)0x0)) && (apNode != nullptr)) {
+    if (((pThis->bHasData != (uint8_t)0x0) && (pThis->bAttached == (uint8_t)0x0)) && (apNode != nullptr)) {
         v3 = NiObjectNET_GetOrCreateExtraData_lambda_13df97d2(apNode,&BSXFlags_TagS,(uint8_t *)(&home_8));
         *(uint32_t *)(v3 + 0x18) |= 0x400;
         v4 = NiObject_Clone(name_of(*(uint8_t **)self));
@@ -58,6 +60,6 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
         BSMagicShaderParticles_Update3D(self,apNode);
         ((NiNode *)apNode)->AttachChild((NiAVObject *)(*(uint64_t *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject), true);
         *(float *)(*(int64_t *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject + 0x6c) = fabsf(1.0f / ((fields::NiNode *)apNode)->m_kLocal_m_fScale);
-        self[0x11] = (uint8_t)0x1;
+        pThis->bAttached = (uint8_t)0x1;
     }
 }

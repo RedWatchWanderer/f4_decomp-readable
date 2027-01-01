@@ -1092,7 +1092,7 @@ class AcquireInterface
 public:
     virtual ~AcquireInterface();
     virtual void Slot1();
-    virtual bool CanAcquire();      // 0x10
+    virtual bool TryAcquire();      // 0x10
     virtual void Acquire();         // 0x18
     virtual void CancelAcquire();   // 0x20
 };
@@ -1103,7 +1103,7 @@ bool AcquireInterface_TryAcquireAll(AcquireInterface** pacquireList, unsigned in
     unsigned int i = 0;
     for (; i < waitCount; i++)
     {
-        if (!pacquireList[i]->CanAcquire())
+        if (!pacquireList[i]->TryAcquire())
             break;
     }
     if (i == waitCount)
@@ -1135,7 +1135,7 @@ namespace Scaleform
     public:
         virtual ~AcquireInterface();
         virtual void OnReserved();
-        virtual bool CanAcquire();
+        virtual bool TryAcquire();
         virtual bool TryAcquireCommit();
     };
 
@@ -1152,7 +1152,7 @@ namespace Scaleform
         for (unsigned int i = 0; i < waitCount; ++i)
         {
             AcquireInterface* pi = pwaitList[i]->GetAcquireInterface();
-            if (pi->CanAcquire())
+            if (pi->TryAcquire())
             {
                 pi->TryAcquireCommit();
                 return static_cast<int>(i);

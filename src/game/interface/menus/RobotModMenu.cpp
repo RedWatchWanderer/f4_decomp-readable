@@ -556,11 +556,11 @@ void RobotModMenu_HighlightWeaponPart(RobotModMenu* object)
 }   // namespace ns_RobotModMenu_HighlightWeaponPart
 
 // @f4 0x140bac610  game/interface/menus/RobotModMenu.cpp:359
-void RobotModMenu_ShouldShowModSlot_uchar(void*, void*, int);
+bool RobotModMenu_ShouldShowModSlot_uchar(void*, void*, int);
 
-void RobotModMenu_ShouldShowModSlot(void* apArg1, void* apKeyword)
+bool RobotModMenu_ShouldShowModSlot(void* apArg1, void* apKeyword)
 {
-    RobotModMenu_ShouldShowModSlot_uchar(apArg1, apKeyword, 0);
+    return RobotModMenu_ShouldShowModSlot_uchar(apArg1, apKeyword, 0);
 }
 
 // @f4 0x140bac620  game/interface/menus/RobotModMenu.cpp:1756

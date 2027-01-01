@@ -3011,7 +3011,7 @@ void BGSScene::ResetSpeechChallengeInfos()
 
 // @f4 0x14058ef40  shared/tesforms/character/BGSScene.cpp:1496
 namespace ns_BGSScene_ResetAllSceneActions {
-// src: PC_PDB_2019 (BGSSceneAction, reduced: Reset(void*) is virtual slot 13)
+// src: PC_PDB_2019 (BGSSceneAction, reduced: Revert(void*) is virtual slot 13)
 class BGSSceneAction
 {
 public:
@@ -3028,7 +3028,7 @@ public:
     virtual void VirtualSlot10();
     virtual void VirtualSlot11();
     virtual void VirtualSlot12();
-    virtual void Reset(void* apData);
+    virtual void Revert(void* apData);
 };
 
 // src: PC_PDB_2019 (BSTArray<BGSSceneAction*,BSTArrayHeapAllocator>)
@@ -3054,7 +3054,7 @@ void BGSScene::ResetAllSceneActions()
     for (BGSSceneAction** it = ActionsA.begin(), **last = ActionsA.end(); it != last; ++it)
     {
         if (*it)
-            (*it)->Reset(0);
+            (*it)->Revert(0);
     }
 }
 }   // namespace ns_BGSScene_ResetAllSceneActions
@@ -3238,7 +3238,7 @@ public:
     virtual void Unk5E();
     virtual void Unk5F();
     virtual void Unk60();
-    virtual void SetCurrentScene(BGSScene* apScene);
+    virtual void StopCurrentDialogue(BGSScene* apScene);
 };
 
 // Receives a strong reference to the object a handle names; the caller releases it.
@@ -3321,7 +3321,7 @@ void BGSScene::BGSScene_EndAllSceneDialogue()
             TESObjectREFR* pActor = AcquireReference(pParentQuest->TESQuest_GetAliasedRef(p[i]));
             if (pActor) {
                 if (pActor->GetCurrentScene() == this)
-                    pActor->SetCurrentScene(0);
+                    pActor->StopCurrentDialogue(0);
                 pActor->DecRefCount();
             }
         }

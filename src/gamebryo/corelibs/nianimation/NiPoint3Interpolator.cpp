@@ -74,14 +74,14 @@ void NiPoint3Interpolator_LoadBinary(uint64_t self, uint64_t kStream)
     NiKeyBasedInterpolator_LoadBinary();
     NiPoint3_LoadBinary(self + 0x18, kStream);
     const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
-    const uint64_t oldPoint3Data = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t oldPoint3Data =reinterpret_cast<const uint64_t&>(reinterpret_cast<NiPoint3Interpolator*>(self)->m_spPoint3Data);
     if (oldPoint3Data == callResult361) {
         return;
     } else {
         if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
+reinterpret_cast<uint64_t&>(reinterpret_cast<NiPoint3Interpolator*>(self)->m_spPoint3Data) = callResult361;
         if (oldPoint3Data == 0) {
             return;
         } else {
@@ -344,7 +344,7 @@ uint64_t NiPoint3Interpolator_ctor_NiPosData(NiPoint3Interpolator* self, uint64_
     self->m_kPoint3Value.x = NiInterpolator_INVALID_POINT3;
     self->m_kPoint3Value.y = NiInterpolator_INVALID_POINT3_y;
     const float value7 = NiInterpolator_INVALID_POINT3_z;
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self) + 0x28) = pkPoint3Data;
+    reinterpret_cast<uint64_t&>(self->m_spPoint3Data) = pkPoint3Data;
     self->m_kPoint3Value.z = value7;
     if (pkPoint3Data == 0) {
         self->m_uiLastIdx = 0;

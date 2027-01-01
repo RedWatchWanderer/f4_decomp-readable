@@ -486,7 +486,7 @@ struct BSStateVariableFilter_XAPO
     void* m60; // +0x60
     void* m68; // +0x68
     int fCenterFrequency; // +0x70
-    float m74; // +0x74
+    float fFrequencyControl; // +0x74
     __int64 m78; // +0x78
     int eFilterMode; // +0x80
 };
@@ -511,7 +511,7 @@ void* BSStateVariableFilter_XAPO_ctor(BSStateVariableFilter_XAPO* apArg1)
     apArg1->m58 = 0;
     apArg1->m60 = 0;
     (&apArg1->m68)[0] = 0;
-    apArg1->m74 = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
+    apArg1->fFrequencyControl = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
     return apArg1;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_ctor
@@ -800,30 +800,30 @@ class BSCXAPOWrapper;
 template bool BSTDefaultScatterTable<unsigned int, BSCXAPOWrapper* (__cdecl*)(void)>::TableBase::GetAtImpl(const unsigned int&, BSCXAPOWrapper*(*&)(void)) const;
 
 // @f4 0x141b04810  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:288
-void BSAudioEffects_BSDelayEffectParams_GetKeyS();
+unsigned int BSAudioEffects_BSDelayEffectParams_GetKeyS();
 
-void BSDelayEffect_XAPO_GetKey(void)
+unsigned int BSDelayEffect_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSDelayEffectParams_GetKeyS();
+    return BSAudioEffects_BSDelayEffectParams_GetKeyS();
 }
 
 // @f4 0x141b04820  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:59
 namespace ns_BSOverdrive_XAPO_GetKey {
-void BSAudioEffects_BSOverdriveParams_GetKeyS();
+unsigned int BSAudioEffects_BSOverdriveParams_GetKeyS();
 
-void BSOverdrive_XAPO_GetKey(void)
+unsigned int BSOverdrive_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSOverdriveParams_GetKeyS();
+    return BSAudioEffects_BSOverdriveParams_GetKeyS();
 }
 }   // namespace ns_BSOverdrive_XAPO_GetKey
 
 // @f4 0x141b04830  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:167
 namespace ns_BSStateVariableFilter_XAPO_GetKey {
-void BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+unsigned int BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 
-void BSStateVariableFilter_XAPO_GetKey(void)
+unsigned int BSStateVariableFilter_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+    return BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetKey
 

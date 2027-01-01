@@ -25,6 +25,7 @@
 #include "enums/BSCRC32.h"
 #include "types/BSPathingRequest.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution.h"
+#include "types/PathingStreamSaveGame.h"
 
 // @f4 0x140f3fa20  game/ai/movement/PathingStreamSaveLoadGame.cpp:38
 namespace ns_PathingStreamLoadGame_ctor {

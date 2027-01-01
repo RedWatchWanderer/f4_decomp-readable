@@ -3818,16 +3818,16 @@ void* std_Func_impl_Get_lambda_a3690e09(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_a3690e09
 
 // @f4 0x14147f390  VC/functional:516
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_DistanceEventData();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_DistanceEventData()
+bool std___Func_class::std_Func_class_Local_DistanceEventData()
 {
     return _Impl == this;
 }

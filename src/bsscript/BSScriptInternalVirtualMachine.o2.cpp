@@ -3883,7 +3883,7 @@ struct IVirtualMachine {
     virtual void TypeIsValid();
     virtual void ReloadType();
     virtual void TasksToJobs();
-    virtual bool CalculateFullReloadList(uint32_t auiStackID, StackPtr& arOut);
+    virtual bool GetStackByID(uint32_t auiStackID, StackPtr& arOut);
 };
 
 namespace Internal {
@@ -3901,7 +3901,7 @@ bool VirtualMachine::StackExists(uint32_t auiStackID)
 {
     StackPtr ktemp;
     ktemp.pPtr = 0;
-    bool bResult = kVM.CalculateFullReloadList(auiStackID, ktemp);
+    bool bResult = kVM.GetStackByID(auiStackID, ktemp);
     ktemp.Release();
     return bResult;
 }
@@ -4228,16 +4228,16 @@ void std_Func_impl_Do_call_lambda_b16391e4(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_b16391e4
 
 // @f4 0x14276cd10  VC/functional:515
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSTSmartPointer();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSTSmartPointer()
+bool std___Func_class::std_Func_class_Empty_BSTSmartPointer()
 {
     return _Impl == 0;
 }

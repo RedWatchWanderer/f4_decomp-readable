@@ -981,7 +981,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void VAPrintX();
-    virtual void Print(DEBUGTEXT_LOCATION aeLocation, int aiColor, const char* apFormat, ...);
+    virtual void PrintLine(DEBUGTEXT_LOCATION aeLocation, int aiColor, const char* apFormat, ...);
 };
 
 class ObstacleTaskData {
@@ -1230,15 +1230,15 @@ public:
 // src: PC_PDB_2019 0x1407582c0
 void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
 {
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Background Tasks:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Background Tasks:");
     for (uint32_t i = 0; i < BackgroundTasks.size; ++i)
         BackgroundTasks[i]->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(DTL_LEFT), apText);
     apText->SkipLine(static_cast<DEBUGTEXT_LOCATION>(0), 3);
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Next Batch:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Next Batch:");
     DebugTextPrinterFunctor ftor(apText);
     for (BSTHashMap<unsigned int, ObstacleTaskData*, BSTDefaultScatterTable>::iterator it = CurrentNavMeshTaskMap.begin(), itEnd = CurrentNavMeshTaskMap.end(); it != itEnd; ++it)
         it->second->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(DTL_LEFT), apText);
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Current Navmeshes:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Current Navmeshes:");
     if (tes->GetCurrentCell()) {
         int cellx;
         int celly;
@@ -1254,15 +1254,15 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
                         if (pNavMeshes) {
                             for (uint32_t i = 0; i < pNavMeshes->size; ++i) {
                                 NiPointer<NavMesh> spNavMesh = pNavMeshes->GetNavMesh(i);
-                                apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Navmesh %08x:", spNavMesh->iFormID);
+                                apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Navmesh %08x:", spNavMesh->iFormID);
                                 for (uint32_t j = 0; j < spNavMesh->ObstacleUndoA.size; ++j) {
                                     NiPointer<BSNavmeshObstacleUndoData> spUndo = spNavMesh->ObstacleUndoA[j];
                                     switch (spUndo->eType) {
                                     case 1:
-                                        apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (ACTIVE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
+                                        apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (ACTIVE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
                                         break;
                                     case 2:
-                                        apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (UNDONE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
+                                        apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (UNDONE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
                                         break;
                                     }
                                 }
@@ -1273,7 +1273,7 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
             }
         }
     }
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(1), 3, "Current Obstacles:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(1), 3, "Current Obstacles:");
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable>::iterator it = FormIDMap.begin(), itEnd = FormIDMap.end(); it != itEnd && result == BSContainer::Continue; ++it)
         result = ftor.DebugTextPrinterFunctor_operator_call_NiPointer(it->first, it->second);

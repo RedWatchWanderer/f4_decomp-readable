@@ -1041,7 +1041,7 @@ struct BGSSaveLoadFileEntry {
     unsigned int iScreenshotHeight;
     unsigned int iScreenshotOffset;
 
-    bool IsAutosave();
+    bool IsExitsave();
     bool IsQuicksave();
     bool IsModded();
     // LoadData called by placeholder below
@@ -1075,7 +1075,7 @@ void SetLocationName(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* ap
     const char* location;
     if (apEntry->IsQuicksave()) {
         location = sMenuDisplayQuicksaveName_uValue_str;
-    } else if (apEntry->IsAutosave()) {
+    } else if (apEntry->IsExitsave()) {
         location = sMenuDisplayExitsaveName_uValue_str;
     } else {
         const char* loc = EnsureLocation(apEntry);

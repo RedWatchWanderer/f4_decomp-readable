@@ -143,8 +143,8 @@ enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 6 };
 struct ID
 {
     uint32_t uiFile;
-    uint32_t uiDir;
     uint32_t uiExt;
+    uint32_t uiDir;
 };
 }
 
@@ -172,7 +172,7 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 BSResource::ErrorCode BSMaterialDB::Request(const BSResource::ID& arNameID, RHandle& arResult, bool aAllowSearch, uint32_t aPriority)
 {
     DBTraits::ArgsType args;
-    args.IsEffectMaterial = arNameID.uiDir == BSMaterialDB_MaterialIDBGEM_uiExt;
+    args.IsEffectMaterial = arNameID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
     BSResource::ErrorCode eResult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData((MaterialEntryDB*)(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100), 0, arNameID, arResult, aAllowSearch, aPriority, args);
     if (eResult == BSResource::RC_NOT_FOUND)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -783,11 +783,20 @@ bool BSMaterialDB_QueuedHandles_TryCompleteTask(BSMaterialDB_QueuedHandles* self
 }   // namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask
 
 // @f4 0x141c9d800  bsmain/BSMaterialDB.cpp:37
+namespace BSMaterialDB
+{
+struct NameContext
+{
+    char pad0[0x108];
+    void* pName; // +0x108
+};
+}
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "materials\\");
+	reinterpret_cast<BSMaterialDB::NameContext*>(apThis)->pName = BSResource_PrepareName(apThis, 0x104, apNameText, "materials\\");
 	return apThis;
 }
 

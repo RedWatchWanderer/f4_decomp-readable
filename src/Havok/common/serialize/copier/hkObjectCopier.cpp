@@ -17,7 +17,8 @@ extern uint8_t hkObjectCopier_vftable[];
 
 uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layoutOut,uint32_t flags)
 {
-  *(uint32_t *)(self + 1) = 0xffff0001;
+  fields::hkObjectCopier* pThis = reinterpret_cast<fields::hkObjectCopier*>(self);
+  pThis->m_memSizeAndRefCount = 0xffff0001;
   *self = reinterpret_cast<uint64_t>(hkObjectCopier_vftable);
   *(uint32_t *)(self + 2) = *layoutIn;
   uint32_t value1 = *layoutOut;

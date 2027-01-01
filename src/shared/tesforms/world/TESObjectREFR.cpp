@@ -5325,9 +5325,9 @@ uint32_t TESObjectREFR::TESObjectREFR_GetBypassHavokSettleOnLoad() const
 // src: PDB 1.10.155 name TESObjectREFR::SetBypassHavokSettleOnLoad; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectREFR_SetBypassHavokSettleOnLoad(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x20000000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags |= 0x20000000;
     } else {
-        fields[4] &= ~0x20000000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags &= ~0x20000000;
     }
 }
 
@@ -5405,9 +5405,9 @@ unsigned char TESObjectREFR::GetVisibleDistant()
 // src: PDB 1.10.155 name TESObjectREFR::SetVisibleDistant; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectREFR_SetVisibleDistant(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x8000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags |= 0x8000;
     } else {
-        fields[4] &= ~0x8000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags &= ~0x8000;
     }
 }
 
@@ -6448,7 +6448,7 @@ public:
     virtual void Unk187();
     virtual void Unk188();
     virtual void Unk189();
-    virtual TESObjectCELL* GetData();   // slot 190
+    virtual TESObjectCELL* GetSaveParentCell();   // slot 190
 
     char unk08[0x10 - 0x08];
     uint32_t iFormFlags;          // 10
@@ -6464,7 +6464,7 @@ bool TESObjectREFR_IsRefInExterior(TESObjectREFR* apRef, __int64)
     void* node = 0;
     TESObjectCELL* loaded = apRef->pParentCell;
     if (!loaded)
-        loaded = apRef->GetData();
+        loaded = apRef->GetSaveParentCell();
     if (loaded && !(loaded->flags & 1))
         node = loaded->pWorldSpace;
 
@@ -12184,7 +12184,7 @@ public:
     virtual void Slot112();
     virtual void Slot113();
     virtual void Slot114();
-    virtual void Apply(Handler* origin, bool immediate,
+    virtual void SendContainerChangedEvent(Handler* origin, bool immediate,
                        TESBoundObject* reference, uint32_t mode,
                        uint32_t formId, uint16_t group);
 };
@@ -12208,7 +12208,7 @@ void TESObjectREFR_UniqueIDUpdate(Handler* handler, TESObjectREFR* entry, int ai
         TESForm_SetFormRetainsID(entry, true);
         TESObjectREFR_Events_SendUniqueIDChange(uioldID, uioldbaseID, 0, uireferenceFormID, uibaseObjFormID);
     }
-    handler->Apply(handler, false, entry->data_pObjectReference, aiNumberDropped, uireferenceFormID, 0);
+    handler->SendContainerChangedEvent(handler, false, entry->data_pObjectReference, aiNumberDropped, uireferenceFormID, 0);
 }
 }   // namespace ns_TESObjectREFR_UniqueIDUpdate
 
@@ -14006,7 +14006,7 @@ bool TESContainer_ForEachContainerObject_lambda_ac7e0394(void* container, BaseCo
 
 // src: REASONED visits live inventory entries or falls back to the base container.
 void VisitReferenceInventoryEntries(unsigned char* reference, void* aspBipedAnim) {
-    unsigned char* inventory = *reinterpret_cast<unsigned char**>(reference + 0xF8);
+    unsigned char* inventory = reinterpret_cast<unsigned char*&>(reinterpret_cast<TESObjectREFR*>(reference)->pInventoryList);
     InventoryVisitorState initWorn = {reference, aspBipedAnim, 0, 0, nullptr, false, false};
     if (inventory) {
         BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(inventory + 0x78);
@@ -14016,7 +14016,7 @@ void VisitReferenceInventoryEntries(unsigned char* reference, void* aspBipedAnim
             BSReadWriteLock_UnlockRead(lock);
         }
     } else {
-        void* baseForm = *reinterpret_cast<void**>(reference + 0xE0);
+        void* baseForm = reinterpret_cast<void*&>(reinterpret_cast<TESObjectREFR*>(reference)->data.pObjectReference);
         if (baseForm) {
             const uint32_t containerComponent = 0x544E4343;  // CCNT
             void* container = TESForm_GetFormComponent_2(baseForm, containerComponent);
@@ -18248,7 +18248,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();    virtual void Run();
+    virtual void Unk05();    virtual void PopulateGraphNodesToTarget();
 };
 
 // Reasoned: forwards to the interface member at 0x48.
@@ -18262,7 +18262,7 @@ struct TESObjectREFR
 
 void TESObjectREFR::TESObjectREFR_Get3D_BSScrapArray()
 {
-    part.Run();
+    part.PopulateGraphNodesToTarget();
 }
 }   // namespace ns_TESObjectREFR_Get3D_BSScrapArray
 

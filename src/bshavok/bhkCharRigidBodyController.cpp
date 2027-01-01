@@ -1492,11 +1492,11 @@ void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141dcadf0  bshavok/bhkCharRigidBodyController.cpp:331
-void bhkNPCollisionObject_GetBody();
+const hknpBody* bhkNPCollisionObject_GetBody();
 
-void bhkCharRigidBodyController_GetBodyImpl(void)
+const hknpBody* bhkCharRigidBodyController_GetBodyImpl(void)
 {
-    bhkNPCollisionObject_GetBody();
+    return bhkNPCollisionObject_GetBody();
 }
 
 // @f4 0x141dcae00  bshavok/bhkCharRigidBodyController.cpp:342
@@ -1778,6 +1778,12 @@ void bhkCharRigidBodyController::SetWorldImpl(bhkWorld* apNewWorld)
 
 // @f4 0x141dcaf70  bshavok/bhkCharRigidBodyController.cpp:303
 namespace ns_bhkCharRigidBodyController_GetWorldImpl {
+struct bhkCharRigidBodyController
+{
+    char pad0[0x470];
+    uint64_t CharRigidBody_spCharRigidObject; // +0x470
+};
+
 typedef uint64_t (*MemberCallback_11)(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_27)(uint64_t);
 uint64_t bhkNPCollisionObject_IsPendingAddToWorld(uint64_t, uint32_t);
@@ -1794,7 +1800,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
         if ((value451 + 1) == 0) {
             const uint64_t callResult551 = bhkNPCollisionObject_IsPendingAddToWorld(self, (value451 + 1));
             if (static_cast<uint8_t>(callResult551) != 0) {
-                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
+                const uint64_t value641 = reinterpret_cast<bhkCharRigidBodyController*>(self)->CharRigidBody_spCharRigidObject;
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
                 if (value711 != 0) {
                     return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
@@ -1805,7 +1811,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
                 return static_cast<uint64_t>(0);
             }
         } else {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
+            const uint64_t value641 = reinterpret_cast<bhkCharRigidBodyController*>(self)->CharRigidBody_spCharRigidObject;
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
             if (value711 != 0) {
                 return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
@@ -4043,7 +4049,7 @@ struct Object3;
 struct Object
 {
     void* m0;
-    uint32_t m8;
+    uint32_t iAllocSize;
     uint8_t padc[0x4];
     uint8_t m10;
 };
@@ -4076,7 +4082,7 @@ uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* aValue, HandleBumpedCharacterCmd* apArg1)
 {
     StackObj20 tmp;
-    uint32_t value = aValue->m8;
+    uint32_t value = aValue->iAllocSize;
     tmp.m8 = aValue;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)aValue + 0x10, &tmp, value, 0x30);

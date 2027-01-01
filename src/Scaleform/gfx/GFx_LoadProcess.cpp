@@ -4097,18 +4097,32 @@ bool Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_IsVerboseActionErrors()
 }
 
 // @f4 0x142203a10  Scaleform/gfx/GFx_LoadProcess.h:530
+namespace Scaleform
+{
+namespace GFx
+{
+struct LoadProcess
+{
+    char pad0[0x30];
+    int64_t pBindProcess; // +0x30
+    uint64_t pLoadData; // +0x38
+};
+}
+}
+
 extern void Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(uint64_t);
 extern void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(uint64_t, uint64_t);
 
 void Scaleform_GFx_LoadProcess_OnAbandon(int64_t self,char started)
 {
+  Scaleform::GFx::LoadProcess* pThis = reinterpret_cast<Scaleform::GFx::LoadProcess*>(self);
   int64_t value1;
 
   if (started != '\0') {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(*(uint64_t *)(self + 0x38));
+    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(pThis->pLoadData);
   }
-  if (((*(int64_t *)(self + 0x30) != 0) && (started == '\0')) &&
-     (value1 = *(int64_t *)(*(int64_t *)(self + 0x30) + 0x38), value1 != 0)) {
+  if (((pThis->pBindProcess != 0) && (started == '\0')) &&
+     (value1 = *(int64_t *)(pThis->pBindProcess + 0x38), value1 != 0)) {
     Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState((uint64_t)(value1), (uint64_t)(3));
   }
 }

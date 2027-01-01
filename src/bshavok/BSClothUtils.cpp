@@ -287,21 +287,21 @@ BSClothUtils::BSInstantiationUtil::BSInstantiationUtil(NiAVObject* apCloth3d, BS
 
 // @f4 0x141dab3a0  bshavok/BSClothUtils.cpp:2606
 namespace ns_BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer {
-void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+hclBuffer* BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 
-void BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer(void)
+hclBuffer* BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer(void)
 {
-    BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+    return BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer
 
 // @f4 0x141dab3b0  bshavok/BSClothUtils.cpp:2612
 namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer {
-void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+hclBuffer* BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 
-void BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
+hclBuffer* BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
 {
-    BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+    return BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer
 
@@ -2745,7 +2745,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Vfunc3();
-    virtual Container* GetContainer();
+    virtual Container* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -2762,7 +2762,7 @@ uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(NiAVObject* apAVOb
                 NiObjectNET_RemoveExtraData(special, &CachedNameExtraDataNameSC);
             }
         } else {
-            Container* container = apAVObject->GetContainer();
+            Container* container = apAVObject->IsNode();
             if (container) {
                 uint32_t count = container->childCount;
                 for (uint32_t i = 0; i < count && result != 1; i++) {
@@ -3105,11 +3105,11 @@ struct Object4
 struct hclBufferDefinition
 {
     uint8_t pad0[0x2c];
-    unsigned char m2c;
+    unsigned char m_bufferLayout_m_elementsLayout_1_m_vectorConversion;
     uint8_t pad2d[0x3];
-    unsigned char m30;
+    unsigned char m_bufferLayout_m_elementsLayout_2_m_vectorConversion;
     uint8_t pad31[0x3];
-    unsigned char m34;
+    unsigned char m_bufferLayout_m_elementsLayout_3_m_vectorConversion;
 };
 
 extern unsigned char BSClothUtils_BSTriShapeBuffer_vftable[];
@@ -3142,17 +3142,17 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     apArg1->m_triangles_m_use16BitsIndices = 0x1;
     apArg1->m_triangles_m_numElements = triangleCount;
     mask = 0x200800000000000;
-    if (arBufferDefinition->m2c != 0xfa && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask) != 0)
+    if (arBufferDefinition->m_bufferLayout_m_elementsLayout_1_m_vectorConversion != 0xfa && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask) != 0)
     {
         BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m38, apArg1->spTriShape->VertexCount, &apArg1->pNormalBuffer);
     }
     int64_t mask2 = 0x401000000000000;
-    if ((&arBufferDefinition->m34)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->spTriShape)[0])) != 0)
+    if ((&arBufferDefinition->m_bufferLayout_m_elementsLayout_3_m_vectorConversion)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->spTriShape)[0])) != 0)
     {
         auto t1 = apArg1->spTriShape->VertexCount;
         BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, apArg1->m_biTangents, ((t1)), &apArg1->pBiNormalBuffer);
     }
-    if (0xfa != arBufferDefinition->m30 && (mask & BSGeometry_GetVertexDesc(apArg1->spTriShape)) != 0 && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask2) != 0)
+    if (0xfa != arBufferDefinition->m_bufferLayout_m_elementsLayout_2_m_vectorConversion && (mask & BSGeometry_GetVertexDesc(apArg1->spTriShape)) != 0 && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask2) != 0)
     {
         BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m50, (apArg1->spTriShape->VertexCount), &apArg1->pTangentBuffer);
     }
@@ -4410,9 +4410,10 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;  // a constant vector
 // vector, then the constants g_vectorfConstants_32_m128_f32_0 and g_vectorfConstants_3_m128_f32_0) into the output.
 void hclTransformSet_getDebugDisplayTransform(const hclTransformSet* object, __m128* transformOut)
 {
-    transformOut[0] = _mm_setzero_ps();
-    transformOut[1] = g_vectorfConstants_32_m128_f32_0;
-    transformOut[2] = g_vectorfConstants_3_m128_f32_0;
+    hkQsTransformf* pHkQsTransformf = reinterpret_cast<hkQsTransformf*>(transformOut);
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_translation) = _mm_setzero_ps();
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_rotation) = g_vectorfConstants_32_m128_f32_0;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_scale) = g_vectorfConstants_3_m128_f32_0;
 }
 }   // namespace ns_hclTransformSet_getDebugDisplayTransform
 

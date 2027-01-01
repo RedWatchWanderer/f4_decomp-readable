@@ -69,6 +69,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/TESObjectMISC.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1956,7 +1957,7 @@ public:
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual void GetFullNameLength();
-	virtual void GetFullName(uint32_t a_arg);  // 40
+	virtual void SetModel(uint32_t a_arg);  // 40
 
 	BSFixedString fullName;  // 08
 };
@@ -2002,7 +2003,7 @@ void BGSMod::Attachment::Mod::InitItemImpl()
 		SetLooseMod(looseMod);
 	}
 	if (HasNameFlag() && name.fullName.QLength())
-		name.GetFullName(0);
+		name.SetModel(0);
 	TESForm_SetInitialized(reinterpret_cast<uint32_t*>(this), true);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitItemImpl
@@ -2174,11 +2175,11 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     if (apLooseMod == 0) {
         return;
     }
-    const uint8_t formType = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
+    const uint8_t formType =reinterpret_cast<fields::TESObjectMISC*>(apLooseMod)->cFormType;
     if (formType != 0x23) {
         return;
     }
-    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
+    const uint32_t formFlags =reinterpret_cast<fields::TESObjectMISC*>(apLooseMod)->iFormFlags;
     if ((static_cast<uint8_t>((formFlags >> 7)) & 1) == 0) {
         return;
     }
@@ -4383,7 +4384,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; index < icount && result != 1; ++index) {
@@ -5125,14 +5126,14 @@ struct Mod
 {
     uint8_t pad0[0xb0];
     unsigned char mb0; // +0xb0
-    void HasFilterKeyword(BGSKeyword* apKeyword);
+    bool HasFilterKeyword(BGSKeyword* apKeyword);
 };
 
-void BGSTypedKeywordValueArray_4_HasKeyword(void*, BGSKeyword*);
+bool BGSTypedKeywordValueArray_4_HasKeyword(void*, BGSKeyword*);
 
-void Mod::HasFilterKeyword(BGSKeyword* apKeyword)
+bool Mod::HasFilterKeyword(BGSKeyword* apKeyword)
 {
-    BGSTypedKeywordValueArray_4_HasKeyword(&mb0, apKeyword);
+    return BGSTypedKeywordValueArray_4_HasKeyword(&mb0, apKeyword);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_HasFilterKeyword
 

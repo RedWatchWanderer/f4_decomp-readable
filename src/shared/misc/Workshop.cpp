@@ -10433,7 +10433,7 @@ struct TESObjectCELL
 struct TESObjectREFR
 {
     virtual void slot0();
-    virtual bool GetFormComponentType(void* owner, bool flag) throw();
+    virtual bool HasKeyword(void* owner, bool flag) throw();
 };
 
 // One element of the list.  src: reasoned name
@@ -10495,7 +10495,7 @@ int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(TESObjectCELL* self, Argu
 
         if (Workshop_WorkshopKeyword_pForm != NULL)
         {
-            if (element->filter.GetFormComponentType(Workshop_WorkshopKeyword_pForm, false))
+            if (element->filter.HasKeyword(Workshop_WorkshopKeyword_pForm, false))
             {
                 void** slot = (void**)BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(aFunc->arOUTWorkshopsA);
                 if (slot != NULL)
@@ -14375,7 +14375,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_df449300(Ni
     BSVisit::BSVisitControl result = BSVisit::kContinue;
     if (apAVObject != nullptr) {
         bhkNPCollisionObject* collision =
-            *reinterpret_cast<bhkNPCollisionObject**>(reinterpret_cast<char*>(apAVObject) + 0x100);
+            reinterpret_cast<bhkNPCollisionObject*&>(apAVObject->m_spCollisionObject);
         if (collision != nullptr && CallVirtualSlot<25>(collision) != nullptr) {
             hkAabb aabb;
             collision->GetAabb(aabb);

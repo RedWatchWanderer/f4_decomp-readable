@@ -41,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "types/BGSProcessParams.h"
 #include "MemoryManager.h"
 
 // @f4 0x1406c1a50  bsmain/BSQueuedResourceCollection.h:216

@@ -137,6 +137,7 @@ ActionInput_ctor(uint64_t *self,uint32_t aePriority,int64_t apRef,uint64_t apAct
              int64_t apTargetRef,uint32_t aActionData)
 
 {
+  fields::ActionInput* pThis = reinterpret_cast<fields::ActionInput*>(self);
   *self = (uint64_t)ActionInput_vftable;
   self[1] = apRef;
   if (apRef != 0) {
@@ -146,7 +147,7 @@ ActionInput_ctor(uint64_t *self,uint32_t aePriority,int64_t apRef,uint64_t apAct
   if (apTargetRef != 0) {
         _InterlockedIncrement((long *)((int *)(apTargetRef + 0x28)));
   }
-  self[3] = apAction;
+  reinterpret_cast<uint64_t&>(pThis->pAction) = apAction;
   *(uint32_t *)(self + 4) = aePriority;
   ((fields::ActionInput *)self)->ActionData_uiData = aActionData;
   return self;

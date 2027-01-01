@@ -1709,14 +1709,14 @@ struct BSGameSound {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint32_t unkB0;  // B0
-    uint16_t usSystemAttenuation;  // B4
+    uint16_t usStaticAttenuation;  // B4
 
     uint16_t BSGameSound_GetStaticAttenuation();
 };
 
 uint16_t BSGameSound::BSGameSound_GetStaticAttenuation()
 {
-    return usSystemAttenuation;
+    return usStaticAttenuation;
 }
 }   // namespace ns_BSGameSound_GetStaticAttenuation
 

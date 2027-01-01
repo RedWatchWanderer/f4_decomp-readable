@@ -321,14 +321,14 @@ struct KeyboardState
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void GetQueueEntry();
+    bool GetQueueEntry();
 };
 
-void Scaleform_GFx_KeyboardState_KeyQueue_Get(void*);
+bool Scaleform_GFx_KeyboardState_KeyQueue_Get(void*);
 
-void KeyboardState::GetQueueEntry()
+bool KeyboardState::GetQueueEntry()
 {
-    Scaleform_GFx_KeyboardState_KeyQueue_Get(&m18);
+    return Scaleform_GFx_KeyboardState_KeyQueue_Get(&m18);
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_GetQueueEntry
 

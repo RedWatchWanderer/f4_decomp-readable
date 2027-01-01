@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "layout/NiBlendInterpolator.h"
 #include "layout/NiTFlags_unsigned_char.h"
+#include "types/NiBlendInterpolator.h"
 
 // @f4 0x141c24930  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:51
 namespace ns_NiBlendTransformInterpolator_StoreSingleValue {
@@ -593,13 +594,13 @@ uint8_t NiBlendInterpolator_GetSingleUpdateTime(layout::NiBlendInterpolator* sel
 // @f4 0x141c25030  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:246
 extern float NiBlendInterpolator_INVALID_TIME;
 
-uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, uint64_t kItem)
+uint8_t NiBlendInterpolator_GetUpdateTimeForItem(NiBlendInterpolator* self, uint64_t fTime, uint64_t kItem)
 {
     const uint64_t interpolator = *reinterpret_cast<const uint64_t*>(kItem);
     if (interpolator != 0) {
         const float normalizedWeight = *reinterpret_cast<const float*>(kItem + 0xc);
         if (_mm_cvtss_f32(_mm_setzero_ps()) != normalizedWeight) {
-            const uint8_t flags = *reinterpret_cast<const uint8_t*>(self + 0x18);
+            const uint8_t flags =reinterpret_cast<const uint8_t&>(self->m_uFlags);
             if ((flags & 1) != 0) {
                 *reinterpret_cast<uint32_t*>(fTime) = *reinterpret_cast<const uint32_t*>(kItem + 0x18);
             }

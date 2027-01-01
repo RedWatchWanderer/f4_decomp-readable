@@ -270,16 +270,16 @@ namespace ns_hkbFootIkDriver_getErrorOutTranslation {
 
 class hkbFootIkDriver {
 public:
-    void getAlignWithGroundRotation(hkQuaternionf& alignWithGroundRotation) const;
+    void getErrorOutTranslation(hkQuaternionf& alignWithGroundRotation) const;
 
     uint8_t pad00[0x20];                        // hkReferencedObject, m_internalLegData
     hkVector4f m_errorOutTranslation;
     hkQuaternionf m_alignWithGroundRotation;
 };
 
-// Copies out the vector stored at 0x20. The symbol names this getAlignWithGroundRotation, but the code reads the
+// Copies out the vector stored at 0x20. The symbol names this getErrorOutTranslation, but the code reads the
 // field the layout calls m_errorOutTranslation; the next function (0x1417262b0) reads m_alignWithGroundRotation.
-void hkbFootIkDriver::getAlignWithGroundRotation(hkQuaternionf& errorOutTranslation) const
+void hkbFootIkDriver::getErrorOutTranslation(hkQuaternionf& errorOutTranslation) const
 {
     errorOutTranslation.m_vec.m_quad = m_errorOutTranslation.m_quad;
 }

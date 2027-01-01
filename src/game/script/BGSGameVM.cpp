@@ -769,6 +769,12 @@ void GameVM::ForceFullUpdate( float aTimeInMS )
 
 // @f4 0x141372f30  game/script/BGSGameVM.cpp:1308
 namespace ns_GameVM_UnregisterForAllEvents_BSTSmartPointer {
+struct GameVM
+{
+    char pad0[0xB0];
+    char* pImpl; // +0xB0
+};
+
 void GameScript_AnimCallbackMgr_RemoveAllEvents(char*);
 void GameScript_CombatEventHandler_UnregisterForAllHitEvents(char*, char*, char*);
 void GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(char*, char*, char*);
@@ -826,7 +832,7 @@ void GameVM_UnregisterForAllEvents_BSTSmartPointer(char* self, char* apObject)
     char* trackedStatsEventHandler = BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
     GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(trackedStatsEventHandler, apObject);
     GameScript_WaitEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, apObject);
-    char* value39 = *reinterpret_cast<char**>((self + 0xB0));
+    char* value39 =reinterpret_cast<GameVM*>(self)->pImpl;
     (*reinterpret_cast<void (***)(char*, char*)>(value39))[42](value39, apObject);
 }
 }   // namespace ns_GameVM_UnregisterForAllEvents_BSTSmartPointer
@@ -1492,9 +1498,15 @@ void GameVM::EndSaveLoad()
 // @f4 0x141374150  game/script/BGSGameVM.cpp:1884
 namespace ns_GameVM_DumpStackFrameToLog {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
+struct GameVM
+{
+    char pad0[0xC0];
+    char* pDebugInterface; // +0xC0
+};
+
 void GameVM_DumpStackFrameToLog(char* self, char* auiStackID, char* auiFrame)
 {
-    char* debugInterface = *reinterpret_cast<char**>((self + 0xC0));
+    char* debugInterface =reinterpret_cast<GameVM*>(self)->pDebugInterface;
     if (debugInterface != 0) {
         (*reinterpret_cast<void (***)(char*, char*, char*, uint32_t)>(debugInterface))[2](debugInterface, auiStackID, auiFrame, 0);
     }
@@ -6752,8 +6764,8 @@ void BSFixedString_dtor(RefSlot*);
 struct EntryTable {
     uint32_t unk00;
     uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -6812,8 +6824,8 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTab
     {
         self->count = 0;
     }
-    self->unk08 = self->count;
-    self->unk0c = self->count;
+    self->uiFree = self->count;
+    self->uiLastFree = self->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
@@ -6907,8 +6919,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSy
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -6944,8 +6956,8 @@ void BSTScatterTableBase_KillTable_PerkFragments(EntryTable* table, EntryCallbac
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_PerkFragments
 
@@ -6972,8 +6984,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, QuestFragments** shar
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -7009,8 +7021,8 @@ void BSTScatterTableBase_KillTable_QuestFragments(EntryTable* table, EntryCallba
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_QuestFragments
 
@@ -7104,8 +7116,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSy
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -7141,8 +7153,8 @@ void BSTScatterTableBase_KillTable_TerminalFragments(EntryTable* table, EntryCal
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TerminalFragments
 
@@ -9225,11 +9237,20 @@ DispatchObject* BSScript_ISavePatcherInterface_ctor(DispatchObject* self)
 }   // namespace ns_BSScript_ISavePatcherInterface_ctor
 
 // @f4 0x14137da20
+namespace BSScript
+{
+struct IStackCallbackFunctor
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+}
+
 extern void* BSScript_IStackCallbackFunctor_vftable[];
 
 void** BSScript_IStackCallbackFunctor_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<BSScript::IStackCallbackFunctor*>(apThis)->uiRefCount = 0;
 	*apThis = BSScript_IStackCallbackFunctor_vftable;
 	return apThis;
 }

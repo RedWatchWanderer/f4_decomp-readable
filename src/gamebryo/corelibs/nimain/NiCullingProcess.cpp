@@ -344,13 +344,13 @@ namespace ns_NiCullingProcess_GetRTTI {
 class NiRTTI;
 extern char NiCullingProcess_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class NiCullingProcess
 {
 public:
     const void* NiCullingProcess_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NiCullingProcess_GetRTTI() const
+const void* NiCullingProcess::NiCullingProcess_GetRTTI() const
 {
     return &NiCullingProcess_ms_RTTI;
 }

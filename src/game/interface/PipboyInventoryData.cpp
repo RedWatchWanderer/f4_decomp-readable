@@ -2336,10 +2336,10 @@ void ForEachComponent(BSTArray<ComponentEntry>* apComponents, const F& arFunctor
 class PipboyInventoryData
 {
 public:
-    void AddComponents(const BGSInventoryItem* apInventoryItem);
+    void RemoveComponents(const BGSInventoryItem* apInventoryItem);
 };
 
-void PipboyInventoryData::AddComponents(const BGSInventoryItem* apInventoryItem)
+void PipboyInventoryData::RemoveComponents(const BGSInventoryItem* apInventoryItem)
 {
     if (apInventoryItem->pObject->formType == 0x23)
     {

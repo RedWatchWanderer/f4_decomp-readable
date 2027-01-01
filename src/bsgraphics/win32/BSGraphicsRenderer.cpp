@@ -8769,11 +8769,11 @@ unsigned int BSGraphics::Renderer::GetTextureDataSize(const Texture* apTexture)
 }   // namespace ns_BSGraphics_Renderer_GetTextureDataSize
 
 // @f4 0x141d0f7e0  bsgraphics/win32/BSGraphicsRenderer.cpp:5306
-void BSGraphics_Renderer_GetTextureDataSize();
+unsigned int BSGraphics_Renderer_GetTextureDataSize();
 
-void BSGraphics_Renderer_GetTextureTotalSize(void)
+unsigned int BSGraphics_Renderer_GetTextureTotalSize(void)
 {
-    BSGraphics_Renderer_GetTextureDataSize();
+    return BSGraphics_Renderer_GetTextureDataSize();
 }
 
 // @f4 0x141d0f7f0  bsgraphics/win32/BSGraphicsRenderer.cpp:5261
@@ -12135,7 +12135,7 @@ void BSGraphics_Renderer_RegisterForAlphaTestZPrePass(uint8_t* self, bool abFirs
             *(uint32_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305318) = auiNumIndices;
             *(uint64_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305310) = (uint64_t)apSegmentData;
             *(uint64_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305320) = (uint64_t)apTexture;
-            *(uint32_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305330) = *(uint32_t*)(arTexCoordTransform);
+            *(uint32_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305330) = reinterpret_cast<uint32_t&>(reinterpret_cast<::NiColorA*>(arTexCoordTransform)->r);
             *(uint32_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305334) = ((NiColorA*)arTexCoordTransform)->g;
             *(uint32_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305338) = ((NiColorA*)arTexCoordTransform)->b;
             *(uint32_t*)(((uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630533c) = ((NiColorA*)arTexCoordTransform)->a;
@@ -12155,7 +12155,7 @@ void BSGraphics_Renderer_RegisterForAlphaTestZPrePass(uint8_t* self, bool abFirs
             *(uint32_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5318) = auiNumIndices;
             *(uint64_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5310) = (uint64_t)apSegmentData;
             *(uint64_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5320) = (uint64_t)apTexture;
-            *(uint32_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5330) = *(uint32_t*)(arTexCoordTransform);
+            *(uint32_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5330) = reinterpret_cast<uint32_t&>(reinterpret_cast<::NiColorA*>(arTexCoordTransform)->r);
             *(uint32_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5334) = ((NiColorA*)arTexCoordTransform)->g;
             *(uint32_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5338) = ((NiColorA*)arTexCoordTransform)->b;
             *(uint32_t*)(((uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e533c) = ((NiColorA*)arTexCoordTransform)->a;
@@ -12194,7 +12194,7 @@ namespace ns_BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass {
 extern std::atomic<uint32_t> BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount;
 extern unsigned char BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[];
 
-void BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass(uint64_t self, uint64_t apMergeInstancedTriShape, uint64_t aNumIndices, uint64_t apTexture, uint64_t apAlpha, uint64_t aCullMode, uint64_t aClampMode, uint64_t aDepthBiasMode, uint64_t arTexCoordTransform)
+void BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass(uint64_t self, uint64_t apMergeInstancedTriShape, uint64_t aNumIndices, uint64_t apTexture, uint64_t apAlpha, uint64_t aCullMode, uint64_t aClampMode, uint64_t aDepthBiasMode, ::NiColorA* arTexCoordTransform)
 {
     const uint32_t index = (&BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount)->fetch_add(1);
     if (index >= 0x4000) {
@@ -12203,13 +12203,13 @@ void BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass(uint64_t sel
     *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA)) = apMergeInstancedTriShape;
     *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x18) = apAlpha;
     *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x10) = apTexture;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arTexCoordTransform);
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(arTexCoordTransform->r);
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x20) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arTexCoordTransform + 0x4);
+    const uint32_t value7 = reinterpret_cast<const uint32_t&>(arTexCoordTransform->g);
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x24) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arTexCoordTransform + 0x8);
+    const uint32_t value9 = reinterpret_cast<const uint32_t&>(arTexCoordTransform->b);
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x28) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arTexCoordTransform + 0xc);
+    const uint32_t value11 = reinterpret_cast<const uint32_t&>(arTexCoordTransform->a);
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x8) = static_cast<uint32_t>(aNumIndices);
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x2c) = value11;
     *reinterpret_cast<uint16_t*>((static_cast<uint64_t>(index) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0xc) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(aCullMode)));
@@ -16407,12 +16407,13 @@ namespace BSGraphics
     // src: PC_PDB_2019 enum BSGraphics::SetRenderTargetMode (enumerator names reasoned from their use here)
     enum SetRenderTargetMode
     {
-        SRTM_CLEAR = 0,
-        SRTM_CLEAR_DEPTH = 1,
-        SRTM_CLEAR_STENCIL = 2,
-        SRTM_RESTORE = 3,
-        SRTM_NO_CLEAR = 4,
-        SRTM_INIT = 5,
+        SRTM_CLEAR,
+        SRTM_CLEAR_DEPTH,
+        SRTM_CLEAR_STENCIL,
+        SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
+        SRTM_FORCE_COPY_RESTORE,
+        SRTM_INIT
     };
 
     // src: PC_PDB_2019 struct BSGraphics::RendererShadowState (2320 bytes; gaps for the members not used here)

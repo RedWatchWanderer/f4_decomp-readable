@@ -1440,10 +1440,19 @@ void BSParticleShaderCubeEmitter_SetEnvCubeSize(layout::BSParticleShaderCubeEmit
 // @f4 0x140390aa0  bsshader/shaders/BSParticleShaderEmitter.h:257
 namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector {
 // src: REASONED copies the observed fields in order.
+struct BSParticleShaderCubeEmitter
+{
+    char pad0[0xF34];
+    uint32_t kFrameVelocityVector_x; // +0xF34
+    uint32_t kFrameVelocityVector_y; // +0xF38
+    uint32_t kFrameVelocityVector_z; // +0xF3C
+};
+
 void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* aVect) {
-    dest[973] = aVect[0];
-    dest[974] = aVect[1];
-    dest[975] = aVect[2];
+    BSParticleShaderCubeEmitter* pThis = reinterpret_cast<BSParticleShaderCubeEmitter*>(dest);
+    pThis->kFrameVelocityVector_x = aVect[0];
+    pThis->kFrameVelocityVector_y = aVect[1];
+    pThis->kFrameVelocityVector_z = aVect[2];
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector
 

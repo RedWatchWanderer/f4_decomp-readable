@@ -1389,6 +1389,17 @@ void JobListManager_SetThreadStageJob(void)
 
 // @f4 0x140cbdf50  game/misc/JobListManager.cpp:1232
 namespace ns_JobListManager_PlayerClothFilter {
+namespace BSClothUtils
+{
+struct BSTransformSet
+{
+    char pad0[0x88];
+    uint64_t BoneMap_pBuffer; // +0x88
+    char pad90[0xF8];
+    unsigned int uiRootIdx; // +0x188
+};
+}
+
 uint64_t TESObjectREFR_FindReferenceFor3D(uint64_t);
 
 extern uint64_t pPlayer;
@@ -1397,9 +1408,9 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
     bool bplayerCloth;
     if (apTransformSet != 0) {
-        const uint32_t rootIdx = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
+        const uint32_t rootIdx =reinterpret_cast<BSClothUtils::BSTransformSet*>(apTransformSet)->uiRootIdx;
         if (rootIdx != 0xffffffffu) {
-            const uint64_t boneMapBuffer = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
+            const uint64_t boneMapBuffer =reinterpret_cast<BSClothUtils::BSTransformSet*>(apTransformSet)->BoneMap_pBuffer;
             const uint64_t player = pPlayer;
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(boneMapBuffer + (static_cast<uint64_t>(rootIdx) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);

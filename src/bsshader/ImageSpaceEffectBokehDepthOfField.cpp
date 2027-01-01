@@ -5,6 +5,7 @@
 #include <atomic>
 #include "shared/NiTMallocInterface.h"
 #include "MemoryManager.h"
+#include "types/ImageSpaceEffectOption.h"
 
 // @f4 0x142874cf0  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:45
 namespace ns_ImageSpaceEffectBokehDepthOfField_dtor {
@@ -260,11 +261,11 @@ void ImageSpaceEffectBokehDepthOfField_Setup(ImageSpaceEffectBokehDepthOfField* 
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_Setup
 
 // @f4 0x142875330  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:341
-void DOFIsActive();
+bool DOFIsActive();
 
-void ImageSpaceEffectBokehDepthOfField_IsActive(void)
+bool ImageSpaceEffectBokehDepthOfField_IsActive(void)
 {
-    DOFIsActive();
+    return DOFIsActive();
 }
 
 // @f4 0x142875c90  gamebryo/corelibs/nimain/NiTArray.inl:19

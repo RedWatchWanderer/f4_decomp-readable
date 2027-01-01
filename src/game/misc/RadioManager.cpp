@@ -7851,7 +7851,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	HashEntry* buckets; // 20
@@ -7884,7 +7884,7 @@ void BSTScatterTableBase_KillTable_SceneChannel_Handles(HashTable* table, Releas
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SceneChannel_Handles
 
@@ -7976,7 +7976,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	HashEntry* buckets; // 20
@@ -8010,7 +8010,7 @@ void BSTScatterTableBase_KillTable_lambda_4ff32c8f(HashTable* table, void* aFunc
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_4ff32c8f
 
@@ -8029,7 +8029,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	HashEntry* buckets; // 20
@@ -8063,7 +8063,7 @@ void BSTScatterTableBase_KillTable_lambda_6e35c7d1(HashTable* table, void* aFunc
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_6e35c7d1
 
@@ -8205,7 +8205,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	HashEntry* buckets; // 20
@@ -8239,7 +8239,7 @@ void BSTScatterTableBase_KillTable_lambda_11de3acc(HashTable* table, void* aFunc
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_11de3acc
 
@@ -9692,10 +9692,19 @@ PipboyFrequencyDetectionEvent* RadioManager_PipboyFrequencyDetectionEvent_ctor(P
 
 // @f4 0x140cce340  game/misc/RadioManager.h:59
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+namespace RadioManager
+{
+struct PipboyRadioTuningEvent
+{
+    float fFrequency; // +0x0
+    char bTemporary; // +0x4
+};
+}
+
 char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, uint8_t abTemporary)
 {
-    *reinterpret_cast<float*>(self) = afFrequency;
-    *((self + 0x4)) = abTemporary;
+    reinterpret_cast<RadioManager::PipboyRadioTuningEvent*>(self)->fFrequency = afFrequency;
+    reinterpret_cast<RadioManager::PipboyRadioTuningEvent*>(self)->bTemporary = abTemporary;
     return self;
 }
 
@@ -10571,7 +10580,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	HashEntry* buckets; // 20
@@ -10600,11 +10609,11 @@ void BSTScatterTableBase_dtor_Handles(HashTable* table)
 		table->count = 0;
 		table->limit = 0;
 		table->buckets = 0;
-		table->unk0C = 0;
+		table->uiLastFree = 0;
 	} else {
 		table->count = 0;
 		table->limit = 0;
-		table->unk0C = 0;
+		table->uiLastFree = 0;
 	}
 }
 }   // namespace ns_BSTScatterTableBase_dtor_Handles
@@ -12357,22 +12366,22 @@ void* BSTScatterTableHeapAllocator_Allocate_Handles(ArrayAllocator*, uint32_t au
 
 // @f4 0x140cd0f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -12383,22 +12392,22 @@ void NiCamera::BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 
 // @f4 0x140cd0f80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

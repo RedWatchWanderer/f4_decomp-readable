@@ -88,6 +88,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
+#include "fields/BGSSaveGameBuffer.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1830,7 +1831,7 @@ public:
     virtual void Start(CombatPath*);
     virtual void Update(CombatPath*);
     virtual void Fail(CombatPath*);
-    virtual void Finish(CombatPath*); // src: PC_PDB_2019 0x141012880. Slot inferred from the removal callback.
+    virtual void Shutdown(CombatPath*); // src: PC_PDB_2019 0x141012880. Slot inferred from the removal callback.
 
     NiPointer<CombatPathController> spNextController;
 };
@@ -1891,7 +1892,7 @@ void CombatPath::RemovePathController(CombatPathController* apPathController)
             previous->spNextController = apPathController->spNextController;
     }
     apPathController->spNextController = nullptr;
-    apPathController->Finish(this);
+    apPathController->Shutdown(this);
     apPathController->DecRefCount();
 }
 }   // namespace ns_CombatPath_RemovePathController
@@ -2333,12 +2334,12 @@ void CombatPath::SetSearchRadius(float afRadius)
 // @f4 0x1411dad60  game/ai/combat/CombatPath.cpp:544
 namespace ns_CombatPath_SetSearchDistance {
 struct CombatSettings;
-struct CombatController;
+struct CombatPath;
 
 struct CombatControllerOperations
 {
     void (*reserved[17])();
-    CombatSettings* (*GetRequest)(CombatController*);
+    CombatSettings* (*GetRequest)(CombatPath*);
 };
 
 struct CombatSettings
@@ -2347,14 +2348,14 @@ struct CombatSettings
     float responseTime;
 };
 
-struct CombatController
+struct CombatPath
 {
     const CombatControllerOperations* operations;
 
     void CombatPath_SetSearchDistance(float responseTime);
 };
 
-void CombatController::CombatPath_SetSearchDistance(float afDistance)
+void CombatPath::CombatPath_SetSearchDistance(float afDistance)
 {
     operations->GetRequest(this)->responseTime = afDistance;
 }
@@ -3476,10 +3477,16 @@ void CombatPathRequestOrbit::LoadGame(unsigned __int64 apLoadGameBuffer)
 }   // namespace ns_CombatPathRequestOrbit_LoadGame
 
 // @f4 0x1411dcd60  game/ai/combat/CombatPath.cpp:1211
+struct CombatPathRequestLanding
+{
+    void* spRequest; // +0x0
+    int hLandingRef; // +0x8
+};
+
 void** CombatPathRequestLanding_ctor(void** apThis)
 {
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
+	reinterpret_cast<CombatPathRequestLanding*>(apThis)->spRequest = 0;
+	reinterpret_cast<CombatPathRequestLanding*>(apThis)->hLandingRef = 0;
 	return apThis;
 }
 
@@ -4225,6 +4232,7 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apSaveGameBuffer;
+    fields::BGSSaveGameBuffer* pBGSSaveGameBuffer = reinterpret_cast<fields::BGSSaveGameBuffer*>(a1);
     float v1;
     int64_t destinationArrayBuffer;
     uint32_t v3;
@@ -4244,13 +4252,13 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
             destinationArrayBuffer = *(int64_t *)self;
             ((BGSWorldLocation *)((uint8_t *)(destinationArrayBuffer + index)))->SaveGame((BGSSaveGameBuffer *)(a1));
             v1 = *(float *)((uint8_t *)(destinationArrayBuffer + index) + 0x18);
-            v3 = *(int *)(a1 + 0x14) + 4;
-            if (v3 > *(uint32_t *)(a1 + 0x10)) {
+            v3 = pBGSSaveGameBuffer->iBufferPosition + 4;
+            if (v3 > pBGSSaveGameBuffer->iBufferSize) {
                 ((BGSSaveGameBuffer *)(a1))->ExpandBuffer(v3);
             }
             index += 0x20;
-            *(float *)((uint64_t)*(uint32_t *)(a1 + 0x14) + *(int64_t *)(a1 + 8)) = v1;
-            *(uint32_t *)(a1 + 0x14) = v3;
+            *(float *)((uint64_t)pBGSSaveGameBuffer->iBufferPosition + *(int64_t *)(a1 + 8)) = v1;
+            pBGSSaveGameBuffer->iBufferPosition = v3;
             --v4;
         } while (v4 != 0);
     }
@@ -6203,6 +6211,12 @@ extern "C" CombatAnimatedPath* CombatAnimatedPath_ctor(CombatAnimatedPath* self,
 
 // @f4 0x1411df380  game/ai/combat/CombatPath.cpp:1983
 namespace ns_CombatAnimatedPath_Update {
+struct CombatAnimatedPath
+{
+    char pad0[0x10];
+    int hActor; // +0x10
+};
+
 struct CombatPathController {
     virtual void s0();
     virtual void s1();
@@ -6267,7 +6281,7 @@ void CombatAnimatedPath_Update(__int64 self)
     unsigned int t31;
     __int64 t35;
     unsigned int t37;
-    v1008 = (unsigned int)(*(int*)((char*)(self) + 16));
+    v1008 = (unsigned int)(reinterpret_cast<CombatAnimatedPath*>(self)->hActor);
     v1010 = (__int64)&spactor;
     v1011 = (__int64)&v_lh0;
     *(__int64*)((char*)((__int64)&spactor)) = (__int64)0;

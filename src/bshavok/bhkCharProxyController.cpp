@@ -1745,11 +1745,11 @@ uint32_t* bhkCharProxyController_GetBodyIdImpl(IndexedSource* self, uint32_t* re
 }   // namespace ns_bhkCharProxyController_GetBodyIdImpl
 
 // @f4 0x141dc54b0  bshavok/bhkCharProxyController.cpp:1029
-void bhkNPCollisionObject_GetBody();
+const hknpBody* bhkNPCollisionObject_GetBody();
 
-void bhkCharProxyController_GetBodyImpl(void)
+const hknpBody* bhkCharProxyController_GetBodyImpl(void)
 {
-    bhkNPCollisionObject_GetBody();
+    return bhkNPCollisionObject_GetBody();
 }
 
 // @f4 0x141dc54c0  bshavok/bhkCharProxyController.cpp:1037
@@ -2490,7 +2490,7 @@ public:
     bhkCharacterProxy* m_proxy;
 
 private:
-    virtual bool RemovePhysicsStepSubscriptionsImpl();
+    virtual bool AddPhysicsStepSubscriptionsImpl();
 };
 
 static bool StartSteps(bhkCharacterProxy* proxy)
@@ -2503,7 +2503,7 @@ static bool StartSteps(bhkCharacterProxy* proxy)
     return false;
 }
 
-bool bhkCharProxyController::RemovePhysicsStepSubscriptionsImpl()
+bool bhkCharProxyController::AddPhysicsStepSubscriptionsImpl()
 {
     if (!m_proxy->m_bSubscribed)
     {
@@ -3413,7 +3413,7 @@ struct Object3;
 struct Object
 {
     void* m0;
-    uint32_t m8;
+    uint32_t iAllocSize;
     uint8_t padc[0x4];
     uint8_t m10;
 };
@@ -3446,7 +3446,7 @@ uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 uint32_t BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(Object* aValue, HandleBumpedCharacterCmd* apArg1)
 {
     StackObj20 tmp;
-    uint32_t value = aValue->m8;
+    uint32_t value = aValue->iAllocSize;
     tmp.m8 = aValue;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)aValue + 0x10, &tmp, value, 0x30);

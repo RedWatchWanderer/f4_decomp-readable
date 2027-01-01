@@ -2654,11 +2654,11 @@ static __forceinline KeyPair* scanList(
 }
 
 struct hk1AxisSweepT {
-    static int32_t collide(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
+    static int32_t collidePadding2(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
 };
 
 // src: PC_PDB_2019 0x1419e5d50
-int32_t hk1AxisSweepT::collide(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
+int32_t hk1AxisSweepT::collidePadding2(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
     numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;
@@ -2856,11 +2856,11 @@ static __forceinline KeyPair* scanList(
 }
 
 struct hk1AxisSweepT {
-    static int32_t collide(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
+    static int32_t collidePadding2(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
 };
 
 // src: PC_PDB_2019 0x1419e6080
-int32_t hk1AxisSweepT::collide(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
+int32_t hk1AxisSweepT::collidePadding2(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
     numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;

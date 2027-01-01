@@ -272,25 +272,26 @@ void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   NiPSysModifier_SaveBinary();
   reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(*(uint64_t *)&((fields::NiPSysGravityModifier *)self)->m_pkGravityObj));
   NiPoint3_SaveBinary((uint64_t)(self + 0x38),(uint64_t)(kStream));
-  int64_t *value1 = (int64_t *)kStream[0x74];
+  int64_t *value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x44), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x48), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x4c), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x50), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x54), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x58), (uint64_t)(1));
   value1[1] += value2;
 }

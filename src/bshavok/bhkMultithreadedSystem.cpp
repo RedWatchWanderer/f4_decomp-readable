@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/bhkThreadPool.h"
 
 // @f4 0x141db8ff0  bshavok/bhkMultithreadedSystem.cpp:284
 uint64_t bhkMultithreadedSystem_QuitMTSystem();
@@ -600,6 +601,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 // pool's event (the handle its +0x28 record holds).
 void bhkThreadPool_waitForCompletion(bhkThreadPool* object)
 {
-    void** event = *reinterpret_cast<void***>(reinterpret_cast<char*>(object) + 0x28);
+    void** event = reinterpret_cast<void**&>(object->pWaitJobListEventFlag);
     WaitForSingleObjectEx(*event, 0xFFFFFFFF, 0);
 }

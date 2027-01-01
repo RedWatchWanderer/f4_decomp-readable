@@ -958,20 +958,21 @@ TESRace* TESRace_GetSoundTagComponent(TESRace* self) { return (TESRace*)(self + 
 
 // @f4 0x1406029b0  shared/tesforms/character/TESRace.cpp:3847
 namespace ns_TESRace_GetSoundForTag {
+struct BGSSoundDescriptorForm;
 struct TESRace;
 
 struct TESRace
 {
     uint8_t pad0[0x380];
     unsigned char m8; // +0x8
-    void GetSoundForTag();
+    BGSSoundDescriptorForm* GetSoundForTag();
 };
 
-void BGSSoundTagComponent_LookupTag(void*);
+BGSSoundDescriptorForm* BGSSoundTagComponent_LookupTag(void*);
 
-void TESRace::GetSoundForTag()
+BGSSoundDescriptorForm* TESRace::GetSoundForTag()
 {
-    BGSSoundTagComponent_LookupTag(&m8);
+    return BGSSoundTagComponent_LookupTag(&m8);
 }
 }   // namespace ns_TESRace_GetSoundForTag
 
@@ -7450,7 +7451,7 @@ class TESForm
 public:
     virtual void unknown000();
     virtual void GetFormComponentType();
-    virtual void InitializeDataComponent(TESForm* other);
+    virtual void InitItem(TESForm* other);
 };
 
 class Group
@@ -7472,7 +7473,7 @@ uint32_t Group::BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Sou
     {
         TESForm* element = *item;
         TESForm** target = arFunctor->apOwnerForm;
-        element->InitializeDataComponent(*target);
+        element->InitItem(*target);
     }
     return BSContainer::Continue;
 }
@@ -8909,13 +8910,18 @@ VtableObject* BGSTextureModel_ctor(VtableObject* object)
 
 // @f4 0x14060c420  shared/tesforms/character/TESRace.h:349
 namespace ns_EquipSlotData_ctor {
+struct EquipSlotData
+{
+    void* pEquipSlot; // +0x0
+};
+
 class BGSEquipSlot;
 struct EquipSlotData;
 void BSFixedString_ctor_2(void*, void*);
 
 void* EquipSlotData_ctor(void* apArg1, void* apEquipSlot, void* arEquipSlotNode)
 {
-    *reinterpret_cast<void**>(apArg1) = apEquipSlot;
+    reinterpret_cast<EquipSlotData*>(apArg1)->pEquipSlot = apEquipSlot;
     void* temp = apArg1;
     apArg1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
     apEquipSlot = arEquipSlotNode;

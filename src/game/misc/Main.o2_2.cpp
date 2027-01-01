@@ -75,6 +75,7 @@
 #include "BSTScatterTable.h"
 #include "shared/BSTTuple.h"
 #include "BSTObjectArena.h"
+#include "types/BSAudioInit.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSFootstepEvent;
@@ -595,6 +596,14 @@ void Main::OnIdle_TreeUpdate()
 }   // namespace ns_Main_OnIdle_TreeUpdate
 
 // @f4 0x140d39910  game/misc/Main.cpp:4630
+struct Main
+{
+    char pad0[0x2A];
+    char bFreezeTime; // +0x2A
+    char pad2B[0x1A5];
+    char bInMenuMode; // +0x1D0
+};
+
 char* TES_GetSkyCell(char*);
 void TESObjectCELL_CheckSkyCellActorsProcessLevel(char*);
 void ProcessLists_ChangeProcessLevelTempList(char*);
@@ -610,9 +619,9 @@ extern char* tes;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_OnIdle_AI(char* self)
 {
-    uint8_t value1 = *((self + 0x1D0));
+    uint8_t value1 = reinterpret_cast<Main*>(self)->bInMenuMode;
     if (value1 == 0) {
-        uint8_t value2 = *((self + 0x2A));
+        uint8_t value2 = reinterpret_cast<Main*>(self)->bFreezeTime;
         if (value2 == 0) {
             char* result4 = TES_GetSkyCell(tes);
             if (result4 != 0) {
@@ -778,9 +787,10 @@ void GameVM_UpdateTime(void*);
 void Main_OnIdle_UpdateTimer(TimerState* timerState)
 {
     uint8_t* state = (uint8_t*)timerState;
+    Main* pMain = reinterpret_cast<Main*>(state);
     appTimer_bUseGlobalTimeMultiplierTarget = bChangeTimeMultSlowly_uValue_str;
 
-    if (state[0x1D0] == 0) {
+    if (pMain->bInMenuMode == 0) {
         BSTimer_UpdateGlobalTimeMultiplier();
     }
 
@@ -790,7 +800,7 @@ void Main_OnIdle_UpdateTimer(TimerState* timerState)
 
     bhkWorld_fTauRatio = fHavokTauRatio_uValue_str;
 
-    if (state[0x1D0] == 0) {
+    if (pMain->bInMenuMode == 0) {
         uint8_t* timerObject = BSTSingletonSDMBase_pinstanceS_VATS;
         float delta = appTimer_fDelta;
         uint8_t isMode1 = (*(uint32_t*)(timerObject + 0x40) == 1);
@@ -799,7 +809,7 @@ void Main_OnIdle_UpdateTimer(TimerState* timerState)
     }
 
     float outDelta;
-    if (state[0x1D0] != 0) {
+    if (pMain->bInMenuMode != 0) {
         outDelta = 0.0f;
     } else {
         outDelta = appTimer_fDelta;
@@ -3204,6 +3214,8 @@ static __forceinline void Help_1(__int64& a0, float& v1009, float& v1010, float&
 
 void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
 {
+    NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(apObject);
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arDelta);
     float v1004;
     float v1005;
     float v1006;
@@ -3219,13 +3231,13 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
     unsigned int v1074;
     __int64 v1084;
     if (apObject != (__int64)0) {
-        v1004 = *(float*)((char*)(apObject) + 160);
-        v1005 = *(float*)((char*)(arDelta) + 4);
-        v1006 = *(float*)((char*)(arDelta) + 8);
+        v1004 = pNiAVObject->m_kWorld.m_Translate.x;
+        v1005 = pNiPoint3->y;
+        v1006 = pNiPoint3->z;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1009 = v1004 + *(float*)((char*)(arDelta));
-        v1010 = v1005 + *(float*)((char*)(apObject) + 164);
-        v1011 = v1006 + *(float*)((char*)(apObject) + 168);
+        v1009 = v1004 + pNiPoint3->x;
+        v1010 = v1005 + pNiAVObject->m_kWorld.m_Translate.y;
+        v1011 = v1006 + pNiAVObject->m_kWorld.m_Translate.z;
         Help_1(apObject, v1009, v1010, v1011, v1012);
         v1017 = ((__int64 (*)(float, float, float))(*(__int64*)((char*)(v1012) + 32)))(v1011, v1010, v1009);
         if (v1017 != (__int64)0) {
@@ -5812,18 +5824,19 @@ extern char BSAudioCallbacks_DoNothingPostProcessFunc[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* BSAudioInit_ctor(char* self)
 {
-    *reinterpret_cast<char**>((self + 0x10)) = BSAudioCallbacks_DoNothingPostProcessFunc;
-    *reinterpret_cast<char**>(self) = 0;
-    *reinterpret_cast<char**>((self + 0x8)) = 0;
+    BSAudioInit* pThis = reinterpret_cast<BSAudioInit*>(self);
+    reinterpret_cast<char*&>(pThis->AudioCallbacks.pPostProcessCallback) = BSAudioCallbacks_DoNothingPostProcessFunc;
+    reinterpret_cast<char*&>(pThis->AudioCallbacks.pfnIDCallback) = 0;
+    reinterpret_cast<char*&>(pThis->AudioCallbacks.pfnNameCallback) = 0;
     BSFixedString_ctor((self + 0x18));
     BSFixedString_ctor((self + 0x20));
-    *reinterpret_cast<char**>((self + 0x28)) = 0;
+    reinterpret_cast<char*&>(pThis->pExtIOInterface) = 0;
     *reinterpret_cast<char**>((self + 0x30)) = 0;
     *reinterpret_cast<char**>((self + 0x38)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x40)) = 0xFFFFFFFF;
-    *reinterpret_cast<uint32_t*>((self + 0x44)) = 0x3F800000;
+    pThis->uiStreamingThreshold = 0xFFFFFFFF;
+    reinterpret_cast<uint32_t&>(pThis->fDefaultMasterVolume) = 0x3F800000;
     *reinterpret_cast<uint16_t*>((self + 0x48)) = static_cast<uint16_t>(0);
-    *((self + 0x4A)) = static_cast<uint8_t>(0);
+    pThis->bEnableAsyncLoads = static_cast<uint8_t>(0);
     return self;
 }
 }   // namespace ns_BSAudioInit_ctor
@@ -9308,12 +9321,28 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerF
 // @f4 0x140d48ef0
 namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+namespace Scaleform
+{
+namespace GFx
+{
+struct CharEvent
+{
+    char pad0[0x4];
+    char Modifiers; // +0x4
+    char pad5[0x3];
+    unsigned long WcharCode; // +0x8
+    unsigned char KeyboardIndex; // +0xC
+};
+}
+}
+
 void Scaleform_GFx_CharEvent_default_ctor_closure(char* arg0)
 {
-    *((arg0 + 0x4)) = 0x0;
+    Scaleform::GFx::CharEvent* pThis = reinterpret_cast<Scaleform::GFx::CharEvent*>(arg0);
+    pThis->Modifiers = 0x0;
     *reinterpret_cast<uint32_t*>(arg0) = 0x1D;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0x0;
-    *((arg0 + 0xC)) = 0x0;
+    pThis->WcharCode = 0x0;
+    pThis->KeyboardIndex = 0x0;
 }
 }   // namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure
 
@@ -9340,13 +9369,31 @@ void Scaleform_GFx_GamePadAnalogEvent_default_ctor_closure(InitObject* self)
 
 // @f4 0x140d48f30
 // src: REASONED initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace GFx
+{
+struct KeyEvent
+{
+    char pad0[0x4];
+    uint8_t Modifiers; // +0x4
+    char pad5[0x7];
+    unsigned char AsciiCode; // +0xC
+    char padD[0x3];
+    unsigned int WcharCode; // +0x10
+    unsigned char KeyboardIndex; // +0x14
+};
+}
+}
+
 void InitializeFields4And0And8AndCAnd10And14(uint8_t* fields) {
-    fields[4] = 0x0;
+    Scaleform::GFx::KeyEvent* pThis = reinterpret_cast<Scaleform::GFx::KeyEvent*>(fields);
+    pThis->Modifiers = 0x0;
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    fields[12] = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    fields[20] = 0;
+    pThis->AsciiCode = 0;
+    pThis->WcharCode = 0;
+    pThis->KeyboardIndex = 0;
 }
 
 // @f4 0x140d48f50

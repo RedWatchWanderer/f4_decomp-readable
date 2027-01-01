@@ -1690,11 +1690,12 @@ namespace hkbInternal
 
 // @f4 0x141a4fe50  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:229
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName {
-void hkbInternal_hks_SimpleCompilerState_getSourceName();
+struct InternString;
+InternString* hkbInternal_hks_SimpleCompilerState_getSourceName();
 
-void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
+InternString* hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
 {
-    hkbInternal_hks_SimpleCompilerState_getSourceName();
+    return hkbInternal_hks_SimpleCompilerState_getSourceName();
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName
 
@@ -5058,7 +5059,7 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
             goto fail;
         }
     } else if (index == (int)0xffffd8f0) {
-        obj = (const HksObject*)(*(uint8_t**)((uint8_t*)s + 0x10) + 0x1c8);
+        obj = (const HksObject*)(reinterpret_cast<uint8_t*&>(s->m_global) + 0x1c8);
     } else if (index == (int)0xffffd8ee) {
         obj = (const HksObject*)s->globals;
     } else if (index == (int)0xffffd8ef) {
@@ -6475,12 +6476,21 @@ void hkbInternal_hksi_lua_pushinteger(hkbInternal::lua_State* s, int n)
 
 // @f4 0x141a52730  Havok/script/vm/virtualmachine/lua_impl.inl:446
 namespace ns_hkbInternal_hksi_lua_pushlightuserdata {
+namespace hkbInternal
+{
+struct lua_State
+{
+    char pad0[0x48];
+    uint32_t * m_apistack_top; // +0x48
+};
+}
+
 void hkbInternal_hksi_lua_pushlightuserdata(int64_t s,uint64_t p)
 {
-  uint32_t *value1 = *(uint32_t **)(s + 0x48);
+  uint32_t *value1 = reinterpret_cast<hkbInternal::lua_State*>(s)->m_apistack_top;
   *(uint64_t *)(value1 + 2) = p;
   *value1 = 2;
-  *(uint32_t **)(s + 0x48) = value1 + 4;
+  reinterpret_cast<hkbInternal::lua_State*>(s)->m_apistack_top = value1 + 4;
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushlightuserdata
 
@@ -6662,7 +6672,7 @@ static __forceinline uint32_t stringHash_inline(const char* str, size_t len) {
 
 // Hashes and interns a length-delimited string and pushes it onto the Lua stack.
 // src: PC_PDB_2019 0x141a529d0
-void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
+void hksi_lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
     HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, l, stringHash_inline(str, l));
     HksObj* top = s->top;
     *top = obj;
@@ -8057,7 +8067,7 @@ struct lua_State
     HksObject* m_apistack_base;
     uint8_t unk58[0x18];
     HksObject globals;
-    uint32_t field80;
+    uint32_t m_cEnv_t;
     uint32_t unk84;
     uint64_t m_cEnv_v;
 };
@@ -8104,7 +8114,7 @@ int hkbInternal_hksi_lua_toboolean(lua_State* s, int index)
         else if (index == -10001)
         {
             uint64_t value = ((Owner*)getOwner(s->m_apistack_base))->unk18;
-            entry = (HksObject*)&s->field80;
+            entry = (HksObject*)&s->m_cEnv_t;
             entry->flags = 5;
             s->m_cEnv_v = value;
         }
@@ -12424,14 +12434,14 @@ union ResumeData_Entry {
 
 class GarbageCollector {
 public:
-    void markClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount);
+    void markCClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount);
 
 private:
     void markCClosure_common(cclosure* closure, VisitData* visitData, uint64_t depthCount);   // src: PDB
 };
 
 // src: PC_PDB_2019 0x141a566d0
-void GarbageCollector::markClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount)
+void GarbageCollector::markCClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount)
 {
     VisitData visitData;
     visitData.zero = 0;

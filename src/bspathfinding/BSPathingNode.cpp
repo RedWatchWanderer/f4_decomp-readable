@@ -12,6 +12,7 @@
 #include "types/MovementMessage.h"
 #include "BSPathingLocation.h"
 #include "types/BSPathingDoor.h"
+#include "types/BSPathingNode.h"
 #include "MemoryManager.h"
 
 // @f4 0x1424cac60  bspathfinding/BSPathingNode.cpp:33
@@ -372,12 +373,12 @@ struct Counted {
 void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
 {
     Counted* incoming = *source;
-    Counted* old = *reinterpret_cast<Counted**>(object + 0x30);
+    Counted* old = reinterpret_cast<Counted*&>(reinterpret_cast<BSPathingNode*>(object)->spActionAtNode);
     if (incoming != old) {
         if (incoming) {
             _InterlockedIncrement(&incoming->uiRefCount);
         }
-        *reinterpret_cast<Counted**>(object + 0x30) = incoming;
+        reinterpret_cast<Counted*&>(reinterpret_cast<BSPathingNode*>(object)->spActionAtNode) = incoming;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             delete old;
         }
@@ -394,9 +395,9 @@ struct Source {
 uint32_t MovementMessageActivateDoor_GetClassType();
 
 // Answers whether the object's source (+0x30) reports the id MovementMessageActivateDoor_GetClassType returns.
-bool BSPathingNode_IsTeleportDoorNode(char* object)
+bool BSPathingNode_IsTeleportDoorNode(BSPathingNode* object)
 {
-    Source* source = *reinterpret_cast<Source**>(object + 0x30);
+    Source* source = reinterpret_cast<Source*&>(object->spActionAtNode);
     if (source) {
         uint32_t id = source->GetType();
         if (id == MovementMessageActivateDoor_GetClassType()) {

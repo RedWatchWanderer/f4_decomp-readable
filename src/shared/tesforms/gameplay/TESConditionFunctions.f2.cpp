@@ -577,7 +577,7 @@ bool Cmd_GetHeadingAngle_Eval(ConditionCheckParams& arData, void* apParam1, void
 
 // @f4 0x1404cd880  shared/tesforms/gameplay/TESConditionFunctions.cpp:4648
 namespace ns_Script_GetPCExpelledConditionFunction {
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -598,7 +598,7 @@ inline bool FactionFlag2(const void* faction)
 
 // Condition: 1 if the player is expelled from the faction in the first parameter, else 0.
 // src: New Vegas twin (Script_GetPCExpelledConditionFunction, 0x005a20d0)
-bool Script_GetPCExpelledConditionFunction(TESObjectREFR* arData, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script_GetPCExpelledConditionFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     void* pFaction = apParam1;
@@ -615,7 +615,7 @@ bool Script_GetPCExpelledConditionFunction(TESObjectREFR* arData, void* apParam1
 }   // namespace ns_Script_GetPCExpelledConditionFunction
 
 // @f4 0x1404cd8f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:4671
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -636,7 +636,7 @@ inline bool FactionFlag5(const void* faction)
 
 // Condition: 1 if the player murdered a member of the faction in the first parameter, else 0.
 // src: New Vegas twin (Script_GetPCFactionMurderConditionFunction, 0x005a2150)
-bool Script_GetPCFactionMurderConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script_GetPCFactionMurderConditionFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     void* pFaction = apParam1;
@@ -655,7 +655,7 @@ bool Script_GetPCFactionMurderConditionFunction(TESObjectREFR* apRefObject, void
 
 // @f4 0x1404cd960  shared/tesforms/gameplay/TESConditionFunctions.cpp:4693
 namespace ns_Script_GetPlayerEnemyofFactionConditionFunction {
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -667,7 +667,7 @@ bool TESFaction_GetPCAnEnemy(TESFaction* faction);
 
 // Condition: 1 if the player is an enemy of the faction in the first parameter, else 0.
 // src: New Vegas twin (GetPCIsEnemyOfFaction, 0x005a21f0)
-bool GetPCIsEnemyOfFaction(TESObjectREFR* arData, void* apParam1, void* apParam2, float& afReturnValue)
+bool GetPCIsEnemyOfFaction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     TESFaction* pFaction = static_cast<TESFaction*>(apParam1);
@@ -903,7 +903,7 @@ bool Script::GetOffersServiceConditionFunction(ConditionCheckParams& arData, voi
 }   // namespace ns_Script_GetOffersServiceConditionFunction
 
 // @f4 0x1404ce6f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5222
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -917,7 +917,7 @@ bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* player);
 
 // Condition: 1 while the player sleeps or waits (time passes fast), else unchanged; reports it when console output is on.
 // src: New Vegas twin (Script_IsTimePassingConditionFunction, 0x005a2c70)
-bool Script_IsTimePassingConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script_IsTimePassingConditionFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     if (PlayerCharacter_IsSleepingorResting(pPlayer)) {
         afReturnValue = 1.0f;

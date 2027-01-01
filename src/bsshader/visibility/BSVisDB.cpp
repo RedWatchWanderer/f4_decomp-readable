@@ -29,11 +29,23 @@
 namespace BSResource { struct ID; }
 
 // @f4 0x1427b64f0  bsshader/visibility/BSVisDB.cpp:67
+namespace BSPrecomputedVisibility
+{
+namespace BSVisDB
+{
+struct NameContext
+{
+    char pad0[0x108];
+    void* pName; // +0x108
+};
+}
+}
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BSPrecomputedVisibility_BSVisDB_NameContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "vis\\");
+	reinterpret_cast<BSPrecomputedVisibility::BSVisDB::NameContext*>(apThis)->pName = BSResource_PrepareName(apThis, 0x104, apNameText, "vis\\");
 	return apThis;
 }
 

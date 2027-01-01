@@ -2210,18 +2210,18 @@ void DestroyPagedQueue(BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAllo
 
 // @f4 0x140a7d720
 namespace ns_BSTValueEvent_HUDPerkVaultBoyData_dtor {
-class NiAVObject {
+class BSTValueEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEvent_HUDPerkVaultBoyData_dtor(NiAVObject* apArg1)
+void BSTValueEvent_HUDPerkVaultBoyData_dtor(BSTValueEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -2418,18 +2418,18 @@ void BSTGlobalEvent_EventSource_ShowingVATSCritAnim_dtor(RegisteredObject* self)
 
 // @f4 0x140a7d9b0
 namespace ns_HUDPerkVaultBoySwfDisplayEvent_dtor {
-class NiAVObject {
+class HUDPerkVaultBoySwfDisplayEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void HUDPerkVaultBoySwfDisplayEvent_dtor(NiAVObject* apArg1)
+void HUDPerkVaultBoySwfDisplayEvent_dtor(HUDPerkVaultBoySwfDisplayEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }

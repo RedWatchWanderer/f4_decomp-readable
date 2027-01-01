@@ -192,7 +192,7 @@ char* ActiveEffectList_ctor(char* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor((self + 0x10));
-    *((self + 0x18)) = 0x0;
+    reinterpret_cast<ActiveEffectList*>(self)->ucIterating = 0x0;
     return self;
 }
 

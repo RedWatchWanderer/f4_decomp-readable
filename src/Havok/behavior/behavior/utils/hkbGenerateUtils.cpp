@@ -272,6 +272,7 @@ void* hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData(int n)
 }   // namespace ns_hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData
 
 // @f4 0x1419b7d60  Havok/common/base/memory/router/hkMemoryRouter.h:385
+struct GenerateWorkingData;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -281,7 +282,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x1419b7d60
-void hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData(GenerateWorkingData* ptr, int n) {
     int bytes = (n * 96 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);

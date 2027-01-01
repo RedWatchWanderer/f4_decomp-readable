@@ -1189,13 +1189,13 @@ bool LocalPlayerCharacter::PlayerCharacter_GetBehaviorRootData(bool abOnlyCollec
 // @f4 0x140ec07b0  game/ai/PlayerCharacter.cpp:13754
 extern char FixedStrings_strPlayerResponse;
 
-class BGSProcedureRangeExecState
+class PlayerCharacter
 {
 public:
     const void* PlayerCharacter_GetResponseString() const;
 };
 
-const void* BGSProcedureRangeExecState::PlayerCharacter_GetResponseString() const
+const void* PlayerCharacter::PlayerCharacter_GetResponseString() const
 {
     return &FixedStrings_strPlayerResponse;
 }

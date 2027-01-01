@@ -63,10 +63,10 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     uint8_t* createSharedClone2;
     NiAVObject_CopyMembers(self, pkDest, kCloning);
     *&((fields::BSGeometry *)pkDest)->uiVertexDesc = *&((fields::BSGeometry *)self)->uiVertexDesc;
-    uint64_t t0 = *(uint64_t*)(self + 0x138);
+    uint64_t t0 = reinterpret_cast<uint64_t&>(reinterpret_cast<BSGeometry*>(self)->spProperties[1]);
     if (t0 != (uint64_t)0) {
         createSharedClone = NiObject_CreateSharedClone((uint8_t*)t0, kCloning);
-        t2 = *(uint64_t*)(pkDest + 0x138);
+        t2 = reinterpret_cast<uint64_t&>(reinterpret_cast<BSGeometry*>(pkDest)->spProperties[1]);
         if (t2 != (uint64_t)createSharedClone) {
             if ((uint64_t)createSharedClone != (uint64_t)0) {
                 _InterlockedIncrement((long*)(createSharedClone + 0x8));
@@ -74,7 +74,7 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             } else {
                 v0 = 0;
             }
-            *(uint64_t*)(pkDest + 0x138) = (uint64_t)v0;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BSGeometry*>(pkDest)->spProperties[1]) = (uint64_t)v0;
             if (t2 != (uint64_t)0) {
                 interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
                 if (interlockedDecrement == 0) {
@@ -83,7 +83,7 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             }
         }
     }
-    uint64_t t4 = *(uint64_t*)(self + 0x130);
+    uint64_t t4 = reinterpret_cast<uint64_t&>(reinterpret_cast<BSGeometry*>(self)->spProperties[0]);
     if (t4 != (uint64_t)0) {
         t5 = *(uint64_t*)(pkDest);
         createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);
@@ -823,8 +823,8 @@ struct BSGeometry
 	char pad00[0x108];
 	unsigned __int64 m_uFlags;
 	char pad110[0x20];
-	Type2_130* p130;
-	NiProperty* p138;
+	Type2_130* spProperties_0;
+	NiProperty* spProperties_1;
 };
 
 class NiProperty
@@ -929,7 +929,7 @@ void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 U
 {
 	if ((unsigned char)(apThis->m_uFlags >> 0x2e) & 1)
 	{
-	NiProperty* p1382 = apThis->p138;
+	NiProperty* p1382 = apThis->spProperties_1;
 	if (p1382)
 	{
 	if (p1382->m_spControllers)
@@ -937,7 +937,7 @@ void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 U
 	p1382->Update();
 	}
 	}
-	Type2_130* p1302 = apThis->p130;
+	Type2_130* p1302 = apThis->spProperties_0;
 	if (p1302)
 	{
 	if (p1302->u18)
@@ -1425,13 +1425,14 @@ struct Vol_138_uint64_t
 
 uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t auiVertexDesc)
 {
+    ::BSGeometry* pThis = reinterpret_cast<::BSGeometry*>(self);
     NiAVObject_ctor((uint8_t*)self);
     *(uint64_t*)((uint8_t*)self) = (uint64_t)BSGeometry_vftable;
-    *(float*)((uint8_t*)self + 0x120) = NiPoint3_ZERO;
-    *(float*)((uint8_t*)self + 0x124) = NiPoint3_ZERO_y;
-    ((float*)((uint8_t*)self + 0x128))[0] = NiPoint3_ZERO_z;
+    pThis->kModelBound.m_kCenter.x = NiPoint3_ZERO;
+    pThis->kModelBound.m_kCenter.y = NiPoint3_ZERO_y;
+    (&pThis->kModelBound.m_kCenter.z)[0] = NiPoint3_ZERO_z;
     *(uint32_t*)((uint8_t*)self + 0x12c) = 0;
-    *(uint64_t*)((uint8_t*)self + 0x130) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->spProperties[0]) = (uint64_t)0;
     ((Vol_138_uint64_t*)((uint8_t*)self))->f = (uint64_t)0;
     ((BSGeometry*)self)->spSkinInstance = (uint64_t)0;
     ((BSGeometry*)self)->pRendererData = apRendererData;
@@ -1442,9 +1443,9 @@ uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t
         ((Vol_138_uint64_t*)((uint8_t*)self))->f = (uint64_t)0;
         ((NiRefObject *)t0)->DecRefCount();
     }
-    uint64_t t2 = *(uint64_t*)((uint8_t*)self + 0x130);
+    uint64_t t2 = reinterpret_cast<uint64_t&>(pThis->spProperties[0]);
     if (t2 != (uint64_t)0) {
-        *(uint64_t*)((uint8_t*)self + 0x130) = (uint64_t)0;
+        reinterpret_cast<uint64_t&>(pThis->spProperties[0]) = (uint64_t)0;
         ((NiRefObject *)t2)->DecRefCount();
     }
     return self;

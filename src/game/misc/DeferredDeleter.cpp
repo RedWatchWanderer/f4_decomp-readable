@@ -4267,19 +4267,19 @@ ConstructedObject* ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor(Constr
 }   // namespace ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor
 
 // @f4 0x140d28ab0  game/misc/DeferredDeleter.cpp:442
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of `anonymous namespace'::TempEffectProcessPolicy<`anonymous namespace'::TempEffectQueuePolicy>.  src: RTTI
 extern const void* const TempEffectProcessPolicy_TempEffectQueuePolicy_vftable[];
 
-struct CombatInventoryItem {
+struct TempEffectProcessPolicy {
     const void* const* vftable;
 
-    CombatInventoryItem* TempEffectProcessPolicy_TempEffectQueuePolicy_ctor();
+    TempEffectProcessPolicy* TempEffectProcessPolicy_TempEffectQueuePolicy_ctor();
 };
 // Base class constructor.
-void ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor(CombatInventoryItem* item);
+void ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor(TempEffectProcessPolicy* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::TempEffectProcessPolicy_TempEffectQueuePolicy_ctor()
+// src: RTTI - `anonymous namespace'::TempEffectProcessPolicy<`anonymous namespace'::TempEffectQueuePolicy> constructor.
+TempEffectProcessPolicy* TempEffectProcessPolicy::TempEffectProcessPolicy_TempEffectQueuePolicy_ctor()
 {
     ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor(this);
     vftable = TempEffectProcessPolicy_TempEffectQueuePolicy_vftable;
@@ -4428,14 +4428,24 @@ extern "C" IDDQueueCollection* IDDQueueCollection_ctor(IDDQueueCollection* self)
 }   // namespace ns_IDDQueueCollection_ctor
 
 // @f4 0x140d28d90  game/misc/DeferredDeleter.h:67
+namespace DeferredDeleter
+{
+struct QueueStatusEvent
+{
+    char pad0[0x8];
+    unsigned int MaxQueueSize; // +0x8
+    unsigned int CurQueueSize; // +0xC
+};
+}
+
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* DeferredDeleter_QueueStatusEvent_ctor(char* self, void* aName, uint32_t aMaxSize, uint32_t aCurSize)
 {
     BSFixedString_ctor_2(self);
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = aMaxSize;
-    *reinterpret_cast<uint32_t*>((self + 0xC)) = aCurSize;
+    reinterpret_cast<DeferredDeleter::QueueStatusEvent*>(self)->MaxQueueSize = aMaxSize;
+    reinterpret_cast<DeferredDeleter::QueueStatusEvent*>(self)->CurQueueSize = aCurSize;
     return self;
 }
 

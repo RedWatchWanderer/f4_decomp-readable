@@ -99,7 +99,7 @@ void ActiveEffect_ClearTargetImpl(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_ClearTargetImpl(char* self)
 {
-    char* oldEffectLocals = *reinterpret_cast<char**>((self + 0xA0));
+    char* oldEffectLocals =reinterpret_cast<char*&>(reinterpret_cast<ScriptEffect*>(self)->pEffectLocals);
     if (oldEffectLocals != 0) {
         ScriptLocals_dtor(oldEffectLocals);
         MemoryManager::Instance().Deallocate(oldEffectLocals, false);

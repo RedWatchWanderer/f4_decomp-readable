@@ -19,11 +19,11 @@ void* hkxVertexBuffer_ctor(void* self)
 }
 
 // @f4 0x141ab4f60  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:189
-void hkxVertexBuffer_getVertexDataPtr_2();
+void* hkxVertexBuffer_getVertexDataPtr_2();
 
-void hkxVertexBuffer_getVertexDataPtr(void)
+const void* hkxVertexBuffer_getVertexDataPtr(void)
 {
-    hkxVertexBuffer_getVertexDataPtr_2();
+    return hkxVertexBuffer_getVertexDataPtr_2();
 }
 
 // @f4 0x141ab4f70  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:151

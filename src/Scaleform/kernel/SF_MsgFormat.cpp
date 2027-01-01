@@ -1229,7 +1229,7 @@ struct DoubleFormatter
     double Value; // +0x38
     void* Len; // +0x40
     uint8_t pad48[0x15b];
-    unsigned char m1a3; // +0x1a3
+    unsigned char Buff_347; // +0x1a3
 };
 
 struct Object2
@@ -1258,8 +1258,8 @@ DoubleFormatter* Scaleform_DoubleFormatter_ctor(DoubleFormatter* apArg1, double 
     (&apArg1->Value)[0] = v;
     apArg1->m0 = Scaleform_DoubleFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_DoubleFormatter_vftable_String;
-    apArg1->ValueStr = &apArg1->m1a3;
-    Object2* sub = (Object2*)&apArg1->m1a3;
+    apArg1->ValueStr = &apArg1->Buff_347;
+    Object2* sub = (Object2*)&apArg1->Buff_347;
     sub->m0 = 0;
     apArg1->m20 &= -0x1a;
     apArg1->m20 |= 6;
@@ -1645,7 +1645,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1676,8 +1676,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     apArg1->Value = (void*)(unsigned __int64)(unsigned int)v;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -1706,7 +1706,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1737,8 +1737,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_int64(LongFormatter* apArg
     apArg1->Value = v;
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -1767,7 +1767,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1799,8 +1799,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_uint64(LongFormatter* apAr
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->Value = v;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -1829,7 +1829,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     __int64 Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1860,8 +1860,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_int(LongFormatter* apArg1, int v)
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     (&apArg1->m34)[0] = (apArg1->m34 & 0xfd) | 1;
     apArg1->Value = (__int64)v;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -2269,7 +2269,7 @@ struct LongFormatter
     char pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -2301,8 +2301,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_uint64(LongFormatter* apArg1, void* 
     (&apArg1->m0)[0] = Scaleform_LongFormatter_vftable_Formatter;
     (&apArg1->Value)[0] = v;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
-    (&apArg1->ValueStr)[0] = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    (&apArg1->ValueStr)[0] = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -2688,15 +2688,29 @@ ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, M
 }   // namespace ns_Scaleform_ResourceFormatter_ctor
 
 // @f4 0x1421b5cb0  Scaleform/kernel/SF_MsgFormat.cpp:259
+namespace Scaleform
+{
+struct StrFormatter
+{
+    char pad0[0x8];
+    uint64_t pParentFmt; // +0x8
+    uint8_t IsConverted; // +0x10
+    char pad11[0x7];
+    uint64_t Value_pStr; // +0x18
+    unsigned __int64 Value_Size; // +0x20
+};
+}
+
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t f,uint64_t *v)
 {
-  self[1] = f;
-  *(uint8_t *)(self + 2) = 0;
+  Scaleform::StrFormatter* pThis = reinterpret_cast<Scaleform::StrFormatter*>(self);
+  pThis->pParentFmt = f;
+  pThis->IsConverted = 0;
   *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
-  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  pThis->Value_pStr = (*v & 0xfffffffffffffffc) + 0xc;
+  pThis->Value_Size = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
 
@@ -2717,8 +2731,8 @@ struct StrFormatter
 
 struct Object2
 {
-    void* m0;
-    void* m8;
+    void* pStr;
+    void* Size;
 };
 
 extern void* Scaleform_StrFormatter_vftable;
@@ -2728,8 +2742,8 @@ StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr(StrFormatter* 
     apArg1->pParentFmt = f;
     apArg1->IsConverted = 0;
     ((void**)apArg1)[0] = &Scaleform_StrFormatter_vftable;
-    apArg1->Value_pStr = v->m0;
-    apArg1->Value_Size = v->m8;
+    apArg1->Value_pStr = v->pStr;
+    apArg1->Value_Size = v->Size;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr
@@ -2773,11 +2787,12 @@ extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
 {
-  self[1] = 0;
-  *(uint8_t *)(self + 2) = 0;
+  Scaleform::StrFormatter* pThis = reinterpret_cast<Scaleform::StrFormatter*>(self);
+  pThis->pParentFmt = 0;
+  pThis->IsConverted = 0;
   *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
-  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  pThis->Value_pStr = (*v & 0xfffffffffffffffc) + 0xc;
+  pThis->Value_Size = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
 

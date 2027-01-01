@@ -146,7 +146,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 namespace BGSAudio
 {
     // src: PC_PDB_2019 0x14082fa70
-    float QDefaultSpeedOfSound();
+    float QRadioFuzzyRange();
 }
 
 namespace
@@ -241,7 +241,7 @@ namespace
             fFreqStatic = 1.0f;
             return;
         }
-        fFreqStatic = CalcFreqStaticPct(fabsf(fCurrFreq - afFreq), BGSAudio::QDefaultSpeedOfSound());
+        fFreqStatic = CalcFreqStaticPct(fabsf(fCurrFreq - afFreq), BGSAudio::QRadioFuzzyRange());
         TrySyncPlayback(*this);
     }
 }

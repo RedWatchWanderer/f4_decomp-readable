@@ -1835,7 +1835,7 @@ unsigned int BGSSoundOutput::QCanRumble() const
 }   // namespace ns_BGSSoundOutput_QCanRumble
 
 // @f4 0x1404c1770  bscore/BSTObjectArena.h:157
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSISoundOutputModel();
 
@@ -1844,7 +1844,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSISoundOutputModel()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSISoundOutputModel()
 {
     return Size == 0;
 }

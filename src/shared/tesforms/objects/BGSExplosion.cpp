@@ -176,7 +176,7 @@ void BGSExplosion_InitializeData(uint8_t* self)
     *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pSpawnProjectile = (uint64_t)0;
     ((fields::BGSExplosion *)self)->Data_ProjectileVector_x = NiPoint3_ZERO;
     ((fields::BGSExplosion *)self)->Data_ProjectileVector_y = NiPoint3_ZERO_y;
-    ((float*)(self + 0x110))[0] = NiPoint3_ZERO_z;
+    (&reinterpret_cast<fields::BGSExplosion*>(self)->Data_ProjectileVector_z)[0] = NiPoint3_ZERO_z;
     *(uint64_t*)(self + 0x114) = (uint64_t)0;
     *(uint64_t*)(self + 0x13c) = (uint64_t)0;
 }
@@ -658,7 +658,7 @@ uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
 uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
-    const uint64_t impactDataSet = *reinterpret_cast<const uint64_t*>(self + 0xf0);
+    const uint64_t impactDataSet =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSExplosion*>(self)->Data_pImpactDataSet);
     if (impactDataSet != 0) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(impactDataSet, aehkMatType);
         if (callResult1 != 0) {

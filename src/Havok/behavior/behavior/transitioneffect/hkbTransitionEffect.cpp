@@ -238,7 +238,7 @@ public:
     bool isActive(hkbNode* node) const;
 
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 class hkbTransitionEffect {
@@ -268,10 +268,10 @@ hkbTransitionEffect::SelfTransitionMode hkbTransitionEffect::computeSelfTransiti
         }
     }
     if (context.isActive(toGenerator)) {
-        hkbBehaviorGraph* rootBeh = context.m_behavior ? context.m_behavior : context.m_character->m_behaviorGraph;
+        hkbBehaviorGraph* rootBeh = context.m_rootBehavior ? context.m_rootBehavior : context.m_character->m_behaviorGraph;
         if (rootBeh->getNodeClone(toGenerator)->m_syncInfo) {
             if (m_selfTransitionMode == hkbTransitionEffect::SELF_TRANSITION_MODE_CONTINUE_IF_CYCLIC_BLEND_IF_ACYCLIC) {
-                hkbBehaviorGraph* beh = context.m_behavior ? context.m_behavior : context.m_character->m_behaviorGraph;
+                hkbBehaviorGraph* beh = context.m_rootBehavior ? context.m_rootBehavior : context.m_character->m_behaviorGraph;
                 hkbGeneratorSyncInfo* sync = (toGenerator->m_type >= 0x30 && toGenerator->m_type <= 0x3f)
                     ? toGenerator->m_syncInfo
                     : beh->getNodeClone(toGenerator)->m_syncInfo;

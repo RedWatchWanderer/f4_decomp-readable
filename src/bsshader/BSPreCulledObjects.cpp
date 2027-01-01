@@ -1706,7 +1706,8 @@ struct NiBound
     uint32_t data; // +0x0
 };
 
-struct NiObject
+// The original class is not known: the object is bigger than a NiObject (0x10 bytes).
+struct UnknownObject_0x110
 {
     uint8_t pad0[0xb0]; // +0x0
     NiBound bound; // +0xb0
@@ -1726,7 +1727,7 @@ void BSPreCulledObjects_TrackVisibility_uint(uint32_t id);
 
 void BSPreCulledObjects_lambda_2ba89ec2_operator_call(Capture* capture, uint32_t auiID)
 {
-    NiObject* p3D = (NiObject*)BSPreCulledObjects_Get3DForID(auiID);
+    UnknownObject_0x110* p3D = (UnknownObject_0x110*)BSPreCulledObjects_Get3DForID(auiID);
     if (p3D != 0 && (*((uint8_t*)p3D + 0x108) & 1) == 0)
     {
         uint64_t state = p3D->m_uFlags;

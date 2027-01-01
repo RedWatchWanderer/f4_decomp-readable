@@ -309,7 +309,7 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
         if ((flags & 0x2000000000) > 0) {
             uitechniqueID |= 1;
         }
-        if ((*(int64_t *)(a1 + 0x130) != 0) && (bit_9(*(uint16_t *)(*(int64_t *)(a1 + 0x130) + 0x28)))) {
+        if ((reinterpret_cast<int64_t&>(reinterpret_cast<BSGeometry*>(a1)->spProperties[0]) != 0) && (bit_9(*(uint16_t *)(reinterpret_cast<int64_t&>(reinterpret_cast<BSGeometry*>(a1)->spProperties[0]) + 0x28)))) {
             uitechniqueID |= 0x80;
         }
         if (((flags & 0x4000) > 0) || ((flags & 0x400000000000) > 0)) {

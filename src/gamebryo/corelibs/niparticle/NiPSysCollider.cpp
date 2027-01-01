@@ -153,6 +153,15 @@ void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 
 // @f4 0x141c80d90  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:164
 namespace ns_NiPSysCollider_LinkObject {
+struct NiPSysCollider
+{
+    char pad0[0x18];
+    uint64_t m_pkSpawnModifier; // +0x18
+    char pad20[0x10];
+    uint64_t m_pkManager; // +0x30
+    uint64_t m_spNext; // +0x38
+};
+
 uint64_t NiObject_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -167,20 +176,21 @@ public:
 
 void NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
 {
+    NiPSysCollider* pThis = reinterpret_cast<NiPSysCollider*>(self);
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = callResult241;
+    pThis->m_pkSpawnModifier = callResult241;
     const uint64_t callResult361 = NiStream_GetObjectFromLinkID(kStream);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = callResult361;
+    pThis->m_pkManager = callResult361;
     const uint64_t callResult481 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t oldNext = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t oldNext = pThis->m_spNext;
     if (oldNext == callResult481) {
         return;
     } else {
         if (callResult481 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult481)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x38) = callResult481;
+        pThis->m_spNext = callResult481;
         if (oldNext == 0) {
             return;
         } else {

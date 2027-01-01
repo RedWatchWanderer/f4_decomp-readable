@@ -906,7 +906,7 @@ struct hknpShapeQueryInfo
 class hknpShapeTagCodec : public hkReferencedObject
 {
 public:
-    virtual void decode(int context, const hknpBody* body, const hknpShape* rootShape, hknpQueryFilterData* filterDataInOut) const = 0;   // 20
+    virtual void overrideInitialFilterData(int context, const hknpBody* body, const hknpShape* rootShape, hknpQueryFilterData* filterDataInOut) const = 0;   // 20
 
     hkUint8 m_type;   // 10
 };
@@ -1350,7 +1350,7 @@ void hknpConvexCompositeCollisionDetector::collideWithChildren(
                 compositeCache->m_levelOfDetail = levelOfDetail;
                 aabbQuery.m_filter = tl.m_modifierManager->m_collisionFilter;
                 aabbQuery.m_levelOfDetail = levelOfDetail;
-                tl.m_shapeTagCodec->decode(5, bodyA, cdBodyA->m_rootShape, &aabbQuery.m_filterData);
+                tl.m_shapeTagCodec->overrideInitialFilterData(5, bodyA, cdBodyA->m_rootShape, &aabbQuery.m_filterData);
 
                 hknpShapeQueryInfo queryShapeInfo;
                 queryShapeInfo.setFromBody(*bodyA, cdBodyA->m_rootShape);
@@ -1361,7 +1361,7 @@ void hknpConvexCompositeCollisionDetector::collideWithChildren(
                 hknpShapeQueryInfo targetShapeInfo;
                 targetShapeInfo.setFromBody(*bodyB, cdBodyB->m_rootShape);
 
-                tl.m_shapeTagCodec->decode(5, bodyB, cdBodyB->m_rootShape, &targetShapeFilterData);
+                tl.m_shapeTagCodec->overrideInitialFilterData(5, bodyB, cdBodyB->m_rootShape, &targetShapeFilterData);
 
                 numHits = queryAabbWithNmp(&aabbQueryContext, aabbQuery, queryShapeInfo, *cdBodyB->m_rootShape,
                                            targetShapeInfo, targetShapeFilterData, &hits, compositeCache->getNmpAabb(),

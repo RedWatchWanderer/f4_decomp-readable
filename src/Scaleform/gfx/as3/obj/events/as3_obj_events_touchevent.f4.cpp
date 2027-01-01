@@ -8636,7 +8636,7 @@ public:
     virtual ~Event();
 
     // Returns a fresh event object of this event's runtime type.
-    virtual SPtr<Event> CreateCopy() const;
+    virtual SPtr<Event> Clone() const;
 };
 
 class AppLifecycleEvent : public Event
@@ -8650,7 +8650,7 @@ public:
 void Scaleform::GFx::AS3::Instances::fl_events::AppLifecycleEvent::clone(
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event>& result) const
 {
-    result.SetPtr(this->CreateCopy().GetPtr());
+    result.SetPtr(this->Clone().GetPtr());
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_clone_SPtr
 

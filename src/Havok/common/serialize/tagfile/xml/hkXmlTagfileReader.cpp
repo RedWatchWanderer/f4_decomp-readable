@@ -2109,7 +2109,7 @@ public:
 
     enum Token
     {
-        TOKEN_ERROR
+        TOKEN_ERROR = 6
     };
 
     virtual ~hkXmlStreamParser() throw();

@@ -122,6 +122,7 @@ extern "C" void NavMesh_dtor(NavMesh* self)
 
 // @f4 0x14073dab0  shared/pathfinding/navmesh/NavMesh.cpp:141
 namespace ns_NavMesh_GetParentCell {
+struct TESObjectCELL;
 struct NavMesh;
 
 struct Member208_Object
@@ -133,15 +134,15 @@ struct NavMesh
 {
 	char pad00[0x208];
 	Member208_Object spParentCell;
-    void GetParentCell();
+    TESObjectCELL* GetParentCell();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
-void Pathing_GetCell(unsigned __int64, void*);
+TESObjectCELL* Pathing_GetCell(unsigned __int64, void*);
 
-void NavMesh::GetParentCell()
+TESObjectCELL* NavMesh::GetParentCell()
 {
-	Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &spParentCell);
+	return Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &spParentCell);
 }
 }   // namespace ns_NavMesh_GetParentCell
 

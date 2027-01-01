@@ -128,6 +128,8 @@
 #include "layout/NiPointer_CombatArea.h"
 #include "AITimeStamp.h"
 #include "BSTScatterTable.h"
+#include "types/CombatBehaviorReturnToCombatArea.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x14116cc70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1791,8 +1793,8 @@ struct Vol_14_uint32_t
 void CombatBehaviorReturnToCombatArea_Update(uint8_t* self)
 {
     uint64_t t1;
-    ((CombatPath *)(*(uint64_t*)(self)))->Update();
-    uint64_t t0 = *(uint64_t*)(self);
+    ((CombatPath *)(reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorReturnToCombatArea*>(self)->spPath)))->Update();
+    uint64_t t0 = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorReturnToCombatArea*>(self)->spPath);
     if (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x14) == 6) {
         if (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::CombatBehaviorReturnToCombatArea *)self)->spCombatArea_m_pObject + 0x28) != 5) {
             *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::CombatBehaviorReturnToCombatArea *)self)->spCombatArea_m_pObject + 0x2c) = (uint8_t)0x0;
@@ -2302,12 +2304,23 @@ uint32_t CombatBehaviorMisc_lambda_22b44603_operator_call(ParentWriter* visitor,
 // @f4 0x14116fd90  game/ai/combat/CombatBehaviorMisc.cpp:622
 // src: PC_PDB_2019 0x14116fd90 (declaration types; members are read and written at byte offsets)
 
+struct CombatNavmeshSearchNode
+{
+    uint64_t pNavMesh; // +0x0
+    unsigned short usTriangle; // +0x8
+    char padA[0x6];
+    uint32_t Location_x; // +0x10
+    uint32_t Location_y; // +0x14
+    uint32_t Location_z; // +0x18
+};
+
 bool CombatUtilities_FindValidNavmeshLocation(uint8_t*, float, uint8_t, uint8_t*);
 void BSPathingLocation_ctor_BSFastNavmeshTriLocation(uint8_t*, uint8_t*);
 void BSPathingLocation_dtor(uint8_t*);
 
 bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* arNode)
 {
+    CombatNavmeshSearchNode* pCombatNavmeshSearchNode = reinterpret_cast<CombatNavmeshSearchNode*>(arNode);
     uint64_t l38[6];
     uint64_t v0;
     uint64_t v1;
@@ -2325,11 +2338,11 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
     uint64_t t0 = *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->spCombatArea_m_pObject;
     uint64_t r2 = ((CombatArea *)t0)->CheckLocation(*(const NiPoint3 *)((uint64_t)arNode + (uint64_t)0x10), 0.0f);
     if ((uint8_t)r2 != (uint8_t)0x0) {
-        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = *(uint32_t*)(arNode + 0x10);
-        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = *(uint32_t*)(arNode + 0x14);
-        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = *(uint32_t*)(arNode + 0x18);
+        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = pCombatNavmeshSearchNode->Location_x;
+        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = pCombatNavmeshSearchNode->Location_y;
+        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = pCombatNavmeshSearchNode->Location_z;
         BSPathingLocation_ctor_BSFastNavmeshTriLocation(((uint8_t*)l38), arNode);
-        t3 = *(uint64_t*)(self);
+        t3 = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatPathingGoalPolicyReturnToCombatArea*>(self)->pSearch);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x170);
         t5 = *(uint8_t*)((uint8_t*)(uint8_t*)t4 + 0xdc);
         t6 = *(float*)((uint8_t*)(uint8_t*)t4 + 0xc0);
@@ -2356,8 +2369,8 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
         BSPathingLocation_dtor(((uint8_t*)l38));
         return true;
     } else {
-        if (*(uint64_t*)(arNode) == *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_pNavMesh) {
-            if (*(uint16_t*)(arNode + 0x8) == (uint16_t)((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_usTriangle) {
+        if (pCombatNavmeshSearchNode->pNavMesh == *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_pNavMesh) {
+            if (pCombatNavmeshSearchNode->usTriangle == (uint16_t)((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_usTriangle) {
                 *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_Location_x;
                 *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_Location_y;
                 *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_Location_z;
@@ -6981,19 +6994,19 @@ ConstructedObject* CombatBehaviorTreeNodeObject_ctor_CombatUnreachableTargetAdde
 
 // @f4 0x141173f10
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCheckUnreachableTarget_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCheckUnreachableTarget>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_CombatBehaviorCheckUnreachableTarget[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCheckUnreachableTarget_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCheckUnreachableTarget_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCheckUnreachableTarget_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCheckUnreachableTarget> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCheckUnreachableTarget_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_CombatBehaviorCheckUnreachableTarget;
@@ -7003,19 +7016,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x141173f40
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFindValidLocation>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFindValidLocation> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_vftable;
@@ -7025,19 +7038,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x141173f70
 namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationLargeActor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFindValidLocationLargeActor>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFindValidLocationLargeActor[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationLargeActor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationLargeActor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationLargeActor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFindValidLocationLargeActor> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationLargeActor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFindValidLocationLargeActor;
@@ -7047,19 +7060,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_Comb
 
 // @f4 0x141173fa0
 namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationOnNavmesh {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFindValidLocationOnNavmesh>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFindValidLocationOnNavmesh[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationOnNavmesh();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationOnNavmesh();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationOnNavmesh()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFindValidLocationOnNavmesh> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindValidLocationOnNavmesh()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFindValidLocationOnNavmesh;
@@ -7069,19 +7082,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_Comb
 
 // @f4 0x141173fd0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorReturnToCombatArea_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorReturnToCombatArea>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorReturnToCombatArea_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorReturnToCombatArea_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorReturnToCombatArea_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorReturnToCombatArea_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorReturnToCombatArea> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorReturnToCombatArea_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorReturnToCombatArea_vftable;
@@ -7091,19 +7104,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x141174000
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatUnreachableTargetAddedEvent {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const > >.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatUnreachableTargetAddedEvent[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatUnreachableTargetAddedEvent();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatUnreachableTargetAddedEvent();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatUnreachableTargetAddedEvent()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const > > constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatUnreachableTargetAddedEvent()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatUnreachableTargetAddedEvent;
@@ -7113,19 +7126,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x141174030
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCheckUnreachableTarget {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorCheckUnreachableTarget[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCheckUnreachableTarget();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCheckUnreachableTarget();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCheckUnreachableTarget()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCheckUnreachableTarget()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorCheckUnreachableTarget;
@@ -7135,19 +7148,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x141174060
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_vftable;
@@ -7157,19 +7170,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x141174090
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationLargeActor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindValidLocationLargeActor[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationLargeActor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationLargeActor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationLargeActor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationLargeActor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindValidLocationLargeActor;
@@ -7179,19 +7192,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x1411740c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationOnNavmesh {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindValidLocationOnNavmesh[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationOnNavmesh();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationOnNavmesh();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationOnNavmesh()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindValidLocationOnNavmesh()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindValidLocationOnNavmesh;
@@ -7201,19 +7214,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x1411740f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorReturnToCombatArea[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorReturnToCombatArea;
@@ -7613,22 +7626,22 @@ CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatP
 
 // @f4 0x141174570  game/ai/combat/CombatPathBuilder.h:175
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>.  src: RTTI
 extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindValidLocation[];
 
-struct CombatInventoryItem {
+struct CombatPathBuilderT {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation(
+    CombatPathBuilderT* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation(
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+void CombatPathBuilderOpen_ctor(CombatPathBuilderT* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation(
+// src: RTTI - CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard> constructor.
+CombatPathBuilderT* CombatPathBuilderT::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation(
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
@@ -7640,22 +7653,22 @@ CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingG
 
 // @f4 0x1411745a0  game/ai/combat/CombatPathBuilder.h:175
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>.  src: RTTI
 extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyReturnToCombatArea[];
 
-struct CombatInventoryItem {
+struct CombatPathBuilderT {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea(
+    CombatPathBuilderT* CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea(
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+void CombatPathBuilderOpen_ctor(CombatPathBuilderT* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea(
+// src: RTTI - CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard> constructor.
+CombatPathBuilderT* CombatPathBuilderT::CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea(
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
@@ -10032,6 +10045,8 @@ void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathReques
 // @f4 0x1411760d0  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -10040,7 +10055,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -10052,22 +10067,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
@@ -16337,7 +16352,7 @@ void CombatBehaviorTreeNodeObject_Enter_CombatUnreachableTargetAddedEvent(uint64
     CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent((uint64_t)(value4 + 1));
     *(uint32_t *)(value4 + 4) = 3;
   }
-  uint32_t *destination1 = (uint32_t *)((uint64_t)*(uint32_t *)(apThread + 0x24) + 4 + *apThread);
+  uint32_t *destination1 = (uint32_t *)((uint64_t)reinterpret_cast<CombatBehaviorThread*>(apThread)->uiStackPosition + 4 + *apThread);
   *destination1 |= 4;
   destination1 = (uint32_t *)(CombatBehaviorController_pCurrentThread
                    + 0x150);

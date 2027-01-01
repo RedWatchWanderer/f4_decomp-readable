@@ -897,7 +897,7 @@ void Scaleform_Render_ImageResizeFilter2x2(uint8_t* destination, int32_t width, 
                    PixelConverter converter);
 
 // Copies a source image of the given format (1-4) into the destination; empty sizes do nothing.
-void Scaleform_Render_ResizeImageBox(uint8_t* pDst, int32_t dstWidth, int32_t dstHeight, int32_t dstPitch, const uint8_t* pSrc,
+void Scaleform_Render_ResizeImageBilinear(uint8_t* pDst, int32_t dstWidth, int32_t dstHeight, int32_t dstPitch, const uint8_t* pSrc,
                    int32_t srcWidth, int32_t srcHeight, int32_t srcPitch, int32_t type)
 {
     if (dstWidth <= 0 || dstHeight <= 0 || srcWidth <= 0 || srcHeight <= 0)

@@ -43,6 +43,7 @@
 #include "types/NiQuatTransform.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c0c090  gamebryo/corelibs/nianimation/NiControllerManager.cpp:874
 namespace ns_NiControllerManager_CreateClone {
@@ -3693,14 +3694,14 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 t46;
     int t48;
     unsigned char t51;
-    tempBlendSeqsUsed = (unsigned int)(*(int*)((char*)(self) + 188));
-    uiArraySize = (unsigned int)(*(int*)((char*)(pkSequence) + 24));
+    tempBlendSeqsUsed = (unsigned int)(reinterpret_cast<fields::NiControllerManager*>(self)->m_kTempBlendSeqs_m_uiUsed);
+    uiArraySize = (unsigned int)(reinterpret_cast<NiControllerSequence*>(pkSequence)->m_uiArraySize);
     v1011 = (unsigned int)0;
     v_lh0.value = (int)((unsigned int)(v1011));
     v1015 = (unsigned int)(v1011);
     ui = (unsigned int)(v1011);
     if (tempBlendSeqsUsed != (unsigned int)0) {
-        v1017 = *(__int64*)((char*)(self) + 176);
+        v1017 = reinterpret_cast<__int64&>(reinterpret_cast<fields::NiControllerManager *>(self)->m_kTempBlendSeqs_m_pBase);
         LocalL:;
         v1018 = *(__int64*)((char*)(v1017));
         if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {

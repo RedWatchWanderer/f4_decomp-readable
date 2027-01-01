@@ -186,7 +186,7 @@ namespace ns_NiSkinPartition_Partition_LoadBinary {
 class NiStream {
 public:
     char streamHeader[8];
-    unsigned m_uiNifFileVersion;
+    unsigned m_BSStreamHeader_uiVersion;
     char streamState[0x398 - 12];
     NiBinaryStream* m_pkIstr;
     void Read(void* dest, size_t bytes) { m_pkIstr->Read(dest, bytes); }
@@ -306,10 +306,10 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     }
 
     kStream.Read(m_ucLODLevel);
-    if (kStream.m_uiNifFileVersion >= 0x4f)
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x4f)
         kStream.Read(m_bGlobalVB);
 
-    if (kStream.m_uiNifFileVersion >= 0x65) {
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x65) {
         kStream.Read(uiVertexDesc);
         if (abDynamicPos) {
             unsigned __int64* pDesc = &uiVertexDesc;
@@ -333,7 +333,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
         ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pusIndices);
     }
 
-    if (kStream.m_uiNifFileVersion >= 0x66) {
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x66) {
         bool bhassegdata;
         kStream.Read(bhassegdata);
         if (bhassegdata) {

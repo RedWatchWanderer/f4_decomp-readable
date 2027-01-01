@@ -4307,7 +4307,7 @@ struct ControlRequest {
     char pad[0x20];
     ControlRequest* TRFile_pLeft;
     ControlRequest* TRFile_pRight;
-    uint64_t pad30;
+    uint64_t TRFile_ppRoot;
     uint64_t TRFile_ParentAndBlack;
 
     bool IsBlack() const { return (TRFile_ParentAndBlack & 1) != 0; }
@@ -4340,7 +4340,7 @@ void BSTIntrusiveRBTree_ReplaceTreeNode(ControlRequest** arpTreeRoot, ControlReq
     ControlRequest* prightChild = apOldNode->TRFile_pRight;
     apNewNode->TRFile_pRight = prightChild;
     if (prightChild) prightChild->SetParent(apNewNode);
-    apNewNode->pad30 = (uint64_t)arpTreeRoot;
+    apNewNode->TRFile_ppRoot = (uint64_t)arpTreeRoot;
 }
 }   // namespace ns_BSTIntrusiveRBTree_ReplaceTreeNode
 

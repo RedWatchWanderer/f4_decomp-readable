@@ -183,7 +183,7 @@ struct hkbCharacter {
 class hkbContext {
 public:
   hkbCharacter *m_character;
-  hkbBehaviorGraph *m_behavior;
+  hkbBehaviorGraph *m_rootBehavior;
 };
 
 class hkbBlenderGeneratorChild {
@@ -250,7 +250,7 @@ public:
 
 // src: PC_PDB_2019 0x141a66ba0
 void hkbProceduralBlenderGenerator::updateWeights(const hkbContext &context) {
-  hkbBehaviorGraph *behavior = context.m_behavior ? context.m_behavior : context.m_character->m_behaviorGraph;
+  hkbBehaviorGraph *behavior = context.m_rootBehavior ? context.m_rootBehavior : context.m_character->m_behaviorGraph;
   hkbBlenderGenerator *blender = (hkbBlenderGenerator *)behavior->getNodeClone((hkbNode *)m_blender);
   if (blender) {
     WeightBuf weights(getNumGenerators());

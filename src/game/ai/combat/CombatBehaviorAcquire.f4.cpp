@@ -1024,7 +1024,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult(float, float);
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
   void AddAvoidNode(const class BSPathingAvoidNode &);
 };
 class CombatPathingRequest {
@@ -1195,7 +1195,7 @@ void CombatBehaviorFindObject::Enter() {
       if (old)
         old->DecRefCount();
     }
-    CombatPathingRequest *request = spPath->GetPathingRequest();
+    CombatPathingRequest *request = spPath->GetRequest();
     request->flags &= ~1;
     request->flags |= 2;
     {

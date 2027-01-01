@@ -1364,7 +1364,7 @@ void BSTScatterTableKernel_NoOpFunctor_InitActionI()
 
 // @f4 0x140046010  shared/extradata/ExtraInitActions.h:129
 namespace ns_ExtraInitActions_QEmpty {
-class NiRefObject {
+class ExtraInitActions {
 public:
     bool ExtraInitActions_QEmpty();
 
@@ -1373,7 +1373,7 @@ public:
     void* upHead;
 };
 
-bool NiRefObject::ExtraInitActions_QEmpty()
+bool ExtraInitActions::ExtraInitActions_QEmpty()
 {
     return upHead == 0;
 }

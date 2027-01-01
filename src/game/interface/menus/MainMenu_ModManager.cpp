@@ -7214,16 +7214,27 @@ GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest*
 
 // @f4 0x140b771f0  game/interface/menus/MainMenu_ModManager.cpp:659
 namespace ns_ModManager_GetDetailsRequest_ctor {
+namespace ModManager
+{
+struct GetDetailsRequest
+{
+    char pad0[0x8];
+    char* _ID; // +0x8
+    char pad10[0x8];
+    char* _AffectedContentID; // +0x18
+};
+}
+
 void BSPlatform_BSUserContent_ctor(char*);
 extern char ModManager_GetDetailsRequest_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ModManager_GetDetailsRequest_ctor(char* self, uint32_t aType, char* aID, char* aAffectedContent)
 {
-    *reinterpret_cast<char**>((self + 0x8)) = aID;
+    reinterpret_cast<ModManager::GetDetailsRequest*>(self)->_ID = aID;
     *reinterpret_cast<uint32_t*>((self + 0x10)) = aType;
     *reinterpret_cast<uint32_t*>((self + 0x14)) = 0x145;
-    *reinterpret_cast<char**>((self + 0x18)) = aAffectedContent;
+    reinterpret_cast<ModManager::GetDetailsRequest*>(self)->_AffectedContentID = aAffectedContent;
     *reinterpret_cast<char**>(self) = ModManager_GetDetailsRequest_vftable;
     BSPlatform_BSUserContent_ctor((self + 0x20));
     return self;
@@ -10148,13 +10159,13 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent(Copyable
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSUserContent;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSUserContent;
 }
@@ -10164,13 +10175,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_RTTI_Type_Descriptor;
 }

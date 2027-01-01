@@ -86,11 +86,11 @@ void NiVisController_SaveBinary(void)
 }
 
 // @f4 0x141c25e60  gamebryo/corelibs/nianimation/NiVisController.cpp:105
-void NiBoolInterpController_IsEqual();
+bool NiBoolInterpController_IsEqual();
 
-void NiVisController_IsEqual(void)
+bool NiVisController_IsEqual(void)
 {
-    NiBoolInterpController_IsEqual();
+    return NiBoolInterpController_IsEqual();
 }
 
 // @f4 0x141c25e70  gamebryo/corelibs/nianimation/NiVisController.cpp:82
@@ -142,19 +142,19 @@ void* Create_NiVisController()
 
 // @f4 0x141c25f20  gamebryo/corelibs/nianimation/NiVisController.cpp:27
 namespace ns_NiVisController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiVisController.  src: RTTI
 extern const void* const NiVisController_vftable[];
 
-struct CombatInventoryItem {
+struct NiVisController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiVisController_ctor();
+    NiVisController* NiVisController_ctor();
 };
 // Base class constructor.
-void NiBoolInterpController_ctor(CombatInventoryItem* item);
+void NiBoolInterpController_ctor(NiVisController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiVisController_ctor()
+// src: RTTI - NiVisController constructor.
+NiVisController* NiVisController::NiVisController_ctor()
 {
     NiBoolInterpController_ctor(this);
     vftable = NiVisController_vftable;

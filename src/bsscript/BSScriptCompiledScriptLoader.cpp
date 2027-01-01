@@ -3748,7 +3748,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_ObjStruct(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSScript::UnlinkedTypes::ObjStruct *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_ObjStruct
@@ -3760,7 +3760,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_Property(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSScript::UnlinkedTypes::Property *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_Property
@@ -3772,7 +3772,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_BSTScrapHashMap_Function(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSTScrapHashMap<BSFixedString,BSScript::UnlinkedTypes::Function *> *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSTScrapHashMap_Function
@@ -3784,7 +3784,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_UnlinkedTypes_Function(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSScript::UnlinkedTypes::Function *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_UnlinkedTypes_Function
@@ -8796,7 +8796,7 @@ struct BSScript_UnlinkedTypes_FunctionDebugInfo
     uint8_t pad11[0x7];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    void* m20; // +0x20
+    void* InstructionLineNumberA_pScrapHeap; // +0x20
     void* InstructionLineNumberA_pBuffer; // +0x28
     int InstructionLineNumberA_uiAllocSize; // +0x30
     uint8_t pad34[0x4];
@@ -8828,8 +8828,8 @@ void FunctionDebugInfo::Swap(BSScript_UnlinkedTypes_FunctionDebugInfo* arOther)
     int oldInstructionLineNumberSize = arOther->InstructionLineNumberA_iSize;
     arOther->InstructionLineNumberA_iSize = InstructionLineNumberA_iSize;
     InstructionLineNumberA_iSize = oldInstructionLineNumberSize;
-    void* oldScrapHeap = (&arOther->m20)[0];
-    (&arOther->m20)[0] = (&InstructionLineNumberA_pScrapHeap)[0];
+    void* oldScrapHeap = (&arOther->InstructionLineNumberA_pScrapHeap)[0];
+    (&arOther->InstructionLineNumberA_pScrapHeap)[0] = (&InstructionLineNumberA_pScrapHeap)[0];
     (&InstructionLineNumberA_pScrapHeap)[0] = oldScrapHeap;
     void* oldInstructionLineNumberBuffer = arOther->InstructionLineNumberA_pBuffer;
     arOther->InstructionLineNumberA_pBuffer = InstructionLineNumberA_pBuffer;

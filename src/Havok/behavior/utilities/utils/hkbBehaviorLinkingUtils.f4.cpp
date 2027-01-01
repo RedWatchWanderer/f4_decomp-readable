@@ -382,7 +382,8 @@ public:
   hkUint8 m_type;
 };
 
-class hkbBehaviorReferenceGenerator : public hkbNode {
+// The original class is not known: the object is bigger than a hkbBehaviorReferenceGenerator (0x98 bytes).
+class UnknownObject_0xb8 : public hkbNode {
 public:
   char m_pad1[0xa8 - sizeof(hkbNode)];
   hkRefPtr<hkReferencedObject> m_firstRef;
@@ -438,7 +439,7 @@ void hkbBehaviorLinkingUtils::unlinkBehavior(hkbBehaviorGraph &rootBehavior) {
         behaviors.insert(reinterpret_cast<hkUint64>(graph), 1);
       }
     } else if (type == 0x62) {
-      hkbBehaviorReferenceGenerator *ref = static_cast<hkbBehaviorReferenceGenerator *>(node);
+      UnknownObject_0xb8 *ref = static_cast<UnknownObject_0xb8 *>(node);
       ref->m_firstRef = 0;
       ref->m_secondRef = 0;
     }

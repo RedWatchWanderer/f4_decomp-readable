@@ -2995,7 +2995,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName() const; // 0x1d0
+    virtual const char* GetFormEditorID() const; // 0x1d0
 
     unsigned int GetFormID() const { return iFormID; }
 
@@ -3170,7 +3170,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             NiPointer<TESObjectREFR> hobj = LookupRefByHandle(rkParent->GetAliasedRef(apAlias->uiAliasID));
             if (hobj)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFullName(), hobj->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFormEditorID(), hobj->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> NONE", (const char*)apAlias->AliasName);
         }
@@ -3178,7 +3178,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             BGSLocation* ploc = rkParent->GetAliasedLoc(apAlias->uiAliasID);
             if (ploc)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFullName(), ploc->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFormEditorID(), ploc->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> NONE", (const char*)apAlias->AliasName);
         }

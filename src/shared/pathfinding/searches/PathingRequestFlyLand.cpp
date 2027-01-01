@@ -33,14 +33,15 @@ extern void PathingRequestFly_ctor(void);
 
 uint64_t * PathingRequestFlyLand_ctor(uint64_t *self)
 {
+  fields::PathingRequestFlyLand* pThis = reinterpret_cast<fields::PathingRequestFlyLand*>(self);
   PathingRequestFly_ctor();
   *self = reinterpret_cast<uint64_t>(PathingRequestFlyLand_vftable);
   *(uint32_t *)(self + 0x2c) = 0;
   ((fields::PathingRequestFlyLand *)self)->GroundLocation_x = NiPoint3_ZERO;
-  *(float *)(self + 0x2d) = NiPoint3_ZERO_y;
+  pThis->GroundLocation_y = NiPoint3_ZERO_y;
   ((fields::PathingRequestFlyLand *)self)->GroundLocation_z = NiPoint3_ZERO_z;
   self[0x2e] = 0;
-  *(uint32_t *)(self + 0x2f) = 0;
+  reinterpret_cast<uint32_t&>(pThis->SphereRadius) = 0;
   ((fields::PathingRequestFlyLand *)self)->MaxSearchAttempts = 1;
   *(uint8_t *)&((fields::PathingRequestFlyLand *)self)->bSearchOverrideGoalAngle = 0;
   return self;
@@ -187,7 +188,7 @@ public:
     virtual void v08();
     virtual void v09();
     virtual void WriteUInt8(uint8_t value);
-    virtual void WriteFormID(uint32_t formID);
+    virtual void DoWriteNumericID(uint32_t formID);
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** result);
@@ -226,7 +227,7 @@ void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     if (held) {
         formID = held->iFormID;
     }
-    stream->WriteFormID(formID);
+    stream->DoWriteNumericID(formID);
     if (held) {
         held->DecRefCount();
     }
@@ -334,14 +335,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

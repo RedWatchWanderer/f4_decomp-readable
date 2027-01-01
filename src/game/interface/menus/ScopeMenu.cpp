@@ -911,13 +911,22 @@ ScopeMenuUtil::FadeCallback::FadeCallback(void* arMenu)
 
 // @f4 0x140bb7ee0
 namespace ns_ScopeMenuUtil_FadeCallback_dtor {
+namespace ScopeMenuUtil
+{
+struct FadeCallback
+{
+    char pad0[0x18];
+    char* spMenu; // +0x18
+};
+}
+
 void Scaleform_RefCountImpl_Release(char*);
 extern char IFadeDoneCallback_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* oldMenu = *reinterpret_cast<char**>((self + 0x18));
+    char* oldMenu =reinterpret_cast<ScopeMenuUtil::FadeCallback*>(self)->spMenu;
     if (oldMenu != 0) {
         Scaleform_RefCountImpl_Release(oldMenu);
     }

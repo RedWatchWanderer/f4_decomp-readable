@@ -576,7 +576,7 @@ public:
   virtual void SaveGame();
   virtual void LoadGame();
   virtual void Update();
-  virtual void Start();
+  virtual void Queue();
   virtual void Reserved7();
   virtual void Reserved8();
   virtual void Reserved9();
@@ -587,7 +587,7 @@ public:
   virtual void Reserved14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual BSPathingRequest *GetPathingRequest();
+  virtual BSPathingRequest *GetRequest();
   int ePathType;
   int eResult;
   int eState;
@@ -796,7 +796,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
           }
         }
       }
-      BGSWorldLocation worldLocation(spPath->GetPathingRequest()->Goal.Location);
+      BGSWorldLocation worldLocation(spPath->GetRequest()->Goal.Location);
       CurrentController()->pCombatState->ModifyUnreachableTargetDistance(spunreachableTarget, worldLocation,
                                                                          funreachableTargetDistance, false);
     }
@@ -845,7 +845,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
       hCurrentTarget = htarget;
       float fradius = rtarget.fDistance;
       spPath = CombatPathUtilities::CreatePath(spattacker.actor, ActorRef(htarget), fradius, CombatFlagsT_int64(0x415));
-      spPath->Start();
+      spPath->Queue();
       WaitTimer.fStartTime = -FLT_MAX;
       WaitTimer.fTargetTime = -FLT_MAX;
     } else if (rtargets.size > 0) {

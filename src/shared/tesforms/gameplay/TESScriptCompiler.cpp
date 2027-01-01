@@ -3697,7 +3697,7 @@ uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 uint64_t SCRIPT_WORD_ctor(SCRIPT_WORD* self)
 {
     self->uiRefObjectIndex = 0;
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self) + 0x208) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(&self->pText[0] + 0x208) = static_cast<uint64_t>(0);
     self->cVariableType = static_cast<uint8_t>(0);
     self->pForm = 0;
     memset_2(reinterpret_cast<uint64_t>(self), 0, 0x200);

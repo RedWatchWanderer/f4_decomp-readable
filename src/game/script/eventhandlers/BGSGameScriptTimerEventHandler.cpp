@@ -162,6 +162,15 @@ TimerEventHandler::TimerEventHandler(GameVM* apGameVM) throw()
 
 // @f4 0x14146ca00  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:203
 namespace ns_GameScript_TimerEventHandler_dtor {
+namespace GameScript
+{
+struct TimerEventHandler
+{
+    char pad0[0x18];
+    uint64_t pVM; // +0x18
+};
+}
+
 uint64_t BSTArray_dtor_ScriptTimer(uint64_t);
 uint64_t BSTArray_dtor_TimerEventHandler(uint64_t);
 class IVirtualMachine {
@@ -181,7 +190,7 @@ uint64_t GameScript_TimerEventHandler_dtor(uint64_t self)
     BSTArray_dtor_TimerEventHandler(self + 0x58);
     BSTArray_dtor_TimerEventHandler(self + 0x40);
     const uint64_t callResult5 = BSTArray_dtor_TimerEventHandler(self + 0x28);
-    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t vm =reinterpret_cast<GameScript::TimerEventHandler*>(self)->pVM;
     if (vm == 0) {
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;

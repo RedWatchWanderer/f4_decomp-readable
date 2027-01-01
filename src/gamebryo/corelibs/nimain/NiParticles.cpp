@@ -490,7 +490,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual uint64_t Read(void* destination, uint32_t size);
+    virtual uint64_t DoWrite(void* destination, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -529,22 +529,22 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
 {
     BSGeometry_SaveBinary(record, loader);
     Stream_141bb6d80* stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeBegin, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sFarFadeBegin, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeEnd, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sFarFadeEnd, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeBegin, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sNearFadeBegin, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeEnd, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sNearFadeEnd, 2);
     loader->SaveLinkID(record->m_spModelData);
 }
 
 // @f4 0x141bb6e50  gamebryo/corelibs/nimain/NiParticles.cpp:163
-void BSGeometry_IsEqual();
+bool BSGeometry_IsEqual();
 
-void NiParticles_IsEqual(void)
+bool NiParticles_IsEqual(void)
 {
-    BSGeometry_IsEqual();
+    return BSGeometry_IsEqual();
 }
 
 // @f4 0x141bb6e60  gamebryo/corelibs/nimain/NiParticles.cpp:86

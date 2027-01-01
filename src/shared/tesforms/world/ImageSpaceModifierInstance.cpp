@@ -1186,15 +1186,15 @@ struct ImageSpaceModifierInstanceRB {
     uint8_t unk00[0x10];
     float fStrength;              // +0x10
     uint8_t unk14[0x4c - 0x14];
-    float x4c;              // +0x4c
-    float x50;              // +0x50
-    float x54;              // +0x54
-    float x58;              // +0x58
+    float kData_fDataA_7;              // +0x4c
+    float kData_fDataA_8;              // +0x50
+    float kData_fDataA_9;              // +0x54
+    float kData_fDataA_10;              // +0x58
 };
 
 void ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
 {
-    FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
+    FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->kData_fDataA_7, info->kData_fDataA_8, info->kData_fDataA_9, info->kData_fDataA_10, info->fStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 

@@ -96,11 +96,11 @@ void BSFrustumFOVController_SaveBinary(void)
 }
 
 // @f4 0x141c4a840  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:106
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void BSFrustumFOVController_IsEqual(void)
+bool BSFrustumFOVController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x141c4a850  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:82
@@ -152,19 +152,19 @@ void* Create_BSFrustumFOVController()
 
 // @f4 0x141c4a900  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:24
 namespace ns_BSFrustumFOVController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSFrustumFOVController.  src: RTTI
 extern const void* const BSFrustumFOVController_vftable[];
 
-struct CombatInventoryItem {
+struct BSFrustumFOVController {
     const void* const* vftable;
 
-    CombatInventoryItem* BSFrustumFOVController_ctor();
+    BSFrustumFOVController* BSFrustumFOVController_ctor();
 };
 // Base class constructor.
-void NiFloatInterpController_ctor(CombatInventoryItem* item);
+void NiFloatInterpController_ctor(BSFrustumFOVController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSFrustumFOVController_ctor()
+// src: RTTI - BSFrustumFOVController constructor.
+BSFrustumFOVController* BSFrustumFOVController::BSFrustumFOVController_ctor()
 {
     NiFloatInterpController_ctor(this);
     vftable = BSFrustumFOVController_vftable;

@@ -2983,7 +2983,7 @@ uint16_t* GetOffset28IfWordAt20Equals6(layout::BGSRefAlias* fields) {
 // @f4 0x140585960  shared/tesforms/character/BGSRefAlias.h:452
 // src: PDB 1.10.155 name BGSRefAlias::QUniqueActorFillData; description (ours): returns the field address only when the tag has the expected value.
 uint16_t* BGSRefAlias_QUniqueActorFillData(uint16_t* fields) {
-    if (fields[16] == 0x6) {
+    if (reinterpret_cast<BGSRefAlias*>(fields)->eFillType == 0x6) {
         return fields + 20;
     }
     return nullptr;

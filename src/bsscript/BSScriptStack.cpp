@@ -1160,6 +1160,15 @@ void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t auiFrame, bool abWantFile
 }   // namespace ns_BSScript_Stack_GetStackTraceFrame
 
 // @f4 0x142705370  bsscript/BSScriptStack.cpp:1164
+namespace BSScript
+{
+struct Stack
+{
+    char pad0[0x60];
+    uint64_t pTop; // +0x60
+};
+}
+
 uint64_t BSScript_Stack_DumpBaseDebugInfo();
 uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
@@ -1167,7 +1176,7 @@ uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_
 uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkErrorLogger)
 {
     const uint64_t callResult211 = BSScript_Stack_DumpBaseDebugInfo();
-    const uint64_t top = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t top =reinterpret_cast<BSScript::Stack*>(self)->pTop;
     if (top == 0) {
         return callResult211;
     } else {
@@ -3051,16 +3060,16 @@ void* std_Func_impl_Get_lambda_95c1f664(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_95c1f664
 
 // @f4 0x142709cf0  VC/functional:516
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_TypeInfo();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_TypeInfo()
+bool std___Func_class::std_Func_class_Local_TypeInfo()
 {
     return _Impl == this;
 }

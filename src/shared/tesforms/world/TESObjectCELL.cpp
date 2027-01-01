@@ -110,6 +110,7 @@
 #include "layout/TESObjectCELL.h"
 #include "types/BSTriShape.h"
 #include "BSTObjectArena.h"
+#include "types/BSMultiBoundNode.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1298,9 +1299,9 @@ uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 // src: PDB 1.10.155 name TESObjectCELL::SetPersistentCell; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectCELL_SetPersistentCell(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x400;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags |= 0x400;
     } else {
-        fields[4] &= ~0x400;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags &= ~0x400;
     }
 }
 
@@ -7986,9 +7987,9 @@ bool TESObjectCELL::GetOffLimits()
 // src: PDB 1.10.155 name TESObjectCELL::SetOffLimits; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectCELL_SetOffLimits(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x20000;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags |= 0x20000;
     } else {
-        fields[4] &= ~0x20000;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags &= ~0x20000;
     }
 }
 
@@ -16913,7 +16914,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -17356,7 +17357,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpStaticCompoundShape(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -18749,7 +18750,7 @@ public:
     virtual void TryUpdateActorLastSeenTime();                  // 0x5e0 (index 188)
     virtual void Slot189();
     virtual void Slot190();
-    virtual void Detach(uint32_t flags);     // 0x5f8 (index 191)
+    virtual void SetParentCell(uint32_t flags);     // 0x5f8 (index 191)
 };
 
 struct BGSSaveLoadGame
@@ -18779,7 +18780,7 @@ void RefUnloadHelper(TESObjectREFR* object, void* apCell)
     }
     if (!handled && object != TESObjectREFR_pPlayerRefr)
     {
-        object->Detach(0);
+        object->SetParentCell(0);
         char buffer[8];
         DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(object, buffer));
     }

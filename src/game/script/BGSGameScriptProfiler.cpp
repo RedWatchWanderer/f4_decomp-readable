@@ -1278,8 +1278,8 @@ struct EntryTable
 {
     uint32_t unk00;
     uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0C;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     BSTScatterTableEntry_BSFixedString_BSLog_ptr* entries;
@@ -1310,8 +1310,8 @@ void BSTScatterTableBase_KillTable_BSFixedString_BSLog_BSContainer_HashMapDelete
     } else {
         a_this->count = 0;
     }
-    a_this->unk08 = a_this->count;
-    a_this->unk0C = a_this->count;
+    a_this->uiFree = a_this->count;
+    a_this->uiLastFree = a_this->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSLog_BSContainer_HashMapDeleter
 

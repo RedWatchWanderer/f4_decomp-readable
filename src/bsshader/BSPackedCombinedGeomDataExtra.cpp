@@ -38,6 +38,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/NiStream.h"
 
 // @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -563,32 +564,33 @@ void BSTScatterTableBase_ForEachImpl_lambda_113c176a(void*, void*);
 
 void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStream)
 {
+    NiStream* pNiStream = reinterpret_cast<NiStream*>(arStream);
     struct Inner { void* a; void* b; };
     struct Outer { void* a; Inner* p; };
     Inner inner;
     Outer outer;
 
     NiExtraData_SaveBinary();
-    int64_t* pl1 = *(int64_t**)(arStream + 0x3a0);
+    int64_t* pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     int64_t l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x90), 8));
     pl1[1] += l2;
     pl1 = *(int64_t**)(0x3a0 + arStream);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x98), 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x9c), 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa0), 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa4), 4));
     pl1[1] += l2;
     int count = *(int32_t *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(&count, 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     uint32_t n = ((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
     void* buf = *&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(buf, n * 8));

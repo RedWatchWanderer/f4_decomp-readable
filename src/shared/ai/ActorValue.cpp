@@ -1841,14 +1841,14 @@ struct ActorValueInfo
 {
     uint8_t pad0[0x160];
     void* strAbbreviation; // +0x8
-    void QAbbreviation();
+    const char* QAbbreviation();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void ActorValueInfo::QAbbreviation()
+const char* ActorValueInfo::QAbbreviation()
 {
-    BGSLocalizedString_QString(&strAbbreviation);
+    return BGSLocalizedString_QString(&strAbbreviation);
 }
 }   // namespace ns_ActorValueInfo_QAbbreviation
 

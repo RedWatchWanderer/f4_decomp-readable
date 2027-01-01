@@ -440,7 +440,7 @@ struct BGSAutoWeaponSoundDef {
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArray_BSISoundDescriptor_Resolution* arResolutionA, void* apData)
+bool BGSAutoWeaponSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArray_BSISoundDescriptor_Resolution* arResolutionA, void* apData)
 {
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 
@@ -826,11 +826,20 @@ void* BSTSmallArray_BSAudioMonitor_Request_3_ctor(void* apArg1)
 }   // namespace ns_BSTSmallArray_BSAudioMonitor_Request_3_ctor
 
 // @f4 0x1402cc100  shared/audio/BGSAudio.h:78
+namespace BGSAudio
+{
+struct FXContext
+{
+    char pad0[0x108];
+    void* pName; // +0x108
+};
+}
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BGSAudio_FXContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "sound\\");
+	reinterpret_cast<BGSAudio::FXContext*>(apThis)->pName = BSResource_PrepareName(apThis, 0x104, apNameText, "sound\\");
 	return apThis;
 }
 

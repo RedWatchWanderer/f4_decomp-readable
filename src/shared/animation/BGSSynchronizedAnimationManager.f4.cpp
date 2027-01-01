@@ -1186,7 +1186,7 @@ public:
   virtual void v3();
   virtual void v4();
   virtual void VAPrintX();
-  virtual void Print(int aiColumn, int aiType, const char *apFormat, ...);
+  virtual void PrintLine(int aiColumn, int aiType, const char *apFormat, ...);
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1255,9 +1255,9 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
     char pdebugTxtA[260];
     BSsprintf(pdebugTxtA, 260, "Current Number of Actors %u ( %u Needed to Update )", uiCurrentNumCharactersInScene,
               uiNumCharactersInScene);
-    arText.Print(0, 1, pdebugTxtA);
-    arText.Print(0, 1, "Sync Actor Info:");
-    arText.Print(0, 1, "---------------------------------------");
+    arText.PrintLine(0, 1, pdebugTxtA);
+    arText.PrintLine(0, 1, "Sync Actor Info:");
+    arText.PrintLine(0, 1, "---------------------------------------");
     for (CharacterData *it = CurSceneCharactersA.begin(),
                        *end = CurSceneCharactersA.end();
          it != end; ++it) {
@@ -1273,7 +1273,7 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
                   spref->GetBaseFullName() ? spref->GetBaseFullName()
                                                : "No Reference Name",
                   markDiffStr);
-        arText.Print(0, 1, pdebugTxtA);
+        arText.PrintLine(0, 1, pdebugTxtA);
       }
     }
   }

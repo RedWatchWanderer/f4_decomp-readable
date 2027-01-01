@@ -2422,14 +2422,31 @@ int RenderTarget::onEvict()
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_onEvict
 
 // @f4 0x14233e440  Scaleform/render/Render_BufferGeneric.cpp:373
+namespace Scaleform
+{
+namespace Render
+{
+namespace RBGenericImpl
+{
+struct RenderBufferManager
+{
+    char pad0[0x28];
+    unsigned __int64 AbsoluteLimit; // +0x28
+    unsigned __int64 AllocSize; // +0x30
+};
+}
+}
+}
+
 bool Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(uint8_t *, uint32_t, uint64_t);
 uint8_t * Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(uint8_t *, uint32_t, uint8_t *, uint32_t, uint32_t);
 
 uint32_t Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace(uint8_t *self,uint8_t **pdata,uint8_t *size, uint32_t type,uint32_t format,uint64_t requestSize)
 {
+    Scaleform::Render::RBGenericImpl::RenderBufferManager* pThis = reinterpret_cast<Scaleform::Render::RBGenericImpl::RenderBufferManager*>(self);
     bool v1;
 
-    if ((*(uint64_t *)(self + 0x28) != 0) && (requestSize > *(uint64_t *)(self + 0x28))) {
+    if ((pThis->AbsoluteLimit != 0) && (requestSize > pThis->AbsoluteLimit)) {
         return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Fail;
     }
     uint8_t *findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_LRU,size,type,format);
@@ -2460,7 +2477,7 @@ uint32_t Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace(uint8_t
                             return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
                         }
                         v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_ThisFrame,requestSize);
-                        if (((!v1) && (*(uint64_t *)(self + 0x28) != 0)) && (*(int64_t *)(self + 0x30) + requestSize > *(uint64_t *)(self + 0x28))) {
+                        if (((!v1) && (pThis->AbsoluteLimit != 0)) && (pThis->AllocSize + requestSize > pThis->AbsoluteLimit)) {
                             return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Fail;
                         }
                     }

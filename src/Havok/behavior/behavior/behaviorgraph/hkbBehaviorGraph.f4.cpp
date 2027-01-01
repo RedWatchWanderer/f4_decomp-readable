@@ -1750,9 +1750,9 @@ public:
     uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unk1a0;
     uint32_t unk1a8;
-    bool m_isActive;  // src: PDB 1.10.155 (name)
+    bool m_updateActiveNodes;  // src: PDB 1.10.155 (name)
     uint8_t m_updateActiveNodesForEnable_m_bool;
-    bool m_isLinked;  // src: PDB 1.10.155 (name)
+    bool m_checkNodeValidity;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x14173dc10
@@ -1763,13 +1763,13 @@ void hkbBehaviorGraph::setStateOfStateMachine(hkbBehaviorGraph* parentBehaviorOf
     hkbStateMachine* stateMachineClone = static_cast<hkbStateMachine*>(getNodeClone(stateMachineTemplate));
 
     hkStringPtr errorString;
-    if (!m_isLinked || stateMachineClone->isValid(context.m_character, errorString)) {
+    if (!m_checkNodeValidity || stateMachineClone->isValid(context.m_character, errorString)) {
         stateMachineClone->setState(stateId, context, ignoreTransitions, forceTransition, clearStateHistory);
     }
 
     context.m_behavior = 0;
 
-    if (m_isActive) {
+    if (m_updateActiveNodes) {
         updateActiveNodes(context, 0);
         updateSyncOnActiveNodes(context);
     }
@@ -2726,12 +2726,12 @@ public:
     ~hkbContext();
     __forceinline hkbBehaviorGraph* getBehavior() const
     {
-        return m_behavior ? m_behavior : m_character->m_behaviorGraph;
+        return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     }
 
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
-    mutable hkbBehaviorGraph* m_behaviorForVariables;
+    hkbBehaviorGraph* m_rootBehavior;
+    mutable hkbBehaviorGraph* m_behavior;
     unsigned char contextState[0x48];
 };
 
@@ -2787,9 +2787,9 @@ bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateM
     }
 
     const hkbStateMachine::TransitionInfo* transition = &(*transitions)[transitionIndex];
-    hkbBehaviorGraph* savedBehavior = context.m_behaviorForVariables;
+    hkbBehaviorGraph* savedBehavior = context.m_behavior;
     bool transitioned = false;
-    context.m_behaviorForVariables = stateMachineInfoIn->m_behaviorTemplate
+    context.m_behavior = stateMachineInfoIn->m_behaviorTemplate
         ? static_cast<hkbBehaviorGraph*>(getOrCreateNodeClone(context, stateMachineInfoIn->m_behaviorTemplate, true))
         : context.getBehavior();
     const hkbCondition* condition = transition->m_condition;
@@ -2805,12 +2805,12 @@ bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateM
                     (info == stateMachineInfoIn ? transition->m_toStateId : clone->m_states[child->m_stateIndexInParent]->m_stateId))) {
                 hkbContext tempContext(context);
                 if (info->m_behaviorTemplate) {
-                    tempContext.m_behaviorForVariables =
+                    tempContext.m_behavior =
                         static_cast<hkbBehaviorGraph*>(getOrCreateNodeClone(context, info->m_behaviorTemplate, true));
-                } else if (context.m_behavior) {
-                    tempContext.m_behaviorForVariables = context.m_behavior;
+                } else if (context.m_rootBehavior) {
+                    tempContext.m_behavior = context.m_rootBehavior;
                 } else {
-                    tempContext.m_behaviorForVariables = context.m_character->m_behaviorGraph;
+                    tempContext.m_behavior = context.m_character->m_behaviorGraph;
                 }
                 clone = static_cast<hkbStateMachine*>(getOrCreateNodeClone(tempContext, info->m_stateMachineTemplate, true));
                 clone->m_nextStartStateIndexOverride = info == stateMachineInfoIn
@@ -2837,7 +2837,7 @@ bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateM
         pInfo.m_transitionInfoReferenceForTE.m_fromStateIndex = -2;
         pInfo.m_transitionInfoReference.m_fromStateIndex = -1;
         pInfo.m_transitionInfoReference.m_transitionIndex = static_cast<short>(transitionIndex);
-        context.m_behaviorForVariables = !traversalBehavior ? context.getBehavior()
+        context.m_behavior = !traversalBehavior ? context.getBehavior()
             : static_cast<hkbBehaviorGraph*>(getNodeClone(traversalBehavior));
         traverseActiveStates(context, getNodeClone(traversalRoot->m_stateMachineTemplate), false);
 
@@ -2851,7 +2851,7 @@ bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateM
                 ? clone->m_states[child->m_stateIndexInParent]->m_stateId : transition->m_toStateId;
             pInfo.m_transitionInfoReferenceForTE = pInfo.m_transitionInfoReference;
             if (clone && clone->m_currentStateId != pInfo.m_toStateId) {
-                context.m_behaviorForVariables = !info->m_behaviorTemplate ? context.getBehavior()
+                context.m_behavior = !info->m_behaviorTemplate ? context.getBehavior()
                     : static_cast<hkbBehaviorGraph*>(getNodeClone(info->m_behaviorTemplate));
                 clone->beginGlobalTransition(context, pInfo);
                 transitioned = true;
@@ -2871,17 +2871,17 @@ bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateM
             pInfo.m_transitionInfoReference.m_stateMachineId = static_cast<short>(stateMachineInfoIn->m_stateMachineTemplate->m_id);
             pInfo.m_toStateId = transition->m_toStateId;
             pInfo.m_transitionInfoReferenceForTE = pInfo.m_transitionInfoReference;
-            context.m_behaviorForVariables = !stateMachineInfoIn->m_behaviorTemplate ? context.getBehavior()
+            context.m_behavior = !stateMachineInfoIn->m_behaviorTemplate ? context.getBehavior()
                 : static_cast<hkbBehaviorGraph*>(getNodeClone(stateMachineInfoIn->m_behaviorTemplate));
             clone->beginGlobalTransition(context, pInfo);
         }
 
-        context.m_behaviorForVariables = !traversalRoot->m_behaviorTemplate ? context.getBehavior()
+        context.m_behavior = !traversalRoot->m_behaviorTemplate ? context.getBehavior()
             : static_cast<hkbBehaviorGraph*>(getNodeClone(traversalRoot->m_behaviorTemplate));
         traverseActiveStates(context, getNodeClone(traversalRoot->m_stateMachineTemplate), true);
         transitioned = true;
     }
-    context.m_behaviorForVariables = savedBehavior;
+    context.m_behavior = savedBehavior;
     return transitioned;
 }
 }   // namespace ns_hkbBehaviorGraph_processGlobalTransition

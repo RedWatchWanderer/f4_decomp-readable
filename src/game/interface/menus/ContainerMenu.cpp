@@ -44,6 +44,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "BSTArray.inl"
+#include "types/OpenContainerMenuEventData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 

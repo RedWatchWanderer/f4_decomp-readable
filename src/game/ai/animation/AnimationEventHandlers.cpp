@@ -5155,7 +5155,7 @@ bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *arActor,uint8_t *a2
 
     int v2 = ((ActorState *)(arActor + 0x128))->DoGetSitSleepState();
     if (v2 != 2) goto LocalLAB;
-    this_00 = *(uint8_t **)(arActor + 0x300);
+    this_00 = reinterpret_cast<uint8_t *&>(reinterpret_cast<Actor*>(arActor)->pCurrentProcess);
     if (this_00 != nullptr) {
         v2 = Actor_GetProcessLevel(arActor);
         if (1 < v2) goto LAB;

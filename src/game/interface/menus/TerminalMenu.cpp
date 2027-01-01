@@ -76,6 +76,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/ButtonEvent.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace HackingGame { class WordBucket; }
@@ -1241,14 +1242,14 @@ extern char* UserEvents_QActivate_ActivateStr;
 extern uint32_t UserEvents_QActivate_local_static_guard;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
+bool TerminalMenu_CanHandleWhenDisabled(char* self, ButtonEvent* apEvent)
 {
     if ((UserEvents_QActivate_local_static_guard & 1) == 0) {
         UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
-    char* userEvent = *reinterpret_cast<char**>((apEvent + 0x28));
+    char* userEvent =reinterpret_cast<char*&>(apEvent->strUserEvent);
     return userEvent == UserEvents_QActivate_ActivateStr;
 }
 }   // namespace ns_TerminalMenu_CanHandleWhenDisabled
@@ -1747,15 +1748,16 @@ uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(lambda_0be2aa1e* self, layou
 
 // @f4 0x140bcb9f0  game/interface/menus/TerminalMenu.cpp:337
 namespace ns_TerminalMenuUtils_GetCurrentHolotape {
-void TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(uint32_t* first, uint32_t* second, uint8_t* third);
+struct BGSNote;
+BGSNote* TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(uint32_t* first, uint32_t* second, uint8_t* third);
 
 // Calls the worker with three scratch values, the first zeroed.
-void TerminalMenuUtils_GetCurrentHolotape()
+BGSNote* TerminalMenuUtils_GetCurrentHolotape()
 {
     uint32_t hunused = 0;
     uint32_t uiunused;
     uint8_t usunused;
-    TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(&hunused, &uiunused, &usunused);
+    return TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(&hunused, &uiunused, &usunused);
 }
 }   // namespace ns_TerminalMenuUtils_GetCurrentHolotape
 
@@ -4660,7 +4662,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -6322,13 +6324,13 @@ uint32_t HackingGame_GetStarted()
 namespace ns_TerminalRunResultsCallback_GetType {
 extern char TerminalRunResultsCallback_sCallbackTypeC;
 
-class BGSProcedureRangeExecState
+class TerminalRunResultsCallback
 {
 public:
     const void* TerminalRunResultsCallback_GetType() const;
 };
 
-const void* BGSProcedureRangeExecState::TerminalRunResultsCallback_GetType() const
+const void* TerminalRunResultsCallback::TerminalRunResultsCallback_GetType() const
 {
     return &TerminalRunResultsCallback_sCallbackTypeC;
 }
@@ -6445,14 +6447,14 @@ struct BGSTerminal
 {
     uint8_t pad0[0x1d0];
     void* HeaderTextOverride; // +0x8
-    void QHeaderTextOverride();
+    const char* QHeaderTextOverride();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void BGSTerminal::QHeaderTextOverride()
+const char* BGSTerminal::QHeaderTextOverride()
 {
-    BGSLocalizedString_QString(&HeaderTextOverride);
+    return BGSLocalizedString_QString(&HeaderTextOverride);
 }
 }   // namespace ns_BGSTerminal_QHeaderTextOverride
 
@@ -6576,14 +6578,14 @@ struct BGSTerminal
 {
     uint8_t pad0[0x1d8];
     void* WelcomeText; // +0x8
-    void QWelcomeText();
+    const char* QWelcomeText();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void BGSTerminal::QWelcomeText()
+const char* BGSTerminal::QWelcomeText()
 {
-    BGSLocalizedString_QString(&WelcomeText);
+    return BGSLocalizedString_QString(&WelcomeText);
 }
 }   // namespace ns_BGSTerminal_QWelcomeText
 

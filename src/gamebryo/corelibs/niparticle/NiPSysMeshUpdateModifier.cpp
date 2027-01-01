@@ -737,7 +737,7 @@ class Object
 {
 public:
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -771,7 +771,7 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
     {
         *slot = 0;
         if (AtomicDecrement(&old->refCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     if (top)
         --self->count;
@@ -780,7 +780,7 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
         _InterlockedIncrement(&top->refCount);
     out->p = top;
     if (top && AtomicDecrement(&top->refCount) == 0)
-        top->Destroy();
+        top->DeleteThis();
     return out;
 }
 

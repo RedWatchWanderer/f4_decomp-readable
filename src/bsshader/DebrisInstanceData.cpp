@@ -869,13 +869,13 @@ namespace ns_NVFlex_DebrisInstanceDataOwner_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceDataOwner_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class DebrisInstanceDataOwner
 {
 public:
     const void* NVFlex_DebrisInstanceDataOwner_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceDataOwner_GetRTTI() const
+const void* DebrisInstanceDataOwner::NVFlex_DebrisInstanceDataOwner_GetRTTI() const
 {
     return &NVFlex_DebrisInstanceDataOwner_ms_RTTI;
 }

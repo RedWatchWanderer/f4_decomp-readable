@@ -438,7 +438,7 @@ bool BSScript_NativeFunction0_TESLevSpell_void_HasStub(Attached12ed* self)
 
 // @f4 0x1413f3e30  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub();
 
@@ -448,7 +448,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub()
 {
     return pStub != 0;
 }

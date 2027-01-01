@@ -274,8 +274,8 @@ class hknpActivationBehavior
 public:
     enum Enum
     {
-        ACTIVATE = 0,
-        DEACTIVATE = 1
+        KEEP_DEACTIVATED,
+        ACTIVATE
     };
 };
 
@@ -1090,11 +1090,12 @@ void hknpBSWorld_rebuildBodyCollisionCaches(void* a_first, void* bodyId, Less a_
 }   // namespace ns_hknpBSWorld_rebuildBodyCollisionCaches
 
 // @f4 0x141d6d880  bshavok/bhkWorld.cpp:3346
-void hknpWorld_getActionManager();
+struct hknpActionManager;
+hknpActionManager* hknpWorld_getActionManager();
 
-void hknpBSWorld_getActionManager(void)
+hknpActionManager* hknpBSWorld_getActionManager(void)
 {
-    hknpWorld_getActionManager();
+    return hknpWorld_getActionManager();
 }
 
 // @f4 0x141d6d890  bshavok/bhkWorld.cpp:3381
@@ -1614,6 +1615,12 @@ void bhkWorld_SetOrigin(bhkWorld* object, Vector4* arOrigin)
 
 // @f4 0x141d6e6f0  bshavok/bhkWorld.cpp:1643
 namespace ns_bhkWorld_GetOrigin {
+struct bhkWorld
+{
+    char pad0[0x50];
+    __m128 Origin; // +0x50
+};
+
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_4_bhkWorld[];
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_8_bhkWorld[];
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_16_bhkWorld[];
@@ -1639,19 +1646,19 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     __m128 t5003;
     v1001 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_4_bhkWorld));
     v1002 = *(float*)fHk2BSScaleSC_bhkWorld;
-    v1003 = _mm_and_ps(v1001, *(__m128*)((char*)(self) + 80));
+    v1003 = _mm_and_ps(v1001, reinterpret_cast<bhkWorld *>(self)->Origin);
     v1006 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1003), v1003, (int)78), v1003);
     v1009 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1006), v1006, (int)177), v1006);
     t5001 = _mm_set_ss(v1002);
     _mm_store_ss((float*)((__int64)&arOrigin->x), _mm_mul_ss(v1009, t5001));
     v1011 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_8_bhkWorld));
-    v1012 = _mm_and_ps(v1011, *(__m128*)((char*)(self) + 80));
+    v1012 = _mm_and_ps(v1011, reinterpret_cast<bhkWorld *>(self)->Origin);
     v1015 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1012), v1012, (int)78), v1012);
     v1018 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1015), v1015, (int)177), v1015);
     t5002 = _mm_set_ss(v1002);
     _mm_store_ss((float*)((__int64)&arOrigin->y), _mm_mul_ss(v1018, t5002));
     v1020 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_16_bhkWorld));
-    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)(self) + 80));
+    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, reinterpret_cast<bhkWorld *>(self)->Origin);
     v1024 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1021), v1021, (int)78), v1021);
     v1027 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1024), v1024, (int)177), v1024);
     t5003 = _mm_set_ss(v1002);
@@ -4104,10 +4111,16 @@ void bhkPickData::AddAllCollectorRayHit() const
 
 // @f4 0x141d72fb0  bshavok/bhkWorld.cpp:2228
 namespace ns_bhkPickData_SetHitFraction {
+struct bhkPickData
+{
+    char pad0[0x80];
+    float npResult_m_fraction; // +0x80
+};
+
 float bhkPickData_SetHitFraction(uint64_t self, float afFraction)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x3c);
-    *reinterpret_cast<float*>(self + 0x80) = (value1 * afFraction);
+    reinterpret_cast<bhkPickData*>(self)->npResult_m_fraction = (value1 * afFraction);
     return (value1 * afFraction);
 }
 }   // namespace ns_bhkPickData_SetHitFraction
@@ -7450,12 +7463,12 @@ struct Data
     int field08;      // 0x08
     __m128 v10;       // 0x10
     __m128 v20;       // 0x20
-    uint64_t field30; // 0x30
+    uint64_t pPhysicsWorld; // 0x30
 };
 
 Data* DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld(Data* self, Data* arNPCommand, uint64_t apPhysicsWorld)
 {
-    uint64_t* tail = &self->field30;
+    uint64_t* tail = &self->pPhysicsWorld;
     self->field00 = arNPCommand->field00;
     self->field04 = arNPCommand->field04;
     self->field08 = arNPCommand->field08;
@@ -7477,9 +7490,9 @@ extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable
 uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
-    *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
+    *(uint64_t*)(self + 0x8) = (reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt & 0xfffffffffffffffcull);
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
-    *(uint64_t*)(_slots) = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
     *(uint64_t*)(self + 0x18) = method;
     *(uint64_t*)(self) = (uint64_t)hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable;
     return (uint64_t)self;
@@ -7496,9 +7509,9 @@ extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_v
 uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
-    *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
+    *(uint64_t*)(self + 0x8) = (reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt & 0xfffffffffffffffcull);
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
-    *(uint64_t*)(_slots) = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
     *(uint64_t*)(self + 0x18) = method;
     *(uint64_t*)(self) = (uint64_t)hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_vftable;
     return (uint64_t)self;
@@ -11216,7 +11229,7 @@ namespace ns_BSTArray_Add_hknpSetBodyTransformCommand {
 class hknpApiCommand : public hkCommand { public: hknpBodyId m_bodyId; };
 
 
-namespace hknpActivationBehavior { enum Enum { ACTIVATE=0 }; }
+namespace hknpActivationBehavior { enum Enum { ACTIVATE = 1 }; }
 struct hknpSetBodyTransformCommand : hknpApiCommand {
     hknpActivationBehavior::Enum m_activationBehavior;
     hkTransformf m_transform;

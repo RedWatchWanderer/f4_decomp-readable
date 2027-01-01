@@ -49,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "fields/BGSProcedureTreeOneChildExecState.h"
 
 // @f4 0x140705700  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1603,7 +1604,7 @@ public:
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
-    virtual const ProcedureTreeTypeKey& GetType() const;
+    virtual const ProcedureTreeTypeKey& QType() const;
     virtual void VirtualSlot06();
     virtual void VirtualSlot07();
     virtual void VirtualSlot08();
@@ -1653,7 +1654,7 @@ public:
 };
 
 bool BGSProcedureTreeBranch::BGSProcedureTreeBranch_ValidateExecState(const IProcedureTreeExecState& arState) const {
-    bool bresult = GetExecStateType() == arState.GetType();
+    bool bresult = GetExecStateType() == arState.QType();
     if (bresult) {
         const BGSProcedureTreeOneChildExecState& rState = static_cast<const BGSProcedureTreeOneChildExecState&>(arState);
         IProcedureTreeExecState* pChildState = rState.pChildState;
@@ -1820,12 +1821,12 @@ public:
 
 void BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGameBuffer, uint64_t apCustomData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSProcedureTreeOneChildExecState*>(self)->pChildState);
     if (value1 != 0) {
         const uint64_t callResult1 = reinterpret_cast<IProcedureTreeExecState*>(value1)->QType();
         const uint64_t callResult2 = BSFixedString_QString(callResult1);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult2, 0);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value6 =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSProcedureTreeOneChildExecState*>(self)->pChildState);
         reinterpret_cast<DispatchInterface_59*>(value6)->SaveGame(apSaveGameBuffer, apCustomData);
         return;
     }

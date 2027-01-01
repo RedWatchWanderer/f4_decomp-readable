@@ -1310,32 +1310,73 @@ extern "C" ReturnValueHolder* Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor(Ret
 
 // @f4 0x1420f7f50  Scaleform/render/Render_ScreenToWorld.h:39
 namespace ns_Scaleform_Render_ScreenToWorld_ctor {
+namespace Scaleform
+{
+namespace Render
+{
+struct ScreenToWorld
+{
+    uint32_t Sx; // +0x0
+    uint32_t Sy; // +0x4
+    uint32_t LastX; // +0x8
+    uint32_t LastY; // +0xC
+    uint32_t MatProj_M_0_0; // +0x10
+    char pad14[0x10];
+    uint32_t MatProj_M_1_1; // +0x24
+    char pad28[0x10];
+    uint32_t MatProj_M_2_2; // +0x38
+    char pad3C[0x10];
+    uint32_t MatProj_M_3_3; // +0x4C
+    uint32_t MatView_M_0_0; // +0x50
+    char pad54[0x10];
+    uint32_t MatView_M_1_1; // +0x64
+    char pad68[0x10];
+    uint32_t MatView_M_2_2; // +0x78
+    char pad7C[0x4];
+    uint32_t MatWorld_M_0_0; // +0x80
+    char pad84[0x10];
+    uint32_t MatWorld_M_1_1; // +0x94
+    char pad98[0x10];
+    uint32_t MatWorld_M_2_2; // +0xA8
+    char padAC[0x4];
+    uint32_t MatInvProj_M_0_0; // +0xB0
+    char padB4[0x10];
+    uint32_t MatInvProj_M_1_1; // +0xC4
+    char padC8[0x10];
+    uint32_t MatInvProj_M_2_2; // +0xD8
+    char padDC[0x10];
+    uint32_t MatInvProj_M_3_3; // +0xEC
+};
+}
+}
+
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_Render_ScreenToWorld_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0x7f7fffff;
+    Scaleform::Render::ScreenToWorld* pThis = reinterpret_cast<Scaleform::Render::ScreenToWorld*>(self);
+    pThis->Sx = 0x7f7fffff;
+    pThis->Sy = 0x7f7fffff;
+    pThis->LastX = 0x7f7fffff;
+    pThis->LastY = 0x7f7fffff;
     memset_2((self + 16), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40));
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x38) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = 0x3f800000;
+    pThis->MatProj_M_0_0 = 0x3f800000;
+    pThis->MatProj_M_1_1 = 0x3f800000;
+    pThis->MatProj_M_2_2 = 0x3f800000;
+    pThis->MatProj_M_3_3 = 0x3f800000;
     memset_2(self + 0x50, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30));
-    *reinterpret_cast<uint32_t*>(self + 0x50) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x64) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x78) = 0x3f800000;
+    pThis->MatView_M_0_0 = 0x3f800000;
+    pThis->MatView_M_1_1 = 0x3f800000;
+    pThis->MatView_M_2_2 = 0x3f800000;
     memset_2(self + 0x80, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30));
-    *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x94) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xa8) = 0x3f800000;
+    pThis->MatWorld_M_0_0 = 0x3f800000;
+    pThis->MatWorld_M_1_1 = 0x3f800000;
+    pThis->MatWorld_M_2_2 = 0x3f800000;
     memset_2(self + 0xb0, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40));
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xc4) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xd8) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xec) = 0x3f800000;
+    pThis->MatInvProj_M_0_0 = 0x3f800000;
+    pThis->MatInvProj_M_1_1 = 0x3f800000;
+    pThis->MatInvProj_M_2_2 = 0x3f800000;
+    pThis->MatInvProj_M_3_3 = 0x3f800000;
     return self;
 }
 }   // namespace ns_Scaleform_Render_ScreenToWorld_ctor
@@ -7475,7 +7516,7 @@ struct MemoryHeap
     virtual void v07();
     virtual void v08();
     virtual void v09();
-    virtual void* Allocate(uint64_t size, uint32_t align);
+    virtual void* Alloc(uint64_t size, uint32_t align);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7486,7 +7527,7 @@ void* Scaleform_GFx_MovieDataDef_ctor(void* mem, void* a, int32_t b, void* c, Me
 void* Scaleform_GFx_MovieDataDef_Create(void* creationKey, int32_t mtype, void* purl, MemoryHeap* pargHeap, bool debugHeap, void* memoryArena)
 {
     MemoryHeap* use = pargHeap ? pargHeap : Scaleform_Memory_pGlobalHeap;
-    void* mem = use->Allocate(0x48, 0);
+    void* mem = use->Alloc(0x48, 0);
     if (mem)
         return Scaleform_GFx_MovieDataDef_ctor(mem, creationKey, mtype, purl, pargHeap, debugHeap, memoryArena);
     return 0;
@@ -7798,7 +7839,7 @@ struct ASMovieRootBase {
     virtual void a42();
     virtual void a43();
     virtual void a44();
-    virtual void target();
+    virtual void CreateStringW();
 };
 namespace Scaleform {
 namespace GFx {
@@ -7809,7 +7850,7 @@ struct Movie {
 }
 }
 
-void Scaleform_GFx_Movie_CreateStringW(Scaleform::GFx::Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_CreateStringW(Scaleform::GFx::Movie* self) { self->m_obj->CreateStringW(); }
 }   // namespace ns_Scaleform_GFx_Movie_CreateStringW
 
 // @f4 0x1420ff4b0  Scaleform/render/render_point3.h:81
@@ -10858,14 +10899,14 @@ struct ASMovieRootBase {
     virtual void a50();
     virtual void a51();
     virtual void a52();
-    virtual void target();
+    virtual void GetVariableArraySize();
 };
 struct Movie {
     char m_pad[0x18];
     ASMovieRootBase* m_obj;
 };
 
-void Scaleform_GFx_Movie_GetVariableArraySize(Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_GetVariableArraySize(Movie* self) { self->m_obj->GetVariableArraySize(); }
 }   // namespace ns_Scaleform_GFx_Movie_GetVariableArraySize
 
 // @f4 0x142101e20  Scaleform/gfx/GFx_PlayerImpl.h:755
@@ -12331,7 +12372,7 @@ struct ASMovieRootBase {
     virtual void a52();
     virtual void a53();
     virtual void a54();
-    virtual void target();
+    virtual void IsAvailable();
 };
 namespace Scaleform {
 namespace GFx {
@@ -12342,7 +12383,7 @@ struct Movie {
 }
 }
 
-void Scaleform_GFx_Movie_IsAvailable(Scaleform::GFx::Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_IsAvailable(Scaleform::GFx::Movie* self) { self->m_obj->IsAvailable(); }
 }   // namespace ns_Scaleform_GFx_Movie_IsAvailable
 
 // @f4 0x142103420  Scaleform/gfx/GFx_Input.h:81

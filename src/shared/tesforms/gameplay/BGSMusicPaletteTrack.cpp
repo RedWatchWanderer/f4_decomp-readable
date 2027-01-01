@@ -55,7 +55,7 @@ struct BGSMusicPaletteTrack
     TrackArray pLayersA[3];
     uint32_t field60;
     uint32_t field64;
-    uint32_t field68;
+    uint32_t pPlayingIndexA_2;
     uint32_t fDuration;
     uint32_t fFadeOutTime;
     uint64_t uiPlayTime;
@@ -86,7 +86,7 @@ BGSMusicPaletteTrack* BGSMusicPaletteTrack_ctor(BGSMusicPaletteTrack* object)
     (&object->field60)[0] = (uint32_t)-1;
     object->field64 = (uint32_t)-1;
     BGSMusicPaletteTrack* result = object;
-    object->field68 = (uint32_t)-1;
+    object->pPlayingIndexA_2 = (uint32_t)-1;
     return result;
 }
 }   // namespace ns_BGSMusicPaletteTrack_ctor

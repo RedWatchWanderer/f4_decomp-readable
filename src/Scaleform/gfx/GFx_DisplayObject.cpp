@@ -2767,19 +2767,19 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetMouseX
 
 // @f4 0x1421e60e0  Scaleform/gfx/GFx_DisplayObject.h:363
-void Scaleform_GFx_NumberUtil_NaN();
+double Scaleform_GFx_NumberUtil_NaN();
 
-void Scaleform_GFx_DisplayObjectBase_GetMouseX(void)
+double Scaleform_GFx_DisplayObjectBase_GetMouseX(void)
 {
-    Scaleform_GFx_NumberUtil_NaN();
+    return Scaleform_GFx_NumberUtil_NaN();
 }
 
 // @f4 0x1421e61e0  Scaleform/gfx/GFx_DisplayObject.h:365
-void Scaleform_GFx_NumberUtil_NaN();
+double Scaleform_GFx_NumberUtil_NaN();
 
-void Scaleform_GFx_DisplayObjectBase_GetMouseY(void)
+double Scaleform_GFx_DisplayObjectBase_GetMouseY(void)
 {
-    Scaleform_GFx_NumberUtil_NaN();
+    return Scaleform_GFx_NumberUtil_NaN();
 }
 
 // @f4 0x1421e61f0  Scaleform/gfx/GFx_DisplayObject.h:688

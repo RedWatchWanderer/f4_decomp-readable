@@ -1097,9 +1097,9 @@ void TESGrass_SetDistanceFromWaterLevel(layout::TESGrass* self, uint16_t value)
 // src: PDB 1.10.155 name TESGrass::SetFitToSlope; description (ours): sets or clears one field bit according to the requested state.
 void TESGrass_SetFitToSlope(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x4;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags |= 0x4;
     } else {
-        fields[180] &= ~0x4;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags &= ~0x4;
     }
 }
 
@@ -1117,9 +1117,9 @@ void TESGrass_SetUnderwaterState(TESGrass* self, int aeUnderwater) { self->Data_
 // src: PDB 1.10.155 name TESGrass::SetUniformScaling; description (ours): sets or clears one field bit according to the requested state.
 void TESGrass_SetUniformScaling(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x2;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags |= 0x2;
     } else {
-        fields[180] &= ~0x2;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags &= ~0x2;
     }
 }
 

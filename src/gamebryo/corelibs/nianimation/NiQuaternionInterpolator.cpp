@@ -15,6 +15,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
 #include "shared/NiAnimationKey.h"
+#include "types/NiQuaternionInterpolator.h"
 
 // @f4 0x141c434e0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:238
 namespace ns_NiQuaternionInterpolator_CopyMembers {
@@ -80,14 +81,14 @@ void NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     NiKeyBasedInterpolator_LoadBinary();
     NiQuaternion_LoadBinary(self + 0x18, kStream);
     const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
-    const uint64_t oldQuaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t oldQuaternionData =reinterpret_cast<const uint64_t&>(reinterpret_cast<NiQuaternionInterpolator*>(self)->m_spQuaternionData);
     if (oldQuaternionData == callResult361) {
         return;
     } else {
         if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
+reinterpret_cast<uint64_t&>(reinterpret_cast<NiQuaternionInterpolator*>(self)->m_spQuaternionData) = callResult361;
         if (oldQuaternionData == 0) {
             return;
         } else {

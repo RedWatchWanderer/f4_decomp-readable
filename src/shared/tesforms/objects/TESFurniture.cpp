@@ -592,9 +592,9 @@ namespace ns_TESFurniture_SetDropStaticAvoidNode {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt17CMask10000000(uint32_t* fields, bool aFlagValue) {
     if (aFlagValue) {
-        fields[95] |= 0x10000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x10000000;
     } else {
-        fields[95] &= ~0x10000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x10000000;
     }
 }
 }   // namespace ns_TESFurniture_SetDropStaticAvoidNode
@@ -749,7 +749,7 @@ struct BGSKeyword
 struct SubObject
 {
     virtual void unknown000();
-    virtual bool GetFormComponentType(BGSKeyword* value, int flags);
+    virtual bool HasKeyword(BGSKeyword* value, int flags);
 };
 
 struct TESObjectREFR
@@ -765,7 +765,7 @@ bool TESFurniture_IsThirdOnly(TESObjectREFR* arRefrC)
     BGSKeyword* pforce3rdKW = KeywordFurnitureThirdPersonOnlyDO_SC_pForm;
     if (pforce3rdKW == NULL || pforce3rdKW->cFormType != 4)
         pforce3rdKW = NULL;
-    return arRefrC->unknown050.GetFormComponentType(pforce3rdKW, 0);
+    return arRefrC->unknown050.HasKeyword(pforce3rdKW, 0);
 }
 }   // namespace ns_TESFurniture_IsThirdOnly
 
@@ -780,7 +780,7 @@ struct BGSKeyword
 struct SubObject
 {
     virtual void unknown000();
-    virtual bool GetFormComponentType(BGSKeyword* value, int flags);
+    virtual bool HasKeyword(BGSKeyword* value, int flags);
 };
 
 struct TESObjectREFR
@@ -796,7 +796,7 @@ bool TESFurniture_ShouldPlayerPathTo(TESObjectREFR* arRefrC)
     BGSKeyword* pplayerShouldPathTo = KeywordPlayerShouldPathToFurnitureDO_SC_pForm;
     if (pplayerShouldPathTo == NULL || pplayerShouldPathTo->cFormType != 4)
         pplayerShouldPathTo = NULL;
-    return arRefrC->unknown050.GetFormComponentType(pplayerShouldPathTo, 0);
+    return arRefrC->unknown050.HasKeyword(pplayerShouldPathTo, 0);
 }
 }   // namespace ns_TESFurniture_ShouldPlayerPathTo
 
@@ -811,7 +811,7 @@ struct BGSKeyword
 struct SubObject
 {
     virtual void unknown000();
-    virtual bool GetFormComponentType(BGSKeyword* value, int flags);
+    virtual bool HasKeyword(BGSKeyword* value, int flags);
 };
 
 struct TESObjectREFR
@@ -827,7 +827,7 @@ bool TESFurniture_CanUseForCombat(TESObjectREFR* arRefrC)
     BGSKeyword* pcanUseInCombat = KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
     if (pcanUseInCombat == NULL || pcanUseInCombat->cFormType != 4)
         pcanUseInCombat = NULL;
-    return arRefrC->unknown050.GetFormComponentType(pcanUseInCombat, 0);
+    return arRefrC->unknown050.HasKeyword(pcanUseInCombat, 0);
 }
 }   // namespace ns_TESFurniture_CanUseForCombat
 
@@ -1409,9 +1409,9 @@ void TESFurniture::ClearContainer()
 // src: PDB 1.10.155 name TESFurniture::SetCanSitOn; description (ours): sets or clears one field bit according to the requested state.
 void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[95] |= 0x40000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x40000000;
     } else {
-        fields[95] &= ~0x40000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x40000000;
     }
 }
 
@@ -1419,9 +1419,9 @@ void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name TESFurniture::SetCanSleepOn; description (ours): sets or clears one field bit according to the requested state.
 void TESFurniture_SetCanSleepOn(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[95] |= 0x80000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x80000000;
     } else {
-        fields[95] &= ~0x80000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x80000000;
     }
 }
 
@@ -3595,22 +3595,22 @@ template void BSTArray<ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAlloc
 
 // @f4 0x140319820  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

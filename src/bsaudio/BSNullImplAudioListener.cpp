@@ -23,10 +23,19 @@ ConstructedObject* BSNullImplAudioListener_ctor(ConstructedObject* object)
 
 // @f4 0x141af5040  bsaudio/BSNullImplAudioListener.cpp:21
 // src: PDB 1.10.155 name BSNullImplAudioListener::SetPosition; description (ours): copies the observed fields in order.
+struct BSNullImplAudioListener
+{
+    char pad0[0x8];
+    uint32_t ListenerPosition_x; // +0x8
+    uint32_t ListenerPosition_y; // +0xC
+    uint32_t ListenerPosition_z; // +0x10
+};
+
 void BSNullImplAudioListener_SetPosition(uint32_t* dest, const uint32_t* arNewPosition) {
-    dest[2] = arNewPosition[0];
-    dest[3] = arNewPosition[1];
-    dest[4] = arNewPosition[2];
+    BSNullImplAudioListener* pThis = reinterpret_cast<BSNullImplAudioListener*>(dest);
+    pThis->ListenerPosition_x = arNewPosition[0];
+    pThis->ListenerPosition_y = arNewPosition[1];
+    pThis->ListenerPosition_z = arNewPosition[2];
 }
 
 // @f4 0x141af5060  bsaudio/BSNullImplAudioListener.cpp:27

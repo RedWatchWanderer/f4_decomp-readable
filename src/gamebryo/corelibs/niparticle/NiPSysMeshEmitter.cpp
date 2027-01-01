@@ -36,6 +36,7 @@
 #include "types/NiPSysEmitter.h"
 #include "shared/NiBinaryStream.h"
 #include "BSTArray.inl"
+#include "types/NiStream.h"
 
 // @f4 0x141c588d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:591
 namespace ns_NiPSysMeshEmitter_CreateClone {
@@ -775,18 +776,18 @@ void TransferStreamWord(NiBinaryStream* os, void* value)
 
 // @f4 0x141c5af40  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType {
-void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void* value)
+void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
 // @f4 0x141c5af70  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType {
-void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* kStream, void* value)
+void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType

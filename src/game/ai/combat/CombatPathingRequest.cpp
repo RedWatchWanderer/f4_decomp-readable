@@ -1492,11 +1492,11 @@ bool CombatPathingRequestMultiGoal::SetupSearch(CombatNavmeshSearch* apSearch)
 }   // namespace ns_CombatPathingRequestMultiGoal_SetupSearch
 
 // @f4 0x1411eec70  game/ai/combat/CombatPathingRequest.cpp:42
-void CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
+unsigned int CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
 
-void CombatPathingRequestMultiGoal_GetBuilderType(void)
+unsigned int CombatPathingRequestMultiGoal_GetBuilderType(void)
 {
-    CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
+    return CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
 }
 
 // @f4 0x1411eec80  game/ai/combat/CombatPathingRequest.cpp:43

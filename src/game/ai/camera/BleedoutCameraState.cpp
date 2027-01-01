@@ -100,7 +100,7 @@ public:
 extern PlayerCharacter *pPlayer;
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { LIMB_NONE = 0 };
+enum LIMB_ENUM { LIMB_TORSO };
 }
 namespace ActorUtils {
 NiAVObject *GetBodyPart3D(const Actor &arActor, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abCheckFirst,
@@ -150,7 +150,7 @@ void BleedoutCameraState::Begin() {
   BSAudioManager_QInstance()->GetSoundHandleByName(ActiveSound, sDeathCameraEffect_uValue_str, 0.0f, 0x802, 0);
   ActiveSound.Play();
   pPlayer->Show1stPerson(false);
-  BGSBodyPartDefs::LIMB_ENUM part = BGSBodyPartDefs::LIMB_NONE;
+  BGSBodyPartDefs::LIMB_ENUM part = BGSBodyPartDefs::LIMB_TORSO;
   spAnimatedBone = ActorUtils::GetBodyPart3D(*pPlayer, part, false, false);
 }
 }   // namespace ns_BleedoutCameraState_Begin

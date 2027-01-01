@@ -253,11 +253,11 @@ void BSSubIndexTriShape_SaveBinary(BSSubIndexTriShape* apThis, unsigned __int64 
 }   // namespace ns_BSSubIndexTriShape_SaveBinary
 
 // @f4 0x141cd4e40  bsmain/BSSubIndexTriShape.cpp:169
-void BSTriShape_IsEqual();
+bool BSTriShape_IsEqual();
 
-void BSSubIndexTriShape_IsEqual(void)
+bool BSSubIndexTriShape_IsEqual(void)
 {
-    BSTriShape_IsEqual();
+    return BSTriShape_IsEqual();
 }
 
 // @f4 0x141cd4e50  bsmain/BSSubIndexTriShape.cpp:128
@@ -638,12 +638,13 @@ void BSTriShape_ctor();
 uint64_t * BSSubIndexTriShape_ctor(uint64_t *self)
 
 {
+  fields::BSSubIndexTriShape* pThis = reinterpret_cast<fields::BSSubIndexTriShape*>(self);
   BSTriShape_ctor();
   *self = (uint64_t)BSSubIndexTriShape_vftable;
   self[0x2e] = 0;
-  self[0x2f] = 0;
-  *(uint32_t *)(self + 0x30) = 0;
-  *(uint8_t *)(self + 0x2b) = 8;
+  reinterpret_cast<uint64_t&>(pThis->pCustomIndexBuffer) = 0;
+  pThis->uiNumCustomIndices = 0;
+  pThis->ucType = 8;
   return self;
 }
 

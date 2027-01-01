@@ -1285,6 +1285,27 @@ void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback()
 }
 
 // @f4 0x14241be00  Scaleform/gfx/as3/abc/as3_abc_type.h:310
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_gfx
+{
+struct IMEEventEx
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
@@ -1295,9 +1316,8 @@ void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
             *reinterpret_cast<uint64_t*>(self) = value1 - 0x1;
             return;
         }
-        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if ((refCount & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (refCount - 1);
+        const uint32_t refCount =reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx*>(value1)->RefCount;
+        if ((refCount & 0x3fffff) != 0) {reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx*>(value1)->RefCount = (refCount - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1, self);
             return;
         }

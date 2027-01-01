@@ -442,11 +442,11 @@ unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest
 
 // @f4 0x1413b5fe0  game/script/bindings/BGSBGSSceneBindings.cpp:73
-void BGSScene_GetSceneActionComplete(void*, unsigned);
+bool BGSScene_GetSceneActionComplete(void*, unsigned);
 
-void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* apSelf, unsigned value)
+bool GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* apSelf, unsigned value)
 {
-    BGSScene_GetSceneActionComplete(apSelf, value);
+    return BGSScene_GetSceneActionComplete(apSelf, value);
 }
 
 // @f4 0x1413b6000  game/script/bindings/BGSBGSSceneBindings.cpp:74
@@ -854,7 +854,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -874,7 +874,7 @@ ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* objec
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BGSScene_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;

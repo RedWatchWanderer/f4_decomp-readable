@@ -2828,13 +2828,13 @@ BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnim
 namespace ns_AnimationStanceData_AnimationBoneTransform_GetType {
 extern char AnimationStanceDataType_AnimationBoneTransform;
 
-class BGSProcedureRangeExecState
+class AnimationStanceData
 {
 public:
     const void* AnimationStanceData_AnimationBoneTransform_GetType() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationStanceData_AnimationBoneTransform_GetType() const
+const void* AnimationStanceData::AnimationStanceData_AnimationBoneTransform_GetType() const
 {
     return &AnimationStanceDataType_AnimationBoneTransform;
 }
@@ -2844,13 +2844,13 @@ const void* BGSProcedureRangeExecState::AnimationStanceData_AnimationBoneTransfo
 namespace ns_AnimationStanceData_NiPoint3_GetType {
 extern char AnimationStanceDataType_NiPoint3;
 
-class BGSProcedureRangeExecState
+class AnimationStanceData
 {
 public:
     const void* AnimationStanceData_NiPoint3_GetType() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationStanceData_NiPoint3_GetType() const
+const void* AnimationStanceData::AnimationStanceData_NiPoint3_GetType() const
 {
     return &AnimationStanceDataType_NiPoint3;
 }

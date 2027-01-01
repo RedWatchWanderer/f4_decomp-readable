@@ -47,10 +47,21 @@ Pointer* Scaleform_RadixTreeMulti_ctor_AllocAddrNode(Pointer* ptr)
 
 // @f4 0x14243e460  Scaleform/kernel/SF_AllocAddr.cpp:30
 // src: REASONED initializes selected object fields from the argument and defaults.
+namespace Scaleform
+{
+struct AllocAddr
+{
+    uint64_t pNodeHeap; // +0x0
+    uint64_t SizeTree; // +0x8
+    uint64_t AddrTree; // +0x10
+};
+}
+
 uint8_t* InitializeFieldsFromArgumentAt0And8And10(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+    Scaleform::AllocAddr* pThis = reinterpret_cast<Scaleform::AllocAddr*>(fields);
+    pThis->pNodeHeap = value;
+    pThis->SizeTree = 0;
+    pThis->AddrTree = 0;
     return fields;
 }
 

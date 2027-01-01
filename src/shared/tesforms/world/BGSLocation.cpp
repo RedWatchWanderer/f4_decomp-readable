@@ -7765,6 +7765,13 @@ ConcreteFormFactory<BGSLocation, 107>::~ConcreteFormFactory()
 
 // @f4 0x1403884e0
 namespace ns_OverrideData_dtor {
+struct OverrideData
+{
+    uint64_t AddedDataA_pBuffer; // +0x0
+    char pad8[0x8];
+    unsigned int AddedDataA_iSize; // +0x10
+};
+
 uint64_t BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(uint64_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -7773,10 +7780,10 @@ uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 uint64_t OverrideData_dtor(uint64_t self)
 {
     BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((self + 0x20));
-    const uint64_t addedDataBuffer = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t addedDataBuffer =reinterpret_cast<OverrideData*>(self)->AddedDataA_pBuffer;
     if (addedDataBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        reinterpret_cast<OverrideData*>(self)->AddedDataA_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x10);
     return BSTArrayHeapAllocator_dtor(self);

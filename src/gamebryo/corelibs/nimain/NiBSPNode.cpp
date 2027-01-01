@@ -339,9 +339,10 @@ const NiRTTI* NiBSPNode::GetRTTI() const
 // @f4 0x141bd0d10  gamebryo/corelibs/nimain/NiPlane.inl:42
 // src: PDB 1.10.155 name NiPlane::SetNormal; description (ours): copies the observed fields in order.
 void NiPlane_SetNormal(uint32_t* dest, const uint32_t* kNormal) {
-    dest[0] = kNormal[0];
-    dest[1] = kNormal[1];
-    dest[2] = kNormal[2];
+    NiPlane* pThis = reinterpret_cast<NiPlane*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_kNormal.x) = kNormal[0];
+    reinterpret_cast<uint32_t&>(pThis->m_kNormal.y) = kNormal[1];
+    reinterpret_cast<uint32_t&>(pThis->m_kNormal.z) = kNormal[2];
 }
 
 // @f4 0x142aefe70  gamebryo/corelibs/nimain/NiBSPNode.cpp:22

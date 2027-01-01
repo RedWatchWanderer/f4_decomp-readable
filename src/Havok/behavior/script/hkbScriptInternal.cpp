@@ -78,11 +78,11 @@ namespace ns_hkbLuaBase_initDebugger {
 class hkbLuaBase
 {
 public:
-    static bool isLuaDebuggerConnected(void* vL);
+    static bool initDebugger(void* vL);
 };
 
 // src: PC_PDB_2019 0x141a02b60
-bool hkbLuaBase::isLuaDebuggerConnected(void* vL)
+bool hkbLuaBase::initDebugger(void* vL)
 {
     return false;
 }
@@ -444,9 +444,18 @@ void hkbInternal::HksCompilerSettings::setStrip(char const * * functionNames)
 }   // namespace ns_hkbInternal_HksCompilerSettings_setStrip
 
 // @f4 0x141a02dc0  Havok/script/vm/virtualmachine/vm-core.cpp:343
+namespace hkbInternal
+{
+struct HksCompilerSettings
+{
+    char pad0[0x8];
+    int64_t * m_stripNames; // +0x8
+};
+}
+
 int64_t hkbInternal_HksCompilerSettings_getStripSize(int64_t self)
 {
-  int64_t *value1 = *(int64_t **)(self + 8);
+  int64_t *value1 = reinterpret_cast<hkbInternal::HksCompilerSettings*>(self)->m_stripNames;
   if (value1 == nullptr) {
     return 0;
   }
@@ -525,16 +534,27 @@ StateSettings::StateSettings()
 
 // @f4 0x141a02ed0  Havok/script/vm/virtualmachine/vm-core.cpp:380
 namespace ns_hkbInternal_HksStateSettings_setDefaultCompilerSettings {
+namespace hkbInternal
+{
+struct HksCompilerSettings
+{
+    char pad0[0x8];
+    uint64_t m_stripNames; // +0x8
+    char pad10[0x10];
+    uint64_t m_debugMap; // +0x20
+};
+}
+
 extern uint64_t hkbInternal_HksStateSettings_getDefaultCompilerSettings(void);
 
 void hkbInternal_HksStateSettings_setDefaultCompilerSettings(uint64_t *settings)
 {
   uint64_t *value1 = (uint64_t *)hkbInternal_HksStateSettings_getDefaultCompilerSettings();
   *value1 = *settings;
-  value1[1] = settings[1];
+  value1[1] = reinterpret_cast<hkbInternal::HksCompilerSettings*>(settings)->m_stripNames;
   value1[2] = settings[2];
   value1[3] = settings[3];
-  value1[4] = settings[4];
+  value1[4] = reinterpret_cast<hkbInternal::HksCompilerSettings*>(settings)->m_debugMap;
 }
 }   // namespace ns_hkbInternal_HksStateSettings_setDefaultCompilerSettings
 
@@ -595,20 +615,35 @@ HksFixedHeapSettings* hkbInternal_HksFixedHeapSettings_ctor(HksFixedHeapSettings
 
 // @f4 0x141a02f90  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3755
 namespace ns_hkbInternal_hks_fixedheapcreate {
+namespace hkbInternal
+{
+struct HksFixedHeapSettings
+{
+    char pad0[0x8];
+    uint64_t m_allocator; // +0x8
+    uint64_t m_userdata; // +0x10
+    uint64_t m_outofmemory; // +0x18
+    unsigned int m_lowMemoryWarningPercent; // +0x20
+    char pad24[0x4];
+    uint64_t m_lowMemoryWarn; // +0x28
+};
+}
+
 typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_dlmalloc_hks_create_mspace_with_base(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_fixedheapcreate(uint64_t *settings)
 {
-  uint64_t value2 = ((Callback4R)(settings[1]))(settings[2], (uint64_t)(0), (uint64_t)(0), *settings);
+  hkbInternal::HksFixedHeapSettings* pHksFixedHeapSettings = reinterpret_cast<hkbInternal::HksFixedHeapSettings*>(settings);
+  uint64_t value2 = ((Callback4R)(pHksFixedHeapSettings->m_allocator))(pHksFixedHeapSettings->m_userdata, (uint64_t)(0), (uint64_t)(0), *settings);
   int64_t base = hkbInternal_hks_dlmalloc_hks_create_mspace_with_base(value2, *settings, (uint64_t)(0));
-  *(uint64_t *)(base + 0x390) = settings[1];
-  uint64_t userdata = settings[2];
+  *(uint64_t *)(base + 0x390) = pHksFixedHeapSettings->m_allocator;
+  uint64_t userdata = pHksFixedHeapSettings->m_userdata;
   *(uint64_t *)(base + 0x3a0) = value2;
   *(uint64_t *)(base + 0x398) = userdata;
-  *(uint64_t *)(base + 0x3b8) = settings[3];
-  *(uint32_t *)(base + 0x3c0) = *(uint32_t *)(settings + 4);
-  *(uint64_t *)(base + 0x3c8) = settings[5];
+  *(uint64_t *)(base + 0x3b8) = pHksFixedHeapSettings->m_outofmemory;
+  *(uint32_t *)(base + 0x3c0) = pHksFixedHeapSettings->m_lowMemoryWarningPercent;
+  *(uint64_t *)(base + 0x3c8) = pHksFixedHeapSettings->m_lowMemoryWarn;
 }
 }   // namespace ns_hkbInternal_hks_fixedheapcreate
 
@@ -6307,10 +6342,21 @@ int hkss_stringPrintVector(char* __restrict destination, unsigned __int64 destin
 
 // @f4 0x141a05fd0  Havok/script/vm/virtualmachine/memory/MemoryManager.cpp:112
 namespace ns_hkbInternal_hks_MemoryManager_init {
+namespace hkbInternal
+{
+namespace hks
+{
+struct MemoryManager
+{
+    uint64_t m_allocator; // +0x0
+};
+}
+}
+
 void hkbInternal_hks_MemoryManager_init(layout::hks_MemoryManager* self,uint64_t allocator,uint64_t userdata)
 {
   memset((void *)(self), 0, (size_t)(0x58));
-  *reinterpret_cast<uint64_t*>(self) = allocator;
+  reinterpret_cast<hkbInternal::hks::MemoryManager*>(self)->m_allocator = allocator;
   self->m_allocatorUd = reinterpret_cast<void*>(userdata);
   self->m_used = 0x5a8;
   self->m_highwatermark = 0x5a8;
@@ -7617,6 +7663,15 @@ InternString *StringTable::real_intern_inplace(lua_State *s, InternString *new_s
 
 // @f4 0x141a07080  Havok/script/vm/virtualmachine/string/InternString.cpp:254
 namespace ns_hkbInternal_hks_StringTable_grow {
+namespace hkbInternal
+{
+struct lua_State
+{
+    char pad0[0x10];
+    uint8_t * m_global; // +0x10
+};
+}
+
 namespace hkbInternal {
 struct lua_State;
 namespace hks {
@@ -7644,6 +7699,7 @@ void hkbInternal::hks::StringTable::grow(hkbInternal::lua_State * s)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)s;
+    hkbInternal::lua_State* pLua_State = reinterpret_cast<hkbInternal::lua_State*>(a1);
     uint64_t v1;
     uint64_t *v3;
     int64_t v4;
@@ -7656,17 +7712,17 @@ void hkbInternal::hks::StringTable::grow(hkbInternal::lua_State * s)
     int64_t *v2 = *(int64_t **)self;
     uint32_t v12 = *(int *)(self + 0xc) + 1;
     uint64_t _Var9 = (uint64_t)(v12 * 2) << 3;
-    uint8_t *v7 = ((uint8_t *)(((hkbInternal::hks::MemoryManager *)(*(uint8_t **)(a1 + 0x10)))->allocateNoHeader(_Var9, (hkbInternal::hks::AllocTypes)(0x1d))));
+    uint8_t *v7 = ((uint8_t *)(((hkbInternal::hks::MemoryManager *)(pLua_State->m_global))->allocateNoHeader(_Var9, (hkbInternal::hks::AllocTypes)(0x1d))));
     *(uint8_t **)self = v7;
     memset(v7,0,_Var9);
     *(uint32_t *)(self + 0xc) = v12 * 2 - 1;
-    for (v8 = 0; v8 < *(uint32_t *)(*(int64_t *)(a1 + 0x10) + 0x18c); ++v8) {
+    for (v8 = 0; v8 < *(uint32_t *)(reinterpret_cast<int64_t&>(pLua_State->m_global) + 0x18c); ++v8) {
         v3 = (uint64_t *)v2[(uint64_t)v8];
         if ((v3 != nullptr) && ((v3[1] & 0x8000000000000000) == 0)) {
             *v3 |= 1;
         }
     }
-    *(uint32_t *)(*(int64_t *)(a1 + 0x10) + 0x18c) = 0;
+    *(uint32_t *)(reinterpret_cast<int64_t&>(pLua_State->m_global) + 0x18c) = 0;
     if (v12 != 0) {
         v10 = v2;
         v11 = (uint64_t)v12;
@@ -7687,7 +7743,7 @@ void hkbInternal::hks::StringTable::grow(hkbInternal::lua_State * s)
             --v11;
         } while (v11 != 0);
     }
-    ((hkbInternal::hks::MemoryManager *)(*(uint8_t **)(a1 + 0x10)))->release((void *)((uint8_t *)(v2)), (uint64_t)v12 << 3, (hkbInternal::hks::AllocTypes)(0x1d));
+    ((hkbInternal::hks::MemoryManager *)(pLua_State->m_global))->release((void *)((uint8_t *)(v2)), (uint64_t)v12 << 3, (hkbInternal::hks::AllocTypes)(0x1d));
 }
 }   // namespace ns_hkbInternal_hks_StringTable_grow
 
@@ -12480,11 +12536,20 @@ void GarbageCollector::shutdown()
 }   // namespace ns_hkbInternal_hks_GarbageCollector_shutdown
 
 // @f4 0x141a0a340  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:1233
+namespace hkbInternal
+{
+struct HksObject
+{
+    char pad0[0x8];
+    uint64_t v; // +0x8
+};
+}
+
 void hkbInternal_hks_GarbageCollector_saveTableValue(int64_t self,uint64_t *value)
 {
   if (*(int64_t *)(self + 0x40) == 0) {
     *(uint64_t *)(self + 0xc0) = *value;
-    *(uint64_t *)(self + 200) = value[1];
+    *(uint64_t *)(self + 200) = reinterpret_cast<hkbInternal::HksObject*>(value)->v;
   }
 }
 
@@ -13581,7 +13646,7 @@ float hkbInternal_hks_obj_tonumber(void* unused, ValueNode* node)
         return node->floatValue;
 
     if (kind == 4) {
-        RefNode* ref = *(RefNode**)((char*)node + 8);
+        RefNode* ref = reinterpret_cast<RefNode*&>(reinterpret_cast<hkbInternal::HksObject*>(node)->v);
         float result;
         if (hkbInternal_hks_stringToNumber((char*)ref + 0x14, ref->refBits & 0x3fffffffffffffffULL, &result))
             return result;
@@ -20912,6 +20977,19 @@ void BreakpointList::Remove(Breakpoint* bp)
 }   // namespace ns_hkbInternal_hks_BreakpointList_Remove
 
 // @f4 0x141a11130  Havok/script/vm/debugger/Breakpoint.cpp:146
+namespace hkbInternal
+{
+namespace hks
+{
+struct BreakpointList
+{
+    char pad0[0x400];
+    uint64_t m_parent; // +0x400
+    uint64_t m_first; // +0x408
+};
+}
+}
+
 extern void hkbInternal_hks_Breakpoint_Destroy(uint64_t, uint64_t);
 
 void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
@@ -20923,12 +21001,12 @@ void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
     value2 = *(int64_t *)(self + index * 8);
     while (value2 != 0) {
       value1 = *(int64_t *)(value2 + 0x400);
-      hkbInternal_hks_Breakpoint_Destroy((uint64_t)(value2), *(uint64_t *)(self + 0x400));
+      hkbInternal_hks_Breakpoint_Destroy((uint64_t)(value2), reinterpret_cast<hkbInternal::hks::BreakpointList*>(self)->m_parent);
       value2 = value1;
     }
     *(uint64_t *)(self + index * 8) = 0;
   }
-  *(uint64_t *)(self + 0x408) = 0;
+  reinterpret_cast<hkbInternal::hks::BreakpointList*>(self)->m_first = 0;
 }
 
 // @f4 0x141a111b0  Havok/script/vm/debugger/Breakpoint.cpp:66
@@ -21043,7 +21121,7 @@ extern void hkbInternal_hks_GarbageCollector_writeBarrier(uint64_t, uint64_t);
 
 void hkbInternal_hks_Method_setName(layout::hks_Method* self,int64_t gc,int64_t str)
 {
-  self->m_debug->name = reinterpret_cast<layout::hks_InternString*>(*(uint64_t *)(str + 8));
+  self->m_debug->name = reinterpret_cast<layout::hks_InternString*>(reinterpret_cast<hkbInternal::HksObject*>(str)->v);
   if (*(int *)(gc + 0x60) == 1) {
     hkbInternal_hks_GarbageCollector_writeBarrier((uint64_t)(gc), (uint64_t)(self));
     return;
@@ -21745,11 +21823,22 @@ void hkbInternal_hks_DebugInstance_RestoreStateAfterDebugging(layout::hks_DebugI
 
 // @f4 0x141a121e0  Havok/script/vm/debugger/DebugInstance.cpp:336
 namespace ns_hkbInternal_hks_DebugInstance_SteppingCallHandler {
+namespace hkbInternal
+{
+struct lua_State
+{
+    char pad0[0x18];
+    int64_t m_callStack_m_records; // +0x18
+    char pad20[0x8];
+    int64_t m_callStack_m_current; // +0x28
+};
+}
+
 void hkbInternal_hks_DebugInstance_SteppingCallHandler(int64_t self,int64_t s)
 {
   int64_t owner;
 
-  uint32_t value2 = (uint32_t)((*(int64_t *)(s + 0x28) - *(int64_t *)(s + 0x18)) / 0x18) &
+  uint32_t value2 = (uint32_t)((reinterpret_cast<hkbInternal::lua_State*>(s)->m_callStack_m_current - reinterpret_cast<hkbInternal::lua_State*>(s)->m_callStack_m_records) / 0x18) &
           0x8000003f;
   if ((int)value2 < 0) {
     value2 = (value2 - 1 | 0xffffffc0) + 1;

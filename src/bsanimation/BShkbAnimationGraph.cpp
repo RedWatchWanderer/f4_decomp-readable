@@ -2682,13 +2682,13 @@ bool BShkbAnimationGraph::BShkbAnimationGraph_GetStateImpl(BSFixedString& arStat
 namespace ns_BShkbAnimationGraph_GetGraphTypeImpl {
 extern char BShkbAnimationGraph_GraphTypeName;
 
-class BGSProcedureRangeExecState
+class BShkbAnimationGraph
 {
 public:
     const void* BShkbAnimationGraph_GetGraphTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbAnimationGraph_GetGraphTypeImpl() const
+const void* BShkbAnimationGraph::BShkbAnimationGraph_GetGraphTypeImpl() const
 {
     return &BShkbAnimationGraph_GraphTypeName;
 }
@@ -3584,11 +3584,11 @@ namespace ns_BShkbAnimationGraphHelpers_GetGraphFromContext {
 class BShkbAnimationGraph;
 class hkbBehaviorGraph { public: uint8_t pad[0x30]; BShkbAnimationGraph* m_userData; };
 class hkbCharacter { public: uint8_t pad[0x80]; hkbBehaviorGraph* m_behaviorGraph; };
-class hkbContext { public: hkbCharacter* m_character; hkbBehaviorGraph* m_behavior; };
+class hkbContext { public: hkbCharacter* m_character; hkbBehaviorGraph* m_rootBehavior; };
 namespace BShkbAnimationGraphHelpers {
 // src: PC_PDB_2019 0x141627da0
 BShkbAnimationGraph* GetGraphFromContext(const hkbContext& arContext) {
-hkbBehaviorGraph* prootBehavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph; return prootBehavior ? prootBehavior->m_userData : 0;
+hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph; return prootBehavior ? prootBehavior->m_userData : 0;
 }
 }
 }   // namespace ns_BShkbAnimationGraphHelpers_GetGraphFromContext
@@ -9634,7 +9634,7 @@ int BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(Trav
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -12494,7 +12494,7 @@ extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 // src: REASONED retains the source name and initializes the accompanying fields.
 uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* aKey, const uint32_t* aValue) {
     BSFixedString_ctor_2(fields, aKey);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *aValue;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,float>*>(fields)->Value) = *aValue;
     return fields;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_float_ctor
@@ -14045,13 +14045,22 @@ void* hkStringMap_int_hkContainerHeapAllocator_ctor(void* object)
 
 // @f4 0x1416330f0
 namespace ns_BShkbUtils_ClipGeneratorSaveData_ctor_BShkbAnimationGraph {
+namespace BShkbUtils
+{
+struct ClipGeneratorSaveData
+{
+    char pad0[0x8];
+    int32_t fClipLocalTime; // +0x8
+};
+}
+
 void BSFixedString_ctor_2(void*, void*);
 
 void* BShkbUtils_ClipGeneratorSaveData_ctor_BShkbAnimationGraph(void* apArg1, void* apArg2)
 {
     BSFixedString_ctor_2(apArg1, apArg2);
-    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg2)->fClipLocalTime;
+    reinterpret_cast<int32_t&>(reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg1)->fClipLocalTime) = value;
     return apArg1;
 }
 }   // namespace ns_BShkbUtils_ClipGeneratorSaveData_ctor_BShkbAnimationGraph

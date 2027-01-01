@@ -15121,13 +15121,13 @@ void Scaleform_GFx_ConstShapeNoStyles_GetFillStyle() {
 
 // @f4 0x1421f9e00  Scaleform/gfx/GFx_ShapeSwf.h:167
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ConstShapeNoStyles {
 public:
     virtual int Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount();
 };
 
-int BGSActionData::Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount() {
+int ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount
@@ -17142,9 +17142,9 @@ void* Scaleform_GFx_MovieDataDef_GetResourceReport(MovieDataDef* apArg1)
 // @f4 0x1421fb670  Scaleform/gfx/GFx_MovieDef.h:942
 namespace ns_Scaleform_GFx_MovieDataDef_GetResourceTypeCode {
 namespace Scaleform { namespace GFx {
-class MovieDefImpl { public: virtual unsigned int GetResourceTypeCode() const; };
+class MovieDataDef { public: virtual unsigned int GetResourceTypeCode() const; };
 // src: PC_PDB_2019 0x1421fb670
-unsigned int MovieDefImpl::GetResourceTypeCode() const { return 0x8000; }
+unsigned int MovieDataDef::GetResourceTypeCode() const { return 0x8000; }
 } }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetResourceTypeCode
 
@@ -17443,13 +17443,13 @@ void Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyle() {
 
 // @f4 0x1421fb930  Scaleform/gfx/GFx_ShapeSwf.h:168
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ConstShapeNoStyles {
 public:
     virtual int Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount();
 };
 
-int BGSActionData::Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount() {
+int ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount
@@ -17462,13 +17462,13 @@ int Scaleform_GFx_MovieDataDef_GetType()
 
 // @f4 0x1421fb950  Scaleform/gfx/GFx_CharacterDef.h:137
 namespace ns_Scaleform_GFx_CharacterDef_GetVersion {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class CharacterDef {
 public:
     virtual int Scaleform_GFx_CharacterDef_GetVersion();
 };
 
-int BGSActionData::Scaleform_GFx_CharacterDef_GetVersion() {
+int CharacterDef::Scaleform_GFx_CharacterDef_GetVersion() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_CharacterDef_GetVersion

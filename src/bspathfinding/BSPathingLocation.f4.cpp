@@ -69,7 +69,7 @@ public:
     virtual bool operator==(const PathingCellHandle& other) const = 0;
     virtual void GetSpace(BSTSmartPointer<BSPathingSpace>& space) const = 0;
     virtual bhkWorld* GetHavokWorld() const = 0;
-    virtual bool IsValid() const = 0;
+    virtual bool QValid() const = 0;
 };
 
 class BSNavmeshMath {
@@ -132,7 +132,7 @@ private:
 bool BSPathingLocation::GetIsValid() const
 {
     bool valid = false;
-    if ((uiFlags & kIgnoreCell) > 0u || (spCell && spCell->IsValid())) {
+    if ((uiFlags & kIgnoreCell) > 0u || (spCell && spCell->QValid())) {
         BSFastNavmeshTriLocation triLoc;
         if (GetFastNavMeshTriLocation(triLoc) && triLoc.handle.pNavMesh &&
             triLoc.handle.pNavMesh->Triangles.size > triLoc.handle.usTriangle) {

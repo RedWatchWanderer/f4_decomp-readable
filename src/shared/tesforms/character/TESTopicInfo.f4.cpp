@@ -1817,7 +1817,7 @@ public:
     virtual void TESForm_v12();
     virtual void TESForm_v13();
     virtual void TESForm_v14();
-    virtual void SetDelete(bool abDeleted);
+    virtual void Revert(bool abDeleted);
 
     char pad08[0x1a - 0x08];
     uint8_t formType;
@@ -2055,7 +2055,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     uint32_t iid = GetForcedAlias();
     if (iid != 0xffffffff && pscene->pParentQuest)
         pscene->pParentQuest->ForceRefIntoAlias(iid, apRef);
-    pscene->SetDelete(false);
+    pscene->Revert(false);
     pscene->CompleteAllActions(GetSceneStartPhaseIndex());
     pscene->SetSceneActive(true);
     pscene->iStartPhase = GetSceneStartPhaseIndex();

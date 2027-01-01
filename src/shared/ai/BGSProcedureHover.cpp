@@ -36,6 +36,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSProcessParams.h"
 
 struct BSPathingFaceTarget;
 
@@ -758,7 +760,7 @@ class IAIWorldLocation
 
 public:
     // src: reasoned name for the serialized location type identifier
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
     // src: PC_PDB_2019 0x140009460
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
@@ -792,7 +794,7 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
 
     if (bhasTargetLocation)
     {
-        apSaveGameBuffer->SaveString(pTargetLocation->GetTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetLocation->QType().QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
 

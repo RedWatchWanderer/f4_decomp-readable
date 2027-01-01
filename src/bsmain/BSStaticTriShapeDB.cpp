@@ -7645,14 +7645,14 @@ struct Stream {
     virtual void a12();
     virtual void a13();
     virtual void a14();
-    virtual void target();
+    virtual void DoGetName();
 };
 struct CsgStream {
     char m_pad[0x88];
     Stream* m_obj;
 };
 
-void BSStaticTriShapeDB_CsgStream_DoGetName(CsgStream* self) { self->m_obj->target(); }
+void BSStaticTriShapeDB_CsgStream_DoGetName(CsgStream* self) { self->m_obj->DoGetName(); }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoGetName
 
 // @f4 0x141c8a300  bsresource/BSResourceEntryDB.h:1371

@@ -200,6 +200,14 @@ void QueuedModel::GenerateKey() {
 
 // @f4 0x1400e0e70  shared/fileio/ModelLoader.cpp:299
 namespace ns_QueuedModel_ctor {
+struct QueuedModel
+{
+    char pad0[0xC8];
+    unsigned int BusyList; // +0xC8
+    char padCC[0x4];
+    unsigned int uiBaseModelIndex; // +0xD0
+};
+
 extern uint8_t BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile[];
 extern uint8_t BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[];
 extern uint8_t QueuedModel_vftable_QueuedFile[];
@@ -215,8 +223,8 @@ uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
   self[0xc] = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
   *(uint32_t *)(self + 0x11) = 0x80000000;
   BSTArrayBase_ctor((uint64_t)(self + 0x18));
-  *(uint32_t *)(self + 0x19) = 0xffffffff;
-  *(uint32_t *)(self + 0x1a) = 0xffffffff;
+  reinterpret_cast<QueuedModel*>(self)->BusyList = 0xffffffff;
+  reinterpret_cast<QueuedModel*>(self)->uiBaseModelIndex = 0xffffffff;
   *self = (uint64_t)QueuedModel_vftable_QueuedFile;
   self[0xc] = (uint64_t)QueuedModel_vftable_BSResource;
   return self;
@@ -290,10 +298,10 @@ struct QueuedReference
     uint8_t pad8[0x58u];
     void* m60; // +0x60
     uint8_t pad68[376];
-    void* m1e0; // +0x1e0
+    void* ProjectToLoadA_0_pString; // +0x1e0
     int m1e8; // +0x1e8
     uint8_t pad1ec[0x10c];
-    void* m2f8; // +0x2f8
+    void* ProjectToLoadA_1_pString; // +0x2f8
     int32_t m300; // +0x300
     uint8_t pad304[0x4];
     int hRef; // +0x308
@@ -317,9 +325,9 @@ void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREF
     QueuedModel_ctor(apArg1, aePriority);
     apArg1->m0 = QueuedReference_vftable_QueuedFile;
     apArg1->m60 = QueuedReference_vftable_BSResource;
-    (&apArg1->m1e0)[0] = 0;
+    (&apArg1->ProjectToLoadA_0_pString)[0] = 0;
     apArg1->m1e8 = 0;
-    (&apArg1->m2f8)[0] = 0;
+    (&apArg1->ProjectToLoadA_1_pString)[0] = 0;
     (&apArg1->m300)[0] = 0;
     apArg1->hRef = (&ahRef->m0)[0];
     apArg1->spCloned3D = 0;
@@ -332,6 +340,12 @@ void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREF
 
 // @f4 0x1400e0fd0  shared/fileio/ModelLoader.cpp:345
 namespace ns_QueuedReference_dtor {
+struct QueuedReference
+{
+    char pad0[0x308];
+    int hRef; // +0x308
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -396,7 +410,7 @@ void QueuedReference_dtor(__int64 self)
     *(__int64*)((char*)(self)) = (__int64)QueuedReference_vftable_QueuedFile;
     v1010 = (unsigned int)0;
     *(__int64*)((char*)(self) + 96) = (__int64)QueuedReference_vftable_BSResource;
-    v1011 = (unsigned int)(*(int*)((char*)(self) + 776));
+    v1011 = (unsigned int)(reinterpret_cast<QueuedReference*>(self)->hRef);
     v1012 = (__int64)&v_lh0;
     v_lh0 = (int)(v1011);
     spref = v1010;
@@ -7395,6 +7409,12 @@ void QueuedAnimationObject_dtor(QueuedAnimationObject* apThis)
 
 // @f4 0x1400eac50
 namespace ns_QueuedCharacter_dtor {
+struct QueuedCharacter
+{
+    char pad0[0x328];
+    uint64_t spQueuedHead; // +0x328
+};
+
 uint64_t QueuedReference_dtor(uint64_t);
 class IOTask {
 public:
@@ -7404,7 +7424,7 @@ public:
 
 uint64_t QueuedCharacter_dtor(uint64_t self)
 {
-    const uint64_t queuedHead = *reinterpret_cast<const uint64_t*>(self + 0x328);
+    const uint64_t queuedHead =reinterpret_cast<QueuedCharacter*>(self)->spQueuedHead;
     if (queuedHead == 0) {
         return QueuedReference_dtor(self);
     }
@@ -12662,7 +12682,7 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint32_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
+    Slot*& entries = reinterpret_cast<Slot*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,NiPointer<QueuedReference>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,NiPointer<QueuedReference>,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;

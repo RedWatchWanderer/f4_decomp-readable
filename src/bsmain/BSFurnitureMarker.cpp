@@ -316,11 +316,11 @@ void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& aStream)
 }   // namespace ns_BSFurnitureMarkerNode_SaveBinary
 
 // @f4 0x141cc6be0  bsmain/BSFurnitureMarker.cpp:192
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSFurnitureMarkerNode_IsEqual(void)
+bool BSFurnitureMarkerNode_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141cc6d00  bsmain/BSFurnitureMarker.cpp:252

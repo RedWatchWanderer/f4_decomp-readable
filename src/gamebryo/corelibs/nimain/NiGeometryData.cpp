@@ -1905,9 +1905,9 @@ void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t pkValues, uint32_t uiN
 
 // @f4 0x141bb0820  gamebryo/corelibs/nimain/NiPoint3.h:702
 namespace ns_NiPoint3_SaveBinary_uint {
-void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumValues)
+void NiPoint3_SaveBinary_uint(NiStream* stream,uint64_t pkValues,uint32_t uiNumValues)
 {
-  int64_t *ostr = *(int64_t **)(stream + 0x3a0);
+  int64_t *ostr = reinterpret_cast<int64_t *&>(stream->m_pkOstr);
   uint64_t value2 = ((NiBinaryStream *)ostr)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
   ostr[1] += value2;
 }

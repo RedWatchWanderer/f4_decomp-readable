@@ -456,6 +456,19 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRe
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef
 
 // @f4 0x14233a630  Scaleform/kernel/sf_hash.h:700
+namespace Scaleform
+{
+namespace Render
+{
+struct SourceFormatHash
+{
+    char pad0[0x4];
+    unsigned int FormatFlags; // +0x4
+    int64_t SourceFormat; // +0x8
+};
+}
+}
+
 int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *self,int *key,int64_t hashValue)
 {
   int64_t value2 = hashValue;
@@ -464,8 +477,8 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedS
   if ((*value1 != -2) && (value1[1] == hashValue)) {
     while( true ) {
       if ((value1[1] == hashValue) &&
-         ((*key == (int)value1[2] && (*(int64_t *)(key + 2) == value1[3])) &&
-          (key[1] == *(int *)((int64_t)value1 + 0x14)))) {
+         ((*key == (int)value1[2] && (reinterpret_cast<Scaleform::Render::SourceFormatHash*>(key)->SourceFormat == value1[3])) &&
+          (reinterpret_cast<Scaleform::Render::SourceFormatHash*>(key)->FormatFlags == *(int *)((int64_t)value1 + 0x14)))) {
         return value2;
       }
       value2 = *value1;
@@ -1196,7 +1209,7 @@ struct ShaderInterface {
 // Clears the target's virtual state and the owner's handles.  src: reasoned name
 void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(Scaleform::Render::D3D1x::ShaderInterface* self)
 {
-    ResetSubsystem* subsystem = *(ResetSubsystem**)((char*)self + 0x1148);
+    ResetSubsystem* subsystem = reinterpret_cast<ResetSubsystem*&>(self->pHal);
     ResetTarget* target = subsystem->pDeviceContext;
 
     target->vtable->CSSetShader(target, 0, 0, 0);

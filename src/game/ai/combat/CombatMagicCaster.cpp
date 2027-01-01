@@ -3288,13 +3288,13 @@ struct CasterVTable
 };
 
 // A magic caster whose first word is its virtual table.  src: reasoned name
-struct MagicCaster
+struct CombatMagicCasterStagger
 {
     CasterVTable* vtable;
 };
 
 // CombatMagicCasterStagger, virtual function slot 7.  src: RTTI + owner
-bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatController)
+bool CombatMagicCasterStagger_IsStaggered(CombatMagicCasterStagger* self, void* apCombatController)
 {
     CombatHandlePtr_Actor sptarget;
     bool result = false;

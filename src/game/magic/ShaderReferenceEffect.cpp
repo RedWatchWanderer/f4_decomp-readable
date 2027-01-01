@@ -2856,9 +2856,9 @@ void BSTArray::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferen
 // src: PDB 1.10.155 name ShaderReferenceEffect::SetInterfaceEffect; description (ours): sets or clears one field bit according to the requested state.
 void ShaderReferenceEffect_SetInterfaceEffect(uint32_t* fields, bool abInterfaceEffect) {
     if (abInterfaceEffect) {
-        fields[70] |= 0x2;
+        reinterpret_cast<fields::ShaderReferenceEffect*>(fields)->uiFlags |= 0x2;
     } else {
-        fields[70] &= ~0x2;
+        reinterpret_cast<fields::ShaderReferenceEffect*>(fields)->uiFlags &= ~0x2;
     }
 }
 
