@@ -2204,6 +2204,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -2219,7 +2220,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }

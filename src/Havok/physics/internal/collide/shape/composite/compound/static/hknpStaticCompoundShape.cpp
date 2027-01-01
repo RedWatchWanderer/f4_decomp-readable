@@ -5684,6 +5684,7 @@ public:
 };
 
 struct hkMonitorStreamTimerCommand {
+    void setTime() { m_time0 = static_cast<unsigned int>(__rdtsc()); }
     const char* m_commandAndMonitor;
     uint32_t m_time0;
 };
@@ -5693,7 +5694,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
     if (stream->m_end < stream->m_capacityMinus16) {
         hkMonitorStreamTimerCommand* h = reinterpret_cast<hkMonitorStreamTimerCommand*>(stream->m_end);
         h->m_commandAndMonitor = name;
-        h->m_time0 = static_cast<uint32_t>(__rdtsc());
+        h->setTime();
         stream->m_end = reinterpret_cast<char*>(h + 1);
     }
 }
@@ -10662,6 +10663,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -10677,7 +10679,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -11269,6 +11271,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -11284,7 +11287,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -19659,6 +19662,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -19674,7 +19678,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -20264,6 +20268,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -20279,7 +20284,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -20838,6 +20843,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;   // 0x00
         hkUint32 m_ticks;     // 0x08
         hkUint32 m_pad0c;     // 0x0c
@@ -20853,7 +20859,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -21336,6 +21342,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -21351,7 +21358,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -23143,6 +23150,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -23158,7 +23166,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -23725,6 +23733,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -23740,7 +23749,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -31381,6 +31390,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -31396,7 +31406,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -31993,6 +32003,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -32008,7 +32019,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }
@@ -32582,6 +32593,7 @@ struct hknpCollisionQueryDispatcherBase;
 
 struct hkMonitorStreamLite {
     struct Entry {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
         const char* m_name;
         hkUint32 m_ticks;
         hkUint32 m_pad0c;
@@ -32597,7 +32609,7 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
     if (ms->m_end < ms->m_capacityEnd) {
         hkMonitorStreamLite::Entry* e = ms->m_end;
         e->m_name = name;
-        e->m_ticks = static_cast<hkUint32>(__rdtsc());
+        e->setTime();
         ms->m_end = e + 1;
     }
 }

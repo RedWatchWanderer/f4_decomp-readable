@@ -204,6 +204,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSl
 // when the marker was pushed.
 struct hkMonitorStreamTimer
 {
+    void setTime() { m_time = static_cast<unsigned int>(__rdtsc()); }
     const char* m_name;     // +0x00
     unsigned int m_time;    // +0x08
     unsigned int m_unused;  // +0x0c
@@ -225,7 +226,7 @@ public:
         if (timer < m_limit)
         {
             timer->m_name = name;
-            timer->m_time = (unsigned int)__rdtsc();
+            timer->setTime();
             m_current = timer + 1;
         }
     }
@@ -236,7 +237,7 @@ public:
         if (timer < m_limit)
         {
             timer->m_name = "Et";
-            timer->m_time = (unsigned int)__rdtsc();
+            timer->setTime();
             m_current = timer + 1;
         }
     }

@@ -51,6 +51,7 @@ public:
 
     struct TimerCommand : public Command
     {
+    void setTime() { m_time0 = static_cast<unsigned int>(__rdtsc()); }
         hkUint32 m_time0;
         hkUint32 m_time1;
     };
@@ -89,7 +90,7 @@ static __forceinline void ProfileMarkerBegin(const char* name)
     {
         hkMonitorStream::TimerCommand* entry = (hkMonitorStream::TimerCommand*)stream->getEnd();
         entry->m_commandAndMonitor = name;
-        entry->m_time0 = (unsigned int)__rdtsc();
+        entry->setTime();
         stream->setEnd((char*)(entry + 1));
     }
 }
