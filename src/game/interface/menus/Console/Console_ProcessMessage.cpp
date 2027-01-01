@@ -9,6 +9,8 @@
 #include "Scaleform_GFx_Value.h"
 #include "shared/NiBinaryStream.h"
 #include "enums/Scaleform_Key.h"
+#include "types/UI.h"
+#include "types/UIMessage.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -167,14 +169,6 @@ class ConsoleData : public IUIMessageData {
     ObjectRefHandle hRef;  // 0x28
     NiBinaryStream *pFile; // 0x30
 };
-class UIMessage {
-  public:
-    virtual ~UIMessage();
-    virtual void Unused01();
-    virtual IUIMessageData *QData(); // +0x10
-    BSFixedString Menu;
-    int eType; // 0x10
-};
 
 struct StringBuffer {
     char *data;
@@ -317,10 +311,6 @@ extern Setting VertexTypeSizes_4; // command prompt
 extern void ControlMap_SetTextEntryMode(ControlMap *self, bool abAllow); // ControlMap::SetTextEntryMode
 extern const BSFixedString &InterfaceStrings_QClosingAllMenus();               // InterfaceStrings::QClosingAllMenus
 extern const BSFixedString &InterfaceStrings_QGenericMenu();               // InterfaceStrings::QGenericMenu
-class UI {
-  public:
-    bool GetMenuOpen(const BSFixedString &aMenuName); // UI::GetMenuOpen
-};
 extern void GenericMenu_ProcessConsoleLog(); // GenericMenu::ProcessConsoleLog
 extern void Main_DoBeforeNewOrLoad(); // Main::DoBeforeNewOrLoad
 extern void Console_CalculateConsolePickRefs(); // Console::CalculateConsolePickRefs

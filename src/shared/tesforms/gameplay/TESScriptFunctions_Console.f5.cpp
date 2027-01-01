@@ -19,6 +19,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSMaterialType.h"
 #include "types/NiNode.h"
+#include "types/TES.h"
 
 // @f4 0x14051d500  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8181
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -163,12 +164,6 @@ public:
   NiCamera *camera;
 };
 extern SceneGraph *Main_spWorldRoot;
-class TES {
-public:
-  char state[0x58];
-  TESObjectCELL *pInteriorCell;
-  TESObjectCELL *GetCurrentCell();
-};
 extern TES *tes;
 class DECAL_CREATION_DATA {
 public:

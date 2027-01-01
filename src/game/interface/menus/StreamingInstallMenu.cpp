@@ -250,7 +250,7 @@ public:
 // src: PC_PDB_2019 0x140bc5980
 UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
+    UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show:
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_StreamingInstallMenu);
@@ -281,10 +281,10 @@ UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
         }
         break;
     default:
-        result = IMenu::ProcessMessage(arMessage);
+        eresult = IMenu::ProcessMessage(arMessage);
         break;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_StreamingInstallMenu_ProcessMessage
 
@@ -589,10 +589,6 @@ void __fastcall StreamingInstallMenu_OnThreadVideoLoaded(void)
 
 // @f4 0x140bc63d0  game/interface/menus/StreamingInstallMenu.cpp:389
 namespace ns_StreamingInstallMenu_InitializeMovieSources {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct BSStringT_char_1 {
     void* pString;
     uint64_t other;
@@ -626,9 +622,7 @@ void StreamingInstallMenu::StreamingInstallMenu_InitializeMovieSources()
             do {
                 void* block = it->pString;
                 if (block) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+                    MemoryManager::Instance().Deallocate(block, false);
                     it->pString = 0;
                 }
                 ++it;
@@ -761,19 +755,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_30(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_30
@@ -1042,22 +1029,14 @@ void atexit_StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo() { BSFixed
 
 // @f4 0x142bd0be0
 namespace ns_atexit_StreamingInstallMenu_VideoToPlay {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* StreamingInstallMenu_VideoToPlay;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_StreamingInstallMenu_VideoToPlay()
 {
     void* rbx = StreamingInstallMenu_VideoToPlay;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
         StreamingInstallMenu_VideoToPlay = 0;
     }
 }
@@ -1065,22 +1044,14 @@ void atexit_StreamingInstallMenu_VideoToPlay()
 
 // @f4 0x142bd0c40
 namespace ns_atexit_StreamingInstallMenu_VideoToPlaySuffixToTry {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* StreamingInstallMenu_VideoToPlaySuffixToTry;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_StreamingInstallMenu_VideoToPlaySuffixToTry()
 {
     void* rbx = StreamingInstallMenu_VideoToPlaySuffixToTry;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
         StreamingInstallMenu_VideoToPlaySuffixToTry = 0;
     }
 }

@@ -21,7 +21,7 @@
 #include "shared/hkBitFieldBase.h"
 #include "types/hclAction.h"
 #include "types/BSDynamicTriShape.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 
@@ -731,26 +731,6 @@ hclTransformSetUsage::TransformTracker::TransformTracker(const TransformTracker&
 
 // @f4 0x141db2020  bshavok/BSClothUtils.cpp:1234
 // Frees the four temporary vertex buffers of a cloth buffer bound to a tri-shape, then drops the shape reference.
-
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
-
-
-
-
-
 
 
 // src: RTTI

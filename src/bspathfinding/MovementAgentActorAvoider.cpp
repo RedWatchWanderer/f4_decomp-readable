@@ -894,17 +894,14 @@ uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(u
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(self)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value321 = outputValue1;
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
-    const uint32_t value461 = outputValue1;
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, outputValue1);
     uint32_t loopValue1 = 0;
-    if (!(value461 <= 0)) {
+    if (!(outputValue1 <= 0)) {
         for (;;) {
-            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), self);
+            const uint64_t buffer = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + buffer), self);
             loopValue1 = (loopValue1 + 1);
-            const uint32_t value711 = outputValue1;
-            if (!(loopValue1 < value711)) {
+            if (!(loopValue1 < outputValue1)) {
                 break;
             }
         }
@@ -1278,13 +1275,6 @@ void AvoidActorInfoArray::BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1425462f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementAgentActorAvoider {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1300,9 +1290,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1310,13 +1298,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 
 // @f4 0x142546340
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementAgentActorAvoider {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1332,9 +1313,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1342,13 +1321,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x142546390
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentActorAvoider {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1364,9 +1336,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1382,12 +1352,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1395,41 +1359,24 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentActorAvoider_ScalarDe
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x142546430
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AvoidActorInfo_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x142546480
 namespace ns_IMovementQueryActorAvoidance_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -1446,9 +1393,7 @@ void* IMovementQueryActorAvoidance::IMovementQueryActorAvoidance_scalar_deleting
 {
 	this->IMovementQueryActorAvoidance::~IMovementQueryActorAvoidance();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1456,10 +1401,6 @@ void* IMovementQueryActorAvoidance::IMovementQueryActorAvoidance_scalar_deleting
 
 // @f4 0x1425464e0
 namespace ns_MovementAgentActorAvoider_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementAgentActorAvoider_dtor(void*, int);
 
 void* MovementAgentActorAvoider_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1467,11 +1408,7 @@ void* MovementAgentActorAvoider_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementAgentActorAvoider_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1506,9 +1443,9 @@ uint64_t BSTArray_ConstructItems_AvoidActorInfo(uint64_t, uint32_t, uint32_t, ui
 
 uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, allocSize, static_cast<uint32_t>(0x40));
     if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_AvoidActorInfo(self, iindex, 1, aValue);
     }
@@ -1659,26 +1596,16 @@ void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 // @f4 0x142546900  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Create {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 class MovementAgentActorAvoider;
 
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementAgentActorAvoider_ctor(void* memory);  // MovementAgentActorAvoider's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementAgentActorAvoider on the
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
     if (memory) {
         return MovementAgentActorAvoider_ctor(memory);
     }
@@ -1743,17 +1670,14 @@ uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
 {
     uint32_t isize;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&isize));
-    const uint32_t value321 = isize;
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
-    const uint32_t value461 = isize;
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     uint32_t i = 0;
-    if (!(value461 <= 0)) {
+    if (!(isize <= 0)) {
         for (;;) {
-            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(i) << 6) + value611), arStream);
+            const uint64_t buffer = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(i) << 6) + buffer), arStream);
             i = (i + 1);
-            const uint32_t value711 = isize;
-            if (!(i < value711)) {
+            if (!(i < isize)) {
                 break;
             }
         }

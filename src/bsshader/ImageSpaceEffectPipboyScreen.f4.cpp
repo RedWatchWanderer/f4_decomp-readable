@@ -8,18 +8,13 @@
 #include "enums/BSGraphics.h"
 
 // @f4 0x142895fe0  bsshader/ImageSpaceEffectPipboyScreen.cpp:57
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];
   ImageSpaceShaderParam();
   static void *operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
   }
 };
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam *, int, int);
@@ -121,9 +116,7 @@ struct ImageSpaceTexture {
         iStencilBuffer(-1), iFilterMode(0), iClampMode(0),
         AcquiredTarget(false) {}
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 class ImageSpaceEffectPipboyScreen : public ImageSpaceEffect {

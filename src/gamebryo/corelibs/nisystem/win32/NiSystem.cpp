@@ -32,16 +32,16 @@ void NiStandardizeFilePath(char* pcTempPath)
     {
         size_t uiLen = strlen(pcTempPath);
         size_t uiWrite = 0;
-        bool previousSlash = false;
+        bool bLastCharWasSlash = false;
         for (size_t uiRead = 0; uiRead < uiLen; ++uiRead)
         {
             char c = pcTempPath[uiRead];
             char separator = c == '/' ? '\\' : c;
             bool bThisCharIsSlash = separator == '\\';
-            if (!bThisCharIsSlash || !previousSlash || uiRead <= 1)
+            if (!bThisCharIsSlash || !bLastCharWasSlash || uiRead <= 1)
             {
                 pcTempPath[uiWrite++] = separator;
-                previousSlash = bThisCharIsSlash;
+                bLastCharWasSlash = bThisCharIsSlash;
             }
         }
         pcTempPath[uiWrite] = 0;

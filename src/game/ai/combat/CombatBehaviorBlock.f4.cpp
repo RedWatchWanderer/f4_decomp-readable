@@ -3499,11 +3499,6 @@ public:
 	const char* m_data;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBe
@@ -3575,10 +3570,8 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2(const char* 
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	AttackerTargetFunctionRandomConditionalNode* node =
-		static_cast<AttackerTargetFunctionRandomConditionalNode*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(AttackerTargetFunctionRandomConditionalNode), 0, false));
+		static_cast<AttackerTargetFunctionRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(AttackerTargetFunctionRandomConditionalNode), 0, false));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);

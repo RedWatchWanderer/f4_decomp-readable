@@ -386,7 +386,7 @@ uint8_t hkbGetHandleOnBoneModifier_isValid(int64_t self,uint64_t character,uint6
   int64_t findBindingByMemberPath;
   bool value3;
   bool value4;
-  uint8_t value5;
+  uint8_t result;
 
   int64_t value1 = *(int64_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_variableBindingSet_m_pntr;
   if (((fields::hkbGetHandleOnBoneModifier *)self)->m_ragdollBoneIndex < 0) {
@@ -413,12 +413,12 @@ done:
   }
   if ((value3) && (value4)) {
     hkStringPtr_operator_assign_char(errorString, (uint64_t)("The animation and the ragdoll bone cannot both be set."));
-    value5 = 0;
+    result = 0;
   }
   else {
-    value5 = 1;
+    result = 1;
   }
-  return value5;
+  return result;
 }
 
 // @f4 0x141ede000  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:165

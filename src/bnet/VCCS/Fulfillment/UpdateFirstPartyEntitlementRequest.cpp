@@ -153,8 +153,7 @@ void* bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ApplyResponse(Obj
 {
     bnet_HttpRequest_SetResponseInfo_bnet_std(apArg1, apArg3, apArg3, apArg4, 0);
     int value2 = apArg3->m4;
-    int result2 = bnet_HttpResponse_GetCode(apArg3);
-    void* result3 = bnet_StatusCodeToVCCSError(value2, result2);
+    void* result3 = bnet_StatusCodeToVCCSError(value2, bnet_HttpResponse_GetCode(apArg3));
     unsigned char result4 = bnet_HttpResponse_HasError(apArg3);
     if (result4 != 0)
     {

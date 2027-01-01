@@ -236,30 +236,6 @@ void TESModel::QueueChildData(QueuedFile* apParent, unsigned int auiLoadLevel) c
 
 // @f4 0x140160c40  shared/formcomponents/TESModel.cpp:1503
 namespace ns_TESModel_QueueTextures {
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (enum name)
 enum IO_TASK_PRIORITY {
 };
@@ -312,7 +288,7 @@ namespace BSTextureDB {
     // src: PC_PDB_2019 (class name)
     class QueuedHandles {
     public:
-        void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+        void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
         // src: PC_PDB_2019 0x141c97a50
         QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile* apParent);

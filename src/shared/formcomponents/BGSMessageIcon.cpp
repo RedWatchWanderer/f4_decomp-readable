@@ -264,13 +264,10 @@ extern "C" uint8_t BGSMessageIcon_vftable[];
 extern "C" uint8_t BaseFormComponent_vftable[];
 
 // Original: BGSMessageIcon::scalar deleting destructor. src: reasoned name
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // Releases the embedded texture and brings the memory manager up.
 // src: reasoned name
 extern "C" void TESTexture_dtor(void* texture) throw();
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state) throw();
 
 // The texture record embedded at offset 8; its fourth virtual (slot 3) is the
 // release hook the destructor runs first.  src: reasoned name
@@ -300,9 +297,7 @@ void* BGSMessageIcon_scalar_deleting_dtor(BGSMessageIcon* self, unsigned int fla
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

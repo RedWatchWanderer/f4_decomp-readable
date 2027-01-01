@@ -296,17 +296,7 @@ namespace ns_Script_BuildMessageBoxButtonsFromParameters {
 template <class T> inline T smaller(T a, T b) { return b < a ? b : a; }
 
 struct Heap;
-extern Heap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(Heap *, unsigned *);
-extern void *MemoryManager_Allocate(Heap *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(Heap *, void *, bool);
 
-inline Heap *getHeap() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return &MemoryManager_Instance_cbuffer;
-}
 struct BSStringT_char_1 {
   char *pString;
   unsigned short sLen, sMaxLen;
@@ -316,7 +306,7 @@ struct BSStringT_char_1 {
     char *oldData = pString;
     if (required > sMaxLen) {
       size_t bytes = smaller<size_t>(required, size_t(-1) / sizeof(*pString));
-      pString = static_cast<char *>(MemoryManager_Allocate(getHeap(), bytes, 0, false));
+      pString = static_cast<char *>(MemoryManager::Instance().Allocate(bytes, 0, false));
       size_t allocated = pString ? bytes : 0;
       sMaxLen = static_cast<unsigned short>(
           allocated <= USHRT_MAX ? allocated : USHRT_MAX);
@@ -338,7 +328,7 @@ struct BSStringT_char_1 {
         sLen = 0;
       }
       if (oldData != pString && oldData)
-        MemoryManager_Deallocate(getHeap(), oldData, false);
+        MemoryManager::Instance().Deallocate(oldData, false);
     }
   }
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *text, size_t length);
@@ -802,11 +792,11 @@ bool Cmd_RemoveAllItems_Execute(const SCRIPT_PARAMETER* apParameters, const char
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pMoveToContainer,
             &iownership))
         return false;
-    uint8_t retain = 0;
+    uint8_t bowner = 0;
     if (iownership)
-        retain = 1;
+        bowner = 1;
     if (apRefObject) {
-        apRefObject->RemoveAllItems(pMoveToContainer, retain != 0);
+        apRefObject->RemoveAllItems(pMoveToContainer, bowner != 0);
         pPlayer->CheckForQuestTargetUpdate(apRefObject);
     }
     return true;
@@ -1274,11 +1264,10 @@ unsigned char Script_ToggleMotionBlur(void*, void*, Arg2* apArg2)
 {
 	if (apArg2)
 	{
-	unsigned __int64 r0 = apArg2->Get3D();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	unsigned __int64 pobj3D = apArg2->Get3D();
+	if (pobj3D)
 	{
-	BSShaderProperty_ToggleMotionBlurRecurse(v0);
+	BSShaderProperty_ToggleMotionBlurRecurse(pobj3D);
 	}
 	}
 	return 1;
@@ -1508,8 +1497,8 @@ bool Script_SetSizeFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t*
     }
 
     if (Actor* pActor = dynamic_cast<Actor*>(apRefObject)) {
-        if (bhkCharacterController* process = Actor_GetCharController(pActor)) {
-            bhkCharacterController_SetSize(process, fvalue);
+        if (bhkCharacterController* pcon = Actor_GetCharController(pActor)) {
+            bhkCharacterController_SetSize(pcon, fvalue);
         }
     }
     return true;
@@ -5947,10 +5936,10 @@ uint8_t Script_ScriptEffectStartFunction(uint64_t apParameters, uint64_t apCompi
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScriptLocals != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-        if (value2 != 0) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2);
-            if (value3 != 0) {
+        const uint64_t scriptEffectData = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+        if (scriptEffectData != 0) {
+            const uint8_t scriptEffectStart = *reinterpret_cast<const uint8_t*>(scriptEffectData);
+            if (scriptEffectStart != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -5967,10 +5956,10 @@ uint8_t Script_ScriptEffectFinishFunction(uint64_t apParameters, uint64_t apComp
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScriptLocals != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-        if (value2 != 0) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x1);
-            if (value3 != 0) {
+        const uint64_t scriptEffectData = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+        if (scriptEffectData != 0) {
+            const uint8_t scriptEffectFinish = *reinterpret_cast<const uint8_t*>(scriptEffectData + 0x1);
+            if (scriptEffectFinish != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -5988,8 +5977,8 @@ uint8_t Script_ScriptEffectUpdateFunction(uint64_t apParameters, uint64_t apComp
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScript != 0) {
         if (apScript + 0x20 != 0) {
-            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(apScript + 0x31);
-            if (value2 != 0) {
+            const uint8_t isMagicEffectScript = *reinterpret_cast<const uint8_t*>(apScript + 0x31);
+            if (isMagicEffectScript != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -6008,12 +5997,11 @@ uint8_t Script_ScriptEffectElapsedTimeFunction(uint64_t apParameters, uint64_t a
     if (apScriptLocals == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-    if (value2 == 0) {
+    const uint64_t scriptEffectData = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+    if (scriptEffectData == 0) {
         return 1;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
-    *reinterpret_cast<uint32_t*>(afReturnValue) = value3;
+    *reinterpret_cast<uint32_t*>(afReturnValue) = *reinterpret_cast<const uint32_t*>(scriptEffectData + 0x4);
     return 1;
 }
 
@@ -9326,27 +9314,27 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_AddToMap_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    bool changed = false;
+    bool bmarker_added = false;
     TESObjectREFR* pmarker = 0;
     int iEnableFastTravel = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmarker, &iEnableFastTravel))
         return false;
     if (pmarker && pmarker->GetMapMarkerData()) {
         if (!pmarker->GetMapMarkerData()->GetVisible())
-            changed = true;
+            bmarker_added = true;
         pmarker->GetMapMarkerData()->SetVisible(true);
         pmarker->AddChange(0x80000000);
         if (iEnableFastTravel) {
             if (!pmarker->GetMapMarkerData()->GetTravelLoc())
-                changed = true;
+                bmarker_added = true;
             pmarker->GetMapMarkerData()->SetTravelLoc(true);
         }
-        if (changed) {
+        if (bmarker_added) {
             char mapAdded[260];
             const char* format = sMapMarkerAdded_uValue_str;
             FormatTextBuffer(mapAdded, sizeof(mapAdded), format, pmarker->GetMapMarkerData()->GetLocationName());
             SendHUDMessage_ShowHUDMessage(mapAdded, 0, true, true);
-            TravelMarkerStateChange_NotifyOfChange(pmarker->GetHandle(), pmarker->GetMapMarkerData(), 0, changed);
+            TravelMarkerStateChange_NotifyOfChange(pmarker->GetHandle(), pmarker->GetMapMarkerData(), 0, bmarker_added);
         }
     }
     afReturnValue = 1.0f;
@@ -10658,9 +10646,8 @@ uint8_t Script_EvaluatePackageFunction(uint64_t apParameters, uint64_t apCompile
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (pactor != 0) {
-        const uint32_t value2 = pactor->iFormFlags;
-        if ((static_cast<uint8_t>((value2 >> 11)) & 1) == 0) {
-            if ((static_cast<uint8_t>((value2 >> 5)) & 1) == 0) {
+        if ((static_cast<uint8_t>((pactor->iFormFlags >> 11)) & 1) == 0) {
+            if ((static_cast<uint8_t>((pactor->iFormFlags >> 5)) & 1) == 0) {
                 Actor_EvaluatePackage(pactor, 0, 0);
                 return 1;
             }
@@ -10685,9 +10672,8 @@ uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams,
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (pactor != 0) {
-        const uint32_t value2 = pactor->iFormFlags;
-        if ((static_cast<uint8_t>((value2 >> 11)) & 1) == 0) {
-            if ((static_cast<uint8_t>((value2 >> 5)) & 1) == 0) {
+        if ((static_cast<uint8_t>((pactor->iFormFlags >> 11)) & 1) == 0) {
+            if ((static_cast<uint8_t>((pactor->iFormFlags >> 5)) & 1) == 0) {
                 Actor_EvaluatePackage(pactor, 0, 1);
                 return 1;
             }
@@ -11026,17 +11012,15 @@ uint8_t Script_StopLookFunction(uint64_t apParameters, uint64_t apCompiledParams
     if (apRefObject != 0) {
         const uint64_t callResult481 = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
         if (callResult481 != 0) {
-            const uint32_t value611 = BSUntypedPointerHandle_21_5_hNull;
-            outputValue1 = value611;
+            outputValue1 = BSUntypedPointerHandle_21_5_hNull;
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x100);
             ExtraDataList_SetHeadTrackTargetExtra(value761, reinterpret_cast<uintptr_t>(&outputValue1));
             const uint64_t value881 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x300);
             if (value881 != 0) {
                 AIProcess_ClearScriptHeadTrackTarget(value881, callResult481);
                 Actor_ClearLookAtTarget(callResult481);
-                const uint32_t value1161 = BSUntypedPointerHandle_21_5_hNull;
                 const uint64_t value1221 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x300);
-                outputValue1 = value1161;
+                outputValue1 = BSUntypedPointerHandle_21_5_hNull;
                 AIProcess_SetPathLookAtTarget(value1221, reinterpret_cast<uintptr_t>(&outputValue1));
             }
         }
@@ -11735,8 +11719,7 @@ uint8_t Script_OnSayToDoneFunction(uint64_t apParameters, uint64_t apCompiledPar
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apRefObject != 0) {
         if (apScriptLocals != 0) {
-            const uint64_t value4 = pTopic;
-            const uint64_t callResult2 = ScriptLocals_CheckActionFlag(apScriptLocals, value4, 0x40000);
+            const uint64_t callResult2 = ScriptLocals_CheckActionFlag(apScriptLocals, pTopic, 0x40000);
             if (static_cast<uint8_t>(callResult2) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;

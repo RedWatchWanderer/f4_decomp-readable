@@ -11,10 +11,6 @@ typedef void* HANDLE;
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(HANDLE hSemaphore, long lReleaseCount, long* lpPreviousCount);
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);  // MemoryManager::UpdateInitState
-
 class BSSemaphore {
 public:
     void Signal(long aiCount = 1) { ReleaseSemaphore(hSemaphore, aiCount, nullptr); }
@@ -61,9 +57,7 @@ void BSCompanionConnection::QueueMessage(const uint8_t* apMessage, uint64_t aSiz
 {
     uint8_t* pBuffer = nullptr;
     if (aSize != 0 && apMessage != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        pBuffer = static_cast<uint8_t*>(MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false));
+        pBuffer = static_cast<uint8_t*>(MemoryManager::Instance().Allocate(aSize, 0, false));
         memcpy_s(pBuffer, aSize, apMessage, aSize);
     }
     {
@@ -89,16 +83,6 @@ struct BSTList {
     BSTListNode<T>* pList;
     void RemoveFirst();
 };
-
-struct MemoryManager {
-    friend struct BSCompanionConnection;
-    void Deallocate(void* p, bool b);
-protected:
-    static void UpdateInitState(char* p, unsigned int* fence);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 struct BSCompanionConnection {
     class BSCompanionMessage {
@@ -158,30 +142,13 @@ void BSCompanionConnection::Send()
         SendData(const_cast<unsigned char*>(message.pData), message.Length);
 
     if (message.DeleteOnConsume) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(const_cast<unsigned char*>(message.pData), false);
+        MemoryManager::Instance().Deallocate(const_cast<unsigned char*>(message.pData), false);
     }
 }
 }   // namespace ns_BSCompanionConnection_Send
 
 // @f4 0x141b0c080  bscore/bstlist.inl:311
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_AddBack {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 namespace Json {
     // src: PC_PDB_2019 (class name); layout from jsoncpp (public source): value, type, comments, offsets.
     class Value {
@@ -209,7 +176,7 @@ template<class T> struct BSTListNode {
 template<class T> class BSTListHeapAllocator {
 protected:
     static BSTListNode<T>* AllocateNode() {
-        return static_cast<BSTListNode<T>*>(MemoryManager::GetSingleton()->Allocate(sizeof(BSTListNode<T>), 0, false));
+        return static_cast<BSTListNode<T>*>(MemoryManager::Instance().Allocate(sizeof(BSTListNode<T>), 0, false));
     }
 };
 template<class T, template<class> class A> class BSTList : public A<T> {

@@ -15,6 +15,7 @@
 #include "types/NiColorKey.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x14039a040  shared/tesforms/world/TESImageSpaceModifier.cpp:231
 extern "C" {
@@ -110,16 +111,8 @@ struct TESImageSpaceModifier {
   InterpolatorRef<NiFloatInterpolator> MotionBlurStrengthInterpolator;
   void *cFormEditorID_pString;
 };
-struct MemoryManager {
-  void UpdateInitState(unsigned *state);
-  void Deallocate(void *memory, bool aligned);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 static inline void freeMemory(void *memory) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+  MemoryManager::Instance().Deallocate(memory, false);
 }
 
 extern void TESImageSpaceModifier_ClearData(TESImageSpaceModifier *);
@@ -411,13 +404,11 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESImageSpaceModifier_GetDialogueIMod()
 {
-    const uint8_t value1 = bShouldUseDialogueImageSpace_uValue_str;
-    const uint64_t value2 = TESImageSpaceModifier_pDialogueIMod;
-    if (value1 == 0) {
-        return value2;
+    if (bShouldUseDialogueImageSpace_uValue_str == 0) {
+        return TESImageSpaceModifier_pDialogueIMod;
     }
-    if (value2 != 0) {
-        return value2;
+    if (TESImageSpaceModifier_pDialogueIMod != 0) {
+        return TESImageSpaceModifier_pDialogueIMod;
     }
     const uint64_t callResult1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(callResult1 + 0xb48);
@@ -656,21 +647,11 @@ uint64_t NiPointer_NiFloatInterpolator_operator_arrow(Owner* p) { return p->m_pO
 
 // @f4 0x14039be90
 namespace ns_NiLinColorKey_vector_deleting_dtor {
-struct MemoryManager;
 struct Element;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t options);
 
 inline void ReleaseAllocation(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, 0);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 void* NiLinColorKey_vector_deleting_dtor(Element* object, uint8_t deleteFlags)
@@ -694,32 +675,19 @@ void* NiLinColorKey_vector_deleting_dtor(Element* object, uint8_t deleteFlags)
 
 // @f4 0x14039bf20
 namespace ns_NiLinFloatKey_vector_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* NiLinFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 2) != 0)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -727,20 +695,15 @@ void* NiLinFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x14039bfb0
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_scalar_deleting_dtor {
-struct MemoryManager;
 struct ImageSpaceModifierFactory
 {
     const void* vtable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* ConcreteFormFactory_TESImageSpaceModifier_93_vftable[];
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(ImageSpaceModifierFactory* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 ImageSpaceModifierFactory* ConcreteFormFactory_TESImageSpaceModifier_93_scalar_deleting_dtor(ImageSpaceModifierFactory* factory, uint32_t flags)
 {
@@ -751,9 +714,7 @@ ImageSpaceModifierFactory* ConcreteFormFactory_TESImageSpaceModifier_93_scalar_d
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -762,10 +723,6 @@ ImageSpaceModifierFactory* ConcreteFormFactory_TESImageSpaceModifier_93_scalar_d
 // @f4 0x14039c020
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_TESImageSpaceModifier {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -787,10 +744,7 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>* ConcreteObjectFormFactory_scalar
 {
     object->ConcreteFormFactory<TESImageSpaceModifier, 93>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -798,13 +752,8 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>* ConcreteObjectFormFactory_scalar
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14039c090
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void NiColorData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* NiColorData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -812,9 +761,7 @@ void* NiColorData_scalar_deleting_dtor(void* object, uint32_t flags)
     NiColorData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -822,21 +769,12 @@ void* NiColorData_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x14039c0f0
 namespace ns_NiFloatData_scalar_deleting_dtor {
 struct NiFloatData;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiFloatData_dtor(NiFloatData* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void FreeFloatDataMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 NiFloatData* NiFloatData_scalar_deleting_dtor(NiFloatData* data, uint32_t deleteFlags)
@@ -851,13 +789,7 @@ NiFloatData* NiFloatData_scalar_deleting_dtor(NiFloatData* data, uint32_t delete
 
 // @f4 0x14039c150
 namespace ns_TESImageSpaceModifier_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESImageSpaceModifier_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESImageSpaceModifier_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -865,9 +797,7 @@ void* TESImageSpaceModifier_scalar_deleting_dtor(void* object, uint32_t flags)
     TESImageSpaceModifier_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -875,14 +805,9 @@ void* TESImageSpaceModifier_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14039c1d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_Create {
-class MemoryManager;
 class TESImageSpaceModifier;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESImageSpaceModifier* TESImageSpaceModifier_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -899,12 +824,9 @@ public:
 TESImageSpaceModifier* ConcreteFormFactory<TESImageSpaceModifier, static_cast<ENUM_FORM_ID>(93)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x2f8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESImageSpaceModifier_ctor(storage);
     }

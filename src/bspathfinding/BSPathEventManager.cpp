@@ -100,11 +100,7 @@ BSPathEventManager::BSPathEventManager() throw()
 
 // @f4 0x142532d60  bspathfinding/BSPathEventManager.cpp:79
 namespace ns_BSPathEventManager_TriggerEvents {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSCRC32_GenerateCRC_uint64(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue) throw();
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase* self) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self) throw();
 
@@ -131,9 +127,7 @@ public:
     BSTArrayHeapAllocator_dtor(this);
   }
   static void operator delete(void* p) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 
@@ -287,10 +281,6 @@ template void BSTDefaultScatterTable<BSPathingRequest const*, BSTArray<unsigned 
 
 // @f4 0x1425331e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -333,9 +323,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(BSTScat
                         }
                         BSTArrayBase_dtor(&holder->base);
                         BSTArrayHeapAllocator_dtor(&holder->allocator);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, false);
+                        MemoryManager::Instance().Deallocate(holder, false);
                     }
                     entry->pNext = 0;
                 }
@@ -344,9 +332,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(BSTScat
         }
         if (abFreeMemory) {
             void* memory = table->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+            MemoryManager::Instance().Deallocate(memory, false);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -505,10 +491,6 @@ namespace ns_BSContainer_HashMapDeleter_operator_call_BSPathingRequest {
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Alloc {
     void* pBuffer;
@@ -527,10 +509,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_BSPathingRequest(Alloc* 
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apItem) + 0x10);
         BSTArrayHeapAllocator_dtor(apItem);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -538,12 +517,6 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_BSPathingRequest(Alloc* 
 
 // @f4 0x142533a70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingRequest_BSTArray {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 struct BSTScatterTableEntry {
     void* Key;  // 00
     char pad08[8];
@@ -558,11 +531,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     pNext = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -570,10 +539,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x142533ac0
 namespace ns_BSPathEventManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathEventManager_dtor(void*, int);
 
 void* BSPathEventManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -581,11 +546,7 @@ void* BSPathEventManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathEventManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

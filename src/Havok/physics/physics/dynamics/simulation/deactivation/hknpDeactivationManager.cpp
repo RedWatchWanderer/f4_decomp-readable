@@ -8974,8 +8974,7 @@ void hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpD
 {
     hkBlockStream_hknpCollisionPair_Reader reader;
     hkBlockStreamBase_Reader_setToStartOfStream(&reader);
-    void* value2 = reader.m_currentByteLocation;
-    Object* cur = (Object*)value2;
+    Object* cur = (Object*)reader.m_currentByteLocation;
     while (cur)
     {
         hkUnionFind_addEdge(this->m0, cur->m0, (&cur->m4)[0]);
@@ -10091,8 +10090,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkUnionFind_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkUnionFind_operator_new
 
@@ -10103,8 +10102,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpDeactivatedIsland_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x60);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x60);
 }
 }   // namespace ns_hknpDeactivatedIsland_operator_new
 
@@ -10164,11 +10163,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpDeactivatedIsland_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x60);
   }
 }
 }   // namespace ns_hknpDeactivatedIsland_operator_delete
@@ -10180,11 +10179,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 int64_t hkUnionFind_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }

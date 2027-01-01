@@ -203,12 +203,12 @@ uint64_t Scaleform_Render_MeshKeySet_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshKeySet_vftable);
     Scaleform_Render_MeshKeySet_DestroyAllKeys();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint64_t oldManager = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (oldManager == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     }
-    Scaleform_RefCountImpl_Release(value3);
+    Scaleform_RefCountImpl_Release(oldManager);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
 }
@@ -427,12 +427,12 @@ public:
 
 void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (value1 == 0) {
+    const uint64_t oldProvider = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (oldProvider == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
+    reinterpret_cast<DispatchInterface_15*>(oldProvider)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
 }
 

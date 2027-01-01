@@ -20,6 +20,7 @@
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementTweenerAgentOutputData.h"
+#include "MemoryManager.h"
 
 // @f4 0x142569f40  bspathfinding/PathFollowerStateTurnToAngle.cpp:32
 namespace ns_PathFollowerStateTurnToAngle_ctor {
@@ -309,13 +310,6 @@ bool BSPathingStreamWrite_Write_BSPathingFaceTarget(char* rcx, char* arVal)
 
 // @f4 0x14256a240
 namespace ns_PathFollowerStateTurnToAngle_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IPathFollowerState_dtor(void* object);
 
@@ -332,9 +326,7 @@ void* PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle_scalar_deleting
 {
 	this->PathFollowerStateTurnToAngle::~PathFollowerStateTurnToAngle();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

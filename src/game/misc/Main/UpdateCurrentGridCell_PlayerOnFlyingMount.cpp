@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "Setting.h"
 #include <math.h>
+#include "types/TES.h"
 
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 extern SettingT<INISettingCollection> bUsePlayerFlyMountCellUpdateLogic;
@@ -34,7 +35,6 @@ struct __declspec(align(16)) AlignedPoint : NiPoint3A {
     AlignedPoint& operator+=(const AlignedPoint& pt) { _mm_store_ps(&x, _mm_add_ps(pt, *this)); return *this; }
 };
 
-class TESWorldSpace;
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
@@ -143,12 +143,6 @@ public:
     TESObjectCELL* lastPreloadCell;
 };
 
-class TES {
-public:
-    TESObjectCELL* GetCellForPoint(NiPoint3);
-    TESObjectCELL* GetCurrentCell();
-    void UpdateCurrentGridCell(const NiPoint3& center, bool force, TESObjectCELL* nextCell);
-};
 extern TES* tes;
 extern NiPointer<PlayerCharacter> pPlayer;
 

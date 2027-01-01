@@ -347,9 +347,9 @@ BSTimerModifier::BSTimerModifier(Object2* mod)
     void* value3 = mod->m_alarmEvent_m_payload;
     if (mod->m_alarmEvent_m_payload != 0)
     {
-        void* value2 = mod->m_alarmEvent_m_payload;
+        void* payload = mod->m_alarmEvent_m_payload;
         HkAddReference(mod->m_alarmEvent_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (this->m_alarmEvent_m_payload != 0)
     {
@@ -357,9 +357,9 @@ BSTimerModifier::BSTimerModifier(Object2* mod)
     }
     this->m_alarmEvent_m_payload = value3;
     this->m_resetAlarm_m_bool = mod->m_resetAlarm;
-    int value4 = mod->m_secondsElapsed;
+    int secondsElapsed = mod->m_secondsElapsed;
     this->m_userData |= 2;
-    this->m_secondsElapsed = value4;
+    this->m_secondsElapsed = secondsElapsed;
 }
 }   // namespace ns_BSTimerModifier_ctor_2
 

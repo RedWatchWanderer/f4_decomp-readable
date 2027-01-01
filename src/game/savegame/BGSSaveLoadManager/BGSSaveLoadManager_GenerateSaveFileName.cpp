@@ -8,6 +8,7 @@
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/BGSSaveLoadHeader.h"
 
 class DynamicMemoryManagementPol
 {
@@ -134,13 +135,6 @@ public:
     bool CheckModsLoaded(bool check);
 };
 
-class BGSSaveLoadHeader
-{
-public:
-    static void GetFileCreationDate(_FILETIME& fileTime);
-};
-
-class BGSSaveLoadFileEntry;
 
 namespace BSCRC32
 {

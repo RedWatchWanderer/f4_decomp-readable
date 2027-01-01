@@ -1213,10 +1213,10 @@ extern void Scaleform_RadixTreeMulti_Remove_HeapPT(uint64_t, uint64_t);
 
 void Scaleform_HeapPT_AllocLite_ReleaseSegment(int64_t self,int64_t seg)
 {
-  int64_t value1 = *(int64_t *)(seg + 0x20);
-  *(int64_t *)(self + 0x28) -= *(int64_t *)(value1 + 0x48);
-  Scaleform_RadixTreeMulti_Remove_HeapPT((uint64_t)(self + 0x18), (uint64_t)(value1));
-  Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor((uint64_t)(self + 0x20), (uint64_t)(value1));
+  int64_t buffer = *(int64_t *)(seg + 0x20);
+  *(int64_t *)(self + 0x28) -= *(int64_t *)(buffer + 0x48);
+  Scaleform_RadixTreeMulti_Remove_HeapPT((uint64_t)(self + 0x18), (uint64_t)(buffer));
+  Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor((uint64_t)(self + 0x20), (uint64_t)(buffer));
 }
 
 // @f4 0x142121ed0  Scaleform/kernel/sf_radixtree.h:157

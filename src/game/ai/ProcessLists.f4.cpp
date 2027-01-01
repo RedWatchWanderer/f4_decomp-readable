@@ -1539,14 +1539,14 @@ void ProcessLists::LowMovementMessages()
 {
     if (bRunSchedules)
     {
-        while (ActorHandle* handle = MovementMessageQueue_Queued_QueueA_0.Next())
+        while (ActorHandle* phandle = MovementMessageQueue_Queued_QueueA_0.Next())
         {
             NiPointer<Actor> spactor;
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*handle, spactor);
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*phandle, spactor);
             if (spactor && spactor->QMovementControllerNPC().pPtr)
                 spactor->QMovementControllerNPC().pPtr->ProcessMessages();
-            *handle = BSUntypedPointerHandle_21_5_hNull;
-            MovementMessageQueue_Free_QueueA_0.Add(handle);
+            *phandle = BSUntypedPointerHandle_21_5_hNull;
+            MovementMessageQueue_Free_QueueA_0.Add(phandle);
         }
     }
 }
@@ -2196,16 +2196,7 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
 };
 
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(void* self, void* apDeallocateFn, void* apArg);
-
-static inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 typedef BSSimpleList<ActorHandle> ActorList;
 
@@ -2230,7 +2221,7 @@ void ProcessLists::CalculateAliveActorList() {
         ActorList* node = AliveActorList.m_pkNext;
         if (node) {
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(node, 0, 0);
-            GetMemoryManager()->Deallocate(node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         AliveActorList.m_pkNext = next;
     }
@@ -2242,7 +2233,7 @@ void ProcessLists::CalculateAliveActorList() {
         if (actor && !actor->IsDead(false) && hactor.value) {
             ActorHandle item = hactor;
             if (AliveActorList.m_item.value) {
-                ActorList* node = new (GetMemoryManager()->Allocate(sizeof(ActorList), 0, false))
+                ActorList* node = new (MemoryManager::Instance().Allocate(sizeof(ActorList), 0, false))
                     ActorListNode(AliveActorList.m_item);
                 node->m_pkNext = AliveActorList.m_pkNext;
                 AliveActorList.m_pkNext = node;
@@ -2322,32 +2313,6 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
     return spactor;
-}
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-public:
-    // src: reasoned name (the heap, set up on first use)
-    static MemoryManager& GetHeap();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
-
-inline MemoryManager& MemoryManager::GetHeap()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
 typedef BSSimpleList<BSPointerHandle<Actor> > ActorHandleList;
@@ -2430,7 +2395,7 @@ void ProcessLists::PopRandomDialogueActorList()
             pList->m_item = pNext->m_item;
             pNext->m_pkNext = 0;
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(pNext, 0, 0);
-            MemoryManager::GetHeap().Deallocate(pNext, false);
+            MemoryManager::Instance().Deallocate(pNext, false);
         }
         else
         {
@@ -6414,9 +6379,6 @@ struct ReferenceEntry {
   NiRefObject *object;
 };
 extern ReferenceEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 
 class Actor : public WorldReference {};
 void Actor_SetAngryAtPlayer(Actor *, bool);
@@ -6431,9 +6393,7 @@ void BSSimpleList_Crime_dtor(CrimeList *);
 static inline void releaseNode(CrimeList *node) {
   node->m_pkNext = 0;
   BSSimpleList_Crime_dtor(node);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(node, false);
+  MemoryManager::Instance().Deallocate(node, false);
 }
 static inline void removeCrime(CrimeList &head, Crime *ref) {
   if (head.m_pkNext || head.m_item) {
@@ -6714,9 +6674,6 @@ extern bool Crime_IsCrimeViolent(Crime *self);
 extern void Actor_SetAngryAtPlayer(Actor *self, bool abFlag);
 extern void TESFaction_SetPCAnEnemy(TESFaction *self, bool abVal, bool abClearCrime);
 extern void Crime_ClearActorKnowList(Crime *self);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
 extern bool TESFaction_GetPCAnEnemy(TESFaction *self);
 extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
                          char const *apFormat, ...);
@@ -6725,7 +6682,6 @@ extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *a
 extern void BSSimpleList_Crime_dtor(BSSimpleList<Crime *> *);
 extern void Crime_dtor(Crime *);
 extern unsigned MemoryManager_Instance_uiinitFence, hPlayer;
-extern char MemoryManager_Instance_cbuffer[];
 extern const char *sWitnessKilled_uValue_str, *sRemoveCrimeGold_uValue_str;
 
 struct ActorVTable {
@@ -6823,9 +6779,7 @@ public:
 };
 
 inline void FreeCrimeMemory(void *p) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 typedef BSSimpleList<Crime *> CrimeList;
 class ProcessLists {

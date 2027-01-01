@@ -63,7 +63,7 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
         if (abFacegenDefault)
             scale += 0x11;
         uint32_t factor = iNumFrames;
-        uint32_t total = 0;
+        uint32_t ibufferSize = 0;
         Header LHead;
         (&LHead.iVersion)[0] = 1;
         uint32_t bufferSize = factor * scale * 4 + 13;
@@ -97,17 +97,17 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
                     {
                         if (pbuffer[nIndex] != 0)
                         {
-                            ++total;
+                            ++ibufferSize;
                             ++nIndex;
                         }
                         else
                         {
                             ++nIndex;
-                            total += *(const uint16_t*)(pbuffer + nIndex);
+                            ibufferSize += *(const uint16_t*)(pbuffer + nIndex);
                             nIndex += 2;
                         }
                     }
-                    LHead.iSize = total + 16;
+                    LHead.iSize = ibufferSize + 16;
                 }
             }
 

@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stddef.h>
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140e290b0  game/ai/AIProcess.cpp:2700
 // Elapsed time since the stored start hour (+0x48), wrapping past midnight (real_41c00000 hours), scaled by
@@ -41,15 +42,9 @@ float Timer::GetElapsed() const
 
 // @f4 0x140e33a70  game/ai/AIProcess.cpp:3214
 struct Heap;
-extern Heap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(Heap *, unsigned *);
-void *MemoryManager_Allocate(Heap *, size_t, unsigned, bool);
 
 static inline void *allocate(size_t size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class TESFileArray;

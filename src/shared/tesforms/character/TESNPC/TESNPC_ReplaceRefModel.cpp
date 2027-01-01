@@ -7,14 +7,10 @@
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/MODEL_STATE.h"
+#include "types/TESModel.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-};
-class NiNode;
 struct BIPOBJECT {
   char parentData[0x20];
   TESModel *pPart;

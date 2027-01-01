@@ -318,23 +318,13 @@ MovementPathManagerArbiter::MovementPathManagerArbiter()
 
 // @f4 0x1424ff000  bspathfinding/MovementPathManagerArbiter.cpp:145
 namespace ns_MovementPathManagerArbiter_dtor {
-class MemoryManager;
 void MovementPathManagerArbiter_dtor(uint8_t *self);
-class MemoryManager {
-    friend void MovementPathManagerArbiter_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t IMovementSetGoal_vftable;
 extern uint8_t IMovementQueryPathingState_vftable;
 extern uint8_t MovementPathManagerArbiter_vftable_MovementArbiter;
 extern uint8_t MovementPathManagerArbiter_vftable_IMovementSetGoal;
 extern uint8_t MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t IMovementSetGoal_TypeString;
 extern uint8_t IMovementQueryPathingState_TypeString;
 uint8_t * BSActorPathingMessageQueue_scalar_deleting_dtor(uint8_t *, uint32_t);
@@ -349,16 +339,15 @@ void MovementArbiter_dtor(uint8_t *);
 void MovementPathManagerArbiter_dtor(uint8_t *self)
 {
     struct { uint8_t *v; } w_this_00;
-    int *v1;
 
     w_this_00.v = self + 0x68;
     *(uint8_t ***)self = (uint8_t **)(&MovementPathManagerArbiter_vftable_MovementArbiter);
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementSetGoal);
     *(uint8_t ***)(self + 0x20) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementQueryPathingState);
     ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-    int64_t *v2 = *(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface;
-    if (v2 != nullptr) {
-        (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x20))(v2,&IMovementSetGoal_TypeString);
+    int64_t *oldRegisterInterface = *(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface;
+    if (oldRegisterInterface != nullptr) {
+        (*(void (**)(int64_t *, uint8_t *))(*oldRegisterInterface + 0x20))(oldRegisterInterface,&IMovementSetGoal_TypeString);
         (*(void (**)(int64_t *, uint8_t *))(**(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface + 0x20))(*(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface,&IMovementQueryPathingState_TypeString);
         *(uint64_t *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface = 0;
     }
@@ -375,17 +364,13 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     if (this_02 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_02) == 0) {
             BSPathingSolution_dtor(this_02);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
+            MemoryManager::Instance().Deallocate((void *)(this_02), false);
         }
     }
-    uint64_t *v3 = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
-    if (v3 != nullptr) {
-        v1 = (int *)(v3 + 1);
-        if (_InterlockedDecrement((long *)&*v1) == 0) {
-            delete (BSPathingRequest *)v3;
+    uint64_t *oldRequest = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
+    if (oldRequest != nullptr) {
+        if (_InterlockedDecrement((long *)&*(int *)(oldRequest + 1)) == 0) {
+            delete (BSPathingRequest *)oldRequest;
         }
     }
     if (*(int64_t *)&((fields::MovementPathManagerArbiter *)self)->pAgentsA_pBuffer != 0) {
@@ -1294,14 +1279,10 @@ struct Object3q
     volatile uint64_t m30;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSPathManager_QInstance_local_static_guard;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSPathManager_QInstance_instance[];
 extern unsigned char atexit_BSPathManager_QInstance_instance[];
 void* BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_ctor(void*);
 bool BSPathingSolution_IsValid(void*);
 void* BSPathManager_ctor(void*);
@@ -1327,12 +1308,7 @@ void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSP
 
     if ((&apArg1->eState)[0] == 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        Object3* pNew = (Object3*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0);
+        Object3* pNew = (Object3*)MemoryManager::Instance().Allocate(0 + 0x38, 0, false);
 
         Object3* value10;
         if (pNew != 0)
@@ -1551,11 +1527,6 @@ bool MovementPathManagerArbiter_IsWaitingOnPath(MovementPathManagerArbiter* obje
 // @f4 0x142500400  bspathfinding/MovementPathManagerArbiter.cpp:321
 namespace ns_MovementPathManagerArbiter_UpdateBuildingPath {
 extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_Deallocate(void* buffer, void* ptr, int zero);
-void MemoryManager_UpdateInitState(void* buffer, void* fence);
 void BSPathingSolution_dtor(void* solution);
 void BSActorPathingMessage_ctor_BSPathManager(void* message);
 bool BSActorPathingMessageQueue_TryPop(void* queue, void* message);
@@ -1627,9 +1598,7 @@ extern "C" void MovementPathManagerArbiter_UpdateBuildingPath(MovementPathManage
     if (solution != nullptr && _InterlockedDecrement(&solution->uiRefCount) == 0)
     {
         BSPathingSolution_dtor(solution);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, solution, 0);
+        MemoryManager::Instance().Deallocate(solution, false);
     }
 
     BSPathingRequest* request = message.spRequest;
@@ -1671,15 +1640,11 @@ __int64 MovementPathManagerArbiter_ProcessAgentResult(__int64, int, __int64);
 struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter_UpdateProcessingPath(__int64 self, __int64 arUpdateData)
 {
     U_lframe lframe;
-    unsigned int v1011; int v_pre108;
+    unsigned int agentsSize; int v_pre108;
     __int64 v1012; int v_pre102;
-    __int64 v1013;
     __int64 v1014;
-    __int64 v1015;
     __int64 v1029;
-    unsigned int v1030;
     unsigned __int64 v1031;
-    unsigned int v1032;
     __int64 v1033;
     __int64 v1034;
     unsigned int v1035;
@@ -1691,72 +1656,53 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1053;
     unsigned int v1066;
     unsigned int v1067;
-    __int64 v1068;
+    __int64 agentsBuffer;
     __int64 v1069;
     __int64 v1070;
     __int64 v1071;
     __int64 v1072;
-    __int64 v1073;
-    __int64 v1074;
-    __int64 v1075;
-    __int64 v1076;
     __int64 v1090;
     __int64 v1091;
     unsigned int v1092;
-    __int64 v1093;
     int v_lh0;
-    __int64 v1094;
-    __int64 v1095;
+    __int64 dataTracker;
     __int64 v1109;
     unsigned int v1112;
-    unsigned int v1113;
     __int64 v1114;
-    unsigned int v1115;
-    __int64 v1116;
     __int64 processAgentResult;
     __int64 v1131;
-    __int64 v1132;
     __int64 v1133;
     __int64 v1134;
     float v1135;
-    __int64 v1136;
-    __int64 v1137;
-    unsigned int v1138;
     __int64 v1152;
     unsigned int v1155;
     __int64 v1156;
     __int64 v1157;
     __int64 v1158;
-    __int64 v1172;
-    __int64 v1186;
     unsigned char t22;
     unsigned char t30;
-    v1011 = (unsigned int)(*(int*)((char*)(self) + 56));
+    agentsSize = (unsigned int)(*(int*)((char*)(self) + 56));
     v1012 = (unsigned int)0;
-    v1013 = self;
     v1014 = (__int64)&lframe + (__int64)40;
-    v1015 = arUpdateData;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1012;
     *(__int64*)((char*)((__int64)&lframe) + 24) = v1012;
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1012));
     v_pre102 = *(int*)((char*)(self) + 56); v_pre108 = *(int*)((char*)(self) + 56); BSTArrayBase_ctor(v1014);
     v1029 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    v1030 = ((unsigned int)(v_pre102));
     *(__int64*)((char*)((__int64)&lframe)) = v1029;
     v1031 = (__int64)&lframe + (__int64)16;
-    v1032 = (unsigned int)(v1012) + (unsigned int)64;
     v1033 = (__int64)&lframe;
     v1034 = (__int64)&lframe + (__int64)40;
-    v1035 = (((unsigned int)(v_pre108)) > v1011) ? v1011 : v1030;
+    v1035 = (((unsigned int)(v_pre108)) > agentsSize) ? agentsSize : ((unsigned int)(v_pre102));
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1031);
     *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1012));
-    v1040 = BSTArrayBase_InitialReserve(v1034, v1033, (int)(v1035), (int)(v1032));
+    v1040 = BSTArrayBase_InitialReserve(v1034, v1033, (int)(v1035), (int)((unsigned int)(v1012) + (unsigned int)64));
     v1049 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
     *(__int64*)((char*)((__int64)&lframe)) = v1049;
     if ((unsigned char)(v1040) != (unsigned char)0) {
-        if (v1011 != (unsigned int)0) {
+        if (agentsSize != (unsigned int)0) {
             v1050 = *(__int64*)((char*)((__int64)&lframe) + 24);
-            v1051 = v1011;
+            v1051 = agentsSize;
             v1052 = v1050;
             do {
                 v1040 = (v1052 + (__int64)50) + (__int64)(-50);
@@ -1770,61 +1716,48 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
                 v1052 = v1052 + (__int64)64;
                 v1051 = v1051 - (__int64)1;
             } while (v1051 != (__int64)0);
-            *(int*)((char*)((__int64)&lframe) + 40) = (int)(v1011);
+            *(int*)((char*)((__int64)&lframe) + 40) = (int)(agentsSize);
         }
     }
     v1066 = (unsigned int)(v1012);
     v1067 = (unsigned int)(v1012);
-    if ((unsigned int)*(int*)((char*)(v1013) + 56) > (unsigned int)(v1012)) {
+    if ((unsigned int)*(int*)((char*)(self) + 56) > (unsigned int)(v1012)) {
         do {
-            v1068 = *(__int64*)((char*)(v1013) + 40);
+            agentsBuffer = *(__int64*)((char*)(self) + 40);
             v1069 = *(__int64*)((char*)((__int64)&lframe) + 24);
             v1070 = v1067;
-            v1071 = *(__int64*)((char*)(v1068) + (v1070)*8);
+            v1071 = *(__int64*)((char*)(agentsBuffer) + (v1070)*8);
             v1072 = v1070 << (unsigned char)6;
-            v1073 = v1015;
-            v1074 = *(__int64*)((char*)(v1071));
-            v1075 = v1069 + v1072;
-            v1076 = v1071;
-            ((IMovementPathManagerAgent*)(v1076))->PathManagerUpdate(v1073, v1075);
+            ((IMovementPathManagerAgent*)(v1071))->PathManagerUpdate(arUpdateData, v1069 + v1072);
             v1090 = *(__int64*)((char*)((__int64)&lframe) + 24);
             v1091 = (__int64)&v_lh0;
             v1092 = (unsigned int)(*(int*)((char*)(v1072) + v1090));
-            v1093 = v1071;
             v_lh0 = (int)(v1092);
-            v1094 = *(__int64*)((char*)(v1013) + 120);
-            v1095 = *(__int64*)((char*)(v1094));
-            ((vc1*)(v1094))->TrackAgentData(v1093, v1091);
+            dataTracker = *(__int64*)((char*)(self) + 120);
+            ((vc1*)(dataTracker))->TrackAgentData(v1071, v1091);
             v1066 = (v_lh0 > (int)(v1066)) ? (unsigned int)(v_lh0) : v1066;
             v1067 = v1067 + (unsigned int)1;
-        } while (v1067 < (unsigned int)*(int*)((char*)(v1013) + 56));
+        } while (v1067 < (unsigned int)*(int*)((char*)(self) + 56));
     }
-    v1109 = *(__int64*)((char*)(v1013) + 80);
+    v1109 = *(__int64*)((char*)(self) + 80);
     if (v1109 != (__int64)0) {
         v1112 = (unsigned int)(*(int*)((char*)(v1109) + 216));
-        v1113 = v1112 >> (unsigned char)11;
-        t22 = (unsigned char)((unsigned char)(v1113) & (unsigned char)1);
+        t22 = (unsigned char)((unsigned char)(v1112 >> (unsigned char)11) & (unsigned char)1);
         if (t22 != (unsigned char)0) goto LocalL;
     }
     v1114 = (__int64)&v_lh0;
-    v1115 = v1066;
-    v1116 = v1013;
     *(unsigned char*)&v_lh0 = (unsigned char)(v1012);
-    processAgentResult = MovementPathManagerArbiter_ProcessAgentResult(v1116, (int)(v1115), v1114);
+    processAgentResult = MovementPathManagerArbiter_ProcessAgentResult(self, (int)(v1066), v1114);
     if ((unsigned char)(v_lh0) != (unsigned char)(v1012)) {
-        for (unsigned int i = (unsigned int)(v1012); i < (unsigned int)*(int*)((char*)(v1013) + 56); i = i + (unsigned int)1) {
+        for (unsigned int i = (unsigned int)(v1012); i < (unsigned int)*(int*)((char*)(self) + 56); i = i + (unsigned int)1) {
             v1131 = i;
-            v1132 = v1131 << (unsigned char)6;
-            v1133 = v1132 + *(__int64*)((char*)((__int64)&lframe) + 24);
+            v1133 = (v1131 << (unsigned char)6) + *(__int64*)((char*)((__int64)&lframe) + 24);
             if (*(int*)((char*)(v1133)) == 4) {
                 t30 = (unsigned char)(*(unsigned char*)((char*)(v1133) + 50) & (unsigned char)2);
                 if (t30 <= (unsigned char)0) {
                     v1134 = *(__int64*)BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
                     v1135 = *(float*)((char*)(v1133) + 56);
-                    v1136 = v1133 + (__int64)8;
-                    v1137 = *(__int64*)((char*)(v1134));
-                    v1138 = (unsigned int)0;
-                    ((IStaticAvoidNodeManager*)(v1134))->s1(v1136, v1135, (int)(v1138));
+                    ((IStaticAvoidNodeManager*)(v1134))->s1(v1133 + (__int64)8, v1135, (int)(0));
                 }
             }
         }
@@ -1843,12 +1776,10 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
                 v1157 = v1157 - (__int64)1;
             } while (v1157 != (__int64)0);
         }
-        v1172 = (__int64)&lframe + (__int64)16;
-        BSScrapArrayAllocator_Deallocate(v1172);
+        BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)16);
         *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1012));
     }
-    v1186 = (__int64)&lframe + (__int64)40;
-    BSTArrayBase_dtor(v1186);
+    BSTArrayBase_dtor((__int64)&lframe + (__int64)40);
     return;
 }
 }   // namespace ns_MovementPathManagerArbiter_UpdateProcessingPath
@@ -2045,10 +1976,7 @@ public:
 	virtual void PostMessageA(void*);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char IMovementMessageInterface_TypeString[];
-void MemoryManager_UpdateInitState(void*, void*);
 MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
 
 void MovementPathManagerArbiter::SetStaticPathState(bool abState)
@@ -2060,11 +1988,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	IMovementMessageInterface* pmessageInterface = p402->GetInterface(IMovementMessageInterface_TypeString);
 	if (pmessageInterface)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
 	MovementMessageSetStaticPath* v1;
 	if (r2)
 	{
@@ -2207,14 +2131,14 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
 // Copies the value into `aiCount` consecutive pointer slots of the storage, beginning at slot `aiStartIndex`.
 void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t aiStartIndex, uint32_t aiCount, void* const* value)
 {
-    void** slot = *storage + aiStartIndex;
+    void** ploc = *storage + aiStartIndex;
     if (aiCount) {
         size_t left = aiCount;
         do {
-            if (slot) {
-                *slot = *value;
+            if (ploc) {
+                *ploc = *value;
             }
-            ++slot;
+            ++ploc;
         } while (--left);
     }
 }
@@ -2711,12 +2635,8 @@ void BSTArray::Clear() {
 // @f4 0x142501860  bspathfinding/MovementMessageNewPath.h:73
 namespace ns_MovementMessageNewPath_dtor {
 extern "C" void BSPathingSolution_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void MovementMessagePathEvent_dtor(void* self);
 extern "C" void* MovementMessageNewPath_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSPathingSolution {
     volatile long uiRefCount;
@@ -2735,10 +2655,7 @@ extern "C" void MovementMessageNewPath_dtor(MovementMessageNewPath* self)
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             BSPathingSolution_dtor(rbx);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
     MovementMessagePathEvent_dtor(self);
@@ -2823,13 +2740,6 @@ template void InstantiateVtable<MovementPathManagerArbiter>();
 
 // @f4 0x142501950
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPathManagerArbiter {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2845,9 +2755,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2855,13 +2763,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x1425019a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerArbiter {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2877,9 +2778,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2887,13 +2786,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x1425019f0
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPathManagerArbiter {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2909,9 +2801,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2928,12 +2818,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2941,10 +2825,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPathManagerArbiter_Scala
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -2953,18 +2834,11 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPathManagerArbiter_Scala
 // @f4 0x142501a90
 namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPathManagerAgent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPathManagerAgent(void** self, uint32_t flags) {
@@ -2978,10 +2852,6 @@ void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPathManagerAgent(v
 
 // @f4 0x142501ae0
 namespace ns_IMovementPathManagerAgent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IPipelineStageInterface_dtor(void*, int);
 
 void* IMovementPathManagerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2989,11 +2859,7 @@ void* IMovementPathManagerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPipelineStageInterface_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3002,18 +2868,11 @@ void* IMovementPathManagerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142501b40
 namespace ns_IMovementPathManagerDataTracker_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* IMovementPathManagerDataTracker_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3027,12 +2886,6 @@ void* IMovementPathManagerDataTracker_scalar_deleting_dtor(void** self, uint32_t
 
 // @f4 0x142501b90
 namespace ns_IMovementQueryPathingState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -3049,9 +2902,7 @@ void* IMovementQueryPathingState::IMovementQueryPathingState_scalar_deleting_dto
 {
 	this->IMovementQueryPathingState::~IMovementQueryPathingState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3059,13 +2910,6 @@ void* IMovementQueryPathingState::IMovementQueryPathingState_scalar_deleting_dto
 
 // @f4 0x142501bf0
 namespace ns_IMovementSetGoal_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -3082,9 +2926,7 @@ void* IMovementSetGoal::IMovementSetGoal_scalar_deleting_dtor(unsigned int flags
 {
 	this->IMovementSetGoal::~IMovementSetGoal();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3092,10 +2934,6 @@ void* IMovementSetGoal::IMovementSetGoal_scalar_deleting_dtor(unsigned int flags
 
 // @f4 0x142501c50
 namespace ns_MovementMessageNewPath_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementMessageNewPath_dtor(void*, int);
 
 void* MovementMessageNewPath_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3103,11 +2941,7 @@ void* MovementMessageNewPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessageNewPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3115,13 +2949,6 @@ void* MovementMessageNewPath_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142501cb0
 namespace ns_MovementMessageUpdateRequestImmediate_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void MovementMessageNewPath_dtor(void* object);
 
@@ -3138,9 +2965,7 @@ void* MovementMessageUpdateRequestImmediate::MovementMessageUpdateRequestImmedia
 {
 	this->MovementMessageUpdateRequestImmediate::~MovementMessageUpdateRequestImmediate();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3148,11 +2973,6 @@ void* MovementMessageUpdateRequestImmediate::MovementMessageUpdateRequestImmedia
 
 // @f4 0x142501d10
 namespace ns_MovementPathManagerAgent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // MovementPathManagerAgent (src: RTTI)
 struct MovementPathManagerAgent {
     const void* const* vtable;
@@ -3175,9 +2995,7 @@ MovementPathManagerAgent* MovementPathManagerAgent_ScalarDeletingDestructor(Move
     IPipelineStageInterface_dtor(&object->vtableIMovementPathManagerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3191,21 +3009,13 @@ struct MovementPathManagerAgentReturnData {
 };
 
 void BSPathingLocation_dtor(void* member);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor: destroys the member at +8 and releases the object on request.
 MovementPathManagerAgentReturnData* MovementPathManagerAgentReturnData_scalar_deleting_dtor(MovementPathManagerAgentReturnData* object, uint32_t flags)
 {
     BSPathingLocation_dtor(object->member);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3213,10 +3023,6 @@ MovementPathManagerAgentReturnData* MovementPathManagerAgentReturnData_scalar_de
 
 // @f4 0x142501df0
 namespace ns_MovementPathManagerArbiter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementPathManagerArbiter_dtor(void*, int);
 
 void* MovementPathManagerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3224,11 +3030,7 @@ void* MovementPathManagerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementPathManagerArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3239,15 +3041,10 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* MovementPathManagerNullTracker_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3299,26 +3096,16 @@ void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int
 // @f4 0x1425020a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Create {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 class MovementPathManagerArbiter;
 
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementArbiter* MovementPathManagerArbiter_ctor(void* memory);  // MovementPathManagerArbiter's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter>'s vtable, shared by the factory classes built on it). Makes a new MovementPathManagerArbiter on the
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
     if (memory) {
         return MovementPathManagerArbiter_ctor(memory);
     }

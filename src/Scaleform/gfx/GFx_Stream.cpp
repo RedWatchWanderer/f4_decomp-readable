@@ -66,7 +66,7 @@ void Scaleform_String_Clear(uint8_t*);
 uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32_t bufSize, uint64_t pheap, uint64_t plog, uint64_t pparseControl)
 {
     uint64_t v0;
-    uint32_t v1;
+    uint32_t parseFlags;
     uint64_t v2;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Stream_vftable;
     *(uint64_t*)((self + 0x30) - 0x10) = (uint64_t)0;
@@ -86,13 +86,13 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     *(uint64_t*)(self + 0x8) = plog;
     *(uint64_t*)(self + 0x10) = pparseControl;
     if (pparseControl != (uint64_t)0) {
-        v1 = ((Scaleform::GFx::ParseControl*)pparseControl)->ParseFlags;
+        parseFlags = ((Scaleform::GFx::ParseControl*)pparseControl)->ParseFlags;
         v2 = pparseControl;
     } else {
-        v1 = 0;
+        parseFlags = 0;
         v2 = (uint64_t)0;
     }
-    *(uint32_t*)(self + 0x18) = v1;
+    *(uint32_t*)(self + 0x18) = parseFlags;
     *(uint16_t*)(self + 0x28) = (uint16_t)0x0;
     Scaleform_String_Clear((self + 0x30));
     *(uint64_t*)(self + 0x44) = (uint64_t)0;
@@ -2446,13 +2446,13 @@ int Scaleform::GFx::Stream::ReadToBuffer(unsigned char * pdestBuf, unsigned int 
         self[0x58] = (uint8_t)0x0;
         *(uint32_t *)(self + 0x54) = v2;
     }
-    uint32_t v1 = *(uint32_t *)(self + 0x4c);
-    if (v1 < *(uint32_t *)(self + 0x50)) {
-        v4 = *(uint32_t *)(self + 0x50) - v1;
+    uint32_t oldPos = *(uint32_t *)(self + 0x4c);
+    if (oldPos < *(uint32_t *)(self + 0x50)) {
+        v4 = *(uint32_t *)(self + 0x50) - oldPos;
         if (sz < v4) {
             v4 = sz;
         }
-        memmove_2(pdestBuf,(uint8_t *)((uint64_t)v1 + *(int64_t *)(self + 0x60)),(uint64_t)v4);
+        memmove_2(pdestBuf,(uint8_t *)((uint64_t)oldPos + *(int64_t *)(self + 0x60)),(uint64_t)v4);
         *(uint32_t *)(self + 0x4c) = *(int *)(self + 0x4c) + v4;
         sz -= v4;
         pdestBuf += v4;

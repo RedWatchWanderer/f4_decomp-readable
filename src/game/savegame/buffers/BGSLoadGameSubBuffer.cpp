@@ -372,20 +372,20 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, TESForm* apForm)
         __int64 sixth;
     } saveFormBuffer;
     __int64 value3;
-    unsigned int value4;
+    unsigned int formType;
     unsigned int value5;
     __int64 value6;
     unsigned int value7;
-    __int64 value2 = (__int64)(apForm)->IsReference();
-    if (value2 != 0) {
+    __int64 pref = (__int64)(apForm)->IsReference();
+    if (pref != 0) {
         BGSSaveFormBuffer_ctor((__int64)&saveFormBuffer);
         value3 = *(__int64*)pSaveLoadManager;
-        value4 = apForm->cFormType;
+        formType = apForm->cFormType;
         value5 = apForm->iFormID;
-        BGSSaveFormBuffer_SetHeader((__int64)&saveFormBuffer, value5, 4, value4, BGSSaveLoadManager_GetMinorVersion(value3));
+        BGSSaveFormBuffer_SetHeader((__int64)&saveFormBuffer, value5, 4, formType, BGSSaveLoadManager_GetMinorVersion(value3));
         value6 = (__int64)&saveFormBuffer;
         saveFormBuffer.sixth = reinterpret_cast<__int64>(apForm);
-        TESObjectREFR_SaveHavokData(value2, value6);
+        TESObjectREFR_SaveHavokData(pref, value6);
         BGSLoadGameSubBuffer_CopyBuffer(value, (__int64)&saveFormBuffer);
         BGSSaveGameBuffer_dtor((__int64)&saveFormBuffer);
     } else {
@@ -572,18 +572,8 @@ BGSSaveLoadQueuedSubBufferMap::BGSSaveLoadQueuedSubBufferMap()
 
 // @f4 0x140d07a60  game/savegame/buffers/BGSLoadGameSubBuffer.cpp:215
 namespace ns_BGSSaveLoadQueuedSubBufferMap_dtor {
-class MemoryManager;
 void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self);
-class MemoryManager {
-    friend void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSTScatterTableBase_dtor_BGSLoadGameSubBuffer(uint8_t *);
 
 void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
@@ -603,10 +593,7 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
                     --v4;
                     if (*v5 != 0) {
                         w_v1.v = (uint8_t *)v5[-1];
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                        }
-                        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
+                        MemoryManager::Instance().Deallocate((void *)(w_v1.v), false);
                         *v5 = 0;
                     }
                     v5 += 3;
@@ -656,22 +643,6 @@ inline unsigned int HashForm(TESForm* form) {
     return hash;
 }
 }
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 class BGSLoadGameSubBuffer {
 public:
@@ -736,7 +707,7 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(TESForm* apForm) {
             if (entry->Key == apForm) {
                 BGSLoadGameSubBuffer buffer;
                 table.Remove(entry, previous, buffer);
-                MemoryManager::GetSingleton().Deallocate(buffer.Buffer, false);
+                MemoryManager::Instance().Deallocate(buffer.Buffer, false);
                 break;
             }
             previous = entry;
@@ -980,28 +951,9 @@ template void BSTDefaultScatterTable<TESForm*, BGSLoadGameSubBuffer>::TableBase:
 
 // @f4 0x140d08450  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferClearFunctor {
-extern char MemoryManager_Instance_cbuffer[];          // storage of the MemoryManager singleton
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state (2 = ready)
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 inline void __cdecl operator delete[](void* pMemory)
 {
-    MemoryManager::GetSingleton().Deallocate(pMemory, false);
+    MemoryManager::Instance().Deallocate(pMemory, false);
 }
 
 class BGSLoadGameSubBuffer
@@ -1038,7 +990,7 @@ struct BSTScatterTableHeapAllocator
 {
     void Deallocate(Entry* memory) const
     {
-        MemoryManager::GetSingleton().Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -1131,12 +1083,7 @@ struct BSTScatterTableBase
 // The object that receives each entry.  src: reasoned name
 struct EntryOwner;
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void QueuedSubBufferLoadFunctor_operator_call(EntryOwner* owner, void* key, uint64_t value);
-void MemoryManager_UpdateInitState(void* global, int* flag);
-void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
 void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
@@ -1152,9 +1099,7 @@ void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(BSTScatterTableBas
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+            MemoryManager::Instance().Deallocate(entry, false);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -1177,11 +1122,6 @@ template BSTDefaultScatterTable<TESForm*, BGSLoadGameSubBuffer>::TableBase::~BST
 
 // @f4 0x140d08a80  game/savegame/buffers/BGSLoadGameSubBuffer.cpp:204
 namespace ns_QueuedSubBufferClearFunctor_operator_call {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
-extern int32_t       MemoryManager_Instance_uiinitFence;  // its initialisation state (2 = ready)
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state); // initialise once
-
 // A size or count passed by value (unused here).
 struct Count
 {
@@ -1195,11 +1135,7 @@ struct Allocator
 
 void Allocator::QueuedSubBufferClearFunctor_operator_call(Count count, void* aBuffer)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(aBuffer, false);
+    MemoryManager::Instance().Deallocate(aBuffer, false);
 }
 }   // namespace ns_QueuedSubBufferClearFunctor_operator_call
 
@@ -1299,18 +1235,8 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer {
 struct BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer { char pad00[0x10]; BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer(BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* self, uint32_t flags) {
@@ -1326,7 +1252,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer(BSTScatterT
 template BSTScatterTableEntry<TESForm*, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm*, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140d08d00  bscore/BSTScatterTable.h:1666
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
@@ -1373,8 +1298,7 @@ void BGSSaveGameBuffer_SaveDataToBuffer(layout::BGSSaveGameBuffer*, void*, void*
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(layout::BGSSaveGameBuffer* self, void* apData, void* aiSize, bool abDirectSave)
 {
-    uint32_t value1 = self->iBufferPosition;
-    BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, value1, abDirectSave);
+    BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, self->iBufferPosition, abDirectSave);
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer
 

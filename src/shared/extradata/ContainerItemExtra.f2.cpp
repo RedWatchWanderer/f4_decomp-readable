@@ -52,10 +52,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;     // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-void MemoryManager_UpdateInitState(MemoryManager* manager, unsigned int* state) throw();   // MemoryManager::UpdateInitState
-
 class TESGlobal;
 class TESBoundObject;
 
@@ -77,9 +73,7 @@ public:
 
     static void operator delete(void* p) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     volatile long uiRefCount;   // 0x00 (BSIntrusiveRefCounted)

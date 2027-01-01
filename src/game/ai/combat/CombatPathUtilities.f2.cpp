@@ -1504,22 +1504,6 @@ public:
   T *pPtr;
 };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-class CombatPathingSolution {
-public:
-  BSTSmartPointer<BSPathingSolution> spSolution;
-};
-class CombatPathingGoalPolicyFollow : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
-  BSPointerHandle<Actor> hFollowTarget;
-  float fTargetDistance;
-  float fPathingRadius;
-  float fFollowDistance;
-  BSTArray<BSTTuple3<unsigned int, float, NiPoint3> > PathPoints;
-  int iStartIndex;
-  int iEndIndex;
-  CombatPathingSolution TargetPath;
-  float fTargetPathDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -1864,22 +1848,6 @@ public:
   T *pPtr;
 };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-class CombatPathingSolution {
-public:
-  BSTSmartPointer<BSPathingSolution> spSolution;
-};
-class CombatPathingGoalPolicyFollow : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
-  BSPointerHandle<Actor> hFollowTarget;
-  float fTargetDistance;
-  float fPathingRadius;
-  float fFollowDistance;
-  BSTArray<BSTTuple3<unsigned int, float, NiPoint3> > PathPoints;
-  int iStartIndex;
-  int iEndIndex;
-  CombatPathingSolution TargetPath;
-  float fTargetPathDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;

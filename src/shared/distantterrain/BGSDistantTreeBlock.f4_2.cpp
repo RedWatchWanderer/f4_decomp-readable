@@ -15,9 +15,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
@@ -97,9 +94,7 @@ public:
         BSTArray<void*> Instances;
 
         static void operator delete(void* block) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
         }
     };
 

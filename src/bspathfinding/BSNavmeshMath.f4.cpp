@@ -31,13 +31,13 @@ bool BSNavmeshMath::Find2DIntersection(const NiPoint3& arSegmentAStart, const Ni
     float fdenom = Cross2D(kA, dirB);
     if (fabsf(fdenom) > 0.001f)
     {
-        float fA = Cross2D(arSegmentBStart - arSegmentAStart, dirB) / fdenom;
+        float ffactorA = Cross2D(arSegmentBStart - arSegmentAStart, dirB) / fdenom;
         float ffactorB = Cross2D(arSegmentBStart - arSegmentAStart, kA) / fdenom;
-        if (fA >= 0.0f && fA <= 1.0f && ffactorB >= 0.0f && ffactorB <= 1.0f)
+        if (ffactorA >= 0.0f && ffactorA <= 1.0f && ffactorB >= 0.0f && ffactorB <= 1.0f)
         {
             if (apOutIntersection)
             {
-                kA *= fA;
+                kA *= ffactorA;
                 kA += arSegmentAStart;
                 *apOutIntersection = kA;
             }

@@ -579,8 +579,7 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 	{
 	if ((short)(pcombatTarget->DetectionLevel_sVisualLevel) > 0)
 	{
-	unsigned int v0 = pcombatTarget->Flags >> 0x11;
-	if (0.0f < pcombatTarget->fStealthPoints || ((unsigned char)(v0) & 1))
+	if (0.0f < pcombatTarget->fStealthPoints || ((unsigned char)(pcombatTarget->Flags >> 0x11) & 1))
 	{
 	return 0;
 	}
@@ -1019,10 +1018,6 @@ int CombatGroup::GetMaxTargetDetectionLevel() const
 // @f4 0x141029a80  game/ai/combat/CombatGroup.cpp:2448
 namespace ns_CombatGroup_CreateFlankingAvoidNodeArray {
 extern float fMovementTargetAvoidCost_uValue_str;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 
@@ -1078,10 +1073,7 @@ BSPathingAvoidNodeArray *CombatGroup::CreateFlankingAvoidNodeArray(
     fRadius = sqrtf(fboundingSphereRadiusSquared);
   BSPathingAvoidNodeArray *result = apExistingAvoidNodeArray;
   if (!result) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *storage = MemoryManager_Allocate(
-        reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), 32, 0, false);
+    void *storage = MemoryManager::Instance().Allocate(32, 0, false);
     result = new (storage) BSPathingAvoidNodeArray;
   }
   result->push_back(BSPathingAvoidNode(center, fRadius, fMovementTargetAvoidCost_uValue_str * 4.0f));
@@ -1329,13 +1321,11 @@ bool CombatGroup::UpdateSearchArea()
     BGSWorldLocation oldCenter;
     CombatGroup_UpdateSearchLocations(this);
     float value2 = SearchCenter_Point_x;
-    void* value3 = SearchCenter_pSpace;
     float value4 = SearchCenter_Point_z;
-    oldCenter.pSpace = value3;
+    oldCenter.pSpace = SearchCenter_pSpace;
     float foldRadius = fSearchRadius;
     oldCenter.Point_x = value2;
-    float value6 = SearchCenter_Point_y;
-    oldCenter.Point_y = value6;
+    oldCenter.Point_y = SearchCenter_Point_y;
     oldCenter.Point_z = value4;
     CombatGroup_ComputeSearchArea(this);
     if (foldRadius > fSearchRadius + 128.0f ||

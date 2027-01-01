@@ -795,10 +795,6 @@ void TESObjectCELL::RemoveEmittanceRef(BSPointerHandle<TESObjectREFR> ahRef)
 namespace ns_TESObjectCELL_AddActivatingRef {
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void * aHandle, void * spSmartPointerOut);
 extern void BSSimpleList_AddTail(void *self, void * item, void * apAllocateFn, void * apArg);
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-extern void * MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -831,9 +827,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle
 typedef BSSimpleList<RefHandle> RefList;
 struct RefNode : RefList {
     static void *operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static RefList MakeNode(const RefHandle &handle) {
         RefList value = { handle, 0 };
@@ -1526,7 +1520,6 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 {
     int64_t v6;
-    bool v7;
     char refPersists;
     uint32_t href;
     int64_t spref;
@@ -1539,8 +1532,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&href,apRef);
     }
     if ((apRef != nullptr) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
-        v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
-        if (v7) {
+        if (((TESObjectCELL *)(self))->GetPersistentCell()) {
             ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR (self + 0x70,apRef);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
@@ -2481,26 +2473,14 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 extern const BSFixedString NodeChildLockTag;   // the extra data's name
 
 class NiObject
 {
 public:
     virtual ~NiObject();
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 

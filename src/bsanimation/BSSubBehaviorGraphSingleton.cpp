@@ -991,12 +991,11 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(BSTArray_BSFixe
     {
         hkStringPtr* result2 = hkStringPtr_ctor_2(&tmp2, aP0);
         void** dest = apArg1->pBuffer + iindex;
-        hkStringPtr* result3 = result2;
         if (dest)
         {
-            BSFixedString_ctor_char(dest, ((unsigned __int64)result3->m_stringAndFlag) & 0xfffffffffffffffe);
+            BSFixedString_ctor_char(dest, ((unsigned __int64)result2->m_stringAndFlag) & 0xfffffffffffffffe);
         }
-        hkStringPtr_dtor(result3);
+        hkStringPtr_dtor(result2);
     }
     hkStringPtr_dtor((hkStringPtr*)aP0);
     return iindex;
@@ -1545,11 +1544,6 @@ struct IOTask
     long iRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-
 void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
     Object2* pentry = (Object2*)apArg1->pTable;
@@ -1577,11 +1571,7 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -1590,9 +1580,9 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
     {
         apArg1->uiSize = 0;
     }
-    int value2 = apArg1->uiSize;
-    apArg1->uiFree = value2;
-    apArg1->uiLastFree = value2;
+    int size = apArg1->uiSize;
+    apArg1->uiFree = size;
+    apArg1->uiLastFree = size;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SubgraphHandle
 
@@ -2242,15 +2232,13 @@ extern unsigned char BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vft
 void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(BSAutoQueuedResourceCollection* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable);
-    QueuedSubBehaviorHandles* value191 = self->spCollection.pPtr;
-    if (value191 != 0) {
-        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
+    if (self->spCollection.pPtr != 0) {
+        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(self->spCollection.pPtr));
     }
     QueuedSubBehaviorHandles* value331 = self->spCollection.pPtr;
     if (value331 != 0) {
         const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
@@ -2375,12 +2363,7 @@ struct HashMap
     MapEntry* buckets;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(MapEntry* entry, BSSubBehaviorGraphSingletonData** value);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
 {
@@ -2400,9 +2383,7 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
             ++entry;
         }
         void* block = map->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)block, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -2701,10 +2682,8 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
         void* value8 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value3 = sub->m10;
-            void* value4 = sub->m0;
-            void* cur = value4;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -2726,10 +2705,8 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
         void* value19 = sub2->m0;
         if (sub2->m10 != 0)
         {
-            void* value14 = sub2->m0;
-            int value15 = sub2->m10;
-            void* cur3 = value14;
-            unsigned __int64 cur4 = (unsigned int)value15;
+            void* cur3 = sub2->m0;
+            unsigned __int64 cur4 = (unsigned int)sub2->m10;
             do
             {
                 BSFixedString_dtor(cur3);
@@ -2746,11 +2723,11 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
     BSTArrayHeapAllocator_dtor(sub2);
     if (apThis->spSubBehaviorHandles_m_pObject != 0)
     {
-        IOTask* value24 = apThis->spSubBehaviorHandles_m_pObject;
+        IOTask* subBehaviorHandles = apThis->spSubBehaviorHandles_m_pObject;
         long count0 = _InterlockedDecrement((long*)&apThis->spSubBehaviorHandles_m_pObject->iRefCount);
         if (count0 == 0)
         {
-            value24->vf0(1);
+            subBehaviorHandles->vf0(1);
         }
     }
     SharedBehaviorGraphData_dtor(&apThis->m40);
@@ -2808,10 +2785,10 @@ void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(BSSubBehaviorG
     }
     if (apArg1->spDataToDelete != 0)
     {
-        BSSubBehaviorGraphSingletonData* value6 = apArg1->spDataToDelete;
+        BSSubBehaviorGraphSingletonData* dataToDelete = apArg1->spDataToDelete;
         if (_InterlockedDecrement((long*)&apArg1->spDataToDelete->iRefCount) == 0)
         {
-            value6->vf0(1);
+            dataToDelete->vf0(1);
         }
     }
     IOTask_dtor(apArg1);
@@ -3101,10 +3078,6 @@ void* BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_operator_arrow(Obj
 // @f4 0x141714b20
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_QueuedSubBehaviorHandles {
 extern "C" void* BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
@@ -3122,13 +3095,6 @@ struct QueuedCollection {
     void* DeletingDtor(uint32_t flags);
 };
 
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // Original: BSAutoQueuedResourceCollection<(anonymous namespace)::QueuedSubBehaviorHandles>::scalar deleting destructor. src: reasoned name
@@ -3143,7 +3109,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
         block->DeleteThis(1);
     }
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemMgr(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3169,11 +3135,6 @@ struct BSSubBehaviorGraphSingletonData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphHandle(BSTScatterTableEntry* apArg1, int apArg2)
 {
     apArg1->pNext = 0;
@@ -3187,11 +3148,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphHandle(BSTScatterTableEn
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3199,13 +3156,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphHandle(BSTScatterTableEn
 
 // @f4 0x141714c30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hkbAnimationBindingWithTriggers {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-
 struct hkbAnimationBindingWithTriggers
 {
     virtual void Destroy();
@@ -3265,9 +3215,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3275,22 +3223,14 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x141714cd0
 namespace ns_CleanupQueue_scalar_deleting_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CleanupQueue_scalar_deleting_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(void* apArg1, int apArg2)
 {
     CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3301,14 +3241,10 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3336,12 +3272,8 @@ struct BSSubBehaviorGraphSingleton
     int SubBehaviorIDSetA_iSize; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
 void* BSTScatterTableBase_dtor_SubgraphHandle(void*);
-void* MemoryManager_Deallocate(void*, BSSubBehaviorGraphSingleton*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -3359,11 +3291,7 @@ BSSubBehaviorGraphSingleton* BSSubBehaviorGraphSingleton_scalar_deleting_dtor(BS
     BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3371,11 +3299,6 @@ BSSubBehaviorGraphSingleton* BSSubBehaviorGraphSingleton_scalar_deleting_dtor(BS
 
 // @f4 0x141714e40
 namespace ns_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSSubBehaviorGraphSingletonData;
 
 void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* object);  // BSSubBehaviorGraphSingletonData's destructor
@@ -3386,10 +3309,7 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonData* object, unsigned
 {
     BSSubBehaviorGraphSingletonData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3397,11 +3317,6 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonData* object, unsigned
 
 // @f4 0x141714ea0
 namespace ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
 
 void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* object);  // BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask's destructor
@@ -3412,10 +3327,7 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonDataAddToDeferredDelet
 {
     BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3438,9 +3350,6 @@ struct QueuedSubBehaviorHandles
     BSSubBehaviorGraphSingletonData* spBSSubBehaviorGraphSingletonData;           // 0xe0
 };
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern "C" void BShkbHkxDB_QueuedHandles_dtor(void* self);
 
 // Destroys the object and, when deleting is set, frees its storage.
@@ -3457,9 +3366,7 @@ extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_dtor(QueuedSubBehavior
 
     if ((deleting & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

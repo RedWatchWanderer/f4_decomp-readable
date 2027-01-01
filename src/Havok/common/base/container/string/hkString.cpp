@@ -584,8 +584,8 @@ extern void hkString_strFree_hkMemoryAllocator(uint64_t, uint64_t);
 
 void hkString_strFree(uint64_t s)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkString_strFree_hkMemoryAllocator(s, *(uint64_t *)(value1 + 0x58));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkString_strFree_hkMemoryAllocator(s, *(uint64_t *)(memoryRouter + 0x58));
 }
 }   // namespace ns_hkString_strFree
 
@@ -597,8 +597,8 @@ extern void hkString_strDup_hkMemoryAllocator(uint64_t, uint64_t);
 
 void hkString_strDup(uint64_t src)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkString_strDup_hkMemoryAllocator(src, *(uint64_t *)(value1 + 0x58));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkString_strDup_hkMemoryAllocator(src, *(uint64_t *)(memoryRouter + 0x58));
 }
 }   // namespace ns_hkString_strDup
 

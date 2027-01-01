@@ -69,25 +69,25 @@ extern ProjectionCamera *ImageSpaceEffectRadialBlur_pWorldCamera;
 
 void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &aBound, NiPoint2 &aCenter, float &afStartBias) {
     float x = aBound.x, y = aBound.y, z = aBound.z;
-    bool behind = false;
+    bool buseedge = false;
     ProjectionMatrix m_aafWorldToCam = ImageSpaceEffectRadialBlur_pWorldCamera->getTransform();
     Viewport view = ImageSpaceEffectRadialBlur_pWorldCamera->viewport;
-    float w = m_aafWorldToCam.projectRow(3, x, y, z);
-    if (w < 0.0f)
-        behind = true;
-    float inverse = 1.0f / fabsf(w);
-    float sx = m_aafWorldToCam.projectRow(0, x, y, z) * inverse;
-    float sy = m_aafWorldToCam.projectRow(1, x, y, z) * inverse;
-    if ((sx >= -1.0f && sx <= 1.0f && sy >= -1.0f && sy <= 1.0f) || !behind) {
+    float fW = m_aafWorldToCam.projectRow(3, x, y, z);
+    if (fW < 0.0f)
+        buseedge = true;
+    float fInvW = 1.0f / fabsf(fW);
+    float sx = m_aafWorldToCam.projectRow(0, x, y, z) * fInvW;
+    float sy = m_aafWorldToCam.projectRow(1, x, y, z) * fInvW;
+    if ((sx >= -1.0f && sx <= 1.0f && sy >= -1.0f && sy <= 1.0f) || !buseedge) {
         float upper = z + aBound.radius;
-        float upperW = m_aafWorldToCam.projectRow(3, x, y, upper);
-        float scale = 1.0f / upperW;
+        float fW2 = m_aafWorldToCam.projectRow(3, x, y, upper);
+        float scale = 1.0f / fW2;
         NiPoint2 kcenter = {sx, 1.0f - sy};
         float upperX = m_aafWorldToCam.projectRow(0, x, y, upper) * scale;
         float upperY = m_aafWorldToCam.projectRow(1, x, y, upper) * scale;
-        NiPoint2 edge = {upperX, 1.0f - upperY};
-        NiPoint2 distance = kcenter - edge;
-        afStartBias = sqrtf(distance.x * distance.x + distance.y * distance.y) * 0.5f;
+        NiPoint2 kfar = {upperX, 1.0f - upperY};
+        NiPoint2 between = kcenter - kfar;
+        afStartBias = sqrtf(between.x * between.x + between.y * between.y) * 0.5f;
         if (afStartBias > 0.5f)
             afStartBias = 0.5f;
     } else {
@@ -106,7 +106,7 @@ void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &aBound, NiPoint2 
         screen.y = 1.0f;
     else if (screen.y < 0.0f)
         screen.y = 0.0f;
-    if (behind)
+    if (buseedge)
         screen.x = screen.x <= 0.0f ? 0.0f : 1.0f;
     aCenter = screen;
 }

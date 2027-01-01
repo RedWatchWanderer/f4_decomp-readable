@@ -406,14 +406,14 @@ void Scaleform_GFx_Sprite_dtor(Sprite* apArg1)
     void* value6 = apArg1->pHitAreaHandle;
     if (apArg1->pHitAreaHandle != 0)
     {
-        CharacterHandle* value3 = apArg1->pHitAreaHandle;
+        CharacterHandle* oldHitAreaHandle = apArg1->pHitAreaHandle;
         --apArg1->pHitAreaHandle->RefCount;
-        if (value3->RefCount <= 0)
+        if (oldHitAreaHandle->RefCount <= 0)
         {
-            Scaleform_GFx_CharacterHandle_dtor(value3);
-            Scaleform_Memory_pGlobalHeap->Free(value3);
+            Scaleform_GFx_CharacterHandle_dtor(oldHitAreaHandle);
+            Scaleform_Memory_pGlobalHeap->Free(oldHitAreaHandle);
         }
-        value6 = value3;
+        value6 = oldHitAreaHandle;
     }
     if (apArg1->pDrawingAPI != 0)
     {
@@ -1355,10 +1355,8 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
     __int64 ptr2;
     __int64 value4;
     unsigned int value5;
-    __int64 value6;
     __int64 ptr3;
     unsigned char flag;
-    __int64 value7;
     __int64 ptr = *(__int64*)((char*)*(__int64*)(psourceMovie + 0x38) + 0x18);
     __int64 index = 0;
     __int64 initActionListSize = Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(*(__int64*)(ptr + 0x40));
@@ -1368,18 +1366,16 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
             ptr2 = *(__int64*)ptr;
             value4 = (__int64)&actionsList;
             value5 = (unsigned int)index;
-            value6 = ptr;
             actionsList.first = 0;
             actionsList.second = (unsigned int)0;
-            if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
+            if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(ptr, value4, (int)value5) != 0) {
                 for (unsigned int index2 = 0; index2 < (unsigned int)actionsList.second; ++index2) {
                     ptr3 = *(__int64*)((char*)actionsList.first + (__int64)index2 * 8);
                     flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
-                    value7 = ptr3;
                     if (flag != 0) {
-                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
+                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(ptr3, value, psourceMovie, 1);
                     } else {
-                        ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
+                        ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(ptr3, value, 0);
                     }
                 }
             }
@@ -1413,10 +1409,10 @@ void Scaleform_GFx_Sprite_ForceShutdown(int64_t self)
   int64_t *value2;
 
   Scaleform_GFx_DisplayObjContainer_ForceShutdown();
-  uint8_t value1 = ((Scaleform::GFx::Sprite*)self)->AvmObjOffset;
-  if (value1 != 0) {
+  uint8_t avmObjOffset = ((Scaleform::GFx::Sprite*)self)->AvmObjOffset;
+  if (avmObjOffset != 0) {
     value2 = (int64_t *)
-             ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x10)))(self + (uint64_t)value1 * 4);
+             ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)avmObjOffset * 4) + 0x10)))(self + (uint64_t)avmObjOffset * 4);
     ((Callback1V)(*(uint64_t *)(*value2 + 0xe0)))((uint64_t)(value2));
   }
   Scaleform_GFx_InteractiveObject_RemoveFromPlayList((uint64_t)(self));
@@ -1984,19 +1980,19 @@ uint64_t Scaleform_GFx_Sprite_GetRenderContainer(layout::Sprite* self)
 {
   uint64_t *value2;
 
-  uint64_t value1 = Scaleform_GFx_InteractiveObject_GetRenderContainer();
+  uint64_t result = Scaleform_GFx_InteractiveObject_GetRenderContainer();
   if (self->pDrawingAPI.pObject != 0) {
     value2 = (uint64_t *)
              (*(int64_t *)
-               (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8
+               (*(int64_t *)((result & 0xfffffffffffff000) + 0x20) + 0x28 +
+               ((int64_t)((result - (result & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8
                ) + 0x90);
     if ((*(uint8_t *)value2 & 1) != 0) {
       value2 = (uint64_t *)((*value2 & 0xfffffffffffffffe) + 0x10);
     }
-    value1 = value2[1];
+    result = value2[1];
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x14226c3f0  Scaleform/gfx/GFx_Sprite.cpp:312

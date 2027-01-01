@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "shared/Part.h"
 #include "types/NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x14083dc80  game/ai/camera/VATSCamera.cpp:129
 namespace ns_VATSCamera_BaseCamera_InitCameraRoot {
@@ -274,12 +275,6 @@ int64_t VATSCamera_Camera_ctor(int64_t self)
 
 // @f4 0x14083e0a0  game/ai/camera/VATSCamera.cpp:180
 namespace ns_VATSCamera_Camera_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 struct NiRefObject
@@ -316,9 +311,7 @@ struct CameraData
 {
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     LookAtCameraState LookAtState;           // 0x000
@@ -654,24 +647,6 @@ VATSCamera::StateOutput& VATSCamera::StateOutput::operator=(const StateOutput& _
 
 // @f4 0x14083e320
 namespace ns_VATSCamera_CameraData_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 void VATSCamera_ActorLookCameraState_dtor(void* member) throw(); // destroys the member at 0x1B0
 void VATSCamera_BaseState_dtor(void* member) throw(); // destroys the member at 0x140
 
@@ -695,7 +670,7 @@ CameraData* CameraData::VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flag
     VATSCamera_LookAtCameraState_dtor(this);
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

@@ -43,6 +43,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -214,10 +215,8 @@ UI::~UI()
         void* value9 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value4 = sub->m10;
-            void* value5 = sub->m0;
-            void* cur = value5;
-            unsigned __int64 cur2 = (unsigned int)value4;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -617,13 +616,13 @@ void UI_EnumerateMenuStack_lambda_b9571ee6(void* object, void** data);
 
 bool UI_CustomRendererHasQuads(void* object, void* arCustomRenderName)
 {
-    bool result;
+    bool bFoundAtLeastOneMovieToRender;
     void* searchFunc[2];
-    searchFunc[0] = &result;
+    searchFunc[0] = &bFoundAtLeastOneMovieToRender;
     searchFunc[1] = arCustomRenderName;
-    result = false;
+    bFoundAtLeastOneMovieToRender = false;
     UI_EnumerateMenuStack_lambda_b9571ee6(object, searchFunc);
-    return result;
+    return bFoundAtLeastOneMovieToRender;
 }
 
 // @f4 0x142043870  bsmenu/UI.cpp:925
@@ -631,13 +630,13 @@ void UI_EnumerateMenuStack_lambda_b5de1dde(void* object, void** data);
 
 bool UI_CustomRenderHasMenus(void* object, void* arCustomRenderName)
 {
-    bool result;
+    bool bFoundAtLeastOneMovieToRender;
     void* searchFunc[2];
-    searchFunc[0] = &result;
+    searchFunc[0] = &bFoundAtLeastOneMovieToRender;
     searchFunc[1] = arCustomRenderName;
-    result = false;
+    bFoundAtLeastOneMovieToRender = false;
     UI_EnumerateMenuStack_lambda_b5de1dde(object, searchFunc);
-    return result;
+    return bFoundAtLeastOneMovieToRender;
 }
 
 // @f4 0x1420438b0  bsmenu/UI.cpp:945
@@ -645,13 +644,13 @@ void UI_EnumerateMenuStack_lambda_cac9fe86(void* object, void** data);
 
 bool UI_CopyQuadsToCustomRenderer(void* object, void* arCustomRenderName)
 {
-    bool result;
+    bool bFoundAtLeastOneMovieToRender;
     void* customRenderFunc[2];
-    customRenderFunc[0] = &result;
+    customRenderFunc[0] = &bFoundAtLeastOneMovieToRender;
     customRenderFunc[1] = arCustomRenderName;
-    result = false;
+    bFoundAtLeastOneMovieToRender = false;
     UI_EnumerateMenuStack_lambda_cac9fe86(object, customRenderFunc);
-    return result;
+    return bFoundAtLeastOneMovieToRender;
 }
 
 // @f4 0x1420438f0  bsmenu/UI.cpp:970
@@ -2263,8 +2262,7 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, IMenu* arMenu)
     if (result3 != 0)
     {
         BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
-        unsigned char result5 = IMenu_IsMenuDisplayEnabled(arMenu);
-        IMenu_DisplayMenu(arMenu, result5);
+        IMenu_DisplayMenu(arMenu, IMenu_IsMenuDisplayEnabled(arMenu));
         BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
     }
     return BSContainer::Continue;
@@ -2326,12 +2324,10 @@ bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
     if (static_cast<uint8_t>(callResult311) != 0) {
         const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arMenu);
         if (static_cast<uint8_t>(callResult411) != 0) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
-            *reinterpret_cast<uint8_t*>(value501) = 1;
+            *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self)) = 1;
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value661 = *reinterpret_cast<const uint8_t*>(value561);
+    const uint8_t value661 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     return value661 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_UI_lambda_b5de1dde_operator_call
@@ -3519,26 +3515,7 @@ void TraverseEntries(Table* table) {
 
 // @f4 0x1420466e0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_CloseAllMenusFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -3796,10 +3773,6 @@ struct Object2
     void* m20;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSFixedString_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
@@ -3826,11 +3799,7 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -5003,11 +4972,11 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t oldMenu = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldMenu == 0) {
         return BSFixedString_dtor(self);
     }
-    Scaleform_RefCountImpl_Release(value1);
+    Scaleform_RefCountImpl_Release(oldMenu);
     return BSFixedString_dtor(self);
 }
 
@@ -5178,10 +5147,6 @@ struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
     void* pNext; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* Scaleform_RefCountImpl_Release(void*, int);
 
@@ -5195,11 +5160,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(BSTScatterTableEntry
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5208,10 +5169,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(BSTScatterTableEntry
 // @f4 0x1420480c0
 namespace ns_Scaleform_Ptr_IMenu_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Scaleform_Ptr_IMenu {
     void* pObject;
@@ -5224,10 +5181,7 @@ extern "C" Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Scalefo
         Scaleform_RefCountImpl_Release(p);
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5235,12 +5189,6 @@ extern "C" Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Scalefo
 
 // @f4 0x142048120
 namespace ns_std_unique_ptr_scalar_deleting_dtor_UIMessage {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* threadId);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object {
     void** vtable;
 };
@@ -5254,10 +5202,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_UIMessage(std_unique_ptr_sc
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5265,10 +5210,6 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_UIMessage(std_unique_ptr_sc
 
 // @f4 0x142048190
 namespace ns_UI_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void UI_dtor(void*, int);
 
 void* UI_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5276,11 +5217,7 @@ void* UI_scalar_deleting_dtor(void* apArg1, int apArg2)
     UI_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5315,21 +5252,19 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->pObject;
-	if (v3)
+	if (aValue->pObject)
 	{
-	Scaleform_RefCountImpl_AddRef(v3);
+	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
 	v2->u0 = aValue->pObject;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add
 
@@ -5362,21 +5297,19 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->pObject;
-	if (v3)
+	if (aValue->pObject)
 	{
-	Scaleform_RefCountImpl_AddRef(v3);
+	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
 	v2->u0 = aValue->pObject;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add
 

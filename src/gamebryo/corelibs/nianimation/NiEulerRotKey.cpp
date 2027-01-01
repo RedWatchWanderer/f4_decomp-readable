@@ -302,11 +302,6 @@ public:
 };
 
 // Bethesda's memory-manager front end.  src: traced callees 0x141b0f2e0 /
-// 0x141b0f450 (the Deallocate / UpdateInitState pair)
-extern "C" void MemoryManager_UpdateInitState(char* apMemoryManager, int* apiState);
-extern "C" void MemoryManager_Deallocate(char* apMemoryManager, void* apMemory, bool abFlag);
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int MemoryManager_Instance_uiinitFence;
 
 // Frees a Gamebryo array: the allocator header sits 8 bytes before the data.
 //
@@ -322,10 +317,7 @@ inline void NiFree(void* apMemory)
     {
         void* pHeader = (char*)apMemory - 8;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pHeader, false);
+        MemoryManager::Instance().Deallocate(pHeader, false);
     }
 }
 
@@ -355,11 +347,8 @@ struct NiEulerRotKey : NiRotKey // src: PDB 1.10.155
     unsigned int m_uiLastIdx[3];  // +0x48
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned char NiAnimationKey_ms_inserts[];
 
-void MemoryManager_UpdateInitState(void* manager, unsigned* initFence); // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 void NiQuaternion_ctor(NiQuaternion* quaternion, float a, float b, float c, float d); // NiQuaternion::NiQuaternion  // src: PDB 1.10.155
 
 typedef bool (__fastcall *InsertFn)(float fTime, NiFloatKey** keys, unsigned int* numKeys);
@@ -368,9 +357,7 @@ bool __fastcall NiEulerRotKey_Insert(float fTime, NiFloatKey** pkKeys, unsigned 
 {
     if (*uiNumKeys == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* block = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x60, 0, false);
+        void* block = MemoryManager::Instance().Allocate(0x60, 0, false);
         NiEulerRotKey* key;
         if (block != nullptr)
         {
@@ -621,22 +608,22 @@ bool NiEulerRotKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1
     const NiEulerRotKey& eul0 = (const NiEulerRotKey&)key0;
     const NiEulerRotKey& eul1 = (const NiEulerRotKey&)key1;
 
-    for (unsigned int i = 0; i < 3; i++)
+    for (unsigned int uiI = 0; uiI < 3; uiI++)
     {
-        if (eul0.m_uiNumKeys[i] != eul1.m_uiNumKeys[i])
+        if (eul0.m_uiNumKeys[uiI] != eul1.m_uiNumKeys[uiI])
             return false;
-        if (eul0.m_eType[i] != eul1.m_eType[i])
+        if (eul0.m_eType[uiI] != eul1.m_eType[uiI])
             return false;
-        if (eul0.m_ucSizes[i] != eul1.m_ucSizes[i])
+        if (eul0.m_ucSizes[uiI] != eul1.m_ucSizes[uiI])
             return false;
 
-        if (eul0.m_uiNumKeys[i])
+        if (eul0.m_uiNumKeys[uiI])
         {
-            NiAnimationKey::EqualFunction equal = NiFloatKey::GetEqualFunction(eul0.m_eType[i]);
-            for (unsigned int ui = 0; ui < eul0.m_uiNumKeys[i]; ui++)
+            NiAnimationKey::EqualFunction equal = NiFloatKey::GetEqualFunction(eul0.m_eType[uiI]);
+            for (unsigned int uiJ = 0; uiJ < eul0.m_uiNumKeys[uiI]; uiJ++)
             {
-                if (!equal(*eul0.m_apkKeys[i]->GetKeyAt(ui, eul0.m_ucSizes[i]),
-                        *eul1.m_apkKeys[i]->GetKeyAt(ui, eul1.m_ucSizes[i])))
+                if (!equal(*eul0.m_apkKeys[uiI]->GetKeyAt(uiJ, eul0.m_ucSizes[uiI]),
+                        *eul1.m_apkKeys[uiI]->GetKeyAt(uiJ, eul1.m_ucSizes[uiI])))
                 {
                     return false;
                 }

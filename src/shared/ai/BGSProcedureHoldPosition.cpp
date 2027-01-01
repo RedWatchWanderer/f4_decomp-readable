@@ -41,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406e3dd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -173,19 +174,19 @@ void BGSProcedureHoldPosition::Process(BGSProcessContext & arContext) const
     uint8_t * a1 = (uint8_t *)&arContext;
     uint64_t v4;
 
-    int64_t v1 = *(int64_t *)(a1 + 8);
-    int64_t *v2 = *(int64_t **)(v1 + 8);
-    int64_t v3 = **(int64_t **)a1;
-    if ((((v2 == nullptr) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) {
-        ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 0, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 8)));
-        ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 1, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x10)));
-        ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 2, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x18)));
-        v2 = *(int64_t **)(v1 + 8);
-        if (((v2 == nullptr) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0'))))) {
+    int64_t execState = *(int64_t *)(a1 + 8);
+    int64_t *v2 = *(int64_t **)(execState + 8);
+    int64_t processingActor = **(int64_t **)a1;
+    if ((((v2 == nullptr) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(execState + 0x10), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(execState + 0x18), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) {
+        ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 0, *(IAIWorldLocation const * *)((uint8_t **)(execState + 8)));
+        ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 1, *(IAIWorldLocation const * *)((uint8_t **)(execState + 0x10)));
+        ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 2, *(IAIWorldLocation const * *)((uint8_t **)(execState + 0x18)));
+        v2 = *(int64_t **)(execState + 8);
+        if (((v2 == nullptr) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(execState + 0x10), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(execState + 0x18), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0'))))) {
             ((BGSProcessContext *)(a1))->SetNodeFailed();
         }
-        else if (*(uint8_t **)(v3 + 0x328) != nullptr) {
-            ((CombatController *)(*(uint8_t **)(v3 + 0x328)))->StartHoldPosition((TESPackage *)(*(uint8_t **)(*(int64_t *)(*(int64_t *)a1 + 0x18) + 8)), (IAIWorldLocation const *)(*(uint8_t **)(v1 + 8)), (IAIWorldLocation const *)(*(uint8_t **)(v1 + 0x10)), (IAIWorldLocation const *)(*(uint8_t **)(v1 + 0x18)));
+        else if (*(uint8_t **)(processingActor + 0x328) != nullptr) {
+            ((CombatController *)(*(uint8_t **)(processingActor + 0x328)))->StartHoldPosition((TESPackage *)(*(uint8_t **)(*(int64_t *)(*(int64_t *)a1 + 0x18) + 8)), (IAIWorldLocation const *)(*(uint8_t **)(execState + 8)), (IAIWorldLocation const *)(*(uint8_t **)(execState + 0x10)), (IAIWorldLocation const *)(*(uint8_t **)(execState + 0x18)));
         }
     }
 }
@@ -429,38 +430,6 @@ struct BSTSmartPointer
     }
 
     T* m_pointer;
-};
-
-// src: RTTI (BSPathingStreamWrite)
-class BSPathingStreamWrite
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void DoWriteNumericID();
-    // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
-};
-
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
 };
 
 // src: RTTI (IAIWorldLocation)
@@ -1251,12 +1220,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSProcedureHoldPosition, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1264,10 +1227,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureHoldPosition_ScalarDele
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1275,13 +1235,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureHoldPosition_ScalarDele
 
 // @f4 0x1406e4d70
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPosition {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPosition(PolymorphicObject* object, uint32_t flags)
@@ -1290,12 +1244,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPosition(Polymorp
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1304,22 +1253,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPosition(Polymorp
 
 // @f4 0x1406e4dc0
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoldPositionParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoldPositionParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1336,12 +1277,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1349,10 +1284,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureHoldPosition_ScalarDeleti
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1360,13 +1292,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureHoldPosition_ScalarDeleti
 
 // @f4 0x1406e4e70
 namespace ns_BGSProcedureHoldPosition_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -1383,9 +1308,7 @@ void* BGSProcedureHoldPosition::BGSProcedureHoldPosition_scalar_deleting_dtor(un
 {
 	this->BGSProcedureHoldPosition::~BGSProcedureHoldPosition();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

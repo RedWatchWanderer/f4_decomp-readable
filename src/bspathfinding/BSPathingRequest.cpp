@@ -269,10 +269,8 @@ BSPathingRequest::~BSPathingRequest()
         void* value7 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value2 = sub->m10;
-            void* value3 = sub->m0;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);
@@ -289,19 +287,19 @@ BSPathingRequest::~BSPathingRequest()
     BSTArrayHeapAllocator_dtor(sub);
     if (this->spDefaultParameters_pPtr != 0)
     {
-        IMovementParameters* value12 = this->spDefaultParameters_pPtr;
+        IMovementParameters* defaultParameters = this->spDefaultParameters_pPtr;
         if (_InterlockedDecrement((long*)&this->spDefaultParameters_pPtr->uiRefCount) == 0)
         {
-            value12->vf0(1);
+            defaultParameters->vf0(1);
         }
     }
     MovementActorAvoidanceParameters_dtor(&this->me0);
     if (this->ActorAttributes_spLockData_pPtr != 0)
     {
-        BSPathingLockData* value15 = this->ActorAttributes_spLockData_pPtr;
+        BSPathingLockData* lockData = this->ActorAttributes_spLockData_pPtr;
         if (_InterlockedDecrement((long*)&this->ActorAttributes_spLockData_pPtr->uiRefCount) == 0)
         {
-            value15->vf0(1);
+            lockData->vf0(1);
         }
     }
     if (this->Restrictions_spAvoidNodeArray_m_pObject != 0)
@@ -1730,12 +1728,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BSPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1743,10 +1735,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_BSPathingRequest_ScalarDeleti
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1755,18 +1744,10 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_BSPathingRequest_ScalarDeleti
 // @f4 0x1424c3670
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 
@@ -1800,13 +1781,6 @@ PathingRequestFactory* PathingRequestFactory::AutoRegisterFactory_scalar_deletin
 
 // @f4 0x1424c36c0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_BSPathingRequest {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1822,9 +1796,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterPathing_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1840,12 +1812,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BSPathingRequest, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1853,20 +1819,13 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_BSPathingRequest_ScalarDeleting
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x1424c3760
 namespace ns_BSPathingRequest_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingRequest_dtor(void*, int);
 
 void* BSPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1874,21 +1833,13 @@ void* BSPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSPathingRequest_scalar_deleting_dtor
 
 // @f4 0x1424c37c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IPathBuilderTracker_dtor(void*, int);
 
 void* IPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1896,21 +1847,13 @@ void* IPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1424c3820
 namespace ns_NullPathBuilderTracker_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NullPathBuilderTracker_dtor(void*, int);
 
 void* NullPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1918,11 +1861,7 @@ void* NullPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     NullPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2105,24 +2044,13 @@ void* CreateByName(const BSFixedString& name)
 // @f4 0x1424c3a80  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Create {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 BSPathingRequest* BSPathingRequest_ctor(void* memory);  // BSPathingRequest's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<BSPathingRequest, BSPathingRequest>'s vtable, shared by the factory classes built on it). Makes a new BSPathingRequest on the
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<BSPathingRequest, BSPathingRequest>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x140, 0, false);
     if (memory) {
         return BSPathingRequest_ctor(memory);
     }

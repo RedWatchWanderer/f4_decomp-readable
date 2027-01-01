@@ -24,18 +24,12 @@ public:
   ~BSPathingLocation() throw();
 };
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 class BSPathingSolution {
 public:
   volatile long refCount;
   ~BSPathingSolution() throw();
   void operator delete(void *apMem) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
   }
   bool FindClosestPointOnVirtualPath(BSPathingLocation &arLocation, BSPathingLocation &arRetClosestPoint,
                                      float &arfRetParameter) throw();

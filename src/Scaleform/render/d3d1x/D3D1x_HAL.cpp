@@ -2494,8 +2494,7 @@ void Scaleform_Render_HAL_dtor(HAL* apArg1)
     Scaleform_Memory_pGlobalHeap->Free(apArg1->m2d8);
     if (apArg1->m2b0 != 0)
     {
-        void* value2 = apArg1->m2b0;
-        Object3* cur = (Object3*)value2;
+        Object3* cur = (Object3*)apArg1->m2b0;
         void* value4;
         do
         {
@@ -12376,9 +12375,9 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
         Scaleform_Render_D3D1x_ShaderManager_Reset(&apArg1->m358);
         Scaleform_Render_D3D1x_MeshCache_Reset(&apArg1->m386a8);
         apArg1->pDeviceContext->Release();
-        ID3D11Device* value21 = apArg1->pDevice;
+        ID3D11Device* oldDevice = apArg1->pDevice;
         apArg1->pDeviceContext = 0;
-        value21->Release();
+        oldDevice->Release();
         apArg1->pDevice = 0;
     }
     return true;
@@ -14002,11 +14001,9 @@ struct PrimitiveBatch
 unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 {
     int value = pmeshBase->m68;
-    Object5* value2 = pmeshBase->m60;
-    ID3D11DeviceContext* value3 = this->pDeviceContext;
     void* pb = pmeshBase->m58->m40;
     unsigned int offset = value;
-    value3->IASetIndexBuffer(value2->m40, 0 + 0x39, 0);
+    this->pDeviceContext->IASetIndexBuffer(pmeshBase->m60->m40, 0 + 0x39, 0);
     this->pDeviceContext->IASetVertexBuffers(0, 0 + 1, &pb, pbatch->pFormat, &offset);
     return pmeshBase->m78 >> 1;
 }

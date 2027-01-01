@@ -130,8 +130,6 @@ extern "C" void AnimationStanceDataUtils_ConvertTransformData_NiPoint3(void* arT
 
 // @f4 0x1416ae350  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 struct AnimationStanceFireLocationData_AnimationBoneTransform {
@@ -162,7 +160,6 @@ struct Functor {
 };
 
 void BSTArray_ConstructItems_AnimationBoneTransform(ArrayOwner* owner, uint32_t index, uint32_t flag, uint32_t id, const AnimationStanceFireLocationData_AnimationBoneTransform& data);
-void MemoryManager_UpdateInitState(void* allocator, void* state);
 
 uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(ArrayOwner* owner, uint32_t aP0, const AnimationStanceFireLocationData_AnimationBoneTransform* aP1)
 {
@@ -195,9 +192,7 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(Arr
     }
 
     void* block = aP1->pFireLocationGridArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
     return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform
@@ -250,11 +245,7 @@ struct StackObj30
 };
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3(void*, int, int, int, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* apArg1, uint32_t aP0, AnimationStanceFireLocationData_NiPoint3* aP1)
 {
@@ -267,34 +258,26 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* 
     if (iindex != -1)
     {
         unsigned char c = aP1->GridExtents_x;
-        float v0 = aP1->FireLocation_x;
-        float v4 = aP1->FireLocation_y;
+        float fireLocationY = aP1->FireLocation_y;
         unsigned char d = aP1->GridExtents_y;
-        (&tmp2.m0)[0] = v0;
-        float v8 = aP1->FireLocation_z;
-        (&tmp2.m4)[0] = v4;
+        (&tmp2.m0)[0] = aP1->FireLocation_x;
+        float fireLocationZ = aP1->FireLocation_z;
+        (&tmp2.m4)[0] = fireLocationY;
         tmp2.mc = c;
         tmp2.md = d;
-        (&tmp2.m8)[0] = v8;
-        float v14 = aP1->GridStart_y;
-        (&tmp2.m14)[0] = v14;
-        float v10 = aP1->GridStart_x;
-        (&tmp2.m10)[0] = v10;
+        (&tmp2.m8)[0] = fireLocationZ;
+        (&tmp2.m14)[0] = aP1->GridStart_y;
+        (&tmp2.m10)[0] = aP1->GridStart_x;
         void* p20 = aP1->pFireLocationGridArray;
         tmp2.m20 = p20;
-        float v18 = aP1->GridSize_x;
         float v1c = aP1->GridSize_y;
         void* arg = &tmp2;
-        (&tmp2.m18)[0] = v18;
+        (&tmp2.m18)[0] = aP1->GridSize_x;
         (&tmp2.m1c)[0] = v1c;
         BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3(apArg1, iindex, 1, aP0, arg);
     }
     void* value = aP1->pFireLocationGridArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+    MemoryManager::Instance().Deallocate(value, false);
     return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationStanceFireLocationData_NiPoint3
@@ -413,24 +396,6 @@ template unsigned int AnimationStanceNodeLocationArray::Add<unsigned int, Animat
 namespace ns_BSTArray_ConstructItems_AnimationStanceFireLocationData_AnimationBoneTransform {
 // src: PC_PDB_2019 0x1416ae830
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* aBuffer, unsigned int* aInitFence);
-public:
-    void Deallocate(void* aMemory, bool aAligned);
-
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
-
 struct AnimationBoneTransform {
     NiQuaternion Rotation;
     NiPoint3 Translation;
@@ -450,7 +415,7 @@ class AnimationStanceFireLocationData {
 public:
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        MemoryManager::GetSingleton().Deallocate(grid, false);
+        MemoryManager::Instance().Deallocate(grid, false);
     }
 
     T FireLocation;
@@ -493,11 +458,6 @@ template void BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<An
 
 // @f4 0x1416aeae0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3 {
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void*, unsigned*);
-extern void MemoryManager_Deallocate(void*, void*, bool);
-
 struct StanceGridPoint {
     float x, y, z;
 };
@@ -517,9 +477,7 @@ struct AnimationStanceFireLocationData_NiPoint3 {
     StanceGridPoint* pFireLocationGridArray;
     ~AnimationStanceFireLocationData_NiPoint3() {
         void* allocation = pFireLocationGridArray;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 };
 
@@ -1385,8 +1343,8 @@ uint64_t AnimationStanceData_NiPoint3_dtor(uint64_t self)
     BSTArray_Clear_AnimationStanceFireLocationData_NiPoint3((self + 0x28), 1);
     BSTArrayBase_dtor(self + 0x38);
     BSTArrayHeapAllocator_dtor(self + 0x28);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value521 != 0) {
+    const uint64_t nodeLocationDataArrayBuffer = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (nodeLocationDataArrayBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x10);
         *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
     }
@@ -1399,11 +1357,6 @@ uint64_t AnimationStanceData_NiPoint3_dtor(uint64_t self)
 
 // @f4 0x1416afe40  bsanimation/AnimationStanceData.cpp:189
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct AnimationStanceFireLocationData_AnimationBoneTransform {
     uint8_t unk00[0x30];
     void* pFireLocationGridArray;
@@ -1412,27 +1365,16 @@ struct AnimationStanceFireLocationData_AnimationBoneTransform {
 extern "C" void AnimationStanceFireLocationData_AnimationBoneTransform_dtor(AnimationStanceFireLocationData_AnimationBoneTransform* self)
 {
     void* p = self->pFireLocationGridArray;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }   // namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_dtor
 
 // @f4 0x1416afe80  bsanimation/AnimationStanceData.cpp:189
 namespace ns_AnimationStanceFireLocationData_NiPoint3_dtor {
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* self, void* other);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
 extern "C" void AnimationStanceFireLocationData_NiPoint3_dtor(void* self)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_dtor
 
@@ -1551,11 +1493,6 @@ void BSTTupleUintAnimationStanceNodeLocationDataAnimationBoneTransformArray::BST
 
 // @f4 0x1416b0000
 namespace ns_BSTTuple_dtor_AnimationStanceFireLocationData {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BSTTuple {
     char unk00[0x38];
     void* Second_pFireLocationGridArray;  // 38
@@ -1565,31 +1502,20 @@ struct BSTTuple {
 void BSTTuple_dtor_AnimationStanceFireLocationData(const BSTTuple* object)
 {
     void* memory = object->Second_pFireLocationGridArray;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 }   // namespace ns_BSTTuple_dtor_AnimationStanceFireLocationData
 
 // @f4 0x1416b0170
 namespace ns_AnimationStanceData_AnimationBoneTransform_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AnimationStanceData_AnimationBoneTransform_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AnimationStanceData_AnimationBoneTransform_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AnimationStanceData_AnimationBoneTransform_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1597,22 +1523,14 @@ void* AnimationStanceData_AnimationBoneTransform_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1416b01d0
 namespace ns_AnimationStanceData_NiPoint3_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AnimationStanceData_NiPoint3_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AnimationStanceData_NiPoint3_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AnimationStanceData_NiPoint3_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1621,13 +1539,6 @@ void* AnimationStanceData_NiPoint3_scalar_deleting_dtor(void* apArg1, int apArg2
 // @f4 0x1416b0230
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationBoneTransform {
 extern const unsigned char IBSTCreator_IAnimationStanceData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* memory, bool aligned);
 
 // AutoRegisterCreator<AnimationStanceData<AnimationBoneTransform>,BSTCreateFactoryManager<BSFixedString,IAnimationStanceData,4> >::`scalar deleting destructor'  // src: PDB 1.10.155
 void* AutoRegisterCreator_scalar_deleting_dtor_AnimationStanceData(void* thisPtr, int flags)
@@ -1635,9 +1546,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_AnimationStanceData(void* thisPtr
     *(void**)thisPtr = (void*)IBSTCreator_IAnimationStanceData_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -1655,12 +1564,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<AnimationStanceData<NiPoint3>, BSTCreateFactoryManager<BSFixedString, IAnimationStanceData, 4>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1668,10 +1571,7 @@ IBSTCreator<IAnimationStanceData>* AutoRegisterCreator_AnimationStanceData_NiPoi
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1679,12 +1579,6 @@ IBSTCreator<IAnimationStanceData>* AutoRegisterCreator_AnimationStanceData_NiPoi
 
 // @f4 0x1416b02d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationBoneTransform {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class IAnimationStanceData;
 
 // src: RTTI (IBSTCreator<IAnimationStanceData>, vtable slot 0 is its scalar deleting destructor)
@@ -1702,9 +1596,7 @@ void* IBSTCreator<IAnimationStanceData>::AutoRegisterFactory_scalar_deleting_dto
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1714,32 +1606,13 @@ void* IBSTCreator<IAnimationStanceData>::AutoRegisterFactory_scalar_deleting_dto
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_NiPoint3 {
 class IAnimationStanceData;
 
-// The engine's heap.  src: modding community (MemoryManager)
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: RTTI
 template <class T>
 struct IBSTCreator
 {
     virtual ~IBSTCreator() {}
 
-    static void operator delete(void* block) { MemoryManager_Deallocate(&MemoryManager::GetSingleton(), block, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void* AutoRegisterFactory_scalar_deleting_dtor_NiPoint3(uint32_t flags);
 };
@@ -1768,12 +1641,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<AnimationStanceData<AnimationBoneTransform>, IAnimationStanceData>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1781,10 +1648,7 @@ IBSTCreator<IAnimationStanceData>* BSTDerivedCreator_AnimationStanceData_Animati
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1802,12 +1666,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceData>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1815,10 +1673,7 @@ IBSTCreator<IAnimationStanceData>* BSTDerivedCreator_AnimationStanceData_NiPoint
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1826,12 +1681,6 @@ IBSTCreator<IAnimationStanceData>* BSTDerivedCreator_AnimationStanceData_NiPoint
 
 // @f4 0x1416b0410
 namespace ns_BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_AnimationBoneTransform {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
-
 struct BSTTuple
 {
     void* unk00;
@@ -1848,17 +1697,11 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_Animatio
 {
     void* secondaryBlock = object->Second_pFireLocationGridArray;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, secondaryBlock, false);
+    MemoryManager::Instance().Deallocate(secondaryBlock, false);
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1867,20 +1710,11 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_Animatio
 
 // @f4 0x1416b04a0
 namespace ns_BSTTuple_scalar_deleting_dtor_AnimationStanceNodeLocationData_AnimationBoneTransform {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTTuple_scalar_deleting_dtor_AnimationStanceNodeLocationData_AnimationBoneTransform(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1896,34 +1730,18 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<IAnimationStanceData> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<IAnimationStanceData>* IBSTCreator_IAnimationStanceData_ScalarDeletingDestructor(IBSTCreator<IAnimationStanceData>* creator, uint32_t flags)
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x1416b0540
 namespace ns_IAnimationStanceData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IAnimationStanceData, vtable slot 0 is its scalar deleting destructor)
 class IAnimationStanceData
 {
@@ -1937,9 +1755,7 @@ void* IAnimationStanceData::IAnimationStanceData_scalar_deleting_dtor(unsigned i
 {
 	this->IAnimationStanceData::~IAnimationStanceData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2153,30 +1969,26 @@ void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int6
 float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 self, uint32_t auiFireLocationIndex, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
-    uint32_t v1003;
-    __int64 v1004;
+    __int64 fireLocationDataArrayBuffer;
     uint32_t v1006;
     __int64 v1007;
     uint32_t v1008;
     __int64 v1009;
     __int64 v1010;
-    uint32_t v1011;
     uint32_t v1012;
     uint32_t v1013;
     __int64 v1014;
     float v1029;
     float v1030;
     float v1031;
-    v1003 = auiFireLocationIndex;
     v1006 = (uint32_t)(*(signed char*)((char*)(arGridLocation)));
-    v1007 = (__int64)v1003 * 6;
-    v1004 = *(__int64*)((char*)(self) + 0x28);
-    v1008 = (uint32_t)(*(signed char*)((char*)(v1004) + (v1007)*8 + 0x15));
-    v1011 = v1008 * v1006;
+    v1007 = (__int64)auiFireLocationIndex * 6;
+    fireLocationDataArrayBuffer = *(__int64*)((char*)(self) + 0x28);
+    v1008 = (uint32_t)(*(signed char*)((char*)(fireLocationDataArrayBuffer) + (v1007)*8 + 0x15));
     v1012 = (uint32_t)(*(signed char*)((char*)(arGridLocation) + 1));
-    v1013 = v1011 + v1012;
+    v1013 = (v1008 * v1006) + v1012;
     v1014 = (__int64)v1013 + ((__int64)v1013 << 1);
-    v1009 = *(__int64*)((char*)(v1004) + (v1007)*8 + 0x28);
+    v1009 = *(__int64*)((char*)(fireLocationDataArrayBuffer) + (v1007)*8 + 0x28);
     v1010 = (__int64)&lframe;
     AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(arFireLocationTransformData, v1010, arGridLocation, (int)(arFireLocationTransformData));
     v1029 = *(float*)((char*)((__int64)&lframe) + 16);
@@ -2198,20 +2010,19 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
     struct { __int64 q[4]; } lframe;
     unsigned int v1004 = (unsigned int)(*(signed char*)((char*)(arGridLocation)));
     unsigned int v1003 = (unsigned int)(*(signed char*)((char*)(self) + 13));
-    unsigned int v1006 = v1003 * v1004;
     unsigned int v1007 = (unsigned int)(*(signed char*)((char*)(arGridLocation) + 1));
-    unsigned int uigridOffset = v1006 + v1007;
+    unsigned int uigridOffset = (v1003 * v1004) + v1007;
     __int64 v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
-    __int64 v1005 = *(__int64*)((char*)(self) + 32);
+    __int64 fireLocationGridArray = *(__int64*)((char*)(self) + 32);
     __int64 v1008 = (__int64)&lframe;
     __int64 v1009 = arFireLocationTransformData;
     AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(v1009, v1008, arFireLocationTransformData, (int)uigridOffset);
     float v1025 = *(float*)((char*)&lframe + 16);
     float v1026 = *(float*)((char*)&lframe + 20);
-    *(float*)((char*)(v1005) + (v1011)*4) = v1025;
+    *(float*)((char*)(fireLocationGridArray) + (v1011)*4) = v1025;
     float v1027 = *(float*)((char*)&lframe + 24);
-    *(float*)((char*)(v1005) + (v1011)*4 + 8) = v1027;
-    *(float*)((char*)(v1005) + (v1011)*4 + 4) = v1026;
+    *(float*)((char*)(fireLocationGridArray) + (v1011)*4 + 8) = v1027;
+    *(float*)((char*)(fireLocationGridArray) + (v1011)*4 + 4) = v1026;
     return v1027;
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_AddFireLocationData
@@ -2350,7 +2161,6 @@ uint32_t BSTTupleUintAnimationStanceNodeLocationDataNiPoint3Array::AddUninitiali
 
 // @f4 0x1416b09f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationStanceFireLocationData_AnimationBoneTransform {
-struct MemoryManager;
 struct BSTTuple {
     uint64_t key;
     uint64_t metadata[6];
@@ -2364,10 +2174,6 @@ struct AllocationArray {
 };
 
 extern "C" {
-    extern MemoryManager MemoryManager_Instance_cbuffer;
-    extern int32_t MemoryManager_Instance_uiinitFence;
-    void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-    void MemoryManager_Deallocate(MemoryManager*, void*, bool);
     void BSTArrayHeapAllocator_Deallocate(AllocationArray*);
 }
 
@@ -2380,9 +2186,7 @@ void BSTArray_Clear_AnimationBoneTransform(AllocationArray* array, bool abFreeMe
             size_t remaining = count;
             do {
                 void* allocation = entry->Second_pFireLocationGridArray;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+                MemoryManager::Instance().Deallocate(allocation, false);
                 ++entry;
             } while (--remaining);
         }
@@ -2431,9 +2235,6 @@ void BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(ChainTarget* apEn
 
 // @f4 0x1416b0bc0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_NiPoint3 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -2474,9 +2275,7 @@ struct BSTDerivedCreator
 template <>
 AnimationStanceData<NiPoint3>* BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceData>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(AnimationStanceData<NiPoint3>), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(AnimationStanceData<NiPoint3>), 0, false);
     if (memory)
     {
         AnimationStanceData<NiPoint3>* data = static_cast<AnimationStanceData<NiPoint3>*>(memory);
@@ -2525,11 +2324,6 @@ template <class T> struct BSTPoint2 {
     T x, y;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
-
 template <class T> class AnimationStanceFireLocationData {
     T FireLocation;
     BSTPoint2<char> GridExtents;
@@ -2539,9 +2333,7 @@ template <class T> class AnimationStanceFireLocationData {
 public:
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, grid, false);
+        MemoryManager::Instance().Deallocate(grid, false);
     }
 };
 
@@ -2573,18 +2365,12 @@ class NiPoint3;
 struct AnimationBoneTransform;
 extern void AnimationStanceDataUtils_TransformData(const AnimationBoneTransform& arInput, const NiAVObject* apSkeleton,
                          const NiPoint3& arOffset, NiPoint3& arOutput);
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 class NiPoint3 {
 public:
     float x, y, z;
     static void* operator new[](size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
 };
 struct AnimationBoneTransform {
@@ -2631,19 +2417,11 @@ void AnimationStanceFireLocationData<AnimationBoneTransform>::GenerateData(
 
 // @f4 0x1416b0e30  bsanimation/AnimationStanceData.cpp:234
 namespace ns_AnimationStanceFireLocationData_NiPoint3_GenerateData {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-
 struct NiPoint3 {
   float x, y, z;
 
   static void *operator new[](size_t bytes) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
   }
   NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
   NiPoint3() {}
@@ -2713,17 +2491,10 @@ void AnimationStanceFireLocationData_NiPoint3_GenerateData(const AnimationStance
 
 // @f4 0x1416b12b0  bsanimation/AnimationStanceData.cpp:408
 namespace ns_AnimationStanceData_AnimationBoneTransform_GenerateFireLocationDataArray {
-void MemoryManager_Deallocate(void*,void*,bool);
-void MemoryManager_UpdateInitState(void*,int*);
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 // Frees a block through the memory manager singleton, initialising it on first use.
 inline void Free(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 // src: PC_PDB_2019 AnimationBoneTransform
@@ -2823,9 +2594,6 @@ void AnimationStanceData<AnimationBoneTransform>::GenerateFireLocationDataArray(
 
 // @f4 0x1416b1410  bsanimation/AnimationStanceData.cpp:408
 namespace ns_AnimationStanceData_NiPoint3_GenerateFireLocationDataArray {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 // AnimationStanceData<NiPoint3>::GenerateFireLocationDataArray  // src: PC_PDB_2019 0x1416b1410
 
 struct NiAVObject;  // src: PDB 1.10.155
@@ -2856,8 +2624,6 @@ struct AnimationStanceData {
                        const NiPoint3& arFireLocationOffset, FireLocationArray* arFireLocationArray);
 };
 
-extern void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned int* fence);
-extern void MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, bool freeAll);
 extern uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(FireLocationArray* array, uint32_t key, AnimationStanceFireLocationData_NiPoint3* item);
 extern void AnimationStanceFireLocationData_NiPoint3_GenerateData(const void* source, const NiAVObject* skeleton, const NiPoint3& offset,
                           AnimationStanceFireLocationData_NiPoint3* dest);
@@ -2878,9 +2644,7 @@ void AnimationStanceData::GenerateFireLocationDataArray(uint32_t auiFireLocation
             do
             {
                 void* ptr = *entry;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, false);
+                MemoryManager::Instance().Deallocate(ptr, false);
                 entry = (void**)((char*)entry + 0x30);
             } while (--remaining != 0);
             skeleton = apSkeleton;
@@ -3048,9 +2812,9 @@ BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnim
 {
     BSFixedStringIBSTCreatorIAnimationStanceDataEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -3106,25 +2870,10 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IAnimationStanceData(void*
 
 // @f4 0x1416b1780  bsanimation/AnimationStanceData.cpp:200
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_Init {
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    static MemoryManager* GetSingleton();
-protected:
-    static void UpdateInitState(char* state, unsigned int* initStatus);
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-inline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 struct AnimationBoneTransform {
     float components[7];
     static void* operator new[](size_t size) {
-        return MemoryManager::GetSingleton()->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 struct AnimationBoneTransformData;
@@ -3219,13 +2968,6 @@ void Triangle::SetPoints(const Source* aTransformDataArray)
 
 // @f4 0x1416b1c20  bsanimation/AnimationStanceData.cpp:437
 namespace ns_AnimationStanceData_AnimationBoneTransform_LoadBinary {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
-
-
-
 template <class T> class AnimationStanceNodeLocationData {
 public:
     AnimationStanceNodeLocationData() {}
@@ -3247,9 +2989,7 @@ public:
     }
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, grid, false);
+        MemoryManager::Instance().Deallocate(grid, false);
     }
     T FireLocation;
     char GridExtents[2];
@@ -3333,13 +3073,6 @@ bool AnimationStanceData<AnimationBoneTransform>::LoadBinary(NiBinaryStream& arS
 
 // @f4 0x1416b1e30  bsanimation/AnimationStanceData.cpp:437
 namespace ns_AnimationStanceData_NiPoint3_LoadBinary {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
-
-
-
 template <class T> class AnimationStanceNodeLocationData {
 public:
     AnimationStanceNodeLocationData() {}
@@ -3361,9 +3094,7 @@ public:
     }
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, grid, false);
+        MemoryManager::Instance().Deallocate(grid, false);
     }
     T FireLocation;
     char GridExtents[2];
@@ -3447,16 +3178,9 @@ bool AnimationStanceData<NiPoint3>::LoadBinary(NiBinaryStream& arStream)
 
 // @f4 0x1416b2040  bsanimation/AnimationStanceData.cpp:252
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_LoadBinary {
-// The MemoryManager singleton state used by array allocations.
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 // BSTPoint2<char, BSTPointDefaultOps<char>>::ZERO // src: PDB 1.10.155
 extern unsigned char BSTPoint2_char_BSTPointDefaultOps_char_ZERO;
 extern unsigned char BSTPoint2_char_BSTPointDefaultOps_char_ZERO_y;
-
-void MemoryManager_UpdateInitState(void* bInitialized, void* uiinitFence);   // MemoryManager::UpdateInitState // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* memoryManager, uint64_t byteCount, unsigned int alignment,
-                    bool zeroFill);                          // MemoryManager::Allocate // src: PDB 1.10.155
 
 struct BSTPointDefaultOps {};   // src: PDB 1.10.155
 
@@ -3467,9 +3191,7 @@ struct AnimationBoneTransform {   // src: PDB 1.10.155 (name and size; fields re
 
     // Array allocations go through the game's memory manager.
     static void* operator new[](size_t byteCount) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, byteCount, 0, false);
+        return MemoryManager::Instance().Allocate(byteCount, 0, false);
     }
 };
 
@@ -3517,16 +3239,9 @@ template class AnimationStanceFireLocationData<AnimationBoneTransform>;
 
 // @f4 0x1416b21f0  bsanimation/AnimationStanceData.cpp:252
 namespace ns_AnimationStanceFireLocationData_NiPoint3_LoadBinary {
-// The MemoryManager singleton state used by array allocations.
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 // BSTPoint2<char, BSTPointDefaultOps<char> >::ZERO // src: PDB 1.10.155
 extern unsigned char BSTPoint2_char_BSTPointDefaultOps_char_ZERO;
 extern unsigned char BSTPoint2_char_BSTPointDefaultOps_char_ZERO_y;
-
-void MemoryManager_UpdateInitState(void* bInitialized, void* uiinitFence);   // MemoryManager::UpdateInitState // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* memoryManager, uint64_t byteCount, unsigned int alignment,
-                    bool zeroFill);                          // MemoryManager::Allocate // src: PDB 1.10.155
 
 struct BSTPointDefaultOps {};   // src: PDB 1.10.155
 
@@ -3538,9 +3253,7 @@ struct NiPoint3 {   // src: PDB 1.10.155
 
     // Array allocations go through the game's memory manager.
     static void* operator new[](size_t byteCount) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, byteCount, 0, false);
+        return MemoryManager::Instance().Allocate(byteCount, 0, false);
     }
 };
 

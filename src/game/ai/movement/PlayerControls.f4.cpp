@@ -32,6 +32,7 @@
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "layout/BSPointerHandle_Actor.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f42a90  game/ai/movement/PlayerControls.cpp:2775
 
@@ -1409,26 +1410,8 @@ struct MemoryAutoTag {
     }
 };
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* instanceBuf, unsigned int* initState);
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 static __forceinline void* MemoryManager_Alloc(size_t size) {
-    return MemoryManager::GetSingleton()->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct PlayerControlsData {

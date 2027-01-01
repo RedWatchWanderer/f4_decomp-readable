@@ -1635,7 +1635,6 @@ void Instance::SetNumBones(unsigned int auiBones)
 	unsigned __int64 u402 = spBoneData;
 	if (u402)
 	{
-	unsigned __int64 v1 = setSize;
 	BSTArray_SetSize_BSSkin(u402 + 0x10, auiBones);
 	}
 }
@@ -2565,23 +2564,23 @@ int BSSkinInstance_lambda_19fcde81_operator_call(TraversalVisitor* visitor, Trav
 int BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSSkinInstance_lambda_19fcde81_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSSkinInstance_lambda_19fcde81_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81
 

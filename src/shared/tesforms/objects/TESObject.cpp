@@ -2166,13 +2166,7 @@ Items::Items()
 
 // @f4 0x1403273a0
 namespace ns_TBO_InstanceData_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TBO_InstanceData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TBO_InstanceData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2181,12 +2175,7 @@ void* TBO_InstanceData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2195,10 +2184,6 @@ void* TBO_InstanceData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
 // @f4 0x1403273f0
 namespace ns_TESBoundAnimObject_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Items
 {
 	char data[0x20];
@@ -2231,9 +2216,7 @@ TESBoundAnimObject* TESBoundAnimObject_scalar_deleting_dtor(TESBoundAnimObject* 
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -2249,11 +2232,6 @@ extern "C" char TESObject_vftable[];   // TESObject vftable
 extern "C" void BGSSoundTagComponent_dtor(void* component);
 extern "C" void BGSMod_Template_Items_dtor(void* component);
 extern "C" void TESForm_dtor(void* object);
-extern "C" void MemoryManager_UpdateInitState(void* registry, void* flag);
-extern "C" void MemoryManager_Deallocate(void* registry, void* object, void* unused);
-
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // TESBoundObject layout used here: the vptr at 0, a component at 0x30 with its
 // own vptr at 0x50, and a further subobject at 0x60 (src: RTTI, vtable slots).
@@ -2276,10 +2254,7 @@ TESBoundObject* TESBoundObject_scalar_deleting_dtor(TESBoundObject* self, int fl
     self->vtable = TESObject_vftable;
     TESForm_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, nullptr);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2287,13 +2262,6 @@ TESBoundObject* TESBoundObject_scalar_deleting_dtor(TESBoundObject* self, int fl
 
 // @f4 0x140327510
 namespace ns_TESObject_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESForm_dtor(void* object);
 
@@ -2310,9 +2278,7 @@ void* TESObject::TESObject_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESObject::~TESObject();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

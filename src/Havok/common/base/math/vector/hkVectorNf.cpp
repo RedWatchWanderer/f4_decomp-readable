@@ -581,13 +581,13 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkVectorNf_alias(uint64_t *self,uint64_t vecs,int size)
 {
-  uint64_t value1;
-  int64_t value2;
+  uint64_t oldElements;
+  int64_t memoryRouter;
 
   if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) != 0) {
-    value1 = *self;
-    value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
+    oldElements = *self;
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), oldElements);
   }
   *self = vecs;
   *(uint32_t *)(self + 1) = size;
@@ -766,7 +766,7 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkVectorNf_setSize(uint64_t *self,int size)
 {
-  int64_t value2;
+  int64_t memoryRouter;
   uint64_t value3;
 
   int value4 = (size + 3) >> 2;
@@ -782,14 +782,14 @@ finish:
   else {
     if (value1 != 0) {
       value3 = *self;
-      value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-      hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value3);
+      memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+      hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), value3);
       *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0;
     }
     if (value4 == 0) goto done;
   }
-  value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value3 = hkMemoryRouter_alignedAlloc(*(uint64_t *)(value2 + 0x58), (uint32_t)(value4 << 4), (uint64_t)(0x10));
+  memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  value3 = hkMemoryRouter_alignedAlloc(*(uint64_t *)(memoryRouter + 0x58), (uint32_t)(value4 << 4), (uint64_t)(0x10));
   *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0x80000000;
   *self = value3;
 done:
@@ -842,8 +842,8 @@ void hkVectorNf_dtor(uint64_t *self)
   if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) == 0) {
     return;
   }
-  uint64_t value1 = *self;
-  int64_t value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
+  uint64_t elements = *self;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), elements);
 }
 }   // namespace ns_hkVectorNf_dtor

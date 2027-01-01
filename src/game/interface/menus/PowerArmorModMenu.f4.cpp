@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/ScrapHeap.h"
 #include "types/WorkbenchMenuBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ba35b0  game/interface/menus/PowerArmorModMenu.cpp:210
 namespace ns_PowerArmorModMenu_HighlightWeaponPart {
@@ -1025,8 +1026,6 @@ struct VatsEffectTarget {
     volatile long uiRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int64_t BSConnectPoint_ChildOrigin_TagS;
 
 void* NiObjectNET_GetExtraData(void*, void*);
@@ -1036,8 +1035,6 @@ VatsEffectTarget* VatsEffectTarget_ctor(VatsEffectTarget*, void*);
 void VatsEffectControl_AddTarget(void*);
 void* VatsEffectControl_Enable(int, int);
 void VatsEffectTarget_dtor(VatsEffectTarget*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 struct SmartPtr {
     VatsEffectTarget* pPtr;
@@ -1051,10 +1048,7 @@ struct SmartPtr {
         VatsEffectTarget* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             VatsEffectTarget_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, 0);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

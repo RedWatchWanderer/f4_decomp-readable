@@ -110,18 +110,6 @@ struct BSAutoWriteLock
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
@@ -148,7 +136,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = GetMemoryManager().Allocate(0x20, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);
@@ -162,17 +150,8 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(co
 // @f4 0x1401cdd00
 namespace ns_NiExtraDataContainer_scalar_deleting_dtor {
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
 class MemoryManagerHelper : public MemoryManager {
 public:
-    static __forceinline MemoryManager* Get() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 };
 
 
@@ -204,7 +183,7 @@ struct NiExtraDataContainer {
 NiExtraDataContainer* NiExtraDataContainer_scalar_deleting_dtor(NiExtraDataContainer* self, uint32_t flags) {
     self->~NiExtraDataContainer();
     if (flags & 1) {
-        MemoryManagerHelper::Get()->Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

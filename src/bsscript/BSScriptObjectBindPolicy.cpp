@@ -7768,10 +7768,8 @@ uint64_t std_find_if_bnet_ElementNode_bnet_KeyIs(uint64_t arg1, uint64_t arg2, u
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
-    localState1.value1 = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
-    localState1.value2 = value3;
+    localState1.value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    localState1.value2 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
     const uint64_t callResult1 = std_Find_if_bnet_ElementNode_bnet_KeyIs(arg1, arg2, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }

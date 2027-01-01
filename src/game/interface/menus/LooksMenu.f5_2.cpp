@@ -137,7 +137,7 @@ struct LooksInputRepeatHandler : public BSInputEventUser
 
 void LooksInputRepeatHandler::HandleEvent(const ButtonEvent* apEvent)
 {
-    float fNow = (float)appTimer_uiLastTime * 0.001f;
+    float fnow = (float)appTimer_uiLastTime * 0.001f;
 
     int iIndex = 0;
     // interned strings: equal entries are the same pointer (the PDB's BSFixedString has no operator==)
@@ -157,13 +157,13 @@ void LooksInputRepeatHandler::HandleEvent(const ButtonEvent* apEvent)
         && pLastEventA[iIndex]->pData != apEvent->strUserEvent.pData)
     {
         pLastEventA[iIndex] = &apEvent->strUserEvent;
-        RepeatTimerA[iIndex] = fNow + fLongRepeatRate;
+        RepeatTimerA[iIndex] = fnow + fLongRepeatRate;
         return;
     }
 
-    if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f && fNow > RepeatTimerA[iIndex])
+    if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f && fnow > RepeatTimerA[iIndex])
     {
-        RepeatTimerA[iIndex] = fNow + fShortRepeatRate;
+        RepeatTimerA[iIndex] = fnow + fShortRepeatRate;
         ProcessInputEventA[iIndex] = true;
         apEvent->SetHandled_Stop();
     }

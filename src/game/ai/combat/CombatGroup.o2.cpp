@@ -30,6 +30,7 @@
 #include "BSTSet.h"
 #include "BSTObjectArena.h"
 #include "shared/BSTTuple3.h"
+#include "MemoryManager.h"
 
 // @f4 0x14103b530  game/ai/combat/CombatBlackboard.h:59
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor(void* object);

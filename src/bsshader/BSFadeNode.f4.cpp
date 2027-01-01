@@ -377,17 +377,6 @@ template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
 {
 };
 
-class MemoryManager
-{
-  public:
-    void *Allocate(size_t, unsigned int, bool);
-
-  protected:
-    friend class NiNode;
-    static void UpdateInitState(char *, unsigned int *);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 // src: PC_PDB_2019 NiNode
 class NiNode : public NiAVObject
 {
@@ -405,9 +394,7 @@ class NiNode : public NiAVObject
     virtual void UpdateUpwardPass(NiUpdateData &);
     static void *operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 16, true);
+        return MemoryManager::Instance().Allocate(size, 16, true);
     }
     static void operator delete(void *);
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
@@ -572,17 +559,6 @@ namespace ns_BSFadeNode_InitSDM {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
 class NiObjectNET : public NiRefObject {
 protected:
     NiObjectNET();
@@ -594,8 +570,8 @@ protected:
 
 class NiAlphaProperty : public NiObjectNET {
 public:
-    static void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { GetMemoryManager().Deallocate(apMem, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     NiAlphaProperty() : m_uFlags(0xEC) {
         m_ucAlphaTestRef = 0;
@@ -614,8 +590,8 @@ public:
 
 class BSFixedString {
 public:
-    static void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { GetMemoryManager().Deallocate(apMem, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     BSFixedString(const char* apString);
     ~BSFixedString();
@@ -625,8 +601,8 @@ public:
 
 class BSFadeNode : public NiRefObject {
 public:
-    static void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0x10, true); }
-    static void operator delete(void* apMem) { GetMemoryManager().Deallocate(apMem, true); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
+    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, true); }
 
     BSFadeNode();
     static void InitSDM();

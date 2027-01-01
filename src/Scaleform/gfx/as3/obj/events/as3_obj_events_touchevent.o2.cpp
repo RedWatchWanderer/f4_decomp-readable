@@ -1658,9 +1658,9 @@ void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent*
             {
                 if ((apArg1->RelatedObj->RefCount & 0x3fffff) != 0)
                 {
-                    void* value3 = apArg1->RelatedObj;
+                    void* oldRelatedObj = apArg1->RelatedObj;
                     --apArg1->RelatedObj->RefCount;
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value3);
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldRelatedObj);
                 }
             }
             apArg1->RelatedObj = 0;
@@ -1679,8 +1679,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent*
     }
     if (apArg2 >= 5)
     {
-        unsigned char result5 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m80);
-        apArg1->ShiftKey = result5;
+        apArg1->ShiftKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m80);
     }
     if (apArg2 >= 6)
     {
@@ -2345,8 +2344,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent*
     }
     if (apArg2 >= 5)
     {
-        unsigned char result3 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m80);
-        apArg1->PrimaryPoint = result3;
+        apArg1->PrimaryPoint = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m80);
     }
     if (apArg2 >= 6)
     {
@@ -2388,9 +2386,9 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent*
             {
                 if ((apArg1->RelatedObj->RefCount & 0x3fffff) != 0)
                 {
-                    void* value10 = apArg1->RelatedObj;
+                    void* oldRelatedObj = apArg1->RelatedObj;
                     --apArg1->RelatedObj->RefCount;
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value10);
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldRelatedObj);
                 }
             }
             apArg1->RelatedObj = 0;
@@ -2409,28 +2407,23 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent*
     }
     if (apArg2 >= 0xc)
     {
-        unsigned char result12 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m160);
-        apArg1->CtrlKey = result12;
+        apArg1->CtrlKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m160);
     }
     if (apArg2 >= 0xd)
     {
-        unsigned char result13 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m180);
-        apArg1->AltKey = result13;
+        apArg1->AltKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m180);
     }
     if (apArg2 >= 0xe)
     {
-        unsigned char result14 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1a0);
-        apArg1->ShiftKey = result14;
+        apArg1->ShiftKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1a0);
     }
     if (apArg2 >= 0xf)
     {
-        unsigned char result15 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1c0);
-        apArg1->CommandKey = result15;
+        apArg1->CommandKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1c0);
     }
     if (apArg2 >= 0x10)
     {
-        unsigned char result16 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1e0);
-        apArg1->ControlKey = result16;
+        apArg1->ControlKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1e0);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor
@@ -4146,7 +4139,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateKeyboardEventObj
     {
         value2 = (Object5*)&apArg1->pTraits->pVM->m320;
     }
-    Object4* value3 = apArg1->pTraits->pVM;
+    Object4* vm = apArg1->pTraits->pVM;
     Scaleform_GFx_AS3_ASVM_constructInstance(apArg1->pTraits->pVM, apArg2, value2->m0, 1, &tmp);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(&apArg2->pObject->m50, target);
     Object8* sub = (Object8*)&apArg2->pObject->m60;
@@ -4161,12 +4154,11 @@ void* Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateKeyboardEventObj
     sub->MouseWheelDelta = evtId->MouseWheelDelta;
     if (value7->m6c == 0)
     {
-        unsigned char result4 = Scaleform_GFx_EventId_ConvertKeyCodeToAscii(sub);
-        value7->m6c = result4;
+        value7->m6c = Scaleform_GFx_EventId_ConvertKeyCodeToAscii(sub);
     }
     apArg2->pObject->m5c |= 1;
     apArg2->pObject->m5c &= -3;
-    if (value3->m3c0 != 0)
+    if (vm->m3c0 != 0)
     {
         apArg2->pObject->m78 = evtId->m11;
     }
@@ -12717,9 +12709,8 @@ void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr(__int64 o
 {
     __int64 ptr;
     Scaleform_GFx_AS3_Instances_fl_events_Event_Clone(obj, (__int64)&ptr);
-    __int64 value2 = *(__int64*)(obj + 0x60);
     __int64 ptr2 = ptr;
-    *(__int64*)(ptr2 + 0x60) = value2;
+    *(__int64*)(ptr2 + 0x60) = *(__int64*)(obj + 0x60);
     *(__int64*)(ptr2 + 0x68) = *(__int64*)(obj + 0x68);
     *(__int64*)(ptr2 + 0x70) = *(__int64*)(obj + 0x70);
     *(__int64*)(ptr2 + 0x78) = *(__int64*)(obj + 0x78);

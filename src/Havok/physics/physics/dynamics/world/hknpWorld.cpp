@@ -3051,16 +3051,15 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
     hknpThreadSafetyCheck_acquireReadAccess((reinterpret_cast<uint64_t>(&self->m_threadSafetyCheck)));
     hknpThreadSafetyCheck_releaseReadAccess(reinterpret_cast<uint64_t>(&self->m_threadSafetyCheck));
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(body) + 0x40);
-    const int32_t value4 = body->m_id.m_value;
+    const int32_t id = body->m_id.m_value;
     if ((value3 & 8) != 0) {
-        const uint32_t value5 = body->m_nextAttachedBodyId.m_value;
-        if (value5 == static_cast<uint32_t>(static_cast<int64_t>(value4))) {
-            hknpBodyManager_removeActiveBodyGroup(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(value4)));
+        if (body->m_nextAttachedBodyId.m_value == static_cast<uint32_t>(static_cast<int64_t>(id))) {
+            hknpBodyManager_removeActiveBodyGroup(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(id)));
             return;
         }
-        hknpBodyManager_removeSingleBodyFromActiveList(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(value4)));
+        hknpBodyManager_removeSingleBodyFromActiveList(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(id)));
         layout::hknpBody* value7 = reinterpret_cast<layout::hknpBody*>(self->m_bodyManager.m_bodies.m_data);
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + ((static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8)) * 8) + 0x78) = 0x7fffffff;
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + ((static_cast<uint64_t>(static_cast<int64_t>(id)) + (static_cast<uint64_t>(static_cast<int64_t>(id)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(id)) + (static_cast<uint64_t>(static_cast<int64_t>(id)) * 8)) * 8) + 0x78) = 0x7fffffff;
         return;
     }
 }
@@ -6082,8 +6081,8 @@ public:
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_hknpWorld(hknpClosestPointsQuery* query, hknpShapeQueryInfo* queryShapeInfo, unsigned __int64 targetShape, hknpQueryFilterData* targetShapeFilterData, Arg4* targetShapeInfo, unsigned char queryAndTargetSwapped)
 {
 	Localm78 shapeFilterInputB;
-	hknpCollisionFilter* v0 = query->m_filter;
-	if (v0)
+	hknpCollisionFilter* filter = query->m_filter;
+	if (filter)
 	{
 	shapeFilterInputB.u38 = (unsigned short)query->m_filterData_m_materialId;
 	shapeFilterInputB.u3c = query->m_filterData_m_collisionFilterInfo;
@@ -6101,7 +6100,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_hknpWorld(hknpClosestP
 	shapeFilterInputB.u20 = targetShapeInfo->m_parentShape;
 	shapeFilterInputB.u28 = targetShapeInfo->m_shapeKeyPath_m_key;
 	shapeFilterInputB.u30 = targetShape;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
+	unsigned char r0 = filter->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
 	if (!(unsigned char)r0)
 	{
 	return (unsigned char)r0;
@@ -16286,12 +16285,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpCompositeCompositeCollisionDetector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCollisionDetector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -16350,8 +16349,8 @@ hknpConstraint* hknpConstraint_ScalarDeletingDestructor(hknpConstraint* self, in
     if ((unsigned __int64)((unsigned __int64)self->m_runtime) > 1)
     {
         void* value = self->m_runtime;
-        int value2 = self->m_runtimeSize;
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(value, value2);
+        int runtimeSize = self->m_runtimeSize;
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(value, runtimeSize);
         value3 = value;
     }
     if (self->m_data_m_pntr != 0)
@@ -16638,12 +16637,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpConvexConvexCollisionDetector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCollisionDetector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -16930,12 +16929,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpMotionWeldingModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpWeldingModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -16978,12 +16977,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpNeighborWeldingModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpWeldingModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -17136,12 +17135,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpSignedDistanceFieldCollisionDetector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCollisionDetector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -17155,12 +17154,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpSimulation_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpSimulation_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -17215,12 +17214,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpSingleThreadedSimulation_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpSimulation_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -17327,12 +17326,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpTriangleWeldingModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpWeldingModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -17346,12 +17345,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpTriggerCollisionDetector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCollisionDetector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -17400,12 +17399,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpWeldingModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpWeldingModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -18138,8 +18137,8 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
     struct { uint16_t f0 [2]; uint32_t f1; uint64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t *f7; } m_s98;
     struct { uint16_t f0 [2]; uint32_t f1; int64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t f7; } m_s60;
 
-    int64_t *v2 = (int64_t *)*a3;
-    if (v2 != nullptr) {
+    int64_t *filter = (int64_t *)*a3;
+    if (filter != nullptr) {
         m_s60.f0[0] = (uint16_t)a3[1];
         m_s60.f1 = *(uint32_t *)((int64_t)a3 + 0xc);
         m_s60.f2 = a3[2];
@@ -18156,15 +18155,15 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
         m_s98.f5 = a7[2];
         m_s98.f6 = *(uint32_t *)(a7 + 3);
         m_s98.f7 = a5;
-        v3 = ((hknpCollisionFilter *)v2)->isCollisionEnabled(2, a9 == '\0', (void *)m_s60.f0, (void *)m_s98.f0);
+        v3 = ((hknpCollisionFilter *)filter)->isCollisionEnabled(2, a9 == '\0', (void *)m_s60.f0, (void *)m_s98.f0);
         if (v3 == '\0') {
             return;
         }
     }
     uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
     int v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
-    int v4 = ((hknpShape *)a5)->getType();
-    (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
+    int type = ((hknpShape *)a5)->getType();
+    (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)type * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
 }
 
 // @f4 0x1414d0ad0  Havok/common/base/container/array/hkarray.inl:351

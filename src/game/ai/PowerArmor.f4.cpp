@@ -2766,27 +2766,11 @@ class TBO_InstanceData;
 class ActorValueInfo;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 class BipedAnim {
 public:
     ~BipedAnim();
     void BipedAnim_RemovePart_BIPED_OBJECT(int aiIndex, bool abQueue);
-    __forceinline void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    __forceinline void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     long uiRefCount;
 };
 

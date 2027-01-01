@@ -35,11 +35,11 @@ extern LoadFunction NiBoundingVolume_ms_apfnLoaders[6]; // one loader per stored
 NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 {
     NiBinaryStream* in = m_pkIstr;
-    int32_t kind;
-    in->Read(&kind, 4);
-    if (static_cast<uint32_t>(kind) <= 5)
+    int32_t iType;
+    in->Read(&iType, 4);
+    if (static_cast<uint32_t>(iType) <= 5)
     {
-        LoadFunction fnCF = NiBoundingVolume_ms_apfnLoaders[kind];
+        LoadFunction fnCF = NiBoundingVolume_ms_apfnLoaders[iType];
         return fnCF(this);
     }
     return NULL;

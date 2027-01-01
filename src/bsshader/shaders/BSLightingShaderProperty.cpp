@@ -45,6 +45,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSShaderAccumulator.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x1427cc240  bsshader/shaders/BSLightingShaderProperty.cpp:708
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -759,14 +760,14 @@ void* BSLightingShaderProperty_ctor(BSLightingShaderProperty* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0xc, 0, 0);
+    Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0xc, 0, 0);
     Object2* value6;
-    if (result5 != 0)
+    if (memory != 0)
     {
-        result5->m0 = NiColor_BLACK;
-        result5->m4 = NiColor_BLACK_g;
-        result5->m8 = NiColor_BLACK_b;
-        value6 = result5;
+        memory->m0 = NiColor_BLACK;
+        memory->m4 = NiColor_BLACK_g;
+        memory->m8 = NiColor_BLACK_b;
+        value6 = memory;
     }
     else
     {
@@ -858,10 +859,8 @@ void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     if (!((value211 & 1) > 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(plightMat + 0x60);
         *reinterpret_cast<uint32_t*>(plightMat + 0x8c) = 0;
-        const uint32_t value401 = NiColor_WHITE;
-        *reinterpret_cast<uint32_t*>(plightMat + 0x38) = value401;
-        const uint32_t value491 = NiColor_WHITE_g;
-        *reinterpret_cast<uint32_t*>(plightMat + 0x3c) = value491;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x38) = NiColor_WHITE;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x3c) = NiColor_WHITE_g;
         const uint32_t value581 = NiColor_WHITE_b;
         *reinterpret_cast<uint32_t*>(plightMat + 0x88) = 0;
         *reinterpret_cast<uint32_t*>(plightMat + 0x40) = value581;
@@ -869,14 +868,13 @@ void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             *reinterpret_cast<uint64_t*>(plightMat + 0x60) = static_cast<uint64_t>(0);
             const uint32_t atomicValue821 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value));
             if (atomicValue821 == 0) {
-                const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value301);
                 reinterpret_cast<DispatchInterface_5b*>(value301)->Invoke();
             }
         }
     }
-    const uint64_t value941 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!((value941 & 0x8000) > 0)) {
-        if (!((static_cast<uint8_t>(value941) & 4) > 0)) {
+    const uint64_t flags = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (!((flags & 0x8000) > 0)) {
+        if (!((static_cast<uint8_t>(flags) & 4) > 0)) {
             *reinterpret_cast<uint32_t*>(plightMat + 0x84) = 0;
         }
     }
@@ -1009,11 +1007,11 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 	unsigned int n = childCount - 1;
 	for (;;)
 	{
-		NiAVObject* child = apNode->m_kChildren.m_pBase[n];
-		if (child != 0)
+		NiAVObject* pobj = apNode->m_kChildren.m_pBase[n];
+		if (pobj != 0)
 		{
-			NiNode* pnode = child->IsNode_2();
-			BSGeometry* pgeom = child->IsGeometry();
+			NiNode* pnode = pobj->IsNode_2();
+			BSGeometry* pgeom = pobj->IsGeometry();
 			if (pnode != 0 && pgeom == 0)
 			{
 				if (pnode->m_kChildren.m_usSize > 0)
@@ -1100,7 +1098,7 @@ public:
 // src: PC_PDB_2019 0x1427cd300
 BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse(NiNode* apNode)
 {
-    BSLightingShaderProperty* pResult = 0;
+    BSLightingShaderProperty* pretprop = 0;
     if (apNode->GetChildCount() == 0)
     {
         return 0;
@@ -1109,9 +1107,9 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
     unsigned int icount = apNode->GetChildCount();
     for (unsigned int iindex = 0; iindex < icount; ++iindex)
     {
-        if (pResult)
+        if (pretprop)
         {
-            return pResult;
+            return pretprop;
         }
 
         NiAVObject* pobj = apNode->GetAt(iindex);
@@ -1119,20 +1117,20 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
         {
             if (pobj->IsNode())
             {
-                pResult = FindPerPixelLighting_Recurse(static_cast<NiNode*>(pobj));
+                pretprop = FindPerPixelLighting_Recurse(static_cast<NiNode*>(pobj));
             }
             else if (pobj->IsGeometry())
             {
-                BSShaderProperty* pProperty = static_cast<BSGeometry*>(pobj)->QShaderProperty();
-                if (pProperty && pProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+                BSShaderProperty* pproperty = static_cast<BSGeometry*>(pobj)->QShaderProperty();
+                if (pproperty && pproperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
                 {
-                    return static_cast<BSLightingShaderProperty*>(pProperty);
+                    return static_cast<BSLightingShaderProperty*>(pproperty);
                 }
             }
         }
     }
 
-    return pResult;
+    return pretprop;
 }
 }   // namespace ns_BSLightingShaderProperty_FindPerPixelLighting_Recurse
 
@@ -1618,8 +1616,7 @@ void BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* self
         if (loopValue2 != 0) {
             continue;
         } else {
-            BSRenderPass* value491 = self->pDepthRenderPass;
-            loopValue1 = reinterpret_cast<uint64_t>(value491);
+            loopValue1 = reinterpret_cast<uint64_t>(self->pDepthRenderPass);
             if (loopValue1 == 0) {
                 return;
             } else {
@@ -1694,9 +1691,9 @@ void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint
 // Returns the checksum of the 0x50-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* aData, uint32_t aInitialValue, void* unused)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aData, 0x50, aInitialValue);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(&uiCRC, aData, 0x50, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1427cfed0  bscore/BSTArray.inl:43
@@ -1717,11 +1714,7 @@ void* BSLightingShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

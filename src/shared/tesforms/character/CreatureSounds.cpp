@@ -86,7 +86,7 @@ public:
 bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdvance)
 {
     bool bResult = true;
-    bool bUnknownChunk = false;
+    bool bchunkError = false;
     int chunk = arFile.GetTESChunk();
     ConsciousLoopsA.Clear();
     unsigned uiarraySize = 0;
@@ -114,7 +114,7 @@ bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdva
             localCreatureSound.pFilterKeyword = reinterpret_cast<BGSKeyword*>(static_cast<size_t>(uikeywordID));
             break;
         default:
-            bUnknownChunk = true;
+            bchunkError = true;
             bResult = false;
             bDone = true;
             break;
@@ -127,7 +127,7 @@ bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdva
         StopLoopWhenUnconscious = temp != 0;
         bFound = true;
     }
-    arbSkipChunkAdvance = !bFound || bUnknownChunk;
+    arbSkipChunkAdvance = !bFound || bchunkError;
     return bResult;
 }
 }   // namespace ns_CreatureSounds_LoadCreatureSoundV2

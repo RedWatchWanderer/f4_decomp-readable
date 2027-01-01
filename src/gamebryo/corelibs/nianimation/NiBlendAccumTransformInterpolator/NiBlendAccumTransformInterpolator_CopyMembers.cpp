@@ -2,23 +2,17 @@
 #include "NiPoint3.h"
 #include "shared/NiQuaternion.h"
 #include "types/NiQuatTransform.h"
+#include "MemoryManager.h"
 
 // CopyMembers: NiBlendAccumTransformInterpolator::CopyMembers  // src: PDB 1.10.155
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 void NiBlendInterpolator_CopyMembers(void* thisObj, void* destObj, void* cloning);
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initState);
-void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int alignment, bool clear);
 void NiBlendAccumTransformInterpolator_AccumArrayItem_ctor(void* item);
 void NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(void* destItem, const void* srcItem);
 
 inline void* operator new[](size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2u)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0u, false);
+    return MemoryManager::Instance().Allocate(size, 0u, false);
 }
 
 

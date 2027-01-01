@@ -245,14 +245,9 @@ namespace ns_NiCollisionTraversals_CreateWorldVertices {
 struct Node;
 
 extern "C" {
-    void   MemoryManager_UpdateInitState(void* a, void* b);
-    void*  MemoryManager_Allocate(void* a, unsigned int b, unsigned int c, unsigned int d);
     void*  NiCollisionData_ctor_NiAVObject(void* a, void* b);
     void   NiCollisionData_CreateWorldVertices(void* a);
 }
-
-extern int           MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 
 struct Node {
     virtual void vf0() = 0;
@@ -287,9 +282,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
     } else {
         void* v = p->IsGeometry();
         if (v) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* p2 = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);
+            void* p2 = MemoryManager::Instance().Allocate(0x78, 0, false);
             NiCollisionData_CreateWorldVertices(p2 ? NiCollisionData_ctor_NiAVObject(p2, p) : nullptr);
         }
     }
@@ -358,7 +351,7 @@ void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;i
 
 // @f4 0x141bdc760  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:337
 namespace ns_NiCollisionTraversals_UpdateWorldNormals {
-struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* IsNode();void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->m_spCollisionObject)pkObj->m_spCollisionObject->NiCollisionData_UpdateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
+struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* IsNode();void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->m_spCollisionObject)pkObj->m_spCollisionObject->NiCollisionData_UpdateWorldNormals();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI){Object* child=pkObj->children[uiI];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
 }   // namespace ns_NiCollisionTraversals_UpdateWorldNormals
 
 // @f4 0x141bdc7e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:362
@@ -1769,20 +1762,20 @@ namespace NiCollisionTraversals
             return 0;
         }
 
-        NiAVObject* secondObject = kRecord1.GetAVObject();
+        NiAVObject* pkObj2 = kRecord1.GetAVObject();
 
-        if (secondObject->GetCollisionObject() == 0 && secondObject->IsNode())
+        if (pkObj2->GetCollisionObject() == 0 && pkObj2->IsNode())
         {
-            NiNode* node = static_cast<NiNode*>(secondObject);
+            NiNode* node = static_cast<NiNode*>(pkObj2);
 
             unsigned int start = 0;
             unsigned int end = node->GetArrayCount();
 
-            for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
+            for (const NiRTTI* rtti = pkObj2->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
             {
                 if (rtti == &NiSwitchNode_ms_RTTI)
                 {
-                    start = static_cast<NiSwitchNode*>(secondObject)->GetIndex();
+                    start = static_cast<NiSwitchNode*>(pkObj2)->GetIndex();
                     end = start + 1;
                     break;
                 }
@@ -1983,20 +1976,20 @@ namespace NiCollisionTraversals
             return 0;
         }
 
-        NiAVObject* secondObject = kRecord1.GetAVObject();
+        NiAVObject* pkObj2 = kRecord1.GetAVObject();
 
-        if (secondObject->GetCollisionObject() == 0 && secondObject->IsNode())
+        if (pkObj2->GetCollisionObject() == 0 && pkObj2->IsNode())
         {
-            NiNode* node = static_cast<NiNode*>(secondObject);
+            NiNode* node = static_cast<NiNode*>(pkObj2);
 
             unsigned int end = node->GetArrayCount();
 
             // a switch node: the children up to its active one
-            for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
+            for (const NiRTTI* rtti = pkObj2->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
             {
                 if (rtti == &NiSwitchNode_ms_RTTI)
                 {
-                    end = static_cast<NiSwitchNode*>(secondObject)->GetIndex() + 1;
+                    end = static_cast<NiSwitchNode*>(pkObj2)->GetIndex() + 1;
                     break;
                 }
             }
@@ -2097,13 +2090,13 @@ unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, NiCollisionGrou
 
 unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, NiAVObject* pkObj1, Arg2* pkObj2, bool bCalcNormals, NiCollisionGroup_Intersect* kIntr, Arg5* bCollision)
 {
-	Type5_100* p1002 = pkObj1->m_spCollisionObject;
-	Type4_100* p1003 = pkObj2->m_spCollisionObject;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)bCalcNormals, &kIntr->kNormal0, &kIntr->k3c);
-	if (k3c2)
+	Type5_100* pkCD1 = pkObj1->m_spCollisionObject;
+	Type4_100* pkCD2 = pkObj2->m_spCollisionObject;
+	unsigned char bResult = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)bCalcNormals, &kIntr->kNormal0, &kIntr->k3c);
+	if (bResult)
 	{
 	bCollision->u0 = 1;
-	return NiCollisionData_FindCollisionProcessing(p1002, kIntr, p1002->u30, p1003->u30);
+	return NiCollisionData_FindCollisionProcessing(pkCD1, kIntr, pkCD1->u30, pkCD2->u30);
 	}
 	return 0;
 }
@@ -2520,13 +2513,13 @@ unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, NiCollisionGrou
 
 unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, NiAVObject* pkObj1, Arg2* pkObj2, bool bCalcNormals, NiCollisionGroup_Intersect* kIntr, Arg5* bCollision)
 {
-	Type5_100* p1002 = pkObj1->m_spCollisionObject;
-	Type4_100* p1003 = pkObj2->m_spCollisionObject;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)bCalcNormals, &kIntr->kNormal0, &kIntr->k3c);
-	if (k3c2)
+	Type5_100* pkCD1 = pkObj1->m_spCollisionObject;
+	Type4_100* pkCD2 = pkObj2->m_spCollisionObject;
+	unsigned char bResult = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)bCalcNormals, &kIntr->kNormal0, &kIntr->k3c);
+	if (bResult)
 	{
 	bCollision->u0 = 1;
-	return NiCollisionData_FindCollisionProcessing(p1002, kIntr, p1002->u30, p1003->u30);
+	return NiCollisionData_FindCollisionProcessing(pkCD1, kIntr, pkCD1->u30, pkCD2->u30);
 	}
 	return 0;
 }
@@ -3461,18 +3454,9 @@ uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindA
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call
 
 // @f4 0x141bdf140
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, uint32_t flags) {
@@ -3488,12 +3472,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, ui
 
 // @f4 0x141bdf1b0
 namespace ns_NiCollisionTraversals_IFindIntersections_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIFindIntersections@NiCollisionTraversals@@)
 namespace NiCollisionTraversals {
     class IFindIntersections : public BSIntrusiveRefCounted {
@@ -3508,10 +3486,7 @@ void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object
 {
     object->NiCollisionTraversals::IFindIntersections::~IFindIntersections();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

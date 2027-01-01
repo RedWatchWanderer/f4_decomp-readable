@@ -92,23 +92,22 @@ void NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 4);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
-    NiFloatData* value641 = self->m_spFloatData.m_pObject;
-    if (reinterpret_cast<uint64_t>(value641) == callResult591) {
+    NiFloatData* oldFloatData = self->m_spFloatData.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldFloatData) == callResult591) {
         return;
     } else {
         if (callResult591 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
         self->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult591);
-        if (value641 == 0) {
+        if (oldFloatData == 0) {
             return;
         } else {
-            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
+            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFloatData)->value));
             if (atomicValue911 != 0) {
                 return;
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                reinterpret_cast<DispatchInterface141c1dc50_64*>(value641)->DeleteThis();
+                reinterpret_cast<DispatchInterface141c1dc50_64*>(oldFloatData)->DeleteThis();
                 return;
             }
         }
@@ -209,14 +208,8 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 
 // @f4 0x141c1de10  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
 namespace ns_NiFloatInterpolator_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -708,11 +701,6 @@ RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a
 
 // @f4 0x141c1e3b0
 namespace ns_NiFloatInterpolator_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiKeyBasedInterpolator;
 
 void NiKeyBasedInterpolator_dtor(NiKeyBasedInterpolator* object);  // NiKeyBasedInterpolator's destructor
@@ -745,10 +733,7 @@ void* ScalarDeletingDestructor(NiFloatInterpolator* object, unsigned int flags)
     }
     NiKeyBasedInterpolator_dtor(reinterpret_cast<NiKeyBasedInterpolator*>(object));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

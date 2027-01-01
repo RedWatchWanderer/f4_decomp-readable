@@ -328,18 +328,11 @@ inline NiRefObject::~NiRefObject() {
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 NiRefObject* BSMultiBoundShape_scalar_deleting_dtor(NiRefObject* object,
                                            uint32_t deletionFlags) {
     object->NiRefObject::~NiRefObject();
     if (deletionFlags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

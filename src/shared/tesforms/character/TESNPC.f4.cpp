@@ -1312,16 +1312,6 @@ bool TESNPC::GetRootBehaviorGraphName(const TESRace &arRace, SEX aeSex,
 // @f4 0x1405b3990  shared/tesforms/character/TESNPC.cpp:5536
 namespace ns_TESNPC_AddRelationship {
 class BGSRelationship;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 struct PendingList;
 void BSTArrayHeapAllocator_ctor(PendingList* list);
@@ -1353,7 +1343,7 @@ struct TESNPC {
 // Queues item, creating the pending list on first use.
 void TESNPC::TESNPC_AddRelationship(void* apRel) {
     if (!pRelationshipA) {
-        void* memory = GetMemoryManager().Allocate(sizeof(PendingList), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(PendingList), 0, false);
         pRelationshipA = memory ? new (memory) PendingList() : 0;
     }
     AddUnique_BGSRelationship_BSTArrayHeapAllocator(pRelationshipA, &apRel);
@@ -2517,26 +2507,6 @@ void TESNPC::RemoveHeadType(BGSHeadPart::HeadPartType aeType)
 namespace ns_TESNPC_ReplaceInvalidFacePresets {
 class TESNPC;
 class TESRace;
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void*, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned* initializationState);
-};
-
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy;
@@ -2633,7 +2603,7 @@ struct FacePresetData {
     unsigned char unmodeledMorphData[8];
     Table presets;
 
-    static void operator delete(void* data) { MemoryManager::GetSingleton().Deallocate(data, false); }
+    static void operator delete(void* data) { MemoryManager::Instance().Deallocate(data, false); }
 };
 
 inline void Table::ForEachRemovable(TESNPC* actor, TESRace*& race, SEX& sex, bool& useDefaultPresets,

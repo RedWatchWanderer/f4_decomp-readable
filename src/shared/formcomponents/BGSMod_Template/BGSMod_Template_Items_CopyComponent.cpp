@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x140051140
 // Shared/FormComponents/BGSMod_Template.cpp
@@ -98,17 +99,11 @@ extern "C"
     void BGSMod_Container_GetData(void* container, void* data);
     void* BGSMod_Template_Items_Add(BGSMod::Template::Items* items, BGSMod::Template::Item::Data* data);
     void TESFullName_CopyComponent(void* self, void* copyFC);
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    void* MemoryManager_Allocate(char* cbuffer, unsigned long long size, unsigned int align, bool unk);
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
 }
 
 inline void* operator new[](size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void BGSMod::Template::Items::CopyComponent(BaseFormComponent* apCopyFC, TESForm* apOwner)

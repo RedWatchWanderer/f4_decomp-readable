@@ -248,10 +248,8 @@ uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(rhs + 0x60);
     *reinterpret_cast<uint64_t*>(rhs + 0x60) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x60) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(rhs + 0x68);
-    *reinterpret_cast<uint64_t*>(self + 0x68) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(rhs + 0x70);
-    *reinterpret_cast<uint64_t*>(self + 0x70) = value8;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = *reinterpret_cast<const uint64_t*>(rhs + 0x68);
+    *reinterpret_cast<uint64_t*>(self + 0x70) = *reinterpret_cast<const uint64_t*>(rhs + 0x70);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(rhs + 0x78);
     *reinterpret_cast<uint64_t*>(rhs + 0x78) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x78) = value10;
@@ -477,19 +475,12 @@ public:
 	virtual ~BSStorage();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_BSModsManager(BSUploadRequest*);
 
 void BSPlatform_BSUploadRequest_dtor(BSUploadRequest* apThis)
 {
 	unsigned __int64 u702 = apThis->upChunkBuffer;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u702, false);
+	MemoryManager::Instance().Deallocate((void*)u702, false);
 	BSStorage* p602 = apThis->upSource;
 	if (p602)
 	{
@@ -703,10 +694,6 @@ extern "C" BSPlatform_BSAsyncRequestBase* BSPlatform_BSAsyncRequestBase_operator
 }   // namespace ns_BSPlatform_BSAsyncRequestBase_operator_assign
 
 // @f4 0x1425e6970
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSDownloadRequest_dtor(void*, int);
 
 void* BSPlatform_BSDownloadRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -714,11 +701,7 @@ void* BSPlatform_BSDownloadRequest_scalar_deleting_dtor(void* apArg1, int apArg2
     BSPlatform_BSDownloadRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

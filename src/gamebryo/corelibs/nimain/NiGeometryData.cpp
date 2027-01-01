@@ -198,23 +198,22 @@ void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (value291 == callResult241) {
+    const uint64_t oldAdditionalGeomData = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (oldAdditionalGeomData == callResult241) {
         return;
     } else {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x60) = callResult241;
-        if (value291 == 0) {
+        if (oldAdditionalGeomData == 0) {
             return;
         } else {
-            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAdditionalGeomData)->value));
             if (atomicValue561 != 0) {
                 return;
             } else {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
+                reinterpret_cast<DispatchInterface_41*>(oldAdditionalGeomData)->DeleteThis();
                 return;
             }
         }
@@ -417,9 +416,9 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     void* value5 = apArg1->VertexA;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value3 = apArg1->VertexA;
+        void* vertex = apArg1->VertexA;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value5 = value3;
+        value5 = vertex;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 1);
     apArg1->VertexA = 0;
@@ -435,9 +434,9 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     void* value13 = apArg1->ColorA;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value11 = apArg1->ColorA;
+        void* color = apArg1->ColorA;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value13 = value11;
+        value13 = color;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value13, 1);
     apArg1->ColorA = 0;
@@ -452,10 +451,10 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     (&apArg1->TextureA)[0] = 0;
     if (apArg1->m_spAdditionalGeomData != 0)
     {
-        NiAdditionalGeometryData* value19 = apArg1->m_spAdditionalGeomData;
+        NiAdditionalGeometryData* oldAdditionalGeomData = apArg1->m_spAdditionalGeomData;
         if (_InterlockedDecrement((long*)&apArg1->m_spAdditionalGeomData->m_uiRefCount) == 0)
         {
-            value19->DeleteThis();
+            oldAdditionalGeomData->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -466,11 +465,7 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
 
 // @f4 0x141baedc0  gamebryo/corelibs/nimain/NiGeometryData.cpp:144
 namespace ns_NiGeometryData_CreateVertices {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" void* memset_2(void* dst, int val, uint64_t size);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class NiPoint3;
 struct NiGeometryData {
@@ -484,10 +479,7 @@ extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool bInitia
 {
     if (self->VertexA == nullptr) {
         uint32_t size = static_cast<uint32_t>(self->m_usVertices) * 12;
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        self->VertexA = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
+        self->VertexA = MemoryManager::Instance().Allocate(size, 0x10, true);
     }
     if (bInitialize != 0) {
         uint64_t size = static_cast<uint64_t>(self->m_usVertices) * 12;
@@ -498,11 +490,7 @@ extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool bInitia
 
 // @f4 0x141baee60  gamebryo/corelibs/nimain/NiGeometryData.cpp:161
 namespace ns_NiGeometryData_CreateNormals {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* memset_2(void* dst, int value, uint64_t size);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class NiPoint3;
 struct NiGeometryData {
@@ -516,23 +504,20 @@ struct NiGeometryData {
 
 extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool bInitialize)
 {
-    uint32_t stride = 1;
+    uint32_t uiFactor = 1;
     if ((self->m_usDataFlags & 0xf000U) != 0) {
-        stride = 3;
+        uiFactor = 3;
     }
     if (self->NormalA == nullptr) {
         uint32_t count = self->m_usVertices;
-        uint32_t size = count * stride;
+        uint32_t size = count * uiFactor;
         size *= 3;
         size <<= 2;
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        self->NormalA = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true);
+        self->NormalA = MemoryManager::Instance().Allocate(size, 4, true);
     }
     if (bInitialize != 0) {
         uint64_t count = self->m_usVertices;
-        uint64_t size = count * stride;
+        uint64_t size = count * uiFactor;
         size *= 3;
         size <<= 2;
         memset_2(self->NormalA, 0, size);
@@ -621,11 +606,6 @@ void NiGeometryData::StoreNormalBinormalTangent(DataFlags eNBTMethod)
 
 // @f4 0x141baf060  gamebryo/corelibs/nimain/NiGeometryData.cpp:934
 namespace ns_NiGeometryData_ClearNormals {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 class NiPoint3;
 struct NiGeometryData {
     uint8_t unk00[0x38];
@@ -635,10 +615,7 @@ struct NiGeometryData {
 extern "C" void NiGeometryData_ClearNormals(NiGeometryData* self)
 {
     void* p = self->NormalA;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, true);
+    MemoryManager::Instance().Deallocate(p, true);
     self->NormalA = nullptr;
 }
 }   // namespace ns_NiGeometryData_ClearNormals
@@ -654,18 +631,10 @@ struct NiGeometryData
     void ClearColors();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void NiGeometryData::ClearColors()
 {
 	unsigned __int64 u402 = ColorA;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, true);
+	MemoryManager::Instance().Deallocate((void*)u402, true);
 	ColorA = 0;
 }
 }   // namespace ns_NiGeometryData_ClearColors
@@ -710,18 +679,6 @@ void NiGeometryData::CreateColors(bool bInitialize)
 
 // @f4 0x141baf220  gamebryo/corelibs/nimain/NiGeometryData.cpp:225
 namespace ns_NiGeometryData_CreateTextures {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct NiGeometryData {
     uint64_t unk00;
     uint64_t unk08;
@@ -743,7 +700,7 @@ struct NiGeometryData {
 void NiGeometryData::CreateTextures(bool bInitialize, unsigned short usSets) {
     if (!TextureA) {
         uint32_t size = m_usVertices * 8;
-        TextureA = static_cast<void**>(GetMemoryManager().Allocate(size, 4, true));
+        TextureA = static_cast<void**>(MemoryManager::Instance().Allocate(size, 4, true));
         m_usDataFlags |= 1;
     }
     if (bInitialize) {
@@ -772,13 +729,6 @@ struct NiGeometryData {
     void AppendTextureSet(NiPoint2* pkSet);
 };
 
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern void* MemoryManager_Instance_cbuffer;
-    extern void MemoryManager_UpdateInitState(void* initState, int* state);
-    extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool clear);
-}
-
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* dest, uint64_t destSize, const void* src, uint64_t count);
 
 // src: PC_PDB_2019 0x141baf2c0
@@ -786,9 +736,7 @@ void NiGeometryData::AppendTextureSet(NiPoint2* pkSet)
 {
     if (TextureA == nullptr) {
         uint32_t byteCount = (uint32_t)m_usVertices << 3;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        NiPoint2* textureSet = (NiPoint2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, byteCount, 4, true);
+        NiPoint2* textureSet = (NiPoint2*)MemoryManager::Instance().Allocate(byteCount, 4, true);
         uint64_t copySize = (uint64_t)m_usVertices << 3;
         m_usDataFlags |= 1;
         TextureA = textureSet;
@@ -799,10 +747,6 @@ void NiGeometryData::AppendTextureSet(NiPoint2* pkSet)
 
 // @f4 0x141baf350  gamebryo/corelibs/nimain/NiGeometryData.cpp:267
 namespace ns_NiGeometryData_Replace {
-
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
 inline void NiFree(void* allocation)
@@ -1199,12 +1143,6 @@ struct NiGeometryData
   static TPtrAllocation<NiPoint3>* AllocateVertices(TPtrAllocation<NiPoint3>* result, unsigned int auiCount, unsigned int auiAlign, bool __formal);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* uiinitFence);
-void* MemoryManager_Allocate(unsigned char* cbuffer, unsigned __int64 uiBytes, unsigned int uiAlign, bool abClear);
-
 // src: PDB 1.10.155
 NiGeometryData::TPtrAllocation<NiPoint3>* NiGeometryData::AllocateVertices(
         TPtrAllocation<NiPoint3>* result,
@@ -1214,21 +1152,13 @@ NiGeometryData::TPtrAllocation<NiPoint3>* NiGeometryData::AllocateVertices(
 {
   unsigned int uiBytes = sizeof(NiPoint3) * auiCount;
 
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-  result->Ptr = (NiPoint3*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiBytes, auiAlign, true);
+  result->Ptr = (NiPoint3*)MemoryManager::Instance().Allocate(uiBytes, auiAlign, true);
   return result;
 }
 }   // namespace ns_NiGeometryData_AllocateVertices_bool
 
 // @f4 0x141baf930  gamebryo/corelibs/nimain/NiGeometryData.cpp:1028
 namespace ns_NiGeometryData_AllocateNormals_bool {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct Cls {
     void* data;
 };
@@ -1236,21 +1166,14 @@ struct Cls {
 extern "C" Cls* NiGeometryData_AllocateNormals_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
     uint32_t size = auiCount * 3 * 4;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, auiAlign, true);
+    self->data = MemoryManager::Instance().Allocate(size, auiAlign, true);
     return self;
 }
 }   // namespace ns_NiGeometryData_AllocateNormals_bool
 
 // @f4 0x141baf9a0  gamebryo/corelibs/nimain/NiGeometryData.cpp:1035
 namespace ns_NiGeometryData_AllocateColors_bool {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* memset_2(void* dst, int val, uint64_t size);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Cls {
     void* data;
@@ -1259,10 +1182,7 @@ struct Cls {
 extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
     uint32_t size = auiCount << 4;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, auiAlign, true);
+    void* mem = MemoryManager::Instance().Allocate(size, auiAlign, true);
     void* result = mem;
     if (mem != nullptr && size != 0) {
         memset_2(mem, 0, size);
@@ -1276,22 +1196,14 @@ extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t auiCount,
 
 // @f4 0x141bafa30  gamebryo/corelibs/nimain/NiGeometryData.cpp:1043
 namespace ns_NiGeometryData_AllocateTextures_bool {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 struct Cls {
     void* data;
 };
 
 extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
-    uint32_t size = auiCount * 8;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, auiAlign, true);
+    uint32_t uisize = auiCount * 8;
+    self->data = MemoryManager::Instance().Allocate(uisize, auiAlign, true);
     return self;
 }
 }   // namespace ns_NiGeometryData_AllocateTextures_bool
@@ -1299,18 +1211,12 @@ extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t auiCoun
 // @f4 0x141bafaa0  gamebryo/corelibs/nimain/NiGeometryData.cpp:1050
 namespace ns_NiGeometryData_DeallocateVertices {
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct NiGeometryData_TPtrAllocation_NiPoint3 { void* Ptr; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateVertices(NiGeometryData_TPtrAllocation_NiPoint3* arData)
 {
     void* access = arData->Ptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
+    MemoryManager::Instance().Deallocate(access, true);
     arData->Ptr = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateVertices
@@ -1318,18 +1224,12 @@ void NiGeometryData_DeallocateVertices(NiGeometryData_TPtrAllocation_NiPoint3* a
 // @f4 0x141bafb00  gamebryo/corelibs/nimain/NiGeometryData.cpp:1057
 namespace ns_NiGeometryData_DeallocateNormals {
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct NiGeometryData_TPtrAllocation_NiPoint3 { void* Ptr; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateNormals(NiGeometryData_TPtrAllocation_NiPoint3* arData)
 {
     void* access = arData->Ptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
+    MemoryManager::Instance().Deallocate(access, true);
     arData->Ptr = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateNormals
@@ -1337,18 +1237,12 @@ void NiGeometryData_DeallocateNormals(NiGeometryData_TPtrAllocation_NiPoint3* ar
 // @f4 0x141bafb60  gamebryo/corelibs/nimain/NiGeometryData.cpp:1064
 namespace ns_NiGeometryData_DeallocateColors {
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct NiGeometryData_TPtrAllocation_NiColorA { void* Ptr; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateColors(NiGeometryData_TPtrAllocation_NiColorA* arData)
 {
     void* access = arData->Ptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
+    MemoryManager::Instance().Deallocate(access, true);
     arData->Ptr = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateColors
@@ -1356,18 +1250,12 @@ void NiGeometryData_DeallocateColors(NiGeometryData_TPtrAllocation_NiColorA* arD
 // @f4 0x141bafbc0  gamebryo/corelibs/nimain/NiGeometryData.cpp:1071
 namespace ns_NiGeometryData_DeallocateTextures {
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, bool flag);
 struct NiGeometryData_TPtrAllocation_NiPoint2 { void* Ptr; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateTextures(NiGeometryData_TPtrAllocation_NiPoint2* arData)
 {
     void* access = arData->Ptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
+    MemoryManager::Instance().Deallocate(access, true);
     arData->Ptr = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateTextures
@@ -1566,11 +1454,6 @@ NiAdditionalGeometryData* NiPointer_NiAdditionalGeometryData_operator_arrow(cons
 
 // @f4 0x141bb04b0
 namespace ns_NiGeometryData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiGeometryData;
 
 void NiGeometryData_dtor(NiGeometryData* object);  // NiGeometryData's destructor
@@ -1581,10 +1464,7 @@ void* ScalarDeletingDestructor(NiGeometryData* object, unsigned int flags)
 {
     NiGeometryData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1602,12 +1482,6 @@ void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int auiCount)
 // @f4 0x141bb0550  gamebryo/corelibs/nimain/NiGeometryData.h:436
 namespace ns_NiGeometryData_AllocateNormals {
 class HeapManager;
-
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct Element
 {
@@ -1633,26 +1507,16 @@ struct NiGeometryData
 ElementBuffer NiGeometryData::NiGeometryData_AllocateNormals(uint32_t auiCount)
 {
     uint32_t size = auiCount * sizeof(Element);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ElementBuffer(static_cast<Element*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true)));
+    return ElementBuffer(static_cast<Element*>(MemoryManager::Instance().Allocate(size, 4, true)));
 }
 }   // namespace ns_NiGeometryData_AllocateNormals
 
 // @f4 0x141bb05b0  gamebryo/corelibs/nimain/NiGeometryData.h:446
 namespace ns_NiGeometryData_AllocateTextures {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 extern "C" void* NiGeometryData_AllocateTextures(void* self, void** out, uint32_t auiCount)
 {
     uint32_t size = auiCount * 8;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true);
+    void* mem = MemoryManager::Instance().Allocate(size, 4, true);
     *out = mem;
     return out;
 }
@@ -1660,17 +1524,13 @@ extern "C" void* NiGeometryData_AllocateTextures(void* self, void** out, uint32_
 
 // @f4 0x141bb0610  gamebryo/corelibs/nimain/NiGeometryData.h:431
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" void* NiGeometryData_AllocateVertices(void* self, void** out, uint32_t auiCount)
 {
     uint32_t size = auiCount * 3 * 4;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
+    void* mem = MemoryManager::Instance().Allocate(size, 0x10, true);
     *out = mem;
     return out;
 }
@@ -2047,9 +1907,9 @@ void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t pkValues, uint32_t uiN
 namespace ns_NiPoint3_SaveBinary_uint {
 void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumValues)
 {
-  int64_t *value1 = *(int64_t **)(stream + 0x3a0);
-  uint64_t value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
-  value1[1] += value2;
+  int64_t *ostr = *(int64_t **)(stream + 0x3a0);
+  uint64_t value2 = ((NiBinaryStream *)ostr)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
+  ostr[1] += value2;
 }
 }   // namespace ns_NiPoint3_SaveBinary_uint
 

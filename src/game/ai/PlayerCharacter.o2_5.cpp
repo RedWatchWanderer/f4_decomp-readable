@@ -155,11 +155,6 @@ class TESCameraState;
 // @f4 0x140ebf760  game/ai/PlayerCharacter.cpp:5511
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
 class PlayerCharacter;
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: modding community (NiRefObject: the reference count at +8; slot 0 the scalar deleting destructor)
 class BShkbAnimationGraph {
@@ -197,10 +192,7 @@ BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, PlayerCharacterCreat
 // is set.
 bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, BSTSmartPointer_BShkbAnimationGraph* aspAnimGraph)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x3d0, 0x10, true);
     BShkbAnimationGraph* object = memory ? BShkbAnimationGraph_ctor(memory, reinterpret_cast<PlayerCharacterCreateView*>(reinterpret_cast<char*>(base) - 0x48), 0) : 0;
     *aspAnimGraph = object;
     return aspAnimGraph->pPtr != 0;
@@ -597,7 +589,6 @@ unsigned __int64 Actor_ModifyAnimationUpdateData();
 void PlayerCharacter_ModifyAnimationUpdateData(void*, BSAnimationUpdateData* arUpdateData)
 {
 	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
-	unsigned __int64 v0 = modifyAnimationUpdateData;
 	arUpdateData->pOptionalEyePosition = 0;
 }
 
@@ -1497,7 +1488,6 @@ void PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEffect)
         if (atomicValue641 != 0) {
             return;
         } else {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value12);
             reinterpret_cast<ActiveEffect*>(value12)->Invoke(1);
             return;
         }
@@ -2499,12 +2489,10 @@ extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageC
 
 void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* self)
 {
-    const uint8_t value1 = self->SuppressAudio;
-    if (value1 != 0) {
+    if (self->SuppressAudio != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter - 1);
     }
-    const uint8_t value361 = self->SuppressMessages;
-    if (value361 != 0) {
+    if (self->SuppressMessages != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter - 1);
     }
 }
@@ -4459,23 +4447,12 @@ struct VatsEffectControl {
     static void Disable(bool clear);
 };
 
-struct MemoryManager {
-public:
-    void Deallocate(void* memory, bool align);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-    friend void PerkUtilities::ClearHighlightedObjects();
-};
-
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiSize;
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiFree;
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiLastFree;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern "C" float ImageSpaceEffectVatsTarget_fBrightness;
 extern "C" HighlightEntry* PerkUtilities_HighlightedObjectMap_pTable;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void BSTScatterTableKernel_NoOpFunctor_PlayerCharacter(const uint32_t* key, VatsEffectTarget* const* value);
 
 namespace PerkUtilities {
@@ -4503,9 +4480,7 @@ void ClearHighlightedObjects()
                         // Release the target and free it when the last reference goes away.
                         if (target != 0 && _InterlockedDecrement(&target->refCount) == 0) {
                             target->~VatsEffectTarget();
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(target, false);
+                            MemoryManager::Instance().Deallocate(target, false);
                         }
                     }
                     ++entry;
@@ -4605,12 +4580,12 @@ void PerkUtilities_RemoveGrenadeTrajectory()
     if (value10 != 0)
     {
         Object5* sub = (Object5*)&value10->m20;
-        long result6 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result6) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
-        value14 = result6;
+        value14 = refCount;
     }
 }
 }   // namespace ns_PerkUtilities_RemoveGrenadeTrajectory
@@ -4717,17 +4692,17 @@ inline uint8_t * acc_0xb8_0(uint8_t *r) { return *(uint8_t * *)(r + 0xb8); }
 void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 {
     uint32_t itime;
-    uint8_t *v2;
+    uint8_t *worldSpace;
 
     uint8_t *self = nullptr;
     if (*(uint8_t **)(pPlayer + 0xb8) != nullptr) {
         self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0(pPlayer)))->GetEncounterZone()));
     }
     else {
-        v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
-        if (v2 != nullptr) {
-            v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
-            self = ((uint8_t *)(((TESWorldSpace *)(v2))->GetEncounterZone()));
+        worldSpace = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
+        if (worldSpace != nullptr) {
+            worldSpace = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
+            self = ((uint8_t *)(((TESWorldSpace *)(worldSpace))->GetEncounterZone()));
         }
     }
     if (self != apNewZone) {
@@ -4881,9 +4856,9 @@ float TESObjectREFR_GetDistanceSqFromReference(unsigned __int64, unsigned __int6
 
 unsigned int PlayerCharacter_lambda_2a26719a_operator_call(void*, unsigned __int64 apRef1, unsigned __int64 apRef2)
 {
-	unsigned __int64 v0 = pPlayer;
-	float distanceSqFromReference = TESObjectREFR_GetDistanceSqFromReference(apRef1, v0, 0, 0, 1);
-	float distanceSqFromReference2 = TESObjectREFR_GetDistanceSqFromReference(apRef2, v0, 0, 0, 1);
+	unsigned __int64 player = pPlayer;
+	float distanceSqFromReference = TESObjectREFR_GetDistanceSqFromReference(apRef1, player, 0, 0, 1);
+	float distanceSqFromReference2 = TESObjectREFR_GetDistanceSqFromReference(apRef2, player, 0, 0, 1);
 	return (int)(distanceSqFromReference - distanceSqFromReference2);
 }
 }   // namespace ns_PlayerCharacter_lambda_2a26719a_operator_call
@@ -6200,8 +6175,6 @@ namespace ns_PlayerCharacter_lambda_ea09930a_operator_call {
 
 class PlayerCharacter;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const char* sMiscUnknownEffect_uValue_str;
 extern const char* sChemsWornOff_uValue_str;
 extern PlayerCharacter* pPlayer;
@@ -6231,10 +6204,7 @@ struct StringBufferReleaser : public MemoryManager
     {
         if (apData)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Instance_cbuffer.Deallocate(apData, false);
+            MemoryManager::Instance().Deallocate(apData, false);
         }
     }
 };
@@ -6650,21 +6620,16 @@ uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, la
 {
     if (apContObj != 0) {
         layout::BGSInventoryItem* value111 = self->ritem;
-        TESBoundObject* value141 = apContObj->pObj;
         const uint32_t value181 = apContObj->i_count;
-        value111->pObject = value141;
-        layout::BGSInventoryItem_Stack* value241 = value111->spStackData.pPtr;
-        if (value241 != 0) {
-            value241->uiCount = (value181 < 1) ? 1 : value181;
+        value111->pObject = apContObj->pObj;
+        if (value111->spStackData.pPtr != 0) {
+            value111->spStackData.pPtr->uiCount = (value181 < 1) ? 1 : value181;
         }
         layout::BGSInventoryItem* value541 = self->ritem;
         const lambda_6dd04e6c* value571 = self->arFunctor;
-        TESBoundObject* value611 = value541->pObject;
-        if (value611 != 0) {
-            const uint64_t value691 = reinterpret_cast<uint64_t>(value571->evalidFormType);
-            const uint8_t value721 = value611->cFormType;
-            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value691);
-            if (static_cast<uint32_t>(value721) == value771) {
+        if (value541->pObject != 0) {
+            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value571->evalidFormType);
+            if (static_cast<uint32_t>(value541->pObject->cFormType) == value771) {
                 const uint64_t value821 = reinterpret_cast<uint64_t>(value571->uiammoCount);
                 const uint64_t callResult891 = BGSInventoryItem_SumStackCounts(value541);
                 *reinterpret_cast<uint32_t*>(value821) = (*reinterpret_cast<const uint32_t*>(value821) + static_cast<uint32_t>(callResult891));
@@ -6795,8 +6760,7 @@ int PlayerCharacter_lambda_1027b657_operator_call(Object* apArg1, ContainerObjec
             value->spStackData->uiCount = ((unsigned int)value2 < 1 ? 1 : value2);
         }
         Object5* value4 = apArg1->arFunctor;
-        BGSInventoryItem* value5 = apArg1->ritem;
-        void* arg2 = value5->pObject;
+        void* arg2 = apArg1->ritem->pObject;
         unsigned char result = FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arg2, value);
         int value8 = 1;
         if (result != 0)
@@ -7814,10 +7778,6 @@ void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A(CombatUtilities_Chec
 
 // @f4 0x140eca730  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_MagicItem {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-
 class BSString {
 public:
   char *data;
@@ -7904,9 +7864,7 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
         char *text = message.data;
         SendHUDMessage_ShowHUDMessage(text ? text : "", 0, true, true);
         if (text) {
-          if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-          MemoryManager_Instance_cbuffer.Deallocate(text, false);
+          MemoryManager::Instance().Deallocate(text, false);
           message.data = 0;
         }
       }
@@ -11085,7 +11043,7 @@ void TESObjectCELL_QueueGrassData(uint64_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
+  int64_t pcell;
   int64_t *get;
   uint32_t index2;
 
@@ -11097,14 +11055,14 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
       if (iDimension2 != 0) {
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_QueueReferences((uint64_t)(value1),(uint64_t)(0));
-            TESObjectCELL_QueueGrassData((uint64_t)(value1));
+            TESObjectCELL_QueueReferences((uint64_t)(pcell),(uint64_t)(0));
+            TESObjectCELL_QueueGrassData((uint64_t)(pcell));
           }
 finish:
           ++index2;
@@ -11222,24 +11180,24 @@ public:
 
 int CombatManager::Visit(Target* arFunctor, Arg* apTarget)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
-        if (result != 1)
+        if (eresult != 1)
         {
             break;
         }
         Item* pgroup = CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = CombatingAGuardFunctor_operator_call(arFunctor, pgroup);
+            eresult = CombatingAGuardFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
-            result = 1;
+            eresult = 1;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_CombatingAGuardFunctor
 
@@ -12016,26 +11974,7 @@ template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPoi
 
 // @f4 0x140ecff90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_093ec977 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned

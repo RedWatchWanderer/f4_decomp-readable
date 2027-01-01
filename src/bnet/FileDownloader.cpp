@@ -678,10 +678,10 @@ void bnet_FileDownloader_OnHeadersAvailable(Object* apArg1)
     int result = WinHttpQueryDataAvailable(apArg1->m3e0, 0);
     if (result == 0)
     {
-        int result2 = GetLastError();
-        if (apArg1->m3ec == 0 && result2 != 0)
+        int error = GetLastError();
+        if (apArg1->m3ec == 0 && error != 0)
         {
-            apArg1->m3ec = result2;
+            apArg1->m3ec = error;
             bnet_FileDownloader_AbortRequest(apArg1);
             return;
         }

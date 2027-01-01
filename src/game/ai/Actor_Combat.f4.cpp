@@ -1065,30 +1065,30 @@ void Actor::UpdateCombat()
     if (SkipsCombatUpdate())
         return;
 
-    CombatController* controller = pCombatController;
+    CombatController* pcombatController = pCombatController;
     bool bstopCombat = true;
     if (!GetDispatch().IsDead(this, true) && pCurrentProcess && (!IsBeingRidden() || QMountCanEnterCombat())) {
-        if (controller) {
+        if (pcombatController) {
             AutoMemContext context(kCombatUpdateContext);
-            controller->CacheActorHandles();
-            controller->UpdateTarget();
-            bstopCombat = controller->ShouldStopCombat();
+            pcombatController->CacheActorHandles();
+            pcombatController->UpdateTarget();
+            bstopCombat = pcombatController->ShouldStopCombat();
             if (!bstopCombat && (lifeState & kLifeStateMask) != kRestrained &&
-                (controller->hTarget != hPlayer || !pPlayer->IsIgnoringCombat())) {
-                if (IsInSittingSleepingState(true) && GetDispatch().isInCombat(this) && !controller->bPaused &&
+                (pcombatController->hTarget != hPlayer || !pPlayer->IsIgnoringCombat())) {
+                if (IsInSittingSleepingState(true) && GetDispatch().isInCombat(this) && !pcombatController->bPaused &&
                     !pCurrentProcess->IsInCombatFurniture()) {
                     GetDispatch().InitiateGetUpPackage(this);
                 }
                 if (Actor_GetProcessLevel(this) == kHighProcess)
-                    controller->Update();
+                    pcombatController->Update();
                 else
-                    controller->UpdateLow();
+                    pcombatController->UpdateLow();
             }
-            controller->UnCacheActorHandles();
+            pcombatController->UnCacheActorHandles();
         }
     }
 
-    if (bstopCombat && controller)
+    if (bstopCombat && pcombatController)
         TaskQueueInterface_pInstance->QueueActorStopCombat(*this);
     UpdateCombatData();
 }

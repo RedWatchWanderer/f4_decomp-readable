@@ -33,8 +33,7 @@ uint64_t bhkMultithreadedSystem_dtor(uint64_t self)
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value2)));
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(SettingT_INISettingCollection_vftable);
     SettingT_INISettingCollection_InitCollection();
-    const uint64_t value6 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_36*>(value6)->Remove(self + 0x8);
+    reinterpret_cast<DispatchInterface_36*>(SettingT_INISettingCollection_pCollection)->Remove(self + 0x8);
     const uint64_t callResult5 = Setting_dtor(self + 0x8);
     BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem = 0;
     return callResult5;
@@ -240,11 +239,10 @@ bhkThreadPool* bhkThreadPool_scalar_deleting_dtor(bhkThreadPool* apThis, unsigne
 	apThis->pVtable = hkBaseObject_vftable;
 	if (auiArg1 & 1)
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x38;
-	if (v0 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v1 = v0;
+	v1 = apThis->ua;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -525,70 +523,44 @@ __int64 BSJobs_JobList_IsSubmitted(__int64);
 
 struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while (_InterlockedCompareExchange(&l, 1, 0) != 0) { if (n < 10000) { ++n; imp_Sleep(0); } else { imp_Sleep(1); } } _mm_mfence(); } void Unlock() throw() { _mm_mfence(); _InterlockedExchange(&l, 0); } }; void bhkThreadPool_processTaskQueue(__int64 self, __int64 apTaskQueue, int aeWaitingMode)
 {
-    unsigned int v1008;
-    unsigned int v1009;
-    __int64 v1010;
-    __int64 v1011;
     struct { __int64 rz_v; } v1012;
-    unsigned int v1013;
-    ;
-    unsigned int v1015;
     ;
     ;
-    __int64 v1031;
+    ;
     __int64 submitted;
-    __int64 v1045;
     struct { unsigned int rz_v; } v1058;
     __int64 v1059;
-    __int64 v1060;
-    __int64 v1061;
-    unsigned int v1062;
     __int64 v1076;
-    unsigned int v1077;
-    unsigned int v1078;
     int interlockedExchange;
     ;
     ;
     ;
     __int64 t26;
-    v1008 = (unsigned int)0;
-    v1009 = (unsigned int)(aeWaitingMode);
-    v1010 = apTaskQueue;
-    v1011 = self;
     v1012.rz_v = self + (__int64)48;
-    v1013 = (unsigned int)0;
 
-    v1015 = (unsigned int)(1);
 
     ((SpLk46*)(v1012.rz_v))->Lock();
 
-    v1031 = *(__int64*)((char*)(v1011) + 32);
-    submitted = BSJobs_JobList_IsSubmitted(v1031);
+    submitted = BSJobs_JobList_IsSubmitted(*(__int64*)((char*)(self) + 32));
     if ((unsigned char)(submitted) != (unsigned char)0) {
-        v1045 = *(__int64*)((char*)(v1011) + 32);
-        BSJobs_JobList_Wait(v1045);
+        BSJobs_JobList_Wait(*(__int64*)((char*)(self) + 32));
     }
-    v1058.rz_v = v1008;
-    *(__int64*)((char*)(v1011) + 16) = v1010;
-    *(int*)((char*)(v1011) + 24) = (int)(v1009);
-    if ((unsigned int)*(int*)((char*)(v1011) + 52) > v1058.rz_v) {
+    v1058.rz_v = (unsigned int)0;
+    *(__int64*)((char*)(self) + 16) = apTaskQueue;
+    *(int*)((char*)(self) + 24) = (int)(aeWaitingMode);
+    if ((unsigned int)*(int*)((char*)(self) + 52) > v1058.rz_v) {
         do {
-            v1059 = *(__int64*)((char*)(v1011) + 32);
-            v1060 = v1011 + (__int64)16;
-            v1061 = (__int64)bhkThreadPool_ProcessTaskQueueFn_address;
-            v1062 = (unsigned int)0;
-            BSJobs_JobList_AddJob(v1059, v1061, v1060, (int)(v1062));
+            v1059 = *(__int64*)((char*)(self) + 32);
+            BSJobs_JobList_AddJob(v1059, (__int64)bhkThreadPool_ProcessTaskQueueFn_address, self + (__int64)16, (int)(0));
             v1058.rz_v = v1058.rz_v + (unsigned int)1;
-        } while (v1058.rz_v < (unsigned int)*(int*)((char*)(v1011) + 52));
+        } while (v1058.rz_v < (unsigned int)*(int*)((char*)(self) + 52));
     }
-    v1076 = *(__int64*)((char*)(v1011) + 32);
-    v1077 = (unsigned int)0;
-    v1078 = (unsigned int)0;
-    BSJobs_JobList_Submit(v1076, (int)(v1078), (int)(v1077));
+    v1076 = *(__int64*)((char*)(self) + 32);
+    BSJobs_JobList_Submit(v1076, (int)(0), (int)(0));
     if (v1012.rz_v != (__int64)0) {
         _mm_mfence();
         t26 = (__int64)&*(int*)((char*)(v1012.rz_v));
-        interlockedExchange = (int)_InterlockedExchange((long*)(t26), (long)((int)(v1008)));
+        interlockedExchange = (int)_InterlockedExchange((long*)(t26), (long)((int)(0)));
     }
     return;
 }

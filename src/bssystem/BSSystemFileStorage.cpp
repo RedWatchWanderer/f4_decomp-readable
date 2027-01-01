@@ -269,16 +269,16 @@ uint32_t FileStorage::Read(uint64_t size, const void* buf)
 {
     if (ReadSupported) {
         bool hitEOF = false;
-        uint64_t done = 0;
+        uint64_t bytesRead = 0;
         while (size != 0) {
             if (!FileIsGood || hitEOF)
                 break;
-            uint32_t r = BSSystemFile_DoRead(&TheFile_uiFlags, (const char*)buf + done, size, &done);
+            uint32_t r = BSSystemFile_DoRead(&TheFile_uiFlags, (const char*)buf + bytesRead, size, &bytesRead);
             TheFile_uiFlags = (TheFile_uiFlags & 0x80000000) | r;
             FileIsGood = r == 0;
-            if (done == 0)
+            if (bytesRead == 0)
                 hitEOF = true;
-            size -= done;
+            size -= bytesRead;
         }
         if (!FileIsGood || hitEOF)
             return BSStorageDefs::FAILED;
@@ -289,20 +289,13 @@ uint32_t FileStorage::Read(uint64_t size, const void* buf)
 
 // @f4 0x141b62df0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSSystemFileStorage_vftable[];
 void BSSystemFile_dtor(void* ptr);
 void BSStorage_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSSystemFileStorage_scalar_deleting_dtor(void** self, uint32_t flags) {

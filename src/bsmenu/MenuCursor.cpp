@@ -17,6 +17,7 @@
 #include "types/MenuCursor.h"
 #include "types/BSUIScaleformData.h"
 #include "enums/bnet_EventLogType.h"
+#include "MemoryManager.h"
 
 // @f4 0x142113b00  bsmenu/MenuCursor.cpp:34
 namespace ns_MenuCursor_ctor {
@@ -263,13 +264,13 @@ uint64_t MenuCursor_SetCursorPos(float, uint32_t, uint32_t);
 
 void MenuCursor_SetCursorConstraints(MenuCursor* self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
 {
-    const uint32_t value1 = self->iCursorPosY;
-    const uint32_t value2 = self->iCursorPosX;
+    const uint32_t cursorPosY = self->iCursorPosY;
+    const uint32_t cursorPosX = self->iCursorPosX;
     self->fLeftConstraintPct = afLeftPct;
     self->fRightConstraintPct = afRightPct;
     self->fTopConstraintPct = afTopPct;
     self->fBottomConstraintPct = afBottomPct;
-    MenuCursor_SetCursorPos(afBottomPct, value2, value1);
+    MenuCursor_SetCursorPos(afBottomPct, cursorPosX, cursorPosY);
 }
 
 // @f4 0x142113d70  bsmenu/MenuCursor.cpp:119
@@ -513,8 +514,7 @@ extern float fDefaultGamepadCursorSpeed_G_uValue_str;
 
 void MenuCursor::RestoreDefaultGamepadCursorSpeed()
 {
-	float v0 = fDefaultGamepadCursorSpeed_G_uValue_str;
-	fGamepadCursorSpeed = v0;
+	fGamepadCursorSpeed = fDefaultGamepadCursorSpeed_G_uValue_str;
 }
 
 // @f4 0x1421140d0  bsmenu/MenuCursor.cpp:161
@@ -572,12 +572,7 @@ void MenuCursor::MenuCursor_SetCursorPos(int aiX, int aiY)
 
 // @f4 0x1421142b0
 namespace ns_MenuCursor_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // Singleton holder: clears the instance pointer when destroyed.
 struct CursorSingleton
@@ -599,9 +594,7 @@ class MenuCursor : public CursorSingleton
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~MenuCursor() {}

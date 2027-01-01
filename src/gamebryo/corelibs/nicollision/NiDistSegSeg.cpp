@@ -38,15 +38,15 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
     const float fA = kSeg0.m_kDirection.squared();
     const float a01 = -kSeg0.m_kDirection.dot(kSeg1.m_kDirection);
     const float fC = kSeg1.m_kDirection.squared();
-    const float b0 = offset.dot(kSeg0.m_kDirection);
+    const float fD = offset.dot(kSeg0.m_kDirection);
     const float b1 = -offset.dot(kSeg1.m_kDirection);
     const float fF = offset.squared();
     const float fDet = fabsf(fA * fC - a01 * a01);
 
     // Nonparallel segments have a unique minimum before clamping to the endpoints.
     if (kSeg0.m_kDirection.cross(kSeg1.m_kDirection).squared() > 1e-6f) {
-        fSeg0Param = a01 * b1 - fC * b0;
-        fSeg1Param = a01 * b0 - fA * b1;
+        fSeg0Param = a01 * b1 - fC * fD;
+        fSeg1Param = a01 * fD - fA * b1;
         if (fSeg0Param >= 0.0f) {
             if (fSeg0Param <= fDet) {
                 if (fSeg1Param >= 0.0f) {
@@ -54,11 +54,11 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
                         const float fInvDet = 1.0f / fDet;
                         fSeg0Param *= fInvDet;
                         fSeg1Param *= fInvDet;
-                        return fabsf(fSeg0Param * (fA * fSeg0Param + a01 * fSeg1Param + 2.0f * b0) +
+                        return fabsf(fSeg0Param * (fA * fSeg0Param + a01 * fSeg1Param + 2.0f * fD) +
                                      fSeg1Param * (a01 * fSeg0Param + fC * fSeg1Param + 2.0f * b1) + fF);
                     }
                     fSeg1Param = 1.0f;
-                    const float tmp = a01 + b0;
+                    const float tmp = a01 + fD;
                     if (tmp >= 0.0f) {
                         fSeg0Param = 0.0f;
                         return fabsf(fC + 2.0f * b1 + fF);
@@ -70,15 +70,15 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
                     return fabsf(fSeg0Param * tmp + fC + 2.0f * b1 + fF);
                 } else {
                     fSeg1Param = 0.0f;
-                    if (b0 >= 0.0f) {
+                    if (fD >= 0.0f) {
                         fSeg0Param = 0.0f;
                         return fabsf(fF);
-                    } else if (-b0 >= fA) {
+                    } else if (-fD >= fA) {
                         fSeg0Param = 1.0f;
-                        return fabsf(fA + 2.0f * b0 + fF);
+                        return fabsf(fA + 2.0f * fD + fF);
                     }
-                    fSeg0Param = -b0 / fA;
-                    return fabsf(b0 * fSeg0Param + fF);
+                    fSeg0Param = -fD / fA;
+                    return fabsf(fD * fSeg0Param + fF);
                 }
             } else if (fSeg1Param >= 0.0f) {
                 if (fSeg1Param <= fDet) {
@@ -86,15 +86,15 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
                     const float tmp = a01 + b1;
                     if (tmp >= 0.0f) {
                         fSeg1Param = 0.0f;
-                        return fabsf(fA + 2.0f * b0 + fF);
+                        return fabsf(fA + 2.0f * fD + fF);
                     } else if (-tmp >= fC) {
                         fSeg1Param = 1.0f;
-                        return fabsf(fA + fC + fF + 2.0f * (tmp + b0));
+                        return fabsf(fA + fC + fF + 2.0f * (tmp + fD));
                     }
                     fSeg1Param = -tmp / fC;
-                    return fabsf(fSeg1Param * tmp + fA + 2.0f * b0 + fF);
+                    return fabsf(fSeg1Param * tmp + fA + 2.0f * fD + fF);
                 } else {
-                    float tmp = a01 + b0;
+                    float tmp = a01 + fD;
                     if (-tmp <= fA) {
                         fSeg1Param = 1.0f;
                         if (tmp >= 0.0f) {
@@ -108,35 +108,35 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
                         tmp = a01 + b1;
                         if (-tmp >= fC) {
                             fSeg1Param = 1.0f;
-                            return fabsf(fA + fC + fF + 2.0f * (tmp + b0));
+                            return fabsf(fA + fC + fF + 2.0f * (tmp + fD));
                         } else if (tmp > 0.0f) {
                             fSeg1Param = 0.0f;
-                            return fabsf(fA + 2.0f * b0 + fF);
+                            return fabsf(fA + 2.0f * fD + fF);
                         }
                         fSeg1Param = -tmp / fC;
-                        return fabsf(fSeg1Param * tmp + fA + 2.0f * b0 + fF);
+                        return fabsf(fSeg1Param * tmp + fA + 2.0f * fD + fF);
                     }
                 }
-            } else if (-b0 < fA) {
+            } else if (-fD < fA) {
                 fSeg1Param = 0.0f;
-                if (b0 >= 0.0f) {
+                if (fD >= 0.0f) {
                     fSeg0Param = 0.0f;
                     return fabsf(fF);
                 }
-                fSeg0Param = -b0 / fA;
-                return fabsf(b0 * fSeg0Param + fF);
+                fSeg0Param = -fD / fA;
+                return fabsf(fD * fSeg0Param + fF);
             } else {
                 fSeg0Param = 1.0f;
                 const float tmp = a01 + b1;
                 if (tmp >= 0.0f) {
                     fSeg1Param = 0.0f;
-                    return fabsf(fA + 2.0f * b0 + fF);
+                    return fabsf(fA + 2.0f * fD + fF);
                 } else if (-tmp >= fC) {
                     fSeg1Param = 1.0f;
-                    return fabsf(fA + fC + fF + 2.0f * (tmp + b0));
+                    return fabsf(fA + fC + fF + 2.0f * (tmp + fD));
                 }
                 fSeg1Param = -tmp / fC;
-                return fabsf(fSeg1Param * tmp + fA + 2.0f * b0 + fF);
+                return fabsf(fSeg1Param * tmp + fA + 2.0f * fD + fF);
             }
         } else if (fSeg1Param >= 0.0f) {
             if (fSeg1Param <= fDet) {
@@ -151,7 +151,7 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
                 fSeg1Param = -b1 / fC;
                 return fabsf(b1 * fSeg1Param + fF);
             } else {
-                const float tmp = a01 + b0;
+                const float tmp = a01 + fD;
                 if (tmp < 0.0f) {
                     fSeg1Param = 1.0f;
                     if (-tmp >= fA) {
@@ -173,14 +173,14 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
                     return fabsf(b1 * fSeg1Param + fF);
                 }
             }
-        } else if (b0 < 0.0f) {
+        } else if (fD < 0.0f) {
             fSeg1Param = 0.0f;
-            if (-b0 >= fA) {
+            if (-fD >= fA) {
                 fSeg0Param = 1.0f;
-                return fabsf(fA + 2.0f * b0 + fF);
+                return fabsf(fA + 2.0f * fD + fF);
             }
-            fSeg0Param = -b0 / fA;
-            return fabsf(b0 * fSeg0Param + fF);
+            fSeg0Param = -fD / fA;
+            return fabsf(fD * fSeg0Param + fF);
         } else {
             fSeg0Param = 0.0f;
             if (b1 >= 0.0f) {
@@ -194,37 +194,37 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
             return fabsf(b1 * fSeg1Param + fF);
         }
     } else if (a01 > 0.0f) {
-        if (b0 >= 0.0f) {
+        if (fD >= 0.0f) {
             fSeg0Param = 0.0f;
             fSeg1Param = 0.0f;
             return fabsf(fF);
-        } else if (-b0 <= fA) {
-            fSeg0Param = -b0 / fA;
+        } else if (-fD <= fA) {
+            fSeg0Param = -fD / fA;
             fSeg1Param = 0.0f;
-            return fabsf(b0 * fSeg0Param + fF);
+            return fabsf(fD * fSeg0Param + fF);
         }
         fSeg0Param = 1.0f;
-        const float tmp = fA + b0;
+        const float tmp = fA + fD;
         if (-tmp >= a01) {
             fSeg1Param = 1.0f;
-            return fabsf(fA + fC + fF + 2.0f * (a01 + b0 + b1));
+            return fabsf(fA + fC + fF + 2.0f * (a01 + fD + b1));
         }
         fSeg1Param = -tmp / a01;
-        return fabsf(fA + 2.0f * b0 + fF + fSeg1Param * (fC * fSeg1Param + 2.0f * (a01 + b1)));
-    } else if (-b0 >= fA) {
+        return fabsf(fA + 2.0f * fD + fF + fSeg1Param * (fC * fSeg1Param + 2.0f * (a01 + b1)));
+    } else if (-fD >= fA) {
         fSeg0Param = 1.0f;
         fSeg1Param = 0.0f;
-        return fabsf(fA + 2.0f * b0 + fF);
-    } else if (b0 <= 0.0f) {
-        fSeg0Param = -b0 / fA;
+        return fabsf(fA + 2.0f * fD + fF);
+    } else if (fD <= 0.0f) {
+        fSeg0Param = -fD / fA;
         fSeg1Param = 0.0f;
-        return fabsf(b0 * fSeg0Param + fF);
+        return fabsf(fD * fSeg0Param + fF);
     }
     fSeg0Param = 0.0f;
-    if (b0 >= -a01) {
+    if (fD >= -a01) {
         fSeg1Param = 1.0f;
         return fabsf(fC + 2.0f * b1 + fF);
     }
-    fSeg1Param = -b0 / a01;
+    fSeg1Param = -fD / a01;
     return fabsf(fSeg1Param * (fC * fSeg1Param + 2.0f * b1) + fF);
 }

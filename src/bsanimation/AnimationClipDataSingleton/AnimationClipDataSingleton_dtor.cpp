@@ -27,15 +27,9 @@ extern EventDispatcher<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstance
 extern void BSTEventSource_AnimationDataSetupEvent_UnregisterSink(BSTEventSource<AnimationDataSetupEvent>*, BSTEventSink<AnimationDataSetupEvent>*);
 extern void BSTEventSource_AnimationDataCleanupEvent_UnregisterSink(BSTEventSource<AnimationDataCleanupEvent>*,
                           BSTEventSink<AnimationDataCleanupEvent>*);
-// Each free checks the initialization fence inline before calling Deallocate.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
 inline void FreeAnimationMemory(void* data)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(data, false);
+    MemoryManager::Instance().Deallocate(data, false);
 }
 struct LoadedGraphData
 {

@@ -6,22 +6,15 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "MemoryManager.h"
 
 // @f4 0x140c1d900  game/interface/PipboyLogData.cpp:180
 // src: PC_PDB_2019 0x140c1d900
 // PipboyLogData::PopulateStatsVisitor::Visit
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* manager, int32_t* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool alignedPool);
-
 inline void* AllocateFromHeap(size_t size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 namespace BSCRC32 {

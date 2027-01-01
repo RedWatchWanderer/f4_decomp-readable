@@ -15,26 +15,17 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/CrimeGoldStruct.h"
 #include "types/SayOnceTimeStampStruct.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ec6040  game/ai/PlayerCharacter.cpp:7537
 namespace ns_SetMapMarkerHelper {
-class MemoryManager;
 class TESWorldSpace;
 void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
-class MemoryManager {
-    friend void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class TESWorldSpace {
 public:
     TESObjectCELL * GetPersistentCell() const;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class TESObjectSTAT;
 extern TESObjectSTAT* pXMarkerHeading;
 class PlayerCharacter;
@@ -57,10 +48,10 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHandleToSet, uint64_t *arpMarkerPath)
 {
-    uint8_t *v2;
+    uint8_t *memory;
     uint8_t *v3;
     uint8_t *createHandle;
-    uint8_t *v5;
+    uint8_t *persistentCell;
     uint32_t home_8;
     uint64_t home_10;
     uint8_t *spMapMarker [2];
@@ -70,12 +61,9 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
     uint8_t *this_00 = spMapMarker[0];
     bool v6 = false;
     if (spMapMarker[0] == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x110, 0x10, true)));
-        if (v2 != nullptr) {
-            v3 = (uint8_t *)TESObjectREFR_ctor(v2);
+        memory = ((uint8_t *)(MemoryManager::Instance().Allocate(0x110, 0x10, true)));
+        if (memory != nullptr) {
+            v3 = (uint8_t *)TESObjectREFR_ctor(memory);
             if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 0x28));
                 this_00 = v3;
@@ -96,9 +84,9 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
             v6 = true;
         }
         else if (apSpace[0x1a] == (uint8_t)0x4a) {
-            v5 = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
-            if (v5 != nullptr) {
-                *(uint8_t **)(this_00 + 0xb8) = v5;
+            persistentCell = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
+            if (persistentCell != nullptr) {
+                *(uint8_t **)(this_00 + 0xb8) = persistentCell;
             }
         }
     }
@@ -561,8 +549,6 @@ int Actor_IsFollowing_2(__int64, __int64);
 int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __int64 obj2)
 {
     __int64 ptr;
-    __int64 value4;
-    __int64 value5;
     __int64 ptr4;
     unsigned int interlockedDecrement;
     __int64 ptr5;
@@ -573,9 +559,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     __int64 ptr2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(value3, value2);
     __int64 ptr3 = ptr;
     if (ptr3 != 0) {
-        value4 = *(__int64*)obj;
-        value5 = ptr3;
-        ptr2 = Actor_IsFollowing_2(value5, value4);
+        ptr2 = Actor_IsFollowing_2(ptr3, *(__int64*)obj);
         if ((unsigned char)ptr2 != 0) {
             ptr2 = *(__int64*)(obj + 8);
             *(int*)ptr2 += 1;

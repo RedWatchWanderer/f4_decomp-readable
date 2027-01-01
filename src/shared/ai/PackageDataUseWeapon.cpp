@@ -188,35 +188,33 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, u
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
-    const uint8_t value241 = *reinterpret_cast<const uint8_t*>(eDialData);
-    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value241));
-    const uint8_t value301 = *reinterpret_cast<const uint8_t*>(eDialData + 0x1);
-    *reinterpret_cast<uint8_t*>(self + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(value301));
-    const uint8_t value371 = *reinterpret_cast<const uint8_t*>(eDialData + 0x2);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(value371));
-    const uint8_t value441 = *reinterpret_cast<const uint8_t*>(eDialData + 0x3);
-    *reinterpret_cast<uint8_t*>(self + 0x1b) = static_cast<uint8_t>(static_cast<uint32_t>(value441));
-    const uint8_t value511 = *reinterpret_cast<const uint8_t*>(eDialData + 0x4);
-    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value511));
+    const uint8_t alwaysHit = *reinterpret_cast<const uint8_t*>(eDialData);
+    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(alwaysHit));
+    const uint8_t doNoDamage = *reinterpret_cast<const uint8_t*>(eDialData + 0x1);
+    *reinterpret_cast<uint8_t*>(self + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(doNoDamage));
+    const uint8_t crouch = *reinterpret_cast<const uint8_t*>(eDialData + 0x2);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(crouch));
+    const uint8_t holdFire = *reinterpret_cast<const uint8_t*>(eDialData + 0x3);
+    *reinterpret_cast<uint8_t*>(self + 0x1b) = static_cast<uint8_t>(static_cast<uint32_t>(holdFire));
+    const uint8_t volleyFire = *reinterpret_cast<const uint8_t*>(eDialData + 0x4);
+    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(volleyFire));
     const uint16_t value581 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
-    *reinterpret_cast<uint8_t*>(self + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value511)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
+    *reinterpret_cast<uint8_t*>(self + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(volleyFire)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
     const uint16_t value691 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
     *reinterpret_cast<uint16_t*>(self + 0x1e) = static_cast<uint16_t>(static_cast<uint32_t>(value691));
-    const uint16_t value771 = *reinterpret_cast<const uint16_t*>(eDialData + 0x8);
-    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(value771));
-    const uint16_t value851 = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
-    *reinterpret_cast<uint16_t*>(self + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(value851));
-    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(eDialData + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value931;
-    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(eDialData + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value991;
+    const uint16_t volleyShotsMin = *reinterpret_cast<const uint16_t*>(eDialData + 0x8);
+    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(volleyShotsMin));
+    const uint16_t volleyShotsMax = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
+    *reinterpret_cast<uint16_t*>(self + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(volleyShotsMax));
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(eDialData + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(eDialData + 0x10);
     return self;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2
 
 // @f4 0x140724250  shared/ai/PackageDataUseWeapon.cpp:126
 namespace ns_TESUseWeaponPackageData_Copy {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct PackageLocation{virtual ~PackageLocation();void* field8;void* field10;void* field18;PackageLocation* PackageLocation_ctor();void PackageLocation_Copy(const PackageLocation*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;PackageLocation* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* apCopy){TESUseWeaponPackageData* other=dynamic_cast<TESUseWeaponPackageData*>(apCopy);if(!other)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(other->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(other->target);}p30=other->p30;delete location;location=0;if(other->location){PackageLocation* p=(PackageLocation*)Allocate(sizeof(PackageLocation));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(other->location,false);}b18=other->b18;b19=other->b19;b1a=other->b1a;b1b=other->b1b;b1c=other->b1c;b1d=other->b1d;s1e=other->s1e;s20=other->s20;s22=other->s22;f24=other->f24;f28=other->f28;}
+struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct PackageLocation{virtual ~PackageLocation();void* field8;void* field10;void* field18;PackageLocation* PackageLocation_ctor();void PackageLocation_Copy(const PackageLocation*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;PackageLocation* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* apCopy){TESUseWeaponPackageData* pcopy=dynamic_cast<TESUseWeaponPackageData*>(apCopy);if(!pcopy)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(pcopy->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(pcopy->target);}p30=pcopy->p30;delete location;location=0;if(pcopy->location){PackageLocation* p=(PackageLocation*)Allocate(sizeof(PackageLocation));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(pcopy->location,false);}b18=pcopy->b18;b19=pcopy->b19;b1a=pcopy->b1a;b1b=pcopy->b1b;b1c=pcopy->b1c;b1d=pcopy->b1d;s1e=pcopy->s1e;s20=pcopy->s20;s22=pcopy->s22;f24=pcopy->f24;f28=pcopy->f28;}
 }   // namespace ns_TESUseWeaponPackageData_Copy
 
 // @f4 0x140724570  shared/ai/PackageDataUseWeapon.cpp:233
@@ -230,17 +228,15 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESUseWeaponPackageData_InitItem(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x30);
-        const uint64_t callResult1 = TESForm_GetFormByNumericID(value2);
+    const uint64_t attackTarget = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (attackTarget == 0) {
+        const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(self + 0x30));
         const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
         *reinterpret_cast<uint64_t*>(self + 0x30) = callResult2;
         return;
     }
-    const uint64_t callResult1 = PackageTarget_InitItem(value1);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x30);
-    const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
+    const uint64_t callResult1 = PackageTarget_InitItem(attackTarget);
+    const uint64_t callResult2 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(self + 0x30));
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = callResult3;
 }
@@ -249,9 +245,6 @@ void TESUseWeaponPackageData_InitItem(uint64_t self)
 // @f4 0x1407245c0  shared/ai/PackageDataUseWeapon.cpp:403
 
 extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
 void* MemoryManager_Allocate(unsigned char* buffer, unsigned size, unsigned arg3, bool arg4);
 void MemoryManager_Deallocate(unsigned char* buffer, void* ptr, bool arg3);
@@ -268,10 +261,7 @@ void TESUseWeaponPackageData::SetAttackTarget(PackageTarget* apTarg)
     {
         if (pAttackTarget == nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            PackageTarget* target = (PackageTarget*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+            PackageTarget* target = (PackageTarget*)MemoryManager::Instance().Allocate(0x18, 0, false);
             if (target != nullptr)
                 target = PackageTarget_ctor(target);
             pAttackTarget = target;
@@ -285,9 +275,7 @@ void TESUseWeaponPackageData::SetAttackTarget(PackageTarget* apTarg)
         if (target != nullptr)
         {
             PackageTarget_dtor(target);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, target, false);
+            MemoryManager::Instance().Deallocate(target, false);
         }
         memset(&pAttackTarget, 0, sizeof(pAttackTarget));
     }
@@ -364,18 +352,10 @@ namespace ns_TESUseWeaponPackageData_LoadGame {
 // Loads a saved record from a save-game reader: a run of 1-, 2- and 4-byte fields, a weapon form, then two
 // optional parts that are created and loaded only when their presence flag is set.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-
 // Allocates a block from the game heap.
 inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 
@@ -765,22 +745,14 @@ bool BGSLoadGameBuffer_LoadFormID_TESObjectWEAP(Reader* reader, TESObjectWEAP** 
 
 // @f4 0x140724fa0
 namespace ns_ActorPackageData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ActorPackageData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ActorPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ActorPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -788,22 +760,14 @@ void* ActorPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140725000
 namespace ns_TESUseWeaponPackageData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESUseWeaponPackageData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* TESUseWeaponPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     TESUseWeaponPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -811,13 +775,6 @@ void* TESUseWeaponPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140725060
 namespace ns_UseWeaponActorPackageData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void ActorPackageData_dtor(void* object);
 
@@ -834,9 +791,7 @@ void* UseWeaponActorPackageData::UseWeaponActorPackageData_scalar_deleting_dtor(
 {
 	this->UseWeaponActorPackageData::~UseWeaponActorPackageData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

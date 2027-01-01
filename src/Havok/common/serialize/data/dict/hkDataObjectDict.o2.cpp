@@ -3128,12 +3128,11 @@ extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 void hkDataClassDict::selfDestruct()
 {
     int value2 = m_memberInfo_m_capacityAndFlags;
-    hkMemoryAllocator* value3 = m_world->m_allocator;
-    int value4 = 0;
-    m_memberInfo_m_size = value4;
+    hkMemoryAllocator* allocator = m_world->m_allocator;
+    m_memberInfo_m_size = 0;
     if (value2 >= 0)
     {
-        value3->bufFree(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
+        allocator->bufFree(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
     }
     m_memberInfo_m_data = 0;
     m_memberInfo_m_capacityAndFlags = 0x80000000;
@@ -3149,12 +3148,12 @@ void hkDataClassDict::selfDestruct()
             sub->m10 = 0;
             if (value9 >= 0)
             {
-                value3->bufFree(sub->m8, (value9 & 0x3fffffff) * 0x10);
+                allocator->bufFree(sub->m8, (value9 & 0x3fffffff) * 0x10);
             }
             sub->m8 = 0;
             sub->m14 = 0x80000000;
-            Object5* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            result3->m58->blockFree(sub, 0x18);
+            Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            memoryRouter->m58->blockFree(sub, 0x18);
             cur += 8;
             ++index;
         } while (index < m_enums_m_size);
@@ -3163,7 +3162,7 @@ void hkDataClassDict::selfDestruct()
     m_enums_m_size = 0;
     if (value14 >= 0)
     {
-        value3->bufFree(m_enums_m_data, (value14 & 0x3fffffff) * 8);
+        allocator->bufFree(m_enums_m_data, (value14 & 0x3fffffff) * 8);
     }
     m_enums_m_data = 0;
     m_enums_m_capacityAndFlags = 0x80000000;
@@ -4812,14 +4811,13 @@ public:
 
 void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    if (value1 == 0) {
+    const uint32_t arrayType = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    if (arrayType == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
         *reinterpret_cast<uint32_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) * 4)) = static_cast<uint32_t>(val);
         *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     reinterpret_cast<DispatchInterface_2a*>(self)->setInt64(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
 }
@@ -4907,12 +4905,11 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
     Object2* cur3;
     int value = m_memberInfo_m_size - 1;
     __int64 value2 = (__int64)value;
-    void* value3 = (uint8_t*)m_memberInfo_m_data + (value2 << 5);
     if (value >= 0)
     {
         cur = value;
         cur2 = value2;
-        cur3 = (Object2*)value3;
+        cur3 = (Object2*)((uint8_t*)m_memberInfo_m_data + (value2 << 5));
         do
         {
             if (cur3->m0 == name)
@@ -4927,8 +4924,7 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
     }
     value7 = -1;
 L_35: ;
-    void* value8 = m_memberInfo_m_data;
-    (*(void**)((uint8_t*)value8 + ((__int64)value7 << 5) + 0x18)) = valuePtr;
+    (*(void**)((uint8_t*)m_memberInfo_m_data + ((__int64)value7 << 5) + 0x18)) = valuePtr;
 }
 }   // namespace ns_hkDataClassDict_setMemberDefault
 

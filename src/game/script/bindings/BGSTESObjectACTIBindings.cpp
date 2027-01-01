@@ -10,6 +10,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413f7680  game/script/bindings/BGSTESObjectACTIBindings.cpp:20
 struct Holder {
@@ -26,12 +27,8 @@ void GameScript_BindTESObjectACTITypeToScript(Holder* holder)
 namespace ns_GameScript_BindTESObjectACTIToScript {
 extern unsigned tls_index;                     // _tls_index
 extern "C" __declspec(thread) int etMemContextS;   // current allocation tag
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern const unsigned char BSScript_NativeFunction0_TESObjectACTI_bool_vftable[];
 
-extern "C" void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
-extern "C" void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 extern "C" void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* self, const char* aName, const char* aObjectName, bool aStatic, int aUserFlags);
 extern "C" void GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_IsRadio();
 
@@ -98,10 +95,7 @@ void BindTESObjectACTIToScript(BSTSmartPointer<BSScript::IVirtualMachine, BSTSma
 {
     AllocationTagScope scope(23);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    NativeFunction* method = (NativeFunction*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    NativeFunction* method = (NativeFunction*)MemoryManager::Instance().Allocate(0x58, 0, false);
     if (method != nullptr)
     {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(method, "IsRadio", "Activator", false, 0);
@@ -191,10 +185,6 @@ Function* BSScript_NativeFunction0_TESObjectACTI_bool_ctor(Function* object, voi
 
 // @f4 0x1413f7860
 namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -202,11 +192,7 @@ void* BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -139,8 +139,7 @@ uint32_t BGSSaveLoadThread_ThreadProc(char* self, char* arg1)
         uint32_t m3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
         for (;;) {
             char* value4 = *reinterpret_cast<char**>((self + 0x58));
-            uint32_t value5 = m3 | 0xffffffff;
-            reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
+            reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, m3 | 0xffffffff, 0);
             BGSSaveLoadThread_ExecuteTask(self);
             uint8_t value8 = *((self + 0x50));
             if (value8 == 0) {
@@ -199,8 +198,7 @@ extern void* imp_strcpy_s;
 void BGSSaveLoadManager_GetSaveDirectoryPath(BGSSaveLoadManager* self, void* apDirectoryPath)
 {
     reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcpy_s)(apDirectoryPath, 0x104, BSUtilities_pPersonalPath);
-    char* value2 = sLocalSavePath_uValue_str;
-    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcat_s)(apDirectoryPath, 0x104, value2);
+    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcat_s)(apDirectoryPath, 0x104, sLocalSavePath_uValue_str);
     reinterpret_cast<void (*)(void*, uint32_t)>(imp_CreateDirectoryA)(apDirectoryPath, 0);
 }
 }   // namespace ns_BGSSaveLoadManager_GetSaveDirectoryPath
@@ -278,16 +276,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesA(cons
 extern "C" __declspec(dllimport) int __stdcall SetFileAttributesA(const char* fileName, unsigned long attributes);
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* fileName);
 
-struct MemoryManager;
 struct BGSSaveLoadManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the game heap
-extern int MemoryManager_Instance_uiinitFence;            // heap init state (2 = ready)
 extern int iSaveGameBackupCount_uValue_str;            // number of backup copies to keep
 
 void BGSSaveLoadFile_dtor(char* fileName);
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
-void MemoryManager_Deallocate(MemoryManager* heap, void* block, bool aligned);
 void BGSSaveLoadManager_GetFullPath(BGSSaveLoadManager* manager, const char* fileName, char* fullPath, bool forSave);
 
 void BGSSaveLoadManager_CloseSaveFile(BGSSaveLoadManager* manager, char* apFile, bool abWrite)
@@ -297,10 +290,7 @@ void BGSSaveLoadManager_CloseSaveFile(BGSSaveLoadManager* manager, char* apFile,
 
     if (apFile) {
         BGSSaveLoadFile_dtor(apFile);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apFile, false);
+        MemoryManager::Instance().Deallocate(apFile, false);
     }
 
     if (abWrite) {
@@ -352,11 +342,6 @@ __declspec(dllimport) int DeleteFileA(const char*);
 
 extern char BSUtilities_pPersonalPath[];         // personal path
 extern const char* sLocalSavePath_uValue_str;    // local save path
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char*, unsigned*);
-void MemoryManager_Deallocate(void*, void*, bool);
 
 BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance(void);
 
@@ -394,9 +379,7 @@ void BGSSaveLoadManager::DeleteSaveFile(const char* apFileName, int aiDeviceID, 
     {
         if (strcmp(apFileName, mostRecentSaveGame) == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, mostRecentSaveGame, false);
+            MemoryManager::Instance().Deallocate(mostRecentSaveGame, false);
             pMostRecentSaveGame = nullptr;
         }
     }
@@ -738,8 +721,7 @@ void BGSSaveLoadManager::Quicksave()
         unsigned char result4 = BGSSaveLoadManager_SaveGame(this, pquicksaveFileName, -1, 0, 0);
         if (result4 != 0)
         {
-            void* result5 = BSFixedString_ctor_char(&tmp2, pquicksaveFileName);
-            BSFixedString_operator_assign_2(&QuicksaveFileName, result5);
+            BSFixedString_operator_assign_2(&QuicksaveFileName, BSFixedString_ctor_char(&tmp2, pquicksaveFileName));
             BSFixedString_dtor(&tmp2);
         }
         return;
@@ -1506,8 +1488,7 @@ extern void* imp_strcpy_s;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_GetPlayerLocationName(char* self, char* apLocationName)
 {
-    char* value1 = pPlayer;
-    char* rstrMap = TESObjectREFR_GetMapNameForLocation(value1);
+    char* rstrMap = TESObjectREFR_GetMapNameForLocation(pPlayer);
     char* result3 = BGSLocalizedString_QString(rstrMap);
     reinterpret_cast<void (*)(char*, uint32_t, char*)>(imp_strcpy_s)(apLocationName, 0x104, result3);
 }
@@ -1814,12 +1795,11 @@ bool LoadGameJob_Run(layout::BGSSaveLoadManager*, char*, uint32_t, uint32_t, uin
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSSaveLoadManager_LoadMostRecentSaveGame(layout::BGSSaveLoadManager* self)
 {
-    char* value1 = self->pMostRecentSaveGame;
-    if (value1 == 0) {
+    if (self->pMostRecentSaveGame == 0) {
         return false;
     }
-    uint32_t value2 = self->iMostRecentSaveGameDeviceID;
-    bool result3 = LoadGameJob_Run(self, value1, value2, 0, 0x1, 0x0);
+    uint32_t mostRecentSaveGameDeviceID = self->iMostRecentSaveGameDeviceID;
+    bool result3 = LoadGameJob_Run(self, self->pMostRecentSaveGame, mostRecentSaveGameDeviceID, 0, 0x1, 0x0);
     return result3;
 }
 }   // namespace ns_BGSSaveLoadManager_LoadMostRecentSaveGame
@@ -2295,12 +2275,11 @@ uint32_t BGSSaveLoadManager_BuildSaveGameList(layout::BGSSaveLoadManager*, uint3
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(layout::BGSSaveLoadManager* self)
 {
-    uint32_t value1 = self->PlayerIDNameMap.uiSize;
-    uint32_t value2 = self->PlayerIDNameMap.uiFree;
-    if (value1 == value2) {
+    uint32_t playerIDNameMapSize = self->PlayerIDNameMap.uiSize;
+    if (playerIDNameMapSize == self->PlayerIDNameMap.uiFree) {
         return BGSSaveLoadManager_BuildSaveGameList(self, 0);
     }
-    return value1;
+    return playerIDNameMapSize;
 }
 }   // namespace ns_BGSSaveLoadManager_FillPlayerIDNameMap
 
@@ -2474,11 +2453,11 @@ char* BSSaveDataSystemUtility_QInstance();
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_ChangeDisplayPlayerID(char* self, char* aNewID)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xD8));
-    if (aNewID != value1) {
+    char* oldDisplayPlayerID = *reinterpret_cast<char**>((self + 0xD8));
+    if (aNewID != oldDisplayPlayerID) {
         *reinterpret_cast<char**>((self + 0xD8)) = aNewID;
-        char* result2 = BSSaveDataSystemUtility_QInstance();
-        *reinterpret_cast<char**>((result2 + 0x18)) = aNewID;
+        char* saveDataSystemUtility = BSSaveDataSystemUtility_QInstance();
+        *reinterpret_cast<char**>((saveDataSystemUtility + 0x18)) = aNewID;
     }
 }
 }   // namespace ns_BGSSaveLoadManager_ChangeDisplayPlayerID
@@ -2711,13 +2690,8 @@ void BGSSaveLoadManager::RemovePlayerID(unsigned __int64 aID)
 // @f4 0x140cf1de0  game/savegame/BGSSaveLoadManager.cpp:4570
 namespace ns_BGSSaveLoadManager_CleanUpSaveLoadFile {
 struct BGSSaveLoadFile;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 extern void BGSSaveLoadFile_dtor(BGSSaveLoadFile* cache);
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct BGSSaveLoadManager {
     void BGSSaveLoadManager_CleanUpSaveLoadFile();
@@ -2731,9 +2705,7 @@ void BGSSaveLoadManager::BGSSaveLoadManager_CleanUpSaveLoadFile()
     BGSSaveLoadFile* oldCache = pSaveLoadFile;
     if (oldCache) {
         BGSSaveLoadFile_dtor(oldCache);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldCache, false);
+        MemoryManager::Instance().Deallocate(oldCache, false);
         pSaveLoadFile = 0;
     }
 }
@@ -2972,63 +2944,47 @@ void atexit_BSPathManager_QInstance_instance();
 
 void BGSSaveLoadManager::StartLoadGame()
 {
-    void* result13;
-    void* result14;
-    void* result15;
-    void* result16;
-    void* result17;
-    void* result18;
-    void* result19;
     unsigned char result20;
-    void* result21;
-    void* result22;
-    void* result23;
-    void* result24;
-    void* result25;
-    void* result26;
-    void* result27;
-    void* result35;
     BSFadeNode_bFadeEnabled = 0;
     BSFadeNode_bDrawFadingEnabled = 0;
     BSFadeNode_iFadeEnableCounter = 0;
     void* result = SendHUDMessage_CloseHUD(this);
-    void* result2 = PipboyDataManager_Clear(BSTSingletonSDMBase_pinstanceS_PipboyDataManager);
-    void* result3 = TaskQueueInterface_ForceFlushQueues(TaskQueueInterface_pInstance);
+    PipboyDataManager_Clear(BSTSingletonSDMBase_pinstanceS_PipboyDataManager);
+    TaskQueueInterface_ForceFlushQueues(TaskQueueInterface_pInstance);
     TaskQueueInterface_bActive = 0;
     Main_bGameSystemsShouldUpdate = 1;
-    void* result4 = GameVM_FreezeAndWait(BSTSingletonSDMBase_pinstanceS_GameVM);
-    void* result5 = TES_CancelMasterFileLoads(tes);
-    void* result6 = ModelLoader_CancelAllFiles(BSTSingletonSDMBase_pinstanceS_ModelLoader);
+    GameVM_FreezeAndWait(BSTSingletonSDMBase_pinstanceS_GameVM);
+    TES_CancelMasterFileLoads(tes);
+    ModelLoader_CancelAllFiles(BSTSingletonSDMBase_pinstanceS_ModelLoader);
     Script_m_cButtonValue = 0xff;
     Script_m_iButtonOwner = 0;
-    void* result7 = Script_ClearOptimizations();
-    void* result8 = ScriptLocals_ClearOptimizations();
-    void* result9 = BSAudioManager_QInstance();
-    void* result10 = BSAudioManager_KillAll(result9, 0, 0x3e8);
-    void* result11 = TESWaterSystem_ResetWaterDisplacementSimulation(BSTSingletonSDMBase_pinstanceS_TESWaterSystem);
-    void* result12 = TESTrapListener_Revert();
+    Script_ClearOptimizations();
+    ScriptLocals_ClearOptimizations();
+    BSAudioManager_KillAll(BSAudioManager_QInstance(), 0, 0x3e8);
+    TESWaterSystem_ResetWaterDisplacementSimulation(BSTSingletonSDMBase_pinstanceS_TESWaterSystem);
+    TESTrapListener_Revert();
     int flags = uiQueuedTasks;
     if ((((((signed char)flags) >= 0 && (flags & 0x40) == 0) && (flags & 4) == 0) && (flags & 0x100) == 0) && (flags & 0x8000) == 0)
     {
-        result13 = UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
+        UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
     }
     else
     {
-        result14 = TES_ShowLoadingMenu(tes, 0, 0, 0);
+        TES_ShowLoadingMenu(tes, 0, 0, 0);
     }
     if (BSTSingletonSDMBase_pinstanceS_VATS->eMode != 0)
     {
-        result15 = VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_VATS, 1, 0, 0);
-        result16 = VATS_SetMode(BSTSingletonSDMBase_pinstanceS_VATS, VATS::VATS_MODE_NONE);
-        result17 = BSTimer_SetGlobalTimeMultiplier(appTimer, 1.0f, 1);
+        VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_VATS, 1, 0, 0);
+        VATS_SetMode(BSTSingletonSDMBase_pinstanceS_VATS, VATS::VATS_MODE_NONE);
+        BSTimer_SetGlobalTimeMultiplier(appTimer, 1.0f, 1);
     }
     do
     {
         if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
         {
             BSPathManager_QInstance_local_static_guard |= 1;
-            result18 = BSPathManager_ctor(BSPathManager_QInstance_instance);
-            result19 = atexit_atonexit(atexit_BSPathManager_QInstance_instance);
+            BSPathManager_ctor(BSPathManager_QInstance_instance);
+            atexit_atonexit(atexit_BSPathManager_QInstance_instance);
         }
         result20 = BSPathManager_QIdle(BSPathManager_QInstance_instance);
         if (result20 != 0)
@@ -3038,24 +2994,24 @@ void BGSSaveLoadManager::StartLoadGame()
         if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
         {
             BSPathManager_QInstance_local_static_guard |= 1;
-            result21 = BSPathManager_ctor(BSPathManager_QInstance_instance);
-            result22 = atexit_atonexit(atexit_BSPathManager_QInstance_instance);
+            BSPathManager_ctor(BSPathManager_QInstance_instance);
+            atexit_atonexit(atexit_BSPathManager_QInstance_instance);
         }
-        result23 = BSPathManager_Update(BSPathManager_QInstance_instance, 0);
-        result24 = NavMeshObstacleManager_Update(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager);
-        result25 = DynamicNavmesh_Update(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
+        BSPathManager_Update(BSPathManager_QInstance_instance, 0);
+        NavMeshObstacleManager_Update(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager);
+        DynamicNavmesh_Update(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
     } while (1);
     if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
     {
         BSPathManager_QInstance_local_static_guard |= 1;
-        result26 = BSPathManager_ctor(BSPathManager_QInstance_instance);
-        result27 = atexit_atonexit(atexit_BSPathManager_QInstance_instance);
+        BSPathManager_ctor(BSPathManager_QInstance_instance);
+        atexit_atonexit(atexit_BSPathManager_QInstance_instance);
     }
-    void* result28 = BSPathManager_CancelCurrentPathsAndPause(BSPathManager_QInstance_instance);
-    void* result29 = DynamicNavmesh_RemoveNavmeshesForCreatedObjects(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    void* result30 = DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    void* result31 = MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, MovementAvoidBoxResultSignal::RESULT_FAIL);
-    void* result32 = BGSDynamicPersistenceManager_DemoteQueuedActors(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
+    BSPathManager_CancelCurrentPathsAndPause(BSPathManager_QInstance_instance);
+    DynamicNavmesh_RemoveNavmeshesForCreatedObjects(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
+    DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
+    MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, MovementAvoidBoxResultSignal::RESULT_FAIL);
+    BGSDynamicPersistenceManager_DemoteQueuedActors(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
     if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager == 0)
     {
         cBuffer_32_BGSSaveLoadManager = BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase;
@@ -3065,11 +3021,11 @@ void BGSSaveLoadManager::StartLoadGame()
         cBuffer_48_BGSSaveLoadManager = 0;
         BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = BSTSingletonSDMOpStaticBuffer_cBuffer_CombatObjectSharedSaveLoadManager;
     }
-    void* result33 = GameVM_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_GameVM);
-    void* result34 = BSInputEnableManager_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager);
+    GameVM_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_GameVM);
+    BSInputEnableManager_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager);
     if (ImageSpaceManager_pInstance->m18->m30 != 0)
     {
-        result35 = ImageSpaceEffectDepthOfField_DoStandard(ImageSpaceManager_pInstance->m18->m30);
+        ImageSpaceEffectDepthOfField_DoStandard(ImageSpaceManager_pInstance->m18->m30);
     }
 }
 }   // namespace ns_BGSSaveLoadManager_StartLoadGame
@@ -3359,13 +3315,10 @@ struct SaveLoadContextOwner {
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern SaveLoadNotificationOwner* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 extern SaveLoadContextOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern SaveLoadNotificationRegistration BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void BGSSaveLoadManager_CleanUpSaveLoadFile(BGSSaveLoadManager* state);
 void* BSSystemUtility_QInstance();
 void BSSystemUtility_SetLostFocus(void* object, bool enabled);
@@ -3379,10 +3332,7 @@ void BGSSaveLoadManager_SysUtilSaveCompleteCallback(uint32_t aeResult, const voi
     pSaveLoadManager->SaveDataIconEncodedImage_iSize = 0;
     void* buffer = pSaveLoadManager->SaveDataIconEncodedImage_pBuffer;
     if (buffer) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
         pSaveLoadManager->SaveDataIconEncodedImage_pBuffer = 0;
     }
 
@@ -3480,12 +3430,9 @@ extern layout::BGSSaveLoadManager* pSaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
 {
-    char* result1 = BSSaveDataSystemUtility_QInstance();
-    char* value2 = *reinterpret_cast<char**>(result1);
-    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, const char*, uint32_t, uint32_t)>(result1))[5](result1, "-SAVE-", 0, 0);
-    layout::BGSSaveLoadManager* value4 = pSaveLoadManager;
-    bool value5 = result3 != 0;
-    value4->bHasSaveData = value5;
+    char* saveDataSystemUtility = BSSaveDataSystemUtility_QInstance();
+    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, const char*, uint32_t, uint32_t)>(saveDataSystemUtility))[5](saveDataSystemUtility, "-SAVE-", 0, 0);
+    pSaveLoadManager->bHasSaveData = result3 != 0;
 }
 }   // namespace ns_BGSSaveLoadManager_SysUtilDeleteCompleteCallback
 
@@ -3565,8 +3512,6 @@ unsigned __int64 TranslateFileIDToPlayerID(const char* apFileID)
 namespace ns_GenerateMetadata {
 struct OwnedObject;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 class BGSSaveLoadManager;
 extern BGSSaveLoadManager* pSaveLoadManager;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -3592,10 +3537,6 @@ struct BGSSaveLoadFile {
     char name[0x100];
 };
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
-
 void BGSSaveLoadFileEntry_ctor(SaveFileEntry* entry, const char* name, int flags);
 void BGSSaveLoadHeader_LoadHeaderData(BGSSaveLoadFile* file, SaveFileEntry* entry);
 bool BGSSaveLoadManager_IsSaveFileNameCustom(void* manager, const char* name);
@@ -3615,14 +3556,10 @@ void GenerateMetadata(BGSSaveLoadFile* apfile)
 
     if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, apfile->name)) {
         size_t length = strlen(apfile->name);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        char* copy = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, length + 1, 0, false);
+        char* copy = (char*)MemoryManager::Instance().Allocate(length + 1, 0, false);
         strcpy_s(copy, length + 1, apfile->name);
         char* oldName = entry.name;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)oldName, 0);
+        MemoryManager::Instance().Deallocate((OwnedObject*)oldName, false);
         entry.name = copy;
     }
 
@@ -4109,9 +4046,9 @@ struct TimeHolder {
 
 int SaveFileSort(TimeHolder* apCompare1, TimeHolder* apCompare2)
 {
-    FILETIME firstTime = apCompare1->FileTime;
+    FILETIME time1 = apCompare1->FileTime;
     FILETIME time2 = apCompare2->FileTime;
-    return CompareFileTime(&firstTime, &time2);
+    return CompareFileTime(&time1, &time2);
 }
 
 // @f4 0x140cf4900  bsmain/BSQueuedResourceCollection.h:216
@@ -4387,12 +4324,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BGSSaveLoadFileEntry_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -4400,9 +4332,7 @@ void ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(ElementList* arArray,
     for (Element* element : *arArray) {
         if (element) {
             BGSSaveLoadFileEntry_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -4640,18 +4570,6 @@ namespace ns_BSTArray_ForEach_BGSSaveLoadFileEntry {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class Item;
 
 void BGSSaveLoadFileEntry_dtor(Item* item);
@@ -4673,7 +4591,7 @@ uint32_t BSTArray_ForEach_BGSSaveLoadFileEntry(ItemArray* items)
         if (item)
         {
             BGSSaveLoadFileEntry_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -5144,10 +5062,6 @@ struct BSTScatterTableBase
 // record.
 typedef void (*NamedEntryVisitor)(BSTScatterTableEntry_BSFixedString_BSFixedString* entry, BSFixedString* second);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* self, uint32_t* state);
-
 // Drops every record of the table: each record still holding a block is handed to `visitor`
 // first, then both of its strings are released and the block is forgotten. With `release` the
 // block of records itself goes back to the memory manager and the table is emptied; either
@@ -5173,10 +5087,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(BS
 
         if (abFreeMemory) {
             void* block = table->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -5191,18 +5102,6 @@ void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(BS
 
 // @f4 0x140cf5c70  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiPointer_CombatObjectBase {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
-extern int MemoryManager_Instance_uiinitFence;            // its initialisation state (2 once set up)
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-// The memory manager, set up on first use.
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
 class CombatObjectBase
 {
@@ -5277,7 +5176,7 @@ void HashMap::BSTScatterTableBase_KillTable_NiPointer_CombatObjectBase(void (*aF
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries = m_entries;
-			GetMemoryManager().Deallocate(entries, false);
+			MemoryManager::Instance().Deallocate(entries, false);
 			m_capacity = 0;
 			m_entries = 0;
 		}
@@ -5297,10 +5196,6 @@ class BSFixedString {
 public:
     ~BSFixedString();
 };
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 
 // One table entry: the entry's key/name string and the value handle.
 // src: reasoned name (0x18-byte element cleared here)
@@ -5343,9 +5238,7 @@ void ScriptTable_Clear(BSTScatterTableBase* self,
 
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned___int64_BSFixedString* block = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             self->uiSize = 0;
             self->pTable = 0;
         }
@@ -6085,8 +5978,7 @@ void BSFixedString_ctor_2(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTScatterTableEntry_ctor_uint64_BSFixedString(layout::BSTScatterTableEntry_unsigned_int64* self, char* apNext, char* aKey, char* aValue)
 {
-    char* value1 = *reinterpret_cast<char**>(aKey);
-    *reinterpret_cast<char**>(&self->Key) = value1;
+    *reinterpret_cast<char**>(&self->Key) = *reinterpret_cast<char**>(aKey);
     BSFixedString_ctor_2((reinterpret_cast<char*>(&self->Value)), aValue);
     self->pNext = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int64*>(apNext);
     return reinterpret_cast<char*>(self);
@@ -6473,11 +6365,7 @@ struct BSTScatterTableBase
     BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pTable;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 void BSTScatterTableKernel_NoOpFunctor_uint64_CombatObjectBase(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* apEntry, CombatObjectBase** apValue);
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
 // src: reasoned from PC_PDB_2019 0x140364e60
 void BSTScatterTableBase_dtor_uint64_CombatObjectBase(BSTScatterTableBase* apThis)
@@ -6503,9 +6391,7 @@ void BSTScatterTableBase_dtor_uint64_CombatObjectBase(BSTScatterTableBase* apThi
             ++pEntry;
         }
         pEntry = apThis->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pEntry, false);
+        MemoryManager::Instance().Deallocate(pEntry, false);
         apThis->uiSize = 0;
         apThis->uiFree = 0;
         apThis->pTable = 0;
@@ -6529,11 +6415,6 @@ struct PoolTable2;
 
 void BSTScatterTableKernel_NoOpFunctor_uint64_BSFixedString(void*, void*);
 void BSFixedString_dtor(void*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct PoolTable2
 {
@@ -6575,11 +6456,7 @@ void BSTScatterTableBase_dtor_uint64_BSFixedString(void* tablePtr)
             } while (remaining != 0);
         }
         PoolEntry2* released = table->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)released, 0);
+        MemoryManager::Instance().Deallocate((OwnedObject*)released, false);
         table->count = 0;
         table->unk08 = 0;
         table->entries = nullptr;
@@ -6648,8 +6525,7 @@ void BSTSmartPointer_dtor_BoundScript(layout::BSTSmartPointer_BoundScript* self)
         if (interlockedDecrement == 0) {
             BSScript_BoundScript_ClearProperties(value1);
             BSFixedString_dtor((reinterpret_cast<char*>(&value1->sType)));
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
@@ -6686,8 +6562,7 @@ void BGSSaveLoadThread_dtor(char* self)
 {
     *reinterpret_cast<char**>((self + 0x700)) = 0;
     *reinterpret_cast<char**>((self + 0x80)) = BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x58));
-    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
+    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((self + 0x58)));
     BSThread_dtor(self);
 }
 }   // namespace ns_BGSSaveLoadThread_dtor
@@ -6732,10 +6607,7 @@ namespace ns_BSScript_MergedBoundScript_dtor {
 // +8 and another sub-object whose destructor is BSScript_BoundScript_ClearProperties.
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 void BSScript_BoundScript_ClearProperties(void* object);
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 }
 
 class BSFixedString {
@@ -6762,17 +6634,13 @@ void BSScript_MergedBoundScript_dtor(MergedBoundScript* self)
     if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
         BSScript_BoundScript_ClearProperties(p);
         p->sType.~BSFixedString();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     p = self->pkChildScript;
     if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
         BSScript_BoundScript_ClearProperties(p);
         p->sType.~BSFixedString();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 }
 }   // namespace ns_BSScript_MergedBoundScript_dtor
@@ -6789,8 +6657,7 @@ void SavefileMetadata_dtor(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x148));
     if (value1 != 0) {
-        int value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -6798,8 +6665,7 @@ void SavefileMetadata_dtor(char* self)
     }
     char* value5 = *reinterpret_cast<char**>((self + 0x138));
     if (value5 != 0) {
-        int value6 = MemoryManager_Instance_uiinitFence;
-        if (value6 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
@@ -6807,8 +6673,7 @@ void SavefileMetadata_dtor(char* self)
     }
     char* value9 = *reinterpret_cast<char**>((self + 0x128));
     if (value9 != 0) {
-        int value10 = MemoryManager_Instance_uiinitFence;
-        if (value10 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value9, false);
@@ -6819,19 +6684,10 @@ void SavefileMetadata_dtor(char* self)
 
 // @f4 0x140cf8560  bsscript/BSScriptBoundScript.h:147
 namespace ns_BSScript_BoundScript_operator_delete {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSScript_BoundScript_operator_delete(void* apMem)
 {
     if (apMem != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apMem, 0);
+        MemoryManager::Instance().Deallocate(apMem, false);
     }
 }
 }   // namespace ns_BSScript_BoundScript_operator_delete
@@ -6852,10 +6708,8 @@ void BSFixedString_operator_assign(char*, char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 AsyncRequest* BGSSaveLoadThread_AsyncRequest_operator_assign(AsyncRequest* arg0, AsyncRequest* arg1)
 {
-    uint32_t value1 = arg1->TaskTypeID;
-    arg0->TaskTypeID = value1;
-    BGSSaveLoadFile* value2 = arg1->Savefile;
-    arg0->Savefile = value2;
+    arg0->TaskTypeID = arg1->TaskTypeID;
+    arg0->Savefile = arg1->Savefile;
     char* value3 = *reinterpret_cast<char**>(((reinterpret_cast<char*>(&arg1->PreviousSaveToDelete)) - 0x8));
     *reinterpret_cast<char**>(((reinterpret_cast<char*>(&arg0->PreviousSaveToDelete)) - 0x8)) = value3;
     BSFixedString_operator_assign((reinterpret_cast<char*>(&arg0->PreviousSaveToDelete)), (reinterpret_cast<char*>(&arg1->PreviousSaveToDelete)));
@@ -6865,22 +6719,14 @@ AsyncRequest* BGSSaveLoadThread_AsyncRequest_operator_assign(AsyncRequest* arg0,
 
 // @f4 0x140cf87a0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_BGSSaveLoadFileEntry_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveLoadFileEntry_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_BGSSaveLoadFileEntry_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         BGSSaveLoadFileEntry_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -6893,8 +6739,7 @@ void BGSLocation_HandleLocationLoad(char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call(void* self, char* akKey)
 {
-    char* value1 = *reinterpret_cast<char**>(akKey);
-    BGSLocation_HandleLocationLoad(value1);
+    BGSLocation_HandleLocationLoad(*reinterpret_cast<char**>(akKey));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call
@@ -6947,18 +6792,11 @@ void ObsoleteSaveCallback_operator_call(const void*, bool acButtonPressed)
 // @f4 0x140cf8880
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_BGSSaveLoadThread {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BGSSaveLoadThread(void** self, uint32_t flags) {
@@ -6986,12 +6824,6 @@ public:
     BSTMessageQueue* BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_scalar_deleting_dtor(uint32_t flags);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 template <>
 BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>*
 BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_scalar_deleting_dtor(uint32_t flags)
@@ -6999,9 +6831,7 @@ BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::BSTMessageQueue_BGSSaveLoadThr
     this->BSTMessageQueue::~BSTMessageQueue();
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7011,18 +6841,8 @@ BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::BSTMessageQueue_BGSSaveLoadThr
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_BSTSetKeyValuePolicy {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -7037,10 +6857,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_BSTSetKeyValuePolicy
 // @f4 0x140cf8980
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadManager {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSTScatterTableEntry_BSFixedString_BSFixedString {
     void* Key;
@@ -7054,10 +6870,7 @@ extern "C" BSTScatterTableEntry_BSFixedString_BSFixedString* BSTScatterTableEntr
     BSFixedString_dtor(&self->Value);
     BSFixedString_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7065,18 +6878,8 @@ extern "C" BSTScatterTableEntry_BSFixedString_BSFixedString* BSTScatterTableEntr
 
 // @f4 0x140cf89f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_CombatObjectBase {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_CombatObjectBase(void** self, uint32_t flags) {
@@ -7094,10 +6897,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_CombatObjectBase(void** s
 
 // @f4 0x140cf8a60
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSFixedString {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSFixedString(layout::BSTScatterTableEntry_unsigned_int64* apArg1, int apArg2)
@@ -7106,11 +6905,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSFixedString(layout::BST
     BSFixedString_dtor(&apArg1->Value, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7141,11 +6936,6 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* NiPointer_bhkCharProxyController_scalar_deleting_dtor(NiPointer_bhkCharProxyController* apArg1, int apArg2)
 {
     if (apArg1->m_pObject != 0)
@@ -7158,11 +6948,7 @@ void* NiPointer_bhkCharProxyController_scalar_deleting_dtor(NiPointer_bhkCharPro
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7170,10 +6956,6 @@ void* NiPointer_bhkCharProxyController_scalar_deleting_dtor(NiPointer_bhkCharPro
 
 // @f4 0x140cf8b40
 namespace ns_BGSSaveLoadThread_AsyncRequest_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* BGSSaveLoadThread_AsyncRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7181,11 +6963,7 @@ void* BGSSaveLoadThread_AsyncRequest_scalar_deleting_dtor(void* apArg1, int apAr
     BSFixedString_dtor((char*)apArg1 + 0x18);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7193,22 +6971,14 @@ void* BGSSaveLoadThread_AsyncRequest_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x140cf8ba0
 namespace ns_BGSSaveLoadFile_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveLoadFile_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveLoadFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveLoadFile_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7216,22 +6986,14 @@ void* BGSSaveLoadFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140cf8c00
 namespace ns_BGSSaveLoadFileEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveLoadFileEntry_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveLoadFileEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveLoadFileEntry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7239,22 +7001,14 @@ void* BGSSaveLoadFileEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140cf8c60
 namespace ns_BGSSaveLoadManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveLoadManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveLoadManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveLoadManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7274,12 +7028,8 @@ struct BGSSaveLoadThread
     void* AsyncSaveLoadOperationQueue_pLLQueue; // +0x700
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
 void* BGSSaveLoadThread_scalar_deleting_dtor(BGSSaveLoadThread* apArg1, int apArg2)
@@ -7290,11 +7040,7 @@ void* BGSSaveLoadThread_scalar_deleting_dtor(BGSSaveLoadThread* apArg1, int apAr
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7310,10 +7056,6 @@ struct BoundScript
     void* sType; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSScript_BoundScript_ClearProperties(void*, int);
 
@@ -7323,11 +7065,7 @@ void* BSScript_BoundScript_scalar_deleting_dtor(BoundScript* apArg1, int apArg2)
     BSFixedString_dtor(&apArg1->sType);
     if ((apArg2 & 1) != 0 && apArg1 != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7344,12 +7082,8 @@ struct CombatObjectSharedSaveLoadManager
 };
 
 extern __declspec(thread) void* CombatObjectSaveLoadManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager;
 void* BSTScatterTableBase_dtor_uint64_CombatObjectBase(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatObjectSharedSaveLoadManager_scalar_deleting_dtor(CombatObjectSharedSaveLoadManager* apArg1, int apArg2)
 {
@@ -7358,11 +7092,7 @@ void* CombatObjectSharedSaveLoadManager_scalar_deleting_dtor(CombatObjectSharedS
     BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7370,13 +7100,6 @@ void* CombatObjectSharedSaveLoadManager_scalar_deleting_dtor(CombatObjectSharedS
 
 // @f4 0x140cf8e40
 namespace ns_LoadGameMissingContentCallBack_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
@@ -7390,9 +7113,7 @@ void* IMessageBoxCallback::LoadGameMissingContentCallBack_scalar_deleting_dtor(u
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -7400,22 +7121,14 @@ void* IMessageBoxCallback::LoadGameMissingContentCallBack_scalar_deleting_dtor(u
 
 // @f4 0x140cf8e90
 namespace ns_BSScript_MergedBoundScript_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSScript_MergedBoundScript_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSScript_MergedBoundScript_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSScript_MergedBoundScript_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7423,13 +7136,6 @@ void* BSScript_MergedBoundScript_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140cf8ef0
 namespace ns_ObsoleteSaveCallback_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
@@ -7443,9 +7149,7 @@ void* IMessageBoxCallback::ObsoleteSaveCallback_scalar_deleting_dtor(unsigned in
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -7453,11 +7157,6 @@ void* IMessageBoxCallback::ObsoleteSaveCallback_scalar_deleting_dtor(unsigned in
 
 // @f4 0x140cf8f40
 namespace ns_PlayerIDUpdater_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace PlayerDifficultySettingChanged {
     struct Event;
 }
@@ -7483,10 +7182,7 @@ void* ScalarDeletingDestructor(PlayerIDUpdater* object, unsigned int flags)
 {
     object->PlayerIDUpdater::~PlayerIDUpdater();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7727,8 +7423,7 @@ void BSFixedString_ctor_2(char*, char*);
 void BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
     if (apEntry != 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>(aKey);
-        *reinterpret_cast<uint32_t*>(apEntry) = value1;
+        *reinterpret_cast<uint32_t*>(apEntry) = *reinterpret_cast<uint32_t*>(aKey);
         BSFixedString_ctor_2((apEntry + 0x8), aValue);
         *reinterpret_cast<char**>((apEntry + 0x10)) = apNext;
     }
@@ -7743,8 +7438,7 @@ void BSFixedString_ctor_2(char*, char*);
 void BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(layout::BSTScatterTableEntry_unsigned_int64* apEntry, char* apNext, char* aKey, char* aValue)
 {
     if (apEntry != 0) {
-        char* value1 = *reinterpret_cast<char**>(aKey);
-        *reinterpret_cast<char**>(&apEntry->Key) = value1;
+        *reinterpret_cast<char**>(&apEntry->Key) = *reinterpret_cast<char**>(aKey);
         BSFixedString_ctor_2((reinterpret_cast<char*>(&apEntry->Value)), aValue);
         apEntry->pNext = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int64*>(apNext);
     }
@@ -7989,10 +7683,8 @@ void BGSSaveLoadFileEntry_LoadData(char*);
 void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, char* afThreshold)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x3C));
-    *reinterpret_cast<uint32_t*>(afProgress) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x40));
-    *reinterpret_cast<uint32_t*>(afThreshold) = value3;
+    *reinterpret_cast<uint32_t*>(afProgress) = *reinterpret_cast<uint32_t*>((self + 0x3C));
+    *reinterpret_cast<uint32_t*>(afThreshold) = *reinterpret_cast<uint32_t*>((self + 0x40));
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayerLevelProgress
 
@@ -8113,11 +7805,11 @@ uint32_t BSTArray_InsertUninitialized_BSStringT(char* self, uint32_t aiIndex)
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* buffer = *reinterpret_cast<char**>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, buffer, allocSize, aiIndex, 0x10);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSStringT
@@ -8636,10 +8328,6 @@ template void BSTDefaultScatterTable<unsigned __int64, BSFixedString>::TableBase
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release {
 extern "C" void BSScript_BoundScript_ClearProperties();
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BoundScript {
     volatile long uiRefCount;
@@ -8655,10 +8343,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release(Bo
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_BoundScript_ClearProperties();
         BSFixedString_dtor(&apPtr->unk08);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release
@@ -8677,11 +8362,6 @@ template bool BSTDefaultScatterTable<unsigned __int64, BSFixedString>::TableBase
 
 // @f4 0x140cfbc50  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_RemoveLast_BSStringT {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct BSTArray {
     uint8_t unk00[8];
     void** pBuffer;
@@ -8695,10 +8375,7 @@ extern "C" void BSTArray_RemoveLast_BSStringT(BSTArray* self)
     void** slot = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pBuffer) + (static_cast<uint64_t>(idx) << 4));
     void* ptr = *slot;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
         *slot = nullptr;
     }
     --self->iSize;

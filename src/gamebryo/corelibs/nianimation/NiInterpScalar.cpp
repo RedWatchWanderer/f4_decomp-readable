@@ -17,17 +17,11 @@ float NiInterpScalar::Linear(float fTime, float fP, float fQ)
 // @f4 0x141c56cb0  gamebryo/corelibs/nianimation/NiInterpScalar.cpp:28
 float NiInterpScalar::Bezier(float fTime, float fP, float fDP, float fQ, float fDQ)
 {
-    const float value331 = 2.0f;
-    const float value491 = 3.0f;
-    const float value631 = 2.0f;
-    return ((((((((fDP + fDQ) - ((fQ - fP) * value631)) * fTime) + (((fQ - fP) * value491) - ((fDP * value331) + fDQ))) * fTime) + fDP) * fTime) + fP);
+    return ((((((((fDP + fDQ) - ((fQ - fP) * 2.0f)) * fTime) + (((fQ - fP) * 3.0f) - ((fDP * 2.0f) + fDQ))) * fTime) + fDP) * fTime) + fP);
 }
 
 // @f4 0x141c56d30  gamebryo/corelibs/nianimation/NiInterpScalar.cpp:40
 float NiInterpScalar::TCB(float fTime, float fP, float fPDD, float fQ, float fQDS)
 {
-    const float value331 = 2.0f;
-    const float value491 = 3.0f;
-    const float value631 = 2.0f;
-    return ((((((((fPDD + fQDS) - ((fQ - fP) * value631)) * fTime) + (((fQ - fP) * value491) - ((fPDD * value331) + fQDS))) * fTime) + fPDD) * fTime) + fP);
+    return ((((((((fPDD + fQDS) - ((fQ - fP) * 2.0f)) * fTime) + (((fQ - fP) * 3.0f) - ((fPDD * 2.0f) + fQDS))) * fTime) + fPDD) * fTime) + fP);
 }

@@ -8,31 +8,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Actor.h"
 #include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413f0b00  game/script/bindings/BGSTESGlobalBindings.cpp:43
 namespace ns_GameScript_BindTESGlobalToScript {
-extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
-
-// src: PC_PDB_2019 (MemoryManager::Allocate, MemoryManager::UpdateInitState)
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned) throw();
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
     static void Release(T* p)
@@ -118,7 +97,7 @@ class IFunction : public BSIntrusiveRefCounted {
 public:
     virtual ~IFunction();
 
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 };
 

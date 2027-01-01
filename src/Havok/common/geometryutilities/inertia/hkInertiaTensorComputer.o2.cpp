@@ -2,6 +2,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkInertiaTensorComputer
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkInertiaTensorComputer.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkInertiaTensorComputer[64];
 
 // @f4 0x141767590  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1452
@@ -40,16 +41,9 @@ public:
                                      const hkSimdFloat32 &, hkVector4f &,
                                      hkMatrix3f &);
 };
-class hkInertiaTensorComputer {
-public:
-  static hkResult computeBoxVolumeMassProperties(const hkVector4f &, float,
-                                                 hkMassProperties &);
-  static void computeGeometryVolumeMassProperties(const hkGeometry *, float,
-                                                  hkMassProperties &);
-};
 // src: PC_PDB_2019 0x141767590
-void hkInertiaTensorComputer::computeGeometryVolumeMassProperties(
-    const hkGeometry *geom, float mass, hkMassProperties &result) {
+void hkInertiaTensorComputer::computeGeometryVolumeMassProperties(const hkGeometry* geom, float mass, hkMassProperties& result)
+{
   hkSimdFloat32 m = hkSimdFloat32::convert(_mm_set1_ps(mass));
   m.setSelect(m.lessEqualZero(), hkSimdFloat32::getConstant<HK_QUADREAL_1>(),
               m);

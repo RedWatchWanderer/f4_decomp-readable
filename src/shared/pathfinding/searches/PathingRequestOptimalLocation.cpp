@@ -219,14 +219,10 @@ public:
 void PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    const float value3 = *reinterpret_cast<const float*>(self + 0x140);
-    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(self + 0x144);
-    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
-    const float value9 = *reinterpret_cast<const float*>(self + 0x148);
-    reinterpret_cast<DispatchInterface_45*>(arStream)->DoWrite(value9);
-    const float value12 = *reinterpret_cast<const float*>(self + 0x14c);
-    reinterpret_cast<DispatchInterface_60*>(arStream)->DoWrite(value12);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x140));
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x144));
+    reinterpret_cast<DispatchInterface_45*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x148));
+    reinterpret_cast<DispatchInterface_60*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x14c));
 }
 
 // @f4 0x140797bb0  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:102
@@ -390,13 +386,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocati
 
 // @f4 0x140797dc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestOptimalLocation {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestOptimalLocation(PolymorphicObject* object, uint32_t flags)
@@ -405,12 +395,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestOptimalLocation(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -419,13 +404,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestOptimalLocation(Pol
 
 // @f4 0x140797e10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestOptimalLocation {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestOptimalLocation(PolymorphicObject* object, uint32_t flags)
@@ -434,12 +413,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestOptimalLocation(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -448,13 +422,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestOptimalLocation(Pol
 
 // @f4 0x140797e60
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestOptimalLocation {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestOptimalLocation(PolymorphicObject* object, uint32_t flags)
@@ -463,12 +431,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -486,7 +449,6 @@ public:
 };
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -498,32 +460,21 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestOptimalLocation_S
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x140797f00
 namespace ns_PathingRequestOptimalLocation_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PathingRequestOptimalLocation_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

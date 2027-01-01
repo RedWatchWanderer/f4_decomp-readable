@@ -121,22 +121,6 @@ void appendToBuffer(std_vector_char* buf, const unsigned char* val,
 
 // @f4 0x142932150  VC/xmemory0:22
 namespace ns_std_Allocate_unsigned_char {
-class MemoryManager;
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool zeroFill);
-
-    friend unsigned char* AllocateCharArray(unsigned __int64 count);
-
-protected:
-    static void UpdateInitState(char* pState, unsigned int* pInitState);
-};
-
 // src: reasoned equivalent of std::_Allocate<unsigned char> (no PDB name in the pack)
 unsigned char* AllocateCharArray(unsigned __int64 _Count)
 {
@@ -146,9 +130,7 @@ unsigned char* AllocateCharArray(unsigned __int64 _Count)
         void* pObject = 0;
         if (_Count <= static_cast<unsigned __int64>(-1))
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            pObject = MemoryManager_Instance_cbuffer.Allocate(_Count, 0, false);
+            pObject = MemoryManager::Instance().Allocate(_Count, 0, false);
         }
 
         if (pObject)
@@ -162,11 +144,6 @@ unsigned char* AllocateCharArray(unsigned __int64 _Count)
 
 // @f4 0x1429321b0  VC/xmemory0:22
 namespace ns_std_Allocate_short {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 namespace std {
     __declspec(dllimport, noreturn) void _Xbad_alloc();
 }
@@ -176,9 +153,7 @@ void* std_Allocate_short(uint64_t _Count)
     void* result = 0;
     if (_Count != 0 && _Count <= 0x7fffffffffffffffULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        result = MemoryManager_Instance_cbuffer.Allocate(_Count * 2, 0, false);
+        result = MemoryManager::Instance().Allocate(_Count * 2, 0, false);
     }
     if (result == 0 && _Count != 0)
         std::_Xbad_alloc();
@@ -192,29 +167,21 @@ namespace ns_std_Allocate_FanFgResidualS {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
-
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 FanFgResidualS* std_Allocate_FanFgResidualS(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(FanFgResidualS))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(FanFgResidualS))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<FanFgResidualS*>(block);
+    return static_cast<FanFgResidualS*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_FanFgResidualS
 
@@ -229,9 +196,9 @@ uint16_t* std_Move_short_short_FanFgFile(uint16_t* sourceBegin, uint16_t* source
 // @f4 0x142932320  VC/xutility:2474
 uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
 {
-    size_t count = sourceEnd - sourceBegin;
-    memmove(destination, sourceBegin, count * sizeof(uint16_t));
-    return destination + count;
+    size_t _Count = sourceEnd - sourceBegin;
+    memmove(destination, sourceBegin, _Count * sizeof(uint16_t));
+    return destination + _Count;
 }
 
 // @f4 0x142932370  VC/xutility:2464
@@ -239,29 +206,9 @@ uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, ui
 namespace ns_std_Move_FanFgResidualS_FanFgResidualS {
 #define _HAS_EXCEPTIONS 0
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // The engine routes global new/delete to its MemoryManager in this unit.
-inline void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+inline void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
 // A dense matrix over a vector of values.  src: PC_PDB_2019 (class name).  Reasoned members.
 template <class T>
@@ -347,8 +294,8 @@ void std_Uninit_def_fill_n_FanFgResidualS(FanFgResidualS* _First, unsigned __int
 
 // @f4 0x142932640  VC/xmemory:458
 char* std_Uninit_move_unsigned_char_unsigned_char_unsigned_char(const char* begin, const char* end, char* destination) {
-    size_t count = end - begin;
-    return (char*)memmove(destination, begin, count) + count;
+    size_t _Count = end - begin;
+    return (char*)memmove(destination, begin, _Count) + _Count;
 }
 
 // @f4 0x142932670  VC/xmemory:458
@@ -356,10 +303,10 @@ extern void* (*imp_memmove)(void*, const void*, size_t);
 
 uint16_t* std_Uninit_move_short_short_short(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
 {
-    size_t count = sourceEnd - sourceBegin;
-    size_t byteCount = count + count;
+    size_t _Count = sourceEnd - sourceBegin;
+    size_t byteCount = _Count + _Count;
     uint16_t* result = (uint16_t*)imp_memmove(destination, sourceBegin, byteCount);
-    return result + count;
+    return result + _Count;
 }
 
 // @f4 0x142932760  VC/xmemory:668
@@ -682,10 +629,6 @@ FanFgResidualS* FanFgResidualS_ctor_FanFgFile_2(FanFgResidualS* object)
 
 // @f4 0x142932d70  VC/vector:899
 namespace ns_std_vector_short_std_allocator_short_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager instance
-extern int MemoryManager_Instance_uiinitFence;            // its one-time initialisation state (2 once it is ready)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // A heap buffer: the block pointer followed by two fields that are cleared when the block is released.
 struct std_vector_short {
     void* _Myfirst;
@@ -698,10 +641,7 @@ void std_vector_short_std_allocator_short_dtor(std_vector_short* buffer)
 {
     void* block = buffer->_Myfirst;
     if (block) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         buffer->_Myfirst = 0;
         buffer->_Mylast = 0;
         buffer->_Myend = 0;
@@ -783,17 +723,17 @@ uint64_t std_Fill_n_uchar(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
 // @f4 0x1429332c0  VC/vector:1484
 size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint8_t* const* vec, size_t count)
 {
-    size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 136);
+    size_t _Capacity = static_cast<size_t>((vec[2] - vec[0]) / 136);
     const size_t maxSize = 0x1e1e1e1e1e1e1e1ULL;
-    if (maxSize - cap / 2 < cap) {
-        cap = 0;
+    if (maxSize - _Capacity / 2 < _Capacity) {
+        _Capacity = 0;
     } else {
-        cap += cap / 2;
+        _Capacity += _Capacity / 2;
     }
-    if (cap < count) {
-        cap = count;
+    if (_Capacity < count) {
+        _Capacity = count;
     }
-    return cap;
+    return _Capacity;
 }
 
 // @f4 0x142933320  VC/vector:1495
@@ -994,20 +934,12 @@ struct Object
 	unsigned __int64 _Myend;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->_Myfirst;
-	if (v0)
+	unsigned __int64 oldMyfirst = apThis->_Myfirst;
+	if (oldMyfirst)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager::Instance().Deallocate((void*)oldMyfirst, false);
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
@@ -1057,18 +989,11 @@ public:
     unsigned char* std_Wrap_alloc_std_allocator_unsigned_char_allocate(unsigned __int64 count);
 };
 
-extern "C" {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-}
-
 unsigned char* MemoryManager::std_Wrap_alloc_std_allocator_unsigned_char_allocate(unsigned __int64 _Count)
 {
     unsigned char* block = nullptr;
     if (_Count != 0 && _Count <= (unsigned __int64)-1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        block = static_cast<unsigned char*>(MemoryManager_Instance_cbuffer.Allocate(_Count, 0, false));
+        block = static_cast<unsigned char*>(::MemoryManager::Instance().Allocate(_Count, 0, false));
     }
     if (_Count != 0 && block == nullptr)
         std::_Xbad_alloc();
@@ -1078,14 +1003,6 @@ unsigned char* MemoryManager::std_Wrap_alloc_std_allocator_unsigned_char_allocat
 
 // @f4 0x1429339f0  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_std_allocator_short_allocate {
-// The global allocator's one-time initialisation guard and the manager it guards.
-// src: modding community (engine memory manager)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-extern "C" void MemoryManager_UpdateInitState(void* object, uint32_t* guard);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t bytes, unsigned int align, uint8_t aligned);
-
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
@@ -1098,9 +1015,7 @@ void* AllocateWordRun(void* /*manager, unused*/, size_t _Count)
     void* block = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7fffffffffffffffull) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 2, 0, 0);
+            block = MemoryManager::Instance().Allocate(_Count * 2, 0, false);
         }
         if (block == nullptr)
             std::_Xbad_alloc();
@@ -1115,18 +1030,10 @@ namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_allocate {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
-
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -1157,19 +1064,6 @@ __declspec(noreturn, dllimport) void _Xbad_alloc();
 
 } // namespace std
 
-class MemoryManager {
-public:
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool clear);
-
-protected:
-    static void UpdateInitState(char* manager, unsigned int* fence);
-
-    friend class std::allocator<unsigned char>;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 namespace std {
 
 template <class T>
@@ -1187,10 +1081,7 @@ unsigned char* allocator<unsigned char>::allocate(unsigned __int64 _Count)
         if (_Count > (unsigned __int64)-1) {
             goto bad_alloc;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        block = static_cast<unsigned char*>(MemoryManager_Instance_cbuffer.Allocate(_Count, 0, false));
+        block = static_cast<unsigned char*>(MemoryManager::Instance().Allocate(_Count, 0, false));
         if (block == 0) {
             goto bad_alloc;
         }
@@ -1243,10 +1134,6 @@ short* std_allocator_short_allocate(void*, unsigned __int64 _Count)
 
 // @f4 0x142933ba0  VC/xmemory0:590
 namespace ns_std_allocator_FanFgResidualS_allocate {
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* instance, void* state);
-
 // One 0x88-byte array element.  src: reasoned name
 struct Element
 {
@@ -1264,10 +1151,7 @@ void* std_allocator_FanFgResidualS_allocate(void* unused, size_t _Count)
         if (_Count > (size_t)-1 / sizeof(Element))
             goto fail;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        block = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(_Count * sizeof(Element), 0, false);
+        block = MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
         if (block == NULL)
             goto fail;
     }
@@ -1361,14 +1245,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_Wrap_alloc_std_allocator_short_deallocate(void*, void* block, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x142933e00  VC/xmemory0:585
@@ -1378,14 +1258,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_short_deallocate(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x142933fa0  VC/vector:1381
@@ -1421,9 +1297,9 @@ Iterator std_vector_FanFgResidualS::std_vector_FanFgResidualS_std_allocator_FanF
         return _First_arg;
     }
     if (_First_arg.position != _Last_arg.position) {
-        FanFgResidualS* newLast = std_Move_FanFgResidualS_FanFgResidualS(_Last_arg.position, _Mylast, _First_arg.position, _First_arg);
-        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, newLast, _Mylast);
-        _Mylast = newLast;
+        FanFgResidualS* _Ptr = std_Move_FanFgResidualS_FanFgResidualS(_Last_arg.position, _Mylast, _First_arg.position, _First_arg);
+        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, _Ptr, _Mylast);
+        _Mylast = _Ptr;
         return _First_arg;
     }
     return _First_arg;
@@ -1447,12 +1323,12 @@ struct CharVector
 void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const char& a_value)
 {
     if (&a_value < _Mylast && _Myfirst <= &a_value) {
-        size_t index = &a_value - _Myfirst;
+        size_t _Idx = &a_value - _Myfirst;
         if (_Mylast == _Myend) {
             std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(1);
         }
         if (_Mylast) {
-            *_Mylast = _Myfirst[index];
+            *_Mylast = _Myfirst[_Idx];
         }
         ++_Mylast;
     } else {

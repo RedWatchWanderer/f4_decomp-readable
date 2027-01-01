@@ -388,9 +388,9 @@ namespace CombatAIFormulas
 float CombatAIFormulas::CalcBashChance(Actor* apActor, Actor* apTarget)
 {
     float fbaseMult = CombatAIFormulas_CalcDefensiveMult(apActor);
-    float interpolated = CombatAIFormulas_Interpolate(fbaseMult, fCombatBashChanceMin_uValue_str, fCombatBashChanceMax_uValue_str);
+    float fbaseChance = CombatAIFormulas_Interpolate(fbaseMult, fCombatBashChanceMin_uValue_str, fCombatBashChanceMax_uValue_str);
     float fmult = CombatAIFormulas_CalcBashChanceMult(apActor, apTarget);
-    return fmult * interpolated;
+    return fmult * fbaseChance;
 }
 }   // namespace ns_CombatAIFormulas_CalcBashChance
 
@@ -412,8 +412,8 @@ struct Actor
 
 float Actor::CombatAIFormulas_CalcOffensiveBashChance(void* apTarget)
 {
-    float modifier = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcModifiedOffensiveMult(apTarget), fCombatOffensiveBashChanceMin_uValue_str, fCombatOffensiveBashChanceMax_uValue_str);
-    return CombatAIFormulas_CalcBashChanceMult(apTarget) * modifier;
+    float fbaseChance = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcModifiedOffensiveMult(apTarget), fCombatOffensiveBashChanceMin_uValue_str, fCombatOffensiveBashChanceMax_uValue_str);
+    return CombatAIFormulas_CalcBashChanceMult(apTarget) * fbaseChance;
 }
 }   // namespace ns_CombatAIFormulas_CalcOffensiveBashChance
 

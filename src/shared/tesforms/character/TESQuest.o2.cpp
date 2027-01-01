@@ -1311,22 +1311,14 @@ IOTask** NiPointer_QueuedPromoteQuestTask_operator_assign(IOTask** apThis, IOTas
 
 // @f4 0x1405efc40  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_SharedConditionCache_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void SharedConditionCache_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_SharedConditionCache_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         SharedConditionCache_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -1334,22 +1326,14 @@ int BSContainer_ArrayElementDeleter_SharedConditionCache_operator_call(void* apA
 
 // @f4 0x1405efc90  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_BGSQuestInstanceText_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQuestInstanceText_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_BGSQuestInstanceText_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         BGSQuestInstanceText_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -1357,22 +1341,14 @@ int BSContainer_ArrayElementDeleter_BGSQuestInstanceText_operator_call(void* apA
 
 // @f4 0x1405efce0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQuestObjective_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         BGSQuestObjective_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -1382,11 +1358,6 @@ int BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call(void* apArg1
 namespace ns_BSContainer_ArrayElementDeleter_TESQuestStage_operator_call {
 class TESQuestStage;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
 void TESQuestStage_dtor(TESQuestStage* entry);
 
 // src: reasoned name (destroys the entry and returns its memory to the heap; always returns 1)
@@ -1394,10 +1365,7 @@ uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner
 {
     if (apThing) {
         TESQuestStage_dtor(apThing);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -1440,8 +1408,7 @@ uint32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFun
     if (apArray == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, value1);
+    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, *reinterpret_cast<const uint64_t*>(self));
     return BSContainer::Continue;
 }
 
@@ -2041,13 +2008,11 @@ bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t arg2)
 {
     if (arg2 != 0) {
         const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
-        const uint32_t value221 = arg1->uiSearchID;
-        if (static_cast<uint32_t>(callResult171) == value221) {
+        if (static_cast<uint32_t>(callResult171) == arg1->uiSearchID) {
             arg1->bFound = true;
         }
     }
-    const uint8_t value321 = arg1->bFound;
-    return value321 == static_cast<uint8_t>(0);
+    return arg1->bFound == static_cast<uint8_t>(0);
 }
 }   // namespace ns_FindForceIntoFunc_operator_call
 
@@ -2071,8 +2036,7 @@ uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_operator_call(uint64_t arg1, u
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value8, aData);
+    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(*reinterpret_cast<const uint64_t*>(arg1), aData);
     return BSContainer::Continue;
 }
 }   // namespace ns_FindUnloadedSpecialRefsForRefTypeVisitor_operator_call
@@ -2643,13 +2607,8 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
 
 // @f4 0x1405f0d30
 namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_TESGlobal_ptr {
@@ -2668,9 +2627,7 @@ void* BSTArray_TESGlobal_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TES
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2678,13 +2635,8 @@ void* BSTArray_TESGlobal_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TES
 
 // @f4 0x1405f0db0
 namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_TESTopic_ptr {
@@ -2703,9 +2655,7 @@ void* BSTArray_TESTopic_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TEST
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2713,13 +2663,7 @@ void* BSTArray_TESTopic_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TEST
 
 // @f4 0x1405f0e30
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4(PolymorphicObject* object, uint32_t flags)
@@ -2728,12 +2672,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2742,21 +2681,13 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4
 
 // @f4 0x1405f0e80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDialogueBranch {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDialogueBranch(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2764,13 +2695,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDialogueBranch(OwnedObject* o
 
 // @f4 0x1405f0ed0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_TESFile {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
 struct BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr
 {
     void* Key;
@@ -2784,9 +2708,7 @@ BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* BSTScatterTableEntry_scalar_delet
     object->pNext = 0;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2799,9 +2721,6 @@ namespace ns_BSTSmallArray_scalar_deleting_dtor {
 // Shared/TESForms/Character/TESQuest.cpp
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];        // cbuffer
-    extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
-    void MemoryManager_UpdateInitState(char*, unsigned int*);   // MemoryManager::UpdateInitState
     void BSTArrayBase_dtor(void*);                  // BSTArrayBase::~BSTArrayBase
 }
 
@@ -2844,10 +2763,7 @@ extern "C" void* BSTSmallArray_scalar_deleting_dtor(BSTSmallArray* pArray, unsig
     BSTArrayBase_dtor(&pArray->iSize);
 
     if (uiFlags & 1) {
-        MemoryManager* pManager = (MemoryManager*)MemoryManager_Instance_cbuffer;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        pManager->Deallocate(pArray, false);
+        MemoryManager::Instance().Deallocate(pArray, false);
     }
     return pArray;
 }
@@ -2858,10 +2774,6 @@ namespace ns_ConcreteFormFactory_TESQuest_80_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESQuest_80_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfTESQuest; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfTESQuest(void* object, uint32_t flags) {
@@ -2869,10 +2781,7 @@ void* DeleteConcreteFormFactoryOfTESQuest(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(80);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2883,10 +2792,6 @@ namespace ns_ConcreteObjectFormFactory_TESQuest_80_46_5_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESQuest_80_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfTESQuest; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfTESQuest(void* object, uint32_t flags) {
@@ -2894,10 +2799,7 @@ void* DeleteConcreteObjectFormFactoryOfTESQuest(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(80);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2905,12 +2807,6 @@ void* DeleteConcreteObjectFormFactoryOfTESQuest(void* object, uint32_t flags) {
 
 // @f4 0x1405f1080
 namespace ns_BGSLocationReferenceIDArray_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // Stand-ins for destructors that have no shared declaration yet.
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -2944,9 +2840,7 @@ public:
 
     static void operator delete(void* memory) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* pLocation;                    // 0x00
@@ -2964,13 +2858,7 @@ void* Holder::BGSLocationReferenceIDArray_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x1405f1110
 namespace ns_BGSQuestInstanceText_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSQuestInstanceText_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSQuestInstanceText_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2978,9 +2866,7 @@ void* BGSQuestInstanceText_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSQuestInstanceText_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2988,13 +2874,7 @@ void* BGSQuestInstanceText_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1405f1170
 namespace ns_BGSQuestObjective_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSQuestObjective_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSQuestObjective_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3002,9 +2882,7 @@ void* BGSQuestObjective_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSQuestObjective_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3012,13 +2890,7 @@ void* BGSQuestObjective_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1405f11d0
 namespace ns_CheckRefAgainstConditionsFunc_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESObjectREFRDef_ILinkedReferenceFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* CheckRefAgainstConditionsFunc_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3027,12 +2899,7 @@ void* CheckRefAgainstConditionsFunc_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3041,20 +2908,11 @@ void* CheckRefAgainstConditionsFunc_scalar_deleting_dtor(PolymorphicObject* obje
 
 // @f4 0x1405f1220
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_TESQuest {
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // Original: BSTScrapSet<TESQuest const *>::Entry::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a pooled object with an empty destructor)
 void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 {
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3064,20 +2922,13 @@ void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 namespace ns_QueuedPromoteQuestTask_scalar_deleting_dtor {
 void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_dtor(void* subobject);
 void QueuedPromoteReferencesTask_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI QueuedPromoteQuestTask; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteQueuedPromoteQuestTask(void* object, uint32_t flags) {
     BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_dtor(static_cast<unsigned char*>(object) + 0x80);
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3085,13 +2936,7 @@ void* DeleteQueuedPromoteQuestTask(void* object, uint32_t flags) {
 
 // @f4 0x1405f12e0
 namespace ns_SharedConditionCache_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void SharedConditionCache_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* SharedConditionCache_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3099,9 +2944,7 @@ void* SharedConditionCache_scalar_deleting_dtor(void* object, uint32_t flags)
     SharedConditionCache_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3109,25 +2952,6 @@ void* SharedConditionCache_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1405f1340
 namespace ns_TESQuest_scalar_deleting_dtor {
-// The engine's heap.  src: modding community (MemoryManager)
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: RTTI
 class TESQuest
 {
@@ -3142,19 +2966,14 @@ void* TESQuest::TESQuest_scalar_deleting_dtor(uint32_t flags)
 {
     TESQuest_dtor(this);
     if (flags & 1)
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     return this;
 }
 }   // namespace ns_TESQuest_scalar_deleting_dtor
 
 // @f4 0x1405f13a0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void TESQuestStage_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESQuestStage_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3162,9 +2981,7 @@ void* TESQuestStage_scalar_deleting_dtor(void* object, uint32_t flags)
     TESQuestStage_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3348,12 +3165,6 @@ void TESQuest::AddAliasedRefAt(unsigned int auiAliasIndex, unsigned __int64 ahRe
 
 // @f4 0x1405f1a60  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESQuestStageItem_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_TESQuestStageItem_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -3370,10 +3181,7 @@ void BSSimpleList_TESQuestStageItem_AddHead(ValueChainNode* head, void** item, V
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3399,12 +3207,6 @@ struct BSSimpleList_TESQuestStageItem_ptr
 
 typedef BSSimpleList_TESQuestStageItem_ptr* (*CreateNode)(ListItem* item, NodeFactoryContext* context);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 void BSSimpleList_TESQuestStageItem_AddTail(BSSimpleList_TESQuestStageItem_ptr* node, ListItem* const& value, CreateNode apAllocateFn,
                    NodeFactoryContext* apArg)
 {
@@ -3422,9 +3224,7 @@ void BSSimpleList_TESQuestStageItem_AddTail(BSSimpleList_TESQuestStageItem_ptr* 
             }
             else
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESQuestStageItem_ptr), 0, false);
+                void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESQuestStageItem_ptr), 0, false);
                 node->m_pkNext = memory ? new (memory) BSSimpleList_TESQuestStageItem_ptr(value) : 0;
             }
         }
@@ -4444,9 +4244,7 @@ void FindRefConditionalStateData::Clear()
 	u90 = 0;
 	ConditionChecker_pTimeOutRef = 0;
 	ConditionChecker_bContinued = 0;
-	unsigned __int64 v0 = r0;
 	unsigned __int64 reset = FindRefConditionalStateData_Reset(this);
-	unsigned __int64 v1 = reset;
 	pTimeOutLoc = 0;
 }
 }   // namespace ns_FindRefConditionalStateData_Clear
@@ -4728,27 +4526,6 @@ void BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandl
 
 // @f4 0x1405f3420  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESQuest_80_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // TESQuest: a form class (0x2F0 bytes).
 class TESQuest {
 public:
@@ -4766,7 +4543,7 @@ public:
 // Allocates and constructs a new TESQuest.
 TESForm* TESQuestFormFactory::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x2F0, 0, false);  // sizeof(TESQuest)
+    void* memory = MemoryManager::Instance().Allocate(0x2F0, 0, false);  // sizeof(TESQuest)
     if (memory) {
         return static_cast<TESQuest*>(memory)->TESQuest_ctor();
     }

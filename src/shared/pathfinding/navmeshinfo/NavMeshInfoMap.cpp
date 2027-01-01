@@ -569,7 +569,7 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
         uint32_t uiCount = parray->size;
         if (uiCount > 1)
         {
-            uint32_t uiWithBounds = 0;
+            uint32_t icount = 0;
             bool bSkip = false;
             for (uint32_t i = 0; !bSkip && i < uiCount; ++i)
             {
@@ -577,10 +577,10 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
                 bSkip = bSkip || pInfo->SkipsBoundsCheck();
                 if (pInfo->pBounds != 0)
                 {
-                    ++uiWithBounds;
+                    ++icount;
                 }
             }
-            if (!bSkip && uiWithBounds < uiCount - 1)
+            if (!bSkip && icount < uiCount - 1)
             {
                 bAllValid = false;
             }
@@ -1034,12 +1034,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSNavmeshInfo_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BSNavmeshInfo_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -1047,9 +1042,7 @@ void ClearArray_BSNavmeshInfo_BSTArrayHeapAllocator(ElementList* arArray, bool a
     for (Element* element : *arArray) {
         if (element) {
             BSNavmeshInfo_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -1152,18 +1145,6 @@ namespace ns_BSTArray_ForEach_NavMeshInfoMap {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class Item;
 
 void BSNavmeshInfo_dtor(Item* item);
@@ -1185,7 +1166,7 @@ uint32_t BSTArray_ForEach_NavMeshInfoMap(ItemArray* items)
         if (item)
         {
             BSNavmeshInfo_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -1278,10 +1259,6 @@ template BSTDefaultScatterTable<unsigned __int64, BSTArray<BSNavmeshInfo*, BSTAr
 
 // @f4 0x140752d60  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNavmeshInfo_dtor(void*, void*);
 
 int BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call(void* apArg1, void* apThing)
@@ -1289,11 +1266,7 @@ int BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call(void* apArg1, vo
     if (apThing != 0)
     {
         BSNavmeshInfo_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -1301,13 +1274,8 @@ int BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call(void* apArg1, vo
 
 // @f4 0x140752df0
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshInfoMap {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BSNavmeshInfo_ptr {
@@ -1326,9 +1294,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshI
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1336,18 +1302,8 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshI
 
 // @f4 0x140752e70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo(void** self, uint32_t flags) {
@@ -1361,21 +1317,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo(void** self, uint32_
 
 // @f4 0x140752ec0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1383,24 +1331,16 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo(OwnedObje
 
 // @f4 0x140752f10
 namespace ns_BSNavmeshInfo_scalar_deleting_dtor {
-struct MemoryManager;
 struct BSNavmeshInfo;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSNavmeshInfo_dtor(BSNavmeshInfo* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSNavmeshInfo* BSNavmeshInfo_scalar_deleting_dtor(BSNavmeshInfo* object, uint32_t deleteFlags)
 {
     BSNavmeshInfo_dtor(object);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1408,13 +1348,7 @@ BSNavmeshInfo* BSNavmeshInfo_scalar_deleting_dtor(BSNavmeshInfo* object, uint32_
 
 // @f4 0x140752f70
 namespace ns_ClearPrecomputedPathFlag_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSNavmeshInfoMap_IVisitor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ClearPrecomputedPathFlag_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1423,12 +1357,7 @@ void* ClearPrecomputedPathFlag_scalar_deleting_dtor(PolymorphicObject* object, u
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1437,13 +1366,7 @@ void* ClearPrecomputedPathFlag_scalar_deleting_dtor(PolymorphicObject* object, u
 
 // @f4 0x140752fc0
 namespace ns_BSNavmeshInfoMap_IVisitor_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSNavmeshInfoMap_IVisitor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSNavmeshInfoMap_IVisitor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1452,12 +1375,7 @@ void* BSNavmeshInfoMap_IVisitor_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1466,44 +1384,28 @@ void* BSNavmeshInfoMap_IVisitor_scalar_deleting_dtor(PolymorphicObject* object, 
 
 // @f4 0x140753010
 namespace ns_NavMeshInfo_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void NavMeshInfo_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMeshInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     NavMeshInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_NavMeshInfo_scalar_deleting_dtor
 
 // @f4 0x140753070
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void NavMeshInfoMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMeshInfoMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     NavMeshInfoMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1582,15 +1484,13 @@ TESObjectCELL* PathingCell_GetInteriorCell(uint64_t);
 
 uint32_t GetKeyForNavMeshInfo(BSNavmeshInfo* apNavMeshInfo)
 {
-    BSPathingCell* value1 = apNavMeshInfo->spCell.pPtr;
-    TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(value1));
+    TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr));
     if (pcell != 0) {
-        const uint32_t value3 = pcell->iFormID;
-        return value3;
+        const uint32_t formID = pcell->iFormID;
+        return formID;
     }
-    const uint64_t value3 = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
-    return value4;
+    const uint64_t cell = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
+    return *reinterpret_cast<const uint32_t*>(cell + 0x14);
 }
 }   // namespace ns_GetKeyForNavMeshInfo
 

@@ -11,17 +11,6 @@
 #include "types/NiCloningProcess.h"
 
 // @f4 0x141c49400  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:120
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // Sets the thread's memory context for the allocations made while it is in scope.
 class MemoryContextScope
@@ -44,8 +33,8 @@ public:
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 

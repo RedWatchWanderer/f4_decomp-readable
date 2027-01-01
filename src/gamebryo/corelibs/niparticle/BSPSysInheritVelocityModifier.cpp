@@ -12,6 +12,7 @@
 #include "types/BSPSysInheritVelocityModifier.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c5c770  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:102
 namespace ns_BSPSysInheritVelocityModifier_CopyMembers {
@@ -76,10 +77,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void BSPSysInheritVelocityModifier_LinkObject(BSPSysInheritVelocityModifier* apThis, unsigned __int64 arStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(arStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->pEmitter = v1;
+	apThis->pEmitter = objectFromLinkID;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_LinkObject
 
@@ -112,8 +111,7 @@ public:
 void BSPSysInheritVelocityModifier_SaveBinary(BSPSysInheritVelocityModifier* self, NiStream* arStream)
 {
     NiPSysModifier_SaveBinary();
-    NiAVObject* value3 = self->pEmitter;
-    reinterpret_cast<DispatchInterface_24*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(value3));
+    reinterpret_cast<DispatchInterface_24*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(self->pEmitter));
     arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x54, 4);
     arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x58, 4);
     arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x5c, 4);
@@ -297,8 +295,7 @@ void BSPSysInheritVelocityModifier_HandleReset(BSPSysInheritVelocityModifier* ap
 	apThis->fPreviousUpdateTime = 0x7f7fffff;
 	apThis->CurrentVelocity_x = NiPoint3_ZERO;
 	apThis->CurrentVelocity_y = NiPoint3_ZERO_y;
-	float v0 = NiPoint3_ZERO_z;
-	apThis->CurrentVelocity_z = v0;
+	apThis->CurrentVelocity_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_HandleReset
 
@@ -406,13 +403,6 @@ void CreateNS_BSPSysInheritVelocityModifier_Create(void)
 
 // @f4 0x141c5ce90
 namespace ns_BSPSysInheritVelocityModifier_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiPSysModifier_dtor(void* object);
 
@@ -429,9 +419,7 @@ void* BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier_scalar_deleti
 {
 	this->BSPSysInheritVelocityModifier::~BSPSysInheritVelocityModifier();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

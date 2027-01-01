@@ -48,6 +48,7 @@
 #include "layout/hknpCollisionFlags.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 // @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1062,8 +1063,8 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
     if (!container)
         return;
 
-    int proceed = 1;
-    for (int i = 0; i < container->m_bodyIds_m_size && proceed == 1; ++i)
+    int eresult = 1;
+    for (int i = 0; i < container->m_bodyIds_m_size && eresult == 1; ++i)
     {
         uint32_t* element = &container->m_bodyIds_m_data[i];
         void* lookup = self->spSystemInstance->m_world;
@@ -1072,7 +1073,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
         {
             *arFunctor->bnonDynamicBody = bhkNPCollisionObject_IsBodyStaticOrKeyframed(pcolObj);
             bool value = *arFunctor->bnonDynamicBody;
-            proceed = value == 0;
+            eresult = value == 0;
         }
     }
 }
@@ -1120,11 +1121,11 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 {
     hknpRagdoll* pragdoll = spSystemInstance;
     if (pragdoll != 0) {
-        int result = 1;
+        int eresult = 1;
         int i = 0;
         if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
-                if (result != 1)
+                if (eresult != 1)
                     break;
                 bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
@@ -1137,7 +1138,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
                         ? pragdoll->m_boneToBodyMap.indexOf(bodyIdx)
                         : -1;
                     if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, iboneIdx, pcolObj);
+                        eresult = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
             } while (i < pragdoll->m_bodyIds.getSize());
@@ -1190,11 +1191,11 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 {
     hknpRagdoll* pragdoll = spSystemInstance;
     if (pragdoll != 0) {
-        int result = 1;
+        int eresult = 1;
         int i = 0;
         if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
-                if (result != 1)
+                if (eresult != 1)
                     break;
                 bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
@@ -1207,7 +1208,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
                         ? pragdoll->m_boneToBodyMap.indexOf(bodyIdx)
                         : -1;
                     if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, iboneIdx, pcolObj);
+                        eresult = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
             } while (i < pragdoll->m_bodyIds.getSize());
@@ -1243,26 +1244,26 @@ int bhkRagdollPenetrationUtil_lambda_831599da_operator_call(Context* context, No
 int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(visitor, pcolObj);
+            econtrol = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141db7600  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -1547,20 +1548,9 @@ void hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete(void* p)
 
 // @f4 0x141db7d60  bshavok/bhkRagdollPenetrationUtil.h:56
 namespace ns_bhkRagdollPenetrationUtil_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkRagdollPenetrationUtil_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_operator_delete
 
@@ -1702,10 +1692,6 @@ unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting
 
 // @f4 0x141db7fe0
 namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void*, int);
 
 void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1713,11 +1699,7 @@ void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apA
     bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1736,12 +1718,8 @@ struct bhkRagdollPenetrationUtil
     int ActiveSystems_iSize; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char hkaNpRagdollRaycastInterface_vftable[];
 extern unsigned char bhkRagdollPenetrationUtil_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1761,11 +1739,7 @@ void* bhkRagdollPenetrationUtil_scalar_deleting_dtor(bhkRagdollPenetrationUtil* 
     apArg1->m0 = hkaNpRagdollRaycastInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1779,12 +1753,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkaNpRagdollRaycastInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkaNpRagdollRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -1798,12 +1772,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpRagdollPenetrationHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }

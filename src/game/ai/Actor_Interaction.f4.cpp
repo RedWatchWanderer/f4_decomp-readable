@@ -2421,8 +2421,6 @@ void Actor::HandleFailedInteractionPackage()
 // @f4 0x140e0fbb0  game/ai/Actor_Interaction.cpp:472
 namespace ns_Actor_CreateAndAssignInteraction {
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
@@ -2432,13 +2430,9 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 static __forceinline void* MemoryManagerAllocate(size_t size) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 

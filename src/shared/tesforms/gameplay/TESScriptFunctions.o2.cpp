@@ -1076,11 +1076,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class TESQuest;
 class PlayerCharacter;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern PlayerCharacter* pPlayer;  // the player
 
 // A heap-allocated text buffer.
@@ -1151,10 +1146,7 @@ inline void ShowQuestObjectivesFree(BSStringT_char_1& text)
 {
     char* block = text.pString;
     if (block) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         text.pString = NULL;
     }
 }
@@ -1491,13 +1483,11 @@ uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t 
     if (apRefObject == 0) {
         return 1;
     }
-    TESBoundObject* value3 = apRefObject->data.pObjectReference;
-    const uint8_t value4 = value3->cFormType;
-    if (value4 != 0x1c) {
+    TESBoundObject* objectReference = apRefObject->data.pObjectReference;
+    if (objectReference->cFormType != 0x1c) {
         return 1;
     }
-    const uint64_t value5 = pactor;
-    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(value3), value5);
+    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(objectReference), pactor);
     return 1;
 }
 }   // namespace ns_Script_SetTalkingActivatorActorFunction
@@ -2386,13 +2376,13 @@ unsigned char Script_SetImageSpace(unsigned __int64 apParameters, unsigned __int
 	return parseParameters;
 	}
 	unsigned __int64 v0 = pimagespace.u0;
-	unsigned __int64 v1 = ImageSpaceManager_pInstance;
+	unsigned __int64 imageSpaceManager = ImageSpaceManager_pInstance;
 	if (v0)
 	{
-	ImageSpaceManager_SetOverrideBaseData(v1, v0 + 0x20);
+	ImageSpaceManager_SetOverrideBaseData(imageSpaceManager, v0 + 0x20);
 	return 1;
 	}
-	ImageSpaceManager_SetOverrideBaseData(v1, v0);
+	ImageSpaceManager_SetOverrideBaseData(imageSpaceManager, v0);
 	return 1;
 }
 }   // namespace ns_Script_SetImageSpace
@@ -3141,11 +3131,10 @@ void MagicTarget_EvaluateSpellConditions(unsigned __int64);
 
 unsigned char Script_EvaluateSpellConditionsFunction(void*, void*, TESObjectREFR* apRefObject)
 {
-	unsigned __int64 r0 = apRefObject->GetMagicTarget();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	unsigned __int64 ptarget = apRefObject->GetMagicTarget();
+	if (ptarget)
 	{
-	MagicTarget_EvaluateSpellConditions(v0);
+	MagicTarget_EvaluateSpellConditions(ptarget);
 	}
 	return 1;
 }
@@ -3225,12 +3214,11 @@ extern uint64_t pPlayer;
 uint8_t Script_ClearLocationMarkersFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value1 = pPlayer;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xb8);
-    if (value2 == 0) {
+    const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(pPlayer + 0xb8);
+    if (parentCell == 0) {
         return 1;
     }
-    TESObjectCELL_ClearLocationMarkers(value2);
+    TESObjectCELL_ClearLocationMarkers(parentCell);
     return 1;
 }
 }   // namespace ns_Script_ClearLocationMarkersFunction
@@ -6871,17 +6859,11 @@ namespace ns_Script_ShowQuestStagesFunction {
 class Script;
 
 
-extern void MemoryManager_Deallocate(void* apCbuffer, void* apBlock, bool abAligned);  // MemoryManager::Deallocate
-extern void MemoryManager_UpdateInitState(void* apCbuffer, unsigned int* apuiInitFence);    // MemoryManager::UpdateInitState
-
 // ConsoleLog singleton.
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Per-thread switch that mirrors script output to the console.
 extern __declspec(thread) char Script_m_bSystemOutput;
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // BSTArray<TESQuestStage*, BSTArrayHeapAllocator>  // src: PDB 1.10.155
 template <class T, class Allocator>
@@ -6933,9 +6915,7 @@ struct BSStringT
         char* pText = pString;
         if (pText != nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pText, false);
+            MemoryManager::Instance().Deallocate(pText, false);
         }
     }
 };
@@ -7768,10 +7748,8 @@ uint8_t Script_SetLocAliasClearedFunction(uint64_t apParameters, uint64_t apComp
     int iflag = 0;
     const uint64_t callResult781 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&uialiasID), reinterpret_cast<uintptr_t>(&iflag));
     if (static_cast<uint8_t>(callResult781) != 0) {
-        const uint64_t value1111 = Script_pScopeQuest;
-        if (value1111 != 0) {
-            const uint32_t value1201 = uialiasID;
-            const uint64_t callResult1241 = TESQuest_GetAliasedLoc(value1111, value1201);
+        if (Script_pScopeQuest != 0) {
+            const uint64_t callResult1241 = TESQuest_GetAliasedLoc(Script_pScopeQuest, uialiasID);
             if (callResult1241 != 0) {
                 const uint32_t value1341 = iflag;
                 BGSLocation_SetLocationCleared(callResult1241, value1341 != 0);

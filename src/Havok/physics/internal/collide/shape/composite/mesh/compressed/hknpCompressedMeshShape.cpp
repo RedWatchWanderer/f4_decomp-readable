@@ -50546,11 +50546,11 @@ void hkcdStaticMeshTree_BuildGeometryProvider_dtor(hkcdStaticMeshTree_BuildGeome
     }
     apArg1->m_validTriangles_m_storage_m_words_m_data = 0;
     (&apArg1->m_validTriangles_m_storage_m_words_m_capacityAndFlags)[0] = 0x80000000;
-    int value2 = apArg1->m_vMap_m_capacityAndFlags;
+    int mapCapacityAndFlags = apArg1->m_vMap_m_capacityAndFlags;
     apArg1->m_vMap_m_size = 0;
-    if (value2 >= 0)
+    if (mapCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_vMap_m_data, (value2 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_vMap_m_data, (mapCapacityAndFlags & 0x3fffffff) * 4);
     }
     apArg1->m_vMap_m_data = 0;
     (&apArg1->m_vMap_m_capacityAndFlags)[0] = 0x80000000;
@@ -52575,8 +52575,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpCompressedMeshShapeInternals_KeyMask_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_new
 
@@ -52587,8 +52587,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new
 
@@ -52839,11 +52839,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkGeometryUtils_IVertices_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkGeometryUtils_IVertices_operator_delete
@@ -52855,11 +52855,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpCompressedMeshShapeInternals_KeyMask_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_delete
@@ -52871,11 +52871,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdSimdTree_LeafCollector_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkcdSimdTree_LeafCollector_operator_delete
@@ -52887,11 +52887,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x30);
   }
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_delete
@@ -53325,12 +53325,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkGeometryUtils_IVertices_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkGeometryUtils_IVertices_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -53395,8 +53395,8 @@ KeyMask* KeyMask_ScalarDeletingDestructor(KeyMask* self, int flags)
     self->m0 = hkBaseObject_vftable;
     if ((flags & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(self, 0x20);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(self, 0x20);
     }
     return self;
 }
@@ -53410,12 +53410,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkcdSimdTree_LeafCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkcdSimdTree_LeafCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -53596,8 +53596,8 @@ void* hkcdSimdTree_scalar_deleting_dtor(hkcdSimdTree* apArg1, int apArg2)
     apArg1->m0 = hkBaseObject_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x18);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }
@@ -56185,66 +56185,28 @@ extern "C" void hkGeometry_appendGeometry(__int64, __int64, __int64, int);
 void hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull(__int64 vertices, int numVertices, int material, __int64 geometry)
 {
     struct { __int64 q[14]; } lframe;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    unsigned int v1010;
-    unsigned int v1011;
-    __int64 v1025;
     __int64 v1030;
-    __int64 v1039;
-    unsigned int v1040;
-    __int64 v1041;
-    __int64 v1042;
     unsigned int hkVector4f;
     __int64 v1056;
     __int64 v1057;
     __int64 v1058;
     __int64 v1059;
-    unsigned int v1060;
-    unsigned int v1061;
-    __int64 v1075;
-    __int64 v1076;
-    unsigned int v1077;
-    __int64 v1078;
     unsigned int v1092;
     __int64 v1094;
-    unsigned int v1095;
-    __int64 v1096;
     unsigned int v1097;
     unsigned int v1111;
     __int64 v1113;
-    unsigned int v1114;
-    __int64 v1115;
     unsigned int v1116;
-    __int64 v1130;
-    __int64 v1144;
-    __int64 v1145;
-    __int64 v1146;
-    __int64 v1147;
-    __int64 v1148;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1007 = vertices;
-    v1008 = (__int64)&lframe + (__int64)24;
-    v1009 = geometry;
-    v1010 = (unsigned int)(material);
-    v1011 = (unsigned int)(numVertices);
-    hkgpConvexHull_ctor(v1008);
-    v1025 = (__int64)&lframe + (__int64)4;
-    v1030 = hkgpConvexHull_BuildConfig_ctor(v1025);
-    v1039 = (__int64)&lframe + (__int64)24;
-    v1040 = v1011;
-    v1041 = v1030;
-    v1042 = v1007;
-    hkVector4f = hkgpConvexHull_build_hkVector4f(v1039, v1042, (int)(v1040), v1041);
+    hkgpConvexHull_ctor((__int64)&lframe + (__int64)24);
+    v1030 = hkgpConvexHull_BuildConfig_ctor((__int64)&lframe + (__int64)4);
+    hkVector4f = hkgpConvexHull_build_hkVector4f((__int64)&lframe + (__int64)24, vertices, (int)(numVertices), v1030);
     if ((int)(hkVector4f) >= 2) {
         v1056 = (unsigned int)0;
         v1057 = (__int64)hkGeometry_vftable;
         v1058 = (__int64)&lframe + (__int64)64;
         v1059 = (__int64)&lframe + (__int64)24;
-        v1060 = v1010;
-        v1061 = (unsigned int)0;
         *(__int64*)((char*)((__int64)&lframe) + 64) = v1057;
         *(int*)((char*)((__int64)&lframe) + 72) = -65535;
         *(__int64*)((char*)((__int64)&lframe) + 80) = v1056;
@@ -56253,20 +56215,14 @@ void hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull(__int
         *(__int64*)((char*)((__int64)&lframe) + 96) = v1056;
         *(int*)((char*)((__int64)&lframe) + 104) = (int)((unsigned int)(v1056));
         *(int*)((char*)((__int64)&lframe) + 108) = (-2147483647 - 1);
-        hkgpConvexHull_generateGeometry(v1059, (int)(v1061), v1058, (int)(v1060), (unsigned char)1);
-        v1075 = (__int64)&lframe + (__int64)64;
-        v1076 = (__int64)&lframe;
-        v1077 = (unsigned int)0;
-        v1078 = v1009;
-        hkGeometry_appendGeometry(v1078, v1076, v1075, (int)(v1077));
+        hkgpConvexHull_generateGeometry(v1059, (int)(0), v1058, (int)(material), (unsigned char)1);
+        hkGeometry_appendGeometry(geometry, (__int64)&lframe, (__int64)&lframe + (__int64)64, (int)(0));
         v1092 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 108));
         *(int*)((char*)((__int64)&lframe) + 104) = (int)((unsigned int)(v1056));
         if ((int)(v1092) >= 0) {
             v1094 = *(__int64*)((char*)((__int64)&lframe) + 96);
-            v1095 = v1092 & (unsigned int)1073741823;
-            v1096 = (__int64)hkContainerHeapAllocator_s_alloc;
-            v1097 = v1095 * (unsigned int)16;
-            ((hkMemoryAllocator *)v1096)->bufFree((void *)v1094, (int)(v1097));
+            v1097 = (v1092 & (unsigned int)1073741823) * (unsigned int)16;
+            ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)v1094, (int)(v1097));
         }
         v1111 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 92));
         *(__int64*)((char*)((__int64)&lframe) + 96) = v1056;
@@ -56274,20 +56230,12 @@ void hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull(__int
         *(int*)((char*)((__int64)&lframe) + 88) = (int)((unsigned int)(v1056));
         if ((int)(v1111) >= 0) {
             v1113 = *(__int64*)((char*)((__int64)&lframe) + 80);
-            v1114 = v1111 & (unsigned int)1073741823;
-            v1115 = (__int64)hkContainerHeapAllocator_s_alloc;
-            v1116 = v1114 * (unsigned int)16;
-            ((hkMemoryAllocator *)v1115)->bufFree((void *)v1113, (int)(v1116));
+            v1116 = (v1111 & (unsigned int)1073741823) * (unsigned int)16;
+            ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)v1113, (int)(v1116));
         }
     }
-    v1130 = (__int64)&lframe + (__int64)24;
-    hkgpConvexHull_dtor(v1130);
-    v1144 = (__int64)&v_l8;
-    v1145 = *(__int64*)((char*)(v1144) + 16);
-    v1146 = *(__int64*)((char*)(v1144) + 24);
-    v1147 = *(__int64*)((char*)(v1144) + 32);
-    v1148 = *(__int64*)((char*)(v1144) + 40);
-    v_w_rsp = v1144;
+    hkgpConvexHull_dtor((__int64)&lframe + (__int64)24);
+    v_w_rsp = (__int64)&v_l8;
     return;
 }
 

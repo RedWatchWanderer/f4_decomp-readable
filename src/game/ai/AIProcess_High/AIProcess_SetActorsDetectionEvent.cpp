@@ -1,9 +1,8 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 namespace {
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern float AITimer_fTimer;
 extern float NiPoint3_ZERO;
@@ -55,9 +54,7 @@ struct Extra {
 };
 
 
-extern "C" void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(unsigned int* value, void* ref);
-extern "C" void* MemoryManager_Allocate(void* manager, unsigned __int64 size, unsigned int alignment, bool inPlace);
 
 }  // namespace
 
@@ -75,10 +72,7 @@ void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arLocatio
     LocalResult* result = holder->pActorsGeneratedDetectionEvent;
     if (result == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        void* mem = MemoryManager::Instance().Allocate(0x18, 0, false);
         result = mem ? new (mem) LocalResult() : 0;
     }
 

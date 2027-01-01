@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // Fallout 4 animation stance types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1416b1850
@@ -48,18 +49,11 @@ struct FireLocationData
     NiPoint3* pFireLocationGridArray; // 0x20
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 extern "C" void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(const void*, void*);
-extern "C" void MemoryManager_UpdateInitState(char*, unsigned int*);
-extern "C" void* MemoryManager_Allocate(void*, unsigned long long, unsigned int, int);
 
 void* operator new[](size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern "C" void AnimationStanceFireLocationData_NiPoint3_Init(FireLocationData* self, const AnimationBoneTransformData& arFireLocationTransformData,

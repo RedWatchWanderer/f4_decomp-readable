@@ -4,6 +4,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c71130  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:61
 namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
@@ -12,13 +13,9 @@ namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterPlanarAngleCtlr_vftable;  // NiPSysEmitterPlanarAngleCtlr vtable
 
 
@@ -38,9 +35,7 @@ struct NiPSysEmitterPlanarAngleCtlr
 NiObject* NiPSysEmitterPlanarAngleCtlr_CreateClone(NiPSysEmitterPlanarAngleCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterPlanarAngleCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysEmitterPlanarAngleCtlr), 0, false);
 	NiPSysEmitterPlanarAngleCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -272,10 +267,6 @@ void NiPSysEmitterPlanarAngleCtlr_dtor(void)
 }
 
 // @f4 0x141c71450
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysEmitterPlanarAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -283,11 +274,7 @@ void* NiPSysEmitterPlanarAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

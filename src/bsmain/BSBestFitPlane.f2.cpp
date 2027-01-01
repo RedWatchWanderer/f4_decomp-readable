@@ -26,43 +26,43 @@ bool Eigen::QLAlgorithm()
 
             float fG = (m_afDiag[i0 + 1] - m_afDiag[i0]) /
                           (2.0f * m_afSubd[i0]);
-            float radius = sqrtf(fG * fG + 1.0f);
+            float fR = sqrtf(fG * fG + 1.0f);
             if (fG < 0.0f)
                 fG = m_afDiag[split] - m_afDiag[i0] +
-                        m_afSubd[i0] / (fG - radius);
+                        m_afSubd[i0] / (fG - fR);
             else
                 fG = m_afDiag[split] - m_afDiag[i0] +
-                        m_afSubd[i0] / (fG + radius);
+                        m_afSubd[i0] / (fG + fR);
 
-            float sine = 1.0f, cosine = 1.0f, correction = 0.0f;
+            float fSin = 1.0f, fCos = 1.0f, fP = 0.0f;
             for (int col = split - 1; col >= i0; --col) {
-                float rotated = sine * m_afSubd[col];
-                float fB = cosine * m_afSubd[col];
+                float rotated = fSin * m_afSubd[col];
+                float fB = fCos * m_afSubd[col];
                 if (fabsf(rotated) >= fabsf(fG)) {
-                    cosine = fG / rotated;
-                    radius = sqrtf(cosine * cosine + 1.0f);
-                    m_afSubd[col + 1] = rotated * radius;
-                    sine = 1.0f / radius;
-                    cosine *= sine;
+                    fCos = fG / rotated;
+                    fR = sqrtf(fCos * fCos + 1.0f);
+                    m_afSubd[col + 1] = rotated * fR;
+                    fSin = 1.0f / fR;
+                    fCos *= fSin;
                 } else {
-                    sine = rotated / fG;
-                    radius = sqrtf(sine * sine + 1.0f);
-                    m_afSubd[col + 1] = fG * radius;
-                    cosine = 1.0f / radius;
-                    sine *= cosine;
+                    fSin = rotated / fG;
+                    fR = sqrtf(fSin * fSin + 1.0f);
+                    m_afSubd[col + 1] = fG * fR;
+                    fCos = 1.0f / fR;
+                    fSin *= fCos;
                 }
-                fG = m_afDiag[col + 1] - correction;
-                radius = (m_afDiag[col] - fG) * sine + 2.0f * fB * cosine;
-                correction = sine * radius;
-                m_afDiag[col + 1] = fG + correction;
-                fG = cosine * radius - fB;
+                fG = m_afDiag[col + 1] - fP;
+                fR = (m_afDiag[col] - fG) * fSin + 2.0f * fB * fCos;
+                fP = fSin * fR;
+                m_afDiag[col + 1] = fG + fP;
+                fG = fCos * fR - fB;
                 for (int row = 0; row < 3; ++row) {
                     float next = mElement[row][col + 1];
-                    mElement[row][col + 1] = sine * mElement[row][col] + cosine * next;
-                    mElement[row][col] = cosine * mElement[row][col] - sine * next;
+                    mElement[row][col + 1] = fSin * mElement[row][col] + fCos * next;
+                    mElement[row][col] = fCos * mElement[row][col] - fSin * next;
                 }
             }
-            m_afDiag[i0] -= correction;
+            m_afDiag[i0] -= fP;
             m_afSubd[i0] = fG;
             m_afSubd[split] = 0.0f;
         }

@@ -1184,15 +1184,14 @@ void BSTArrayHeapAllocator_dtor(char*);
 uint32_t PipboyQuestData_lambda_4a972eba_helper_func_cdecl(char* parameter0, char* apObjectiveArray)
 {
     if (apObjectiveArray != 0) {
-        char* value1 = *reinterpret_cast<char**>(apObjectiveArray);
-        if (value1 != 0) {
+        char* buffer = *reinterpret_cast<char**>(apObjectiveArray);
+        if (buffer != 0) {
             BSTArrayHeapAllocator_Deallocate(apObjectiveArray);
             *reinterpret_cast<uint32_t*>((apObjectiveArray + 0x10)) = 0;
         }
         BSTArrayBase_dtor((apObjectiveArray + 0x10));
         BSTArrayHeapAllocator_dtor(apObjectiveArray);
-        int value5 = MemoryManager_Instance_uiinitFence;
-        if (value5 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(apObjectiveArray, false);
@@ -1480,7 +1479,7 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg1);
     }
     Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
-    Object* value8;
+    Object* result;
     if (result2 != 0)
     {
         void* result3 = BSFixedString_ctor_2(&tmp, apArg1);
@@ -1488,14 +1487,14 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
         result2->m0 = PipboyPrimitiveValue_BSFixedString_vftable;
         BSFixedString_ctor_2(&result2->m18, result3);
         BSFixedString_dtor(result3);
-        value8 = result2;
+        result = result2;
     }
     else
     {
-        value8 = 0;
+        result = 0;
     }
-    PipboyObject_AddMember(arName, aValue, value8);
-    return value8;
+    PipboyObject_AddMember(arName, aValue, result);
+    return result;
 }
 }   // namespace ns_PipboyObject_CreateMember_BSFixedString
 
@@ -2226,9 +2225,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective(BSTScatterTableKernel* t, BSTScatterTableEntry* apTable) {
     BSTScatterTableEntry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2319,10 +2318,8 @@ template bool BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::QEmpt
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSInstancedQuestObjective_QFailed(BGSInstancedQuestObjective* self)
 {
-    uint32_t value1 = self->eInstanceState;
-    uint32_t value2 = value1 - 4;
-    bool value3 = value2 <= 1;
-    return value3;
+    uint32_t instanceState = self->eInstanceState;
+    return (instanceState - 4) <= 1;
 }
 
 // @f4 0x140c3a5a0  shared/tesforms/character/BGSInstancedQuestObjective.h:36
@@ -2495,9 +2492,9 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(layout::BST
     uint32_t outputValue1;
     BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
-    layout::BSTScatterTableEntry_BSTTuple_TESQuest* value3 = self->pTable;
+    layout::BSTScatterTableEntry_BSTTuple_TESQuest* table = self->pTable;
     uint64_t outputValue2 = aValue;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(reinterpret_cast<uint64_t>(self), value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(reinterpret_cast<uint64_t>(self), table, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective

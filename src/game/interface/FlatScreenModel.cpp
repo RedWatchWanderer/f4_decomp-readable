@@ -407,12 +407,6 @@ void BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_dtor(void *p
 
 // @f4 0x140a026f0
 namespace ns_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct UIAdvanceMenusFunctionCompleteEvent;
 
 // src: RTTI (BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -430,9 +424,7 @@ void* BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>::BSTEventSink_UIAdvanceM
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -443,10 +435,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_UIAdvanceMenusFunct
 extern void* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfUIAdvanceMenusFunctionCompleteEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfUIAdvanceMenusFunctionCompleteEvent(void* object, uint32_t flags) {
@@ -454,10 +442,7 @@ void* DeleteEventSourceOfUIAdvanceMenusFunctionCompleteEvent(void* object, uint3
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -465,22 +450,14 @@ void* DeleteEventSourceOfUIAdvanceMenusFunctionCompleteEvent(void* object, uint3
 
 // @f4 0x140a027b0
 namespace ns_FlatScreenModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void FlatScreenModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* FlatScreenModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     FlatScreenModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

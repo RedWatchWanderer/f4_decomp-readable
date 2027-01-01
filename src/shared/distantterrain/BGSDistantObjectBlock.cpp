@@ -241,18 +241,11 @@ void BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
 // @f4 0x1407a7210  shared/distantterrain/BGSDistantObjectBlock.cpp:611
 namespace ns_BGSBtoDB_DBTraits_Destroy {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BGSDistantObjectBlock_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BGSBtoDB_DBTraits_Destroy(void** arpBlock) {
@@ -720,17 +713,13 @@ public:
 
 uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t node = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(auiMesh);
-    const uint16_t value3 = *reinterpret_cast<const uint16_t*>(value1 + 0x134);
-    if (!(value2 >= static_cast<uint32_t>(value3))) {
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+    if (!(value2 >= static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(node + 0x134)))) {
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(node + 0x128);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(value2) * 8));
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->IsNode(auiMesh, value1);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->IsNode(auiMesh, node);
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(callResult1 + 0x128));
         return reinterpret_cast<DispatchInterface_38*>(value9)->IsSubIndexTriShape();
     }
     return static_cast<uint64_t>(0);
@@ -1188,36 +1177,24 @@ public:
 void BGSDistantObjectBlock::SetMapMode(bool abSet)
 {
     struct { __int64 q[2]; } lframe;
-    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
-    __int64 v1062;
 
-    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     bool functor = abSet;
     v1004 = (__int64)128;
-    v1005 = v1003 + (__int64)256;
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB + (__int64)256;
     v_lh2 = v1005;
-    v1006 = v1005 + (__int64)83456;
     do {
-        v1007 = (__int64)&v_lh2;
-        v1008 = v1006;
-        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1008, v1007);
+        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1005 + (__int64)83456, (__int64)&v_lh2);
         v1004 = v1004 - (__int64)1;
     } while (v1004 != (__int64)0);
 
@@ -1226,21 +1203,17 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     v1024 = (__int64)&lframe;
     *(__int64*)((char*)((__int64)&lframe)) = v1023;
     v1025 = (__int64)&v_lh1;
-    v1026 = v1022 + (__int64)384;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
     v_lh1 = v1004;
-    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1026, v1024);
+    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1022 + (__int64)384, v1024);
 
     v1040 = v_lh1;
     if (v1040 != (__int64)0) {
         v1041 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-        v1042 = v1040;
-        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1042);
+        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1040);
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = v1040;
-            v1062 = (__int64)pDB->kRing.GetPrevQueue();
-            BSResource_EntryQueue_Push_BGSDistantObjectBlock(v1062, v1057);
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)pDB->kRing.GetPrevQueue(), v1040);
         }
     }
     return;
@@ -1642,14 +1615,10 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern BSResource::Entry* BSResource_REntryCache_Create_BGSDistantObjectBlock(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BGSDistantObjectBlock(void* self);
 extern BSResource::Entry** BSResource_REntryCache_Search_BGSDistantObjectBlock(void* self, const BSResource::ID& arID, void* sentinel);
-extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
-extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
 extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
@@ -1781,10 +1750,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
+            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -1820,10 +1786,6 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
 // @f4 0x1407a8ee0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_0ae34b3f {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
-
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 
 template <class T>
 class BSTAtomicValue {
@@ -3885,21 +3847,20 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock(CArgs* self, CArgs* arRhs)
 {
-    BGSTerrainNode* value1 = arRhs->UserArgs.pNode;
-    self->UserArgs.pNode = value1;
-    const uint32_t value3 = arRhs->UserArgs.iCellX;
-    self->UserArgs.iCellX = value3;
-    const uint32_t value5 = arRhs->UserArgs.iCellY;
-    self->UserArgs.iCellY = value5;
-    layout::BSResource_Entry_NiTexture* value7 = arRhs->UserArgs.Diffuse.pEntry;
+    self->UserArgs.pNode = arRhs->UserArgs.pNode;
+    const uint32_t cellX = arRhs->UserArgs.iCellX;
+    self->UserArgs.iCellX = cellX;
+    const uint32_t cellY = arRhs->UserArgs.iCellY;
+    self->UserArgs.iCellY = cellY;
+    layout::BSResource_Entry_NiTexture* oldDiffuseEntry = arRhs->UserArgs.Diffuse.pEntry;
     arRhs->UserArgs.Diffuse.pEntry = nullptr;
-    self->UserArgs.Diffuse.pEntry = value7;
-    layout::BSResource_Entry_NiTexture* value10 = arRhs->UserArgs.Normal.pEntry;
+    self->UserArgs.Diffuse.pEntry = oldDiffuseEntry;
+    layout::BSResource_Entry_NiTexture* oldNormalEntry = arRhs->UserArgs.Normal.pEntry;
     arRhs->UserArgs.Normal.pEntry = nullptr;
-    self->UserArgs.Normal.pEntry = value10;
-    layout::BSResource_Entry_NiTexture* value13 = arRhs->UserArgs.Specular.pEntry;
+    self->UserArgs.Normal.pEntry = oldNormalEntry;
+    layout::BSResource_Entry_NiTexture* oldSpecularEntry = arRhs->UserArgs.Specular.pEntry;
     arRhs->UserArgs.Specular.pEntry = nullptr;
-    self->UserArgs.Specular.pEntry = value13;
+    self->UserArgs.Specular.pEntry = oldSpecularEntry;
     BSFixedString_ctor_2(reinterpret_cast<uint64_t>(&self->NameText), (reinterpret_cast<uint64_t>(&arRhs->NameText)));
     return reinterpret_cast<uint64_t>(self);
 }
@@ -4724,22 +4685,22 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
         BGSDistantObjectBlock* cur2 = aHandle->pEntry->Data;
         do
         {
-            Object9* value9;
+            Object9* subIndexTriShape;
             if (i < cur2->spNode->m_kChildren_m_usESize)
             {
                 NiObject* sub = (NiObject*)(((void**)cur2->spNode->m_kChildren_m_pBase)[i]);
                 Object6* result = sub->IsNode(cur2, cur2->spNode);
-                value9 = result->m128->m0->IsSubIndexTriShape();
+                subIndexTriShape = result->m128->m0->IsSubIndexTriShape();
             }
             else
             {
-                value9 = 0;
+                subIndexTriShape = 0;
             }
-            BSSubIndexTriShape* pmesh = value9->IsSubIndexTriShape();
+            BSSubIndexTriShape* pmesh = subIndexTriShape->IsSubIndexTriShape();
             if (pmesh != 0)
             {
-                Object11* result4 = pmesh->GetSegmentData();
-                result4->m3d = 1;
+                Object11* segmentData = pmesh->GetSegmentData();
+                segmentData->m3d = 1;
             }
             ++i;
             cur2 = aHandle->pEntry->Data;
@@ -4873,15 +4834,9 @@ uint32_t ModelVisitor::BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(
 
 // @f4 0x1407ab850
 namespace ns_BSResource_EntryDB_BGSBtoDB_DBTraits_scalar_deleting_dtor {
-struct MemoryManager;
 struct BtoResourceDatabase;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSResource_EntryDB_BGSBtoDB_DBTraits_dtor(BtoResourceDatabase* function);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct BtoResourceDatabase
 {
@@ -4893,31 +4848,21 @@ BtoResourceDatabase* BtoResourceDatabase::BSResource_EntryDB_BGSBtoDB_DBTraits_s
     BSResource_EntryDB_BGSBtoDB_DBTraits_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtoDB_DBTraits_scalar_deleting_dtor
 
 // @f4 0x1407ab8b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSDistantObjectBlock_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSDistantObjectBlock_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSDistantObjectBlock_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4925,19 +4870,12 @@ void* BGSDistantObjectBlock_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1407ab910
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBtoDB {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
 void BGSBtoDB_DBTraits_ArgsType_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBtoDB(uint8_t* self, uint32_t flags) {
@@ -5682,18 +5620,12 @@ struct BSResource_Entry {
     uint32_t UserFlags;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_BGSDistantObjectBlock(void* owner, void* arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

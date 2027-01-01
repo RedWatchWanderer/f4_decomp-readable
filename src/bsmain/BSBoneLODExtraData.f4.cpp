@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cf8d50  bsmain/BSBoneLODExtraData.cpp:85
 namespace ns_BSBoneLODExtraData_LoadBinary {
@@ -94,14 +95,11 @@ void BSBoneLODExtraData_LoadBinary(BSBoneLODExtraData* self, NiStream& stream, v
 // @f4 0x141cf8f90  bsmain/BSBoneLODExtraData.cpp:166
 namespace ns_BSBoneLODExtraData_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
-extern char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSBoneLODExtraData_vftable[];
 extern unsigned char BSBoneLODExtraData_TagS[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void NiExtraData_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -146,10 +144,7 @@ struct Node : NodeBase {
 
 Node* BSBoneLODExtraData_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Node), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
     Node* node = storage ? new(storage) Node : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;

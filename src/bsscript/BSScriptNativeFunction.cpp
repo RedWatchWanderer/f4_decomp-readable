@@ -573,18 +573,11 @@ NativeFunctionBase::~NativeFunctionBase()
 
 // @f4 0x14270dd00
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IFunction_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_IFunction_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -614,12 +607,8 @@ struct NativeFunctionBase
     void* sDocString; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSScript_IFunction_vftable[];
 extern unsigned char BSScript_NF_util_NativeFunctionBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSScript_Internal_VDescTable_dtor(void*);
 
@@ -634,11 +623,7 @@ void* BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor(NativeFunctionBas
     apArg1->m0 = BSScript_IFunction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

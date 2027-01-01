@@ -70,38 +70,31 @@ extern uint64_t IRendererResourceManager_pInstance;
 void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
 {
     BSGeometry_CopyMembers();
-    const uint16_t value2 = self->sFarFadeBegin;
-    const uint64_t value3 = reinterpret_cast<uint64_t>(pDest->pRendererData);
-    pDest->sFarFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value2));
-    const uint16_t value5 = self->sFarFadeEnd;
-    pDest->sFarFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value5));
-    const uint16_t value7 = self->sNearFadeBegin;
-    pDest->sNearFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint16_t value9 = self->sNearFadeEnd;
-    pDest->sNearFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value9));
-    if (value3 == 0) {
+    const uint64_t destRendererData = reinterpret_cast<uint64_t>(pDest->pRendererData);
+    pDest->sFarFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(self->sFarFadeBegin));
+    pDest->sFarFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(self->sFarFadeEnd));
+    pDest->sNearFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(self->sNearFadeBegin));
+    pDest->sNearFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(self->sNearFadeEnd));
+    if (destRendererData == 0) {
         const uint64_t value11 = reinterpret_cast<uint64_t>(self->pRendererData);
         if (value11 == 0) {
             return;
         }
         const uint64_t value12 = IRendererResourceManager_pInstance;
-        const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value12)->IncRefParticleShape(value11);
         const uint64_t value15 = reinterpret_cast<uint64_t>(self->pRendererData);
         const uint64_t callResult3 = BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value15);
         return;
     }
     const uint64_t value11 = IRendererResourceManager_pInstance;
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
-    const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(value3);
+    const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(destRendererData);
     const uint64_t value14 = reinterpret_cast<uint64_t>(self->pRendererData);
     if (value14 == 0) {
         return;
     }
     const uint64_t value15 = IRendererResourceManager_pInstance;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(value14);
-    const uint64_t value18 = reinterpret_cast<uint64_t>(self->pRendererData);
-    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value18);
+    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), reinterpret_cast<uint64_t>(self->pRendererData));
 }
 }   // namespace ns_NiParticles_CopyMembers
 

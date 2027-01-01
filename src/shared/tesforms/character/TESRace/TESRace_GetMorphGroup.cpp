@@ -6,6 +6,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "types/BGSMovementType.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "MemoryManager.h"
 
 
 class BSFixedString { // src: PC_PDB_2019 0x141b41ca0
@@ -178,25 +179,6 @@ struct TESRace::FaceRelatedData {
     std::aligned_storage<40, 8>::type additionalFaceData;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager { // src: PC_PDB_2019 0x141b0efd0
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager& GetSingleton() // src: reasoned from initialization and access
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
 void operator delete(void* memory, MemoryManager& manager) throw();
 
 inline void* operator new(size_t size, MemoryManager& manager) throw()
@@ -221,15 +203,15 @@ BGSCharacterMorph::Group* TESRace::GetMorphGroup(SEX aeSex, const BSFixedString&
     }
 
     if (!result && abCreateIfNotExist) {
-        result = new (MemoryManager::GetSingleton()) BGSCharacterMorph::Group;
+        result = new (MemoryManager::Instance()) BGSCharacterMorph::Group;
         result->Name = arcName;
 
         if (!pFaceRelatedData[aeSex]) {
-            pFaceRelatedData[aeSex] = new (MemoryManager::GetSingleton()) FaceRelatedData;
+            pFaceRelatedData[aeSex] = new (MemoryManager::Instance()) FaceRelatedData;
         }
         if (!pFaceRelatedData[aeSex]->pMorphGroupsA) {
             pFaceRelatedData[aeSex]->pMorphGroupsA =
-                new (MemoryManager::GetSingleton()) BSTArray<BGSCharacterMorph::Group*>;
+                new (MemoryManager::Instance()) BSTArray<BGSCharacterMorph::Group*>;
         }
         pFaceRelatedData[aeSex]->pMorphGroupsA->Add(result);
     }

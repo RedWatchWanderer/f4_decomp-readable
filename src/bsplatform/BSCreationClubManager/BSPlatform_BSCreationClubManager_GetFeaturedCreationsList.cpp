@@ -5,16 +5,9 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
 
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-
 inline void* operator new(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<int>(size), 0, 0);
+    return MemoryManager::Instance().Allocate(static_cast<int>(size), 0, false);
 }
 
 

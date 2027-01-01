@@ -37,17 +37,7 @@ namespace ns_BGSProcedureActivateExecState_RecycleChildren {
 extern "C" {
     __declspec(thread) extern uint32_t Macros_BSMeshCombinerComputeShader;
     __declspec(thread) extern uint32_t etMemContextS;
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer;
 }
-
-class MemoryManager {
-    friend class BGSProcedureActivateExecState;
-protected:
-    static void UpdateInitState(char* mgr, uint32_t* state);
-public:
-    void Deallocate(void* ptr, bool aligned);
-};
 
 class IAIWorldLocation {
 public:
@@ -125,10 +115,7 @@ void BGSProcedureActivateExecState::RecycleChildren()
     {
         ScopedMemCtx memCtx(0x70);
         void* p = pCompletionInfo;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     IAIWorldLocation* loc = pLocation;
     pActivateItem = 0;
@@ -1410,10 +1397,6 @@ bool ShouldExitPowerArmor(Actor& arActor, BSPointerHandle<TESObjectREFR> ahTarge
 
 // @f4 0x1406c7cd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureActivate_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1442,9 +1425,7 @@ class BGSProcedureBase
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void operator delete(void* memory);
 

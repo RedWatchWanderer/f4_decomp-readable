@@ -4,10 +4,6 @@
 
 class ScrapHeap;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
 namespace BSScript { class Variable; }
@@ -36,9 +32,7 @@ public:
 
     pointer allocate(size_type count)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return (pointer)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), count * sizeof(T), __alignof(T));
+        return (pointer)ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), count * sizeof(T), __alignof(T));
     }
     void deallocate(pointer p, size_type count);
     void destroy(pointer p) { p->~T(); }

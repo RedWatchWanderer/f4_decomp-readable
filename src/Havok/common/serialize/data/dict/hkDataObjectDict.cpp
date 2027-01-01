@@ -78,11 +78,11 @@ void* hkDataWorldDict_ctor(hkDataWorldDict* apArg1, hkMemoryAllocator* mall)
     apArg1->m0 = hkDataWorldDict_vftable;
     hkTypeManager_ctor(&apArg1->m20, mall);
     apArg1->m_allocator = mall;
-    Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0xb8);
-    if (result3 != 0)
+    Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = memoryRouter->m58->blockAlloc(0xb8);
+    if (memory != 0)
     {
-        void* result4 = hkDataWorldDict_ObjectTracker_ctor(result3, apArg1->m_allocator);
+        void* result4 = hkDataWorldDict_ObjectTracker_ctor(memory, apArg1->m_allocator);
         apArg1->m_tracker = result4;
         return apArg1;
     }
@@ -102,14 +102,14 @@ extern void hkTypeManager_dtor(uint64_t);
 
 void hkDataWorldDict_dtor(uint64_t *self)
 {
-  int64_t value2;
+  int64_t memoryRouter;
 
-  int64_t value1 = self[2];
+  int64_t oldTracker = self[2];
   *self = reinterpret_cast<uint64_t>(hkDataWorldDict_vftable);
-  if (value1 != 0) {
-    hkDataWorldDict_ObjectTracker_dtor((uint64_t)(value1));
-    value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)value1, 0xb8);
+  if (oldTracker != 0) {
+    hkDataWorldDict_ObjectTracker_dtor((uint64_t)(oldTracker));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)oldTracker, 0xb8);
   }
   hkTypeManager_dtor((uint64_t)(self + 4));
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
@@ -123,11 +123,11 @@ struct hkDataWorldDict { char pad00[0x10]; ObjectTracker* m_tracker; };   // the
 
 int64_t * hkDataWorldDict_getContents(hkDataWorldDict* argument1,int64_t *argument2)
 {
-  hkDataObjectDict* value1 = argument1->m_tracker->m_topLevelObject;
-  *argument2 = reinterpret_cast<int64_t>(value1);
-  if (value1 != 0) {
-    ++*(short *)(reinterpret_cast<int64_t>(value1) + 8);
-    ++value1->m_count;
+  hkDataObjectDict* topLevelObject = argument1->m_tracker->m_topLevelObject;
+  *argument2 = reinterpret_cast<int64_t>(topLevelObject);
+  if (topLevelObject != 0) {
+    ++*(short *)(reinterpret_cast<int64_t>(topLevelObject) + 8);
+    ++topLevelObject->m_count;
   }
   return argument2;
 }
@@ -1276,8 +1276,7 @@ uint64_t hkRealArrayImplementation_getReals(uint64_t arrayIn, uint64_t numReals)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arrayIn + 0x18);
     if (!(static_cast<int32_t>(value1) < static_cast<int32_t>(static_cast<uint32_t>(numReals)))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arrayIn + 0x10);
-        return value2;
+        return *reinterpret_cast<const uint64_t*>(arrayIn + 0x10);
     }
     return static_cast<uint64_t>(0);
 }
@@ -3326,10 +3325,10 @@ void* hkDataClassDict_dtor(hkDataClassDict* apArg1)
     hkDataClassDict_selfDestruct(apArg1);
     if (apArg1->m_parent != 0)
     {
-        hkDataRefCounted* value2 = apArg1->m_parent;
+        hkDataRefCounted* parent = apArg1->m_parent;
         if (--apArg1->m_parent->m_count == 0)
         {
-            value2->vf0(1);
+            parent->vf0(1);
         }
     }
     (&apArg1->m_parent)[0] = 0;
@@ -4321,9 +4320,7 @@ uint64_t hkDataClassDict_Enum_scalar_deleting_dtor(uint64_t arg1, uint64_t arg2)
         if (arg1 != 0) {
             const uint32_t value191 = hkMemoryRouter_s_memoryRouter;
             const uint64_t callResult251 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value191)));
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(callResult251 + 0x58);
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401);
-            reinterpret_cast<hkMemoryAllocator*>(value401)->blockFree(arg1, 0x18);
+            reinterpret_cast<hkMemoryAllocator*>(*reinterpret_cast<const uint64_t*>(callResult251 + 0x58))->blockFree(arg1, 0x18);
         }
     }
     return arg1;
@@ -4366,11 +4363,10 @@ InternedStringRefCounted* InternedStringRefCounted_scalar_deleting_dtor(Interned
 	apThis->pVtable = hkBaseObject_vftable;
 	if (auiArg1 & 1)
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x18;
-	if (v0 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v1 = v0;
+	v1 = apThis->ua;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -4612,11 +4608,10 @@ RealArrayView* RealArrayView_scalar_deleting_dtor(RealArrayView* apThis, unsigne
 	apThis->pVtable = hkDataRefCounted_vftable;
 	if (auiArg1 & 1)
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x28;
-	if (v0 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v1 = v0;
+	v1 = apThis->ua;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -5107,8 +5102,8 @@ void* hkDataObjectDict_scalar_deleting_dtor(hkDataObjectDict* apArg1, int apArg2
         {
             value4 = apArg1->ma;
         }
-        Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->blockFree(apArg1, value4);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value4);
     }
     return apArg1;
 }
@@ -6343,9 +6338,6 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
 {
     __int64 value3;
     __int64 strDup;
-    __int64 value5;
-    __int64 value6;
-    __int64 value7;
     __int64 value8;
     unsigned int index;
     __int64 index2;
@@ -6353,17 +6345,14 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     __int64 value9;
     __int64 ptr = *(__int64*)(obj + 0x10);
     __int64 ptr2 = *(__int64*)(ptr + 0x10);
-    __int64 value2 = *(__int64*)(ptr2 + 0x10);
+    __int64 tracker = *(__int64*)(ptr2 + 0x10);
     if (value != 0) {
-        ptr = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(value2 + 120, value, 0, ptr2);
+        ptr = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(tracker + 120, value, 0, ptr2);
         value3 = ptr;
         if (ptr == 0) {
             strDup = hkString_strDup(value);
-            value5 = value2 + 120;
-            value6 = strDup;
-            value7 = strDup;
             value3 = strDup;
-            ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value5, value7, value6);
+            ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(tracker + 120, strDup, strDup);
         }
     } else {
         value3 = 0;

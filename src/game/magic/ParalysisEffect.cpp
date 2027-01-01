@@ -190,9 +190,9 @@ void ParalysisEffect::ParalysisEffect_Finish()
         Actor* ptargetActor = MagicTarget_GetTargetAsActor(pTarget);
         if (ptargetActor)
         {
-            bhkCharacterController* process = Actor_GetCharController(ptargetActor);
-            if (process)
-                process->paralysisTime[0] = process->paralysisTime[1] = 0.0f;
+            bhkCharacterController* pcon = Actor_GetCharController(ptargetActor);
+            if (pcon)
+                pcon->paralysisTime[0] = pcon->paralysisTime[1] = 0.0f;
         }
     }
     ValueModifierEffect_Finish(this);
@@ -473,11 +473,6 @@ uint32_t ParalysisEffect_lambda_846d2b4c_operator_call(Functor* self, Form** arE
 
 // @f4 0x140c79740
 namespace ns_ParalysisEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ParalysisEffect;
 
 void ActiveEffect_dtor(ParalysisEffect* object);  // ParalysisEffect's destructor
@@ -488,10 +483,7 @@ void* ScalarDeletingDestructor(ParalysisEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

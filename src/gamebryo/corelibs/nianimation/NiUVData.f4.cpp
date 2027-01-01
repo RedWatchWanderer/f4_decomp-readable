@@ -2,27 +2,10 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "types/NiFloatKey.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c475f0  gamebryo/corelibs/nianimation/NiUVData.cpp:260
 namespace ns_NiUVData_CreateObject {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
 // Inferred name for the thread's allocation context guard.
 class MemoryContextScope
 {
@@ -42,7 +25,7 @@ public:
     virtual ~NiRefObject();
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 private:
     unsigned int m_uiRefCount;

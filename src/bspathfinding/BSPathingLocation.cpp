@@ -790,41 +790,40 @@ void* BSPathingLocation::SetLocationAndCell(const NiPoint3& arLocation, BSTSmart
             }
         }
     }
-    BSTArray_BSNavmeshInfo_ptr* result2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetPotentialNavMeshInfoForLocation(aspCell->pPtr);
-    pNavMeshes = result2;
-    if (result2 != 0 && result2->iSize == 1)
+    BSTArray_BSNavmeshInfo_ptr* potentialNavMeshInfo = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetPotentialNavMeshInfoForLocation(aspCell->pPtr);
+    pNavMeshes = potentialNavMeshInfo;
+    if (potentialNavMeshInfo != 0 && potentialNavMeshInfo->iSize == 1)
     {
-        void* value7 = result2->pBuffer;
-        void* value8 = result2->pBuffer->m0;
+        void* potentialNavMeshInfoBuffer = potentialNavMeshInfo->pBuffer;
+        void* value8 = potentialNavMeshInfo->pBuffer->m0;
         uiFlags |= 1;
         pNavMeshes = 0;
         pNavMesh = value8;
-        return value7;
+        return potentialNavMeshInfoBuffer;
     }
     uiFlags &= -2;
     pNavMesh = 0;
-    return result2;
+    return potentialNavMeshInfo;
 }
 }   // namespace ns_BSPathingLocation_SetLocationAndCell
 
 // @f4 0x142489760  bspathfinding/BSPathingLocation.cpp:447
 uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        if (value2 != 0) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x2a);
-            if ((value3 & 1) != 0) {
-                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
+    const uint64_t navMesh = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (navMesh == 0) {
+        const uint64_t navMeshes = *reinterpret_cast<const uint64_t*>(self + 0x18);
+        if (navMeshes != 0) {
+            const uint8_t flags = *reinterpret_cast<const uint8_t*>(self + 0x2a);
+            if ((flags & 1) != 0) {
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(navMeshes));
                 return value5;
             }
             return static_cast<uint64_t>(0);
         }
         return static_cast<uint64_t>(0);
     }
-    return value1;
+    return navMesh;
 }
 
 // @f4 0x142489830  bspathfinding/BSPathingLocation.cpp:491
@@ -1448,8 +1447,8 @@ extern uint64_t BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstance
 
 uint64_t BSPathingLocation_IsCloseTo(uint64_t self, uint64_t aOtherLoc, float afTolerance)
 {
-    const uint64_t value1 = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
-    const uint64_t callResult1 = reinterpret_cast<BSPathingCellManager*>(value1)->IsCloseTo(self, self + 0x20, aOtherLoc, aOtherLoc + 0x20, afTolerance);
+    const uint64_t instanceS = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
+    const uint64_t callResult1 = reinterpret_cast<BSPathingCellManager*>(instanceS)->IsCloseTo(self, self + 0x20, aOtherLoc, aOtherLoc + 0x20, afTolerance);
     return callResult1;
 }
 }   // namespace ns_BSPathingLocation_IsCloseTo

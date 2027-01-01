@@ -38,10 +38,9 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis, const
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t ConsoleNativeUIMenu_ProcessMessage(ConsoleNativeUIMenu* self, UIMessage* arMessage)
 {
-    uint32_t value1 = arMessage->eType;
-    if (value1 == 5) {
-        uint8_t value2 = self->bShiftKeyUpDetected;
-        if (value2 == 0) {
+    uint32_t messageType = arMessage->eType;
+    if (messageType == 5) {
+        if (self->bShiftKeyUpDetected == 0) {
             char* result4 = reinterpret_cast<char*>(arMessage->QData());
             char* value5 = *reinterpret_cast<char**>((result4 + 0x18));
             uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);

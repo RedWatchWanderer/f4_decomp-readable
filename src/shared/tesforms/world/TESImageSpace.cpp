@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "shared/IFormFactory.h"
 #include "shared/NiColor.h"
+#include "MemoryManager.h"
 
 // @f4 0x1403995e0  shared/tesforms/world/TESImageSpace.cpp:31
 namespace ns_TESImageSpace_ctor {
@@ -151,10 +152,10 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
     TESForm_ClearData(apArg1);
     if (apArg1->spLutTexture != 0)
     {
-        NiTexture* value4 = apArg1->spLutTexture;
+        NiTexture* oldLutTexture = apArg1->spLutTexture;
         if (_InterlockedDecrement((long*)&apArg1->spLutTexture->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldLutTexture->DeleteThis();
         }
     }
     TESTexture_dtor(&apArg1->m78);
@@ -308,14 +309,10 @@ namespace ns_TESImageSpace_GetImagespaceLUTTexture {
 // src: PC_PDB_2019 0x140399c70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_Textures[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(uint8_t*, uint8_t*, uint64_t);
 uint32_t BSFixedString_QLength(uint8_t*);
 uint8_t* BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint8_t*, uint8_t*);
 uint8_t* BSFixedString_QString(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSFixedString_ctor(uint8_t*);
 void BSFixedString_ctor_char(uint8_t*, uint8_t*);
 
@@ -338,10 +335,7 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
         t2 = *strfilename;
         BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)""));
         if (t2 != (uint64_t)0) {
-            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t2, false);
+            MemoryManager::Instance().Deallocate((uint8_t*)t2, false);
             v0 = t2;
         } else {
             v0 = (uint64_t)0;
@@ -428,11 +422,6 @@ ConcreteFormFactory<TESImageSpace, 92>::~ConcreteFormFactory()
 
 // @f4 0x140399e60
 namespace ns_ConcreteFormFactory_TESImageSpace_92_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESImageSpace (form type 0x5c).
 struct TESImageSpaceFormFactory {
     const void* vtable;
@@ -449,9 +438,7 @@ TESImageSpaceFormFactory* TESImageSpaceFormFactory_DeletingDestructor(TESImageSp
     IFormFactory_UnregisterFormFactory(0x5c);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -460,10 +447,6 @@ TESImageSpaceFormFactory* TESImageSpaceFormFactory_DeletingDestructor(TESImageSp
 // @f4 0x140399ed0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -485,10 +468,7 @@ ConcreteFormFactory<TESImageSpace, 92>* ConcreteObjectFormFactory_TESImageSpace_
 {
     object->ConcreteFormFactory<TESImageSpace, 92>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -496,13 +476,8 @@ ConcreteFormFactory<TESImageSpace, 92>* ConcreteObjectFormFactory_TESImageSpace_
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x140399f40
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void TESImageSpace_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESImageSpace_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -510,9 +485,7 @@ void* TESImageSpace_scalar_deleting_dtor(void* object, uint32_t flags)
     TESImageSpace_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -520,18 +493,12 @@ void* TESImageSpace_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x140399fa0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESImageSpace_92_Create {
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void* MemoryManager_Allocate(Cache* cache, int size, int a3, int a4);
 void TESImageSpace_ctor(void* entry);
 
 // Allocates a 0xC0-byte cache entry and hands it to the initializer.
 void ConcreteFormFactory_TESImageSpace_92_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* entry = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);
+    void* entry = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (entry)
         TESImageSpace_ctor(entry);
 }

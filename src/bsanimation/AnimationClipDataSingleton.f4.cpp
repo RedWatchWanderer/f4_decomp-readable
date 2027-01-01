@@ -991,17 +991,6 @@ bool AnimationClipDataSingleton::ContainsSubgraphAndOffsetData(const SubgraphIde
 
 // @f4 0x14160fa50  bsanimation/AnimationClipDataSingleton.cpp:672
 namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper_BSFixedString {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& auiCRC, uint64_t auiData, uint32_t auiSeed);
 }
@@ -1052,7 +1041,7 @@ public:
                                       const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationData,
                                       const BSScrapArray<BSTTuple<float, BSFixedString> >& arEventA, bool abCreatedAtRuntime);
 
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     uint32_t DecRef() { return _InterlockedDecrement(&iRefCount); }
@@ -1342,22 +1331,6 @@ void AnimationClipDataSingleton::RemoveAnimationOffsetData(const BSFixedString& 
 
 // @f4 0x1416101f0  bsanimation/AnimationClipDataSingleton.cpp:794
 namespace ns_ClipGeneratorData_Create {
-class MemoryManager {
-protected:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-
-public:
-  static __forceinline MemoryManager *GetSingleton();
-  void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-__forceinline MemoryManager *MemoryManager::GetSingleton() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return (MemoryManager *)MemoryManager_Instance_cbuffer;
-}
-
 template <class T1, class T2> struct BSTTuple {
   T1 first;
   T2 second;
@@ -1449,7 +1422,7 @@ ClipGeneratorData *ClipGeneratorData::Create(
     float aCropStart, bool aMirrored, bool aDynamic) {
   unsigned int eventCount = arEvents.size();
   unsigned int uiSize = sizeof(ClipGeneratorData) + eventCount * sizeof(ClipEvent);
-  void *pbuffer = MemoryManager::GetSingleton()->Allocate(uiSize, 0, false);
+  void *pbuffer = MemoryManager::Instance().Allocate(uiSize, 0, false);
   ClipGeneratorData *pResult = 0;
   if (pbuffer) {
     ClipGeneratorData *pData = static_cast<ClipGeneratorData *>(pbuffer);

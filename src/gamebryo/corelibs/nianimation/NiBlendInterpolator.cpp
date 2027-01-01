@@ -37,6 +37,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBlendInterpolator.h"
 #include "layout/NiPointer_NiInterpolator.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c29d10  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:831
 void NiInterpolator_LinkObject();
@@ -166,10 +167,6 @@ struct BlendBlockHeader {
 };
 
 extern "C" long _InterlockedDecrement(volatile long*);
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void*, void*);                 // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void*, void*, bool);           // src: PDB 1.10.155
 extern "C" void NiInterpolator_dtor(void*);                        // src: PDB 1.10.155
 
 // src: PDB 1.10.155
@@ -202,9 +199,7 @@ NiBlendInterpolator::~NiBlendInterpolator()
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
     NiInterpolator_dtor(this);
 }
@@ -606,12 +601,12 @@ uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
 {
 	if (m_ucInterpCount == 1)
 		return m_ucSingleIdx;
-	float bestWeight = 0.0f;
+	float fHighestWeight = 0.0f;
 	uint8_t ucHighIndex = 0xFF;
 	for (uint8_t uc = 0; uc < m_ucArraySize; ++uc) {
-		if (m_pkInterpArray[uc].m_spInterpolator && m_pkInterpArray[uc].m_fNormalizedWeight > bestWeight) {
+		if (m_pkInterpArray[uc].m_spInterpolator && m_pkInterpArray[uc].m_fNormalizedWeight > fHighestWeight) {
 			ucHighIndex = uc;
-			bestWeight = m_pkInterpArray[uc].m_fNormalizedWeight;
+			fHighestWeight = m_pkInterpArray[uc].m_fNormalizedWeight;
 		}
 	}
 	if (ucHighIndex == 0xFF)
@@ -898,17 +893,16 @@ public:
 void NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t callResult241 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self);
-    if (value291 != callResult241) {
+    const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(self);
+    if (oldInterpolator != callResult241) {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self) = callResult241;
-        if (value291 != 0) {
-            const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+        if (oldInterpolator != 0) {
+            const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpolator)->value));
             if (atomicValue541 == 0) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
             }
         }
     }
@@ -987,8 +981,7 @@ public:
 
 void NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(value2);
+    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value4)->DoWrite(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult2);
@@ -1310,31 +1303,26 @@ public:
 
 InterpArrayItem* NiBlendInterpolator_InterpArrayItem_operator_assign(InterpArrayItem* arg1, InterpArrayItem* arg2)
 {
-    NiInterpolator* value101 = arg2->m_spInterpolator.m_pObject;
-    NiInterpolator* value161 = arg1->m_spInterpolator.m_pObject;
-    if (value161 != value101) {
-        if (value101 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value);
+    NiInterpolator* interpolator = arg2->m_spInterpolator.m_pObject;
+    NiInterpolator* oldInterpolator = arg1->m_spInterpolator.m_pObject;
+    if (oldInterpolator != interpolator) {
+        if (interpolator != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(interpolator)->value);
         }
-        arg1->m_spInterpolator.m_pObject = value101;
-        if (value161 != 0) {
-            const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value161)->value));
+        arg1->m_spInterpolator.m_pObject = interpolator;
+        if (oldInterpolator != 0) {
+            const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpolator)->value));
             if (atomicValue441 == 0) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value161);
-                reinterpret_cast<NiRefObject*>(value161)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
             }
         }
     }
-    const uint32_t value561 = *reinterpret_cast<uint32_t*>(&arg2->m_fWeight);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fWeight) = value561;
-    const uint32_t value621 = *reinterpret_cast<uint32_t*>(&arg2->m_fNormalizedWeight);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fNormalizedWeight) = value621;
-    const uint8_t value681 = arg2->m_cPriority;
-    arg1->m_cPriority = static_cast<uint8_t>(static_cast<uint32_t>(value681));
-    const uint32_t value751 = *reinterpret_cast<uint32_t*>(&arg2->m_fEaseSpinner);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fEaseSpinner) = value751;
-    const uint32_t value811 = *reinterpret_cast<uint32_t*>(&arg2->m_fUpdateTime);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fUpdateTime) = value811;
+    *reinterpret_cast<uint32_t*>(&arg1->m_fWeight) = *reinterpret_cast<uint32_t*>(&arg2->m_fWeight);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fNormalizedWeight) = *reinterpret_cast<uint32_t*>(&arg2->m_fNormalizedWeight);
+    const uint8_t priority = arg2->m_cPriority;
+    arg1->m_cPriority = static_cast<uint8_t>(static_cast<uint32_t>(priority));
+    *reinterpret_cast<uint32_t*>(&arg1->m_fEaseSpinner) = *reinterpret_cast<uint32_t*>(&arg2->m_fEaseSpinner);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fUpdateTime) = *reinterpret_cast<uint32_t*>(&arg2->m_fUpdateTime);
     return arg1;
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_operator_assign
@@ -1418,11 +1406,7 @@ void* NiBlendInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -186,29 +186,13 @@ extern volatile long CacheLock;   // BSCompoundFrustum::CacheLock
 extern bool BSCompoundFrustum_bAllocateFromCache;
 extern unsigned int BSCompoundFrustum_uiCompoundFrustumCacheFreeFlags;
 
-struct MemoryManager {
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-public:
-    static MemoryManager& GetSingleton();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSCompoundFrustum;
 extern BSCompoundFrustum BSCompoundFrustum_CompoundFrustumCache[];
 
 class BSCompoundFrustum {
 public:
     BSCompoundFrustum();
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static BSCompoundFrustum* Allocate() throw();
     unsigned char data[0xd0];
 };
@@ -251,10 +235,7 @@ namespace ns_BSCompoundFrustum_Free {
 extern "C" volatile long CacheLock;
 extern "C" unsigned char BSCompoundFrustum_CompoundFrustumCache[];
 extern "C" uint32_t BSCompoundFrustum_uiCompoundFrustumCacheFreeFlags;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void BSCompoundFrustum_dtor(void* block);
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern "C" void (__stdcall* imp_Sleep)(uint32_t milliseconds);
 extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* apFrustum)
 {
@@ -282,9 +263,7 @@ extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* apFrustum)
     else if (apFrustum != 0)
     {
         BSCompoundFrustum_dtor(apFrustum);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(apFrustum, false);
+        MemoryManager::Instance().Deallocate(apFrustum, false);
     }
 
     _mm_mfence();
@@ -615,26 +594,26 @@ bool ConditionTree::ProcessMultiBound(BSMultiBoundShape* context)
 		unsigned int index = iFirstOp;
 		while (kFunctionOperators_pBuffer[index].op != 2 && kFunctionOperators_pBuffer[index].op != 3)
 		{
-			bool result;
+			bool bpass;
 			switch (kFunctionOperators_pBuffer[index].op)
 			{
 			case 7:
 				{
 					TreeOperand* operand = &kPlanes_pBuffer[kFunctionOperators_pBuffer[index + 1].op];
-					result = context->WithinFrustum(operand);
+					bpass = context->WithinFrustum(operand);
 				}
 				break;
 			case 8:
 				{
 					TreeOperand* operand = &kPlanes_pBuffer[kFunctionOperators_pBuffer[index + 1].op];
-					result = !context->CompletelyWithinFrustum(operand);
+					bpass = !context->CompletelyWithinFrustum(operand);
 				}
 				break;
 			default:
-				result = false;
+				bpass = false;
 				break;
 			}
-			if (result)
+			if (bpass)
 				index = kFunctionOperators_pBuffer[index].jp;
 			else
 				index = kFunctionOperators_pBuffer[index].jf;
@@ -701,8 +680,7 @@ uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t self, uint64_t apShape
         return BSCompoundFrustum_ProcessPlane(self, apShape);
     }
     BSOcclusionBox_UpdateVertices(apShape);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apShape + 0x1d0);
-    return BSCompoundFrustum_ProcessMultiBound(self, value4);
+    return BSCompoundFrustum_ProcessMultiBound(self, *reinterpret_cast<const uint64_t*>(apShape + 0x1d0));
 }
 }   // namespace ns_BSCompoundFrustum_ProcessOcclusionShape
 
@@ -1730,10 +1708,6 @@ void NiFrustumPlanesArray::BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141cf2f10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSCompoundFrustum_dtor(void*, int);
 
 void* BSCompoundFrustum_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1741,11 +1715,7 @@ void* BSCompoundFrustum_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSCompoundFrustum_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

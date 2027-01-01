@@ -5,18 +5,11 @@
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/BGSPerk.h"
 #include "enums/PERK_ENTRY_TYPE.h"
-
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager::FlagsMemoryManager
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(char* a_state, int* a_flags);
-void* MemoryManager_Allocate(void* a_manager, unsigned __int64 a_size, unsigned int a_alignment, bool a_zero);
+#include "MemoryManager.h"
 
 void* operator new(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 class BGSPerkEntry

@@ -51,7 +51,7 @@ struct NiNode {
 
 int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, void** visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf_141cf9ad0* leaf = apAVObject->IsGeometry()) {
             if (leaf->target)
@@ -60,14 +60,14 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, vo
         if (NiNode* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils
 

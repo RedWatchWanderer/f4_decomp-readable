@@ -1,19 +1,12 @@
 // Functions of bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 // @f4 0x14289c640  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:54
-class MemoryManager;
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);  // MemoryManager::UpdateInitState
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);  // MemoryManager::Allocate
 
 struct HeapArray {
   static void *operator new[](size_t aSize) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
   }
 };
 

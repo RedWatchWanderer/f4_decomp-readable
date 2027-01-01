@@ -374,8 +374,7 @@ uint64_t fflush_2(uint64_t);
 
 bool Scaleform_FILEFile_Flush(layout::FILEFile* self)
 {
-    _iobuf* value1 = self->fs;
-    const uint64_t callResult1 = fflush_2(reinterpret_cast<uint64_t>(value1));
+    const uint64_t callResult1 = fflush_2(reinterpret_cast<uint64_t>(self->fs));
     return static_cast<uint32_t>(callResult1) == 0;
 }
 }   // namespace ns_Scaleform_FILEFile_Flush

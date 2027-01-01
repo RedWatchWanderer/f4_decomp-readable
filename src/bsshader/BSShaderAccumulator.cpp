@@ -754,8 +754,7 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
     const uint64_t callResult251 = BSPointerAllocator_Allocate((apAccumulator + 0x28));
     *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = apGeometry;
     *reinterpret_cast<uint64_t*>(callResult251) = 0;
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
-    *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = value411;
+    *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
     if (value491 != 0) {
         *reinterpret_cast<uint64_t*>(value491) = callResult251;
@@ -1124,14 +1123,14 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 {
 	uint32_t uiGroup = apAccumulator->eRenderMode;
 	BSShaderProperty::RenderPassArray* pPasses = apShaderProp->GetRenderPasses(apGeometry, uiGroup, apAccumulator);
-	BSRenderPass* pPass = pPasses != 0 ? pPasses->head : 0;
-	if (pPass == 0) return true;
-	while (pPass != 0)
+	BSRenderPass* ppass = pPasses != 0 ? pPasses->head : 0;
+	if (ppass == 0) return true;
+	while (ppass != 0)
 	{
-		if (pPass->passIndex != -1)
+		if (ppass->passIndex != -1)
 		{
 			BSBatchRenderer::GEOMETRY_GROUP_ENUM eGroup;
-			switch (pPass->geometryGroup)
+			switch (ppass->geometryGroup)
 			{
 			case 7:
 				eGroup = BSBatchRenderer::GEOMETRY_GROUP_OPAQUE;
@@ -1142,10 +1141,10 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 			default:
 				goto next;
 			}
-			apAccumulator->batchRenderer.RegisterPassGeometryGroup(pPass, eGroup, false);
+			apAccumulator->batchRenderer.RegisterPassGeometryGroup(ppass, eGroup, false);
 		}
 	next:
-		pPass = pPass->nextPass;
+		ppass = ppass->nextPass;
 	}
 	return true;
 }
@@ -3268,10 +3267,6 @@ bool BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl(ResourceEntry* const&
 }   // namespace ns_BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl
 
 // @f4 0x14282f8a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShaderAccumulator_dtor(void*, int);
 
 void* BSShaderAccumulator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3279,11 +3274,7 @@ void* BSShaderAccumulator_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShaderAccumulator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

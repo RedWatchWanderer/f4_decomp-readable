@@ -70,7 +70,6 @@ void BSCompanionAutodiscover_dtor(BSCompanionAutodiscover* apThis)
 {
 	apThis->pVtable = BSCompanionAutodiscover_vftable;
 	unsigned __int64 k182 = BSThread_dtor(&apThis->k18);
-	unsigned __int64 v0 = k182;
 	BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
 }
 }   // namespace ns_BSCompanionAutodiscover_dtor
@@ -142,14 +141,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
 void BSCompanionAutodiscover_KillSDM()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
-    *reinterpret_cast<uint8_t*>((value1 + 0x18) + 0x60) = 0;
-    BSCompanionThread_Close((value1 + 0x18));
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
-    if (value4 == 0) {
+    const uint64_t companionAutodiscover = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
+    *reinterpret_cast<uint8_t*>((companionAutodiscover + 0x18) + 0x60) = 0;
+    BSCompanionThread_Close((companionAutodiscover + 0x18));
+    if (BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover == 0) {
         return;
     }
-    reinterpret_cast<BSCompanionAutodiscover*>(value4)->Invoke(0);
+    reinterpret_cast<BSCompanionAutodiscover*>(BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
 }
 }   // namespace ns_BSCompanionAutodiscover_KillSDM
@@ -296,8 +294,6 @@ struct sockaddr_in
 
 extern BSFixedString BSCompanionAutodiscover_IS_BUSY_KEY;   // IS_BUSY_KEY  // src: PDB 1.10.155
 extern BSFixedString BSCompanionAutodiscover_MACHINE_TYPE_KEY;   // MACHINE_TYPE_KEY  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager buffer  // src: PDB 1.10.155
-extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager init fence  // src: PDB 1.10.155
 
 extern "C" void* Json_Value_ctor_ValueType(void* value, int type);
 extern "C" void* Json_Value_ctor_bool(void* value, bool valueBool);
@@ -308,8 +304,6 @@ extern "C" void Json_Value_dtor(void* value);
 extern "C" void* Json_StyledWriter_ctor(void* writer);
 extern "C" void Json_StyledWriter_dtor(void* writer);
 extern "C" const char* BSFixedString_QString(const void* key);
-extern "C" void MemoryManager_Deallocate(void* manager, void* block, bool clear);
-extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);
 extern "C" void BSUDPSocket_Send(const void* socket, void* error, const char* data, int length, sockaddr_in address);
 
 // Short replies live inline; long ones come from the game heap.
@@ -373,9 +367,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     if (reply._Myres >= 16)
     {
         char* block = reply.ptr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     reply._Myres = 15;
     reply._Mysize = 0;
@@ -457,10 +449,6 @@ int BSCompanionAutodiscover_sRun()
 namespace ns_BSCompanionAutodiscover_scalar_deleting_dtor {
 extern "C" void* BSCompanionAutodiscover_vftable;
 extern "C" void BSThread_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
 struct BSCompanionAutodiscover {
@@ -475,10 +463,7 @@ extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_scalar_deleting_dtor
     BSThread_dtor(&self->unk18);
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

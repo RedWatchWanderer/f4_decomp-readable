@@ -32,8 +32,7 @@ bool BSTaskJobber::Initialize(BSFixedString const & arName0, BSFixedString const
     }
     uint8_t *v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
     uint64_t v4 = 0;
-    uint64_t v3 = v4;
-    *(uint64_t *)(self + 8) = (v2 != nullptr ? BSJobs_JobList_ctor(v2,a1,aPrioritiy,aNumThreads,*(uint32_t *)(self + 0x38),0,false,(uint8_t *)0x0 ,abFavorSecondaryIfAvailable) : v3);
+    *(uint64_t *)(self + 8) = (v2 != nullptr ? BSJobs_JobList_ctor(v2,a1,aPrioritiy,aNumThreads,*(uint32_t *)(self + 0x38),0,false,(uint8_t *)0x0 ,abFavorSecondaryIfAvailable) : v4);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }

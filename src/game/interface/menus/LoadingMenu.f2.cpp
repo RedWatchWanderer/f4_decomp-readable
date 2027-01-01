@@ -14,6 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "types/NiCamera.h"
 #include "enums/BSVisit.h"
+#include "MemoryManager.h"
 
 // @f4 0x141297940  game/interface/menus/LoadingMenu.cpp:833
 namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent {
@@ -407,20 +408,6 @@ void LoadingMenu_AdjustZoom(LoadingMenu *view, float aDelta) throw() {
 
 // @f4 0x141299b30  game/interface/menus/LoadingMenu.cpp:1203
 namespace ns_LoadingMenu_lambda_b09249c7_operator_call {
-class MemoryManager {
-public:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
 class NiMatrix3 {
 public:
   struct Row {
@@ -538,9 +525,9 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
     unsigned int vertCount = tri->usVertexCount;
 
     NiPoint3 *pverts = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
+        MemoryManager::Instance().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
     NiPoint3 *pworldVerts = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
+        MemoryManager::Instance().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
 
     BSGraphics::TriShapeDataAccess *paccess =
         BSGraphics_gRenderer.GetTriShapeDataAccess(dyn, true);
@@ -566,8 +553,8 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
       maxZ = Max(pworldVerts[j].z, maxZ);
     }
     BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pverts);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pworldVerts);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pverts);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pworldVerts);
   }
   return BSVisit::Continue;
 }

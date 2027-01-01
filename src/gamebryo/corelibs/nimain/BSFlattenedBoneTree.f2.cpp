@@ -11,6 +11,7 @@
 #include "NiExtraData.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ba1910  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:472
 namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int {
@@ -83,18 +84,6 @@ public:
   long DirtyState;
   float fMeshLODFadeAmount;
 };
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-struct MemoryManager {
-  void *Allocate(size_t size, unsigned alignment, bool aligned);
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-  }
-};
 extern BSFixedString BSBoneMap_TagS;
 extern NiNode *NiNode_ctor(void *, unsigned);
 extern void NiObjectNET_SetName(NiNode *, BSFixedString &&);
@@ -136,7 +125,7 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
     FlattenedBone &rbone = pBoneA[aiBone];
     NiNode *pparentNode = GetOrCreateBoneNode(rbone.iParent, arDefer);
     void *storage =
-        MemoryManager::GetSingleton()->Allocate(sizeof(NiNode), 16, true);
+        MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true);
     if (storage)
       pNode = NiNode_ctor(storage, 0);
     if (arDefer) {

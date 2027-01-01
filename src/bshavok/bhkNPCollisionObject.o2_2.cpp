@@ -295,11 +295,6 @@ struct NiRefObject
     int m_uiRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-
 void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
     Object2* pentry = (Object2*)apArg1->pTable;
@@ -327,11 +322,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableB
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -626,7 +617,7 @@ struct VisitContext;
 int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject, VisitContext* visitor)
 {
     uint32_t i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject)
     {
         CollisionObject* pcolObj = apAVObject->m_spCollisionObject;
@@ -636,14 +627,14 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject
         if (pnode)
         {
             uint32_t icount = pnode->m_kChildren_m_usSize;
-            for (; i < icount && result != 1; ++i)
+            for (; i < icount && econtrol != 1; ++i)
             {
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0
 
@@ -750,11 +741,7 @@ struct BSTScatterTableBase
     void* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(void*, void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* apArg1)
 {
@@ -781,11 +768,7 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* 
             pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        MemoryManager::Instance().Deallocate(block, false);
         *(void**)((uint8_t*)apArg1 + 4) = zero;
         apArg1->pTable = zero;
         apArg1->uiLastFree = 0;
@@ -863,9 +846,6 @@ RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefC
 
 // @f4 0x141d82d10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObjectUnlinked {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -891,9 +871,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionOb
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -901,10 +879,6 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionOb
 
 // @f4 0x141d82d80
 namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkNPCollisionObjectUnlinked_LinkExtraData_dtor(void*, int);
 
 void* bhkNPCollisionObjectUnlinked_LinkExtraData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -912,11 +886,7 @@ void* bhkNPCollisionObjectUnlinked_LinkExtraData_scalar_deleting_dtor(void* apAr
     bhkNPCollisionObjectUnlinked_LinkExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -924,10 +894,6 @@ void* bhkNPCollisionObjectUnlinked_LinkExtraData_scalar_deleting_dtor(void* apAr
 
 // @f4 0x141d82de0
 namespace ns_bhkNPCollisionObject_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkNPCollisionObject_dtor(void*, int);
 
 void* bhkNPCollisionObject_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -935,11 +901,7 @@ void* bhkNPCollisionObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkNPCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -947,10 +909,6 @@ void* bhkNPCollisionObject_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141d82e40
 namespace ns_bhkNPCollisionObjectBase_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiCollisionObject_dtor(void*, int);
 
 void* bhkNPCollisionObjectBase_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -958,11 +916,7 @@ void* bhkNPCollisionObjectBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -970,10 +924,6 @@ void* bhkNPCollisionObjectBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141d82ea0
 namespace ns_bhkNPCollisionObjectUnlinked_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkNPCollisionObject_dtor(void*, int);
 
 void* bhkNPCollisionObjectUnlinked_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -981,11 +931,7 @@ void* bhkNPCollisionObjectUnlinked_scalar_deleting_dtor(void* apArg1, int apArg2
     bhkNPCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -994,18 +940,11 @@ void* bhkNPCollisionObjectUnlinked_scalar_deleting_dtor(void* apArg1, int apArg2
 // @f4 0x141d82f00
 namespace ns_bhkNPCollisionProxyObject_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void NiCollisionObject_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* bhkNPCollisionProxyObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1022,20 +961,10 @@ void* bhkNPCollisionProxyObject_scalar_deleting_dtor(void** self, uint32_t flags
 }   // namespace ns_bhkNPCollisionProxyObject_scalar_deleting_dtor
 
 // @f4 0x141d82f90  bscore/BSTScatterTable.h:1665
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }

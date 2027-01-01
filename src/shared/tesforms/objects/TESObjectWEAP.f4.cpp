@@ -54,6 +54,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSMessageIcon.h"
 #include "types/BGSPickupPutdownSounds.h"
+#include "MemoryManager.h"
 
 // @f4 0x14034a9d0  shared/tesforms/objects/TESObjectWEAP.cpp:2510
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1803,20 +1804,11 @@ bool FillWeaponAnimationTimes(TESObjectWEAP& arWeapon)
 
 // @f4 0x14034e270  shared/tesforms/objects/TESObjectWEAP.cpp:442
 namespace ns_WeaponUtils_FillInstanceAnimationTimes {
-struct MemoryManager;
-
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Remembers the thread's allocation context while another one is active.

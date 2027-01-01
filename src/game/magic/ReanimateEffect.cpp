@@ -393,10 +393,7 @@ void* ScalarDeletingDestructor(ReanimateEffect* object, unsigned int flags)
 {
     CommandEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -417,10 +414,9 @@ unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckT
 
 unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (ptargetActor)
 	{
 	unsigned char canBeReanimated = MagicUtilities_CanBeReanimated(ptargetActor);

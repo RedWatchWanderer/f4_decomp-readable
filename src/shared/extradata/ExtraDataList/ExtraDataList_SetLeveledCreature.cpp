@@ -4,9 +4,9 @@
 #include <wchar.h>
 #include <math.h>
 #include "BSExtraData.h"
+#include "MemoryManager.h"
 
 class ExtraDataList;
-class MemoryManager;
 class TESActorBase;
 class ExtraDataList {
 public:
@@ -15,16 +15,7 @@ public:
     bool RemoveExtra(unsigned char);
     void SetLeveledCreature(::TESActorBase * apOriginalBase, ::TESActorBase ** appTemplateA);
 };
-class MemoryManager {
-    friend class ::ExtraDataList;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraLeveledCreature_ctor(uint8_t *);
@@ -48,10 +39,7 @@ void ExtraDataList::SetLeveledCreature(::TESActorBase * apOriginalBase, ::TESAct
     if (!((a1 == (uint8_t *)0x0) || (a2 == (uint8_t **)0x0))) {
         v2 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('-')));
         if (v2 == (uint8_t *)0x0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x88, 0, false)));
+            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x88, 0, false)));
             if (this_00 != (uint8_t *)0x0) {
                 v2 = (uint8_t *)ExtraLeveledCreature_ctor(this_00);
             }

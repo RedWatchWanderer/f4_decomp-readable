@@ -942,10 +942,9 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0x24);
-	unsigned int v1 = r0;
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
 	if (v2)
 	{
 	v2->u0 = aP0->x;
@@ -956,7 +955,7 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	v2->u20 = aP3;
 	}
 	}
-	return v1;
+	return r0;
 }
 }   // namespace ns_BSTArray_Add_AVOID_NODE_TYPE
 
@@ -1158,11 +1157,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_ctor(Cr
 
 // @f4 0x140f3eac0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentWarp {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -1213,10 +1207,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentWarp, BST
 {
     object->AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1224,11 +1215,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentWarp, BST
 
 // @f4 0x140f3eb10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentWarp {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -1270,10 +1256,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1281,11 +1264,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 
 // @f4 0x140f3eb60
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentWarp {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -1345,10 +1323,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 {
     object->AutoRegisterMovementAgentCreator<MovementPlannerAgentWarp>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1356,11 +1331,6 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 
 // @f4 0x140f3ebb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentWarp {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementPlannerAgentWarp;
@@ -1389,10 +1359,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentWarp, Movem
 {
     object->BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1400,13 +1367,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentWarp, Movem
 
 // @f4 0x140f3ec00
 namespace ns_IMovementSetWarp_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -1423,9 +1383,7 @@ void* IMovementSetWarp::IMovementSetWarp_scalar_deleting_dtor(unsigned int flags
 {
 	this->IMovementSetWarp::~IMovementSetWarp();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1433,11 +1391,6 @@ void* IMovementSetWarp::IMovementSetWarp_scalar_deleting_dtor(unsigned int flags
 
 // @f4 0x140f3ec60
 namespace ns_MovementPlannerAgentWarp_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementPlannerAgentWarp;
 
 void MovementPlannerAgentWarp_dtor(MovementPlannerAgentWarp* object);  // MovementPlannerAgentWarp's destructor
@@ -1448,10 +1401,7 @@ void* ScalarDeletingDestructor(MovementPlannerAgentWarp* object, unsigned int fl
 {
     MovementPlannerAgentWarp_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1469,14 +1419,9 @@ void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(MovementPlannerAgentWar
 
 // @f4 0x140f3ecd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Create {
-class MemoryManager;
 class MovementPlannerAgentWarp;
 class MovementAgent;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern MovementPlannerAgentWarp* MovementPlannerAgentWarp_ctor(void* storage);
 
 template <class Derived, class Base>
@@ -1493,12 +1438,9 @@ public:
 MovementPlannerAgentWarp* BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0xc8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return MovementPlannerAgentWarp_ctor(storage);
     }
@@ -1508,11 +1450,6 @@ MovementPlannerAgentWarp* BSTDerivedCreator<MovementPlannerAgentWarp, MovementAg
 
 // @f4 0x140f3ed20  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Destroy {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementPlannerAgentWarp;
 
 

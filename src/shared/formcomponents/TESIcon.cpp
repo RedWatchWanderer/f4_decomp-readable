@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/VtableObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x14015aed0  shared/formcomponents/TESIcon.cpp:20
 extern char TESIcon_vftable;
@@ -28,13 +29,8 @@ const char* TESIcon_GetDefaultPath(const TESIcon*)
 }
 
 // @f4 0x14015af10
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void TESTexture_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESIcon_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -42,9 +38,7 @@ void* TESIcon_scalar_deleting_dtor(void* object, uint32_t flags)
     TESTexture_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -13,9 +13,9 @@ StateTransitionResult BlendInHelper(float* apCurrentValues, InternalInstanceData
 {
     StateTransitionResult eResult = NotDone;
     float* ptargetStateValuesA = state_pStateDataA + auiTargetState * 54;
-    float fCurrentTimeScaled = afCurrentTime * afTotalTimeInv;
-    float fTotalTime = (afCurrentTime + afUpdateTime) * afTotalTimeInv;
-    if (fTotalTime >= 1.0f)
+    float oldT1 = afCurrentTime * afTotalTimeInv;
+    float newT1 = (afCurrentTime + afUpdateTime) * afTotalTimeInv;
+    if (newT1 >= 1.0f)
     {
         arData.uiCurrentState = auiTargetState;
         memcpy_s(apCurrentValues, 54 * sizeof(float), ptargetStateValuesA, 54 * sizeof(float));
@@ -23,23 +23,23 @@ StateTransitionResult BlendInHelper(float* apCurrentValues, InternalInstanceData
     }
     else
     {
-        float t1sq = fTotalTime * fTotalTime;
-        float fTotalTime3 = t1sq * fTotalTime;
+        float t1sq = newT1 * newT1;
+        float fTotalTime3 = t1sq * newT1;
         t1sq *= fTotalTime3;
-        float fTotalTimeComplement = 1.0f - fTotalTime;
-        float fTotalTimeComplement2 = fTotalTimeComplement * fTotalTimeComplement;
-        float fTotalTimeComplement3 = fTotalTimeComplement2 * fTotalTimeComplement;
+        float addInvNewT1 = 1.0f - newT1;
+        float fTotalTimeComplement2 = addInvNewT1 * addInvNewT1;
+        float fTotalTimeComplement3 = fTotalTimeComplement2 * addInvNewT1;
         float fTotalTimeComplement5 = fTotalTimeComplement2 * fTotalTimeComplement3;
         float fNewWeight = t1sq / (fTotalTimeComplement5 + t1sq);
-        float fNewWeightInv = 1.0f - fNewWeight;
+        float t2 = 1.0f - fNewWeight;
         float newvalues[54];
-        if (fCurrentTimeScaled > 0.0f)
+        if (oldT1 > 0.0f)
         {
-            float ot1sq = fCurrentTimeScaled * fCurrentTimeScaled;
-            float fCurrentTime3 = ot1sq * fCurrentTimeScaled;
+            float ot1sq = oldT1 * oldT1;
+            float fCurrentTime3 = ot1sq * oldT1;
             ot1sq *= fCurrentTime3;
-            float fCurrentTimeComplement2 = (1.0f - fCurrentTimeScaled) * (1.0f - fCurrentTimeScaled);
-            float fCurrentTimeComplement3 = fCurrentTimeComplement2 * (1.0f - fCurrentTimeScaled);
+            float fCurrentTimeComplement2 = (1.0f - oldT1) * (1.0f - oldT1);
+            float fCurrentTimeComplement3 = fCurrentTimeComplement2 * (1.0f - oldT1);
             float fCurrentTimeComplement5 = fCurrentTimeComplement2 * fCurrentTimeComplement3;
             float fOldWeight = ot1sq / (fCurrentTimeComplement5 + ot1sq);
             float fOldWeightInv = 1.0f - fOldWeight;
@@ -49,7 +49,7 @@ StateTransitionResult BlendInHelper(float* apCurrentValues, InternalInstanceData
                 float* pNewValue = newvalues;
                 while (pNewValue != newvalues + 54)
                 {
-                    *pNewValue = (apCurrentValues[i] - ptargetStateValuesA[i] * fOldWeight) / fOldWeightInv * fNewWeightInv + ptargetStateValuesA[i] * fNewWeight;
+                    *pNewValue = (apCurrentValues[i] - ptargetStateValuesA[i] * fOldWeight) / fOldWeightInv * t2 + ptargetStateValuesA[i] * fNewWeight;
                     ++pNewValue;
                     ++i;
                 }
@@ -66,7 +66,7 @@ StateTransitionResult BlendInHelper(float* apCurrentValues, InternalInstanceData
             float* pNewValue = newvalues;
             while (pNewValue != newvalues + 54)
             {
-                *pNewValue = ptargetStateValuesA[i] * fNewWeight + apCurrentValues[i] * fNewWeightInv;
+                *pNewValue = ptargetStateValuesA[i] * fNewWeight + apCurrentValues[i] * t2;
                 ++pNewValue;
                 ++i;
             }

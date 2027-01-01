@@ -11,6 +11,7 @@
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagComponent.h"
 #include "types/BGSTransform.h"
+#include "MemoryManager.h"
 
 // @f4 0x1403a2be0  shared/tesforms/world/TESLand.cpp:4521
 namespace ns_TESObjectLAND_PreloadGrassData {
@@ -33,16 +34,9 @@ public:
     static void* GlobalAllocate(size_t auiSize);
 };
 
-// The engine heap and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 // The model load level of this thread.

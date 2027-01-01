@@ -602,13 +602,12 @@ uint64_t BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(uint64_t, 
 
 void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCtx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value1 == 0) {
+    const uint64_t cleanFilesList = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (cleanFilesList == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
-    uint64_t functor = value2;
-    BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(value1, reinterpret_cast<uintptr_t>(&functor));
+    uint64_t functor = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
+    BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(cleanFilesList, reinterpret_cast<uintptr_t>(&functor));
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive
 
@@ -1429,19 +1428,19 @@ uint32_t CacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPath, St
 {
     uint32_t uicount = uiNumPartitions;
     Location* ppart = pPartitions;
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     while (uicount)
     {
         --uicount;
-        if (result == 0)
+        if (eresult == 0)
             break;
         if (apPath)
-            result = ppart->DoCreateStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
+            eresult = ppart->DoCreateStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
         else
-            result = 2;
+            eresult = 2;
         ++ppart;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_DoCreateStream
 
@@ -1472,20 +1471,20 @@ uint32_t BatchedHandlerList::DoCreateAsyncStream(void* apPath, void* arspResult,
 {
     uint32_t uicount = uiNumPartitions;
     BatchedHandler* ppart = pPartitions;
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     while (uicount) {
         --uicount;
-        if (!result) {
+        if (!eresult) {
             break;
         }
         if (apPath) {
-            result = ppart->DoCreateAsyncStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
+            eresult = ppart->DoCreateAsyncStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
         } else {
-            result = 2;
+            eresult = 2;
         }
         ++ppart;
     }
-    return result;
+    return eresult;
 }
 
 // @f4 0x141b8a4a0  bsresource/BSResourceCacheDrive.cpp:873
@@ -1540,18 +1539,18 @@ int BSResource_CacheDrive_DoGetInfo_LocationTraverser(CacheDrive* self, void* ap
 {
     uint32_t uicount = self->uiNumPartitions;
     LooseFileLocation* ppart = self->pPartitions;
-    int keepGoing = 1;
+    int eresult = 1;
 
     if (uicount != 0) {
         do {
             --uicount;
-            if (keepGoing == 0)
+            if (eresult == 0)
                 break;
-            keepGoing = ((ElementVtbl*)ppart->vtable)->DoGetInfo(ppart, apPath, arResult, apTraverser);
+            eresult = ((ElementVtbl*)ppart->vtable)->DoGetInfo(ppart, apPath, arResult, apTraverser);
             ppart = (LooseFileLocation*)((char*)ppart + 0x20);
         } while (uicount != 0);
     }
-    return keepGoing;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_DoGetInfo_LocationTraverser
 
@@ -1593,23 +1592,23 @@ struct CacheDrive {
 
 int BSResource_CacheDrive_DoGetInfo_Location(CacheDrive* drive, void* apPath, void* arResult, CacheRecord** arpLocation)
 {
-    int allAccepted = 1;
+    int eresult = 1;
     uint32_t uicount = drive->uiNumPartitions;
     CacheRecord* ppart = drive->pPartitions;
 
     if (uicount != 0) {
         do {
             --uicount;
-            if (!allAccepted)
+            if (!eresult)
                 break;
-            allAccepted = ppart->vtable->DoGetInfo(ppart, apPath, arResult, 0);
-            if (!allAccepted)
+            eresult = ppart->vtable->DoGetInfo(ppart, apPath, arResult, 0);
+            if (!eresult)
                 *arpLocation = ppart;
             ++ppart;
         } while (uicount != 0);
     }
 
-    return allAccepted;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_DoGetInfo_Location
 
@@ -1641,13 +1640,13 @@ void BSResource_CacheDrive_DoDelete(CacheDrive* object, LooseFileLocation* apPat
 {
     uint32_t uicount = object->uiNumPartitions;
     LooseFileLocation* ppart = object->pPartitions;
-    int keepGoing = 1;
+    int eresult = 1;
     while (uicount != 0)
     {
         --uicount;
-        if (keepGoing == 0)
+        if (eresult == 0)
             break;
-        keepGoing = ppart->DoDelete(apPath);
+        eresult = ppart->DoDelete(apPath);
         ++ppart;
     }
 }
@@ -1693,24 +1692,24 @@ struct CacheDrive {
 int CacheDrive::CreateStreamInternal(void* apPath, void* arspResult, LooseFileLocation** arpLocation) {
     LooseFileLocation* ppart = pPartitions;
     unsigned int uicount = uiNumPartitions;
-    int result = 1;
+    int eresult = 1;
     if (uicount != 0) {
         do {
             --uicount;
-            if (result == 0)
+            if (eresult == 0)
                 break;
             if (apPath) {
                 void* pscratch;
-                result = ppart->DoCreateStream(apPath, arspResult, &pscratch, false, 0);
-                if (result == 0)
+                eresult = ppart->DoCreateStream(apPath, arspResult, &pscratch, false, 0);
+                if (eresult == 0)
                     *arpLocation = ppart;
             } else {
-                result = 2;
+                eresult = 2;
             }
             ++ppart;
         } while (uicount != 0);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_CreateStreamInternal
 
@@ -2951,8 +2950,7 @@ uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCa
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(static_cast<uint32_t>(auiInitialTargetPriority));
     *reinterpret_cast<uint8_t*>(self + 0x38) = static_cast<uint8_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x3c) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arspTask);
-    BSResource_CacheDrive_Task_AccumulateTotals(value6, self + 0x28);
+    BSResource_CacheDrive_Task_AccumulateTotals(*reinterpret_cast<const uint64_t*>(arspTask), self + 0x28);
     return self;
 }
 
@@ -3186,18 +3184,8 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_CacheDrive {
 struct Op { char pad00[0x8]; unsigned int uiRefCount; };   // the members used here
 struct BSTSmartPointer_BSResource_CacheDrive_Op { Op* pPtr; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_CacheDrive(BSTSmartPointer_BSResource_CacheDrive_Op* self, uint32_t flags) {
@@ -3219,11 +3207,7 @@ struct CacheDrive;
 extern "C" {
 extern const void* const BSResource_CacheDrive_vftable[];
 extern const void* const BSResource_Location_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern void (*lambda_b53adc36_operator_call_data)(CacheDrive* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, CacheDrive* object, int mode);
 }
 
 struct Impl
@@ -3263,9 +3247,7 @@ void* BSResource_CacheDrive_scalar_deleting_dtor(CacheDrive* object, uint32_t fl
         lambda_b53adc36_operator_call_data(object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3273,12 +3255,6 @@ void* BSResource_CacheDrive_scalar_deleting_dtor(CacheDrive* object, uint32_t fl
 
 // @f4 0x141b8bd30
 namespace ns_BSResource_ICacheDriveOp_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVICacheDriveOp@BSResource@@)
 namespace BSResource {
     class ICacheDriveOp : public BSIntrusiveRefCounted {
@@ -3293,20 +3269,13 @@ void* ScalarDeletingDestructor(BSResource::ICacheDriveOp* object, unsigned int f
 {
     object->BSResource::ICacheDriveOp::~ICacheDriveOp();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_BSResource_ICacheDriveOp_scalar_deleting_dtor
 
 // @f4 0x141b8bd80
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_CacheDrive_Impl_dtor(void*, int);
 
 void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3314,11 +3283,7 @@ void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_CacheDrive_Impl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3326,19 +3291,12 @@ void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141b8bde0
 namespace ns_BSResource_CacheDrive_Task_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSResource_CacheDrive_Task_vftable[];
 void BSTArray_dtor_CacheDrive(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSResource_CacheDrive_Task_scalar_deleting_dtor(void** self, uint32_t flags) {

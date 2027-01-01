@@ -397,11 +397,11 @@ uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask
 {
   uint64_t value1;
 
-  uint64_t value2 = start + alignMask & ~alignMask;
-  for (value1 = value2 - start; (value1 != 0 && (value1 < 0x20)); value1 = value1 + alignMask + 1) {
-    value2 = value2 + alignMask + 1;
+  uint64_t result = start + alignMask & ~alignMask;
+  for (value1 = result - start; (value1 != 0 && (value1 < 0x20)); value1 = value1 + alignMask + 1) {
+    result = result + alignMask + 1;
   }
-  return value2;
+  return result;
 }
 
 // @f4 0x1422f2570  Scaleform/kernel/heappt/HeapPT_FreeBin.h:159

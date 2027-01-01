@@ -647,11 +647,6 @@ template void ConcreteFormFactory<BGSAudioEffectChain, 149>::ConcreteObjectFormF
 
 // @f4 0x1402cad80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
@@ -704,9 +699,7 @@ template<>
 // src: PC_PDB_2019 0x1402cad80
 TESForm* ConcreteFormFactory<BGSAudioEffectChain, 149>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSAudioEffectChain), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSAudioEffectChain), 0, false);
     return new (storage) BGSAudioEffectChain;
 }
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_Create

@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x1407f4ec0  shared/radiant story/BGSStoryManagerQuestNode.cpp:51
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -1862,18 +1863,8 @@ void BGSStoryManagerQuestNode_dtor(BGSStoryManagerQuestNode* apThis)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableDefaultKVStorage {
 struct BSTScatterTableEntry_TESQuest_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESQuest_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESQuest_ptr_unsigned_int* self, uint32_t flags) {
@@ -1887,11 +1878,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableDefaultK
 
 // @f4 0x1407f7570
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_float {
-extern uint32_t MemoryManager_Instance_uiinitFence;   // pool init state
-extern uint8_t MemoryManager_Instance_cbuffer[];  // pool
-void MemoryManager_UpdateInitState(void* pool, uint32_t* initState);
-void MemoryManager_Deallocate(void* pool, void* block, uint32_t flags);
-
 struct BSTScatterTableEntry_TESQuest_ptr_float {
     ~BSTScatterTableEntry_TESQuest_ptr_float() { pNext = 0; }
 
@@ -1905,9 +1891,7 @@ BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableEntry_scalar_deleting_dt
 {
     holder->~BSTScatterTableEntry_TESQuest_ptr_float();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -1916,15 +1900,9 @@ BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableEntry_scalar_deleting_dt
 // @f4 0x1407f75c0
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_scalar_deleting_dtor {
 class BGSStoryManagerQuestNode;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 template<class Form, uint8_t FormType>
 class ConcreteFormFactory
@@ -1948,11 +1926,7 @@ StoryManagerQuestNodeFactory* StoryManagerQuestNodeFactory::ConcreteFormFactory_
     ConcreteFormFactory<BGSStoryManagerQuestNode, 0x75>::~ConcreteFormFactory();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1960,13 +1934,7 @@ StoryManagerQuestNodeFactory* StoryManagerQuestNodeFactory::ConcreteFormFactory_
 
 // @f4 0x1407f7630
 namespace ns_BGSStoryManagerQuestNode_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSStoryManagerQuestNode_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSStoryManagerQuestNode_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1974,9 +1942,7 @@ void* BGSStoryManagerQuestNode_scalar_deleting_dtor(void* object, uint32_t flags
     BGSStoryManagerQuestNode_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1996,27 +1962,6 @@ template void BSTArray<TESQuest*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407f7900  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // BGSStoryManagerQuestNode: a form class (0xE0 bytes).
 class BGSStoryManagerQuestNode {
 public:
@@ -2034,7 +1979,7 @@ public:
 // Allocates and constructs a new BGSStoryManagerQuestNode.
 TESForm* BGSStoryManagerQuestNodeFormFactory::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0xE0, 0, false);  // sizeof(BGSStoryManagerQuestNode)
+    void* memory = MemoryManager::Instance().Allocate(0xE0, 0, false);  // sizeof(BGSStoryManagerQuestNode)
     if (memory) {
         return static_cast<BGSStoryManagerQuestNode*>(memory)->BGSStoryManagerQuestNode_ctor();
     }
@@ -2043,11 +1988,6 @@ TESForm* BGSStoryManagerQuestNodeFormFactory::Create()
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_Create
 
 // @f4 0x1407f7950  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 class TESQuest;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESQuest*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 

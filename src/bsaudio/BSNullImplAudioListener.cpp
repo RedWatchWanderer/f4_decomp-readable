@@ -147,11 +147,6 @@ void BSAudioListener::BSNullImplAudioListener_dtor()
 
 // @f4 0x141af5170
 namespace ns_BSAudioListener_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSAudioListener@@)
 class BSAudioListener {
 public:
@@ -164,10 +159,7 @@ void* ScalarDeletingDestructor(BSAudioListener* object, unsigned int flags)
 {
     object->BSAudioListener::~BSAudioListener();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -175,11 +167,6 @@ void* ScalarDeletingDestructor(BSAudioListener* object, unsigned int flags)
 
 // @f4 0x141af51c0
 namespace ns_BSNullImplAudioListener_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSAudioListener@@)
 class BSAudioListener {
 public:
@@ -198,10 +185,7 @@ void* ScalarDeletingDestructor(BSNullImplAudioListener* object, unsigned int fla
 {
     object->BSNullImplAudioListener::~BSNullImplAudioListener();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

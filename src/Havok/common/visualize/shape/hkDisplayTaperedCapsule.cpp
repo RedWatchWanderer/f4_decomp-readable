@@ -96,8 +96,8 @@ void hkDisplayTaperedCapsule::buildGeometry()
 {
     uint8_t *self = (uint8_t *)this;
 
-    uint8_t * v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    uint8_t *v2 = (uint8_t *)(*(hkMemoryAllocator **)((int64_t)v1 + 0x58))->blockAlloc(0x30);
+    uint8_t * memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    uint8_t *v2 = (uint8_t *)(*(hkMemoryAllocator **)((int64_t)memoryRouter + 0x58))->blockAlloc(0x30);
     if (v2 != nullptr) {
         new (v2) Obj_hkDisplayTaperedCapsule_buildGeometry();
     }

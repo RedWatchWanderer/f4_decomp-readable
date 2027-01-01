@@ -13,12 +13,8 @@
 
 // @f4 0x1407f8ab0  shared/radiant story/BGSStoryTeller.cpp:83
 namespace ns_BGSStoryTeller_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern void *BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
-extern void MemoryManager_UpdateInitState(MemoryManager *instance, unsigned *fence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *mem, bool aligned);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *self);
 extern void TESObjectREFR_Events_UnregisterForQuestStageItemDone(void *apSink);
@@ -42,9 +38,7 @@ template <class T> struct SArray : ArrayData {
 
 struct TupleArray : SArray<unsigned> {
     static void operator delete(void *mem) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
+        MemoryManager::Instance().Deallocate(mem, false);
     }
 };
 

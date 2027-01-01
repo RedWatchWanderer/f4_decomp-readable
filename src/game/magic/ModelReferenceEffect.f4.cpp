@@ -935,18 +935,6 @@ private:
     int previous;
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState
-extern "C" void MemoryManager_UpdateInitState(char* manager, unsigned int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern "C" BSFixedString FixedStrings_strWardStrengthC;
 
 struct BSIntrusiveRefCounted {
@@ -963,12 +951,12 @@ public:
 
     static void* operator new(size_t size)
     {
-        return GetMemoryManager().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* memory)
     {
-        GetMemoryManager().Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
 protected:

@@ -45,8 +45,7 @@ struct Object
 void BSTArrayInternal_SwapItems_Swap_BSPointerHandle(Object* apItem1, Arg1* apItem2)
 {
 	unsigned __int64 ctemp = apItem1->u0;
-	unsigned __int64 v1 = apItem2->u0;
-	apItem1->u0 = v1;
+	apItem1->u0 = apItem2->u0;
 	apItem2->u0 = ctemp;
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_BSPointerHandle
@@ -69,8 +68,7 @@ struct BSFixedString
 void BSTArrayInternal_SwapItems_BSFixedString_8_Swap(BSFixedString* apItem1, Arg1* apItem2)
 {
 	unsigned __int64 ctemp = apItem1->pData;
-	unsigned __int64 v1 = apItem2->pData;
-	apItem1->pData = v1;
+	apItem1->pData = apItem2->pData;
 	apItem2->pData = ctemp;
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSFixedString_8_Swap
@@ -112,8 +110,7 @@ void CombatDebugManager_ToggleDebug()
 namespace ns_UI_ToggleMenuSystemVisible {
 void UI_ToggleMenuSystemVisible(UI* self)
 {
-    const uint8_t value1 = self->bMenuSystemVisible;
-    self->bMenuSystemVisible = static_cast<uint8_t>(value1 == 0);
+    self->bMenuSystemVisible = static_cast<uint8_t>(self->bMenuSystemVisible == 0);
 }
 }   // namespace ns_UI_ToggleMenuSystemVisible
 
@@ -130,9 +127,9 @@ void BSShaderAccumulator_ToggleRefractionDebugTexture()
 // @f4 0x140551780  bsshader/ShadowSceneNode.h:422
 void ShadowSceneNode_ToggleWireframe(ShadowSceneNode* self)
 {
-    const uint8_t value1 = self->bWireframe;
+    const uint8_t wireframe = self->bWireframe;
     self->bOpaqueWireframe = false;
-    self->bWireframe = static_cast<uint8_t>(value1 == 0);
+    self->bWireframe = static_cast<uint8_t>(wireframe == 0);
 }
 
 // @f4 0x1405517a0  shared/sky/Atmosphere.h:63
@@ -3524,21 +3521,21 @@ void* std_Func_impl_Get_SetPapyrusVarFunctor(UnkObject* self) {
 // @f4 0x140553650  VC/sstream:359
 uint32_t std_basic_stringbuf_Getstate(uint64_t self,uint8_t _Mode)
 {
-  uint32_t value1 = 0;
+  uint32_t _State = 0;
 
   if ((_Mode & 1) == 0) {
-    value1 = 4;
+    _State = 4;
   }
   if ((_Mode & 2) == 0) {
-    value1 |= 2;
+    _State |= 2;
   }
   if ((_Mode & 8) != 0) {
-    value1 |= 8;
+    _State |= 8;
   }
   if ((_Mode & 4) != 0) {
-    value1 |= 0x10;
+    _State |= 0x10;
   }
-  return value1;
+  return _State;
 }
 
 // @f4 0x140553680  VC/sstream:315
@@ -3577,17 +3574,17 @@ void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Init(std_b
         return;
     if ((_State & 6) == 6)
         return;
-    char* buffer = std_allocator_char_allocate_Debris(&object->unk74, _Count);
-    memcpy(buffer, _Ptr, _Count);
-    char* end = buffer + _Count;
+    char* _Pnew = std_allocator_char_allocate_Debris(&object->unk74, _Count);
+    memcpy(_Pnew, _Ptr, _Count);
+    char* end = _Pnew + _Count;
     object->_Seekhigh = end;
     if (!(object->_Mystate & 4))
-        imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, buffer, buffer, end);
+        imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, _Pnew, _Pnew, end);
     uint32_t flags = object->_Mystate;
     if (!(flags & 2)) {
-        imp_setp_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, buffer, (flags & 0x10) ? end : buffer, end);
+        imp_setp_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, _Pnew, (flags & 0x10) ? end : _Pnew, end);
         if (imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(object) == 0)
-            imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, buffer, 0, buffer);
+            imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(object, _Pnew, 0, _Pnew);
     }
     object->_Mystate |= 1;
 }

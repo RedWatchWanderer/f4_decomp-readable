@@ -398,13 +398,6 @@ extern float flocalShadowMapHalveEveryXUnit_uValue_str;
 class ShadowSceneNode;
 extern ShadowSceneNode *BSShaderManager_St;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment,
-                           bool abAlignmentRequired) throw();
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -418,9 +411,7 @@ struct MemoryContext {
 class NiMemObject {
 public:
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 

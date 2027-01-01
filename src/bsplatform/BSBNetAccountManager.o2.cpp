@@ -100,13 +100,13 @@ void* std_vector_cbegin(void* src, void* dst)
 // @f4 0x1425c26b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value2 != value3) {
-        return ((value1 * 0x128) + value2);
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (myfirst != mylast) {
+        return ((size * 0x128) + myfirst);
     }
-    return (((value1 * 0x128) + 0x20) + self);
+    return (((size * 0x128) + 0x20) + self);
 }
 
 // @f4 0x1425c26d0  VC/vector:1032
@@ -172,71 +172,31 @@ void std_vector_int_bnet_impl_StdAllocator_int_clear(std_vector_int_bnet__impl_S
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_clear
 
 // @f4 0x1425c2790  VC/xmemory0:585
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_deallocate_lambda_fb41d256(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x1425c27d0  VC/xmemory0:585
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_deallocate_BSEntitlement(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x1425c2810  VC/xmemory0:585
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x1425c2850  VC/xmemory0:585
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_deallocate_Bind_BSBNetAccountManager(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x1425c28c0  bscore/BSTArray.inl:297
@@ -447,12 +407,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else
@@ -485,12 +445,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else

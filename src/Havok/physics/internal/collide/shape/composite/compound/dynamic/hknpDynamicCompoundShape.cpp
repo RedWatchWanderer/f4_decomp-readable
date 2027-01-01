@@ -23965,8 +23965,8 @@ hknpDynamicCompoundShapeData* hknpDynamicCompoundShapeData_scalar_deleting_dtor(
         {
             value3 = apArg1->ma;
         }
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, value3);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value3);
         value6 = value3;
     }
     return apArg1;
@@ -25763,14 +25763,12 @@ void SetRecordValuePair(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_SA
 // @f4 0x14153d1d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
 void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value1);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(scale)));
     const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(invScale));
     *reinterpret_cast<uint64_t*>(self + 0x48) = childCollector;
     *reinterpret_cast<uint64_t*>(self + 0x40) = transform;
     _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value3);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value7;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
 }
@@ -25779,11 +25777,11 @@ void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompo
 void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hkArray(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t queryShapeInfo,
                   uint64_t targetShape,int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
 {
-  uint64_t value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
   self[0xb] = targetShapeFilterData;
-  self[1] = value1;
+  self[1] = shapeKeyMask;
   self[8] = queryContext;
   self[9] = query;
   self[10] = queryShapeInfo;
@@ -25862,11 +25860,11 @@ void hknpCompoundShapeInternals_Accessor::hknpCompoundShapeInternals_Accessor_0_
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
 {
-  uint64_t value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
   self[3] = query;
-  self[1] = value1;
+  self[1] = shapeKeyMask;
   self[2] = queryContext;
   self[6] = targetShapeFilterData;
   self[5] = targetShapeInfo;
@@ -27771,7 +27769,7 @@ uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(layout::hkcdDyna
   else {
     res->m_enum = 0;
   }
-  uint16_t value1 = self->m_firstFree;
-  self->m_firstFree = *(uint16_t *)((uint64_t)value1 * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
-  return value1;
+  uint16_t oldFirstFree = self->m_firstFree;
+  self->m_firstFree = *(uint16_t *)((uint64_t)oldFirstFree * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
+  return oldFirstFree;
 }

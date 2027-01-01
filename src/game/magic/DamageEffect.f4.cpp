@@ -262,16 +262,6 @@ struct AllocContext
 	int32_t saved;
 };
 
-class MemoryManager  // src: RTTI
-{
-public:
-	void MemoryManager_UpdateInitState(int32_t* a_state);  // initialize
-	void* Allocate(size_t a_size, uint32_t a_alignment, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct ActorValue
 {
 	uint8_t unk00[0xD8];
@@ -291,9 +281,7 @@ public:
 
 	static void* operator new(size_t a_size)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+		return MemoryManager::Instance().Allocate(a_size, 0, false);
 	}
 	static void operator delete(void* a_memory);
 

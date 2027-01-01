@@ -12,7 +12,7 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSFixedStringCS.h"
 #include "types/UIMessage.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
@@ -143,16 +143,12 @@ void ButtonHintData::ReadValues()
 {
 	unsigned __int64 memberString = BSGFxObject_GetMemberString(this, "ButtonText");
 	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&ButtonText, memberString);
-	unsigned __int64 v0 = r1;
 	unsigned char memberBool = BSGFxObject_GetMemberBool(this, "ButtonDisabled");
 	bButtonDisabled = memberBool;
-	unsigned __int64 v1 = memberBool;
 	unsigned char memberBool2 = BSGFxObject_GetMemberBool(this, "SecondaryButtonDisabled");
 	bSecondaryButtonDisabled = memberBool2;
-	unsigned __int64 v2 = memberBool2;
 	unsigned char memberBool3 = BSGFxObject_GetMemberBool(this, "ButtonVisible");
 	bButtonVisible = memberBool3;
-	unsigned __int64 v3 = memberBool3;
 	unsigned char memberBool4 = BSGFxObject_GetMemberBool(this, "ButtonFlashing");
 	unsigned __int64 v4 = memberBool4;
 	bButtonFlashing = (unsigned char)v4;
@@ -172,36 +168,22 @@ uint8_t BSGFxObject_GetMemberBool(char*, const char*);
 char* ButtonHintData_ctor(char* self)
 {
     BSGFxObject_ctor_Scaleform_Value();
-    char* result2 = BSGFxObject_GetMemberString(self, "PCKey");
-    BSFixedStringCS_ctor_char((self + 0x38), result2);
-    char* result4 = BSGFxObject_GetMemberString(self, "ButtonText");
-    BSFixedStringCS_ctor_char((self + 0x40), result4);
-    char* result6 = BSGFxObject_GetMemberString(self, "XenonButton");
-    BSFixedStringCS_ctor_char((self + 0x48), result6);
-    char* result8 = BSGFxObject_GetMemberString(self, "PSNButton");
-    BSFixedStringCS_ctor_char((self + 0x50), result8);
-    char* result10 = BSGFxObject_GetMemberString(self, "SecondaryPCKey");
-    BSFixedStringCS_ctor_char((self + 0x58), result10);
-    char* result12 = BSGFxObject_GetMemberString(self, "SecondaryXenonButton");
-    BSFixedStringCS_ctor_char((self + 0x60), result12);
-    char* result14 = BSGFxObject_GetMemberString(self, "SecondaryPSNButton");
-    BSFixedStringCS_ctor_char((self + 0x68), result14);
-    uint32_t result16 = BSGFxObject_GetMemberUInt(self, "Justification");
-    *reinterpret_cast<uint32_t*>((self + 0x70)) = result16;
+    BSFixedStringCS_ctor_char((self + 0x38), BSGFxObject_GetMemberString(self, "PCKey"));
+    BSFixedStringCS_ctor_char((self + 0x40), BSGFxObject_GetMemberString(self, "ButtonText"));
+    BSFixedStringCS_ctor_char((self + 0x48), BSGFxObject_GetMemberString(self, "XenonButton"));
+    BSFixedStringCS_ctor_char((self + 0x50), BSGFxObject_GetMemberString(self, "PSNButton"));
+    BSFixedStringCS_ctor_char((self + 0x58), BSGFxObject_GetMemberString(self, "SecondaryPCKey"));
+    BSFixedStringCS_ctor_char((self + 0x60), BSGFxObject_GetMemberString(self, "SecondaryXenonButton"));
+    BSFixedStringCS_ctor_char((self + 0x68), BSGFxObject_GetMemberString(self, "SecondaryPSNButton"));
+    *reinterpret_cast<uint32_t*>((self + 0x70)) = BSGFxObject_GetMemberUInt(self, "Justification");
     BSFixedStringCS_ctor((self + 0x78));
     BSFixedStringCS_ctor((self + 0x80));
-    char* result19 = BSGFxObject_GetMemberString(self, "DynamicMovieClipName");
-    BSFixedStringCS_ctor_char((self + 0x88), result19);
-    uint8_t result21 = BSGFxObject_GetMemberBool(self, "hasSecondaryButton");
-    *((self + 0x90)) = result21;
-    uint8_t result22 = BSGFxObject_GetMemberBool(self, "ButtonDisabled");
-    *((self + 0x91)) = result22;
-    uint8_t result23 = BSGFxObject_GetMemberBool(self, "SecondaryButtonDisabled");
-    *((self + 0x92)) = result23;
-    uint8_t result24 = BSGFxObject_GetMemberBool(self, "ButtonVisible");
-    *((self + 0x93)) = result24;
-    uint8_t result25 = BSGFxObject_GetMemberBool(self, "ButtonFlashing");
-    *((self + 0x94)) = result25;
+    BSFixedStringCS_ctor_char((self + 0x88), BSGFxObject_GetMemberString(self, "DynamicMovieClipName"));
+    *((self + 0x90)) = BSGFxObject_GetMemberBool(self, "hasSecondaryButton");
+    *((self + 0x91)) = BSGFxObject_GetMemberBool(self, "ButtonDisabled");
+    *((self + 0x92)) = BSGFxObject_GetMemberBool(self, "SecondaryButtonDisabled");
+    *((self + 0x93)) = BSGFxObject_GetMemberBool(self, "ButtonVisible");
+    *((self + 0x94)) = BSGFxObject_GetMemberBool(self, "ButtonFlashing");
     return self;
 }
 }   // namespace ns_ButtonHintData_ctor
@@ -273,7 +255,6 @@ void BSGFxObject_SetMemberString(ButtonHintData*, void*, unsigned __int64);
 void ButtonHintData::SetButtonText()
 {
 	unsigned __int64 k402 = BSFixedStringCS_operator_assign(&k40);
-	unsigned __int64 v0 = k402;
 	unsigned __int64 k403 = BSFixedStringCS_QString(&k40);
 	BSGFxObject_SetMemberString(this, "ButtonText", k403);
 }
@@ -765,18 +746,14 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     };
     LocalHelperState1 localState1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
-    const float value2 = 1.0f;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arSourceButtonBar + 0xa8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x90);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(value4, value3, value2);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(value4, *reinterpret_cast<const uint32_t*>(arSourceButtonBar + 0xa8), 1.0f);
     ButtonHintDataVector_SetSourceButtons(value1, arSourceButtonBar + 0xb0);
     localState1.value1 = 0;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    localState1.value2 = value8;
+    localState1.value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     localState1.value3 = value10;
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
-    localState1.value4 = value12;
+    localState1.value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     if ((static_cast<uint8_t>((value14 >> 6)) & 1) == 0) {
         const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x90);
@@ -801,9 +778,8 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     if ((static_cast<uint8_t>((value20 >> 6)) & 1) == 0) {
         return;
     }
-    const uint64_t value33 = localState1.value3;
     const uint64_t value13 = localState1.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value13, reinterpret_cast<uintptr_t>(&localState1), value33);
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value13, reinterpret_cast<uintptr_t>(&localState1), localState1.value3);
 }
 
 // @f4 0x140b05ed0  game/interface/menus/ButtonBarMenu.cpp:102
@@ -1172,12 +1148,6 @@ class FunctionHandler { public: struct Params; };
 } }
 
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern unsigned int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, unsigned int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSGFxObject
 {
 public:
@@ -1232,9 +1202,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     Fn pFunc;       // 0x20
@@ -1263,19 +1231,6 @@ void UsesBSGFXFunctionHandler::AddFunction<ButtonHintDataWithClone>(ButtonHintDa
 
 // @f4 0x140b06710  bsmenu/components/BSGFxFunctionHandler.h:122
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_Value {
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
 
 // First base of the hint data: 0x20 bytes with its own vtable.
 struct HintPrimaryBase {
@@ -1334,7 +1289,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the hint into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone(ButtonHintDataWithClone* arOwner, HintFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(HintFunction), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(HintFunction), 0, false);
     HintFunction* function = memory ? ConstructHintFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -1554,17 +1509,11 @@ struct BSGFxShaderFXTarget {
 };
 
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_36(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)

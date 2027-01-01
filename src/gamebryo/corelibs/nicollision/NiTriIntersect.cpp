@@ -647,22 +647,22 @@ bool NiTriIntersect::TestNxE2()
     float fA = fD + fF0;
     m_fNxE2dW = fW;
 
-    float fMin, fMax;
+    float fMin, fQMax;
     if (fB >= fA) {
         if (fA >= fD) {
             fMin = fD;
-            fMax = fB;
+            fQMax = fB;
         } else {
             fMin = fA;
-            fMax = (fB >= fD) ? fB : fD;
+            fQMax = (fB >= fD) ? fB : fD;
         }
     } else {
         if (fB >= fD) {
             fMin = fD;
-            fMax = fA;
+            fQMax = fA;
         } else {
             fMin = fB;
-            fMax = (fA >= fD) ? fA : fD;
+            fQMax = (fA >= fD) ? fA : fD;
         }
     }
 
@@ -670,8 +670,8 @@ bool NiTriIntersect::TestNxE2()
     if (fMin > 0.0f) {
         if (fMin + fW * m_fTime > 0.0f)
             return false;
-    } else if (!(fMax >= fNegNdN)) {
-        if (!(fMax + fW * m_fTime >= fNegNdN))
+    } else if (!(fQMax >= fNegNdN)) {
+        if (!(fQMax + fW * m_fTime >= fNegNdN))
             return false;
     }
     return true;

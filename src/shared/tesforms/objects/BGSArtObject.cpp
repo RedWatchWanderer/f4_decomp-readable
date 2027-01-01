@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "enums/BS_TASK_STATE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402e5200  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -147,10 +148,6 @@ struct NiPointer_BGSArtObjectCloneTask {
 };
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* object, uint32_t* state);
-void* MemoryManager_Allocate(void* allocator, uint32_t size, uint32_t alignment, bool aligned);
 void* BGSArtObjectCloneTask_ctor(void* object, void* source);
 void* QueuedFile_QueueMe(void* object);
 }
@@ -159,10 +156,7 @@ void* QueuedFile_QueueMe(void* object);
 // previous task when its last reference is dropped.  // src: RTTI (BGSArtObjectCloneTask)
 void* BGSArtObjectCloneTask_Create(NiPointer_BGSArtObjectCloneTask* slot, BGSArtObject* apArtObject)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* created = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
+    void* created = MemoryManager::Instance().Allocate(0xd0, 0, false);
     if (created)
         created = BGSArtObjectCloneTask_ctor(created, apArtObject);
 
@@ -1097,11 +1091,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_1 {
 // src: PC_PDB_2019 0x1402e6470
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::scalar deleting destructor
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSModelDB_1(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -1155,9 +1144,7 @@ struct ModelQueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
@@ -1172,10 +1159,6 @@ ModelQueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB
 // @f4 0x1402e6500
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSArtObject_129_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1197,10 +1180,7 @@ ConcreteFormFactory<BGSArtObject, 129>* ConcreteFormFactory_BGSArtObject_129_sca
 {
     object->ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1210,10 +1190,6 @@ ConcreteFormFactory<BGSArtObject, 129>* ConcreteFormFactory_BGSArtObject_129_sca
 // @f4 0x1402e6570
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1235,10 +1211,7 @@ ConcreteFormFactory<BGSArtObject, 129>* ConcreteObjectFormFactory_BGSArtObject_1
 {
     object->ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1246,13 +1219,8 @@ ConcreteFormFactory<BGSArtObject, 129>* ConcreteObjectFormFactory_BGSArtObject_1
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x1402e65e0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSArtObject_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSArtObject_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1260,22 +1228,14 @@ void* BGSArtObject_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSArtObject_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1402e6640
 namespace ns_BGSArtObjectCloneTask_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSArtObjectCloneTask_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSArtObjectCloneTask_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1283,22 +1243,15 @@ void* BGSArtObjectCloneTask_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSArtObjectCloneTask_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_BGSArtObjectCloneTask_scalar_deleting_dtor
 
 // @f4 0x1402e66a0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_1(void* object, uint32_t flags)
@@ -1306,9 +1259,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_1(vo
     BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1342,14 +1293,9 @@ uint32_t Array::BSTArray_AddUninitialized_BSModelDB_1()
 
 // @f4 0x1402e69f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSArtObject_129_Create {
-class MemoryManager;
 class BGSArtObject;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSArtObject* BGSArtObject_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1365,12 +1311,9 @@ public:
 BGSArtObject* ConcreteFormFactory<BGSArtObject, static_cast<ENUM_FORM_ID>(129)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xd0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSArtObject_ctor(storage);
     }

@@ -1868,10 +1868,10 @@ void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &rkQ0, const NiPoint3 &r
             return;
         }
     }
-    NiPoint3 endOffset = rkQ1 + delta;
-    u = -m_kN.Dot(secondEdge.Cross(endOffset));
+    NiPoint3 diff1 = rkQ1 + delta;
+    u = -m_kN.Dot(secondEdge.Cross(diff1));
     if (u >= 0.0f) {
-        float v = m_kN.Dot(firstEdge.Cross(endOffset));
+        float v = m_kN.Dot(firstEdge.Cross(diff1));
         if (v >= 0.0f && u + v <= m_fNdN) {
             m_kIntrPt = rkQ1 + *m_rkV1 * m_fIntrTime;
             return;

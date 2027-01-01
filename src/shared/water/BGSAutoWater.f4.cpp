@@ -243,8 +243,6 @@ void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* apCell)
 // @f4 0x1407d19c0  shared/water/BGSAutoWater.cpp:332
 namespace ns_BGSAutoWater_GeneratePlaceableWater {
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class MemoryContextScope
 {
@@ -252,20 +250,6 @@ public:
     MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
-};
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
 };
 
 class NiPoint3
@@ -299,7 +283,7 @@ class BSFadeNode
 {
 public:
     BSFadeNode();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0x10, true); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
     virtual void Unk000();
     virtual void DeleteThis();
     virtual void GetRTTI();
@@ -425,7 +409,7 @@ class BSMultiBoundAABB : public BSMultiBoundShape
 {
 public:
     BSMultiBoundAABB();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0x10, true); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
     uint8_t unk10[0x20];
     NiPoint3 kHalfExtents;
     uint8_t unk3c[4];
@@ -435,7 +419,7 @@ class BSMultiBound : public NiRefObject
 {
 public:
     BSMultiBound();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     uint8_t unk10[8];
     NiPointer<BSMultiBoundShape> spShape;
 };
@@ -501,7 +485,7 @@ public:
     virtual void OnVisible();
     virtual void AttachChild(void* apChild, bool abFlag);
     BSMultiBoundNode();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0x10, true); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
     uint8_t unk10[0x130];
     NiPointer<BSMultiBound> spMultiBound;
     uint8_t unk148[8];
@@ -544,7 +528,7 @@ class TESObjectREFR : public TESForm
 {
 public:
     TESObjectREFR();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0x10, true); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
     void RegisterWithPrecomputedVisibility() const;
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();

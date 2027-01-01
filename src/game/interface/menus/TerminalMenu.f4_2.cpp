@@ -1513,10 +1513,10 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
     char* ptarget = buf.pPtr;
     if (source)
     {
-        for (const char* p = source; p && *p; ++p)
+        for (const char* psource = source; psource && *psource; ++psource)
         {
-            if (*p != '\r')
-                *ptarget++ = *p;
+            if (*psource != '\r')
+                *ptarget++ = *psource;
         }
     }
     *ptarget = '\0';
@@ -2990,18 +2990,8 @@ void HackingGame::MakeSelection() {
 
 // @f4 0x140bce460  game/interface/menus/TerminalMenu.cpp:2258
 namespace ns_TerminalMenu_lambda_592d46bb_operator_call {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 class MemoryManager {
 public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     void Deallocate(void* memory, bool aligned);
 
@@ -3023,7 +3013,7 @@ protected:
 
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* memory) { MemoryManager::GetSingleton().Deallocate(memory, false); }
+    static void Deallocate(void* memory) { ::MemoryManager::Instance().Deallocate(memory, false); }
 };
 
 template <class CharT, int MAXSIZE, class Policy>

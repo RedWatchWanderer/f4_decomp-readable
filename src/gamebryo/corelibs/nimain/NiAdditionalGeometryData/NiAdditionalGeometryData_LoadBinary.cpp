@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 class NiStream {
 public:
@@ -68,15 +69,8 @@ public:
     virtual void LoadBinary(NiStream&);
 };
 
-// The memory manager the loader allocates the stream array from.
-extern "C" void MemoryManager_UpdateInitState(void*, int*);
-extern "C" void* MemoryManager_Allocate(void*, size_t, unsigned, bool);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 inline void* operator new[](size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
 }
 
 // src: PC_PDB_2019 0x141bd8de0

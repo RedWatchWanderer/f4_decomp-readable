@@ -491,13 +491,11 @@ void BSInputDeviceManager_CreateInputDevices(uint64_t self)
         const uint64_t value821 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
         if (value821 != 0) {
             if (loopValue2 == 3) {
-                const uint64_t value961 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                loopValue1 = value961;
+                loopValue1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                 *reinterpret_cast<uint32_t*>(loopValue1 + 0xa8) = 1;
             }
             const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
-            const uint64_t value1151 = *reinterpret_cast<const uint64_t*>(value1101);
-            loopValue1 = value1151;
+            loopValue1 = *reinterpret_cast<const uint64_t*>(value1101);
             const uint64_t callResult1181 = reinterpret_cast<BSInputDevice*>(value1101)->Initialize();
             loopValue1 = callResult1181;
         }
@@ -860,10 +858,6 @@ void ThumbstickEvent_dtor(ThumbstickEvent* event)
 
 // @f4 0x141b2cc10
 namespace ns_BSInputEventQueue_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSInputEventQueue_dtor(void*, int);
 
 void* BSInputEventQueue_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -871,11 +865,7 @@ void* BSInputEventQueue_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSInputEventQueue_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -883,12 +873,6 @@ void* BSInputEventQueue_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b2cc70
 namespace ns_CharacterEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVCharacterEvent@@)
 class CharacterEvent : public InputEvent {
 public:
@@ -901,10 +885,7 @@ void* ScalarDeletingDestructor(CharacterEvent* object, unsigned int flags)
 {
     object->CharacterEvent::~CharacterEvent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -913,21 +894,14 @@ void* ScalarDeletingDestructor(CharacterEvent* object, unsigned int flags)
 // @f4 0x141b2ccc0
 namespace ns_CursorMoveEvent_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* InputEvent_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" InputEvent* CursorMoveEvent_scalar_deleting_dtor(InputEvent* self, uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -935,12 +909,6 @@ extern "C" InputEvent* CursorMoveEvent_scalar_deleting_dtor(InputEvent* self, ui
 
 // @f4 0x141b2cd30
 namespace ns_DeviceConnectEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVDeviceConnectEvent@@)
 class DeviceConnectEvent : public InputEvent {
 public:
@@ -953,10 +921,7 @@ void* ScalarDeletingDestructor(DeviceConnectEvent* object, unsigned int flags)
 {
     object->DeviceConnectEvent::~DeviceConnectEvent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -965,11 +930,7 @@ void* ScalarDeletingDestructor(DeviceConnectEvent* object, unsigned int flags)
 // @f4 0x141b2cd80
 namespace ns_KinectEvent_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* InputEvent_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 
 extern "C" InputEvent* KinectEvent_scalar_deleting_dtor(InputEvent* self, int flags)
@@ -979,10 +940,7 @@ extern "C" InputEvent* KinectEvent_scalar_deleting_dtor(InputEvent* self, int fl
     BSFixedString_dtor(p + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -991,21 +949,14 @@ extern "C" InputEvent* KinectEvent_scalar_deleting_dtor(InputEvent* self, int fl
 // @f4 0x141b2cdf0
 namespace ns_MouseMoveEvent_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* InputEvent_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" InputEvent* MouseMoveEvent_scalar_deleting_dtor(InputEvent* self, uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1014,21 +965,14 @@ extern "C" InputEvent* MouseMoveEvent_scalar_deleting_dtor(InputEvent* self, uin
 // @f4 0x141b2ce60
 namespace ns_ThumbstickEvent_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* InputEvent_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" InputEvent* ThumbstickEvent_scalar_deleting_dtor(InputEvent* self, uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

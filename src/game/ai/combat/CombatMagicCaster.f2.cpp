@@ -18,6 +18,7 @@
 #include "types/EffectItem.h"
 #include "enums/BSContainer.h"
 #include "types/CombatInventoryItem.h"
+#include "types/CheckForHostileCasterFunctor.h"
 
 // @f4 0x141055760  game/ai/combat/CombatMagicCaster.cpp:952
 namespace ns_CombatMagicCasterWard_CheckStopCast {
@@ -295,13 +296,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-class MagicItem;
-class CheckForHostileCasterFunctor {
-public:
-  float fDistanceSquared;
-  bool bCheckCharge;
-  bool bHostileCaster;
-};
 class Actor : public TESObjectREFR {
 public:
   char actorState[0x130 - sizeof(TESObjectREFR)];
@@ -775,13 +769,12 @@ extern float fCombatMagicTacticalDuration_uValue_str;
 
 uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const float value41 = *reinterpret_cast<const float*>(value1 + 0x40);
-    const float value91 = fCombatMagicTacticalDuration_uValue_str;
-    if (value41 >= value91) {
+    const uint64_t magicItem = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const float duration = *reinterpret_cast<const float*>(magicItem + 0x40);
+    if (duration >= fCombatMagicTacticalDuration_uValue_str) {
         return CombatInventoryItem::TACTICAL;
     } else {
-        if (value41 != _mm_cvtss_f32(_mm_setzero_ps())) {
+        if (duration != _mm_cvtss_f32(_mm_setzero_ps())) {
             return CombatInventoryItem::SUPPORT;
         } else {
             return CombatInventoryItem::TACTICAL;

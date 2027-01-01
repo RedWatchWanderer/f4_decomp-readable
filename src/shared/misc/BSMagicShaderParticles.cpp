@@ -22,6 +22,7 @@
 #include "enums/BSResource.h"
 #include "enums/NiPSysMeshEmitter_MeshEmissionType.h"
 #include "NiPointer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1401cc590  shared/misc/BSMagicShaderParticles.cpp:124
 struct BlockLinks {
@@ -505,8 +506,8 @@ void BSMagicShaderParticles::Remove()
         if (spParticlesRoot_m_pObject->m_pkParent != 0)
         {
             NiNode* pparent = spParticlesRoot_m_pObject->m_pkParent;
-            BSXFlags* result2 = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
-            result2->m_iValue &= -0x401;
+            BSXFlags* pflags = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
+            pflags->m_iValue &= -0x401;
             BSFadeNode* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
@@ -1423,7 +1424,6 @@ bool BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl(void* const& aHand
 }   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl
 
 // @f4 0x1401cd380  gamebryo/corelibs/nimain/NiObjectNET.h:127
-class MemoryManager;
 class BSXFlags;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1436,12 +1436,9 @@ extern BSXFlags* BSXFlags_ctor(void* storage);
 BSXFlags* BSMagicShaderParticles_lambda_13df97d2_operator_call()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1450,25 +1447,17 @@ BSXFlags* BSMagicShaderParticles_lambda_13df97d2_operator_call()
 
 // @f4 0x1401cd3e0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1700,23 +1689,23 @@ int BSMagicShaderParticles_lambda_dd558914_operator_call(TraversalVisitor* visit
 int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_dd558914
 
@@ -1882,11 +1871,6 @@ extern "C" void NiExtraDataContainer_dtor(NiExtraDataContainer* self)
 // @f4 0x1401cdc90
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_NiExtraData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -1904,10 +1888,7 @@ NiRefObject** NiPointer_NiExtraData_scalar_deleting_dtor(NiRefObject** object, u
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

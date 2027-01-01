@@ -1271,48 +1271,32 @@ struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = 
 
 int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(layout::BSTArray_CameraStateData* self)
 {
-    layout::BSTArray_CameraStateData* v1002;
     __int64 v1003;
-    __int64 v1004;
-    unsigned int v1005;
-    unsigned int v1006;
-    __int64 v1007;
+    unsigned int allocSize;
     unsigned int iindex;
-    unsigned int v1021;
     __int64 v1022;
-    __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
-    unsigned int v1027;
-    v1002 = self;
     v1003 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     {
         LFrame lframe(v1003, (__int64)(self));
-        v1004 = (__int64)(self) + (__int64)16;
-        v1005 = (unsigned int)(592);
-        v1006 = (unsigned int)(static_cast<int>(v1002->iAllocSize));
-        v1007 = (__int64)&lframe;
-        iindex = BSTArrayBase_AddUninitialized(v1004, v1007, (int)(v1006), (int)(v1005));
-        v1021 = iindex;
+        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
+        iindex = BSTArrayBase_AddUninitialized((__int64)(self) + (__int64)16, (__int64)&lframe, (int)(allocSize), (int)(592));
     }
     if (iindex != (unsigned int)(-1)) {
-        v1022 = v1021;
-        v1023 = v1022 * (__int64)592;
-        v1024 = v1023 + (__int64)v1002->pBuffer;
+        v1022 = iindex;
+        v1024 = (v1022 * (__int64)592) + (__int64)self->pBuffer;
         if (v1024 != (__int64)0) {
             v1025 = (unsigned int)0;
             *(int*)((char*)(v1024)) = (int)((unsigned int)(v1025));
             *(int*)((char*)(v1024) + 4) = 1065353216;
             *(__int64*)((char*)(v1024) + 8) = (__int64)1065353216;
-            v1026 = *(__int64*)NiPoint2_ZERO;
-            *(__int64*)((char*)(v1024) + 16) = v1026;
+            *(__int64*)((char*)(v1024) + 16) = *(__int64*)NiPoint2_ZERO;
             *(__int64*)((char*)(v1024) + 568) = v1025;
             *(unsigned char*)((char*)(v1024) + 576) = (unsigned char)1;
         }
     }
-    v1027 = v1021;
-    return (int)(v1027);
+    return (int)(iindex);
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add
 
@@ -1415,13 +1399,13 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
 // @f4 0x141d239f0  bscore/BSTArray.inl:308
 uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(layout::BSTArray_CameraStateData* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->iSize;
-    if (value1 == 0) {
+    const uint32_t size = arg1->iSize;
+    if (size == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
     const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x250) + value2);
+    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(size) * 0x250) + value2);
     return arg2;
 }
 

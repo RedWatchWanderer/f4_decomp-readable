@@ -781,12 +781,12 @@ bool BSAnimationGraphManager::Load(IAnimationStreamRead& arReadFrom)
     unsigned int uinumGraphToLoad = 0;
     arReadFrom.ReadUInt(uinumGraphToLoad);
     BSAutoLock<BSSpinLock> kLock(slUpdateLock);
-    for (unsigned int i = 0; i < uinumGraphToLoad; ++i) {
+    for (unsigned int uigraph = 0; uigraph < uinumGraphToLoad; ++uigraph) {
         const bool bshouldLoadGraph = uinumGraphToLoad == spGraphA.uiSize;
         BSFixedString graphType;
         arReadFrom.ReadImpl(graphType);
-        if (bshouldLoadGraph && graphType == spGraphA[i]->BShkbAnimationGraph_GetGraphTypeImpl()) {
-            if (spGraphA[i]->LoadImpl(arReadFrom) && bResult)
+        if (bshouldLoadGraph && graphType == spGraphA[uigraph]->BShkbAnimationGraph_GetGraphTypeImpl()) {
+            if (spGraphA[uigraph]->LoadImpl(arReadFrom) && bResult)
                 bResult = true;
             else
                 bResult = false;

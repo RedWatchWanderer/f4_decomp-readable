@@ -138,12 +138,6 @@ namespace ns_TESLoadScreen_ClearData {
 // Teardown: resets the member at +0x20, shuts down and frees the owned object at +0x28, then runs the base teardown.
 // src: reasoned name unknown; kept as the placeholder.
 
-extern uint8_t MemoryManager_Instance_cbuffer[];   // the engine heap
-extern int32_t MemoryManager_Instance_uiinitFence;     // its initialisation state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 struct TESModel {
     virtual void unk00();
     virtual void GetFormComponentType();
@@ -174,9 +168,7 @@ void TESLoadScreen_ClearData(TESLoadScreen* owner)
         LoadNIFData* owned = owner->pLoadNIFData;
         if (owned) {
             TESModel_dtor(&owned->inner);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, owned, false);
+            MemoryManager::Instance().Deallocate(owned, false);
         }
         owner->pLoadNIFData = 0;
     }
@@ -343,9 +335,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
                 uint32_t uitempint = 0;
                 TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 if (!pLoadNIFData) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+                    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
                     pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
                 pLoadNIFData->pLoadNIF = uitempint;
@@ -353,9 +343,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
             break;
         case 0x4d414e4f:
             if (!pLoadNIFData) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+                    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
                     pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
             TESFile_GetChunkData_uint(apFile, &pLoadNIFData->pRotationConstraintsA, 4);
@@ -365,9 +353,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
                 uint32_t uitempint = 0;
                 TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 if (!pLoadNIFData) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+                    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
                     pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
                 pLoadNIFData->pTransform = uitempint;
@@ -414,26 +400,6 @@ namespace ns_TESLoadScreen_InitItemImpl {
 // virtual void TESLoadScreen::InitItemImpl() (Shared/TESForms/Gameplay/TESLoadScreen.cpp): resolves the loading
 // screen's conditions and its NIF object and transform form IDs; a missing object drops the NIF data.
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager singleton init state
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 class TESFile;
 
 // src: PC_PDB_2019 (TESForm, reduced)
@@ -477,7 +443,7 @@ class TESLoadScreen : public TESForm
 public:
     struct LoadNIFData
     {
-        static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
         union
         {
@@ -785,10 +751,6 @@ ConcreteFormFactory<TESLoadScreen, 84>::~ConcreteFormFactory()
 // @f4 0x1404e0340
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESLoadScreen_84_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -810,10 +772,7 @@ ConcreteFormFactory<TESLoadScreen, 84>* ConcreteFormFactory_TESLoadScreen_84_sca
 {
     object->ConcreteFormFactory<TESLoadScreen, 84>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -823,10 +782,6 @@ ConcreteFormFactory<TESLoadScreen, 84>* ConcreteFormFactory_TESLoadScreen_84_sca
 // @f4 0x1404e03b0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -848,10 +803,7 @@ ConcreteFormFactory<TESLoadScreen, 84>* ConcreteObjectFormFactory_TESLoadScreen_
 {
     object->ConcreteFormFactory<TESLoadScreen, 84>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -860,13 +812,6 @@ ConcreteFormFactory<TESLoadScreen, 84>* ConcreteObjectFormFactory_TESLoadScreen_
 
 // @f4 0x1404e0420
 namespace ns_TESLoadScreen_LoadNIFData_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-
 void TESModel_dtor(TESModel* state);
 
 struct LoadNIFData
@@ -883,9 +828,7 @@ LoadNIFData* LoadNIFData::TESLoadScreen_LoadNIFData_scalar_deleting_dtor(unsigne
     TESModel_dtor(&CameraPath);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -893,10 +836,6 @@ LoadNIFData* LoadNIFData::TESLoadScreen_LoadNIFData_scalar_deleting_dtor(unsigne
 
 // @f4 0x1404e0480
 namespace ns_TESLoadScreen_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct TESCondition
 {
 	char data[0x10];
@@ -925,9 +864,7 @@ TESLoadScreen* TESLoadScreen_scalar_deleting_dtor(TESLoadScreen* apThis, unsigne
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -958,10 +895,7 @@ struct Result1
 	Member30_Result1 k30;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESLoadScreen_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 void TESCondition_ctor(void*);
 void BGSLocalizedString_ctor(void*);
@@ -969,11 +903,7 @@ void TESForm_SetInitialized(Result1*, unsigned char);
 
 Result1* ConcreteFormFactory_TESLoadScreen_84_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
 	if (r1)
 	{
 	TESForm_ctor(r1);

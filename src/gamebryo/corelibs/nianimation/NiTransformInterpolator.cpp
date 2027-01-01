@@ -1024,14 +1024,12 @@ uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys,
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
-        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        *reinterpret_cast<uint32_t*>(eType) = value4;
-        const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x26);
-        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x38);
-        return value8;
+        const uint16_t numScaleKeys = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(numScaleKeys);
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        const uint8_t scaleSize = *reinterpret_cast<const uint8_t*>(value1 + 0x26);
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(scaleSize));
+        return *reinterpret_cast<const uint64_t*>(value1 + 0x38);
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
     *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);

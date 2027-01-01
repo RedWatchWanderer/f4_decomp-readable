@@ -56,51 +56,35 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void PipboyThrottleManager_Register(__int64 self, __int64 apValue, unsigned int aId)
 {
     __int64 v1003;
-    unsigned int v1004;
-    __int64 v1005;
-    unsigned int v1006;
     unsigned int v1020;
     int v_lh3;
     __int64 v1021;
     __int64 v1022;
     __int64 v1023;
-    unsigned int v1024;
     __int64 v1025;
-    __int64 v1026;
     unsigned char noOpPreviousValueFunctor;
-    __int64 v1040;
     __int64 v1054;
     __int64 v1055;
     __int64 v1056;
     __int64 v1057;
-    unsigned int v1058;
-    __int64 v1059;
     unsigned char noOpPreviousValueFunctor2;
     char v_lh0;
     v1003 = self + (__int64)8;
-    v1004 = aId;
-    v1005 = (__int64)&v_lh3;
-    v1006 = (unsigned int)0;
-    BSCRC32_GenerateCRC_2(v1005, (int)(v1004), (int)(v1006));
+    BSCRC32_GenerateCRC_2((__int64)&v_lh3, (int)(aId), (int)(0));
     v1020 = (unsigned int)(v_lh3);
     v1021 = *(__int64*)((char*)(v1003) + 32);
     v1022 = (__int64)&v_lh0;
     v1023 = (__int64)&aId;
-    v1024 = v1020;
     v1025 = (__int64)&apValue;
-    v1026 = v1003;
-    noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1026, v1021, (int)(v1024), v1023, v1025, v1022);
+    noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1003, v1021, (int)(v1020), v1023, v1025, v1022);
     if (noOpPreviousValueFunctor == (unsigned char)0) {
         do {
-            v1040 = v1003;
-            BSTScatterTableBase_Rehash_IPipboyThrottledValue(v1040);
+            BSTScatterTableBase_Rehash_IPipboyThrottledValue(v1003);
             v1054 = *(__int64*)((char*)(v1003) + 32);
             v1055 = (__int64)&v_lh0;
             v1056 = (__int64)&apValue;
             v1057 = (__int64)&aId;
-            v1058 = v1020;
-            v1059 = v1003;
-            noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1059, v1054, (int)(v1058), v1057, v1056, v1055);
+            noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1003, v1054, (int)(v1020), v1057, v1056, v1055);
         } while (noOpPreviousValueFunctor2 == (unsigned char)0);
     }
     return;
@@ -324,32 +308,19 @@ template BSTDefaultScatterTable<unsigned int, IPipboyThrottledValue*>::TableBase
 
 // @f4 0x140c473f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue
 
 // @f4 0x140c47440  bscore/BSTScatterTable.h:1665
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 template BSTScatterTableEntry<unsigned int, IPipboyThrottledValue*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, IPipboyThrottledValue*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140c474f0  bscore/BSTScatterTable.h:1666

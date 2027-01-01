@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "AIProcess.h"
 #include "TESObjectREFR.h"
+#include "MemoryManager.h"
 
 // src: PDB 1.10.155, the reference handle at the start of an acquire entry.
 struct ObjectstoAcquire
@@ -205,9 +206,7 @@ void AIProcess::ClearObjectFromAcquireList(unsigned int aID)
                         pLocationList->m_item = pFirst->m_item;
                         pFirst->m_pkNext = nullptr;
                         BSSimpleList_TESObjectREFR_dtor(pFirst);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pFirst, false);
+                        MemoryManager::Instance().Deallocate(pFirst, false);
                     }
                     else
                     {

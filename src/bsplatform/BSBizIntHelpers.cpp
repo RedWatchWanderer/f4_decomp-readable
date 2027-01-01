@@ -16,6 +16,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/SettingLifetime.h"
+#include "MemoryManager.h"
 
 // @f4 0x1425ad2d0
 void* std_forward_bnet_ServerInfo_Protocol(void* value)
@@ -494,8 +495,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
-    if (value61 != 0) {
+    const uint8_t oldDidInitialDauEvent = *reinterpret_cast<const uint8_t*>(self + 0x84);
+    if (oldDidInitialDauEvent != 0) {
         *reinterpret_cast<uint8_t*>(self + 0x84) = 0;
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(""), 0);
@@ -656,29 +657,20 @@ __int64 GenerateUuid(__int64 asUuidStringOut, unsigned char abWriteToPrefs)
     unsigned int fourth2 = uuid.fourth;
     unsigned int eighth2 = uuid.eighth;
     unsigned int first2 = uuid.first;
-    unsigned int value7 = fourth2 << 8;
-    unsigned int value8 = eighth2 << 8;
     unsigned int value9 = (second2 << 16) | third2;
     unsigned int fifth2 = uuid.fifth;
-    unsigned int value11 = first2;
-    unsigned int value12 = value7 | fifth2;
     unsigned int sixth2 = uuid.sixth;
-    unsigned int value14 = value9;
-    unsigned int value15 = value12 << 8;
-    unsigned int value16 = value14 >> 16;
+    unsigned int value16 = value9 >> 16;
     uuid.item13 = value9;
-    unsigned int seventh2 = ((value15 | sixth2) << 8) | (unsigned int)uuid.seventh;
-    unsigned int ninth2 = value8 | (unsigned int)uuid.ninth;
+    unsigned int seventh2 = (((((fourth2 << 8) | fifth2) << 8) | sixth2) << 8) | (unsigned int)uuid.seventh;
+    unsigned int ninth2 = (eighth2 << 8) | (unsigned int)uuid.ninth;
     unsigned int tenth2 = uuid.tenth;
-    unsigned int value20 = seventh2;
-    unsigned int value21 = ninth2 << 8;
-    unsigned int value22 = value20 >> 16;
+    unsigned int value22 = seventh2 >> 16;
     unsigned int value23 = (unsigned short)seventh2;
-    unsigned int value24 = value21 | tenth2;
     unsigned int eleventh2 = uuid.eleventh;
     uuid.item14 = seventh2;
-    unsigned int value26 = (value24 << 8) | eleventh2;
-    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, (__int64)"%08x-%04hx-%04hx-%04hx-%04hx%08x", value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
+    unsigned int value26 = (((ninth2 << 8) | tenth2) << 8) | eleventh2;
+    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, (__int64)"%08x-%04hx-%04hx-%04hx-%04hx%08x", first2, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
     if ((unsigned char)(unsigned int)abWriteToPrefs != 0) {
         uPersistentUuidData0_uValue_str = first2;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData0);
@@ -911,12 +903,6 @@ BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned 
 
 // @f4 0x1425b18b0
 namespace ns_BSPlatform_BSEventLogInfo_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* manager, unsigned* state);
-void MemoryManager_Deallocate(unsigned char* manager, void* block, bool aligned);
-
 namespace BSPlatform
 {
 
@@ -933,9 +919,7 @@ struct BSEventLogInfo
         {
             char* block = data;
             if (block) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
+                MemoryManager::Instance().Deallocate(block, false);
                 data = nullptr;
             }
         }

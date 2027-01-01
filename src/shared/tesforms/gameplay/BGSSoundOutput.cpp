@@ -603,11 +603,9 @@ float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t s
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f);
     if (value1 == 0) {
-        const float value2 = *reinterpret_cast<const float*>(self + 0x14);
-        return value2;
+        return *reinterpret_cast<const float*>(self + 0x14);
     }
-    const float value2 = fAbsoluteMaxDistC;
-    return value2;
+    return fAbsoluteMaxDistC;
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance
 
@@ -1094,8 +1092,7 @@ uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpF
     uint32_t uiformID = 0;
     const uint64_t callResult1 = TESFile_GetChunkData_uint(self, reinterpret_cast<uintptr_t>(&uiformID), 4);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint32_t value3 = uiformID;
-        *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(value3);
+        *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(uiformID);
         return callResult1;
     }
     return callResult1;
@@ -1305,8 +1302,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSAudioEffectChain_RTTI_Type_Descriptor), 0);
     return callResult2;
 }
@@ -1314,10 +1310,6 @@ uint64_t TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call(uint64_
 // @f4 0x1404c1080
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1339,10 +1331,7 @@ ConcreteFormFactory<BGSSoundOutput, 135>* ConcreteFormFactory_BGSSoundOutput_135
 {
     object->ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1352,10 +1341,6 @@ ConcreteFormFactory<BGSSoundOutput, 135>* ConcreteFormFactory_BGSSoundOutput_135
 // @f4 0x1404c10f0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1377,10 +1362,7 @@ ConcreteFormFactory<BGSSoundOutput, 135>* ConcreteObjectFormFactory_BGSSoundOutp
 {
     object->ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1389,20 +1371,15 @@ ConcreteFormFactory<BGSSoundOutput, 135>* ConcreteObjectFormFactory_BGSSoundOutp
 
 // @f4 0x1404c1160
 namespace ns_BGSSoundOutput_scalar_deleting_dtor {
-struct MemoryManager;
 struct SoundModel;
 struct BGSSoundOutput;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const BGSSoundOutput_vftable_TESForm[];
 extern const void* const BGSSoundOutput_vftable_BSISoundOutputModel[];
 
 void BGSSoundOutput_ClearData(BGSSoundOutput*);
 void BSISoundOutputModel_dtor(SoundModel*);
 void TESForm_dtor(BGSSoundOutput*);
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager*, void* memory, bool aligned);
 
 struct SoundModel {
     const void* const* dispatch;
@@ -1424,9 +1401,7 @@ BGSSoundOutput* BGSSoundOutput::BGSSoundOutput_scalar_deleting_dtor(uint32_t fla
     BSISoundOutputModel_dtor(&model);
     TESForm_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1434,13 +1409,7 @@ BGSSoundOutput* BGSSoundOutput::BGSSoundOutput_scalar_deleting_dtor(uint32_t fla
 
 // @f4 0x1404c11f0
 namespace ns_BSISoundOutputModel_BSIAttenuationCharacteristics_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSISoundOutputModel_BSIAttenuationCharacteristics_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1448,9 +1417,7 @@ void* BSISoundOutputModel_BSIAttenuationCharacteristics_scalar_deleting_dtor(voi
     BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1471,22 +1438,14 @@ void* BSISoundOutputModel_scalar_deleting_dtor(void* object, uint32_t flags)
     BSISoundOutputModel_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1404c12b0
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1494,9 +1453,7 @@ void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void
     BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1723,12 +1680,6 @@ void OLD_ATTN_DATA::ConvertToNewData(DynamicAttenuationCharacteristics& arNewDat
 
 // @f4 0x1404c15f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_Create {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7BGSSoundOutput@@6B@
 extern const void* const BGSSoundOutput_vftable_TESForm[];
 // src: RTTI vtable ??_7BGSSoundOutput@@6BBSISoundOutputModel@@@
@@ -1755,9 +1706,7 @@ void TESForm_ctor(BGSSoundOutput* object);
 // src: RTTI (allocates and constructs a BGSSoundOutput)
 BGSSoundOutput* CreateBGSSoundOutput()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BGSSoundOutput* object = static_cast<BGSSoundOutput*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BGSSoundOutput), 0, false));
+    BGSSoundOutput* object = static_cast<BGSSoundOutput*>(MemoryManager::Instance().Allocate(sizeof(BGSSoundOutput), 0, false));
     if (object) {
         TESForm_ctor(object);
         object->cFormType = SOPM_ID;

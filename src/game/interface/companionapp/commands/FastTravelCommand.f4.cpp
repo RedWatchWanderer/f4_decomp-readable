@@ -6,24 +6,13 @@
 
 // @f4 0x1409f8790  game/interface/companionapp/commands/FastTravelCommand.cpp:75
 namespace ns_FastTravelCommand_DoExecute {
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char *apBuffer, unsigned int *apInitFence);
-
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *(MemoryManager *)&MemoryManager_Instance_cbuffer;
-}
-
-
 template <class T, int N, class Policy> class BSStringT {
 public:
   BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
   ~BSStringT() {
     T *pData = pString;
     if (pData)
-      GetMemoryManager().Deallocate(pData, false);
+      MemoryManager::Instance().Deallocate(pData, false);
   }
 
   T *pString;
@@ -72,10 +61,10 @@ public:
   virtual ~PipboyCommandResult();
 
   static void *operator new(size_t aSize) {
-    return GetMemoryManager().Allocate(aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
   }
   static void operator delete(void *apMemory) {
-    GetMemoryManager().Deallocate(apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
   }
 
   const unsigned int uiCommandId;
@@ -118,15 +107,9 @@ const PipboyCommandResult *FastTravelCommand::DoExecute() {
 
 // @f4 0x1409f8910  game/interface/companionapp/commands/FastTravelCommand.cpp:109
 namespace ns_CheckHardcoreFastTravelCommand_DoExecute {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 inline void FreeHeapMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class BSStringT
@@ -177,9 +160,7 @@ FastTravelCommandResult* CheckHardcoreFastTravelCommand::DoExecute()
     if (!bcanFastTravel)
         fastTravelFailureMessage.Set(sNoFastTravelSurvivalModeOfferToPlaceMarker_uValue_str, 0);
     FastTravelCommandResult* result = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
     if (memory)
         result = static_cast<FastTravelCommandResult*>(memory)->FastTravelCommandResult_ctor(uiId, true, bcanFastTravel, fastTravelFailureMessage);
     return result;

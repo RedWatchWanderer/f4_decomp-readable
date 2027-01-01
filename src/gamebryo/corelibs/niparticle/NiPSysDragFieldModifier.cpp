@@ -9,6 +9,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c6e0a0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:219
 namespace ns_NiPSysDragFieldModifier_CreateClone {
@@ -18,14 +19,10 @@ namespace ns_NiPSysDragFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern const NiPoint3 NiPoint3_ZERO;  // default direction
 extern void* NiPSysDragFieldModifier_vftable;  // NiPSysDragFieldModifier vtable
 
@@ -48,9 +45,7 @@ struct NiPSysDragFieldModifier
 NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysDragFieldModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysDragFieldModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysDragFieldModifier), 0, false);
 	NiPSysDragFieldModifier* clone;
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
@@ -143,9 +138,9 @@ void NiPSysFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream* str
 void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream& kStream)
 {
 	NiPSysFieldModifier_LoadBinary(self, &kStream);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bUseDirection = value != 0;
+	char bBool;
+	StreamRead(&kStream, &bBool, 1);
+	self->m_bUseDirection = bBool != 0;
 	NiPoint3_LoadBinary(&self->m_kDirection, &kStream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
@@ -190,9 +185,9 @@ void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
   uint8_t bBool [8];
   NiPSysFieldModifier_SaveBinary();
   bBool[0] = *(uint8_t *)&((fields::NiPSysDragFieldModifier *)self)->m_bUseDirection;
-  int64_t *value1 = *(int64_t **)(kStream + 0x3a0);
-  int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
-  value1[1] += value2;
+  int64_t *ostr = *(int64_t **)(kStream + 0x3a0);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
+  ostr[1] += value2;
   NiPoint3_SaveBinary((uint64_t)(self + 0x54),(uint64_t)(kStream));
 }
 }   // namespace ns_NiPSysDragFieldModifier_SaveBinary
@@ -215,16 +210,12 @@ struct NiPSysDragFieldModifier
     float m_kDirection_z;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern const char NiPSysDragFieldModifier_vftable;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern __declspec(thread) unsigned int etMemContextS;
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 void NiPSysFieldModifier_ctor(NiPSysDragFieldModifier* object);
 
 NiPSysDragFieldModifier* NiPSysDragFieldModifier_CreateObject()
@@ -232,9 +223,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier_CreateObject()
     SavedState saved;
     saved.value = etMemContextS;
     etMemContextS = 0x3e;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);
     if (pkObject)
     {
         NiPSysFieldModifier_ctor(pkObject);
@@ -259,12 +248,9 @@ uint64_t NiPSysDragFieldModifier_ctor_char(uint64_t self, uint64_t pcName, uint6
     NiPSysFieldModifier_ctor_char(fAttenuation, pcName, pkFieldObj, fMagnitude, fAttenuation, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(bUseMaxDistance))), fMaxDistance);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysDragFieldModifier_vftable);
     *reinterpret_cast<uint8_t*>(self + 0x50) = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(bUseDirection)));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(kDirection);
-    *reinterpret_cast<uint32_t*>(self + 0x54) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(kDirection + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x58) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(kDirection + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x5c) = value8;
+    *reinterpret_cast<uint32_t*>(self + 0x54) = *reinterpret_cast<const uint32_t*>(kDirection);
+    *reinterpret_cast<uint32_t*>(self + 0x58) = *reinterpret_cast<const uint32_t*>(kDirection + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x5c) = *reinterpret_cast<const uint32_t*>(kDirection + 0x8);
     return self;
 }
 
@@ -434,14 +420,14 @@ struct NiPSysDragFieldModifier {
 // src: reasoned name
 void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData* pkData)
 {
-    uint16_t i = 0;
-    if (i >= pkData->m_usActive)
+    uint16_t us = 0;
+    if (us >= pkData->m_usActive)
         return;
 
     const float limit = 1.0f;
 
     do {
-        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[i];
+        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[us];
 
         float weight = fTime - pkCurrentParticle->m_fLastUpdate;
         if (!(weight >= 0.0f))
@@ -457,8 +443,8 @@ void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData
             pkCurrentParticle->m_kVelocity.z = NiPoint3_ZERO_z;
         }
 
-        ++i;
-    } while (i < pkData->m_usActive);
+        ++us;
+    } while (us < pkData->m_usActive);
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 
@@ -472,10 +458,6 @@ void CreateNS_NiPSysDragFieldModifier_Create(void)
 }
 
 // @f4 0x141c6eee0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -483,11 +465,7 @@ void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

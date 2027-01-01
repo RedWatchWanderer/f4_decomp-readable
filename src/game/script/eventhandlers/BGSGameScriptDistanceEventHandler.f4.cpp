@@ -948,26 +948,6 @@ void GameScript::DistanceEventHandler::DumpEventInformationToLog(const char* apL
 
 // @f4 0x14147b260  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:614
 namespace ns_GameScript_DistanceEventHandler_RegisterForDistanceEventImpl {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 template <class T>
 class BSTArrayIterator {
 public:
@@ -1041,7 +1021,7 @@ class Object {
 public:
     ~Object();
 
-    static void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
+    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void IncRef();
     uint32_t DecRef();
@@ -1059,8 +1039,8 @@ public:
         : uiRefCount(0), spObject(apObject), hObj1(ahObj1), hObj2(ahObj2), fDistanceSq(afDistance * afDistance), eEventType(aeType)
     {
     }
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
+    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -1123,10 +1103,6 @@ void DistanceEventHandler::RegisterForDistanceEventImpl(const BSTSmartPointer<BS
 
 // @f4 0x14147b6c0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:199
 namespace ns_GameScript_Internal_DistanceEventData_LoadAndCreate {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void *GameScript_Internal_DistanceEventData_scalar_deleting_dtor(void *, unsigned);
 class BSFixedString {
   void *entry;
@@ -1228,9 +1204,7 @@ public:
       : count(0), pObject(0), hObj1(0), hObj2(0), fDistanceSq(0),
         eEventType(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   void Release() {
     if (!_InterlockedDecrement(&count))
@@ -1463,21 +1437,6 @@ namespace ns_BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call {
 // references and the distance as the event's arguments.
 
 
-// src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-
-    template <class T> friend struct BSTThreadScrapSTLAllocator;
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // src: RTTI (BSTThreadScrapSTLAllocator<T>: STL allocator over the thread's scrap heap)
 template <class T>
 struct BSTThreadScrapSTLAllocator
@@ -1489,9 +1448,7 @@ struct BSTThreadScrapSTLAllocator
     ~BSTThreadScrapSTLAllocator() {}
     T* allocate(size_t count)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return static_cast<T*>(MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Allocate(count * sizeof(T), 8));
+        return static_cast<T*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(count * sizeof(T), 8));
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -1715,15 +1672,8 @@ void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_oper
 
 // @f4 0x14147cd00  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_0364a2bf {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 static inline void freeStorage(void *object) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+  MemoryManager::Instance().Deallocate(object, false);
 }
 namespace BSScript {
 class Object {

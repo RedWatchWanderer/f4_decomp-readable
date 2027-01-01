@@ -1492,26 +1492,24 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
     Scaleform_Render_ImageSwizzlerContext mappedSwizzler;
     int tmp2;
     TextureManager* result = context->pHAL->vf61(context, dest);
-    ImageSwizzler* result2 = result->GetImageSwizzler();
+    ImageSwizzler* imageSwizzler = result->GetImageSwizzler();
     mappedSwizzler.pImage = dest;
     mappedSwizzler.pCurrentScanline = 0;
     mappedSwizzler.CachedBlockY = 0;
     mappedSwizzler.CachedBlockLine = 0;
     mappedSwizzler.pPlane = 0;
-    mappedSwizzler.Swizzler = (Object6*)result2;
-    result2->Initialize(&mappedSwizzler);
+    mappedSwizzler.Swizzler = (Object6*)imageSwizzler;
+    imageSwizzler->Initialize(&mappedSwizzler);
     unsigned __int64 value11 = (unsigned __int64)dest;
     int value12 = apArg1->SourceRect_y1;
     if (apArg1->SourceRect_y1 < apArg1->SourceRect_y2)
     {
-        int value4 = apArg1->SourceRect_y1;
-        int cur = value4;
+        int cur = apArg1->SourceRect_y1;
         int cur2;
         do
         {
             mappedSwizzler.Swizzler->CacheScanline(&mappedSwizzler, cur);
-            int value7 = apArg1->SourceRect_x1;
-            for (cur2 = value7; (cur2) < apArg1->SourceRect_x2; ++cur2)
+            for (cur2 = apArg1->SourceRect_x1; (cur2) < apArg1->SourceRect_x2; ++cur2)
             {
                 mappedSwizzler.Swizzler->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
                 apArg1->Provider->WriteNextPixel(tmp2);

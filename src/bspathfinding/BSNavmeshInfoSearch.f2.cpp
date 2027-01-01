@@ -221,13 +221,7 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch
 
 int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(__int64 self, __int64 aiKey, float afCost, __int64 arHelper, __int64 arpRetNode)
 {
-    __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
-    float v1009;
-    __int64 v1010;
-    __int64 v1011;
-    __int64 v1012;
     unsigned char bSNavmeshInfo;
     __int64 v1026;
     unsigned int v1027;
@@ -242,22 +236,12 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
     __int64 v1040;
     __int64 v1049;
     __int64 v1050;
-    __int64 v1051;
-    __int64 v1052;
     __int64 v1053;
-    __int64 v1054;
-    __int64 v1055;
-    v1006 = arpRetNode;
     v1007 = self + (__int64)80;
-    v1008 = (__int64)&aiKey;
-    v1009 = afCost;
-    v1010 = v1007;
-    v1011 = v1006;
-    v1012 = arHelper;
-    bSNavmeshInfo = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(v1010, v1008, v1011);
+    bSNavmeshInfo = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(v1007, (__int64)&aiKey, arpRetNode);
     if (bSNavmeshInfo != (unsigned char)0) {
-        v1026 = *(__int64*)((char*)(v1006));
-        if (!(v1009 < *(float*)((char*)(v1026)))) {
+        v1026 = *(__int64*)((char*)(arpRetNode));
+        if (!(afCost < *(float*)((char*)(v1026)))) {
             v1027 = (unsigned int)(2);
         } else {
             v1028 = *(__int64*)((char*)(v1026) + 40);
@@ -273,13 +257,13 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
             v1032 = (unsigned int)0;
             *(__int64*)((char*)(v1026) + 40) = v1032;
             *(__int64*)((char*)(v1026) + 48) = v1032;
-            v1033 = *(__int64*)((char*)(v1006));
-            *(float*)((char*)(v1033)) = v1009;
+            v1033 = *(__int64*)((char*)(arpRetNode));
+            *(float*)((char*)(v1033)) = afCost;
             v1027 = (unsigned int)(v1032) + (unsigned int)1;
         }
     } else {
-        v1034 = *(__int64*)((char*)(v1012));
-        v1035 = *(__int64*)((char*)(v1012) + 8);
+        v1034 = *(__int64*)((char*)(arHelper));
+        v1035 = *(__int64*)((char*)(arHelper) + 8);
         v1040 = BSTObjectArena_Reserve_BSNavmeshInfo(v1034);
         v1049 = (unsigned int)0;
         if (v1040 != (__int64)0) {
@@ -294,15 +278,11 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
         } else {
             v1040 = v1049;
         }
-        v1051 = aiKey;
-        *(__int64*)((char*)(v1006)) = v1040;
-        v1052 = v1006;
-        *(__int64*)((char*)(v1040) + 24) = v1051;
-        v1053 = *(__int64*)((char*)(v1006));
-        v1054 = v1007;
-        *(float*)((char*)(v1053)) = v1009;
-        v1055 = (__int64)&aiKey;
-        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(v1054, v1055, v1052);
+        *(__int64*)((char*)(arpRetNode)) = v1040;
+        *(__int64*)((char*)(v1040) + 24) = aiKey;
+        v1053 = *(__int64*)((char*)(arpRetNode));
+        *(float*)((char*)(v1053)) = afCost;
+        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(v1007, (__int64)&aiKey, arpRetNode);
         v1027 = (unsigned int)(v1049);
     }
     return (int)(v1027);

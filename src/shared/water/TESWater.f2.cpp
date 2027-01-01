@@ -226,11 +226,9 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     unsigned char v1010;
     unsigned int v1011;
     float v1012;
-    __int64 v1013;
-    float v1014;
     float v_lh1;
     unsigned int i;
-    __int64 v1016;
+    __int64 waterObjectsBuffer;
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
@@ -240,10 +238,7 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     __int64 v1023;
     __int64 v1037;
     __int64 v1038;
-    __int64 v1053;
-    unsigned char v1054;
     __int64 v1068;
-    __int64 v1069;
     __int64 t7;
     unsigned char t10;
     __int64 t13;
@@ -255,22 +250,20 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     v1010 = (unsigned int)(abEnable);
     v1011 = (unsigned int)(v1009);
     v1012 = afFadeAmount;
-    v1013 = self;
-    v1014 = (float)0;
     v_lh1 = (float)0;
-    if (abEnable != (unsigned char)0 && !(v1012 <= v1014)) {
+    if (abEnable != (unsigned char)0 && !(v1012 <= (float)0)) {
         *(unsigned char*)((char*)(self) + 191) = (unsigned char)1;
     } else {
         if (*(unsigned char*)((char*)(self) + 191) == (unsigned char)(v1011)) return;
         *(unsigned char*)((char*)(self) + 191) = (unsigned char)(v1011);
-        v1012 = v1014;
+        v1012 = (float)0;
     }
     i = (unsigned int)(v1009);
     if ((unsigned int)*(int*)((char*)(self) + 40) > v1011) {
         do {
-            v1016 = *(__int64*)((char*)(v1013) + 24);
+            waterObjectsBuffer = *(__int64*)((char*)(self) + 24);
             v1017 = i;
-            v1018 = *(__int64*)((char*)(v1016) + (v1017)*8);
+            v1018 = *(__int64*)((char*)(waterObjectsBuffer) + (v1017)*8);
             if (v1018 != (__int64)0) {
                 v1019 = *(__int64*)((char*)(v1018) + 40);
                 v1011 = v1011 | (unsigned int)1;
@@ -315,16 +308,13 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
                 }
             }
             if (v1021 != (__int64)0) {
-                v1053 = v1021;
-                v1054 = (unsigned char)(v1010 == (unsigned char)0);
-                ((NiAVObject *)v1053)->SetAppCulled(v1054);
+                ((NiAVObject *)v1021)->SetAppCulled((unsigned char)(v1010 == (unsigned char)0));
                 v1068 = (__int64)&v_lh1;
-                v1069 = v1021;
                 v_lh1 = v1012;
-                BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples(v1069, v1068);
+                BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples(v1021, v1068);
             }
             i = i + (unsigned int)1;
-        } while (i < (unsigned int)*(int*)((char*)(v1013) + 40));
+        } while (i < (unsigned int)*(int*)((char*)(self) + 40));
     }
     return;
 }

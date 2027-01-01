@@ -655,8 +655,7 @@ uint64_t CombatFormulas_CalcExplosionStagger(uint64_t apTarget, uint64_t apExplo
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apExplosion + 0x140);
     if (value1 != 0) {
-        const float value2 = fCombatExplosionStaggerPowerThreshold_uValue_str;
-        if (!(!(afPower > value2))) {
+        if (!(!(afPower > fCombatExplosionStaggerPowerThreshold_uValue_str))) {
             return CombatFormulas_CalcStagger(0, apTarget, value1, arg4);
         }
         return static_cast<uint64_t>(0);
@@ -1101,9 +1100,9 @@ extern float fKnockbackDamageBase_uValue_str;
 // src: reasoned — evaluates an integer-scaled value with shared affine factors.
 float EvaluateScaledIntegerValue(void *context, int32_t aiDamage) {
   (void)context;
-  float factor = 50.0f * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
+  float fagility = 50.0f * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
   float fdamage = static_cast<float>(aiDamage) * fKnockbackDamageMult_uValue_str + fKnockbackDamageBase_uValue_str;
-  return fdamage * factor;
+  return fdamage * fagility;
 }
 }   // namespace ns_CombatFormulas_GetKnockbackSpeed
 
@@ -2322,9 +2321,9 @@ extern "C" float TESObjectWEAP_GetShotsPerSecond();
 
 float CombatFormulas_GetWeaponDisplayRateOfFire(float arWeapon)
 {
-    float val = TESObjectWEAP_GetShotsPerSecond();
+    float fshotsPerSec = TESObjectWEAP_GetShotsPerSecond();
     float factor = fDispRoFMult_uValue_str;
-    return val * factor;
+    return fshotsPerSec * factor;
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayRateOfFire
 
@@ -2738,21 +2737,18 @@ typedef float (*MemberCallback_27)(uint64_t, uint64_t);
 
 uint64_t CombatFormulas_lambda_ccbd8470_operator_call(lambda_ccbd8470* self, BGSBodyPart* arBodyPart)
 {
-    ActorValueInfo* value61 = arBodyPart->Data.pActorValue;
-    if (value61 != 0) {
-        const ActorValueInfo* value211 = self->arActorValue;
-        if (value61 == value211) {
-            const Actor* value271 = self->arActor;
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value271) + 0x58);
-            const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((reinterpret_cast<uint64_t>(value271) + 0x58), reinterpret_cast<uint64_t>(value61));
+    ActorValueInfo* actorValue = arBodyPart->Data.pActorValue;
+    if (actorValue != 0) {
+        if (actorValue == self->arActorValue) {
+            const Actor* actor = self->arActor;
+            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(actor) + 0x58);
+            const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((reinterpret_cast<uint64_t>(actor) + 0x58), reinterpret_cast<uint64_t>(actorValue));
             if (!(callResult391 > _mm_cvtss_f32(_mm_setzero_ps()))) {
-                const uint64_t value501 = reinterpret_cast<uint64_t>(self->bcrippled);
-                *reinterpret_cast<uint8_t*>(value501) = 1;
+                *reinterpret_cast<uint8_t*>(self->bcrippled) = 1;
             }
         }
     }
-    const uint64_t value561 = reinterpret_cast<uint64_t>(self->bcrippled);
-    const uint8_t value611 = *reinterpret_cast<const uint8_t*>(value561);
+    const uint8_t value611 = *reinterpret_cast<const uint8_t*>(self->bcrippled);
     return static_cast<uint8_t>(value611 == static_cast<uint8_t>(0));
 }
 }   // namespace ns_CombatFormulas_lambda_ccbd8470_operator_call
@@ -3125,7 +3121,7 @@ void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
 {
     __int64 ptr;
     __int64 value;
-    __int64 ptr2;
+    __int64 actor;
     unsigned char result = 1;
     unsigned int index = 0;
     __int64 cursor = obj + 88;
@@ -3136,8 +3132,8 @@ void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
             value = *(__int64*)(ptr + 0x100);
             if (value != 0) {
                 if (value == *(__int64*)(arFunctor + 0x10)) {
-                    ptr2 = *(__int64*)(arFunctor + 8);
-                    if (!(((ActorValueOwner *)(ptr2 + 88))->GetActorValue(*(const ActorValueInfo *)value) > (float)0)) {
+                    actor = *(__int64*)(arFunctor + 8);
+                    if (!(((ActorValueOwner *)(actor + 88))->GetActorValue(*(const ActorValueInfo *)value) > (float)0)) {
                         *(unsigned char*)*(__int64*)arFunctor = 1;
                     }
                 }
@@ -3217,15 +3213,13 @@ uint32_t GetCount_lambda_3309ef2b(uint64_t arFunc, uint64_t arActor)
     uint32_t uicount = 0;
     const uint64_t callResult1 = Actor_GetBodyPartData(arActor);
     if (callResult1 == 0) {
-        const uint32_t value3 = uicount;
-        return value3;
+        return uicount;
     }
     numCrippled.value2 = arActor;
     numCrippled.value1 = reinterpret_cast<uintptr_t>(&uicount);
     numCrippled.value3 = arFunc;
     BGSBodyPartData_ForEachPart_lambda_057807cb(callResult1, reinterpret_cast<uintptr_t>(&numCrippled));
-    const uint32_t value7 = uicount;
-    return value7;
+    return uicount;
 }
 }   // namespace ns_GetCount_lambda_3309ef2b
 
@@ -3240,7 +3234,7 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
   int64_t *value3;
   int64_t value4;
 
-  int value5 = 0;
+  int result = 0;
   int64_t value1 = Actor_GetBodyPartData(arActor);
   if (value1 != 0) {
     value4 = 0x1a;
@@ -3248,13 +3242,13 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
     do {
       if ((((*value3 != 0) && (value1 = *(int64_t *)(*value3 + 0x100), value1 != 0)) &&
           (value1 == *arFunc)) && (value2 = Actor_IsCrippled(arActor, (uint64_t)(value1)), (char)value2 != 0)) {
-        ++value5;
+        ++result;
       }
       ++value3;
       --value4;
     } while (value4 != 0);
   }
-  return value5;
+  return result;
 }
 }   // namespace ns_GetCount_lambda_5e3d6897
 

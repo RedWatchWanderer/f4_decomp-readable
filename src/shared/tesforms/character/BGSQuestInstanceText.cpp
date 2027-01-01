@@ -611,11 +611,7 @@ void BGSQuestInstanceText_GetJournalText(const RecordHeader* record, SaveBuffer*
 // @f4 0x140575430  shared/tesforms/character/BGSQuestInstanceText.cpp:616
 namespace ns_BGSQuestInstanceText_ParseString {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state) throw();
 void* TESQuest_GetInstanceData_2(void* object, uint32_t arg) throw();
 
 struct ScopedMemoryContext
@@ -634,9 +630,7 @@ struct InstanceDataParserFunc
         void* memory = ValueString_pString;
         if (memory)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+            MemoryManager::Instance().Deallocate(memory, false);
         }
     }
 
@@ -960,24 +954,6 @@ namespace ns_ReplaceTagsWithText_InstanceDataParserFunc {
 //      the parameter names)
 
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
-
 template <class, int> class DynamicMemoryManagementPol;
 template <class, int, template <class, int> class> class BSStringT;
 
@@ -1200,21 +1176,12 @@ struct InstanceDataParserFunc {
     void* ValueString_pString;
 };
 
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 // Frees the object's buffer through the pool allocator and clears the pointer.
 void InstanceDataParserFunc_dtor(InstanceDataParserFunc* object)
 {
     void* buffer = object->ValueString_pString;
     if (buffer) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, 0);
+        MemoryManager::Instance().Deallocate(buffer, false);
         object->ValueString_pString = 0;
     }
 }
@@ -1268,11 +1235,8 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 
 uint32_t QuestInstanceTextFindFunc_operator_call(QuestInstanceTextFindFunc* arg1, StringData* arData)
 {
-    const uint32_t value1 = arg1->uiAliasID;
-    const uint32_t value2 = arData->uiAliasID;
-    if (value2 == value1) {
-        const uint32_t value3 = arData->uiFullNameFormID;
-        const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
+    if (arData->uiAliasID == arg1->uiAliasID) {
+        const uint64_t callResult1 = TESForm_GetFormByNumericID(arData->uiFullNameFormID);
         arg1->pForm = reinterpret_cast<TESForm*>(callResult1);
         return BSContainer::Stop;
     }

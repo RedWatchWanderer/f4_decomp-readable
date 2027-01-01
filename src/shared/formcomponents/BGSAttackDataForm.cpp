@@ -428,19 +428,6 @@ RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCe
 // @f4 0x1401387a0
 namespace ns_BGSAttackDataForm_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BGSAttackDataMap {
     virtual ~BGSAttackDataMap();
     virtual void DeleteThis();
@@ -472,7 +459,7 @@ BGSAttackDataForm* BGSAttackDataForm_scalar_deleting_dtor(BGSAttackDataForm* for
 {
     form->BGSAttackDataForm::~BGSAttackDataForm();
     if (flags & 1)
-        MemoryManager_Deallocate(GetMemoryManager(), form, false);
+        MemoryManager::Instance().Deallocate(form, false);
     return form;
 }
 }   // namespace ns_BGSAttackDataForm_scalar_deleting_dtor

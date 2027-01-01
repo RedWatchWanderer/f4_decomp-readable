@@ -2262,11 +2262,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor(BevelFilter* apArg
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
+    void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = Scaleform_Render_BevelFilter_ctor_uint(result2, 4.0f, 4.0f, 0 + 1);
+        void* result3 = Scaleform_Render_BevelFilter_ctor_uint(memory, 4.0f, 4.0f, 0 + 1);
         value4 = result3;
     }
     if (apArg1->FilterData != 0)
@@ -2815,12 +2815,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(ColorMatrixF
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
+    void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = Scaleform_Render_ColorMatrixFilter_ctor(result2);
-        value4 = result3;
+        value4 = Scaleform_Render_ColorMatrixFilter_ctor(memory);
     }
     if (apArg1->FilterData != 0)
     {
@@ -5236,9 +5235,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_del
     }
     Scaleform_GFx_AS3_Instance_dtor(arg1);
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
-        const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     }
     return arg1;
 }
@@ -8089,7 +8086,6 @@ struct Result0
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXSet(BevelFilter* apThis, void*, double value)
 {
 	Result0* r0 = apThis->GetBevelFilterData();
-	Result0* v0 = r0;
 	r0->f20 = (float)value * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXSet
@@ -8357,7 +8353,6 @@ struct Result0
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet(BevelFilter* apThis, void*, double value)
 {
 	Result0* r0 = apThis->GetBevelFilterData();
-	Result0* v0 = r0;
 	r0->f24 = (float)value * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet
@@ -11068,8 +11063,7 @@ public:
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t self, uint64_t result)
 {
     const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
-    *reinterpret_cast<uint32_t*>(result) = value3;
+    *reinterpret_cast<uint32_t*>(result) = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet
 

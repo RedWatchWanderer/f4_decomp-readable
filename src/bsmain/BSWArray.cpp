@@ -104,20 +104,20 @@ Object* BSWArray_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
-    Object* value6;
-    if (result2 != 0)
+    Object* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
+    Object* result;
+    if (memory != 0)
     {
-        NiExtraData_ctor(result2);
-        result2->m0 = BSWArray_vftable;
-        result2->m20 = 0;
-        result2->m18 = 0;
-        NiExtraData_SetName(result2, BSWArray_TagS);
-        value6 = result2;
+        NiExtraData_ctor(memory);
+        memory->m0 = BSWArray_vftable;
+        memory->m20 = 0;
+        memory->m18 = 0;
+        NiExtraData_SetName(memory, BSWArray_TagS);
+        result = memory;
     }
     else
     {
-        value6 = 0;
+        result = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -125,8 +125,8 @@ Object* BSWArray_CreateObject()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value6, BSFixedString_QEmptyString_empty);
-    return value6;
+    NiExtraData_SetName(result, BSFixedString_QEmptyString_empty);
+    return result;
 }
 }   // namespace ns_BSWArray_CreateObject
 
@@ -272,10 +272,6 @@ namespace ns_BSWArray_scalar_deleting_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraData* self, uint32_t flags)
 {
@@ -284,10 +280,7 @@ extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraDat
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

@@ -18,23 +18,13 @@
 
 // @f4 0x141c66800  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:26
 namespace ns_NiMeshPSysData_ctor_ushort {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned int, bool);
-
-inline MemoryManager *getMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  return &MemoryManager_Instance_cbuffer;
-}
 class NiMemObject {
 public:
   static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void *operator new[](size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 class NiPoint3 : public NiMemObject {
@@ -46,7 +36,7 @@ public:
   NiNode(unsigned int uiNumChildren);
   char pad[0x140 - 16];
   static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
 };
 template <class T> class NiTMallocInterface {
@@ -92,7 +82,7 @@ public:
       : NiTArray<T, NiTNewInterface<T>>(usMaxSize, usGrowBy) {}
   virtual ~NiTObjectArray();
   static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 template <class T>
@@ -419,7 +409,7 @@ public:
 void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
 {
     unsigned short usLast = m_usActive - 1;
-    unsigned short usGen = m_pkParticleInfo[usParticle].m_usGeneration;
+    unsigned short usGeneration = m_pkParticleInfo[usParticle].m_usGeneration;
     NiPSysData::RemoveParticle(usParticle);
 
     NiPointer<NiAVObject> spRemovedParticle;
@@ -437,7 +427,7 @@ void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
     }
 
     NiObjectGarbage::Add(spRemovedParticle);
-    AddToPool(usGen, spRemovedParticle);
+    AddToPool(usGeneration, spRemovedParticle);
 }
 }   // namespace ns_NiMeshPSysData_RemoveParticle
 

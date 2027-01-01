@@ -758,8 +758,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(const ReleaseGraphFunctor& a
 {
     MemoryContextScope Context(0x73);
     BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
-        const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& spGraph = spGraphA.QData()[i];
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize; ++uigraph) {
+        const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& spGraph = spGraphA.QData()[uigraph];
         if (spGraph.pPtr) {
             arFunctorC(spGraph);
         }

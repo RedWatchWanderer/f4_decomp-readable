@@ -272,9 +272,9 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdat
 
 // @f4 0x141c3a030  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:39
 namespace ns_NiColorExtraDataController_CreatePoseInterpolator {
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);typedef __m128 Value;struct Retained{void* field0;void* field8;void* field10;float x,y,z,w;Value GetValue()const{return _mm_loadu_ps(&x); }};struct Interpolator_NiColorInterpolator_ctor_NiColorA{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Interpolator_NiColorInterpolator_ctor_NiColorA(const Value&) throw();};
+typedef __m128 Value;struct Retained{void* field0;void* field8;void* field10;float x,y,z,w;Value GetValue()const{return _mm_loadu_ps(&x); }};struct Interpolator_NiColorInterpolator_ctor_NiColorA{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Interpolator_NiColorInterpolator_ctor_NiColorA(const Value&) throw();};
 struct NiColorExtraDataController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* m_pkTarget;void* m_spNext;void* m_spInterpolator;void* m_kExtraDataName;Retained* m_spExtraData;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
-Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(m_spExtraData->GetValue());return 0;}
+Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){void* memory=MemoryManager::Instance().Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(m_spExtraData->GetValue());return 0;}
 }   // namespace ns_NiColorExtraDataController_CreatePoseInterpolator
 
 // @f4 0x141c3a0a0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:48
@@ -355,23 +355,15 @@ void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataCont
 
 // @f4 0x141c3a120  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:63
 namespace ns_NiColorExtraDataController_CreateBlendInterpolator {
-struct MemoryManager;
 struct ColorInterpolator;
 struct NiColorExtraDataController;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 ColorInterpolator* NiBlendColorInterpolator_ctor_bool(void* memory, bool useDefault, float time, bool initialize);
 
 ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(NiColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
                                 void* bAccumulateAnimations, float fWeightThreshold, bool ucArraySize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
     return memory ? NiBlendColorInterpolator_ctor_bool(memory, bManagerControlled, fWeightThreshold, ucArraySize) : 0;
 }
 }   // namespace ns_NiColorExtraDataController_CreateBlendInterpolator
@@ -488,7 +480,6 @@ void NiColorExtraDataController_dtor(void)
 // @f4 0x141c3a200
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraDataController_dtor(void*, int);
 
@@ -497,11 +488,7 @@ void* NiColorExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraDataController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

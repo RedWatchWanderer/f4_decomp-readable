@@ -149,20 +149,10 @@ namespace ns_NVFlex_Reset {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-
-static __forceinline MemoryManager *GetMemoryManager() throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
 class FlexSimulation {
 public:
-    static void *operator new(size_t aSize) throw() { return GetMemoryManager()->Allocate(aSize, 0, false); }
-    static void operator delete(void *apMem) throw() { GetMemoryManager()->Deallocate(apMem, false); }
+    static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+    static void operator delete(void *apMem) throw() { MemoryManager::Instance().Deallocate(apMem, false); }
     ~FlexSimulation() throw();
 };
 
@@ -775,29 +765,18 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 SpawnDebrisEvent* NVFlex_SpawnDebrisEvent_ctor(SpawnDebrisEvent* self, SpawnDebrisEvent* arg2)
 {
-    TESObjectCELL* value1 = arg2->cell;
-    self->cell = value1;
-    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&arg2->force);
-    *reinterpret_cast<uint32_t*>(&self->force) = value3;
-    const uint32_t value5 = *reinterpret_cast<uint32_t*>(&arg2->decalSize);
-    *reinterpret_cast<uint32_t*>(&self->decalSize) = value5;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg2->nifName);
-    self->nifName = reinterpret_cast<const char*>(value7);
+    self->cell = arg2->cell;
+    *reinterpret_cast<uint32_t*>(&self->force) = *reinterpret_cast<uint32_t*>(&arg2->force);
+    *reinterpret_cast<uint32_t*>(&self->decalSize) = *reinterpret_cast<uint32_t*>(&arg2->decalSize);
+    self->nifName = reinterpret_cast<const char*>(arg2->nifName);
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->matName)), (reinterpret_cast<uint64_t>(&arg2->matName)));
-    const uint64_t value10 = reinterpret_cast<uint64_t>(arg2->collideeName);
-    self->collideeName = reinterpret_cast<const char*>(value10);
-    const uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.x);
-    *reinterpret_cast<uint32_t*>(&self->hitLoc.x) = value12;
-    const uint32_t value14 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.y);
-    *reinterpret_cast<uint32_t*>(&self->hitLoc.y) = value14;
-    const uint32_t value16 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.z);
-    *reinterpret_cast<uint32_t*>(&self->hitLoc.z) = value16;
-    const uint32_t value18 = *reinterpret_cast<uint32_t*>(&arg2->n.x);
-    *reinterpret_cast<uint32_t*>(&self->n.x) = value18;
-    const uint32_t value20 = *reinterpret_cast<uint32_t*>(&arg2->n.y);
-    *reinterpret_cast<uint32_t*>(&self->n.y) = value20;
-    const uint32_t value22 = *reinterpret_cast<uint32_t*>(&arg2->n.z);
-    *reinterpret_cast<uint32_t*>(&self->n.z) = value22;
+    self->collideeName = reinterpret_cast<const char*>(arg2->collideeName);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.x) = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.x);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.y) = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.y);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.z) = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.z);
+    *reinterpret_cast<uint32_t*>(&self->n.x) = *reinterpret_cast<uint32_t*>(&arg2->n.x);
+    *reinterpret_cast<uint32_t*>(&self->n.y) = *reinterpret_cast<uint32_t*>(&arg2->n.y);
+    *reinterpret_cast<uint32_t*>(&self->n.z) = *reinterpret_cast<uint32_t*>(&arg2->n.z);
     return self;
 }
 }   // namespace ns_NVFlex_SpawnDebrisEvent_ctor
@@ -1040,11 +1019,7 @@ struct FlexThread
     void* workFinished; // +0x60
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
 void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
@@ -1054,11 +1029,7 @@ void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1066,13 +1037,7 @@ void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
 
 // @f4 0x14026a320
 namespace ns_NVFlex_Simulation_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void NVFlex_Simulation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* NVFlex_Simulation_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1080,9 +1045,7 @@ void* NVFlex_Simulation_scalar_deleting_dtor(void* object, uint32_t flags)
     NVFlex_Simulation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1090,10 +1053,6 @@ void* NVFlex_Simulation_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14026a380
 namespace ns_NVFlex_SpawnDebrisEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* NVFlex_SpawnDebrisEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1101,11 +1060,7 @@ void* NVFlex_SpawnDebrisEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 0x18);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1120,9 +1075,9 @@ uint64_t BSTArray_ConstructItems_SpawnDebrisEvent(uint64_t, uint32_t, uint32_t, 
 
 uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, allocSize, static_cast<uint32_t>(0x40));
     if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_SpawnDebrisEvent(self, iindex, 1, aValue);
     }
@@ -1270,20 +1225,13 @@ struct DebrisInstanceManager {
     uint32_t m_uiRefCount;
 };
 
-void MemoryManager_UpdateInitState(void* lock, int* state);
-void* MemoryManager_Allocate(void* lock, uint32_t size, uint32_t flags, uint32_t extra);
 DebrisInstanceManager* NVFlex_DebrisInstanceManager_ctor(void* memory);
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 
 DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     DebrisInstanceManager* created = memory ? NVFlex_DebrisInstanceManager_ctor(memory) : 0;
 
     DebrisInstanceManager* previous = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
@@ -1478,12 +1426,11 @@ extern uint64_t NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_insta
 
 void BSTSingletonSDMBase_KillSDM_NVFlex()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_NVFlex;
-    if (value1 == 0) {
+    if (BSTSingletonSDMBase_pinstanceS_NVFlex == 0) {
         return;
     }
     const uint64_t value2 = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
-    if (value2 != value1) {
+    if (value2 != BSTSingletonSDMBase_pinstanceS_NVFlex) {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
         return;
     }

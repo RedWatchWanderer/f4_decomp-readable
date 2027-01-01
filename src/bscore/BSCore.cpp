@@ -225,8 +225,6 @@ void BSTGlobalEvent::BSTGlobalEvent_dtor()
 // @f4 0x141b1b410
 namespace ns_BSTGlobalEvent_scalar_deleting_dtor {
 extern const void* const BSTGlobalEvent_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 struct KillSDMEvent
@@ -248,8 +246,6 @@ struct BSTGlobalEvent
 
 extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(KillSDMEventSource* source, const KillSDMEvent* event);
 extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(KillSDMEventSource* source);
-extern "C" void MemoryManager_UpdateInitState(char* heap, int* state);
-extern "C" void MemoryManager_Deallocate(char* heap, void* object, bool aligned);
 
 // src: PC_PDB_2019 0x141b1b410
 BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint32_t flags)
@@ -264,9 +260,7 @@ BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint3
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, event, false);
+        MemoryManager::Instance().Deallocate(event, false);
     }
 
     return event;

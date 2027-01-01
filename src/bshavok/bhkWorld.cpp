@@ -1625,68 +1625,38 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     __m128 v1001;
     float v1002;
     __m128 v1003;
-    __m128 v1004;
-    __m128 v1005;
     __m128 v1006;
-    __m128 v1007;
-    __m128 v1008;
     __m128 v1009;
     __m128 t5001;
-    __m128 v1010;
     __m128 v1011;
     __m128 v1012;
-    __m128 v1013;
-    __m128 v1014;
     __m128 v1015;
-    __m128 v1016;
-    __m128 v1017;
     __m128 v1018;
     __m128 t5002;
-    __m128 v1019;
     __m128 v1020;
     __m128 v1021;
-    __m128 v1022;
-    __m128 v1023;
     __m128 v1024;
-    __m128 v1025;
-    __m128 v1026;
     __m128 v1027;
     __m128 t5003;
-    __m128 v1028;
     v1001 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_4_bhkWorld));
     v1002 = *(float*)fHk2BSScaleSC_bhkWorld;
     v1003 = _mm_and_ps(v1001, *(__m128*)((char*)(self) + 80));
-    v1004 = (__m128)(v1003);
-    v1005 = _mm_shuffle_ps(v1004, v1003, (int)78);
-    v1006 = _mm_or_ps(v1005, v1003);
-    v1007 = (__m128)(v1006);
-    v1008 = _mm_shuffle_ps(v1007, v1006, (int)177);
-    v1009 = _mm_or_ps(v1008, v1006);
+    v1006 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1003), v1003, (int)78), v1003);
+    v1009 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1006), v1006, (int)177), v1006);
     t5001 = _mm_set_ss(v1002);
-    v1010 = _mm_mul_ss(v1009, t5001);
-    _mm_store_ss((float*)((__int64)&arOrigin->x), v1010);
+    _mm_store_ss((float*)((__int64)&arOrigin->x), _mm_mul_ss(v1009, t5001));
     v1011 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_8_bhkWorld));
     v1012 = _mm_and_ps(v1011, *(__m128*)((char*)(self) + 80));
-    v1013 = (__m128)(v1012);
-    v1014 = _mm_shuffle_ps(v1013, v1012, (int)78);
-    v1015 = _mm_or_ps(v1014, v1012);
-    v1016 = (__m128)(v1015);
-    v1017 = _mm_shuffle_ps(v1016, v1015, (int)177);
-    v1018 = _mm_or_ps(v1017, v1015);
+    v1015 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1012), v1012, (int)78), v1012);
+    v1018 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1015), v1015, (int)177), v1015);
     t5002 = _mm_set_ss(v1002);
-    v1019 = _mm_mul_ss(v1018, t5002);
-    _mm_store_ss((float*)((__int64)&arOrigin->y), v1019);
+    _mm_store_ss((float*)((__int64)&arOrigin->y), _mm_mul_ss(v1018, t5002));
     v1020 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_16_bhkWorld));
     std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)(self) + 80));
-    v1022 = (__m128)(v1021);
-    v1023 = _mm_shuffle_ps(v1022, v1021, (int)78);
-    v1024 = _mm_or_ps(v1023, v1021);
-    v1025 = (__m128)(v1024);
-    v1026 = _mm_shuffle_ps(v1025, v1024, (int)177);
-    v1027 = _mm_or_ps(v1026, v1024);
+    v1024 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1021), v1021, (int)78), v1021);
+    v1027 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1024), v1024, (int)177), v1024);
     t5003 = _mm_set_ss(v1002);
-    v1028 = _mm_mul_ss(v1027, t5003);
-    _mm_store_ss((float*)((__int64)&arOrigin->z), v1028);
+    _mm_store_ss((float*)((__int64)&arOrigin->z), _mm_mul_ss(v1027, t5003));
     return;
 }
 }   // namespace ns_bhkWorld_GetOrigin
@@ -1710,21 +1680,13 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
 {
     Frame effectiveOrigin;
     layout::bhkWorld* v1007;
-    unsigned int v1009;
-    __int64 v1010;
     unsigned int v1011;
     hknpBSWorld* v1012;
     __int64 v1013;
-    hknpBSWorld* v1027;
-    __int64 v1028;
-    unsigned int v1029;
-    __int64 v1030;
     __int64 v1044;
     __m128 v1071;
     float t5001;
     v1007 = self;
-    v1009 = (unsigned int)(5433);
-    v1010 = arOrigin;
     v1011 = (unsigned int)(1);
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (v1007 == (__int64)0) goto LocalL;
@@ -1738,11 +1700,7 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
     LocalL:;
     v1012 = nullptr;
     LCopy:;
-    v1027 = v1007->spWorldNP.m_pntr;
-    v1028 = (__int64)&effectiveOrigin;
-    v1029 = (unsigned int)0;
-    v1030 = v1010;
-    hknpWorld_shiftBroadPhase((__int64)(v1027), v1030, v1028, (int)(v1029));
+    hknpWorld_shiftBroadPhase((__int64)(v1007->spWorldNP.m_pntr), arOrigin, (__int64)&effectiveOrigin, (int)(0));
     if (v1012 != (__int64)0) {
         v1044 = reinterpret_cast<__int64>(v1012) + (__int64)1752;
         if (v1011 == (unsigned int)0) {
@@ -3568,8 +3526,7 @@ extern uint64_t bhkWorld_WindActionPoolA;
 
 uint64_t bhkWorld_GetRandomWindActionFromPool(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = bhkWorld_uiactionPoolSize;
-    const uint64_t uint = BSRandom_UnsignedInt_uint(value1, arg2, arg3, arg4);
+    const uint64_t uint = BSRandom_UnsignedInt_uint(bhkWorld_uiactionPoolSize, arg2, arg3, arg4);
     const uint64_t value3 = bhkWorld_WindActionPoolA;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>(static_cast<uint32_t>(uint)) * 8));
     return value4;
@@ -3763,7 +3720,6 @@ unsigned __int64 hkMemoryRouter_alignedAlloc(unsigned __int64, unsigned int, uns
 void bhkWorld::ResizeClothBuffer()
 {
 	int bufferSize = hclWorld_calcStepBufferSize(spClothWorld);
-	unsigned int v0 = (unsigned int)bufferSize;
 	if ((int)((unsigned int)bufferSize) > (int)iClothStepBufferSize)
 	{
 	unsigned __int64 u1502 = pClothStepBuffer;
@@ -3773,8 +3729,8 @@ void bhkWorld::ResizeClothBuffer()
 	hkMemoryRouter_alignedFree(r1->u58, u1502);
 	}
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, v0, 0x10);
-	iClothStepBufferSize = v0;
+	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, (unsigned int)bufferSize, 0x10);
+	iClothStepBufferSize = (unsigned int)bufferSize;
 	pClothStepBuffer = alignedAlloc;
 	}
 }
@@ -3898,8 +3854,7 @@ uint64_t bhkPickData_GetNiAVObject_bhkWorld(uint64_t self, uint64_t arg2, uint64
     if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
         if (value2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xa0);
-            return bhkUtilFunctions_GetAVObjectFromBodyID(value2, value3, arg3, arg4);
+            return bhkUtilFunctions_GetAVObjectFromBodyID(value2, *reinterpret_cast<const uint32_t*>(self + 0xa0), arg3, arg4);
         }
         return static_cast<uint64_t>(0);
     }
@@ -4568,20 +4523,9 @@ void BSClothJobs::KillSDM()
 
 // @f4 0x141d739d0  bshavok/bhkWorld.cpp:955
 namespace ns_bhkSystemFree {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkSystemFree(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, true);
+    MemoryManager::Instance().Deallocate(p, true);
 }
 }   // namespace ns_bhkSystemFree
 
@@ -5490,26 +5434,7 @@ void SetTable::BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3() const
 
 // @f4 0x141d74da0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -7370,9 +7295,9 @@ DeferredPhysicsWorld_Command_hknpSetBodyMassCommand* DeferredPhysicsWorld_Comman
 	apThis->u0 = arNPCommand->u0;
 	apThis->u4 = arNPCommand->u4;
 	apThis->NPCommand_m_bodyId = arNPCommand->m_bodyId;
-	unsigned int v0 = arNPCommand->m_massOrNegativeDensity;
+	unsigned int massOrNegativeDensity = arNPCommand->m_massOrNegativeDensity;
 	apThis->pPhysicsWorld = apPhysicsWorld;
-	apThis->NPCommand_m_massOrNegativeDensity = v0;
+	apThis->NPCommand_m_massOrNegativeDensity = massOrNegativeDensity;
 	return apThis;
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor
@@ -7406,14 +7331,10 @@ VectorRecord& VectorRecord::DeferredPhysicsWorld_Command_hknpSetBodyPositionComm
 // @f4 0x141d76ce0  bshavok/bhkWorld.cpp:2994
 uint64_t DeferredPhysicsWorld_Command_hknpSetBodyPositionCommand_ctor_hknpBSWorld(uint64_t self, uint64_t arNPCommand, uint64_t apPhysicsWorld)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arNPCommand);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value7;
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arNPCommand);
+    *reinterpret_cast<uint32_t*>(self + 0x4) = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(arNPCommand + 0xc);
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arNPCommand + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
     *reinterpret_cast<uint64_t*>(self + 0x20) = apPhysicsWorld;
@@ -9757,20 +9678,9 @@ void* hknpPhysicsSystem_operator_new(hk_size_t nbytes)
 
 // @f4 0x141d78eb0  bshavok/bhkWorld.cpp:2992
 namespace ns_DeferredPhysicsWorld_Command_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void DeferredPhysicsWorld_Command_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_operator_delete
 
@@ -10149,18 +10059,9 @@ void hkSignal3_Slot_operator_delete_hknpConstraintCinfo(void* p)
 // @f4 0x141d79200  bshavok/bhkWorld.h:334
 class MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkWorld_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x141d79240  Havok/cloth/cloth/world/hclWorld.h:28
@@ -10373,22 +10274,14 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_dfcf8f7c_operator_call
 
 // @f4 0x141d79770
 namespace ns_BSTArray_scalar_deleting_dtor_bhkNPCollisionObject {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTArray_scalar_deleting_dtor_bhkNPCollisionObject(void* apArg1, int apArg2)
 {
     BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10396,12 +10289,6 @@ void* BSTArray_scalar_deleting_dtor_bhkNPCollisionObject(void* apArg1, int apArg
 
 // @f4 0x141d797d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkCharProxyController {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 struct BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int {
     void* Key;  // 00
     char pad08[8];
@@ -10416,11 +10303,7 @@ BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* BSTScatterTableEnt
     pNext = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10428,21 +10311,13 @@ BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* BSTScatterTableEnt
 
 // @f4 0x141d79820
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkCharRigidBodyController {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_bhkCharRigidBodyController(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10452,18 +10327,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bhkCharRigidBodyController(Owned
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld(BSTScatterTableEntry* self, uint32_t flags) {
@@ -10493,11 +10358,6 @@ struct PackedReferenceObject
     PackedReferenceCounts counts;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
-extern void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
 // Original: DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>::scalar deleting destructor. src: reasoned name; releases a packed reference and optionally frees its aligned owner.
 void* DestroyPackedReferenceOwner(void* owner, unsigned int flags)
 {
@@ -10521,9 +10381,7 @@ void* DestroyPackedReferenceOwner(void* owner, unsigned int flags)
     }
     *slot = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, owner, true);
+        MemoryManager::Instance().Deallocate(owner, true);
     }
     return owner;
 }
@@ -10816,11 +10674,10 @@ Object* bhkBlockStreamAllocator_2048_scalar_deleting_dtor(Object* apThis, unsign
 	apThis->pVtable = hkBaseObject_vftable;
 	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned short v2 = apThis->ua;
 	unsigned int v3 = 0x38;
-	if (v2 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v3 = v2;
+	v3 = apThis->ua;
 	}
 	Result4* r4 = (Result4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r4->p58->blockFree(apThis, v3);
@@ -10855,9 +10712,9 @@ namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28;};
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void bufFree(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct hkArray_hknpCharacterProxy_ObjectInteraction {Entry* m_data;int m_size;unsigned m_capacityAndFlags;void Clear(Allocator* allocator){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000)==0)allocator->bufFree(m_data,(cap&0x3fffffff)*sizeof(Entry));m_data=0;m_capacityAndFlags=0x80000000;}};
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;
+
 struct DeferredHkObjectInteractionsCmd {void* pHkCharacterProxy;hkArray_hknpCharacterProxy_ObjectInteraction ObjectInteractionsA;DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned);};
-DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){ObjectInteractionsA.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){ObjectInteractionsA.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor
 
 // @f4 0x141d79d10
@@ -10981,10 +10838,6 @@ void* DeleteHkSignal3HknpWorldHknpConstraintCinfoConstHkHandleUnsignedInt2_HknpC
 
 // @f4 0x141d79e10
 namespace ns_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(void*, int);
 
 void* bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10992,11 +10845,7 @@ void* bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor(voi
     bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -11004,10 +10853,6 @@ void* bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor(voi
 
 // @f4 0x141d79e70
 namespace ns_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor(void*, int);
 
 void* bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -11015,11 +10860,7 @@ void* bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor
     bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -11027,10 +10868,6 @@ void* bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor
 
 // @f4 0x141d79ed0
 namespace ns_DeferredPhysicsWorld_ThreadLocalCommands_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void DeferredPhysicsWorld_ThreadLocalCommands_dtor(void*, int);
 
 void* DeferredPhysicsWorld_ThreadLocalCommands_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -11038,11 +10875,7 @@ void* DeferredPhysicsWorld_ThreadLocalCommands_scalar_deleting_dtor(void* apArg1
     DeferredPhysicsWorld_ThreadLocalCommands_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -11050,10 +10883,6 @@ void* DeferredPhysicsWorld_ThreadLocalCommands_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x141d79f30
 namespace ns_bhkCharProxyManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharProxyManager_dtor(void*, int);
 
 void* bhkCharProxyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -11061,11 +10890,7 @@ void* bhkCharProxyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharProxyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -11073,10 +10898,6 @@ void* bhkCharProxyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141d79f90
 namespace ns_bhkCharRigidBodyManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharRigidBodyManager_dtor(void*, int);
 
 void* bhkCharRigidBodyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -11084,11 +10905,7 @@ void* bhkCharRigidBodyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharRigidBodyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -11097,22 +10914,15 @@ void* bhkCharRigidBodyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141d79ff0
 namespace ns_bhkMultithreadedSystem_scalar_deleting_dtor {
 // Data and callees, by address.
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void bhkMultithreadedSystem_dtor(void* self);
-void MemoryManager_UpdateInitState(void* pool, void* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int zero);
 
 // Runs the object's teardown; when bit 0 of flags is set, releases the block through the shared pool.
 // Returns the object pointer.
 void* bhkMultithreadedSystem_scalar_deleting_dtor(void* self, uint32_t flags) {
     bhkMultithreadedSystem_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11120,10 +10930,6 @@ void* bhkMultithreadedSystem_scalar_deleting_dtor(void* self, uint32_t flags) {
 
 // @f4 0x141d7a050
 namespace ns_bhkWorld_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkWorld_dtor(void*, int);
 
 void* bhkWorld_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -11131,11 +10937,7 @@ void* bhkWorld_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkWorld_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -11285,8 +11087,8 @@ void* hknpBSWorld_scalar_deleting_dtor(hknpBSWorld* apArg1, unsigned int apArg2)
         {
             value4 = apArg1->ma;
         }
-        Object3* __restrict result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->blockFree(apArg1, value4);
+        Object3* __restrict memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value4);
         value7 = value4;
     }
     return apArg1;
@@ -11302,13 +11104,13 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier = 0;
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -11703,10 +11505,6 @@ uint32_t AppendAlignedEntryOfSize40(uint8_t* fields) {
 
 // @f4 0x141d7a810  bscore/BSTScatterTable.h:1665
 class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 template BSTScatterTableEntry<hknpBSWorld*, hknpBSWorld*, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBSWorld*, hknpBSWorld*, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x141d7a970  bscore/BSTArray.inl:1188
@@ -11931,9 +11729,8 @@ void BSTArray_Clear_DeferredHkObjectInteractionsCmd(BSTArray* apArg1, unsigned c
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->ObjectInteractionsA_m_capacityAndFlags;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 int value5 = ((Object3*)((uint8_t*)cur - 0xc))->mc;

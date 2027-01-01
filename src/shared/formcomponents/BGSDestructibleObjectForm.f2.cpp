@@ -220,7 +220,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
     if (!pData)
         return;
 
-    bool bHasExplosion = false;
+    bool bhasExplosion = false;
     BGSTypedFormValuePair::InitItem(pData->pStages, apOwner);
 
     for (unsigned int i = 0; i < pData->ucStageCount; ++i)
@@ -231,7 +231,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pData->ppStages[i]->pExplosion =
                 dynamic_cast<BGSExplosion*>(TESForm::GetFormByNumericID(uitempint));
-            bHasExplosion = bHasExplosion || (pData->ppStages[i]->pExplosion &&
+            bhasExplosion = bhasExplosion || (pData->ppStages[i]->pExplosion &&
                                              0.0f < pData->ppStages[i]->pExplosion->Data_fDamage);
             if (!pData->ppStages[i]->pExplosion && apOwner)
                 apOwner->GetFormEditorIDLength();
@@ -251,7 +251,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
 
     if (pData)
     {
-        if (bHasExplosion)
+        if (bhasExplosion)
             pData->ucFlags |= 0x80;
         else
             pData->ucFlags &= 0x7F;

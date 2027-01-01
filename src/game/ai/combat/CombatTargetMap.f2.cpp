@@ -514,16 +514,11 @@ public:
   CombatTargetLocation *ReserveTarget(ActorHandle, const CombatTargetLocationAngle &,
                                       const NiPoint3 &);
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(void *self, void *arDestArray);
 extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(void *arArray, unsigned int auiIndex);
 extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2(void *self, void *arDestArray);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment,
-                           bool abAlignmentRequired);
 extern void CombatTargetReservation_ReserveArc(CombatTargetReservation *self,
                           class CombatTargetLocation *apTargetLocation, unsigned int auiArc);
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self);
@@ -569,10 +564,7 @@ CombatTargetReservation::ReserveTarget(ActorHandle ahActor,
     const CombatTargetArc &arc = *next;
     if (!arc.pTargetLocation && arc.contains(arAngle)) {
       BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2(&tempArray, &ArcArray);
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      void *memory = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                                   sizeof(CombatTargetLocation), 0, false);
+      void *memory = MemoryManager::Instance().Allocate(sizeof(CombatTargetLocation), 0, false);
       location = memory ? new (memory)
                               CombatTargetLocation(ahActor, uiTargetID, arAngle, arLocationOffset)
                         : 0;

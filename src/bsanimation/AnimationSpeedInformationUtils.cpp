@@ -212,7 +212,6 @@ inline void decref_25(int * v1, uint64_t * home_8)
 
 bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1,uint8_t *a2, uint8_t *a3,uint8_t *a4, uint8_t *a5)
 {
-    int *v1;
     uint64_t home_10;
     struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s138;
 
@@ -225,26 +224,20 @@ bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1
     }
     uint64_t *home_8 = nullptr;
     uint8_t *v3 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)(&home_10),v4);
-    bool v2 = AnimationSpeedInformation_GetContourForStateMachine (*(uint8_t **)(a1 + 8),v3, (uint8_t *) &home_8);
+    bool result = AnimationSpeedInformation_GetContourForStateMachine (*(uint8_t **)(a1 + 8),v3, (uint8_t *) &home_8);
     BSFixedString_dtor((uint8_t *)(&home_10));
-    if (v2) {
+    if (result) {
         *(uint64_t *)(a3 + 0x30) |= 4;
     }
-    v2 = BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(a1,a2,a3,a4,a5);
+    result = BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(a1,a2,a3,a4,a5);
     if (home_8 != nullptr) {
-        v1 = (int *)(home_8 + 1);
-        decref_25(v1, home_8);
+        decref_25((int *)(home_8 + 1), home_8);
     }
-    return v2;
+    return result;
 }
 
 // @f4 0x141884310
 namespace ns_StateMachineSpeedInformationInitializationFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -273,10 +266,7 @@ void* ScalarDeletingDestructor(StateMachineSpeedInformationInitializationFunctor
 {
     object->StateMachineSpeedInformationInitializationFunctor::~StateMachineSpeedInformationInitializationFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -298,15 +298,15 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t apBatchRenderer, u
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value461 = BSMTAManager_pJobDataTLS;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(value461 + 0x8);
+    const uint64_t jobDataTLS = BSMTAManager_pJobDataTLS;
+    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(jobDataTLS + 0x8);
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    localState1.value2 = value461;
-    const uint64_t callResult861 = BSTArrayBase_AddUninitialized(value461 + 0x10, reinterpret_cast<uintptr_t>(&localState1), value621, 16);
+    localState1.value2 = jobDataTLS;
+    const uint64_t callResult861 = BSTArrayBase_AddUninitialized(jobDataTLS + 0x10, reinterpret_cast<uintptr_t>(&localState1), value621, 16);
     if (static_cast<uint32_t>(callResult861) == 0xffffffffu) {
         return callResult861;
     } else {
-        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(value461);
+        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(jobDataTLS);
         if (((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) != 0) {
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021)) = apBatchRenderer;
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) + 0x8) = apRenderPass;
@@ -1211,18 +1211,18 @@ struct RegisterObjectTask
 void RegisterObjectTask::BSMTAManager_RegisterObjectTask_Execute()
 {
     uint32_t* idSlot = &BSBatchRenderer_iGroupingAlphas;
-    uint32_t savedId = *idSlot;
+    uint32_t groupingAlphas = *idSlot;
     *idSlot = GroupingAlphas;
     void** contextSlot = &BSBatchRenderer_pCurrentAlphaGroup;
     void* palphaGroup = *contextSlot;
     *contextSlot = pCurrentAlphaGroup;
     uint8_t* flagSlot = &BSBatchRenderer_bAlphaGroupZPrePass;
-    uint8_t savedFlag = *flagSlot;
+    uint8_t alphaGroupZPrePass = *flagSlot;
     *flagSlot = AlphaGroupZPrePass;
     BSMTAManager_pAccumulator->RegisterObject(pGeometry);
-    *idSlot = savedId;
+    *idSlot = groupingAlphas;
     *contextSlot = palphaGroup;
-    *flagSlot = savedFlag;
+    *flagSlot = alphaGroupZPrePass;
 }
 }   // namespace ns_BSMTAManager_RegisterObjectTask_Execute
 

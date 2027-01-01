@@ -2203,8 +2203,7 @@ void ShapeMeshProvider::AttachShape(void* shape, void* shapeMorph)
             void* value6;
             if (result3 != 0)
             {
-                void* result4 = Scaleform_Render_MorphShapeData_ctor(result3, shapeMorph);
-                value6 = result4;
+                value6 = Scaleform_Render_MorphShapeData_ctor(result3, shapeMorph);
             }
             else
             {
@@ -7449,11 +7448,11 @@ struct TransformerWrapper { char pad00[0x8]; const layout::Render_Matrix2x4_floa
 
 void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(TransformerWrapper* self,float *x,float *y)
 {
-  const layout::Render_Matrix2x4_float* value3 = self->Tr;
+  const layout::Render_Matrix2x4_float* tr = self->Tr;
   float value1 = *x;
   float value2 = *y;
-  *x = value2 * value3->M[0][1] + value1 * value3->M[0][0] + value3->M[0][3];
-  *y = value2 * value3->M[1][1] + value1 * value3->M[1][0] + value3->M[1][3];
+  *x = value2 * tr->M[0][1] + value1 * tr->M[0][0] + tr->M[0][3];
+  *y = value2 * tr->M[1][1] + value1 * tr->M[1][0] + tr->M[1][3];
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4
 

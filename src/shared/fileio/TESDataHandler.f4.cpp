@@ -158,19 +158,15 @@ struct StackObj30
 };
 
 extern __declspec(thread) int etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char NiTPrimitiveArray_TESObjectCELL_vftable[];
 extern unsigned char NiTPrimitiveArray_BGSAddonNode_vftable[];
 extern unsigned char RegistryClearListener[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* pCameraPathManager;
 void* TESRegionDataManager_ctor(void*);
 void* TESRegionList_ctor(void*, unsigned char);
 void* BGSCameraPathManager_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_ctor(void*);
 void* BSTArrayBase_SetAllocSize(void*, void*, int, int, int);
 void* BSTArrayHeapAllocator_ctor(void*);
@@ -248,16 +244,11 @@ TESDataHandler::TESDataHandler()
     this->bHasDesiredFiles = 1;
     this->bDontRemoveIDs = 0;
     this->ucGameSettingsLoadState = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result16 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    void* result16 = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
     void* value23;
     if (result16 != 0)
     {
-        void* result17 = TESRegionList_ctor(result16, 1);
-        value23 = result17;
+        value23 = TESRegionList_ctor(result16, 1);
     }
     else
     {
@@ -265,31 +256,21 @@ TESDataHandler::TESDataHandler()
     }
     this->pRegionList = value23;
     *(unsigned short*)((uint8_t*)this + 0xf6e) = 100;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result19 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    void* result19 = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
     void* value27;
     if (result19 != 0)
     {
-        void* result20 = TESRegionDataManager_ctor(result19);
-        value27 = result20;
+        value27 = TESRegionDataManager_ctor(result19);
     }
     else
     {
         value27 = 0;
     }
     this->pRegionDataManager = value27;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result22 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
+    void* result22 = MemoryManager::Instance().Allocate(0 + 0x40, 0, false);
     if (result22 != 0)
     {
-        void* result23 = BGSCameraPathManager_ctor(result22);
-        pCameraPathManager = result23;
+        pCameraPathManager = BGSCameraPathManager_ctor(result22);
     }
     else
     {
@@ -562,12 +543,6 @@ namespace ns_TESDataHandler_NewCell {
 
 class TESObjectList;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* apThis, unsigned __int64 auiSize, unsigned int auiAlignment, bool abClear);
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
 // The memory context a new cell is created in.
 const uint32_t kContextCellCreate = 0x67;
 
@@ -776,10 +751,7 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName)
 {
     BSMemoryContext context(kContextCellCreate);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* pMemory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(TESObjectCELL), 0, false);
+    void* pMemory = MemoryManager::Instance().Allocate(sizeof(TESObjectCELL), 0, false);
     TESObjectCELL* pCell = pMemory ? new (pMemory) TESObjectCELL() : 0;
 
     pCell->SetEditorID(apName);
@@ -1023,20 +995,20 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
     AutoMemContext kMemCtx(0x61);
 
     TESWorldSpace* pcellworld = 0;
-    bool bContinueSearch = true; // Q14: whether the file search runs, kept for the bytes (the PDB lists no such local)
+    bool brunslowcheck = true; // Q14: whether the file search runs, kept for the bytes (the PDB lists no such local)
     unsigned int uiStartFile = 0; // first compiled file to search; read at several uses
 
     if (CompiledFileCollection.FileA.size != 0 && CompiledFileCollection.GetFile(0)->GetOptimizedFile())
     {
-        bContinueSearch = !RunCOCInfoLookUp(apCellID, aiOutX, aiOutY, pcellworld);
+        brunslowcheck = !RunCOCInfoLookUp(apCellID, aiOutX, aiOutY, pcellworld);
         if (!pcellworld && CompiledFileCollection.FileA.size > 1)
         {
             uiStartFile = 1;
-            bContinueSearch = true;
+            brunslowcheck = true;
         }
     }
 
-    if (bContinueSearch)
+    if (brunslowcheck)
     {
         aiOutX = 0;
         aiOutY = 0;
@@ -1110,8 +1082,8 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                 if (pFORM->form == formEnumString_74_iFormString)
                                 {
                                     unsigned int iformID = pFORM->iFormID;
-                                    unsigned int uiFileIndexByte = iformID >> 24;
-                                    TESFile* pformfile = pFile->GetIndexFile(uiFileIndexByte + 1);
+                                    unsigned int ifileindex = iformID >> 24;
+                                    TESFile* pformfile = pFile->GetIndexFile(ifileindex + 1);
                                     if (!pformfile)
                                         pformfile = pFile;
                                     pformfile->AdjustFormIDFileIndex(iformID);
@@ -2422,9 +2394,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 inline void TESFile::operator delete(void *p) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 extern void BSSimpleList_TESFile_RemoveAll(FileList *, void *, void *);
 struct FileArray : BSTArrayHeapAllocator, BSTArrayBase {};
@@ -6057,25 +6027,6 @@ void* g_keepRunCOCInfoLookUp = (void*)&RunCOCInfoLookUp;
 
 // @f4 0x14011e2b0  shared/fileio/TESDataHandler.cpp:3034
 namespace ns_AddFileToDataHandlerRecurse {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -6111,7 +6062,7 @@ class TESFile
 public:
     TESFile(const char* apPath, const char* apFilename, unsigned int auiFlags, NiFile::OpenMode aeMode, TESFile* apParent);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     bool CloseTES(bool abForce);
     void AddToDataHandler();
@@ -6385,17 +6336,9 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_f1eb1234(const BSTArray<BSPoi
 // @f4 0x140122130  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_Stream {
 extern void BSFixedString_dtor(void* str);
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 __forceinline void BSFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct BSFixedString {
@@ -6488,27 +6431,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Stream {
 // Shared/FileIO/TESDataHandler.cpp: BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream>,
 //     BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSResource
 {
 class Stream
@@ -6584,7 +6506,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Stream(StreamEntry* pEntry, unsi
 {
     pEntry->~StreamEntry();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pEntry, false);
+        MemoryManager::Instance().Deallocate(pEntry, false);
     return pEntry;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Stream
@@ -6697,24 +6619,6 @@ void BSLensFlareRenderData::ClearTextures() {
 // @f4 0x1401293d0  shared/fileio/TESDataHandler.cpp:501
 namespace ns_InitJL_Init {
 class TESDataHandler;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* mem, uint32_t* state);
-public:
-    void* Allocate(uint64_t size, uint32_t align, bool aligned);
-    void Deallocate(void* ptr, bool aligned);
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
-
 
 namespace BSJobs {
 class JobList {
@@ -6732,10 +6636,10 @@ struct InitJobList : BSJobs::JobList {
         , owner(o) {}
 
     static void* operator new(size_t sz) {
-        return MemoryManager::GetSingleton()->Allocate(sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::GetSingleton()->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

@@ -114,11 +114,7 @@ bool NiAdditionalGeometryData::IsEqual(NiObject* pkObject)
 
 // @f4 0x141bd9280  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:673
 namespace ns_NiAdditionalGeometryData_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void NiFree(void* p) throw();
 
@@ -201,9 +197,7 @@ NiAdditionalGeometryData::~NiAdditionalGeometryData() throw()
     NiAGDDataStream* entries = m_pkDataStreamEntries;
     if (entries)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
     }
 }
 }   // namespace ns_NiAdditionalGeometryData_dtor
@@ -256,11 +250,7 @@ bool NiAdditionalGeometryData::NiAdditionalGeometryData_SetDataBlock(const void*
 
 // @f4 0x141bd9440  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:736
 namespace ns_NiAdditionalGeometryData_RemoveDataBlock {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void NiFree(void* p) throw();
 
@@ -350,15 +340,12 @@ void NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, 
 {
     uint8_t uivalue;
     kStream->m_pkIstr->Read(&uivalue, 4);
-    const uint8_t value5 = uivalue;
-    self->m_uiType = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+    self->m_uiType = static_cast<uint8_t>(static_cast<uint32_t>(uivalue));
     kStream->m_pkIstr->Read(&uivalue, 4);
-    const uint8_t value11 = uivalue;
-    self->m_uiUnitSize = static_cast<uint8_t>(static_cast<uint32_t>(value11));
+    self->m_uiUnitSize = static_cast<uint8_t>(static_cast<uint32_t>(uivalue));
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x4, 4);
     kStream->m_pkIstr->Read(&uivalue, 4);
-    const uint8_t value21 = uivalue;
-    self->m_uiStride = static_cast<uint8_t>(static_cast<uint32_t>(value21));
+    self->m_uiStride = static_cast<uint8_t>(static_cast<uint32_t>(uivalue));
     kStream->m_pkIstr->Read(&uivalue, 4);
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x8, 4);
     kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
@@ -388,16 +375,16 @@ struct NiStream {
 
 extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStream* self, NiStream& kStream)
 {
-    uint32_t tmp = self->m_uiType;
+    uint32_t uivalue = self->m_uiType;
     NiBinaryStream* w = kStream.m_pkOstr;
     void** vtbl = *reinterpret_cast<void***>(w);
-    uint64_t n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    uint64_t n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    tmp = self->m_uiUnitSize;
+    uivalue = self->m_uiUnitSize;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     w = kStream.m_pkOstr;
@@ -405,16 +392,16 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStr
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->m_uiTotalSize, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    tmp = self->m_uiStride;
+    uivalue = self->m_uiStride;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     w = kStream.m_pkOstr;
-    tmp = 0;
+    uivalue = 0;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     w = kStream.m_pkOstr;
@@ -905,11 +892,6 @@ Object* NiAdditionalGeometryData_ctor(Object* apThis)
 
 // @f4 0x141bda290
 namespace ns_NiAdditionalGeometryData_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 class NiAdditionalGeometryData
 {
 public:
@@ -917,19 +899,13 @@ public:
 };
 
 void NiAdditionalGeometryData_dtor(NiAdditionalGeometryData* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
 NiAdditionalGeometryData* NiAdditionalGeometryData::NiAdditionalGeometryData_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     NiAdditionalGeometryData_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

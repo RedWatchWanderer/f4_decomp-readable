@@ -20,6 +20,7 @@
 #include "fields/BSAnimationGraphVariableCache.h"
 #include "types/AnimVariableCacheInfo.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x141721220  bsanimation/BSAnimationGraphVariableCache.cpp:25
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -137,9 +138,8 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
         if (this->VariableCacheA_iSize != 0)
         {
             void* value = this->VariableCacheA_pBuffer;
-            int value2 = this->VariableCacheA_iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)this->VariableCacheA_iSize;
             do
             {
                 BSFixedString_dtor(cur);
@@ -163,10 +163,10 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
     }
     if (this->spGraphToCacheFor_pPtr != 0)
     {
-        BShkbAnimationGraph* value11 = this->spGraphToCacheFor_pPtr;
+        BShkbAnimationGraph* graphToCacheFor = this->spGraphToCacheFor_pPtr;
         if (_InterlockedDecrement((long*)&this->spGraphToCacheFor_pPtr->uiRefCount) == 0)
         {
-            value11->vf0(1);
+            graphToCacheFor->vf0(1);
         }
     }
     if (this->VariableQuickLookupA_pBuffer != 0)
@@ -182,10 +182,8 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
         void* value21 = this->VariableCacheA_pBuffer;
         if (this->VariableCacheA_iSize != 0)
         {
-            void* value16 = this->VariableCacheA_pBuffer;
-            int value17 = this->VariableCacheA_iSize;
-            void* cur3 = value16;
-            unsigned __int64 cur4 = (unsigned int)value17;
+            void* cur3 = this->VariableCacheA_pBuffer;
+            unsigned __int64 cur4 = (unsigned int)this->VariableCacheA_iSize;
             do
             {
                 BSFixedString_dtor(cur3);
@@ -541,13 +539,7 @@ void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor(BSTArray_AnimVari
 
 // @f4 0x141722280
 namespace ns_AnimVariableCacheInfo_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-
 void BSFixedString_dtor(OwnedObject* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* AnimVariableCacheInfo_scalar_deleting_dtor(OwnedObject* object, uint32_t flags)
 {
@@ -555,9 +547,7 @@ void* AnimVariableCacheInfo_scalar_deleting_dtor(OwnedObject* object, uint32_t f
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

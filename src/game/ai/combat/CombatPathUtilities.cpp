@@ -88,7 +88,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPathingRequestBuilder.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/BSPathingSolution.h"
 #include "types/CombatPathingSolution.h"
 #include "types/CombatPathUtilities.h"
@@ -1297,12 +1297,8 @@ struct NiPoint3
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTArray_Add_BSPathingNode(void*, void*, void*);
 void* BSTArray_Add_BSVirtualPathingNode_112_uchar(void*, void*, unsigned char);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor_2(void*, void*);
 BSPathingSolution* BSPathingSolution_ctor(void*);
 void* BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution*, int, int);
@@ -1311,37 +1307,28 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
 {
     unsigned char tmp[48];
     NiPoint3 tmp2;
-    if (MemoryManager_Instance_uiinitFence != 2)
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    BSPathingSolution* ppath;
+    if (memory != 0)
     {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
-    BSPathingSolution* value5;
-    if (result2 != 0)
-    {
-        BSPathingSolution* result3 = BSPathingSolution_ctor(result2);
-        value5 = result3;
+        ppath = BSPathingSolution_ctor(memory);
     }
     else
     {
-        value5 = 0;
+        ppath = 0;
     }
-    void* result4 = BSPathingLocation_ctor_2(tmp, arStart);
-    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, result4, 3);
-    void* result6 = BSPathingLocation_ctor_2(tmp, arDestination);
-    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, result6, 3);
-    BSPathingSolution_SetLoadedVirtualNodeIndices(value5, 0, 0 + 1);
+    BSTArray_Add_BSVirtualPathingNode_112_uchar(&ppath->m8, BSPathingLocation_ctor_2(tmp, arStart), 3);
+    BSTArray_Add_BSVirtualPathingNode_112_uchar(&ppath->m8, BSPathingLocation_ctor_2(tmp, arDestination), 3);
+    BSPathingSolution_SetLoadedVirtualNodeIndices(ppath, 0, 0 + 1);
     tmp2.x = NiPoint3_ZERO;
     tmp2.y = NiPoint3_ZERO_y;
     tmp2.z = NiPoint3_ZERO_z;
-    void* result9 = BSPathingLocation_ctor_2(tmp, arStart);
-    BSTArray_Add_BSPathingNode(&value5->m90, result9, &tmp2);
+    BSTArray_Add_BSPathingNode(&ppath->m90, BSPathingLocation_ctor_2(tmp, arStart), &tmp2);
     tmp2.x = NiPoint3_ZERO;
     tmp2.y = NiPoint3_ZERO_y;
     tmp2.z = NiPoint3_ZERO_z;
-    void* result11 = BSPathingLocation_ctor_2(tmp, arDestination);
-    BSTArray_Add_BSPathingNode(&value5->m90, result11, &tmp2);
-    return value5;
+    BSTArray_Add_BSPathingNode(&ppath->m90, BSPathingLocation_ctor_2(tmp, arDestination), &tmp2);
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_BuildStraightPath_BSPathingLocation
 
@@ -1368,9 +1355,9 @@ bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,B
     value2 = BSPathingLocation_ctor_2((uint64_t)(value5),(uint64_t)(mantleLocation));
     BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(arPathStartArray),value2);
   }
-  int value1 = arPathStartArray->iSize;
+  int pathStartArraySize = arPathStartArray->iSize;
   BSPathingLocation_dtor((uint64_t)(mantleLocation));
-  return value1 != 0;
+  return pathStartArraySize != 0;
 }
 }   // namespace ns_CombatPathUtilities_CalculateAlternatePathStartLocations
 
@@ -2121,12 +2108,11 @@ unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*,
 
 unsigned char CombatPathingSolution::CalculateLocation(float afPosition, NiPoint3A& arLocation)
 {
-	BSPathingSolution* v0 = spPath;
-	if (v0)
+	if (spPath)
 	{
-	if (v0->CurrentPathingNodes_iSize >= 2)
+	if (spPath->CurrentPathingNodes_iSize >= 2)
 	{
-	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0, afPosition, arLocation);
+	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(spPath, afPosition, arLocation);
 	unsigned __int64 v1 = computeLocationFromParameter;
 	if ((unsigned char)v1)
 	{
@@ -4254,12 +4240,6 @@ namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow 
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
 struct CombatPath;
 
 struct CombatFlagsT_int64
@@ -4305,9 +4285,7 @@ CombatPath* CombatPathT_ctor_CombatPathUtilities_16(void* memory, Actor* source,
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -4400,10 +4378,6 @@ struct CombatFlagsT_int64
     uint64_t Flags;
 };
 
-extern void* MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* owner, CombatFlagsT_int64 flags);
 bool TESObjectREFR_IsCellAttached(Actor* owner);
 CombatPath* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(void* memory, Actor* owner, void* source, CombatFlagsT_int64 flags);
@@ -4413,9 +4387,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestin
 
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline bool UseLargeKind(Actor* owner, CombatFlagsT_int64 flags)
@@ -4464,12 +4436,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
 
 // @f4 0x1411fe160  game/ai/combat/CombatPathUtilities.inl:55
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // The creation flags handed to every node type.
 struct CombatFlagsT_int64
 {
@@ -4654,9 +4620,7 @@ static inline bool UsesSharedNode(Actor* owner, CombatFlagsT_int64 flags)
 
 static inline void* AllocateNode(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Creates the node type the owner and flags call for, and initialises it with the flags.
@@ -4732,11 +4696,6 @@ struct Actor
 	CombatController* pCombatController;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* owner, CombatFlagsT_int64 flags);
 bool TESObjectREFR_IsCellAttached(Actor* owner);
 CombatPath* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(void* memory, Actor* owner, void* source, CombatFlagsT_int64 flags);
@@ -4746,9 +4705,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestin
 
 static void* AllocateObject(size_t size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -4789,12 +4746,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -4864,9 +4815,7 @@ void CombatPath_ctor(void* memory, Actor* source, CombatFlagsT_int64 flags);
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 static CombatPath* ConstructPath(Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack* path, Actor* source, CombatPathRequestFlyingAttack* target, CombatFlagsT_int64 flags)
@@ -4919,12 +4868,6 @@ namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestHover {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
 struct CombatPath;
 
 struct CombatFlagsT_int64
@@ -4970,9 +4913,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestina
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* apActor, void* arRequest, CombatFlagsT_int64 aParameters)
@@ -5013,12 +4954,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* a
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -5065,9 +5000,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestLanding_CombatPathDesti
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5110,16 +5043,11 @@ namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_Com
 // four path kinds from a type test and two flag bits, allocates it on the default
 // heap, constructs it and runs its setup virtual.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 // CombatPathT<..., CombatPathRequestMultiGoal, CombatPathDestinationLocations> vtables
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations; // CombatPath
 extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations; // CombatCoveredPath
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations; // CombatSharedPathT<CombatPath>
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations; // CombatSharedPathT<CombatCoveredPath>
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatFlagsT_int64
 {
@@ -5182,9 +5110,7 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 template <unsigned int DestOffset>
@@ -5259,12 +5185,6 @@ namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_Com
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
 struct CombatPath;
 
 struct CombatFlagsT_int64
@@ -5310,9 +5230,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDes
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5353,12 +5271,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_Comb
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -5405,9 +5317,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestina
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5446,9 +5356,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* a
 
 // @f4 0x1411ff310  game/ai/combat/CombatPathUtilities.inl:55
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 struct CombatFlagsT_int64 {
     unsigned __int64 Flags;
 };
@@ -5484,8 +5391,6 @@ void* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRota
 void* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(void*, Actor*, const CombatPathDestinationLocation*, unsigned __int64);
 void* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(void*, Actor*, const CombatPathDestinationLocation*, unsigned __int64);
 void* CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(void*, Actor*, const CombatPathDestinationLocation*, unsigned __int64);
-void* MemoryManager_Allocate(void*, unsigned __int64, int, int);
-void MemoryManager_UpdateInitState(unsigned char*, unsigned*);
 
 // CreateCombatPath<CombatPathRequestRotatePath, CombatPathDestinationLocation>  // src: PDB 1.10.155
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Actor* apActor, const CombatPathDestinationLocation* arDestination, CombatFlagsT_int64 aParameters)
@@ -5500,9 +5405,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
               apActor->pCombatController->pCombatGroup->iSize > 1 &&
               TESObjectREFR_IsCellAttached(apActor) != 0)))
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xf8, 0, 0);
+            void* mem = MemoryManager::Instance().Allocate(0xf8, 0, false);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5511,9 +5414,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
         }
         else
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa0, 0, 0);
+            void* mem = MemoryManager::Instance().Allocate(0xa0, 0, false);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5529,9 +5430,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
               apActor->pCombatController->pCombatGroup->iSize > 1 &&
               TESObjectREFR_IsCellAttached(apActor) != 0)))
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xc0, 0, 0);
+            void* mem = MemoryManager::Instance().Allocate(0xc0, 0, false);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5540,9 +5439,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
         }
         else
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x68, 0, 0);
+            void* mem = MemoryManager::Instance().Allocate(0x68, 0, false);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5563,12 +5460,6 @@ done:
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -5615,9 +5506,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5658,12 +5547,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_Comba
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -5710,9 +5593,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5795,20 +5676,14 @@ public:
 
 bool     CombatPathUtilities_CheckUseCoveredPath(Actor* owner, CombatFlagsT_int64 flags);
 bool     TESObjectREFR_IsCellAttached(Actor* owner);
-void     MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void*    MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, bool aligned);
 CombatPath* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* mem, Actor* owner, void* data, CombatFlagsT_int64 flags);
 CombatPath* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* mem, Actor* owner, void* data, CombatFlagsT_int64 flags);
 CombatPath* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* mem, Actor* owner, void* data, CombatFlagsT_int64 flags);
 CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* mem, Actor* owner, void* data, CombatFlagsT_int64 flags);
-extern uint8_t  MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 inline void* HandlerAlloc(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline bool Actor::UseFullHandler(CombatFlagsT_int64 flags)
@@ -5851,12 +5726,6 @@ CombatPath* Actor::CombatPathUtilities_CreateCombatPath_CombatPathRequestStandar
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -5903,9 +5772,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPath
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5946,12 +5813,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(A
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -5998,9 +5859,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_Comba
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -6041,12 +5900,6 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiG
 namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 // Factory: picks one of four object kinds from a type test and two flag bits,
 // allocates it on the default heap, constructs it and runs its setup virtual.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPath;
 
@@ -6093,9 +5946,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_Comba
 
 static void* HeapAllocate(unsigned int size)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+	return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -21835,14 +21686,12 @@ extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRe
 char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
     CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
-    *reinterpret_cast<char**>((self + 0xD0)) = value2;
+    *reinterpret_cast<char**>((self + 0xD0)) = *reinterpret_cast<char**>(arRequest);
     char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
-    *reinterpret_cast<uint32_t*>((self + 0xD8)) = value5;
+    *reinterpret_cast<uint32_t*>((self + 0xD8)) = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack;
     return self;
 }

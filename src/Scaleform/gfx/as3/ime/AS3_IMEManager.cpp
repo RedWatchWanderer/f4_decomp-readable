@@ -275,19 +275,19 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value91 != 0) {
-        Scaleform_RefCountImpl_Release(value91);
+    const uint64_t oldAsimeManager = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (oldAsimeManager != 0) {
+        Scaleform_RefCountImpl_Release(oldAsimeManager);
     }
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value231 != 0) {
-        if ((static_cast<uint8_t>(value231) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x18) = value231 - 0x1;
+    const uint64_t oldLoader = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (oldLoader != 0) {
+        if ((static_cast<uint8_t>(oldLoader) & 1) != 0) {
+            *reinterpret_cast<uint64_t*>(self + 0x18) = oldLoader - 0x1;
         } else {
-            const uint32_t value581 = *reinterpret_cast<const uint32_t*>(value231 + 0x20);
+            const uint32_t value581 = *reinterpret_cast<const uint32_t*>(oldLoader + 0x20);
             if ((value581 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(value231 + 0x20) = (value581 - 1);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value231);
+                *reinterpret_cast<uint32_t*>(oldLoader + 0x20) = (value581 - 1);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldLoader);
             }
         }
     }
@@ -531,9 +531,7 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_scalar_deleting_dtor(uint
     }
     Scaleform_RefCountImplCore_dtor(arg1);
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
-        const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     }
     return arg1;
 }
@@ -1297,9 +1295,9 @@ void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
             *reinterpret_cast<uint64_t*>(self) = value1 - 0x1;
             return;
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if ((value2 & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        if ((refCount & 0x3fffff) != 0) {
+            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (refCount - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1, self);
             return;
         }

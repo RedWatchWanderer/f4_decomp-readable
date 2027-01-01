@@ -266,50 +266,50 @@ void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialBase* apArg1)
     }
     if (apArg1->spTextureSet != 0)
     {
-        BSTextureSet* value9 = apArg1->spTextureSet;
+        BSTextureSet* oldTextureSet = apArg1->spTextureSet;
         if (_InterlockedDecrement((long*)&apArg1->spTextureSet->m_uiRefCount) == 0)
         {
-            value9->DeleteThis();
+            oldTextureSet->DeleteThis();
         }
     }
     if (apArg1->spLookupTexture != 0)
     {
-        Object7* value11 = apArg1->spLookupTexture;
+        Object7* oldLookupTexture = apArg1->spLookupTexture;
         if (_InterlockedDecrement((long*)&apArg1->spLookupTexture->m_uiRefCount) == 0)
         {
-            value11->DeleteThis();
+            oldLookupTexture->DeleteThis();
         }
     }
     if (apArg1->spSmoothnessSpecMaskTexture != 0)
     {
-        Object5* value13 = apArg1->spSmoothnessSpecMaskTexture;
+        Object5* oldSmoothnessSpecMaskTexture = apArg1->spSmoothnessSpecMaskTexture;
         if (_InterlockedDecrement((long*)&apArg1->spSmoothnessSpecMaskTexture->m_uiRefCount) == 0)
         {
-            value13->DeleteThis();
+            oldSmoothnessSpecMaskTexture->DeleteThis();
         }
     }
     if (apArg1->spRimSoftLightingTexture != 0)
     {
-        Object4* value15 = apArg1->spRimSoftLightingTexture;
+        Object4* oldRimSoftLightingTexture = apArg1->spRimSoftLightingTexture;
         if (_InterlockedDecrement((long*)&apArg1->spRimSoftLightingTexture->m_uiRefCount) == 0)
         {
-            value15->DeleteThis();
+            oldRimSoftLightingTexture->DeleteThis();
         }
     }
     if (apArg1->spNormalTexture != 0)
     {
-        NiRefObject* value17 = apArg1->spNormalTexture;
+        NiRefObject* oldNormalTexture = apArg1->spNormalTexture;
         if (_InterlockedDecrement((long*)&apArg1->spNormalTexture->m_uiRefCount) == 0)
         {
-            value17->DeleteThis();
+            oldNormalTexture->DeleteThis();
         }
     }
     if (apArg1->spDiffuseTexture != 0)
     {
-        NiTexture* value19 = apArg1->spDiffuseTexture;
+        NiTexture* oldDiffuseTexture = apArg1->spDiffuseTexture;
         if (_InterlockedDecrement((long*)&apArg1->spDiffuseTexture->m_uiRefCount) == 0)
         {
-            value19->DeleteThis();
+            oldDiffuseTexture->DeleteThis();
         }
     }
     BSShaderMaterial_dtor(apArg1);
@@ -981,12 +981,6 @@ namespace ns_BSLightingShaderMaterialEnvmap_Create {
 // Create: BSLightingShaderMaterialEnvmap, virtual function slot 1 (Create): allocates a
 // new envmap material from the small-block pool and constructs it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void* MemoryManager_Allocate(InstancePool* a_pool, unsigned long long a_size, unsigned int a_alignment, bool a_aligned);
-
 class BSLightingShaderMaterialEnvmap
 {
 public:
@@ -998,10 +992,7 @@ public:
 
 BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap::Create()
 {
-    if (MemoryManager_Instance_uiinitFence.state != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
     if (memory) {
         return static_cast<BSLightingShaderMaterialEnvmap*>(memory)->BSLightingShaderMaterialEnvmap_ctor();
     }
@@ -1839,19 +1830,11 @@ void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_dtor()
 
 // @f4 0x142827cf0  bsshader/shaders/BSLightingShaderMaterial.cpp:1366
 namespace ns_BSLightingShaderMaterialEye_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialEye_ctor(void*);
 
 void BSLightingShaderMaterialEye_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 240, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(240, 0, false);
     if (result != 0) {
         BSLightingShaderMaterialEye_ctor(result);
     }
@@ -4721,7 +4704,7 @@ void BSLightingShaderMaterialBase_ctor(uint64_t);
 uint64_t * BSLightingShaderMaterialParallaxOcc_Create(void)
 
 {
-  int64_t value1;
+  int64_t defaultHeightMap;
 
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
@@ -4731,11 +4714,11 @@ uint64_t * BSLightingShaderMaterialParallaxOcc_Create(void)
     BSLightingShaderMaterialBase_ctor((uint64_t)(destination2));
     *destination2 = (uint64_t)BSLightingShaderMaterialParallaxOcc_vftable;
     destination2[0x18] = BSGraphics_gState_pDefaultHeightMap_m_pObject;
-    value1 = BSGraphics_gState_pDefaultHeightMap_m_pObject;
+    defaultHeightMap = BSGraphics_gState_pDefaultHeightMap_m_pObject;
     if (BSGraphics_gState_pDefaultHeightMap_m_pObject != 0) {
             _InterlockedIncrement((long *)((int *)(BSGraphics_gState_pDefaultHeightMap_m_pObject + 8)));
     }
-    destination2[0x18] = value1;
+    destination2[0x18] = defaultHeightMap;
     destination2[0x19] = 0;
     return destination2;
   }
@@ -7826,17 +7809,11 @@ struct BSShaderMaterial {
     char data[0x190];
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*);
 extern BSShaderMaterial* BSLightingShaderMaterialLandscape_ctor(void*);
 
 BSShaderMaterial* BSLightingShaderMaterialLandscape_Create(const BSShaderMaterial*)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(BSShaderMaterial), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BSShaderMaterial), 0, false);
     if (memory)
         return BSLightingShaderMaterialLandscape_ctor(memory);
     return NULL;
@@ -8330,14 +8307,6 @@ void BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape_
 
 // @f4 0x14282a660  bsshader/shaders/BSLightingShaderMaterial.cpp:3484
 namespace ns_BSLightingShaderMaterialLODLandscape_Create {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned int alignment, bool aligned);
-
 // src: RTTI (the vtable this method sits in, slot 1)
 class BSLightingShaderMaterialLODLandscape
 {
@@ -8350,9 +8319,7 @@ public:
 // Creates a new, default material of this type from the engine heap.
 BSLightingShaderMaterialLODLandscape* BSLightingShaderMaterialLODLandscape::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xf0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xf0, 0, false);
     if (memory)
         return ((BSLightingShaderMaterialLODLandscape*)memory)->BSLightingShaderMaterialLODLandscape_ctor();
     return 0;
@@ -8671,25 +8638,6 @@ BSLightingShaderMaterialSnow* BSLightingShaderMaterialSnow_ctor(BSLightingShader
 
 // @f4 0x14282a950  bsshader/shaders/BSLightingShaderMaterial.cpp:3652
 namespace ns_BSLightingShaderMaterialSnow_Create {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 extern NiColorA NiColorA_WHITE; // the default snow spark colour
 
 class BSLightingShaderMaterialSnow;
@@ -8712,7 +8660,7 @@ public:
 BSLightingShaderMaterialSnow* BSLightingShaderMaterialSnow::Create()
 {
     BSLightingShaderMaterialSnow* material =
-        static_cast<BSLightingShaderMaterialSnow*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(BSLightingShaderMaterialSnow), 0, false));
+        static_cast<BSLightingShaderMaterialSnow*>(MemoryManager::Instance().Allocate(sizeof(BSLightingShaderMaterialSnow), 0, false));
     if (material)
     {
         BSLightingShaderMaterialBase_ctor(material);
@@ -8993,19 +8941,11 @@ void BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLa
 
 // @f4 0x14282acd0  bsshader/shaders/BSLightingShaderMaterial.cpp:3840
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialMultiLayerParallax_ctor(void*);
 
 void BSLightingShaderMaterialMultiLayerParallax_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 240, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(240, 0, false);
     if (result != 0) {
         BSLightingShaderMaterialMultiLayerParallax_ctor(result);
     }
@@ -9544,10 +9484,8 @@ void BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStre
     const uint64_t value14 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->DoRead(self + 0xe4, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint32_t value18 = kStream->m_BSStreamHeader.uiVersion;
-    if (!(value18 <= 0x4a)) {
+    if (!(kStream->m_BSStreamHeader.uiVersion <= 0x4a)) {
         const uint64_t value19 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-        const uint64_t value20 = *reinterpret_cast<const uint64_t*>(value19);
         const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->DoRead(self + 0xe8, 4);
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
         return;
@@ -10124,10 +10062,6 @@ OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(Owned
 
 // @f4 0x14282b8c0
 namespace ns_BSLightingShaderMaterialBase_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialBase_dtor(void*, int);
 
 void* BSLightingShaderMaterialBase_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10135,11 +10069,7 @@ void* BSLightingShaderMaterialBase_scalar_deleting_dtor(void* apArg1, int apArg2
     BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10149,8 +10079,6 @@ void* BSLightingShaderMaterialBase_scalar_deleting_dtor(void* apArg1, int apArg2
 namespace ns_BSLightingShaderMaterialDismemberment_scalar_deleting_dtor {
 struct TriggerEnterEventSink;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern "C" {
 extern const void* const BSLightingShaderMaterialDismemberment_vftable[];
 }
@@ -10192,8 +10120,6 @@ struct BSLightingShaderMaterialDismemberment
 };
 
 void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialDismemberment* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
 void* BSLightingShaderMaterialDismemberment_scalar_deleting_dtor(BSLightingShaderMaterialDismemberment* object, uint32_t flags)
 {
@@ -10216,9 +10142,7 @@ void* BSLightingShaderMaterialDismemberment_scalar_deleting_dtor(BSLightingShade
     BSLightingShaderMaterialBase_dtor(object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, 0);
+        MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)object, false);
     }
 
     return object;
@@ -10228,7 +10152,6 @@ void* BSLightingShaderMaterialDismemberment_scalar_deleting_dtor(BSLightingShade
 // @f4 0x14282b9d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialEnvmap_dtor(void*, int);
 
@@ -10237,21 +10160,13 @@ void* BSLightingShaderMaterialEnvmap_scalar_deleting_dtor(void* apArg1, int apAr
     BSLightingShaderMaterialEnvmap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x14282ba30
 namespace ns_BSLightingShaderMaterialEye_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialEye_dtor(void*, int);
 
 void* BSLightingShaderMaterialEye_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10259,11 +10174,7 @@ void* BSLightingShaderMaterialEye_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderMaterialEye_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10275,8 +10186,6 @@ struct ShaderMaterial;
 struct TriggerEnterEventSink;
 
 extern const void* const BSLightingShaderMaterialFace_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct NiTexture
 {
@@ -10315,8 +10224,6 @@ struct BSLightingShaderMaterialFace
     NiTexture* spWrinklesTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
 void* BSLightingShaderMaterialFace_scalar_deleting_dtor(BSLightingShaderMaterialFace* object, uint32_t flags)
 {
@@ -10339,9 +10246,7 @@ void* BSLightingShaderMaterialFace_scalar_deleting_dtor(BSLightingShaderMaterial
     BSLightingShaderMaterialBase_dtor((ShaderMaterial*)object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, 0);
+        MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)object, false);
     }
 
     return object;
@@ -10354,8 +10259,6 @@ struct ShaderMaterial;
 struct TriggerEnterEventSink;
 
 extern const void* const BSLightingShaderMaterialGlowmap_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct NiTexture
 {
@@ -10394,8 +10297,6 @@ struct BSLightingShaderMaterialGlowmap
     NiTexture* spGlowTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
 void* BSLightingShaderMaterialGlowmap_scalar_deleting_dtor(BSLightingShaderMaterialGlowmap* object, uint32_t flags)
 {
@@ -10421,9 +10322,7 @@ void* BSLightingShaderMaterialGlowmap_scalar_deleting_dtor(BSLightingShaderMater
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, 0);
+        MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)object, false);
     }
     return object;
 }
@@ -10431,10 +10330,6 @@ void* BSLightingShaderMaterialGlowmap_scalar_deleting_dtor(BSLightingShaderMater
 
 // @f4 0x14282bbf0
 namespace ns_BSLightingShaderMaterialHairTint_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialBase_dtor(void*, int);
 
 void* BSLightingShaderMaterialHairTint_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10442,11 +10337,7 @@ void* BSLightingShaderMaterialHairTint_scalar_deleting_dtor(void* apArg1, int ap
     BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10454,10 +10345,6 @@ void* BSLightingShaderMaterialHairTint_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x14282bc50
 namespace ns_BSLightingShaderMaterialLODLandscape_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialLODLandscape_dtor(void*, int);
 
 void* BSLightingShaderMaterialLODLandscape_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10465,11 +10352,7 @@ void* BSLightingShaderMaterialLODLandscape_scalar_deleting_dtor(void* apArg1, in
     BSLightingShaderMaterialLODLandscape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10477,10 +10360,6 @@ void* BSLightingShaderMaterialLODLandscape_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x14282bcb0
 namespace ns_BSLightingShaderMaterialLandscape_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialLandscape_dtor(void*, int);
 
 void* BSLightingShaderMaterialLandscape_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10488,11 +10367,7 @@ void* BSLightingShaderMaterialLandscape_scalar_deleting_dtor(void* apArg1, int a
     BSLightingShaderMaterialLandscape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10500,10 +10375,6 @@ void* BSLightingShaderMaterialLandscape_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x14282bd10
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialMultiLayerParallax_dtor(void*, int);
 
 void* BSLightingShaderMaterialMultiLayerParallax_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10511,11 +10382,7 @@ void* BSLightingShaderMaterialMultiLayerParallax_scalar_deleting_dtor(void* apAr
     BSLightingShaderMaterialMultiLayerParallax_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10527,9 +10394,6 @@ struct ShaderMaterial;
 struct TriggerEnterEventSink;
 
 extern const void* const BSLightingShaderMaterialParallax_vftable[];
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct NiTexture
 {
@@ -10568,8 +10432,6 @@ struct BSLightingShaderMaterialParallax
     NiTexture* spHeightTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
 void* BSLightingShaderMaterialParallax_scalar_deleting_dtor(BSLightingShaderMaterialParallax* object, uint32_t flags)
 {
@@ -10592,9 +10454,7 @@ void* BSLightingShaderMaterialParallax_scalar_deleting_dtor(BSLightingShaderMate
     BSLightingShaderMaterialBase_dtor((ShaderMaterial*)object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, 0);
+        MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)object, false);
     }
 
     return object;
@@ -10607,8 +10467,6 @@ struct ShaderMaterial;
 struct TriggerEnterEventSink;
 
 extern "C" const void* const BSLightingShaderMaterialParallaxOcc_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct NiTexture
 {
@@ -10647,8 +10505,6 @@ struct BSLightingShaderMaterialParallaxOcc
     NiTexture* spHeightTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
 void* BSLightingShaderMaterialParallaxOcc_scalar_deleting_dtor(BSLightingShaderMaterialParallaxOcc* object, uint32_t flags)
 {
@@ -10671,9 +10527,7 @@ void* BSLightingShaderMaterialParallaxOcc_scalar_deleting_dtor(BSLightingShaderM
     BSLightingShaderMaterialBase_dtor((ShaderMaterial*)object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, 0);
+        MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)object, false);
     }
 
     return object;
@@ -10682,13 +10536,6 @@ void* BSLightingShaderMaterialParallaxOcc_scalar_deleting_dtor(BSLightingShaderM
 
 // @f4 0x14282bed0
 namespace ns_BSLightingShaderMaterialSkinTint_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSLightingShaderMaterialBase_dtor(void* object);
 
@@ -10705,9 +10552,7 @@ void* BSLightingShaderMaterialSkinTint::BSLightingShaderMaterialSkinTint_scalar_
 {
 	this->BSLightingShaderMaterialSkinTint::~BSLightingShaderMaterialSkinTint();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -10715,10 +10560,6 @@ void* BSLightingShaderMaterialSkinTint::BSLightingShaderMaterialSkinTint_scalar_
 
 // @f4 0x14282bf30
 namespace ns_BSLightingShaderMaterialSnow_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialBase_dtor(void*, int);
 
 void* BSLightingShaderMaterialSnow_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10726,11 +10567,7 @@ void* BSLightingShaderMaterialSnow_scalar_deleting_dtor(void* apArg1, int apArg2
     BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10763,20 +10600,18 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), reinterpret_cast<void*>(self + 0x58), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(3, reinterpret_cast<void*>(self + 0x68), true);
-    const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value1391 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (value1351 == value1391) {
+    const uint64_t oldSmoothnessSpecMaskTexture = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (oldSmoothnessSpecMaskTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject) {
         const uint64_t value1481 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
-        if (value1351 != value1481) {
+        if (oldSmoothnessSpecMaskTexture != value1481) {
             if (value1481 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1481)->value);
             }
             *reinterpret_cast<uint64_t*>(self + 0x60) = value1481;
-            if (value1351 != 0) {
-                const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1351)->value));
+            if (oldSmoothnessSpecMaskTexture != 0) {
+                const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSmoothnessSpecMaskTexture)->value));
                 if (atomicValue1781 == 0) {
-                    const uint64_t value1841 = *reinterpret_cast<const uint64_t*>(value1351);
-                    reinterpret_cast<NiRefObject*>(value1351)->DeleteThis();
+                    reinterpret_cast<NiRefObject*>(oldSmoothnessSpecMaskTexture)->DeleteThis();
                 }
             }
         }
@@ -10806,20 +10641,18 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x10), 2, reinterpret_cast<void*>(self + 0x58), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x38), 7, reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x18), 3, reinterpret_cast<void*>(self + 0x68), true);
-    const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value1851 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (value1811 == value1851) {
+    const uint64_t oldSmoothnessSpecMaskTexture = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (oldSmoothnessSpecMaskTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject) {
         const uint64_t value1941 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
-        if (value1811 != value1941) {
+        if (oldSmoothnessSpecMaskTexture != value1941) {
             if (value1941 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1941)->value);
             }
             *reinterpret_cast<uint64_t*>(self + 0x60) = value1941;
-            if (value1811 != 0) {
-                const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1811)->value));
+            if (oldSmoothnessSpecMaskTexture != 0) {
+                const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSmoothnessSpecMaskTexture)->value));
                 if (atomicValue2241 == 0) {
-                    const uint64_t value2301 = *reinterpret_cast<const uint64_t*>(value1811);
-                    reinterpret_cast<NiRefObject*>(value1811)->DeleteThis();
+                    reinterpret_cast<NiRefObject*>(oldSmoothnessSpecMaskTexture)->DeleteThis();
                 }
             }
         }

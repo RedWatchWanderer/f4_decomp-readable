@@ -13,6 +13,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "layout/hkBool.h"
+#include "MemoryManager.h"
 
 // @f4 0x140834840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLookAtModifierInterface_lambda_3917b636_operator_call {
@@ -274,13 +275,9 @@ struct BSLookAtModifierInterface
 
 extern const void *BSLookAtModifierInterface_vftable[]; // vtable
 extern BSLookAtModifierInterface *BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface; // singleton instance ptr
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager buffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // MemoryManager init fence
 
 // Callees
 void BSILookAtModifierSingleton_dtor(BSLookAtModifierInterface *thisPtr); // BSILookAtModifierSingleton::~BSILookAtModifierSingleton
-void MemoryManager_UpdateInitState(unsigned char *buffer, unsigned int *fence); // MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(unsigned char *buffer, BSLookAtModifierInterface *ptr, int zero); // MemoryManager::Deallocate
 
 // Scalar deleting destructor for BSLookAtModifierInterface // src: PDB 1.10.155
 BSLookAtModifierInterface *BSLookAtModifierInterface_scalar_deleting_dtor(BSLookAtModifierInterface *thisPtr, int flags)
@@ -290,11 +287,7 @@ BSLookAtModifierInterface *BSLookAtModifierInterface_scalar_deleting_dtor(BSLook
     BSILookAtModifierSingleton_dtor(thisPtr);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, 0);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }

@@ -410,12 +410,12 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationT
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m18;
     }
-    hknpWorld* value3 = threadContext.m_world;
+    hknpWorld* world = threadContext.m_world;
     hknpCollisionCacheManager* value4 = threadContext.m_world->m_collisionCacheManager;
     hknpMultithreadedSimulation_processNarrowPhaseResults(this, simulationContext, threadContext.m_world->m_collisionCacheManager, m_solverData);
     hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(this, simulationContext, value4, m_solverData);
-    hknpThreadSafetyCheck_acquireReadAccess(value3->m_threadSafetyCheck);
-    hknpThreadSafetyCheck_releaseReadAccess(value3->m_threadSafetyCheck);
+    hknpThreadSafetyCheck_acquireReadAccess(world->m_threadSafetyCheck);
+    hknpThreadSafetyCheck_releaseReadAccess(world->m_threadSafetyCheck);
     if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
     {
         hkBlockStreamBase_Stream_append(&value4->m400, threadContext.m_heapAllocator, &value4->ma00);
@@ -529,13 +529,12 @@ void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* threa
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0xc0);
+    Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = memoryRouter->m58->blockAlloc(0xc0);
     void* value7;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        void* result4 = hknpSolverTask_ctor(result3, simulationContext, solverData);
-        value7 = result4;
+        value7 = hknpSolverTask_ctor(memory, simulationContext, solverData);
     }
     else
     {
@@ -804,8 +803,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 hkTimeFunctionHelper* hkTimeFunctionHelper_ctor(hkTimeFunctionHelper* self)
 {
-  uint64_t value1 = (uint64_t)TlsGetValue(hkMonitorStream_m_instance);
-  self->m_streamPtr = reinterpret_cast<hkMonitorStream*>(value1);
+  uint64_t monitorStream = (uint64_t)TlsGetValue(hkMonitorStream_m_instance);
+  self->m_streamPtr = reinterpret_cast<hkMonitorStream*>(monitorStream);
   return self;
 }
 }   // namespace ns_hkTimeFunctionHelper_ctor
@@ -1644,11 +1643,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpMultithreadedSimulation_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x1a0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x1a0);
   }
 }
 }   // namespace ns_hknpMultithreadedSimulation_operator_delete

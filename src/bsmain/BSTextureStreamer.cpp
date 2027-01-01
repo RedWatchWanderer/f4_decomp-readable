@@ -354,24 +354,6 @@ void BSTextureStreamer_TextureModifyBatch_AllocRequest()
 // @f4 0x141caed50  bsmain/BSTextureStreamer.cpp:3421
 namespace ns_BSTextureStreamer_CreateTextureModifyBatchNoLimit {
 // src: the import's mangled name
-class MemoryManager
-{
-public:
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // A list with a few counters, as the batch keeps it.
 struct BSTextureStreamer_Queue
@@ -410,7 +392,7 @@ namespace BSTextureStreamer
     public:
         TextureModifyBatchNoLimit() throw() : unk50(NULL), unk58(NULL), unk60(false) {}
 
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
         static void  operator delete(void*) {}
 
         static void BSTextureStreamer_CreateTextureModifyBatchNoLimit(TextureModifyBatchNoLimit** out);
@@ -2493,26 +2475,7 @@ void BSTSetBase_ForEach_BSResource(void* self, void* arFunctor)
 
 // @f4 0x141cb0c90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSResource {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5078,27 +5041,6 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_Stream {
 // src: PC_PDB_2019 0x141cb3b40
 // BSMain/BSTextureStreamer.cpp: BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSResource
 {
 class Stream
@@ -5155,7 +5097,7 @@ void* BSTSmartPointer_scalar_deleting_dtor_Stream(StreamPointer* pPointer, unsig
 {
     pPointer->~StreamPointer();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pPointer, false);
+        MemoryManager::Instance().Deallocate(pPointer, false);
     return pPointer;
 }
 }   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_Stream
@@ -5163,10 +5105,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_Stream(StreamPointer* pPointer, unsig
 // @f4 0x141cb3bd0
 namespace ns_BSTextureStreamer_NativeDesc_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[0x78];
@@ -5176,10 +5114,7 @@ extern "C" Cls* BSTextureStreamer_NativeDesc_scalar_deleting_dtor(Cls* self, uin
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x78);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5187,10 +5122,6 @@ extern "C" Cls* BSTextureStreamer_NativeDesc_scalar_deleting_dtor(Cls* self, uin
 
 // @f4 0x141cb3c30
 namespace ns_BSTextureStreamer_Manager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTextureStreamer_Manager_dtor(void*, int);
 
 void* BSTextureStreamer_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5198,11 +5129,7 @@ void* BSTextureStreamer_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTextureStreamer_Manager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5211,18 +5138,11 @@ void* BSTextureStreamer_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141cb3c90
 namespace ns_BSTextureStreamer_StreamDetailI_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTextureStreamer_StreamDetailI_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTextureStreamer_StreamDetailI_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5236,18 +5156,11 @@ void* BSTextureStreamer_StreamDetailI_scalar_deleting_dtor(void** self, uint32_t
 
 // @f4 0x141cb3ce0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTextureStreamer_TextureModifyBatch_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTextureStreamer_TextureModifyBatch_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5260,10 +5173,6 @@ void* BSTextureStreamer_TextureModifyBatch_scalar_deleting_dtor(void** self, uin
 
 // @f4 0x141cb3d30
 namespace ns_BSTextureStreamer_TextureModifyBatchNoLimit_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member18
 {
 	char data[0x8];
@@ -5284,9 +5193,7 @@ TextureModifyBatchNoLimit* BSTextureStreamer_TextureModifyBatchNoLimit_scalar_de
 	apThis->pVtable = BSTextureStreamer_TextureModifyBatch_vftable;
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -5294,10 +5201,6 @@ TextureModifyBatchNoLimit* BSTextureStreamer_TextureModifyBatchNoLimit_scalar_de
 
 // @f4 0x141cb3da0
 namespace ns_BSTextureStreamer_TextureRequest_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTextureStreamer_TextureRequest_dtor(void*, int);
 
 void* BSTextureStreamer_TextureRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5305,11 +5208,7 @@ void* BSTextureStreamer_TextureRequest_scalar_deleting_dtor(void* apArg1, int ap
     BSTextureStreamer_TextureRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5318,18 +5217,11 @@ void* BSTextureStreamer_TextureRequest_scalar_deleting_dtor(void* apArg1, int ap
 // @f4 0x141cb3e00
 namespace ns_BSTextureStreamer_zlibStreamDetail_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTextureStreamer_StreamDetailI_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTextureStreamer_zlibStreamDetail_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -7367,7 +7259,7 @@ struct BSBTreeFile_BPTree
 bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
-    uint32_t depth = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].node != root.node)
     {
         arCursor.PageA[0].node = root.node;
@@ -7376,29 +7268,29 @@ bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(BSBTree
 
     do
     {
-        const uint32_t level = depth;
+        const uint32_t level = uidepth;
         ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey(branch, arKey);
-            ++depth;
+            ++uidepth;
             arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.PageA[depth].cached != child)
+            if (arCursor.PageA[uidepth].cached != child)
             {
-                arCursor.PageA[depth].node = child;
-                arCursor.PageA[depth].cached = child;
+                arCursor.PageA[uidepth].node = child;
+                arCursor.PageA[uidepth].cached = child;
             }
         }
         else
         {
             bresult = BSBTreeFile_PGFSEDL_Search_BSTextureStreamer(node, arKey, &arCursor.uiPosA[level]);
-            ++depth;
+            ++uidepth;
         }
-    } while (depth < uiDepth);
+    } while (uidepth < uiDepth);
 
-    arCursor.uiDepth = depth;
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer
@@ -10477,8 +10369,7 @@ void BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock* apF
         return;
     }
     apFreeBlock->pRightSibling = reinterpret_cast<FreeBlock*>(value3);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
-    apFreeBlock->pLeftSibling = reinterpret_cast<FreeBlock*>(value5);
+    apFreeBlock->pLeftSibling = reinterpret_cast<FreeBlock*>(*reinterpret_cast<const uint64_t*>(value3 + 0x28));
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
     *reinterpret_cast<uint64_t*>(value7 + 0x30) = reinterpret_cast<uint64_t>(apFreeBlock);
     *reinterpret_cast<uint64_t*>(value3 + 0x28) = reinterpret_cast<uint64_t>(apFreeBlock);
@@ -10593,11 +10484,10 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int
 
 uint64_t BSBTreeFile_BPTree_NewPage_BSTextureStreamer(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t fPol = *reinterpret_cast<const uint64_t*>(self);
     uint64_t    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
-    const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arResult) = value4;
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(fPol, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
+    *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
     return callResult1;
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewPage_BSTextureStreamer
@@ -10654,25 +10544,24 @@ void BSBTreeFile_BPTree_NewRoot_BSTextureStreamer(BSBTreeFile_BPTree* apThis, ID
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
-	unsigned __int64 v0 = apThis->pFPol;
+	unsigned __int64 fPol = apThis->pFPol;
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
-	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
+	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(fPol, &kLocal8, &uinewPage);
 	if (allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->pRoot, 0x1000);
-	Type4_8* v1 = apThis->pRoot;
+	Type4_8* root = apThis->pRoot;
 	unsigned __int64 v2 = uinewPage.u0;
-	if (v1)
+	if (root)
 	{
-	v1->u0 = arKey->uiFile;
-	v1->u4 = arKey->uiExt;
-	unsigned int v3 = arKey->uiDir;
-	v1->u8 = v3;
+	root->u0 = arKey->uiFile;
+	root->u4 = arKey->uiExt;
+	root->u8 = arKey->uiDir;
 	}
-	v1->u990 = v2;
-	v1->u998 = auiRight;
-	v1->uffc = 1;
+	root->u990 = v2;
+	root->u998 = auiRight;
+	root->uffc = 1;
 	++apThis->uiDepth;
 	}
 }
@@ -11474,10 +11363,9 @@ unsigned __int64 BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(Object*, un
 
 void BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt(Object* apNode, unsigned int auiPos)
 {
-	unsigned int v0 = apNode->uffc - 1;
-	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, auiPos - 1, v0);
-	unsigned __int64 v1 = shiftLeft;
-	apNode->uffc = v0;
+	unsigned int uinewActive = apNode->uffc - 1;
+	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, auiPos - 1, uinewActive);
+	apNode->uffc = uinewActive;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt
 
@@ -11504,33 +11392,33 @@ void UnlinkTaggedRBNode(BSTextureStreamer_LocalHeap_FreeBlock* node);
 
 void remove_node(BSTextureStreamer_LocalHeap* tree, BSTextureStreamer_LocalHeap_FreeBlock* apFreeBlock) {
     if (apFreeBlock->uiSizeFlags & 0x4000000000000000ULL) {
-        BSTextureStreamer_LocalHeap_FreeBlock* next = apFreeBlock->pRightSibling;
-        if (next != apFreeBlock) {
+        BSTextureStreamer_LocalHeap_FreeBlock* pright = apFreeBlock->pRightSibling;
+        if (pright != apFreeBlock) {
             BSTextureStreamer_LocalHeap_FreeBlock** rootPtr = &tree->pFreeList;
-            next->uiParentAndBlack = (apFreeBlock->uiParentAndBlack & 1) ? (next->uiParentAndBlack | 1) : (next->uiParentAndBlack & ~1ULL);
+            pright->uiParentAndBlack = (apFreeBlock->uiParentAndBlack & 1) ? (pright->uiParentAndBlack | 1) : (pright->uiParentAndBlack & ~1ULL);
             BSTextureStreamer_LocalHeap_FreeBlock* parent = (BSTextureStreamer_LocalHeap_FreeBlock*)(apFreeBlock->uiParentAndBlack & ~1ULL);
-            next->uiParentAndBlack = (next->uiParentAndBlack & 1) | (uintptr_t)parent;
+            pright->uiParentAndBlack = (pright->uiParentAndBlack & 1) | (uintptr_t)parent;
             if (!parent) {
-                *rootPtr = next;
+                *rootPtr = pright;
             } else if (parent->pLeft == apFreeBlock) {
-                parent->pLeft = next;
+                parent->pLeft = pright;
             } else {
-                parent->pRight = next;
+                parent->pRight = pright;
             }
             BSTextureStreamer_LocalHeap_FreeBlock* left = apFreeBlock->pLeft;
-            next->pLeft = left;
+            pright->pLeft = left;
             if (left) {
-                left->uiParentAndBlack = (left->uiParentAndBlack & 1) | (uintptr_t)next;
+                left->uiParentAndBlack = (left->uiParentAndBlack & 1) | (uintptr_t)pright;
             }
             BSTextureStreamer_LocalHeap_FreeBlock* right = apFreeBlock->pRight;
-            next->pRight = right;
+            pright->pRight = right;
             if (right) {
-                right->uiParentAndBlack = (right->uiParentAndBlack & 1) | (uintptr_t)next;
+                right->uiParentAndBlack = (right->uiParentAndBlack & 1) | (uintptr_t)pright;
             }
-            next->uiSizeFlags |= 0x4000000000000000ULL;
-            next->ppRoot = rootPtr;
-            next->pLeftSibling = apFreeBlock->pLeftSibling;
-            apFreeBlock->pLeftSibling->pRightSibling = next;
+            pright->uiSizeFlags |= 0x4000000000000000ULL;
+            pright->ppRoot = rootPtr;
+            pright->pLeftSibling = apFreeBlock->pLeftSibling;
+            apFreeBlock->pLeftSibling->pRightSibling = pright;
             apFreeBlock->uiSizeFlags &= ~0x4000000000000000ULL;
             --tree->uiFreeBlocks;
             return;
@@ -11683,23 +11571,23 @@ void BSTIntrusiveRBTree_Insert_TextureRequest(uint64_t, uint64_t, uint64_t);
 
 void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
 {
-  int64_t value2;
+  int64_t oldLowestRequest;
 
   uint8_t auStackX_10 [8];
-  int64_t value1 = *appList;
-  while (value1 != 0) {
-    *appList = *(int64_t *)(value1 + 0xb0);
-    *(uint64_t *)(value1 + 0xb0) = 0;
-    value2 = *(int64_t *)(self + 0x98d98);
-    if ((value2 == 0) ||
-       ((((int64_t)*(int *)(value1 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value1 + 0xec)) << 0x20 |
-        (uint64_t)*(uint32_t *)(value1 + 0xf0)) <
-        (((int64_t)*(int *)(value2 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value2 + 0xec)) << 0x20 |
-        (uint64_t)*(uint32_t *)(value2 + 0xf0)))) {
-      *(int64_t *)(self + 0x98d98) = value1;
+  int64_t newLowestRequest = *appList;
+  while (newLowestRequest != 0) {
+    *appList = *(int64_t *)(newLowestRequest + 0xb0);
+    *(uint64_t *)(newLowestRequest + 0xb0) = 0;
+    oldLowestRequest = *(int64_t *)(self + 0x98d98);
+    if ((oldLowestRequest == 0) ||
+       ((((int64_t)*(int *)(newLowestRequest + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(newLowestRequest + 0xec)) << 0x20 |
+        (uint64_t)*(uint32_t *)(newLowestRequest + 0xf0)) <
+        (((int64_t)*(int *)(oldLowestRequest + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(oldLowestRequest + 0xec)) << 0x20 |
+        (uint64_t)*(uint32_t *)(oldLowestRequest + 0xf0)))) {
+      *(int64_t *)(self + 0x98d98) = newLowestRequest;
     }
-    BSTIntrusiveRBTree_Insert_TextureRequest((uint64_t)(self + 0x98d90),(uint64_t)(value1),(uint64_t)(auStackX_10));
-    value1 = *appList;
+    BSTIntrusiveRBTree_Insert_TextureRequest((uint64_t)(self + 0x98d90),(uint64_t)(newLowestRequest),(uint64_t)(auStackX_10));
+    newLowestRequest = *appList;
   }
 }
 }   // namespace ns_BSTextureStreamer_Manager_ScheduleList
@@ -12018,14 +11906,14 @@ namespace BSBTreeFile {
 template <>
 bool PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResource::ID, 4096>::Search(const LeafNode* apNode, const BSResource::ID& arKey, uint32_t& aruiPos) {
     uint32_t uiactive = GetLeafCount(apNode);
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright) {
-        uint32_t uiindex = (low + uiright) >> 1;
+    while (uileft < uiright) {
+        uint32_t uiindex = (uileft + uiright) >> 1;
         if (!(arKey > apNode->EntryA[uiindex].GetKey())) {
             uiright = uiindex;
         } else {
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         }
     }
     aruiPos = uiright;
@@ -13627,42 +13515,23 @@ void std_unique_ptr_reset_BSTextureStreamer(Deletable** apThis, Deletable* apObj
 
 // @f4 0x141cbb7c0  bsmain/BSTextureStreamer.cpp:1118
 namespace ns_BSTextureStreamer_Manager_zscrapAllocate {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Allocate(void*, uint32_t, uint32_t);
 
 void BSTextureStreamer_Manager_zscrapAllocate(void*, uint32_t auiNumItems, uint32_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), auiNumItems * auiSize, 8);
+    ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), auiNumItems * auiSize, 8);
 }
 }   // namespace ns_BSTextureStreamer_Manager_zscrapAllocate
 
 // @f4 0x141cbb820  bsmain/BSTextureStreamer.cpp:1126
 namespace ns_BSTextureStreamer_Manager_zscrapDeallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTextureStreamer_Manager_zscrapDeallocate(ScrapAllocator*, void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apPtr);
 }
 }   // namespace ns_BSTextureStreamer_Manager_zscrapDeallocate

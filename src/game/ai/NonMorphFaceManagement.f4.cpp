@@ -13,21 +13,13 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/LipSynchAnim.h"
 #include "types/BSAnimationGraphManager.h"
+#include "MemoryManager.h"
 
 // @f4 0x1409c4890  game/ai/NonMorphFaceManagement.cpp:65
 namespace ns_RetrieveInternalHandle_uint {
-extern char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
-
 class MemoryManager
 {
 public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     void* Allocate(size_t size, unsigned int alignment, bool aligned);
 
@@ -78,7 +70,7 @@ NMFM_InternalInstanceData* RetrieveInternalHandle(unsigned int auiNumChannels)
     }
     else
     {
-        MemoryManager& manager = MemoryManager::GetSingleton();
+        ::MemoryManager& manager = ::MemoryManager::Instance();
         size_t size = sizeof(*entry) + auiNumChannels * (sizeof(uint32_t) + sizeof(BSFixedString));
         entry = new (manager.Allocate(size, 0, false)) NMFM_InternalInstanceData;
         if (entry)

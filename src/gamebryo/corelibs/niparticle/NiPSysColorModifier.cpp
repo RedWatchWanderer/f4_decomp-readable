@@ -675,9 +675,6 @@ void NiPSysColorModifier_dtor(NiPSysColorModifier* apThis)
 
 // @f4 0x141c6dfb0
 namespace ns_NiPSysColorModifier_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -703,9 +700,7 @@ NiPSysColorModifier* NiPSysColorModifier_scalar_deleting_dtor(NiPSysColorModifie
 	NiPSysModifier_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

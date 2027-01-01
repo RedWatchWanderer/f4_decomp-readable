@@ -1961,26 +1961,11 @@ public:
     template<class A, class B, class C> unsigned Add(A, B, C);
 };
 
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t, unsigned int, bool);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
     ExtraDataList();
     static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     TBO_InstanceData* CreateInstanceData(TESBoundObject*, bool);
     BaseExtraList ExtraData;

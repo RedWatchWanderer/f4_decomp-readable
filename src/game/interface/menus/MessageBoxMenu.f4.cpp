@@ -103,26 +103,10 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 
-// The engine heap and its initialisation state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int32_t* apState);
-
-// The engine heap, initialised on first use.
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // The heap policy of a BSStringT.  src: PC_PDB_2019 DynamicMemoryManagementPol
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    static void Deallocate(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 // The empty string.

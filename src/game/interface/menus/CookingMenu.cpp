@@ -724,10 +724,8 @@ extern void* imp_stricmp;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CookingMenu_lambda_49c371bf_operator_call(char* self, char* arObj1, char* arObj2)
 {
-    char* value1 = *reinterpret_cast<char**>((arObj2 + 0x8));
-    char* result2 = BGSKeyword_GetDisplayName(value1);
-    char* value3 = *reinterpret_cast<char**>((arObj1 + 0x8));
-    char* result4 = BGSKeyword_GetDisplayName(value3);
+    char* result2 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj2 + 0x8)));
+    char* result4 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj1 + 0x8)));
     reinterpret_cast<void (*)(char*, char*)>(imp_stricmp)(result4, result2);
 }
 }   // namespace ns_CookingMenu_lambda_49c371bf_operator_call
@@ -740,10 +738,8 @@ extern void* imp_stricmp;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CookingMenu_lambda_49c371bf_helper_func_cdecl(char* arObj1, char* arObj2)
 {
-    char* value1 = *reinterpret_cast<char**>((arObj2 + 0x8));
-    char* result2 = BGSKeyword_GetDisplayName(value1);
-    char* value3 = *reinterpret_cast<char**>((arObj1 + 0x8));
-    char* result4 = BGSKeyword_GetDisplayName(value3);
+    char* result2 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj2 + 0x8)));
+    char* result4 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj1 + 0x8)));
     reinterpret_cast<void (*)(char*, char*)>(imp_stricmp)(result4, result2);
 }
 }   // namespace ns_CookingMenu_lambda_49c371bf_helper_func_cdecl
@@ -2026,22 +2022,14 @@ void *ObjectStub::CookingMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140b13f70
 namespace ns_WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void WorkbenchMenuBase_ModChoiceData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     WorkbenchMenuBase_ModChoiceData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

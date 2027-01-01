@@ -26,15 +26,7 @@ struct __declspec(novtable) IMemoryStore {
 struct __declspec(novtable) IMemoryHeap : public IMemoryStore {
 };
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_SetExternalHavokAllocator(MemoryManager *self, IMemoryHeap *apHeap);
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 
 extern BSFixedString AllocNameC_bhkThreadMemorySource;
 
@@ -96,7 +88,7 @@ bhkThreadMemorySource::bhkThreadMemorySource(int aiAddressSpaceSize)
       pCommitEnd = pAllocBase + 0x40000;
       pBlockPageCommit = pAddressSpaceEnd;
       ConstructTables();
-      MemoryManager_SetExternalHavokAllocator(&GetMemoryManager(), this);
+      MemoryManager_SetExternalHavokAllocator(&MemoryManager::Instance(), this);
     }
   }
 }

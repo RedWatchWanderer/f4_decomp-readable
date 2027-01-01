@@ -16,29 +16,9 @@
 
 // @f4 0x140086ec0  shared/extradata/ExtraDataList.cpp:6790
 namespace ns_ExtraDataList_SetHealthPerc {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
 
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
@@ -55,7 +35,7 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
+    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 };
 
 // src: PC_PDB_2019 (ExtraHealth)
@@ -139,22 +119,14 @@ struct ExtraCreatureAwakeSound : BSExtraData
 };
 
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 ExtraCreatureAwakeSound* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateExtra(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Remembers the thread's allocation context while another one is active.
@@ -345,16 +317,9 @@ struct AllocationContextScope
     }
 };
 
-void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitFence);
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* AllocateMemory(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 extern float ExtraLightDataStruct_fDefaultFOV;
@@ -621,8 +586,6 @@ void ExtraDataList::SetLightShadowDepthBias(float afShadowDepthBias)
 // @f4 0x140092af0  shared/extradata/ExtraDataList.cpp:15648
 namespace ns_ExtraDataList_SetLightSpotNearClip {
 extern __declspec(thread) int32_t etMemContextS;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 
 extern float ExtraLightDataStruct_fDefaultFOV;
 extern float ExtraLightDataStruct_fDefaultFade;
@@ -630,8 +593,6 @@ extern float ExtraLightDataStruct_fDefaultEndDistanceCap;
 extern float ExtraLightDataStruct_fDefaultShadowDepthBias;
 extern float ExtraLightDataStruct_fDefaultSpotNearClip;
 extern float ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
-
-void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
 
 struct ThreadMemoryContextScope {
     int32_t previousContext;
@@ -734,10 +695,7 @@ void ExtraDataList::SetLightSpotNearClip(float afSpotNearClip) {
             lockGuard.Leave();
         }
     } else if (afSpotNearClip != 0.0f) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* pMem = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(sizeof(ExtraLightData), 0, false);
+        void* pMem = MemoryManager::Instance().Allocate(sizeof(ExtraLightData), 0, false);
         ExtraLightData* pNew;
         if (pMem) {
             pNew = new (pMem) ExtraLightData();
@@ -907,15 +865,9 @@ void ExtraDataList::SetWaterCurrentLinearVelocity(const NiPoint3& arVelocity)
 
 // @f4 0x14009a330  shared/extradata/ExtraDataList.cpp:16725
 namespace ns_ExtraDataList_SetWaterCurrentZoneLinearVelocity {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 
 class Node_ExtraWaterCurrentZoneData_ctor
 {
@@ -924,9 +876,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     char pad[0x64];
@@ -962,12 +912,7 @@ void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoin
 // @f4 0x14009a400  shared/extradata/ExtraDataList.cpp:16738
 namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity {
 class ExtraDataList;
-// The global memory manager instance.  src: reasoned name
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // Its one-time-init state.  src: reasoned name
-extern "C" int MemoryManager_Instance_uiinitFence;
-// The one-time initialiser.  src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* aOnce, void* aState);
 
 // Looks the object up by kind.  src: reasoned name
 extern "C" void* ExtraDataList_GetExtraData(void* aSelf, unsigned char aKind);
@@ -1005,10 +950,7 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const
             NiPoint3_ZERO_z == arVelocity->z)
             return;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        void* memory = MemoryManager_Instance_cbuffer.Allocate(0x70, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
         pextra = memory ? (VectorObject*)ExtraWaterCurrentZoneData_ctor(memory) : NULL;
         ExtraDataList_AddExtra(self, pextra);
         if (!pextra)
@@ -1031,7 +973,6 @@ extern "C" {
     void  BSReadWriteLock_LockForWrite(void*) throw();
     void  BSReadWriteLock_UnlockWrite(void*) throw();
     void  MemoryManager_UpdateInitState(char*, unsigned int*) throw();
-    void* MemoryManager_Allocate(void*, unsigned long long, unsigned int, bool) throw();
     void* ExtraDataList_AddExtra(void*, void*) throw();
     char  ExtraProjectedDecalData_vftable[];
 }
@@ -1082,9 +1023,7 @@ void ExtraDataList::SetProjectedDecalWidthScale(float afScale) throw()
     }
     if (afScale == 1.0f)
         return;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* p = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* p = MemoryManager::Instance().Allocate(0x20, 0, false);
     ExtraProjectedDecalData* nd;
     if (p) {
         nd = (ExtraProjectedDecalData*)p;
@@ -1108,8 +1047,6 @@ namespace ns_ExtraDataList_SetProjectedDecalHeightScale {
 // src: PC_PDB_2019 0x14009b080
 // A scale of one means the extra data is not needed; the constant lives in the game's data segment.
 extern "C" float real_3f800000;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" char ExtraProjectedDecalData_vftable[];
 
 
@@ -1147,8 +1084,6 @@ struct LockHolder {
     BSReadWriteLock* ptr;
 };
 
-void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
-
 void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
 {
     BSExtraData* existing = GetByType(EXTRA_PROJECTED_DECAL_DATA);
@@ -1167,9 +1102,7 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
     } else {
         if (afScale == 1.0f)
             return;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         ExtraProjectedDecalData* decal = memory
             ? (static_cast<ExtraProjectedDecalData*>(memory)->pNext = nullptr,
                static_cast<ExtraProjectedDecalData*>(memory)->usFlags = 0,

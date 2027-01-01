@@ -103,10 +103,8 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
         void* value11 = sub2->m0;
         if (sub2->m10 != 0)
         {
-            void* value6 = sub2->m0;
-            int value7 = sub2->m10;
-            void* cur2 = value6;
-            unsigned __int64 cur3 = (unsigned int)value7;
+            void* cur2 = sub2->m0;
+            unsigned __int64 cur3 = (unsigned int)sub2->m10;
             do
             {
                 BSFixedString_dtor(cur2);
@@ -128,10 +126,8 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
         void* value22 = sub3->m0;
         if (sub3->m10 != 0)
         {
-            void* value17 = sub3->m0;
-            int value18 = sub3->m10;
-            void* cur4 = value17;
-            unsigned __int64 cur5 = (unsigned int)value18;
+            void* cur4 = sub3->m0;
+            unsigned __int64 cur5 = (unsigned int)sub3->m10;
             do
             {
                 BSFixedString_dtor(cur4);
@@ -153,10 +149,8 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
         void* value33 = sub4->m0;
         if (sub4->m10 != 0)
         {
-            void* value28 = sub4->m0;
-            int value29 = sub4->m10;
-            void* cur6 = value28;
-            unsigned __int64 cur7 = (unsigned int)value29;
+            void* cur6 = sub4->m0;
+            unsigned __int64 cur7 = (unsigned int)sub4->m10;
             do
             {
                 BSFixedString_dtor(cur6);
@@ -675,14 +669,8 @@ int GetIndexForDLCFilename(const char* apFilename)
 }   // namespace ns_GetIndexForDLCFilename
 
 // @f4 0x14292c030
-struct MemoryManager;
 struct Object;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSGameDataSystemUtility_dtor(Object* object);
 
 Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t flags)
@@ -690,9 +678,7 @@ Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t fl
     BSGameDataSystemUtility_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -106,12 +106,9 @@ public:
 	virtual ~BGSStoryManagerQuestFinder();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 extern void* BGSStoryManager_vftable[];
 void BSLog_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_BGSRegisteredStoryEvent(void*);
 
 void BGSStoryManager_dtor(BGSStoryManager* apThis)
@@ -121,11 +118,7 @@ void BGSStoryManager_dtor(BGSStoryManager* apThis)
 	if (u582)
 	{
 	BSLog_dtor(u582);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u582, false);
+	MemoryManager::Instance().Deallocate((void*)u582, false);
 	}
 	BGSStoryManagerQuestFinder* p482 = apThis->pVisitor;
 	if (p482)
@@ -242,10 +235,6 @@ extern BGSStoryEventManager &BSTSingletonImplicit_BGSStoryEventManager_QInstance
 extern TESObjectREFR *pPlayer;
 extern bool bEnableStoryManagerLogging_uValue_str;
 extern unsigned iStoryManagerLoggingEvent_uValue_str;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
 class BSLog {
 public:
@@ -261,9 +250,7 @@ public:
   bool bFolderExists, bFileOpen;
   unsigned char kLog[16];
   static __forceinline void *operator new(size_t n) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
   }
 };
 class BGSStoryManager {
@@ -468,8 +455,8 @@ public:
 
 void BGSStoryManager_Revert(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    reinterpret_cast<BGSStoryManagerQuestFinder*>(value1)->Revert();
+    const uint64_t visitor = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    reinterpret_cast<BGSStoryManagerQuestFinder*>(visitor)->Revert();
     *reinterpret_cast<uint32_t*>(self + 0x50) = (*reinterpret_cast<const uint32_t*>(self + 0x50) + 1);
 }
 }   // namespace ns_BGSStoryManager_Revert
@@ -1374,12 +1361,6 @@ void BGSStoryManagerTreeVisitor_dtor(BGSStoryManagerTreeVisitor* visitor)
 
 // @f4 0x1407f0570
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSStoryManagerQuestNode {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 struct BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int {
     void* Key;  // 00
     char pad08[8];
@@ -1394,11 +1375,7 @@ BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* BSTScatterTableE
     pNext = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1408,18 +1385,8 @@ BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* BSTScatterTableE
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTSetKeyValuePolicy {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -1433,21 +1400,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTSetKeyValuePolicy(BS
 
 // @f4 0x1407f0610
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRegisteredStoryEvent {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRegisteredStoryEvent(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1455,13 +1414,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRegisteredStoryEvent(OwnedObj
 
 // @f4 0x1407f0660
 namespace ns_BGSStoryManager_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSStoryManager_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSStoryManager_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1469,9 +1422,7 @@ void* BGSStoryManager_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSStoryManager_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1494,13 +1445,9 @@ struct BGSStoryManagerQuestFinder
     unsigned char m98; // +0x98
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSStoryManagerTreeVisitor_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_dtor_BGSStoryManagerQuestNode(void*);
 void* BSTScatterTableBase_dtor_TESQuest_BSTSetKeyValuePolicy(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1519,11 +1466,7 @@ void* BGSStoryManagerQuestFinder_scalar_deleting_dtor(BGSStoryManagerQuestFinder
     BSTArrayHeapAllocator_dtor(&apArg1->CursorAncestry_pBuffer);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1556,11 +1499,7 @@ struct BGSStoryManagerTreeVisitor {
     ItemArray CursorAncestry;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* BGSStoryManagerTreeVisitor_vftable;
-
-void MemoryManager_UpdateInitState(uint64_t*, int*);
 
 BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor_scalar_deleting_dtor(BGSStoryManagerTreeVisitor* visitor, int flags)
 {
@@ -1568,9 +1507,7 @@ BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor_scalar_deleting_dtor(BGSS
     visitor->CursorAncestry.Destroy();
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(visitor, false);
+        MemoryManager::Instance().Deallocate(visitor, false);
     }
 
     return visitor;
@@ -1579,13 +1516,7 @@ BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor_scalar_deleting_dtor(BGSS
 
 // @f4 0x1407f0800
 namespace ns_BSLog_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSLog_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSLog_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1593,20 +1524,13 @@ void* BSLog_scalar_deleting_dtor(void* object, uint32_t flags)
     BSLog_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_BSLog_scalar_deleting_dtor
 
 // @f4 0x1407f0860  bscore/BSTScatterTable.h:1665
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 template BSTScatterTableEntry<BGSRegisteredStoryEvent const*, BGSStoryManagerEventNode*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRegisteredStoryEvent const*, BGSStoryManagerEventNode*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407f08b0  bscore/BSTArray.inl:1188

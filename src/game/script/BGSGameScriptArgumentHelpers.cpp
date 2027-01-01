@@ -13,6 +13,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "NiPointer.h"
+#include "MemoryManager.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -59,8 +60,7 @@ struct SingleObjectRefrHandleArgument { layout::NiPointer_TESObjectREFR pArg; IV
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(SingleObjectRefrHandleArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
-    TESObjectREFR* value1 = apArg->m_pObject;
-    self->pArg.m_pObject = value1;
+    self->pArg.m_pObject = apArg->m_pObject;
     TESObjectREFR* value2 = apArg->m_pObject;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
@@ -205,8 +205,7 @@ struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachi
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(SingleActorArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
-    TESObjectREFR* value1 = apArg->m_pObject;
-    self->pArg.m_pObject = value1;
+    self->pArg.m_pObject = apArg->m_pObject;
     TESObjectREFR* value2 = apArg->m_pObject;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
@@ -225,15 +224,13 @@ struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachi
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 SingleActorArgument* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(SingleActorArgument* self, SingleActorArgument* aOther)
 {
-    TESObjectREFR* value1 = aOther->pArg.m_pObject;
-    self->pArg.m_pObject = value1;
+    self->pArg.m_pObject = aOther->pArg.m_pObject;
     TESObjectREFR* value2 = aOther->pArg.m_pObject;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
     }
     self->pArg.m_pObject = value2;
-    IVirtualMachine* value4 = aOther->rVM;
-    self->rVM = value4;
+    self->rVM = aOther->rVM;
     return self;
 }
 }   // namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers
@@ -444,10 +441,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -458,9 +451,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 

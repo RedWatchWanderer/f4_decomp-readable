@@ -248,8 +248,8 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allo
 
 void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x150);
-  int64_t value2 = ((size - 1 + value1) / value1) * value1;
+  uint64_t sysGranularity = *(uint64_t *)(self + 0x150);
+  int64_t value2 = ((size - 1 + sysGranularity) / sysGranularity) * sysGranularity;
   *(int64_t *)(self + 0x160) += value2;
                      (*(Scaleform::SysAllocPaged **)(self + 0x140))->Alloc((uint64_t)(value2), *(uint64_t *)(self + 0x158));
 }
@@ -407,8 +407,8 @@ void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t self,uint64_t ptr
 
 void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,int64_t size)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x150);
-  int64_t value2 = ((size - 1 + value1) / value1) * value1;
+  uint64_t sysGranularity = *(uint64_t *)(self + 0x150);
+  int64_t value2 = ((size - 1 + sysGranularity) / sysGranularity) * sysGranularity;
   *(int64_t *)(self + 0x160) -= value2;
                      (*(Scaleform::SysAllocPaged **)(self + 0x140))->Free((void *)ptr, (uint64_t)(value2), *(uint64_t *)(self + 0x158));
 }

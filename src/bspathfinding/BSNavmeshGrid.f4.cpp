@@ -84,30 +84,11 @@ void BSNavmeshGrid::SetBoundingExtents(const NiPoint3& aMin, const NiPoint3& aMa
 // @f4 0x14250cc30  bspathfinding/BSNavmeshGrid.cpp:323
 namespace ns_BSNavmeshGrid_Read {
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-
     void BSTArrayBase_ctor(BSTArrayBase* self);
     void BSTArrayBase_dtor(BSTArrayBase* self);
     void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
     void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self);
 }
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t a_size, unsigned int a_alignment, bool a_alignmentRequired);
-    void Deallocate(void* a_mem, bool a_alignmentRequired);
-
-protected:
-    static void UpdateInitState(char* a_buffer, unsigned int* a_initFence);
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -127,11 +108,11 @@ public:
     }
 
     void* operator new[](size_t a_size) {
-        return MemoryManager::GetSingleton()->Allocate(a_size, 0, false);
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
     void operator delete[](void* a_ptr) {
-        MemoryManager::GetSingleton()->Deallocate(a_ptr, false);
+        MemoryManager::Instance().Deallocate(a_ptr, false);
     }
 
     bool SetSize(unsigned int a_size);
@@ -199,12 +180,6 @@ void BSNavmeshGrid::Read(BSPathingStreamRead& arStream) {
 
 // @f4 0x14250ce80  bspathfinding/BSNavmeshGrid.cpp:358
 namespace ns_BSNavmeshGrid_CopyTo {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
 public:
@@ -227,9 +202,7 @@ public:
 
     static void* operator new[](size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* memory);
 };

@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "types/ScrapHeap.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402f8410  shared/tesforms/objects/BGSOutfit.cpp:38
 namespace ns_BGSOutfit_dtor {
@@ -257,20 +258,7 @@ protected:
     static void UpdateInitState(char* apManager, uint32_t* apState);
 
 public:
-    static MemoryManager& GetSingleton();
 };
-
-// The memory manager and its init state.  src: f4decomp_symbols.json
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BGSMod {
 namespace Template {
@@ -444,7 +432,7 @@ bool BGSOutfit::Load(TESFile* apFile)
         case CHUNK_INAM: {
             uint32_t uiChunkSize = apFile->m_actualChunkSize;
             uint32_t uiCount = uiChunkSize >> 2;
-            uint32_t* pFormIDs = static_cast<uint32_t*>(MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(uiChunkSize, 8));
+            uint32_t* pFormIDs = static_cast<uint32_t*>(::MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiChunkSize, 8));
             apFile->GetChunkData(pFormIDs, uiCount * 4);
             Unknown_FormArray& items = OutfitItemA;
             items.Reserve(uiCount);
@@ -460,7 +448,7 @@ bool BGSOutfit::Load(TESFile* apFile)
                     *pSlot = pItem;
                 }
             }
-            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pFormIDs);
+            ::MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pFormIDs);
             break;
         }
         }

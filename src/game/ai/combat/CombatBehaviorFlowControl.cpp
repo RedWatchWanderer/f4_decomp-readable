@@ -724,11 +724,6 @@ void CombatBehaviorLoop::Update()
 
 // @f4 0x1410c4150  game/ai/combat/CombatBehaviorFlowControl.cpp:421
 namespace ns_CombatBehaviorParallel_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* block, int mode);
 void CombatBehaviorThread_dtor(void* item);
 void BSTArrayBase_dtor(void* allocator);
 void BSTArrayHeapAllocator_dtor(void* array);
@@ -750,9 +745,7 @@ void CombatBehaviorParallel_dtor(CombatBehaviorParallel* array)
         if (item)
         {
             CombatBehaviorThread_dtor(item);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, item, 0);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
 
@@ -792,7 +785,7 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
 {
     uint64_t *v2;
     uint32_t addUninitialized;
-    uint8_t *v5;
+    uint8_t *childThread;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
     int64_t v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
@@ -803,13 +796,13 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
         BSTArrayBase_SetAllocSize(self + 0x10,(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
     }
     for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); ++v6) {
-        v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
+        childThread = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_1(self),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
         if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
-            *v2 = (uint64_t)(v5);
+            *v2 = (uint64_t)(childThread);
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;
@@ -821,11 +814,6 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
 
 // @f4 0x1410c4330  game/ai/combat/CombatBehaviorFlowControl.cpp:447
 namespace ns_CombatBehaviorParallel_Update {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
@@ -834,9 +822,7 @@ public:
   void Ascend();
   void Abort();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
   char pad000[0x138];
   CombatBehaviorTreeNode* pCurrentNode;
@@ -913,11 +899,6 @@ void CombatBehaviorParallel::Update() {
 
 // @f4 0x1410c4520  game/ai/combat/CombatBehaviorFlowControl.cpp:490
 namespace ns_CombatBehaviorParallel_Abort {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
@@ -925,9 +906,7 @@ public:
   void Ascend();
   void Abort();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
   char pad000[0x138];
   CombatBehaviorTreeNode* pCurrentNode;
@@ -1151,7 +1130,7 @@ void CombatBehaviorSpawnParallel::Enter()
     uint8_t *self = (uint8_t *)this;
     uint64_t *v2;
     uint32_t addUninitialized;
-    uint8_t *v5;
+    uint8_t *pchildThread;
     uint32_t i;
     uint32_t j;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
@@ -1159,13 +1138,13 @@ void CombatBehaviorSpawnParallel::Enter()
     int64_t v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
     for (j = 0; j < *(uint32_t *)(self + 0x20); ++j) {
         for (i = 0; i < *(uint32_t *)(v3 + 0x20); ++i) {
-            v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(i, false)));
+            pchildThread = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(i, false)));
             m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
             m_s38.f1 = self;
             addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_0(self),8);
             m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
             if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
-                *v2 = (uint64_t)(v5);
+                *v2 = (uint64_t)(pchildThread);
             }
         }
     }
@@ -1239,8 +1218,7 @@ extern float AITimer_fTimer;
 CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(CombatBehaviorDynamicConditionalNode* apThis, float afInterval)
 {
 	apThis->pChildThread = 0;
-	float v0 = AITimer_fTimer;
-	apThis->UpdateTimer_fStartTime = v0;
+	apThis->UpdateTimer_fStartTime = AITimer_fTimer;
 	apThis->UpdateTimer_fTargetTime = afInterval;
 	return apThis;
 }
@@ -1248,12 +1226,7 @@ CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(
 
 // @f4 0x1410c4a30  game/ai/combat/CombatBehaviorFlowControl.cpp:607
 namespace ns_CombatBehaviorDynamicConditionalNode_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
 void CombatBehaviorThread_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatBehaviorDynamicConditionalNode_dtor(CombatBehaviorDynamicConditionalNode* apArg1)
 {
@@ -1261,11 +1234,7 @@ void CombatBehaviorDynamicConditionalNode_dtor(CombatBehaviorDynamicConditionalN
     if (arg1 != 0)
     {
         CombatBehaviorThread_dtor(arg1);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
+        MemoryManager::Instance().Deallocate(arg1, false);
     }
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_dtor
@@ -1479,11 +1448,8 @@ struct Type
 	unsigned __int64 u158;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) Type* CombatBehaviorController_pCurrentThread;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void AITimer_LoadGame(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CombatBehaviorThread_ctor(unsigned __int64, unsigned __int64, Type*);
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(unsigned __int64, unsigned __int64);
 void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
@@ -1492,11 +1458,7 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameB
 {
 	AITimer_LoadGame(&UpdateTimer);
 	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x198, 0, false);
 	unsigned __int64 v1 = r2;
 	if (r2)
 	{

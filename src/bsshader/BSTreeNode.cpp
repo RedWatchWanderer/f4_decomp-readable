@@ -380,19 +380,11 @@ bool BSTreeNode_IsEqual(void)
 
 // @f4 0x1427d41d0  bsshader/BSTreeNode.cpp:75
 namespace ns_BSTreeNode_CreateObject {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, bool);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTreeNode_ctor(void*);
 
 void BSTreeNode_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 544, 16, true);
+    void* result = MemoryManager::Instance().Allocate(544, 16, true);
     if (result != 0) {
         BSTreeNode_ctor(result);
     }
@@ -723,19 +715,11 @@ void BSTreeNode::FindBones(NiAVObject* apAVObj)
 
 // @f4 0x1427d4750  bsshader/BSTreeNode.cpp:78
 namespace ns_CreateNS_BSTreeNode_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, bool);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTreeNode_ctor(void*);
 
 void CreateNS_BSTreeNode_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 544, 16, true);
+    void* result = MemoryManager::Instance().Allocate(544, 16, true);
     if (result != 0) {
         BSTreeNode_ctor(result);
     }
@@ -878,23 +862,23 @@ int DoFindBones_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoFindBones(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoFindBones_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoFindBones_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoFindBones(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoFindBones(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoFindBones
 
@@ -1042,7 +1026,6 @@ int Owner::DoFindBones_operator_call(NiAVObject* apAVObject)
 // @f4 0x1427d4c80
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTreeNode_dtor(void*, int);
 
@@ -1051,11 +1034,7 @@ void* BSTreeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

@@ -824,9 +824,9 @@ void* hkbEventRangeData_operator_assign(hkbEventRangeData* apArg1, hkbEventRange
     void* value3 = apArg2->m_event_m_payload;
     if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m_event_m_payload;
+        void* payload = apArg2->m_event_m_payload;
         HkAddReference(apArg2->m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {

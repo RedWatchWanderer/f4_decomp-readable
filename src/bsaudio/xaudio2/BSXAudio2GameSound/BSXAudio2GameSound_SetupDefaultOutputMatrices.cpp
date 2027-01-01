@@ -1,16 +1,11 @@
 #include <stddef.h>
+#include "MemoryManager.h"
 
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager *, unsigned *);
-void *MemoryManager_Allocate(HeapManager *, size_t, unsigned, bool);
 
 enum SampleHeap { sampleHeap };
 inline void *operator new[](size_t size, SampleHeap) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 typedef float Sample;
 struct SampleSource {

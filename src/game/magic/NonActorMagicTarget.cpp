@@ -241,11 +241,6 @@ void NonActorMagicTarget_dtor(NonActorMagicTarget* apThis)
 
 // @f4 0x140c78750
 namespace ns_NonActorMagicTarget_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // Stand-in for the member at 0x18; its destructor is MagicTarget_dtor.
 class MemberA_MagicTarget_dtor
 {
@@ -278,9 +273,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     char pad08[0x10];

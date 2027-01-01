@@ -47,8 +47,7 @@ void BSTValueEventSink_HUDTutorialTextEvent_ctor(void*);
 Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 tutorialTextModesA = nsHUDModes_QTutorialTextModesA();
-	unsigned __int64 v0 = tutorialTextModesA;
-	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
+	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, tutorialTextModesA);
 	apThis->pVtable = HUDTutorialText_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDTutorialText_vftable_BSTEventSink;
 	BSTValueEventSink_HUDTutorialTextEvent_ctor(&apThis->kf8);
@@ -423,12 +422,6 @@ LocalRecord::~LocalRecord()
 
 // @f4 0x140ae07d0
 namespace ns_BSTEventSink_HUDTutorialTextEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class HUDTutorialTextEvent;
 
 // src: RTTI (BSTEventSink<HUDTutorialTextEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -446,9 +439,7 @@ void* BSTEventSink<HUDTutorialTextEvent>::BSTEventSink_HUDTutorialTextEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -456,22 +447,14 @@ void* BSTEventSink<HUDTutorialTextEvent>::BSTEventSink_HUDTutorialTextEvent_scal
 
 // @f4 0x140ae08c0
 namespace ns_HUDTutorialText_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDTutorialText_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDTutorialText_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDTutorialText_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

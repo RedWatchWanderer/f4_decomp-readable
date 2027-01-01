@@ -93,7 +93,6 @@ inline uint32_t decref_16(int64_t * v1, int64_t * home_10)
 void TransitionState::Begin()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
 
     int64_t *spcameraRoot = nullptr;
     bool cameraRoot = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&spcameraRoot);
@@ -106,8 +105,7 @@ void TransitionState::Begin()
         *(uint64_t *)(self + 0x60) = appTimer_uiLastTime;
     }
     if (spcameraRoot != nullptr) {
-        v1 = spcameraRoot + 1;
-        decref_16(v1, spcameraRoot);
+        decref_16(spcameraRoot + 1, spcameraRoot);
     }
 }
 

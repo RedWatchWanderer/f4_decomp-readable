@@ -70,10 +70,7 @@ private:
 };
 extern unsigned __int64 appTimer, BSTimer_uiFrequency, ulTotalTime;
 extern unsigned MemoryManager_Instance_uiinitFence, uiCallsRunningTotal, uiInputsRunningTotal, uiOutputsRunningTotal;
-extern char MemoryManager_Instance_cbuffer[];
 extern __int64 BSTimer_GetHighPrecisionTime(const void *);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern bool BSMeshCombinerUtility_QComputeShaderEnabledS();
 extern void NiAVObject_Update(NiNode *, NiUpdateData &);
 extern void BSCoreMessage_DebugString(const char *, ...);
@@ -86,9 +83,7 @@ static inline unsigned Milliseconds() {
 NiNode *BSMeshCombiner::DoCombine(const char *apDebugRefname) {
     unsigned __int64 ulstart = Milliseconds();
     unsigned uiinputs = 0, outputCount = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NiNode *presult = new (MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 16, true)) NiNode(0);
+    NiNode *presult = new (MemoryManager::Instance().Allocate(0x140, 16, true)) NiNode(0);
     if (entries.size) {
         for (const DescEntry &entry : entries) {
             BSTriShape *shape = BSMeshCombinerUtility_QComputeShaderEnabledS() ? CombineSameFormatGPU(entry) : CombineSameFormat(entry);
@@ -543,7 +538,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
         }
     }
     uint32_t triangleTotal = 0;
-    unsigned int vertexTotal = 0;
+    unsigned int uitotalVerts = 0;
     uint64_t desc = Entry.uldesc;
     uint32_t extraBytes = 0;
     uint64_t newDesc = desc;
@@ -587,7 +582,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
             BSTriShape* pshape = Entry.shapes[k][i].shape;
             triangleTotal += Entry.shapes[k][i].triangleCount;
             if (BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet(&added, &pshape, &pshape)) {
-                vertexTotal += pshape->VertexCount;
+                uitotalVerts += pshape->VertexCount;
                 if (skinData)
                     skinData->AddShape(pshape);
             }
@@ -618,10 +613,10 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     }
 
     bool bprevHeapFlag = BSGraphics::EnableBypassHeap(true);
-    BSGraphics::StructuredBuffer* pshapeId = fullPrecision ? 0 : BSGraphics_gRenderer.CreateStructuredBuffer(4, vertexTotal, true, false, 0, false, false);
+    BSGraphics::StructuredBuffer* pshapeId = fullPrecision ? 0 : BSGraphics_gRenderer.CreateStructuredBuffer(4, uitotalVerts, true, false, 0, false, false);
     BSGraphics::IndexBuffer* indexBuffer = BSGraphics_gRenderer.CreateIndexBuffer(((indexTotal + 1) & ~1u) + 2, 0);
     BSGraphics_gRenderer.CreateBufferUAV(indexBuffer);
-    unsigned int dataSize = stride * vertexTotal;
+    unsigned int dataSize = stride * uitotalVerts;
     BSGraphics::VertexBuffer* vertexBuffer = BSGraphics_gRenderer.CreateVertexBuffer(dataSize, 0, (uint64_t)stride, newDesc);
     BSGraphics_gRenderer.CreateBufferUAV(vertexBuffer);
     BSGraphics::WaitBufferUntilReady((BSGraphics::Buffer*)vertexBuffer, false);
@@ -715,7 +710,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     vbData.SrcVertexDesc = BSGeometry_GetVertexDesc(firstShape); // BSGeometry::GetVertexDesc (src: PC_PDB_2019)
     vbData.DstVertexDesc = newDesc;
     vbData.VertSizeIncrease = extraBytes;
-    vbData.VertexCount = vertexTotal;
+    vbData.VertexCount = uitotalVerts;
     vbData.ShapeCount = itemCount;
     vbData.DoColorRemap = useAlpha;
     vbData.Is32BitsPosition = fullPrecision;
@@ -731,9 +726,9 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     BSTriShape* pshape;
     if (plodLevels[1] == 0 && plodLevels[2] == 0) {
         void* memory = MemoryManager::Instance().Allocate(0x170, 0x10, true);
-        pshape = memory ? (BSTriShape*)BSTriShape_ctor_uint64(memory, data, newDesc, vertexTotal, triangleTotal) : 0;
+        pshape = memory ? (BSTriShape*)BSTriShape_ctor_uint64(memory, data, newDesc, uitotalVerts, triangleTotal) : 0;
     } else {
-        pshape = (BSTriShape*)IRendererResourceManager_pInstance->CreateMeshLODTriShape(plodLevels, 3, newDesc, vertexTotal, triangleTotal, data);
+        pshape = (BSTriShape*)IRendererResourceManager_pInstance->CreateMeshLODTriShape(plodLevels, 3, newDesc, uitotalVerts, triangleTotal, data);
     }
     pshape->kModelBound.m_fRadius = bnd.m_fRadius;
     pshape->m_kLocal_m_Translate = bnd.m_kCenter;

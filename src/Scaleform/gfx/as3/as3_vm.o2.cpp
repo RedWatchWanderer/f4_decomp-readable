@@ -898,20 +898,16 @@ extern unsigned char Scaleform_GFx_AS3_MovieRoot_StickyVarNode_vftable[];
 uint64_t Scaleform_GFx_AS3_MovieRoot_StickyVarNode_ctor(uint64_t self, uint64_t name, uint64_t value, uint8_t permanent)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_MovieImpl_StickyVarNode_vftable);
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(name);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value131;
-    *reinterpret_cast<uint32_t*>(value131 + 0x18) = (*reinterpret_cast<const uint32_t*>(value131 + 0x18) + 1);
+    const uint64_t node = *reinterpret_cast<const uint64_t*>(name);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = node;
+    *reinterpret_cast<uint32_t*>(node + 0x18) = (*reinterpret_cast<const uint32_t*>(node + 0x18) + 1);
     *reinterpret_cast<uint64_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x18) = permanent;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_MovieRoot_StickyVarNode_vftable);
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(value);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value451;
-    const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = value511;
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value591;
-    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value + 0x18);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value671;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(value);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = *reinterpret_cast<const uint64_t*>(value + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = *reinterpret_cast<const uint64_t*>(value + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = *reinterpret_cast<const uint64_t*>(value + 0x18);
     const uint32_t value751 = *reinterpret_cast<const uint32_t*>(value);
     if (!(static_cast<int32_t>((value751 & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((value751 >> 9)) & 1) != 0) {
@@ -1407,11 +1403,11 @@ Traits* Scaleform_GFx_AS3_ClassTraits_Traits_ctor_AS3_All(Traits* apArg1, VM* vm
     apArg1->pParent = 0;
     apArg1->pVTable_pObject = 0;
     apArg1->pVTable_Owner = 1;
-    void* value2 = vm->MHeap;
+    void* mHeap = vm->MHeap;
     apArg1->InitScope_Data_Data = 0;
     apArg1->InitScope_Data_Size = 0;
     apArg1->InitScope_Data_Policy = 0;
-    (&apArg1->InitScope_Data_pHeap)[0] = value2;
+    (&apArg1->InitScope_Data_pHeap)[0] = mHeap;
     apArg1->RefCount |= 0x8000000;
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_Traits_vftable;
     (&apArg1->ITraits)[0] = 0;
@@ -1481,90 +1477,66 @@ static inline __int64 GetParent(__int64 a1)
 
 Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, __int64 ci)
 {
-    __int64 v1005;
-    __int64 v1006;
     Traits* v1007;
     __int64 v1017;
     __int64 retrieveParentClassTraits;
-    __int64 v1051;
-    __int64 v1052;
+    __int64 traitsClassClass;
+    __int64 iTraits;
     __int64 v1053;
-    __int64 v1054;
-    __int64 v1068;
-    void* v1069;
     __int64 v1097;
     unsigned char v1098;
-    unsigned int v1099;
+    unsigned int classMemberNum;
     __int64 v1100;
-    __int64 v1101;
-    __int64 v1102;
-    __int64 v1103;
-    unsigned int v1118;
     __int64 v1119;
     unsigned char v1120;
-    unsigned int v1121;
+    unsigned int classMethodNum;
     __int64 v1122;
-    __int64 v1125;
-    __int64 v1126;
     __int64 v1127;
-    unsigned int v1141;
     __int64 t18;
     __int64 t19;
     __int64 t24;
-    v1005 = ci;
-    v1006 = vm;
     v1007 = this;
     v1017 = (*(__int64*)((char*)(vm) + 240) != 0 && *Scaleform_GFx_AS3_VMAppDomain_Enabled != 0)
         ? GetParent(vm)
         : ((Scaleform::GFx::AS3::VM*)vm)->CurrentDomain;
-    retrieveParentClassTraits = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(v1006, v1005, v1017);
-    Scaleform_GFx_AS3_Traits_ctor(v1007, v1006, retrieveParentClassTraits, 1, 0);
+    retrieveParentClassTraits = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm, ci, v1017);
+    Scaleform_GFx_AS3_Traits_ctor(v1007, vm, retrieveParentClassTraits, 1, 0);
     v1007->m0 = (void*)&Scaleform_GFx_AS3_ClassTraits_Traits_vftable;
     v1007->ITraits = 0;
-    v1051 = *(__int64*)((char*)(v1006) + 464);
-    v1052 = *(__int64*)((char*)(v1051) + 200);
-    if (*(__int64*)((char*)(v1052) + 136) == 0) {
-        v1053 = *(__int64*)((char*)(v1052));
-        v1054 = v1052;
-        ((void (*)(__int64))(*(__int64*)((char*)(v1053) + 80)))(v1054);
+    traitsClassClass = *(__int64*)((char*)(vm) + 464);
+    iTraits = *(__int64*)((char*)(traitsClassClass) + 200);
+    if (*(__int64*)((char*)(iTraits) + 136) == 0) {
+        v1053 = *(__int64*)((char*)(iTraits));
+        ((void (*)(__int64))(*(__int64*)((char*)(v1053) + 80)))(iTraits);
     }
-    v1068 = *(__int64*)((char*)(v1052) + 136);
-    v1069 = &v1007->pConstructor;
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(v1069, v1068);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&v1007->pConstructor, *(__int64*)((char*)(iTraits) + 136));
     v1007->Flags |= 32;
     if (v1007->pParent == 0) {
         Scaleform_GFx_AS3_ClassTraits_Traits_RegisterSlots(v1007);
     }
-    v1097 = *(__int64*)((char*)(v1005));
+    v1097 = *(__int64*)((char*)(ci));
     v1098 = 0;
-    v1099 = *(unsigned short*)((char*)(v1097) + 8);
-    if ((int)(v1099) > 0) {
+    classMemberNum = *(unsigned short*)((char*)(v1097) + 8);
+    if ((int)(classMemberNum) > 0) {
         do {
             v1100 = (unsigned int)(v1098);
             t18 = v1100 << 1;
-            v1101 = v1100 + t18;
-            v1102 = *(__int64*)((char*)(v1005) + 24);
-            t19 = v1101 << 3;
-            v1103 = v1102 + t19;
-            Scaleform_GFx_AS3_Traits_AddSlot(v1007, v1103);
+            t19 = (v1100 + t18) << 3;
+            Scaleform_GFx_AS3_Traits_AddSlot(v1007, *(__int64*)((char*)(ci) + 24) + t19);
             v1098 = (unsigned char)(v1098 + 1);
-            v1118 = (unsigned int)(v1098);
-        } while ((int)(v1118) < (int)(v1099));
+        } while ((int)(v1098) < (int)(classMemberNum));
     }
-    v1119 = *(__int64*)((char*)(v1005));
+    v1119 = *(__int64*)((char*)(ci));
     v1120 = 0;
-    v1121 = *(unsigned short*)((char*)(v1119) + 6);
-    if ((int)(v1121) > 0) {
+    classMethodNum = *(unsigned short*)((char*)(v1119) + 6);
+    if ((int)(classMethodNum) > 0) {
         do {
             v1122 = (unsigned int)(v1120);
             t24 = v1122 << 1;
-            v1125 = v1122 + t24;
-            v1126 = v1125 << 4;
-            v1127 = v1126 + *(__int64*)((char*)(v1005) + 16);
-            Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo(v1007, v1005, v1127);
+            v1127 = ((v1122 + t24) << 4) + *(__int64*)((char*)(ci) + 16);
+            Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo(v1007, ci, v1127);
             v1120 = (unsigned char)(v1120 + 1);
-            v1141 = (unsigned int)(v1120);
-        } while ((int)(v1141) < (int)(v1121));
+        } while ((int)(v1120) < (int)(classMethodNum));
     }
     return v1007;
 }
@@ -1632,9 +1604,9 @@ void* Scaleform_GFx_AS3_ClassTraits_Traits_ctor_AS3_All_2(Traits* apArg1, VM* vm
     Scaleform_GFx_AS3_InstanceTraits_Traits* value4 = vm->TraitsClassClass->ITraits;
     if (vm->TraitsClassClass->ITraits->pConstructor_pObject == 0)
     {
-        void* value2 = vm->TraitsClassClass->ITraits;
+        void* iTraits = vm->TraitsClassClass->ITraits;
         vm->TraitsClassClass->ITraits->InitOnDemand();
-        value4 = (Scaleform_GFx_AS3_InstanceTraits_Traits*)value2;
+        value4 = (Scaleform_GFx_AS3_InstanceTraits_Traits*)iTraits;
     }
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, value4->pConstructor_pObject);
     apArg1->Flags |= 0x20;
@@ -4810,18 +4782,13 @@ void Scaleform_AutoPtr_dtor_ArrayPOD(AutoPtr* self)
 {
     ArrayPOD_unsigned_char* value101 = self->pObject;
     if (value101 != 0) {
-        const uint8_t value211 = self->Owner;
-        if (value211 != 0) {
+        if (self->Owner != 0) {
             self->Owner = false;
             const uint64_t value311 = reinterpret_cast<uint64_t>(value101->Data.Data);
             if (value311 != 0) {
-                const uint64_t value391 = Scaleform_Memory_pGlobalHeap;
-                const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value391);
-                reinterpret_cast<MemoryHeap*>(value391)->Free(value311);
+                reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value311);
             }
-            const uint64_t value521 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value521);
-            reinterpret_cast<DispatchInterface_41*>(value521)->Free(reinterpret_cast<uint64_t>(value101));
+            reinterpret_cast<DispatchInterface_41*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value101));
         }
         self->pObject = nullptr;
     }
@@ -4946,19 +4913,13 @@ void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_dtor(Scaleform_AutoPtr_Scaleform
 {
     VTable* value101 = self->pObject;
     if (value101 != 0) {
-        const uint8_t value211 = self->Owner;
-        if (value211 != 0) {
+        if (self->Owner != 0) {
             self->Owner = false;
-            const uint64_t value311 = value101->VTMethods.Data.Size;
             layout::AS3_Value* value351 = value101->VTMethods.Data.Data;
-            Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(value351, value311);
-            const uint64_t value441 = Scaleform_Memory_pGlobalHeap;
+            Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(value351, value101->VTMethods.Data.Size);
             layout::AS3_Value* value511 = value101->VTMethods.Data.Data;
-            const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value441);
-            reinterpret_cast<MemoryHeap*>(value441)->Free(reinterpret_cast<uint64_t>(value511));
-            const uint64_t value611 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value611);
-            reinterpret_cast<DispatchInterface_4a*>(value611)->Free(reinterpret_cast<uint64_t>(value101));
+            reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value511));
+            reinterpret_cast<DispatchInterface_4a*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value101));
         }
         self->pObject = nullptr;
     }
@@ -7471,17 +7432,17 @@ void Scaleform_GFx_AS3_SH2::Scaleform_GFx_AS3_SH2_dtor_2()
             void* __restrict value10;
             if (0 != (((uint8_t)(value->pCurrent->Flags >> 9) & 1)))
             {
-                Scaleform_GFx_AS3_Value* value3 = value->pCurrent;
-                void* value6 = value->pCurrent->Bonus;
+                Scaleform_GFx_AS3_Value* current = value->pCurrent;
+                void* oldBonus = value->pCurrent->Bonus;
                 if (--value->pCurrent->Bonus->RefCount == 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->Free(value6);
+                    Scaleform_Memory_pGlobalHeap->Free(oldBonus);
                 }
-                value3->Flags &= -0x220;
-                value3->Bonus = 0;
-                value3->m10 = 0;
-                value10 = value3;
-                value3->m18 = 0;
+                current->Flags &= -0x220;
+                current->Bonus = 0;
+                current->m10 = 0;
+                value10 = current;
+                current->m18 = 0;
             }
             else
             {
@@ -8080,21 +8041,20 @@ extern unsigned char Scaleform_GFx_AvmDisplayObjBase_vftable[];
 
 uint64_t Scaleform_GFx_AS3_AvmDisplayObj_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t oldClassName = *reinterpret_cast<const uint64_t*>(self + 0x20);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_AvmDisplayObj_vftable);
-    const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value3)->Free(value1);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value6 != 0) {
-        if ((static_cast<uint8_t>(value6) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x8) = value6 - 0x1;
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldClassName);
+    const uint64_t oldAs3CollectiblePtr = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldAs3CollectiblePtr != 0) {
+        if ((static_cast<uint8_t>(oldAs3CollectiblePtr) & 1) != 0) {
+            *reinterpret_cast<uint64_t*>(self + 0x8) = oldAs3CollectiblePtr - 0x1;
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
             return reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
         }
-        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6 + 0x20);
+        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(oldAs3CollectiblePtr + 0x20);
         if ((value7 & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(value6 + 0x20) = (value7 - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value6);
+            *reinterpret_cast<uint32_t*>(oldAs3CollectiblePtr + 0x20) = (value7 - 1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldAs3CollectiblePtr);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
             return reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
         }
@@ -8549,27 +8509,27 @@ struct Class {
 uint64_t Scaleform_GFx_AS3_Class_dtor(Class* typed1)
 {
     typed1->field0 = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Class_vftable);
-    const uint64_t value191 = typed1->pPrototype;
-    if (value191 != 0) {
-        if ((static_cast<uint8_t>(value191) & 1) != 0) {
-            typed1->pPrototype = value191 - 0x1;
+    const uint64_t oldPrototype = typed1->pPrototype;
+    if (oldPrototype != 0) {
+        if ((static_cast<uint8_t>(oldPrototype) & 1) != 0) {
+            typed1->pPrototype = oldPrototype - 0x1;
         } else {
-            const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value191 + 0x20);
+            const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldPrototype + 0x20);
             if ((value431 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(value191 + 0x20) = (value431 - 1);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value191);
+                *reinterpret_cast<uint32_t*>(oldPrototype + 0x20) = (value431 - 1);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldPrototype);
             }
         }
     }
-    const uint64_t value631 = typed1->ParentClass;
-    if (value631 != 0) {
-        if ((static_cast<uint8_t>(value631) & 1) != 0) {
-            typed1->ParentClass = value631 - 0x1;
+    const uint64_t oldParentClass = typed1->ParentClass;
+    if (oldParentClass != 0) {
+        if ((static_cast<uint8_t>(oldParentClass) & 1) != 0) {
+            typed1->ParentClass = oldParentClass - 0x1;
         } else {
-            const uint32_t value981 = *reinterpret_cast<const uint32_t*>(value631 + 0x20);
+            const uint32_t value981 = *reinterpret_cast<const uint32_t*>(oldParentClass + 0x20);
             if ((value981 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(value631 + 0x20) = (value981 - 1);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value631);
+                *reinterpret_cast<uint32_t*>(oldParentClass + 0x20) = (value981 - 1);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldParentClass);
             }
         }
     }
@@ -8771,24 +8731,13 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_AS3_Abc_ConstPool_dtor(uint64_t self)
 {
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x88);
-    reinterpret_cast<MemoryHeap*>(value1)->Free(value3);
-    const uint64_t value5 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x70);
-    reinterpret_cast<DispatchInterface_2b*>(value5)->Free(value6);
-    const uint64_t value9 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    reinterpret_cast<DispatchInterface_3c*>(value9)->Free(value10);
-    const uint64_t value13 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    reinterpret_cast<DispatchInterface_4d*>(value13)->Free(value14);
-    const uint64_t value17 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    reinterpret_cast<DispatchInterface_5e*>(value17)->Free(value18);
-    const uint64_t value21 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    return reinterpret_cast<DispatchInterface_74*>(value21)->Free(value22);
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x88));
+    reinterpret_cast<DispatchInterface_2b*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x70));
+    reinterpret_cast<DispatchInterface_3c*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x58));
+    reinterpret_cast<DispatchInterface_4d*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x40));
+    reinterpret_cast<DispatchInterface_5e*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x28));
+    const uint64_t oldConstInt = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    return reinterpret_cast<DispatchInterface_74*>(Scaleform_Memory_pGlobalHeap)->Free(oldConstInt);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_dtor
 
@@ -8957,12 +8906,8 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_AS3_Abc_Instance_dtor(uint64_t self)
 {
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    reinterpret_cast<MemoryHeap*>(value1)->Free(value3);
-    const uint64_t value5 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
-    return reinterpret_cast<DispatchInterface_2c*>(value5)->Free(value6);
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x30));
+    return reinterpret_cast<DispatchInterface_2c*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Instance_dtor
 
@@ -9398,9 +9343,9 @@ void Scaleform_GFx_AS3_LoadQueueEntry_dtor(LoadQueueEntry* apArg1)
         {
             if ((apArg1->mURLRequest->RefCount & 0x3fffff) != 0)
             {
-                void* value5 = apArg1->mURLRequest;
+                void* oldUrlRequest = apArg1->mURLRequest;
                 --apArg1->mURLRequest->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value5);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldUrlRequest);
             }
         }
     }
@@ -9414,9 +9359,9 @@ void Scaleform_GFx_AS3_LoadQueueEntry_dtor(LoadQueueEntry* apArg1)
         {
             if ((apArg1->mURLLoader->RefCount & 0x3fffff) != 0)
             {
-                void* value8 = apArg1->mURLLoader;
+                void* oldUrlLoader = apArg1->mURLLoader;
                 --apArg1->mURLLoader->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldUrlLoader);
             }
         }
     }
@@ -9430,9 +9375,9 @@ void Scaleform_GFx_AS3_LoadQueueEntry_dtor(LoadQueueEntry* apArg1)
         {
             if ((apArg1->mLoader->RefCount & 0x3fffff) != 0)
             {
-                void* value11 = apArg1->mLoader;
+                void* oldLoader = apArg1->mLoader;
                 --apArg1->mLoader->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value11);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldLoader);
             }
         }
     }
@@ -11693,8 +11638,8 @@ uint64_t Scaleform_GFx_AS3_ShapeObject_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_ShapeObject_vftable_RefCountBaseWeakSupport);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_ShapeObject_vftable_LogBase);
     *reinterpret_cast<uint64_t*>(self + 0x90) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_ShapeObject_vftable);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
-    if (value5 == 0) {
+    const uint64_t oldDrawing = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+    if (oldDrawing == 0) {
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0xc8);
         if (value6 == 0) {
             const uint64_t callResult1 = Scaleform_GFx_AS3_AvmDisplayObj_dtor(self + 0x90);
@@ -11704,7 +11649,7 @@ uint64_t Scaleform_GFx_AS3_ShapeObject_dtor(uint64_t self)
         const uint64_t callResult2 = Scaleform_GFx_AS3_AvmDisplayObj_dtor(self + 0x90);
         return Scaleform_GFx_DisplayObject_dtor(self);
     }
-    const uint64_t callResult1 = Scaleform_RefCountNTSImpl_Release(value5);
+    const uint64_t callResult1 = Scaleform_RefCountNTSImpl_Release(oldDrawing);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0xc8);
     if (value7 == 0) {
         const uint64_t callResult2 = Scaleform_GFx_AS3_AvmDisplayObj_dtor(self + 0x90);
@@ -11993,13 +11938,13 @@ extern "C" {
 }
 
 void Scaleform_Render_StrokeStyleType_dtor(void* self) {
-    void* ptr1 = ((Scaleform::Render::StrokeStyleType*)self)->pDashes;
-    if (ptr1 != nullptr) {
-        Scaleform_RefCountImpl_Release(ptr1);
+    void* oldDashes = ((Scaleform::Render::StrokeStyleType*)self)->pDashes;
+    if (oldDashes != nullptr) {
+        Scaleform_RefCountImpl_Release(oldDashes);
     }
-    void* ptr2 = ((Scaleform::Render::StrokeStyleType*)self)->pFill;
-    if (ptr2 != nullptr) {
-        Scaleform_RefCountImpl_Release(ptr2);
+    void* oldFill = ((Scaleform::Render::StrokeStyleType*)self)->pFill;
+    if (oldFill != nullptr) {
+        Scaleform_RefCountImpl_Release(oldFill);
     }
 }
 
@@ -12034,9 +11979,9 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
     }
     *(uint8_t **)v1 = v1;
     *(uint8_t **)(v1 + 8) = v1;
-    uint64_t v3 = self->States.Data.Size;
+    uint64_t size = self->States.Data.Size;
     uint64_t index = 0;
-    if (v3 != 0) {
+    if (size != 0) {
         do {
             v7 = *(int64_t *)(reinterpret_cast<int64_t>(self->States.Data.Data) + index * 8);
             if (v7 != 0) {
@@ -12050,7 +11995,7 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
                 (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,v7);
             }
             ++index;
-        } while (index < v3);
+        } while (index < size);
     }
     v7 = self->CatchTraits.Data.Size;
     uint64_t *v6 = (uint64_t *)(reinterpret_cast<int64_t>(self->CatchTraits.Data.Data) + (v7 - 1) * 8);
@@ -12986,27 +12931,27 @@ struct XMLSupportImpl {
 uint64_t Scaleform_GFx_AS3_XMLSupportImpl_dtor(XMLSupportImpl* typed1)
 {
     typed1->field0 = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_XMLSupportImpl_vftable);
-    const uint64_t value191 = typed1->TraitsXMLList;
-    if (value191 != 0) {
-        if ((static_cast<uint8_t>(value191) & 1) != 0) {
-            typed1->TraitsXMLList = value191 - 0x1;
+    const uint64_t oldTraitsXMLList = typed1->TraitsXMLList;
+    if (oldTraitsXMLList != 0) {
+        if ((static_cast<uint8_t>(oldTraitsXMLList) & 1) != 0) {
+            typed1->TraitsXMLList = oldTraitsXMLList - 0x1;
         } else {
-            const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value191 + 0x20);
+            const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldTraitsXMLList + 0x20);
             if ((value431 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(value191 + 0x20) = (value431 - 1);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value191);
+                *reinterpret_cast<uint32_t*>(oldTraitsXMLList + 0x20) = (value431 - 1);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldTraitsXMLList);
             }
         }
     }
-    const uint64_t value631 = typed1->TraitsXML;
-    if (value631 != 0) {
-        if ((static_cast<uint8_t>(value631) & 1) != 0) {
-            typed1->TraitsXML = value631 - 0x1;
+    const uint64_t oldTraitsXML = typed1->TraitsXML;
+    if (oldTraitsXML != 0) {
+        if ((static_cast<uint8_t>(oldTraitsXML) & 1) != 0) {
+            typed1->TraitsXML = oldTraitsXML - 0x1;
         } else {
-            const uint32_t value871 = *reinterpret_cast<const uint32_t*>(value631 + 0x20);
+            const uint32_t value871 = *reinterpret_cast<const uint32_t*>(oldTraitsXML + 0x20);
             if ((value871 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(value631 + 0x20) = (value871 - 1);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value631);
+                *reinterpret_cast<uint32_t*>(oldTraitsXML + 0x20) = (value871 - 1);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldTraitsXML);
             }
         }
     }
@@ -13336,18 +13281,13 @@ AutoPtr* Scaleform_AutoPtr_operator_assign_ArrayPOD(AutoPtr* self, uint64_t p)
     Scaleform_ArrayPOD_unsigned_char_2* value151 = self->pObject;
     if (reinterpret_cast<uint64_t>(value151) != p) {
         if (value151 != 0) {
-            const uint8_t value341 = self->Owner;
-            if (value341 != 0) {
+            if (self->Owner != 0) {
                 self->Owner = false;
                 const uint64_t value441 = reinterpret_cast<uint64_t>(value151->Data.Data);
                 if (value441 != 0) {
-                    const uint64_t value521 = Scaleform_Memory_pGlobalHeap;
-                    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value521);
-                    reinterpret_cast<MemoryHeap*>(value521)->Free(value441);
+                    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value441);
                 }
-                const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
-                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value651);
-                reinterpret_cast<DispatchInterface_4e*>(value651)->Free(reinterpret_cast<uint64_t>(value151));
+                reinterpret_cast<DispatchInterface_4e*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value151));
             }
         }
         self->pObject = reinterpret_cast<Scaleform_ArrayPOD_unsigned_char_2*>(p);
@@ -13439,19 +13379,13 @@ Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable* Scaleform_AutoPtr_Scaleform_GFx_AS3_
     VTable* value151 = self->pObject;
     if (reinterpret_cast<uint64_t>(value151) != p) {
         if (value151 != 0) {
-            const uint8_t value341 = self->Owner;
-            if (value341 != 0) {
+            if (self->Owner != 0) {
                 self->Owner = false;
-                const uint64_t value441 = value151->VTMethods.Data.Size;
                 layout::AS3_Value* value481 = value151->VTMethods.Data.Data;
-                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(value481, value441);
-                const uint64_t value571 = Scaleform_Memory_pGlobalHeap;
+                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(value481, value151->VTMethods.Data.Size);
                 layout::AS3_Value* value641 = value151->VTMethods.Data.Data;
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value571);
-                reinterpret_cast<MemoryHeap*>(value571)->Free(reinterpret_cast<uint64_t>(value641));
-                const uint64_t value741 = Scaleform_Memory_pGlobalHeap;
-                const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value741);
-                reinterpret_cast<DispatchInterface_57*>(value741)->Free(reinterpret_cast<uint64_t>(value151));
+                reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value641));
+                reinterpret_cast<DispatchInterface_57*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value151));
             }
         }
         self->pObject = reinterpret_cast<VTable*>(p);
@@ -13911,7 +13845,6 @@ void Scaleform_GFx_AS3_MultinameHash_Key_operator_assign_ClassTraits(Object*, un
 void Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_AS3_All_2(Object* apThis, Scaleform_HashNode_NodeRef* src)
 {
 	Scaleform_GFx_AS3_MultinameHash_Key_operator_assign_ClassTraits(apThis, src->pFirst);
-	Type1_8* v0 = src->pSecond;
 	apThis->Second = src->pSecond->u0;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_AS3_All_2
@@ -13971,7 +13904,6 @@ void Scaleform_GFx_AS3_MultinameHash_Key_operator_assign_bool(Scaleform_HashNode
 void Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_bool_2_Key_HashFunctor_NodeRef(Scaleform_HashNode* apThis, Scaleform_HashNode_NodeRef* src)
 {
 	Scaleform_GFx_AS3_MultinameHash_Key_operator_assign_bool(apThis, src->pFirst);
-	Type1_8* v0 = src->pSecond;
 	apThis->Second = src->pSecond->u0;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_bool_2_Key_HashFunctor_NodeRef
@@ -16460,29 +16392,18 @@ uint64_t Scaleform_GFx_AS3_CallFrame_operator_assign(uint64_t arg1, uint64_t arg
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2);
     *reinterpret_cast<uint8_t*>(arg1 + 0x1) = 1;
     *reinterpret_cast<uint8_t*>((arg1 + 0x58) - 0x58) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x50) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x48);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x48) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x40);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x40) = value8;
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x38);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x38) = value10;
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x30);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x30) = value12;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>((arg2 + 0x58) - 0x28);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x58) - 0x28) = value14;
-    const uint64_t value16 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x20);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x20) = value16;
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x18);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x18) = value18;
-    const uint64_t value20 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x10);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x10) = value20;
-    const uint64_t value22 = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x8) = value22;
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x50) = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x48) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x48);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x40) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x40);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x38) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x38);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x30) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x30);
+    *reinterpret_cast<uint32_t*>((arg1 + 0x58) - 0x28) = *reinterpret_cast<const uint32_t*>((arg2 + 0x58) - 0x28);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x20) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x20);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x18) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x18);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x10) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x10);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x8) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x8);
     Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3_All_2((arg1 + 0x58), (arg2 + 0x58));
-    const uint64_t value25 = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = value25;
+    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
     Scaleform_GFx_AS3_Value_Assign_AS3_All(arg1 + 0x68, arg2 + 0x68);
     return arg1;
 }
@@ -16817,18 +16738,16 @@ uint64_t Scaleform_Render_TreeNode_NodeData_operator_assign();
 NodeData* Scaleform_Render_TreeShape_NodeData_operator_assign(NodeData* arg1, NodeData* arg2)
 {
     Scaleform_Render_TreeNode_NodeData_operator_assign();
-    layout::Render_ShapeMeshProvider* value211 = arg2->pMeshProvider.pObject;
-    if (value211 != 0) {
-        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(value211) + 16)->AddRef();
+    layout::Render_ShapeMeshProvider* meshProvider = arg2->pMeshProvider.pObject;
+    if (meshProvider != 0) {
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(meshProvider) + 16)->AddRef();
     }
-    layout::Render_ShapeMeshProvider* value441 = arg1->pMeshProvider.pObject;
-    if (value441 != 0) {
-        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(value441) + 16)->Release();
+    layout::Render_ShapeMeshProvider* oldMeshProvider = arg1->pMeshProvider.pObject;
+    if (oldMeshProvider != 0) {
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(oldMeshProvider) + 16)->Release();
     }
-    layout::Render_ShapeMeshProvider* value671 = arg2->pMeshProvider.pObject;
-    arg1->pMeshProvider.pObject = value671;
-    const uint32_t value811 = *reinterpret_cast<uint32_t*>(&arg2->MorphRatio);
-    *reinterpret_cast<uint32_t*>(&arg1->MorphRatio) = value811;
+    arg1->pMeshProvider.pObject = arg2->pMeshProvider.pObject;
+    *reinterpret_cast<uint32_t*>(&arg1->MorphRatio) = *reinterpret_cast<uint32_t*>(&arg2->MorphRatio);
     return arg1;
 }
 }   // namespace ns_Scaleform_Render_TreeShape_NodeData_operator_assign
@@ -17348,8 +17267,7 @@ void* Scaleform_operator_add_char_GFx(void* apArg1, void* l, Scaleform_GFx_ASStr
     void* tmp2;
     auto t1 = apArg3->pNode->pData;
     void* result = Scaleform_String_ctor_uint64(&tmp, t1, apArg3->pNode->Size);
-    void* result2 = Scaleform_String_ctor_char_SF_String_2(&tmp2, l);
-    Scaleform_String_operator_add_SF_String(result2, apArg1, result);
+    Scaleform_String_operator_add_SF_String(Scaleform_String_ctor_char_SF_String_2(&tmp2, l), apArg1, result);
     Object3* sub = (Object3*)(((unsigned __int64)tmp2) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {

@@ -72,14 +72,11 @@ uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, FillStyleType* source)
 {
     if (p != 0) {
-        const uint32_t value211 = source->Color;
-        *reinterpret_cast<uint32_t*>(p) = value211;
-        layout::Render_ComplexFill* value251 = source->pFill.pObject;
-        if (value251 != 0) {
-            Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(value251));
+        *reinterpret_cast<uint32_t*>(p) = source->Color;
+        if (source->pFill.pObject != 0) {
+            Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(source->pFill.pObject));
         }
-        layout::Render_ComplexFill* value391 = source->pFill.pObject;
-        *reinterpret_cast<uint64_t*>(p + 0x8) = reinterpret_cast<uint64_t>(value391);
+        *reinterpret_cast<uint64_t*>(p + 0x8) = reinterpret_cast<uint64_t>(source->pFill.pObject);
         return p;
     } else {
         return static_cast<uint64_t>(0);
@@ -934,9 +931,9 @@ extern unsigned char Scaleform_GFx_Resource_vftable[];
 uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(ShapeBaseCharacterDef* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_ShapeBaseCharacterDef_vftable);
-    layout::Render_ShapeMeshProvider* value191 = self->pShapeMeshProvider.pObject;
-    if (value191 != 0) {
-        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(value191) + 16)->Release();
+    layout::Render_ShapeMeshProvider* shapeMeshProvider = self->pShapeMeshProvider.pObject;
+    if (shapeMeshProvider != 0) {
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(shapeMeshProvider) + 16)->Release();
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
@@ -1184,9 +1181,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
     uint32_t outputValue1 = 0x103;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_259_Alloc
@@ -1395,9 +1392,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t self)
 {
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
     uint32_t outputValue1 = 0x47;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->AllocAutoHeap(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->AllocAutoHeap(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
     if (callResult1 != 0) {
         const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, self);
         return callResult2;
@@ -1772,11 +1769,9 @@ struct ComplexFill
 
 unsigned char FillStyleSwfReader::HasTextureFill()
 {
-	ComplexFill* v0 = FillStyle->pFill;
-	FillStyleType* v1 = FillStyle;
-	if (v0)
+	if (FillStyle->pFill)
 	{
-	if (v0->pImage || v0->BindIndex != 0xffffffff)
+	if (FillStyle->pFill->pImage || FillStyle->pFill->BindIndex != 0xffffffff)
 	{
 	return 1;
 	}
@@ -1814,7 +1809,6 @@ struct ComplexFill
 unsigned char StrokeStyleSwfReader::HasTextureFill()
 {
 	ComplexFill* p182 = StrokeStyle->pFill;
-	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
 	if (p182->pImage || p182->BindIndex != 0xffffffff)
@@ -1913,7 +1907,6 @@ struct ComplexFill
 unsigned char StrokeStyleSwfReader::NeedsResolving()
 {
 	ComplexFill* p182 = StrokeStyle->pFill;
-	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
 	if (p182->BindIndex != 0xffffffff)

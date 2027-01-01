@@ -274,16 +274,11 @@ void PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
-    const float value4 = *reinterpret_cast<const float*>(self + 0x160);
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value4);
-    const float value7 = *reinterpret_cast<const float*>(self + 0x164);
-    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value7);
-    const float value10 = *reinterpret_cast<const float*>(self + 0x168);
-    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(value10);
-    const float value13 = *reinterpret_cast<const float*>(self + 0x16c);
-    reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(value13);
-    const float value16 = *reinterpret_cast<const float*>(self + 0x170);
-    reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(value16);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x160));
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x164));
+    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x168));
+    reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x16c));
+    reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x170));
 }
 }   // namespace ns_PathingRequestLOS_Write
 
@@ -621,13 +616,7 @@ ObjectReference& ObjectReference::BSTSmartPointer_operator_assign_BSPathingLOSGr
 
 // @f4 0x1407974f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestLOS {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)
@@ -636,12 +625,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -650,13 +634,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObje
 
 // @f4 0x140797540
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestLOS {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)
@@ -665,12 +643,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -679,13 +652,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObje
 
 // @f4 0x140797590
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestLOS {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)
@@ -694,12 +661,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -716,12 +678,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -729,32 +685,21 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestLOS_ScalarDeletin
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x140797630
 namespace ns_PathingRequestLOS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingRequestLOS_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PathingRequestLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PathingRequestLOS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -762,14 +707,9 @@ void* PathingRequestLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1407976b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Create {
-class MemoryManager;
 class PathingRequestLOS;
 class BSPathingRequest;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern PathingRequestLOS* PathingRequestLOS_ctor(void* storage);
 
 template <class Derived, class Base>
@@ -786,12 +726,9 @@ public:
 PathingRequestLOS* BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x178;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return PathingRequestLOS_ctor(storage);
     }

@@ -15,6 +15,7 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413b4c40  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:94
 // src: STRING "VisualEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x3C and
@@ -118,10 +119,6 @@ bool BGSBGSReferenceEffectBindings_lambda_718b3eff_helper_func_cdecl(void* aHand
 
 // @f4 0x1413b52b0
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSReferenceEffect {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSReferenceEffect(void* apArg1, int apArg2)
@@ -129,11 +126,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSReferenceEffect(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -141,10 +134,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSReferenceEffect(void* apA
 
 // @f4 0x1413b5310
 namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_BGSReferenceEffect {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction3_scalar_deleting_dtor_BGSReferenceEffect(void* apArg1, int apArg2)
@@ -152,11 +141,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_BGSReferenceEffect(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

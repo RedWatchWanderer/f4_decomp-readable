@@ -499,10 +499,9 @@ uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        uint32_t result2 = BGSMessage_GetConvertedDescription(value1, (self + 0x10));
-        *reinterpret_cast<uint32_t*>((self + 0x30)) = result2;
+    char* messageForm = *reinterpret_cast<char**>(self);
+    if (messageForm != 0) {
+        *reinterpret_cast<uint32_t*>((self + 0x30)) = BGSMessage_GetConvertedDescription(messageForm, (self + 0x10));
     }
 }
 
@@ -651,8 +650,7 @@ uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* self, char* arDa
 {
     char* value1 = *reinterpret_cast<char**>(arData);
     if (value1 != 0) {
-        uint32_t result2 = BGSMessage_GetConvertedDescription(value1, (arData + 0x10));
-        *reinterpret_cast<uint32_t*>((arData + 0x30)) = result2;
+        *reinterpret_cast<uint32_t*>((arData + 0x30)) = BGSMessage_GetConvertedDescription(value1, (arData + 0x10));
     }
     return 1;
 }
@@ -791,27 +789,26 @@ uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t
 {
   int64_t index2;
 
-  uint32_t *value1 = (uint32_t *)(self + 0x40);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  SpinLockGuard guard((BSSpinLock *)(self + 0x40));
   uint32_t activeArray_iSize = ((fields::HelpMessageManager *)self)->ActiveArray_iSize;
-  uint32_t value4 = 0xffffffff;
+  uint32_t result = 0xffffffff;
   uint32_t index = 0;
   if (activeArray_iSize != 0) {
     index2 = 0;
     do {
-      if (value4 != 0xffffffff) break;
+      if (result != 0xffffffff) break;
       if (*(int64_t *)(index2 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) == *aTargetValue) {
-        value4 = index;
+        result = index;
       }
       ++index;
       index2 += 0x40;
     } while (index < activeArray_iSize);
   }
-  if (value4 < activeArray_iSize) {
-    *(uint8_t *)((uint64_t)value4 * 0x40 + 0x39 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) = 0;
+  if (result < activeArray_iSize) {
+    *(uint8_t *)((uint64_t)result * 0x40 + 0x39 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) = 0;
   }
 
-  return value4;
+  return result;
 }
 }   // namespace ns_HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage
 
@@ -934,23 +931,16 @@ void BSFixedString_ctor_2(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* HelpMessageManager_Data_ctor(char* self, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(self) = value1;
+    *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(arg1);
     BSFixedString_ctor_2((self + 0x8), (arg1 + 0x8));
     BSFixedString_ctor_2((self + 0x10), (arg1 + 0x10));
     BSFixedString_ctor_2((self + 0x18), (arg1 + 0x18));
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
-    *reinterpret_cast<uint32_t*>((self + 0x24)) = value6;
-    uint32_t value7 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
-    *reinterpret_cast<uint32_t*>((self + 0x28)) = value7;
-    uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
-    *reinterpret_cast<uint32_t*>((self + 0x2C)) = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x30));
-    *reinterpret_cast<uint32_t*>((self + 0x30)) = value9;
-    uint32_t value10 = *reinterpret_cast<uint32_t*>((arg1 + 0x34));
-    *reinterpret_cast<uint32_t*>((self + 0x34)) = value10;
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
+    *reinterpret_cast<uint32_t*>((self + 0x2C)) = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
+    *reinterpret_cast<uint32_t*>((self + 0x30)) = *reinterpret_cast<uint32_t*>((arg1 + 0x30));
+    *reinterpret_cast<uint32_t*>((self + 0x34)) = *reinterpret_cast<uint32_t*>((arg1 + 0x34));
     uint8_t value11 = *((arg1 + 0x38));
     *((self + 0x38)) = value11;
     uint8_t value12 = *((arg1 + 0x39));

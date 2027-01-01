@@ -3,13 +3,13 @@
 #include <memory>
 #include "types/BSFixedStringCS.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x140ae2ed0
 // Queues one HUD message. The message is built out of the HUD heap (the
 // thread-local heap selector picks it for the scope of the call) and handed to
 // the message queue as an owned pointer.
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned int etMemContextS;
 extern class UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -20,24 +20,10 @@ enum UI_MESSAGE_TYPE
 
 // The memory manager and its allocation entry point; the manager initialises
 // itself on the first allocation.
-class MemoryManager
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abZero);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apuiFence);
-
-    friend void* operator new(size_t uiSize);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 inline void* operator new(size_t uiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(uiSize, 0, false);
+    return MemoryManager::Instance().Allocate(uiSize, 0, false);
 }
 
 // Selects the thread's heap for the duration of a scope; the previous heap id

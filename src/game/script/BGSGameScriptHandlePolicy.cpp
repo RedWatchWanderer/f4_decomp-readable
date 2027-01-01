@@ -467,37 +467,23 @@ unsigned char BSInputEnableManager_IsLayerInUse(__int64, __int64);
 
 unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 self, unsigned __int64 auiHandle)
 {
-    __int64 v1003;
     __int64 v1004;
-    __int64 v1005;
-    unsigned int v1006;
     __int64 v1007;
-    unsigned int v1008;
     __int64 v1009;
     __int64 v1014;
     unsigned int v1023;
     __int64 v1024;
-    unsigned char v1039;
     __int64 formByNumericID;
-    unsigned char v1054;
     __int64 inventoryObjectBase;
-    unsigned char v1070;
-    unsigned int v1071;
     __int64 formByNumericID2;
-    unsigned char v1085;
     __int64 v1086;
-    unsigned char v1087;
     unsigned char t20;
-    v1003 = (__int64)(auiHandle);
-    v1004 = (__int64)((unsigned __int64)(v1003) >> (unsigned char)48);
+    v1004 = (__int64)((unsigned __int64)(auiHandle) >> (unsigned char)48);
     if ((unsigned short)(v1004) == (unsigned short)0) {
-        v1005 = (__int64)(auiHandle);
-        v1006 = (unsigned int)(65535);
-        v1007 = (__int64)((unsigned __int64)(v1005) >> (unsigned char)32);
-        v1008 = (unsigned int)(auiHandle);
-        if ((unsigned short)(v1007) != (unsigned short)(v1006)) {
+        v1007 = (__int64)((unsigned __int64)(auiHandle) >> (unsigned char)32);
+        if ((unsigned short)(v1007) != (unsigned short)(65535)) {
             v1009 = (unsigned int)0;
-            v1014 = TESForm_GetFormByNumericID((int)(v1008));
+            v1014 = TESForm_GetFormByNumericID((int)(auiHandle));
             if (v1014 != (__int64)0) {
                 if (*(unsigned char*)((char*)(v1014) + 26) == (unsigned char)80) {
                     v1023 = (unsigned int)((unsigned short)(v1007));
@@ -506,31 +492,25 @@ unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 self, unsi
                     v1009 = v1014;
                 }
             }
-            v1039 = (unsigned char)(v1009 != (__int64)0);
-            return v1039;
+            return (unsigned char)(v1009 != (__int64)0);
         }
-        formByNumericID = TESForm_GetFormByNumericID((int)(v1008));
-        v1054 = (unsigned char)(formByNumericID != (__int64)0);
-        return v1054;
+        formByNumericID = TESForm_GetFormByNumericID((int)(auiHandle));
+        return (unsigned char)(formByNumericID != (__int64)0);
     }
     if ((unsigned short)(v1004) == (unsigned short)1) {
         inventoryObjectBase = GameScript_GetInventoryObjectBase((__int64)(auiHandle >> (unsigned char)32), (__int64)(auiHandle));
-        v1070 = (unsigned char)(inventoryObjectBase != (__int64)0);
-        return v1070;
+        return (unsigned char)(inventoryObjectBase != (__int64)0);
     }
     if ((unsigned short)(v1004) == (unsigned short)2) {
-        v1071 = (unsigned int)(auiHandle);
-        formByNumericID2 = TESForm_GetFormByNumericID((int)(v1071));
-        v1085 = (unsigned char)(formByNumericID2 != (__int64)0);
-        return v1085;
+        formByNumericID2 = TESForm_GetFormByNumericID((int)(auiHandle));
+        return (unsigned char)(formByNumericID2 != (__int64)0);
     }
     if ((unsigned short)(v1004) == (unsigned short)3) {
         v1086 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
         t20 = BSInputEnableManager_IsLayerInUse(v1086, (__int64)(auiHandle));
         return t20;
     }
-    v1087 = (unsigned char)0;
-    return v1087;
+    return (unsigned char)0;
 }
 }   // namespace ns_GameScript_HandlePolicy_IsHandleObjectAvailable
 
@@ -587,8 +567,7 @@ uint64_t GameScript_HandlePolicy_GetHandleScriptsMovedFrom(uint64_t self, uint64
     if (static_cast<uint32_t>((ahNewHandle >> 0x30)) == 1) {
         TESObjectREFR* poriginalRef = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
         if (poriginalRef != 0) {
-            const uint32_t value4 = poriginalRef->iFormID;
-            return (static_cast<uint64_t>(value4) | 0xffff00000000ULL);
+            return (static_cast<uint64_t>(poriginalRef->iFormID) | 0xffff00000000ULL);
         }
         return callResult1;
     }
@@ -1773,14 +1752,13 @@ unsigned int GameScript_GetAlias(unsigned short ausAliasID, unsigned int auiForm
 #endif
 {
 	Result0* pform = TESForm_GetFormByNumericID(auiFormID);
-	Result0* v0 = pform;
-	if (v0)
+	if (pform)
 	{
-	if (v0->cFormType == 0x50)
+	if (pform->cFormType == 0x50)
 	{
 	if (ausAliasID != 0xffff)
 	{
-	return TESQuest_GetAlias_uint(v0, ausAliasID);
+	return TESQuest_GetAlias_uint(pform, ausAliasID);
 	}
 	}
 	}
@@ -1826,11 +1804,11 @@ struct Cls {
 
 extern "C" uint32_t GameScript_FindBaseObjVisitor_operator_call_ExtraDataList(Cls* self, void* arExtra)
 {
-    uint16_t local30 = 0;
+    uint16_t usinventoryID = 0;
     uint32_t uicontainerID = 0;
     uint32_t edi = 0;
-    ExtraDataList_GetUniqueID(arExtra, &local30, &uicontainerID);
-    if (local30 == self->usTargetInventoryID) {
+    ExtraDataList_GetUniqueID(arExtra, &usinventoryID, &uicontainerID);
+    if (usinventoryID == self->usTargetInventoryID) {
         self->pFoundObj = self->pCurrentObj;
     }
     uint8_t dil = (self->pFoundObj == nullptr) ? 1 : 0;
@@ -2436,26 +2414,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor(vo
 
 // @f4 0x1412e5d40  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindRefrObjVisitor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2798,26 +2757,7 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_3c69f32d(Context* a
 
 // @f4 0x1412e6000  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2999,10 +2939,6 @@ template bool BSTDefaultScatterTable<unsigned __int64, bool>::TableKernel::GetAt
 
 // @f4 0x1412e6400  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 template void BSTDefaultScatterTable<unsigned __int64, unsigned int>::TableBase::KillTable(void (&)(const unsigned __int64&, const unsigned int&), bool);
 
 // @f4 0x1412e64c0  bscore/BSTScatterTable.h:962
@@ -3013,11 +2949,6 @@ namespace ns_BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor {
 struct EntryOwner;
 struct EntryKey;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void GameScript_MergeHandlePromoteFunctor_operator_call(EntryOwner* owner, EntryKey* key, uint8_t value);
 
 struct BSTScatterTableEntry_unsigned___int64_bool
@@ -3040,9 +2971,7 @@ struct EntryTable
 
 inline void FreeEntries(BSTScatterTableEntry_unsigned___int64_bool* entries)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
+    MemoryManager::Instance().Deallocate(entries, false);
 }
 
 void BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor(EntryTable* table, EntryOwner* aFunctor, bool abFreeMemory)
@@ -3113,7 +3042,6 @@ uint32_t GameScript_FindActiveEffectFunctor_operator_call(char* arg0, char* arsp
                 if (value4 != 0) {
                     long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
                     if (interlockedDecrement == 0) {
-                        char* value7 = *reinterpret_cast<char**>(value4);
                         (*reinterpret_cast<void (***)(char*, uint32_t, char*)>(value4))[0](value4, 1, value1);
                     }
                 }
@@ -3121,8 +3049,7 @@ uint32_t GameScript_FindActiveEffectFunctor_operator_call(char* arg0, char* arsp
         }
     }
     char* value13 = *reinterpret_cast<char**>((arg0 + 0x8));
-    bool value14 = value13 == 0;
-    return value14;
+    return value13 == 0;
 }
 }   // namespace ns_GameScript_FindActiveEffectFunctor_operator_call
 
@@ -3200,8 +3127,8 @@ int GameScript_FindUniqueIDVisitor_operator_call(Object* apArg1, void* arExtra)
     {
         NiRefObject* sub = (NiRefObject*)&value6->m20;
         int value8 = apArg1->eResult;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -3220,12 +3147,10 @@ uint8_t GameScript_PersistObject(char*);
 uint32_t GameScript_HandlePromoteFunctor_operator_call(char* arg0, char* akHandle, uint8_t abWantPersist, char* arbShouldDelete)
 {
     if (abWantPersist != 0) {
-        uint8_t result2 = GameScript_PersistObject(akHandle);
-        *arbShouldDelete = result2;
+        *arbShouldDelete = GameScript_PersistObject(akHandle);
         return BSContainer::Continue;
     }
-    uint8_t result1 = GameScript_ReleaseObject(akHandle);
-    *arbShouldDelete = result1;
+    *arbShouldDelete = GameScript_ReleaseObject(akHandle);
     return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_HandlePromoteFunctor_operator_call
@@ -3502,21 +3427,13 @@ BSContainer::ForEachResult GameScript::MergeHandlePromoteFunctor::operator()(uns
 
 // @f4 0x1412e7320
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3524,18 +3441,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy(OwnedO
 
 // @f4 0x1412e7370
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool(void** self, uint32_t flags) {
@@ -3549,10 +3456,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool(void** self, uint32_
 
 // @f4 0x1412e73c0
 namespace ns_GameScript_BaseHandleReaderWriter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_IHandleReaderWriter_dtor(void*, int);
 
 void* GameScript_BaseHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3560,11 +3463,7 @@ void* GameScript_BaseHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int a
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3572,10 +3471,6 @@ void* GameScript_BaseHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1412e7420
 namespace ns_GameScript_DataFileHandleReaderWriter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_IHandleReaderWriter_dtor(void*, int);
 
 void* GameScript_DataFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3583,11 +3478,7 @@ void* GameScript_DataFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3595,10 +3486,6 @@ void* GameScript_DataFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
 
 // @f4 0x1412e7480
 namespace ns_BSScript_IHandleReaderWriter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_IHandleReaderWriter_dtor(void*, int);
 
 void* BSScript_IHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3606,11 +3493,7 @@ void* BSScript_IHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3618,10 +3501,6 @@ void* BSScript_IHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x1412e74e0
 namespace ns_GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_IHandleReaderWriter_dtor(void*, int);
 
 void* GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3629,11 +3508,7 @@ void* GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3848,20 +3723,13 @@ template void BSTDefaultScatterTable<unsigned __int64, bool>::TableBase::Rehash(
 
 // @f4 0x1412e8060  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSInputEnableLayer {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
-
 class BSInputEnableLayer;
 extern unsigned int BSInputEnableLayer_DecRef(BSInputEnableLayer *self);
 
 class BSInputEnableLayer {
 public:
     static void operator delete(void* storage) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
 };
 
@@ -3944,10 +3812,8 @@ void ExtraDataList_SetUniqueID(ExtraDataList*, uint16_t, uint32_t);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, layout::BGSInventoryItem_Stack* arStack)
 {
-    uint16_t v1 = *reinterpret_cast<uint16_t*>((self + 0x1C));
-    uint32_t v2 = *reinterpret_cast<uint32_t*>((self + 0x18));
-    ExtraDataList* v3 = arStack->spExtra.pPtr;
-    ExtraDataList_SetUniqueID(v3, v1, v2);
+    ExtraDataList* extra = arStack->spExtra.pPtr;
+    ExtraDataList_SetUniqueID(extra, *reinterpret_cast<uint16_t*>((self + 0x1C)), *reinterpret_cast<uint32_t*>((self + 0x18)));
     *((self + 0x1E)) = 0x1;
 }
 
@@ -4196,12 +4062,8 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int GameScript_PersistObject_data;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* GameScript_kPersistedInputLayers;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
@@ -4216,20 +4078,15 @@ void atexit_GameScript_kPersistedInputLayers()
         if (GameScript_PersistObject_data != 0)
         {
             void* value = GameScript_kPersistedInputLayers;
-            int value2 = GameScript_PersistObject_data;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)GameScript_PersistObject_data;
             void* value5;
             do
             {
                 value5 = cur->m0;
                 if (cur->m0 != 0 && BSInputEnableLayer_DecRef(cur->m0) == 0)
                 {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                    {
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
+                    MemoryManager::Instance().Deallocate(value5, false);
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
                 --cur2;

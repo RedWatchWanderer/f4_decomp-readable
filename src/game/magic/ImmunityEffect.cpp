@@ -287,11 +287,10 @@ char* ImmunityEffect_ctor(char* self, Actor* apCaster, MagicItem* apSpell, Effec
 {
     ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     *reinterpret_cast<char**>(self) = ImmunityEffect_vftable;
-    layout::EffectSetting* result2 = ActiveEffect_QEffectSetting(self);
-    TESForm* pform = result2->data.pAssociatedForm;
+    layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting(self);
+    TESForm* pform = effectSetting->data.pAssociatedForm;
     if (pform != 0) {
-        uint8_t value4 = pform->cFormType;
-        if (value4 == 0xC) {
+        if (pform->cFormType == 0xC) {
             char* value5 = *reinterpret_cast<char**>((reinterpret_cast<char*>(pform) + 0x20));
             *reinterpret_cast<char**>((self + 0x98)) = value5;
         }
@@ -316,10 +315,7 @@ void* ScalarDeletingDestructor(ImmunityEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -20,6 +20,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSInventoryItem.h"
 #include "types/BGSEquipSlot.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ca6040  game/misc/ActorUtils.cpp:465
 namespace ns_ActorUtils_CalculateDamageTypeResistances {
@@ -1071,26 +1072,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 
 // @f4 0x140ca9670  game/misc/ActorUtils.cpp:392
 namespace ns_ResistanceCollection_ctor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-class ScrapHeap;
-
 // src: PC_PDB_2019 (class name and the bound members)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 extern char BSTScatterTableKernel_deadbeef_BGSDamageType[];   // the scatter table's end-of-chain sentinel ("deadbeef")
 
@@ -1098,7 +1080,7 @@ extern char BSTScatterTableKernel_deadbeef_BGSDamageType[];   // the scatter tab
 struct ScrapHashMap {
     // The scrap-heap allocator: the heap, then the entry block.  Reasoned layout.
     struct ScrapAllocator {
-        ScrapAllocator() : pScrapHeap(MemoryManager::GetSingleton().GetThreadScrapHeap()) {}
+        ScrapAllocator() : pScrapHeap(MemoryManager::Instance().GetThreadScrapHeap()) {}
 
         ScrapHeap* pScrapHeap;
         void* pEntries;

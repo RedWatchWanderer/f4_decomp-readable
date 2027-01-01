@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/NiRTTI.h"
 
 // @f4 0x141c77d10  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:75
@@ -47,12 +47,7 @@ bool NiPSysResetOnLoopCtlr_IsEqual(void)
 
 // @f4 0x141c77d60  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:72
 namespace ns_NiPSysResetOnLoopCtlr_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct TimeController
 {
@@ -100,11 +95,9 @@ NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr_CreateObject()
 {
     AllocationContextScope scope;
     scope.Enter(0x3e);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     NiPSysResetOnLoopCtlr* controller = static_cast<NiPSysResetOnLoopCtlr*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysResetOnLoopCtlr), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(NiPSysResetOnLoopCtlr), 0, false));
     if (controller)
     {
         NiTimeController_ctor(controller);
@@ -189,10 +182,6 @@ void CreateNS_NiPSysResetOnLoopCtlr_Create(void)
 }
 
 // @f4 0x141c77f20
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTimeController_dtor(void*, int);
 
 void* NiPSysResetOnLoopCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -200,11 +189,7 @@ void* NiPSysResetOnLoopCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiTimeController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

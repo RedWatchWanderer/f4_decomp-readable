@@ -32,9 +32,6 @@ namespace ns_BGSRefAlias_dtor {
 // BGSRefAlias destructor: frees the owned fill data, removes this alias from the global alias maps (deleting the
 // mapped values), then runs the base alias destructor.  src: RTTI (vtables of BGSRefAlias and BGSBaseAlias)
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -141,9 +138,7 @@ BGSRefAlias::~BGSRefAlias()
     void* fill = fillData;
     if (fill) {
         TESCondition_dtor(fill);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(fill, false);
+        MemoryManager::Instance().Deallocate(fill, false);
     }
 
     uint32_t hash;
@@ -217,9 +212,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(value, false);
+                MemoryManager::Instance().Deallocate(value, false);
             }
         if (BGSRefAlias_AllSpellArraysMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllSpellArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllSpellArraysMap_at_8.capacity - 1)];
@@ -290,9 +283,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(value, false);
+                MemoryManager::Instance().Deallocate(value, false);
             }
         if (BGSRefAlias_AllLinkedAliasAMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllLinkedAliasAMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllLinkedAliasAMap_at_8.capacity - 1)];
@@ -331,9 +322,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(value, false);
+                MemoryManager::Instance().Deallocate(value, false);
             }
         if (BGSRefAlias_AllFactionArraysMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllFactionArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllFactionArraysMap_at_8.capacity - 1)];
@@ -372,9 +361,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(value, false);
+                MemoryManager::Instance().Deallocate(value, false);
             }
         if (BGSRefAlias_AllPackageArraysMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllPackageArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllPackageArraysMap_at_8.capacity - 1)];

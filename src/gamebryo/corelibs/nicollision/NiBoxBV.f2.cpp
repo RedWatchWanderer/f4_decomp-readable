@@ -72,14 +72,14 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* kBV0, const Vector3* 
 
     // Otherwise compare the squared distance from the box to the center (when not moving) or to the swept segment.
     float fR0;
-    float boxV;
+    float fR1;
     float fR2;
     float fSqrDist;
     float motionX = kV1->x - kV0->x;
     float motionY = kV1->y - kV0->y;
     float motionZ = kV1->z - kV0->z;
     if (motionX == NiPoint3_ZERO.x && motionY == NiPoint3_ZERO.y && motionZ == NiPoint3_ZERO.z) {
-        fSqrDist = NiSqrDistance_Compute_NiPoint3_NiBox(&kBV1->sphere.center, box, &fR0, &boxV, &fR2);
+        fSqrDist = NiSqrDistance_Compute_NiPoint3_NiBox(&kBV1->sphere.center, box, &fR0, &fR1, &fR2);
     } else {
         Segment kSeg;
         kSeg.origin.x = centerX;
@@ -89,7 +89,7 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* kBV0, const Vector3* 
         kSeg.direction.y = motionY * fTime;
         kSeg.direction.z = motionZ * fTime;
         float fS;
-        fSqrDist = NiSqrDistance_Compute_NiSegment_NiBox(&kSeg, box, &fS, &fR0, &boxV, &fR2);
+        fSqrDist = NiSqrDistance_Compute_NiSegment_NiBox(&kSeg, box, &fS, &fR0, &fR1, &fR2);
     }
     float radius = kBV1->sphere.radius;
     return radius * radius >= fSqrDist;
@@ -146,8 +146,8 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     NiPoint3 W;      // of the second box, seen from the first
     NiPoint3 D0;           // from the first centre to the second, now
     NiPoint3 D1;             // the same at fTime
-    float axisDot[3][3];            // each axis of the first box with each axis of the second
-    float absAxisDot[3][3];
+    float AB[3][3];            // each axis of the first box with each axis of the second
+    float fAB[3][3];
     float AD0[3];            // the start offset along each axis of the first box
     float endAlong[3];              // the end offset along each axis of the first box
 
@@ -160,15 +160,15 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     D1 += D0;
 
     // The first box's first axis.
-    axisDot[0][0] = axes0[0].Dot(axes1[0]);
-    axisDot[0][1] = axes0[0].Dot(axes1[1]);
-    axisDot[0][2] = axes0[0].Dot(axes1[2]);
+    AB[0][0] = axes0[0].Dot(axes1[0]);
+    AB[0][1] = axes0[0].Dot(axes1[1]);
+    AB[0][2] = axes0[0].Dot(axes1[2]);
     AD0[0] = axes0[0].Dot(D0);
     endAlong[0] = axes0[0].Dot(D1);
-    absAxisDot[0][0] = NiAbs(axisDot[0][0]);
-    absAxisDot[0][1] = NiAbs(axisDot[0][1]);
-    absAxisDot[0][2] = NiAbs(axisDot[0][2]);
-    float R1 = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
+    fAB[0][0] = NiAbs(AB[0][0]);
+    fAB[0][1] = NiAbs(AB[0][1]);
+    fAB[0][2] = NiAbs(AB[0][2]);
+    float R1 = (extent1[0] * fAB[0][0]) + (extent1[1] * fAB[0][1]) + (extent1[2] * fAB[0][2]);
     float R01 = extent0[0] + R1;
     if (AD0[0] > R01)
     {
@@ -182,15 +182,15 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // The first box's second axis.
-    axisDot[1][0] = axes0[1].Dot(axes1[0]);
-    axisDot[1][1] = axes0[1].Dot(axes1[1]);
-    axisDot[1][2] = axes0[1].Dot(axes1[2]);
+    AB[1][0] = axes0[1].Dot(axes1[0]);
+    AB[1][1] = axes0[1].Dot(axes1[1]);
+    AB[1][2] = axes0[1].Dot(axes1[2]);
     AD0[1] = axes0[1].Dot(D0);
     endAlong[1] = axes0[1].Dot(D1);
-    absAxisDot[1][0] = NiAbs(axisDot[1][0]);
-    absAxisDot[1][1] = NiAbs(axisDot[1][1]);
-    absAxisDot[1][2] = NiAbs(axisDot[1][2]);
-    R1 = (extent1[0] * absAxisDot[1][0]) + (extent1[1] * absAxisDot[1][1]) + (extent1[2] * absAxisDot[1][2]);
+    fAB[1][0] = NiAbs(AB[1][0]);
+    fAB[1][1] = NiAbs(AB[1][1]);
+    fAB[1][2] = NiAbs(AB[1][2]);
+    R1 = (extent1[0] * fAB[1][0]) + (extent1[1] * fAB[1][1]) + (extent1[2] * fAB[1][2]);
     R01 = extent0[1] + R1;
     if (AD0[1] > R01)
     {
@@ -204,15 +204,15 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // The first box's third axis.
-    axisDot[2][0] = axes0[2].Dot(axes1[0]);
-    axisDot[2][1] = axes0[2].Dot(axes1[1]);
-    axisDot[2][2] = axes0[2].Dot(axes1[2]);
+    AB[2][0] = axes0[2].Dot(axes1[0]);
+    AB[2][1] = axes0[2].Dot(axes1[1]);
+    AB[2][2] = axes0[2].Dot(axes1[2]);
     AD0[2] = axes0[2].Dot(D0);
     endAlong[2] = axes0[2].Dot(D1);
-    absAxisDot[2][0] = NiAbs(axisDot[2][0]);
-    absAxisDot[2][1] = NiAbs(axisDot[2][1]);
-    absAxisDot[2][2] = NiAbs(axisDot[2][2]);
-    R1 = (extent1[0] * absAxisDot[2][0]) + (extent1[1] * absAxisDot[2][1]) + (extent1[2] * absAxisDot[2][2]);
+    fAB[2][0] = NiAbs(AB[2][0]);
+    fAB[2][1] = NiAbs(AB[2][1]);
+    fAB[2][2] = NiAbs(AB[2][2]);
+    R1 = (extent1[0] * fAB[2][0]) + (extent1[1] * fAB[2][1]) + (extent1[2] * fAB[2][2]);
     R01 = extent0[2] + R1;
     if (AD0[2] > R01)
     {
@@ -226,7 +226,7 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // The second box's first axis. The end distance is only worked out when the start distance is outside.
-    float R0 = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
+    float R0 = (extent0[0] * fAB[0][0]) + (extent0[1] * fAB[1][0]) + (extent0[2] * fAB[2][0]);
     float R = axes1[0].Dot(D0);
     R01 = R0 + extent1[0];
     if (R > R01)
@@ -241,7 +241,7 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // The second box's second axis.
-    R0 = (extent0[0] * absAxisDot[0][1]) + (extent0[1] * absAxisDot[1][1]) + (extent0[2] * absAxisDot[2][1]);
+    R0 = (extent0[0] * fAB[0][1]) + (extent0[1] * fAB[1][1]) + (extent0[2] * fAB[2][1]);
     R = axes1[1].Dot(D0);
     R01 = R0 + extent1[1];
     if (R > R01)
@@ -256,7 +256,7 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // The second box's third axis.
-    R0 = (extent0[0] * absAxisDot[0][2]) + (extent0[1] * absAxisDot[1][2]) + (extent0[2] * absAxisDot[2][2]);
+    R0 = (extent0[0] * fAB[0][2]) + (extent0[1] * fAB[1][2]) + (extent0[2] * fAB[2][2]);
     R = axes1[2].Dot(D0);
     R01 = R0 + extent1[2];
     if (R > R01)
@@ -272,183 +272,183 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // The nine cross products of one axis from each box.
     // First axis of the first box with the first axis of the second.
-    R0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
-    R1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
-    R = (AD0[2] * axisDot[1][0]) - (AD0[1] * axisDot[2][0]);
+    R0 = (extent0[1] * fAB[2][0]) + (extent0[2] * fAB[1][0]);
+    R1 = (extent1[1] * fAB[0][2]) + (extent1[2] * fAB[0][1]);
+    R = (AD0[2] * AB[1][0]) - (AD0[1] * AB[2][0]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) > R01)
+        if ((endAlong[2] * AB[1][0]) - (endAlong[1] * AB[2][0]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) < -R01)
+        if ((endAlong[2] * AB[1][0]) - (endAlong[1] * AB[2][0]) < -R01)
             return false;
     }
 
     // First with second.
-    R0 = (extent0[1] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[1][1]);
-    R1 = (extent1[0] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][0]);
-    R = (AD0[2] * axisDot[1][1]) - (AD0[1] * axisDot[2][1]);
+    R0 = (extent0[1] * fAB[2][1]) + (extent0[2] * fAB[1][1]);
+    R1 = (extent1[0] * fAB[0][2]) + (extent1[2] * fAB[0][0]);
+    R = (AD0[2] * AB[1][1]) - (AD0[1] * AB[2][1]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) > R01)
+        if ((endAlong[2] * AB[1][1]) - (endAlong[1] * AB[2][1]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) < -R01)
+        if ((endAlong[2] * AB[1][1]) - (endAlong[1] * AB[2][1]) < -R01)
             return false;
     }
 
     // First with third.
-    R0 = (extent0[1] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[1][2]);
-    R1 = (extent1[0] * absAxisDot[0][1]) + (extent1[1] * absAxisDot[0][0]);
-    R = (AD0[2] * axisDot[1][2]) - (AD0[1] * axisDot[2][2]);
+    R0 = (extent0[1] * fAB[2][2]) + (extent0[2] * fAB[1][2]);
+    R1 = (extent1[0] * fAB[0][1]) + (extent1[1] * fAB[0][0]);
+    R = (AD0[2] * AB[1][2]) - (AD0[1] * AB[2][2]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) > R01)
+        if ((endAlong[2] * AB[1][2]) - (endAlong[1] * AB[2][2]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) < -R01)
+        if ((endAlong[2] * AB[1][2]) - (endAlong[1] * AB[2][2]) < -R01)
             return false;
     }
 
     // Second with first.
-    R0 = (extent0[0] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[0][0]);
-    R1 = (extent1[1] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][1]);
-    R = (AD0[0] * axisDot[2][0]) - (AD0[2] * axisDot[0][0]);
+    R0 = (extent0[0] * fAB[2][0]) + (extent0[2] * fAB[0][0]);
+    R1 = (extent1[1] * fAB[1][2]) + (extent1[2] * fAB[1][1]);
+    R = (AD0[0] * AB[2][0]) - (AD0[2] * AB[0][0]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) > R01)
+        if ((endAlong[0] * AB[2][0]) - (endAlong[2] * AB[0][0]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) < -R01)
+        if ((endAlong[0] * AB[2][0]) - (endAlong[2] * AB[0][0]) < -R01)
             return false;
     }
 
     // Second with second.
-    R0 = (extent0[0] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[0][1]);
-    R1 = (extent1[0] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][0]);
-    R = (AD0[0] * axisDot[2][1]) - (AD0[2] * axisDot[0][1]);
+    R0 = (extent0[0] * fAB[2][1]) + (extent0[2] * fAB[0][1]);
+    R1 = (extent1[0] * fAB[1][2]) + (extent1[2] * fAB[1][0]);
+    R = (AD0[0] * AB[2][1]) - (AD0[2] * AB[0][1]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) > R01)
+        if ((endAlong[0] * AB[2][1]) - (endAlong[2] * AB[0][1]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) < -R01)
+        if ((endAlong[0] * AB[2][1]) - (endAlong[2] * AB[0][1]) < -R01)
             return false;
     }
 
     // Second with third.
-    R0 = (extent0[0] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[0][2]);
-    R1 = (extent1[0] * absAxisDot[1][1]) + (extent1[1] * absAxisDot[1][0]);
-    R = (AD0[0] * axisDot[2][2]) - (AD0[2] * axisDot[0][2]);
+    R0 = (extent0[0] * fAB[2][2]) + (extent0[2] * fAB[0][2]);
+    R1 = (extent1[0] * fAB[1][1]) + (extent1[1] * fAB[1][0]);
+    R = (AD0[0] * AB[2][2]) - (AD0[2] * AB[0][2]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) > R01)
+        if ((endAlong[0] * AB[2][2]) - (endAlong[2] * AB[0][2]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) < -R01)
+        if ((endAlong[0] * AB[2][2]) - (endAlong[2] * AB[0][2]) < -R01)
             return false;
     }
 
     // Third with first.
-    R0 = (extent0[0] * absAxisDot[1][0]) + (extent0[1] * absAxisDot[0][0]);
-    R1 = (extent1[1] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][1]);
-    R = (AD0[1] * axisDot[0][0]) - (AD0[0] * axisDot[1][0]);
+    R0 = (extent0[0] * fAB[1][0]) + (extent0[1] * fAB[0][0]);
+    R1 = (extent1[1] * fAB[2][2]) + (extent1[2] * fAB[2][1]);
+    R = (AD0[1] * AB[0][0]) - (AD0[0] * AB[1][0]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) > R01)
+        if ((endAlong[1] * AB[0][0]) - (endAlong[0] * AB[1][0]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) < -R01)
+        if ((endAlong[1] * AB[0][0]) - (endAlong[0] * AB[1][0]) < -R01)
             return false;
     }
 
     // Third with second.
-    R0 = (extent0[0] * absAxisDot[1][1]) + (extent0[1] * absAxisDot[0][1]);
-    R1 = (extent1[0] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][0]);
-    R = (AD0[1] * axisDot[0][1]) - (AD0[0] * axisDot[1][1]);
+    R0 = (extent0[0] * fAB[1][1]) + (extent0[1] * fAB[0][1]);
+    R1 = (extent1[0] * fAB[2][2]) + (extent1[2] * fAB[2][0]);
+    R = (AD0[1] * AB[0][1]) - (AD0[0] * AB[1][1]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) > R01)
+        if ((endAlong[1] * AB[0][1]) - (endAlong[0] * AB[1][1]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) < -R01)
+        if ((endAlong[1] * AB[0][1]) - (endAlong[0] * AB[1][1]) < -R01)
             return false;
     }
 
     // Third with third.
-    R0 = (extent0[0] * absAxisDot[1][2]) + (extent0[1] * absAxisDot[0][2]);
-    R1 = (extent1[0] * absAxisDot[2][1]) + (extent1[1] * absAxisDot[2][0]);
-    R = (AD0[1] * axisDot[0][2]) - (AD0[0] * axisDot[1][2]);
+    R0 = (extent0[0] * fAB[1][2]) + (extent0[1] * fAB[0][2]);
+    R1 = (extent1[0] * fAB[2][1]) + (extent1[1] * fAB[2][0]);
+    R = (AD0[1] * AB[0][2]) - (AD0[0] * AB[1][2]);
     R01 = R0 + R1;
     if (R > R01)
     {
-        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) > R01)
+        if ((endAlong[1] * AB[0][2]) - (endAlong[0] * AB[1][2]) > R01)
             return false;
     }
     else if (R < -R01)
     {
-        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) < -R01)
+        if ((endAlong[1] * AB[0][2]) - (endAlong[0] * AB[1][2]) < -R01)
             return false;
     }
 
     // No fixed axis separates the boxes. Seen along the relative motion they can still pass beside each other,
     // so test the six axes made of the velocity crossed with each box axis.
     NiPoint3 kWxD0 = W.Cross(D0);
-    float velocityAlong0[3], velocityAlong1[3];
+    float afWA[3], velocityAlong1[3];
 
     // The velocity crossed with the first box's first axis.
-    velocityAlong0[1] = W.Dot(axes0[1]);
-    velocityAlong0[2] = W.Dot(axes0[2]);
+    afWA[1] = W.Dot(axes0[1]);
+    afWA[2] = W.Dot(axes0[2]);
     R = NiAbs(axes0[0].Dot(kWxD0));
-    R0 = extent0[1] * NiAbs(velocityAlong0[2]) + extent0[2] * NiAbs(velocityAlong0[1]);
-    R1 = extent1[0] * NiAbs(axisDot[1][0] * velocityAlong0[2] - axisDot[2][0] * velocityAlong0[1]) +
-        extent1[1] * NiAbs(axisDot[1][1] * velocityAlong0[2] - axisDot[2][1] * velocityAlong0[1]) +
-        extent1[2] * NiAbs(axisDot[1][2] * velocityAlong0[2] - axisDot[2][2] * velocityAlong0[1]);
+    R0 = extent0[1] * NiAbs(afWA[2]) + extent0[2] * NiAbs(afWA[1]);
+    R1 = extent1[0] * NiAbs(AB[1][0] * afWA[2] - AB[2][0] * afWA[1]) +
+        extent1[1] * NiAbs(AB[1][1] * afWA[2] - AB[2][1] * afWA[1]) +
+        extent1[2] * NiAbs(AB[1][2] * afWA[2] - AB[2][2] * afWA[1]);
     R01 = R0 + R1;
     if (R > R01)
         return false;
 
     // With the first box's second axis.
-    velocityAlong0[0] = W.Dot(axes0[0]);
+    afWA[0] = W.Dot(axes0[0]);
     R = NiAbs(axes0[1].Dot(kWxD0));
-    R0 = extent0[2] * NiAbs(velocityAlong0[0]) + extent0[0] * NiAbs(velocityAlong0[2]);
-    R1 = extent1[0] * NiAbs(axisDot[2][0] * velocityAlong0[0] - axisDot[0][0] * velocityAlong0[2]) +
-        extent1[1] * NiAbs(axisDot[2][1] * velocityAlong0[0] - axisDot[0][1] * velocityAlong0[2]) +
-        extent1[2] * NiAbs(axisDot[2][2] * velocityAlong0[0] - axisDot[0][2] * velocityAlong0[2]);
+    R0 = extent0[2] * NiAbs(afWA[0]) + extent0[0] * NiAbs(afWA[2]);
+    R1 = extent1[0] * NiAbs(AB[2][0] * afWA[0] - AB[0][0] * afWA[2]) +
+        extent1[1] * NiAbs(AB[2][1] * afWA[0] - AB[0][1] * afWA[2]) +
+        extent1[2] * NiAbs(AB[2][2] * afWA[0] - AB[0][2] * afWA[2]);
     R01 = R0 + R1;
     if (R > R01)
         return false;
 
     // With the first box's third axis.
     R = NiAbs(axes0[2].Dot(kWxD0));
-    R0 = extent0[0] * NiAbs(velocityAlong0[1]) + extent0[1] * NiAbs(velocityAlong0[0]);
-    R1 = extent1[0] * NiAbs(axisDot[0][0] * velocityAlong0[1] - axisDot[1][0] * velocityAlong0[0]) +
-        extent1[1] * NiAbs(axisDot[0][1] * velocityAlong0[1] - axisDot[1][1] * velocityAlong0[0]) +
-        extent1[2] * NiAbs(axisDot[0][2] * velocityAlong0[1] - axisDot[1][2] * velocityAlong0[0]);
+    R0 = extent0[0] * NiAbs(afWA[1]) + extent0[1] * NiAbs(afWA[0]);
+    R1 = extent1[0] * NiAbs(AB[0][0] * afWA[1] - AB[1][0] * afWA[0]) +
+        extent1[1] * NiAbs(AB[0][1] * afWA[1] - AB[1][1] * afWA[0]) +
+        extent1[2] * NiAbs(AB[0][2] * afWA[1] - AB[1][2] * afWA[0]);
     R01 = R0 + R1;
     if (R > R01)
         return false;
@@ -457,9 +457,9 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     velocityAlong1[1] = W.Dot(axes1[1]);
     velocityAlong1[2] = W.Dot(axes1[2]);
     R = NiAbs(axes1[0].Dot(kWxD0));
-    R0 = extent0[0] * NiAbs(axisDot[0][1] * velocityAlong1[2] - axisDot[0][2] * velocityAlong1[1]) +
-        extent0[1] * NiAbs(axisDot[1][1] * velocityAlong1[2] - axisDot[1][2] * velocityAlong1[1]) +
-        extent0[2] * NiAbs(axisDot[2][1] * velocityAlong1[2] - axisDot[2][2] * velocityAlong1[1]);
+    R0 = extent0[0] * NiAbs(AB[0][1] * velocityAlong1[2] - AB[0][2] * velocityAlong1[1]) +
+        extent0[1] * NiAbs(AB[1][1] * velocityAlong1[2] - AB[1][2] * velocityAlong1[1]) +
+        extent0[2] * NiAbs(AB[2][1] * velocityAlong1[2] - AB[2][2] * velocityAlong1[1]);
     R1 = extent1[1] * NiAbs(velocityAlong1[2]) + extent1[2] * NiAbs(velocityAlong1[1]);
     R01 = R0 + R1;
     if (R > R01)
@@ -468,9 +468,9 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // With the second box's second axis.
     velocityAlong1[0] = W.Dot(axes1[0]);
     R = NiAbs(axes1[1].Dot(kWxD0));
-    R0 = extent0[0] * NiAbs(axisDot[0][2] * velocityAlong1[0] - axisDot[0][0] * velocityAlong1[2]) +
-        extent0[1] * NiAbs(axisDot[1][2] * velocityAlong1[0] - axisDot[1][0] * velocityAlong1[2]) +
-        extent0[2] * NiAbs(axisDot[2][2] * velocityAlong1[0] - axisDot[2][0] * velocityAlong1[2]);
+    R0 = extent0[0] * NiAbs(AB[0][2] * velocityAlong1[0] - AB[0][0] * velocityAlong1[2]) +
+        extent0[1] * NiAbs(AB[1][2] * velocityAlong1[0] - AB[1][0] * velocityAlong1[2]) +
+        extent0[2] * NiAbs(AB[2][2] * velocityAlong1[0] - AB[2][0] * velocityAlong1[2]);
     R1 = extent1[2] * NiAbs(velocityAlong1[0]) + extent1[0] * NiAbs(velocityAlong1[2]);
     R01 = R0 + R1;
     if (R > R01)
@@ -478,9 +478,9 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // With the second box's third axis.
     R = NiAbs(axes1[2].Dot(kWxD0));
-    R0 = extent0[0] * NiAbs(axisDot[0][0] * velocityAlong1[1] - axisDot[0][1] * velocityAlong1[0]) +
-        extent0[1] * NiAbs(axisDot[1][0] * velocityAlong1[1] - axisDot[1][1] * velocityAlong1[0]) +
-        extent0[2] * NiAbs(axisDot[2][0] * velocityAlong1[1] - axisDot[2][1] * velocityAlong1[0]);
+    R0 = extent0[0] * NiAbs(AB[0][0] * velocityAlong1[1] - AB[0][1] * velocityAlong1[0]) +
+        extent0[1] * NiAbs(AB[1][0] * velocityAlong1[1] - AB[1][1] * velocityAlong1[0]) +
+        extent0[2] * NiAbs(AB[2][0] * velocityAlong1[1] - AB[2][1] * velocityAlong1[0]);
     R1 = extent1[0] * NiAbs(velocityAlong1[1]) + extent1[1] * NiAbs(velocityAlong1[0]);
     R01 = R0 + R1;
     if (R > R01)
@@ -626,20 +626,20 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     D -= box.GetCenter();
 
     // the triangle's normal
-    float axis0Normal = axes[0].Dot(normal);
-    float axis1Normal = axes[1].Dot(normal);
-    float axis2Normal = axes[2].Dot(normal);
-    float radius = NiAbs(extents[0] * axis0Normal) + NiAbs(extents[1] * axis1Normal) + NiAbs(extents[2] * axis2Normal);
-    float normalOffset = normal.Dot(D);
+    float A0dN = axes[0].Dot(normal);
+    float A1dN = axes[1].Dot(normal);
+    float A2dN = axes[2].Dot(normal);
+    float radius = NiAbs(extents[0] * A0dN) + NiAbs(extents[1] * A1dN) + NiAbs(extents[2] * A2dN);
+    float NdD = normal.Dot(D);
     {
-        if ((normalOffset) > (radius))
+        if ((NdD) > (radius))
         {
-            if ((normalOffset) + ((fTime) * (normal).Dot(W)) > (radius))
+            if ((NdD) + ((fTime) * (normal).Dot(W)) > (radius))
                 return false;
         }
-        else if ((normalOffset) < -(radius))
+        else if ((NdD) < -(radius))
         {
-            if ((normalOffset) + ((fTime) * (normal).Dot(W)) < -(radius))
+            if ((NdD) + ((fTime) * (normal).Dot(W)) < -(radius))
                 return false;
         }
     }
@@ -851,34 +851,34 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // the box's axis 0 crossed with edge 0
     NiPoint3 cross00;
     cross00 = axes[0].Cross(E[0]);
-    float cross00Offset = cross00.Dot(D);
+    float A0xE0dD = cross00.Dot(D);
     float A0xE0dW = cross00.Dot(W);
     radius = NiAbs(extents[1] * A2dE0) + NiAbs(extents[2] * A1dE0);
     {
-        if ((cross00Offset) > (radius))
+        if ((A0xE0dD) > (radius))
         {
-            if ((axis0Normal) >= 0.0f)
+            if ((A0dN) >= 0.0f)
             {
-                if ((cross00Offset) + ((fTime) * (A0xE0dW)) > (radius))
+                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross00Offset) + (axis0Normal);
+                float lowest = (A0xE0dD) + (A0dN);
                 if ((lowest > (radius)) && (lowest + ((fTime) * (A0xE0dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross00Offset) < -(radius))
+        else if ((A0xE0dD) < -(radius))
         {
-            if ((axis0Normal) <= 0.0f)
+            if ((A0dN) <= 0.0f)
             {
-                if ((cross00Offset) + ((fTime) * (A0xE0dW)) < -(radius))
+                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross00Offset) + (axis0Normal);
+                float highest = (A0xE0dD) + (A0dN);
                 if ((highest < -(radius)) && (highest + ((fTime) * (A0xE0dW)) < -(radius)))
                     return false;
             }
@@ -894,28 +894,28 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     {
         if ((A0xE1dD) > (radius))
         {
-            if ((-axis0Normal) >= 0.0f)
+            if ((-A0dN) >= 0.0f)
             {
                 if ((A0xE1dD) + ((fTime) * (A0xE1dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (A0xE1dD) + (-axis0Normal);
+                float lowest = (A0xE1dD) + (-A0dN);
                 if ((lowest > (radius)) && (lowest + ((fTime) * (A0xE1dW)) > (radius)))
                     return false;
             }
         }
         else if ((A0xE1dD) < -(radius))
         {
-            if ((-axis0Normal) <= 0.0f)
+            if ((-A0dN) <= 0.0f)
             {
                 if ((A0xE1dD) + ((fTime) * (A0xE1dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (A0xE1dD) + (-axis0Normal);
+                float highest = (A0xE1dD) + (-A0dN);
                 if ((highest < -(radius)) && (highest + ((fTime) * (A0xE1dW)) < -(radius)))
                     return false;
             }
@@ -925,34 +925,34 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // the box's axis 0 crossed with the third edge (edge 1 minus edge 0)
     float A1dE2 = A1dE1 - A1dE0;
     float A2dE2 = A2dE1 - A2dE0;
-    float A0xE2dD = A0xE1dD - cross00Offset;
+    float A0xE2dD = A0xE1dD - A0xE0dD;
     float A0xE2dW = A0xE1dW - A0xE0dW;
     radius = NiAbs(extents[1] * A2dE2) + NiAbs(extents[2] * A1dE2);
     {
         if ((A0xE2dD) > (radius))
         {
-            if ((-axis0Normal) >= 0.0f)
+            if ((-A0dN) >= 0.0f)
             {
                 if ((A0xE2dD) + ((fTime) * (A0xE2dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (A0xE2dD) + (-axis0Normal);
+                float lowest = (A0xE2dD) + (-A0dN);
                 if ((lowest > (radius)) && (lowest + ((fTime) * (A0xE2dW)) > (radius)))
                     return false;
             }
         }
         else if ((A0xE2dD) < -(radius))
         {
-            if ((-axis0Normal) <= 0.0f)
+            if ((-A0dN) <= 0.0f)
             {
                 if ((A0xE2dD) + ((fTime) * (A0xE2dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (A0xE2dD) + (-axis0Normal);
+                float highest = (A0xE2dD) + (-A0dN);
                 if ((highest < -(radius)) && (highest + ((fTime) * (A0xE2dW)) < -(radius)))
                     return false;
             }
@@ -968,28 +968,28 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     {
         if ((A1xE0dD) > (radius))
         {
-            if ((axis1Normal) >= 0.0f)
+            if ((A1dN) >= 0.0f)
             {
                 if ((A1xE0dD) + ((fTime) * (A1xE0dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (A1xE0dD) + (axis1Normal);
+                float lowest = (A1xE0dD) + (A1dN);
                 if ((lowest > (radius)) && (lowest + ((fTime) * (A1xE0dW)) > (radius)))
                     return false;
             }
         }
         else if ((A1xE0dD) < -(radius))
         {
-            if ((axis1Normal) <= 0.0f)
+            if ((A1dN) <= 0.0f)
             {
                 if ((A1xE0dD) + ((fTime) * (A1xE0dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (A1xE0dD) + (axis1Normal);
+                float highest = (A1xE0dD) + (A1dN);
                 if ((highest < -(radius)) && (highest + ((fTime) * (A1xE0dW)) < -(radius)))
                     return false;
             }
@@ -1005,28 +1005,28 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     {
         if ((A1xE1dD) > (radius))
         {
-            if ((-axis1Normal) >= 0.0f)
+            if ((-A1dN) >= 0.0f)
             {
                 if ((A1xE1dD) + ((fTime) * (A1xE1dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (A1xE1dD) + (-axis1Normal);
+                float lowest = (A1xE1dD) + (-A1dN);
                 if ((lowest > (radius)) && (lowest + ((fTime) * (A1xE1dW)) > (radius)))
                     return false;
             }
         }
         else if ((A1xE1dD) < -(radius))
         {
-            if ((-axis1Normal) <= 0.0f)
+            if ((-A1dN) <= 0.0f)
             {
                 if ((A1xE1dD) + ((fTime) * (A1xE1dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (A1xE1dD) + (-axis1Normal);
+                float highest = (A1xE1dD) + (-A1dN);
                 if ((highest < -(radius)) && (highest + ((fTime) * (A1xE1dW)) < -(radius)))
                     return false;
             }
@@ -1041,28 +1041,28 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     {
         if ((A1xE2dD) > (radius))
         {
-            if ((-axis1Normal) >= 0.0f)
+            if ((-A1dN) >= 0.0f)
             {
                 if ((A1xE2dD) + ((fTime) * (A1xE2dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (A1xE2dD) + (-axis1Normal);
+                float lowest = (A1xE2dD) + (-A1dN);
                 if ((lowest > (radius)) && (lowest + ((fTime) * (A1xE2dW)) > (radius)))
                     return false;
             }
         }
         else if ((A1xE2dD) < -(radius))
         {
-            if ((-axis1Normal) <= 0.0f)
+            if ((-A1dN) <= 0.0f)
             {
                 if ((A1xE2dD) + ((fTime) * (A1xE2dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (A1xE2dD) + (-axis1Normal);
+                float highest = (A1xE2dD) + (-A1dN);
                 if ((highest < -(radius)) && (highest + ((fTime) * (A1xE2dW)) < -(radius)))
                     return false;
             }
@@ -1072,35 +1072,35 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // the box's axis 2 crossed with edge 0
     NiPoint3 cross20;
     cross20 = axes[2].Cross(E[0]);
-    float cross20Offset = cross20.Dot(D);
-    float cross20Velocity = cross20.Dot(W);
+    float A2xE0dD = cross20.Dot(D);
+    float A2xE0dW = cross20.Dot(W);
     radius = NiAbs(extents[0] * A1dE0) + NiAbs(extents[1] * A0dE0);
     {
-        if ((cross20Offset) > (radius))
+        if ((A2xE0dD) > (radius))
         {
-            if ((axis2Normal) >= 0.0f)
+            if ((A2dN) >= 0.0f)
             {
-                if ((cross20Offset) + ((fTime) * (cross20Velocity)) > (radius))
+                if ((A2xE0dD) + ((fTime) * (A2xE0dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross20Offset) + (axis2Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross20Velocity)) > (radius)))
+                float lowest = (A2xE0dD) + (A2dN);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A2xE0dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross20Offset) < -(radius))
+        else if ((A2xE0dD) < -(radius))
         {
-            if ((axis2Normal) <= 0.0f)
+            if ((A2dN) <= 0.0f)
             {
-                if ((cross20Offset) + ((fTime) * (cross20Velocity)) < -(radius))
+                if ((A2xE0dD) + ((fTime) * (A2xE0dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross20Offset) + (axis2Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross20Velocity)) < -(radius)))
+                float highest = (A2xE0dD) + (A2dN);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A2xE0dW)) < -(radius)))
                     return false;
             }
         }
@@ -1115,28 +1115,28 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     {
         if ((A2xE1dD) > (radius))
         {
-            if ((-axis2Normal) >= 0.0f)
+            if ((-A2dN) >= 0.0f)
             {
                 if ((A2xE1dD) + ((fTime) * (A2xE1dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (A2xE1dD) + (-axis2Normal);
+                float lowest = (A2xE1dD) + (-A2dN);
                 if ((lowest > (radius)) && (lowest + ((fTime) * (A2xE1dW)) > (radius)))
                     return false;
             }
         }
         else if ((A2xE1dD) < -(radius))
         {
-            if ((-axis2Normal) <= 0.0f)
+            if ((-A2dN) <= 0.0f)
             {
                 if ((A2xE1dD) + ((fTime) * (A2xE1dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (A2xE1dD) + (-axis2Normal);
+                float highest = (A2xE1dD) + (-A2dN);
                 if ((highest < -(radius)) && (highest + ((fTime) * (A2xE1dW)) < -(radius)))
                     return false;
             }
@@ -1144,35 +1144,35 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // the box's axis 2 crossed with the third edge (edge 1 minus edge 0)
-    float cross22Offset = A2xE1dD - cross20Offset;
-    float cross22Velocity = A2xE1dW - cross20Velocity;
+    float A2xE2dD = A2xE1dD - A2xE0dD;
+    float A2xE2dW = A2xE1dW - A2xE0dW;
     radius = NiAbs(extents[0] * A1dE2) + NiAbs(extents[1] * A0dE2);
     {
-        if ((cross22Offset) > (radius))
+        if ((A2xE2dD) > (radius))
         {
-            if ((-axis2Normal) >= 0.0f)
+            if ((-A2dN) >= 0.0f)
             {
-                if ((cross22Offset) + ((fTime) * (cross22Velocity)) > (radius))
+                if ((A2xE2dD) + ((fTime) * (A2xE2dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross22Offset) + (-axis2Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross22Velocity)) > (radius)))
+                float lowest = (A2xE2dD) + (-A2dN);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A2xE2dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross22Offset) < -(radius))
+        else if ((A2xE2dD) < -(radius))
         {
-            if ((-axis2Normal) <= 0.0f)
+            if ((-A2dN) <= 0.0f)
             {
-                if ((cross22Offset) + ((fTime) * (cross22Velocity)) < -(radius))
+                if ((A2xE2dD) + ((fTime) * (A2xE2dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross22Offset) + (-axis2Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross22Velocity)) < -(radius)))
+                float highest = (A2xE2dD) + (-A2dN);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A2xE2dW)) < -(radius)))
                     return false;
             }
         }

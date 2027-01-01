@@ -823,19 +823,9 @@ public:
 } // namespace Json
 extern bool ReadJSONFile(const char *, Json::Value &) throw();
 extern int FormatTextBuffer(char *, size_t, const char *, ...) throw();
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool) throw();
-static inline MemoryManager *GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 template <class T> static inline T *Allocate() {
   return static_cast<T *>(
-      MemoryManager_Allocate(GetMemoryManager(), sizeof(T), 0, false));
+      MemoryManager::Instance().Allocate(sizeof(T), 0, false));
 }
 namespace BGSCharacterMorph {
 struct BONE_MODIFIER_MIN_MAX {
@@ -990,7 +980,7 @@ bool TESRace::ImportBodyMorphBoneModifiers(SEX aeSex, bool aClearIfNotFound) {
     BodyMorphData *data = pBodyMorphData[aeSex];
     if (data && data->BoneBaseScales.table.Empty()) {
       data->~BodyMorphData();
-      MemoryManager_Deallocate(GetMemoryManager(), data, false);
+      MemoryManager::Instance().Deallocate(data, false);
       pBodyMorphData[aeSex] = 0;
     }
   }
@@ -1024,26 +1014,6 @@ private:
 };
 }
 
-
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, unsigned auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned* apFence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned& arCRC, uint64_t auiData, unsigned auiSeed);
@@ -1304,7 +1274,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
                 bCleared = true;
             }
             if (!pBodyMorphData[aeSex]) {
-                void* memory = MemoryManager::GetSingleton().Allocate(sizeof(BodyMorphData), 0, false);
+                void* memory = MemoryManager::Instance().Allocate(sizeof(BodyMorphData), 0, false);
                 pBodyMorphData[aeSex] = memory ? new (memory) BodyMorphData : 0;
             }
             for (unsigned j = 0; j < kdata.size(); ++j) {
@@ -1313,7 +1283,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
                 BoneBaseScales* pScales;
                 if (!pBodyMorphData[aeSex]->BoneBaseScalesMap.GetAt(cbone, pScales)) {
 
-                    pScales = static_cast<BoneBaseScales*>(MemoryManager::GetSingleton().Allocate(sizeof(BoneBaseScales), 0, false));
+                    pScales = static_cast<BoneBaseScales*>(MemoryManager::Instance().Allocate(sizeof(BoneBaseScales), 0, false));
                     pBodyMorphData[aeSex]->BoneBaseScalesMap.SetAt(cbone, pScales);
                 }
                 const Json::Value& kscale = kentry["Scale"];
@@ -1326,7 +1296,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
             BodyMorphData* pData = pBodyMorphData[aeSex];
             if (pData && pData->BoneModifiers.Empty() && pData->BoneBaseScalesMap.Empty()) {
                 pData->~BodyMorphData();
-                MemoryManager::GetSingleton().Deallocate(pData, false);
+                MemoryManager::Instance().Deallocate(pData, false);
                 pBodyMorphData[aeSex] = 0;
             }
         }

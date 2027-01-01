@@ -19,6 +19,7 @@
 #include "types/HUDModeType.h"
 #include "Actor.h"
 #include "types/MenuCursor.h"
+#include "MemoryManager.h"
 
 // @f4 0x140b38060  game/interface/menus/LevelUpMenu.cpp:155
 namespace ns_LevelUpMenu_ctor {
@@ -938,40 +939,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-
-    // A block of scratch memory that lives as long as the object.  src: PC_PDB_2019 (class name); layout src:
-    // reasoned (one pointer)
-    class AutoScrapBuffer {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        AutoScrapBuffer(size_t size, size_t alignment);
-        ~AutoScrapBuffer();
-        void* GetPtr() const { return pData; }
-
-        void* pData;
-    };
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The empty string.  src: reasoned
 
 // The heap policy of BSStringT.  src: PC_PDB_2019 (class name)
@@ -985,7 +952,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::GetSingleton().Deallocate(string, false);
+            MemoryManager::Instance().Deallocate(string, false);
         }
     }
     // src: PC_PDB_2019 (bound name)

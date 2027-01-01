@@ -4902,9 +4902,9 @@ void* DictionaryClassTraits_ScalarDeletingDestructor(Scaleform_GFx_AS3_ClassTrai
         {
             if ((self->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = self->ITraits;
+                void* oldITraits = self->ITraits;
                 --self->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, flags);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, flags);
             }
         }
     }
@@ -5034,9 +5034,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_scalar_deleting_dtor(Endian*
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -6639,7 +6639,6 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*, Object2*);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictionary* apArg1, int ind, void* value, Tag)
 {
-    void* value2;
     void* value3 = value;
     __int64 cur;
     Object4* cur2;
@@ -6647,10 +6646,9 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictiona
     Object2* value7 = 0;
     if (sub->m0 != 0)
     {
-        value2 = &sub->m0->m10;
         value3 = sub->m0->m8;
         cur = 0;
-        cur2 = (Object4*)value2;
+        cur2 = (Object4*)&sub->m0->m10;
         do
         {
             if ((unsigned __int64)cur2->m0 != -2)
@@ -11354,8 +11352,7 @@ int Timer::reset()
         if (result != 0)
         {
             void* value2 = m28->m80->m2d0->m10;
-            int result2 = pCoreTimer->GetId();
-            Scaleform_GFx_MovieImpl_ClearIntervalTimer(value2, result2);
+            Scaleform_GFx_MovieImpl_ClearIntervalTimer(value2, pCoreTimer->GetId());
         }
     }
     if (pCoreTimer != 0)

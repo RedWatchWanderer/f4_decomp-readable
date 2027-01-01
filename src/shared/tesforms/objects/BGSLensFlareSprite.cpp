@@ -172,9 +172,9 @@ int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(TESFile* apArg1, voi
     BSStreamer_ScrapStreamer buffer;
     buffer.uiSize = apArg1->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer, aStruct);
-    int value2 = apArg1->m_currentform_sFormVersion;
+    int formVersion = apArg1->m_currentform_sFormVersion;
     buffer.pLoc = buffer.BufferA;
-    buffer.usVersion = value2;
+    buffer.usVersion = formVersion;
     unsigned char bres = TESFile_GetChunkData_uint(apArg1, buffer.BufferA, buffer.uiSize);
     if (bres != 0)
     {
@@ -221,10 +221,6 @@ void BGSLensFlareSprite::BGSLensFlareSprite_dtor()
 
 // @f4 0x1402f07f0
 namespace ns_BGSLensFlareSprite_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap's start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* heap, int32_t* state);  // starts the heap on first use
-
 void TESTexture_dtor(void* texture);  // TESTexture's destructor
 void BSLensFlareSpriteRenderData_dtor(void* renderData);  // BSLensFlareSpriteRenderData's destructor
 
@@ -240,23 +236,15 @@ void* BGSLensFlareSprite::DeletingDestructor(uint32_t flags)
     TESTexture_dtor(this + 0x50);
     BSLensFlareSpriteRenderData_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
 }   // namespace ns_BGSLensFlareSprite_scalar_deleting_dtor
 
 // @f4 0x1402f0860
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSLensFlareSpriteRenderData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSLensFlareSpriteRenderData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -264,9 +252,7 @@ void* BSLensFlareSpriteRenderData_scalar_deleting_dtor(void* object, uint32_t fl
     BSLensFlareSpriteRenderData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

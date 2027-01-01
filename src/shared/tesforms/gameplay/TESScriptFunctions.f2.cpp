@@ -1148,15 +1148,15 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Script_LogFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    float value = 0;
+    float farg = 0;
     float fbase = 2.7182817f;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &value, &fbase))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &farg, &fbase))
         return false;
 
     if (fbase == 1.0f)
         afReturnValue = 0;
     else
-        afReturnValue = logf(value) / logf(fbase);
+        afReturnValue = logf(farg) / logf(fbase);
     return true;
 }
 

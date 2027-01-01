@@ -32,6 +32,7 @@
 #include "NiPointer.h"
 #include "types/BSTempEffect.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -1121,15 +1122,15 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, layout::NiPointer_NiAVObject* aItem, layout::NiPointer_NiAVObject* arProcessedItem)
 {
-    NiAVObject* value1 = arProcessedItem->m_pObject;
-    NiAVObject* value2 = aItem->m_pObject;
-    if (value1 != value2) {
-        if (value2 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
+    NiAVObject* oldProcessedItem = arProcessedItem->m_pObject;
+    NiAVObject* newProcessedItem = aItem->m_pObject;
+    if (oldProcessedItem != newProcessedItem) {
+        if (newProcessedItem != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&newProcessedItem->m_uiRefCount));
         }
-        arProcessedItem->m_pObject = value2;
-        if (value1 != 0) {
-            reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
+        arProcessedItem->m_pObject = newProcessedItem;
+        if (oldProcessedItem != 0) {
+            reinterpret_cast<NiRefObject*>(oldProcessedItem)->DecRefCount();
         }
     }
     return Success;
@@ -1140,16 +1141,16 @@ uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, layout
 uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
     char* value1 = *reinterpret_cast<char**>(aItem);
-    char* value2 = *reinterpret_cast<char**>(arProcessedItem);
-    if (value1 != value2) {
+    char* oldProcessedItem = *reinterpret_cast<char**>(arProcessedItem);
+    if (value1 != oldProcessedItem) {
         if (value1 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
         }
         *reinterpret_cast<char**>(arProcessedItem) = value1;
-        if (value2 != 0) {
-            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+        if (oldProcessedItem != 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldProcessedItem + 0x8)));
             if (interlockedDecrement == 0) {
-                delete reinterpret_cast<BSAnimationGraphManager*>(value2);
+                delete reinterpret_cast<BSAnimationGraphManager*>(oldProcessedItem);
             }
         }
     }
@@ -1171,15 +1172,15 @@ int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* a
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, layout::NiPointer_BSCloneReserver* aItem, layout::NiPointer_BSCloneReserver* arProcessedItem)
 {
-    BSCloneReserver* value1 = arProcessedItem->m_pObject;
-    BSCloneReserver* value2 = aItem->m_pObject;
-    if (value1 != value2) {
-        if (value2 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
+    BSCloneReserver* oldProcessedItem = arProcessedItem->m_pObject;
+    BSCloneReserver* newProcessedItem = aItem->m_pObject;
+    if (oldProcessedItem != newProcessedItem) {
+        if (newProcessedItem != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&newProcessedItem->m_uiRefCount));
         }
-        arProcessedItem->m_pObject = value2;
-        if (value1 != 0) {
-            reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
+        arProcessedItem->m_pObject = newProcessedItem;
+        if (oldProcessedItem != 0) {
+            reinterpret_cast<NiRefObject*>(oldProcessedItem)->DecRefCount();
         }
     }
     return Success;
@@ -1189,17 +1190,17 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arProcessedItem);
+    char* oldProcessedItem = *reinterpret_cast<char**>(arProcessedItem);
     char* value2 = *reinterpret_cast<char**>(aItem);
-    if (value1 != value2) {
+    if (oldProcessedItem != value2) {
         if (value2 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x30)));
         }
         *reinterpret_cast<char**>(arProcessedItem) = value2;
-        if (value1 != 0) {
-            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x30)));
+        if (oldProcessedItem != 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldProcessedItem + 0x30)));
             if (interlockedDecrement == 0) {
-                delete reinterpret_cast<QueuedFile*>(value1);
+                delete reinterpret_cast<QueuedFile*>(oldProcessedItem);
             }
         }
     }
@@ -1210,20 +1211,16 @@ uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, cha
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
-    bool value3 = result2 == 0;
-    return value3;
+    return result2 == 0;
 }
 
 // @f4 0x140d331a0  game/misc/DeferredDeleter.cpp:61
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
-    bool value3 = result2 == 0;
-    return value3;
+    return result2 == 0;
 }
 
 // @f4 0x140d33390  bssystem/IDeferredDeleter.h:567
@@ -2275,10 +2272,6 @@ void ClearItem<MovieResource, 1>::Run(MovieResource& arItem)
 // @f4 0x140d354c0  bssystem/IDeferredDeleter.h:248
 namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer {
 extern "C" void BipedAnim_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long uiRefCount;
@@ -2295,10 +2288,7 @@ extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer(RefCounted** arItem
         return;
     }
     BipedAnim_dtor(obj);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+    MemoryManager::Instance().Deallocate(obj, false);
 }
 }   // namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer
 

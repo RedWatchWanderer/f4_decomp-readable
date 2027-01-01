@@ -166,14 +166,10 @@ struct PackageLocation
     virtual void* vf0(int);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESDialoguePackageData_RTTI_Type_Descriptor[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PackageLocation_ctor(void*);
 void* PackageLocation_Copy(void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
@@ -193,16 +189,11 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
         void* value9 = 0;
         if (pcopy->pTargetLocation != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+            void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
             void* value7 = 0;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                void* result5 = PackageLocation_ctor(result4);
-                value7 = result5;
+                value7 = PackageLocation_ctor(memory);
             }
             apArg1->pTargetLocation = (PackageLocation*)value7;
             PackageLocation_Copy(value7, pcopy->pTargetLocation, 0);
@@ -228,12 +219,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    uint32_t itempint = value61;
+    uint32_t itempint = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t callResult251 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&itempint), callResult251);
-    const uint32_t value431 = itempint;
-    const uint64_t callResult471 = TESForm_GetFormByNumericID(value431);
+    const uint64_t callResult471 = TESForm_GetFormByNumericID(itempint);
     const uint64_t callResult791 = RTDynamicCast(callResult471, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTopic_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = callResult791;
 }
@@ -344,12 +333,6 @@ void TESDialoguePackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140722d70
 namespace ns_TESDialoguePackageData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-
 class TESPackageData
 {
 public:
@@ -375,9 +358,7 @@ TESDialoguePackageData* TESDialoguePackageData::TESDialoguePackageData_scalar_de
     this->TESDialoguePackageData::~TESDialoguePackageData();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;

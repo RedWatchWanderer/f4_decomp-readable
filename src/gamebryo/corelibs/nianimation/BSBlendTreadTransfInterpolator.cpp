@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "types/NiRTTI.h"
 #include "types/NiInterpolator.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c2b5c0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:48
 void NiBlendInterpolator_LoadBinary();
@@ -171,13 +172,6 @@ void CreateNS_BSBlendTreadTransfInterpolator_Create(void)
 
 // @f4 0x141c2bbf0
 namespace ns_BSBlendTreadTransfInterpolator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiBlendInterpolator_dtor(void* object);
 
@@ -194,9 +188,7 @@ void* BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_scalar_dele
 {
 	this->BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

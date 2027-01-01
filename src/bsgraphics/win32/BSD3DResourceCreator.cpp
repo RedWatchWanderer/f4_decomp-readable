@@ -910,9 +910,9 @@ struct Buffer
 void BSD3DResourceCreator::AddUAVToCreate(Buffer* apBuffer)
 {
     imp_WaitForSingleObject(RequestAvailable, -1);
-    BSD3DResourceCreator_Request* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
-    result2->RequestId = 6;
-    result2->m18 = apBuffer;
+    BSD3DResourceCreator_Request* request = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
+    request->RequestId = 6;
+    request->m18 = apBuffer;
     uint64_t ticket = (uint64_t)_InterlockedExchangeAdd64(&CurrentEventFlagIndex, 1);
     uint64_t nextIndex = ticket + 1;
     nextIndex &= 0xfff;
@@ -920,8 +920,8 @@ void BSD3DResourceCreator::AddUAVToCreate(Buffer* apBuffer)
     imp_ResetEvent(*eventSlot);
     apBuffer->pRequestEventToWait = eventSlot;
     _InterlockedIncrement(&apBuffer->PendingRequests);
-    result2->pEventToSignal = eventSlot;
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, result2);
+    request->pEventToSignal = eventSlot;
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, request);
     imp_SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer
@@ -1981,8 +1981,7 @@ uint64_t BSTLocklessQueue_PtrMultiProdCons_Add_Request(uint64_t);
 void BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
 {
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((self + 0x38100));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x99150);
-    SetEvent(reinterpret_cast<void*>(value2));
+    SetEvent(reinterpret_cast<void*>(*reinterpret_cast<const uint64_t*>(self + 0x99150)));
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToQueue
 
@@ -4031,9 +4030,9 @@ struct DeferredRequestQueue {
 void target(const BSD3DResourceCreator_ResourceToEscalatePriority* apResourceToEscalate, DeferredRequestQueue* apDeferredRequestQueue) {
     BSD3DResourceCreator_Request* prequest = apDeferredRequestQueue->pdeferredRequestHead;
     BSD3DResourceCreator_Request* pdeferredRequestHead = prequest;
-    BSD3DResourceCreator_Request* prev = nullptr;
+    BSD3DResourceCreator_Request* ppreviousRequest = nullptr;
     BSD3DResourceCreator_Request* pnewDeferredRequestHead = nullptr;
-    BSD3DResourceCreator_Request* escTail = nullptr;
+    BSD3DResourceCreator_Request* pnewDeferredRequestTail = nullptr;
     while (prequest) {
         switch (apResourceToEscalate->ResourceId) {
         case 0:
@@ -4053,35 +4052,35 @@ void target(const BSD3DResourceCreator_ResourceToEscalatePriority* apResourceToE
             if (prequest == pdeferredRequestHead) {
                 pdeferredRequestHead = prequest->pNext;
             }
-            if (prev) {
-                prev->pNext = prequest->pNext;
+            if (ppreviousRequest) {
+                ppreviousRequest->pNext = prequest->pNext;
             }
-            if (escTail) {
-                escTail->pNext = prequest;
+            if (pnewDeferredRequestTail) {
+                pnewDeferredRequestTail->pNext = prequest;
             } else {
                 pnewDeferredRequestHead = prequest;
             }
-            escTail = prequest;
+            pnewDeferredRequestTail = prequest;
             prequest = prequest->pNext;
             continue;
         }
     next_node:
-        prev = prequest;
+        ppreviousRequest = prequest;
         prequest = prequest->pNext;
     }
     if (pnewDeferredRequestHead) {
-        escTail->pNext = pdeferredRequestHead;
+        pnewDeferredRequestTail->pNext = pdeferredRequestHead;
         apDeferredRequestQueue->pdeferredRequestHead = pnewDeferredRequestHead;
-        if (prev) {
-            while (prev->pNext) {
-                prev = prev->pNext;
+        if (ppreviousRequest) {
+            while (ppreviousRequest->pNext) {
+                ppreviousRequest = ppreviousRequest->pNext;
             }
-            apDeferredRequestQueue->ppdeferredRequestTail = &prev->pNext;
+            apDeferredRequestQueue->ppdeferredRequestTail = &ppreviousRequest->pNext;
         } else {
-            while (escTail->pNext) {
-                escTail = escTail->pNext;
+            while (pnewDeferredRequestTail->pNext) {
+                pnewDeferredRequestTail = pnewDeferredRequestTail->pNext;
             }
-            apDeferredRequestQueue->ppdeferredRequestTail = &escTail->pNext;
+            apDeferredRequestQueue->ppdeferredRequestTail = &pnewDeferredRequestTail->pNext;
         }
     }
 }

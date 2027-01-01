@@ -10,6 +10,7 @@
 #include <string.h>
 #include "NiPoint4.h"
 #include "BSTArray_inst.h"
+#include "types/FlexParams.h"
 
 // @f4 0x14026b220  shared/nvflex/simulation.cpp:85
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -20,53 +21,6 @@ struct FlexSolver;
 struct FlexExtContainer;
 struct FlexExtForceField;
 enum FlexRelaxationMode { GlobalRelaxation };
-struct FlexParams {
-  int mNumIterations;
-  float mGravity[3];
-  float mRadius;
-  float mSolidRestDistance;
-  float mFluidRestDistance;
-  float mDynamicFriction;
-  float mStaticFriction;
-  float mParticleFriction;
-  float mRestitution;
-  float mAdhesion;
-  float mSleepThreshold;
-  float mMaxSpeed;
-  float mShockPropagation;
-  float mDissipation;
-  float mDamping;
-  float mInertiaBias;
-  float mWind[3];
-  float mDrag;
-  float mLift;
-  bool mFluid;
-  float mCohesion;
-  float mSurfaceTension;
-  float mViscosity;
-  float mVorticityConfinement;
-  float mAnisotropyScale;
-  float mAnisotropyMin;
-  float mAnisotropyMax;
-  float mSmoothing;
-  float mSolidPressure;
-  float mFreeSurfaceDrag;
-  float mBuoyancy;
-  float mDiffuseThreshold;
-  float mDiffuseBuoyancy;
-  float mDiffuseDrag;
-  int mDiffuseBallistic;
-  float mDiffuseSortAxis[3];
-  float mPlasticThreshold;
-  float mPlasticCreep;
-  float mCollisionDistance;
-  float mParticleCollisionMargin;
-  float mShapeCollisionMargin;
-  float mPlanes[8][4];
-  int mNumPlanes;
-  FlexRelaxationMode mRelaxationMode;
-  float mRelaxationFactor;
-};
 extern "C" {
 void *flexAlloc(int);
 FlexSolver *flexCreateSolver(int, int, unsigned char);

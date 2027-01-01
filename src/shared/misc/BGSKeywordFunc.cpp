@@ -388,11 +388,7 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BGSKeywordFunc(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -409,9 +405,7 @@ void BSTScatterTableBase_KillTable_BGSKeywordFunc(BSTScatterTableBase* container
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            MemoryManager::Instance().Deallocate(memory, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1048,13 +1042,8 @@ struct EntryTable
     TableEntry* entries;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc(TableEntry* entry, TableEntryValue** value);
 void BSFixedString_dtor(BSFixedString* name);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 inline void DestroyEntry(TableEntry* entry)
 {
@@ -1079,11 +1068,7 @@ void BSTScatterTableBase_dtor_BGSKeywordFunc(EntryTable* table)
             ++entry;
         }
         TableEntry* storage = table->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
         table->count = 0;
         table->capacity = 0;
         table->entries = 0;
@@ -1101,10 +1086,6 @@ void BSTScatterTableBase_dtor_BGSKeywordFunc(EntryTable* table)
 // @f4 0x1401b2210  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSConnectPoint {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSTSmartPointer_dtor_BSConnectPoint_Struct
 {
@@ -1123,11 +1104,7 @@ extern "C" void BSTSmartPointer_dtor_BSConnectPoint(BSTSmartPointer_dtor_BSConne
         {
             BSFixedString_dtor((uint8_t*)obj + 0x10);
             BSFixedString_dtor((uint8_t*)obj + 0x8);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
 }
@@ -1146,20 +1123,20 @@ extern unsigned char BSConnectPoint_ChildOrigin_vftable[];
 
 uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t weakOrigin = *reinterpret_cast<const uint8_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_vftable);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value1 != 0) {
+    const uint64_t oldOrigin = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (weakOrigin != 0) {
         return NiExtraData_dtor(self);
     }
-    if (value3 == 0) {
+    if (oldOrigin == 0) {
         return NiExtraData_dtor(self);
     }
-    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(oldOrigin + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return NiExtraData_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldOrigin)->DeleteThis();
     return NiExtraData_dtor(self);
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_dtor
@@ -1218,10 +1195,6 @@ void BSConnectPoint_Parent_dtor(Parent* self)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc {
 struct BSTScatterTableEntry { char pad00[0x10]; void* pNext; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc(BSTScatterTableEntry* apArg1, int apArg2)
@@ -1230,21 +1203,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc(BSTScatterTableEn
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc
 
 // @f4 0x1401b2490
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* BSConnectPoint_Parent_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1253,37 +1218,13 @@ void* BSConnectPoint_Parent_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1401b2510  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSFixedString, void_(*)(BGSKeywordFunc::KeywordFunctionParameters&)>: one slot of the hash table.
 struct BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry {
     void* key;
@@ -1300,7 +1241,7 @@ struct BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryAllocator 
 // Allocates the entry block for count entries.
 void* BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc
 
@@ -1336,20 +1277,9 @@ void BSTScatterTableKernel_ConstructEntry_BGSKeywordFunc(BSTScatterTableEntry* a
 
 // @f4 0x1401b25b0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc
 
@@ -1448,9 +1378,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1633,12 +1563,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_BGSKeywordFunc_2(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
@@ -1648,10 +1572,8 @@ void BSTScatterTableBase_Rehash_BGSKeywordFunc(BSTScatterTableBase* table)
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -1680,19 +1602,13 @@ void BSTScatterTableBase_Rehash_BGSKeywordFunc(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSKeywordFunc
 
 // @f4 0x1401b29e0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Parent {
     volatile long uiRefCount;
@@ -1709,10 +1625,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release(P
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFixedString_dtor(&apPtr->Name);
         BSFixedString_dtor(&apPtr->ParentName);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release
@@ -1788,14 +1701,13 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apOrigin)->value);
         }
     }
-    const uint8_t value391 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value391 == 0) {
-        if (value431 != 0) {
-            const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value));
+    const uint8_t oldWeakOrigin = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint64_t oldOrigin = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (oldWeakOrigin == 0) {
+        if (oldOrigin != 0) {
+            const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOrigin)->value));
             if (atomicValue541 == 0) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value431);
-                reinterpret_cast<DispatchInterface_3f*>(value431)->DeleteThis();
+                reinterpret_cast<DispatchInterface_3f*>(oldOrigin)->DeleteThis();
             }
         }
     }

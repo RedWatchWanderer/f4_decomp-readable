@@ -111,8 +111,8 @@ Object5* hkNativePackfileUtils_load(void* packfileData, int dataSize, void* user
     }
     buf.m_size = result;
     void* result3 = hkNativePackfileUtils_load_2(packfileData, dataSize, buf.m_data, result, userRegistry);
-    Object* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object5* result5 = result4->m58->blockAlloc(0x30);
+    Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object5* result5 = memoryRouter->m58->blockAlloc(0x30);
     Object5* value11;
     if (result5 != 0)
     {

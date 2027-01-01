@@ -465,9 +465,9 @@ extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
 
 uint64_t * hkCachedHashMap_ctor(uint64_t *self)
 {
-  uint64_t value1 = (uint64_t)((hkMemoryAllocator *)hkDefaultMemoryTrackerAllocator_s_allocator)->blockAlloc(0x180);
-  *self = value1;
-  hkString_memSet(value1, (uint64_t)(0xff), (uint64_t)(0x180));
+  uint64_t memory = (uint64_t)((hkMemoryAllocator *)hkDefaultMemoryTrackerAllocator_s_allocator)->blockAlloc(0x180);
+  *self = memory;
+  hkString_memSet(memory, (uint64_t)(0xff), (uint64_t)(0x180));
   *(uint32_t *)(self + 1) = 0;
   *(uint32_t *)((int64_t)self + 0xc) = 0xf;
   return self;
@@ -611,8 +611,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator
 

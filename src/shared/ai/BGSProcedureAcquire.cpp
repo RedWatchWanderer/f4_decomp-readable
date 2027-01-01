@@ -41,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406c1a50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -148,15 +149,14 @@ uint64_t BGSProcedureAcquire_ProcessHigh(uint64_t, uint64_t, uint64_t);
 
 void BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t execState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     reinterpret_cast<BGSProcedureAcquire*>(self)->InitExecState();
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(execState + 0x18);
     if (value4 != 0) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0x300);
+        const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(processingActor + 0x300);
         if (value7 != 0) {
-            BGSProcedureAcquire_ProcessHigh(self, arContext, value6);
+            BGSProcedureAcquire_ProcessHigh(self, arContext, processingActor);
             return;
         }
         return;
@@ -675,7 +675,6 @@ struct Type1_0
 
 void BGSProcedureAcquireExecState_CleanUp(void*, BGSProcedureCleanUpContext* apArg1)
 {
-	Type1_0* v0 = apArg1->rActor;
 	apArg1->rActor->u130 &= 0xbfffffff;
 }
 
@@ -1600,12 +1599,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSProcedureAcquire, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1613,10 +1606,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureAcquire_ScalarDeletingD
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1624,13 +1614,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureAcquire_ScalarDeletingD
 
 // @f4 0x1406c3490
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquire {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquire(PolymorphicObject* object, uint32_t flags)
@@ -1639,12 +1623,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquire(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1653,22 +1632,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquire(PolymorphicOb
 
 // @f4 0x1406c34e0
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureAcquireParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureAcquireParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1676,13 +1647,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureAcquireParamTypes(void* a
 
 // @f4 0x1406c3540
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IProcedureTreeExecState_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState(PolymorphicObject* object, uint32_t flags)
@@ -1691,12 +1656,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1713,12 +1673,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BGSProcedureAcquire, IProcedure>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1726,23 +1680,13 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureAcquire_ScalarDeletingDes
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 
 // @f4 0x1406c35e0
 namespace ns_BGSProcedureAcquire_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -1759,9 +1703,7 @@ void* BGSProcedureAcquire::BGSProcedureAcquire_scalar_deleting_dtor(unsigned int
 {
 	this->BGSProcedureAcquire::~BGSProcedureAcquire();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1770,21 +1712,14 @@ void* BGSProcedureAcquire::BGSProcedureAcquire_scalar_deleting_dtor(unsigned int
 // @f4 0x1406c3640
 namespace ns_BGSProcedureAcquireExecState_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BGSProcedureAcquireExecState_vftable[];
 extern uint8_t IProcedureTreeExecState_vftable[];
 void BGSProcedureAcquireExecState_RecycleChildren(void* ptr);
 void BGSPackageDataPointerTemplate_dtor_IAITarget(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BGSProcedureAcquireExecState_scalar_deleting_dtor(void** self, uint32_t flags) {

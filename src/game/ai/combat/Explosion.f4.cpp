@@ -911,9 +911,6 @@ struct NiPoint3 {
         z = p.z;
     }
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
 class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList *);
 class ExtraDataList {
@@ -922,9 +919,7 @@ class ExtraDataList {
     void release() {
         if (!_InterlockedDecrement(&uiRefCount)) {
             ExtraDataList_dtor(this);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };
@@ -1191,18 +1186,6 @@ void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* dest, uin
 void BGSLoadGameBuffer_LoadData_NiPoint3A(BGSLoadGameBuffer* buffer, void* dest, uint32_t size);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* formID);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct ActorCause
 {
     uint64_t unk00;
@@ -1295,8 +1278,8 @@ class NonActorMagicCaster : public ExtraMagicCaster
 public:
     NonActorMagicCaster(TESObjectREFR* ref) : pCasterObject(ref) {}
 
-    void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
-    void operator delete(void* object) { GetMemoryManager().Deallocate(object, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    void operator delete(void* object) { MemoryManager::Instance().Deallocate(object, false); }
     virtual ~NonActorMagicCaster();
 
     TESObjectREFR* pCasterObject;  // 60
@@ -1824,28 +1807,6 @@ BSTArray<T, Allocator>::BSTArray() {
     BSTArrayBase_ctor(&this->size);
 }
 
-// The game's main heap (only what this unit uses).
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apInstance, uint32_t* apState);
-
-    uint8_t aUnknown[0x480];
-};
-
 // The current thread's memory context, set for the lifetime of the object.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1895,7 +1856,7 @@ public:
     public:
         ExplosionTarget() : uiFlags(0), fHitFromExplosionSqrLen(FLT_MAX) {}
 
-        void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+        void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
         void operator delete(void* apMemory);
 
         bool GetFlag1() const { return (uiFlags & 1) != 0; }
@@ -1934,7 +1895,7 @@ struct ExplosionTargetNode : public BSSimpleList<Explosion::ExplosionTarget*> {
         m_pkNext = nullptr;
     }
 
-    void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory);
 };
 

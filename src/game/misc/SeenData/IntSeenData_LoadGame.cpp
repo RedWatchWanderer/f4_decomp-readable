@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x140d57280
 // Game/misc/SeenData.cpp
@@ -40,17 +41,11 @@ extern "C"
 {
     void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* apBuffer, void* apData, unsigned int auiSize, unsigned int auiElemSize);
     unsigned int BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadFormBuffer* apBuffer);
-    void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitState);
-    void* MemoryManager_Allocate(char* apBuffer, unsigned long long auiSize, unsigned int auiAlign, bool abUnknown);
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
 }
 
 inline void* operator new(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 void IntSeenData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)

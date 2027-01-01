@@ -392,8 +392,7 @@ uint32_t AIProcess_GetEquippedWeapons(uint64_t self, BSScrapArray_EquippedWeapon
     uint64_t outputValue1 = reinterpret_cast<uint64_t>(arEquippedWeaponArray);
     uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     AIProcess_ForEachEquippedItem_lambda_8c842921(self, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint32_t value4 = arEquippedWeaponArray->iSize;
-    return value4;
+    return arEquippedWeaponArray->iSize;
 }
 }   // namespace ns_AIProcess_GetEquippedWeapons
 
@@ -798,9 +797,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -836,9 +835,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -888,11 +887,9 @@ namespace ns_TESObjectWEAP_GetReach {
 float TESObjectWEAP_GetReach(layout::TESObjectWEAP* self, layout::TESObjectWEAP_InstanceData* apData)
 {
     if (apData != 0) {
-        float value2 = apData->fReach;
-        return value2;
+        return apData->fReach;
     }
-    float value1 = self->WeaponData.fReach;
-    return value1;
+    return self->WeaponData.fReach;
 }
 }   // namespace ns_TESObjectWEAP_GetReach
 
@@ -1649,8 +1646,7 @@ unsigned char TESRace::GoesOverWater()
 {
 	if (!((unsigned char)(Data_iFlags >> 7) & 1))
 	{
-	unsigned int v0 = Data_uiFlags2 >> 2;
-	if (!((unsigned char)(v0) & 1))
+	if (!((unsigned char)(Data_uiFlags2 >> 2) & 1))
 	{
 	return 0;
 	}
@@ -2013,8 +2009,7 @@ namespace ns_ActorState_IsSleeping {
 bool ActorState_IsSleeping(char* self)
 {
     uint32_t result2 = reinterpret_cast<ActorState*>(self)->DoGetSitSleepState();
-    bool value3 = result2 == 7;
-    return value3;
+    return result2 == 7;
 }
 }   // namespace ns_ActorState_IsSleeping
 
@@ -4645,9 +4640,8 @@ uint32_t hknpCharacterContext_getState(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool bhkCharacterController_QIsSwimming(char* self)
 {
-    uint32_t result1 = hknpCharacterContext_getState((self + 0x2A0));
-    bool value2 = result1 == 5;
-    return value2;
+    uint32_t state = hknpCharacterContext_getState((self + 0x2A0));
+    return state == 5;
 }
 }   // namespace ns_bhkCharacterController_QIsSwimming
 
@@ -5680,30 +5674,16 @@ void BSTScatterTableBase_Rehash_BSTFreeListElem(layout::BSTScatterTableBase_unsi
 // @f4 0x140df1b20  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSResponse {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -5734,9 +5714,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSResponse() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
     capacity = uinewsize;
@@ -5764,7 +5742,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSResponse() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSResponse
@@ -6519,8 +6497,7 @@ void BSFixedString_dtor(uint64_t*);
 void TESIdleForm_SetAnimFileName(char* self, const char* apName)
 {
     uint64_t out1;
-    char* result1 = BSFixedString_ctor_char(&out1, apName);
-    BSFixedString_operator_assign_2((self + 0x58), result1);
+    BSFixedString_operator_assign_2((self + 0x58), BSFixedString_ctor_char(&out1, apName));
     BSFixedString_dtor(&out1);
 }
 }   // namespace ns_TESIdleForm_SetAnimFileName

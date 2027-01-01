@@ -641,10 +641,10 @@ struct NiBox {
 
 void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const float rkDir[3],
                    float &fLParam, float &rfSqrDistance) {
-    float deltaI = rkPnt[i0] - kBox.m_afExtent[i0];
-    float deltaJ = rkPnt[i1] - kBox.m_afExtent[i1];
-    float fProd0 = rkDir[i1] * deltaI;
-    float fProd1 = rkDir[i0] * deltaJ;
+    float fPmE0 = rkPnt[i0] - kBox.m_afExtent[i0];
+    float fPmE1 = rkPnt[i1] - kBox.m_afExtent[i1];
+    float fProd0 = rkDir[i1] * fPmE0;
+    float fProd1 = rkDir[i0] * fPmE1;
 
     if (fProd0 >= fProd1) {
         rkPnt[i0] = kBox.m_afExtent[i0];
@@ -656,11 +656,11 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
             float inverse = 1.0f / lengthSquared;
             rfSqrDistance += residual * residual * inverse;
             rkPnt[i1] = -kBox.m_afExtent[i1];
-            fLParam = -(rkDir[i0] * deltaI + rkDir[i1] * opposite) * inverse;
+            fLParam = -(rkDir[i0] * fPmE0 + rkDir[i1] * opposite) * inverse;
         } else {
             float inverse = 1.0f / rkDir[i0];
             rkPnt[i1] -= fProd0 * inverse;
-            fLParam = -deltaI * inverse;
+            fLParam = -fPmE0 * inverse;
         }
     } else {
         rkPnt[i1] = kBox.m_afExtent[i1];
@@ -672,11 +672,11 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
             float inverse = 1.0f / lengthSquared;
             rfSqrDistance += residual * residual * inverse;
             rkPnt[i0] = -kBox.m_afExtent[i0];
-            fLParam = -(rkDir[i1] * deltaJ + rkDir[i0] * opposite) * inverse;
+            fLParam = -(rkDir[i1] * fPmE1 + rkDir[i0] * opposite) * inverse;
         } else {
             float inverse = 1.0f / rkDir[i1];
             rkPnt[i0] -= fProd1 * inverse;
-            fLParam = -deltaJ * inverse;
+            fLParam = -fPmE1 * inverse;
         }
     }
     if (rkPnt[i2] < -kBox.m_afExtent[i2]) {

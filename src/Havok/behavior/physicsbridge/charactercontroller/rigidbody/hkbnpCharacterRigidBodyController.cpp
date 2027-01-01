@@ -79,12 +79,12 @@ void* hkbnpCharacterRigidBodyController_ctor(hkbnpCharacterRigidBodyController* 
     apArg1->m0 = hkbnpCharacterRigidBodyController_vftable;
     apArg1->m_characterRigidBody = 0;
     characterRigidBodyCinfo.m_additionMode = 1;
-    Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0x80);
+    Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = memoryRouter->m58->blockAlloc(0x80);
     void* value5 = 0;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        void* result4 = hknpCharacterRigidBody_ctor(result3, &characterRigidBodyCinfo);
+        void* result4 = hknpCharacterRigidBody_ctor(memory, &characterRigidBodyCinfo);
         value5 = result4;
     }
     if (apArg1->m_characterRigidBody != 0 && apArg1->m_characterRigidBody != value5)
@@ -315,19 +315,18 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
 void hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
 {
-    hknpWorld* value2 = apArg1->m_characterRigidBody->m_world;
+    hknpWorld* characterRigidBodyWorld = apArg1->m_characterRigidBody->m_world;
     hknpCharacterRigidBody* value = (&apArg1->m_characterRigidBody)[0];
     auto t2 = apArg1->m_characterRigidBody->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_characterRigidBody->m_world->m_threadSafetyCheck);
-    __int64 value3 = (__int64)t2;
-    auto t3 = (uint8_t*)value2->m_bodyManager_m_bodies_m_data;
-    Object4* value4 = (Object4*)(t3 + (144 * value3));
-    hknpThreadSafetyCheck_releaseReadAccess(value2->m_threadSafetyCheck);
-    hknpWorld* value5 = (&value->m_world)[0];
+    auto t3 = (uint8_t*)characterRigidBodyWorld->m_bodyManager_m_bodies_m_data;
+    Object4* value4 = (Object4*)(t3 + (144 * (__int64)t2));
+    hknpThreadSafetyCheck_releaseReadAccess(characterRigidBodyWorld->m_threadSafetyCheck);
+    hknpWorld* world = (&value->m_world)[0];
     auto t1 = value4->m68;
     hknpThreadSafetyCheck_acquireReadAccess(value->m_world->m_threadSafetyCheck);
-    Object5* value7 = (Object5*)(((uint8_t*)value5->m_motionManager_m_motions_m_data) + (((__int64)t1) << 7));
-    hknpThreadSafetyCheck_releaseReadAccess(value5->m_threadSafetyCheck);
+    Object5* value7 = (Object5*)(((uint8_t*)world->m_motionManager_m_motions_m_data) + (((__int64)t1) << 7));
+    hknpThreadSafetyCheck_releaseReadAccess(world->m_threadSafetyCheck);
     __m128 hoist0 = value7->m40;
     (&linearVelocityOut.m_quad)[0] = hoist0;
 }
@@ -813,9 +812,9 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 void* hknpCharacterRigidBody::getPosition()
 {
     hknpWorld* value = m_world;
-    __int64 value2 = (__int64)m_bodyId;
+    __int64 bodyId = (__int64)m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(m_world->m_threadSafetyCheck);
-    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144));
+    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (bodyId * 144));
     hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     return &value3->m30;
 }

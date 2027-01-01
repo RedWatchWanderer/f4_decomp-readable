@@ -446,17 +446,6 @@ void BGSDecalManager::ProcessQueuedSkinnedDecals()
 namespace ns_BGSDecalManager_LoadAllDecals {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apFence);
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 class BGSLoadGameBuffer
 {
 public:
@@ -484,7 +473,7 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0x10, true); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
     NiNode(uint32_t auiChildCount);
     virtual void Node28();
     virtual void Node30();
@@ -566,7 +555,7 @@ struct BSDecalGeometry
 class BSTempEffect : public NiRefObject
 {
 public:
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     BSTempEffect();
     virtual void TempEffect10();
     virtual void TempEffect18();
@@ -1993,18 +1982,6 @@ public:
     NiPointer<BSTempEffectParticle> spParticleData;
 };
 
-// The game's allocator singleton: its buffer and the fence its initialisation state is read from.
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* auiInitFence);
-    friend struct DecalEmitterCellTest;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 namespace BSContainer {
 enum ForEachResult {
     Stop = 0,
@@ -2022,9 +1999,7 @@ struct DecalEmitterCellTest {
             if (pParticle != 0 && pParticle->pCell == pCell) {
                 pParticle->pDecalEmitter = 0;
                 apEmitter->~BGSDecalEmitter();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(apEmitter, false);
+                MemoryManager::Instance().Deallocate(apEmitter, false);
                 abRemove = true;
             }
         }
@@ -2466,21 +2441,11 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_Conditio
 
 // @f4 0x140184dc0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSDecalEmitter {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*,unsigned int*);
-public:
-    static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
-    void Deallocate(void*,bool);
-};
 class BGSDecalEmitter {
 public:
     int iDecalsToEmit;bool bFinished;BGSImpactData* pDecalImpactData;NiPointer<BSTempEffectParticle> spParticleData;
     ~BGSDecalEmitter(){spParticleData=0;}
-    static void operator delete(void* memory){MemoryManager::GetSingleton().Deallocate(memory,false);}
+    static void operator delete(void* memory){MemoryManager::Instance().Deallocate(memory,false);}
 };
 namespace BSContainer {
     enum ForEachResult { Stop,Continue };
@@ -2666,8 +2631,8 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
     BSTempEffect::LoadGame(apLoadGameBuffer);
     unsigned cellID = 0;
     apLoadGameBuffer->LoadFormID(cellID);
-    TESObjectCELL *cell = dynamic_cast<TESObjectCELL *>(TESForm_GetFormByNumericID(cellID));
-    pCell = cell;
+    TESObjectCELL *pcell = dynamic_cast<TESObjectCELL *>(TESForm_GetFormByNumericID(cellID));
+    pCell = pcell;
     apLoadGameBuffer->Read(bPermanent);
     BSResource::TextureHandle htextureHandles[10];
     for (unsigned i = 0; i < 10; ++i) {
@@ -2699,7 +2664,7 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
     bool isValidDecal;
     apLoadGameBuffer->Read(isValidDecal);
     if (isValidDecal) {
-        bool isValidDecalAtLoad = cell != 0;
+        bool isValidDecalAtLoad = pcell != 0;
         apLoadGameBuffer->LoadData(&projection,sizeof(projection));
         apLoadGameBuffer->LoadData(&origin,sizeof(origin));
         NiPointer<NiAVObject> spdynamicObject;

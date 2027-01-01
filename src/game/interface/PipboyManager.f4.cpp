@@ -447,8 +447,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* arFu
     ScopedMemoryContext context(0x73);
     BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
 
-    for (uint32_t i = 0; i < graphs.size; ++i) {
-        AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[i];
+    for (uint32_t uigraph = 0; uigraph < graphs.size; ++uigraph) {
+        AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[uigraph];
         if (graph && !arFunctor->bThird) {
             if (arFunctor->bListen) {
                 graph->animationGraphEventSource.RegisterSink(arFunctor->rPipboySink);

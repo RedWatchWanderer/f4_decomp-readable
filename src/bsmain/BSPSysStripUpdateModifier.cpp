@@ -279,13 +279,6 @@ void CreateNS_BSPSysStripUpdateModifier_Create(void)
 
 // @f4 0x141cfd9b0
 namespace ns_BSPSysStripUpdateModifier_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiPSysModifier_dtor(void* object);
 
@@ -302,9 +295,7 @@ void* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_scalar_deleting_dtor(
 {
 	this->BSPSysStripUpdateModifier::~BSPSysStripUpdateModifier();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

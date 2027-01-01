@@ -280,12 +280,12 @@ float BSNavmeshMath::DistanceFromSegment(const NiPoint3 &aPoint, const NiPoint3 
     return (aPoint - aSegmentEnd).Length();
   }
   c1 /= c2;
-  NiPoint3 onSegment = segment * c1 + aSegmentStart;
+  NiPoint3 Pb = segment * c1 + aSegmentStart;
   if (apRetInSegment)
     *apRetInSegment = true;
   if (apPointOnSegment)
-    *apPointOnSegment = onSegment;
-  return (aPoint - onSegment).Length();
+    *apPointOnSegment = Pb;
+  return (aPoint - Pb).Length();
 }
 }   // namespace ns_BSNavmeshMath_DistanceFromSegment
 
@@ -357,12 +357,12 @@ float BSNavmeshMath::GetInnerAngle(const NiPoint3& aVCenter, const NiPoint3& aV1
     const float firstLength = sqrtf(edge1.y * edge1.y + edge1.x * edge1.x + edge1.z * edge1.z);
     const float secondLength = sqrtf(edge2.x * edge2.x + edge2.y * edge2.y + edge2.z * edge2.z);
     const float fdot = edge1.x * edge2.x + edge1.y * edge2.y + edge1.z * edge2.z;
-    float cosine = fdot / (firstLength * secondLength);
-    if (cosine > 1.0f)
-        cosine = 1.0f;
-    else if (cosine < -1.0f)
-        cosine = -1.0f;
-    return acosf(cosine) * RAD_TO_DEG_BSNavmeshMath;
+    float fcosAngle = fdot / (firstLength * secondLength);
+    if (fcosAngle > 1.0f)
+        fcosAngle = 1.0f;
+    else if (fcosAngle < -1.0f)
+        fcosAngle = -1.0f;
+    return acosf(fcosAngle) * RAD_TO_DEG_BSNavmeshMath;
 }
 }   // namespace ns_BSNavmeshMath_GetInnerAngle
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -394,12 +394,12 @@ float BSNavmeshMath::GetFullXYAngle(const NiPoint3& aVCenter, const NiPoint3& aV
     const NiPoint3 edge2(aV2.x - aVCenter.x, aV2.y - aVCenter.y, 0.0f);
     const float fDot = Dot3(edge1, edge2);
     const float fscalar = Length3(edge1) * Length3(edge2);
-    float fCos = fDot / fscalar;
-    if (fCos > 1.0f)
-        fCos = 1.0f;
-    else if (fCos < -1.0f)
-        fCos = -1.0f;
-    const float fAngle = acosf(fCos) * RAD_TO_DEG_BSNavmeshMath;
+    float fcosAngle = fDot / fscalar;
+    if (fcosAngle > 1.0f)
+        fcosAngle = 1.0f;
+    else if (fcosAngle < -1.0f)
+        fcosAngle = -1.0f;
+    const float fAngle = acosf(fcosAngle) * RAD_TO_DEG_BSNavmeshMath;
     const float fsimple = edge1.x * edge2.y - edge1.y * edge2.x;
     if ((fsimple != 0.0f && abLeft && fsimple < 0.0f) || (!abLeft && fsimple > 0.0f))
         return 360.0f - fAngle;
@@ -423,15 +423,15 @@ bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const NiPoint2& aV0, const NiP
     if (f0 == 0.0f)
         return false;
 
-    float inv = 1.0f / f0;
+    float fdenom = 1.0f / f0;
 
-    float t = ((aV1.x - aLoc.x) * (aV2.y - aLoc.y) - (aV2.x - aLoc.x) * (aV1.y - aLoc.y)) * inv;
+    float t = ((aV1.x - aLoc.x) * (aV2.y - aLoc.y) - (aV2.x - aLoc.x) * (aV1.y - aLoc.y)) * fdenom;
     aCoord.x = t;
 
-    float u = ((aV2.x - aLoc.x) * (aV0.y - aLoc.y) - (aV0.x - aLoc.x) * (aV2.y - aLoc.y)) * inv;
+    float u = ((aV2.x - aLoc.x) * (aV0.y - aLoc.y) - (aV0.x - aLoc.x) * (aV2.y - aLoc.y)) * fdenom;
     aCoord.y = u;
 
-    float v = ((aV0.x - aLoc.x) * (aV1.y - aLoc.y) - (aV1.x - aLoc.x) * (aV0.y - aLoc.y)) * inv;
+    float v = ((aV0.x - aLoc.x) * (aV1.y - aLoc.y) - (aV1.x - aLoc.x) * (aV0.y - aLoc.y)) * fdenom;
     aCoord.z = v;
 
     return true;
@@ -612,35 +612,35 @@ bool BSNavmeshMath::IsPointInsideTriangle(NiPoint3 const& aTriVert1Loc, NiPoint3
 
     float x1 = aLocation.x;
     float y1 = aLocation.y;
-    float dx2 = x2 - x1;
-    float dx3 = x3 - x1;
-    float dy2 = y2 - y1;
-    float dy3 = y3 - y1;
-    float invArea = 1.0f / f0;
+    float v1xx = x2 - x1;
+    float v2xx = x3 - x1;
+    float v1yy = y2 - y1;
+    float v2yy = y3 - y1;
+    float fdenom = 1.0f / f0;
 
-    float w0 = (dy3 * dx2 - dy2 * dx3) * invArea;
-    if (!(w0 >= 0.0f))
+    float fA = (v2yy * v1xx - v1yy * v2xx) * fdenom;
+    if (!(fA >= 0.0f))
         return false;
 
     float v0yy = y0 - y1;
     float v0xx = x0 - x1;
-    float fB = (v0yy * dx3 - v0xx * dy3) * invArea;
+    float fB = (v0yy * v2xx - v0xx * v2yy) * fdenom;
     if (!(fB >= 0.0f))
         return false;
 
-    float fC = (v0xx * dy2 - v0yy * dx2) * invArea;
+    float fC = (v0xx * v1yy - v0yy * v1xx) * fdenom;
     if (!(fC >= 0.0f))
         return false;
 
-    float z = aLocation.z - (fB * aTriVert2Loc.z + w0 * aTriVert1Loc.z + fC * aTriVert3Loc.z);
-    if (z > afMaxZdistAbove)
+    float fzdist = aLocation.z - (fB * aTriVert2Loc.z + fA * aTriVert1Loc.z + fC * aTriVert3Loc.z);
+    if (fzdist > afMaxZdistAbove)
         return false;
 
     float lower = -afMaxZdistBelow;
-    if (!(z >= lower))
+    if (!(fzdist >= lower))
         return false;
 
-    afZDiff = z;
+    afZDiff = fzdist;
     return true;
 }
 }   // namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3
@@ -767,17 +767,17 @@ void ClosestPointsOnNavLines(const NiPoint3& aLine1Start, const NiPoint3& aLine1
     float d = u.Dot(w);
     float e = v.Dot(w);
     float D = a * c - uv * uv;
-    float s, t;
+    float sc, tc;
     if (D < 1.0e-7f) {
-        s = 0.0f;
-        t = uv > c ? d / uv : e / c;
+        sc = 0.0f;
+        tc = uv > c ? d / uv : e / c;
     } else {
         float inverse = 1.0f / D;
-        s = (uv * e - c * d) * inverse;
-        t = (a * e - uv * d) * inverse;
+        sc = (uv * e - c * d) * inverse;
+        tc = (a * e - uv * d) * inverse;
     }
-    apRet1 = aLine1Start + u * s;
-    apRet2 = aLine2Start + v * t;
+    apRet1 = aLine1Start + u * sc;
+    apRet2 = aLine2Start + v * tc;
 }
 }   // namespace ns_BSNavmeshMath_ClosestPointsBetweenLines
 
@@ -865,19 +865,19 @@ bool BSNavmeshMath::LineToLineSegment2DIntersection(const NiPoint3& arLine1, con
                                                     const NiPoint3& arSegment1, const NiPoint3& arSegment2,
                                                     NiPoint3* apReturnIntersection)
 {
-    const NiPoint3 line = arLine2 - arLine1;
+    const NiPoint3 lineVec = arLine2 - arLine1;
     const NiPoint3 segmentVec = arSegment2 - arSegment1;
-    const float fcross = line.x * segmentVec.y - line.y * segmentVec.x;
+    const float fcross = lineVec.x * segmentVec.y - lineVec.y * segmentVec.x;
     if (fcross == 0.0f)
         return false;
 
     const NiPoint3 segmentLineVec = arSegment1 - arLine1;
     const float inverseDeterminant = 1.0f / fcross;
-    const float segmentT = (segmentLineVec.x * line.y - segmentLineVec.y * line.x) * inverseDeterminant;
+    const float segmentT = (segmentLineVec.x * lineVec.y - segmentLineVec.y * lineVec.x) * inverseDeterminant;
     if (segmentT >= 0.0f && segmentT <= 1.0f) {
         const float lineT = (segmentLineVec.x * segmentVec.y - segmentLineVec.y * segmentVec.x) * inverseDeterminant;
         if (apReturnIntersection) {
-            const NiPoint3 point = line * lineT + arLine1;
+            const NiPoint3 point = lineVec * lineT + arLine1;
             apReturnIntersection->z = point.z;
             apReturnIntersection->x = point.x;
             apReturnIntersection->y = point.y;
@@ -1067,14 +1067,14 @@ bool BSNavmeshMath::ComputeTangentPointsToCircleFromPoint(const NiPoint3& aCircl
     NiPoint2 v(aPoint.x - aCircleCenter.x, aPoint.y - aCircleCenter.y);
     if (v.SqrLength() >= afCircleRadius * afCircleRadius)
     {
-        float fInv = 1.0f / v.SqrLength();   // Q14
+        float ratio = 1.0f / v.SqrLength();   // Q14
         float fRoot = sqrtf(v.SqrLength() - afCircleRadius * afCircleRadius);   // Q14
         aRetPoint1 = aCircleCenter;
         aRetPoint2 = aCircleCenter;
-        aRetPoint1.x += (v.x * afCircleRadius - v.y * fRoot) * afCircleRadius * fInv;
-        aRetPoint1.y += (v.y * afCircleRadius + v.x * fRoot) * afCircleRadius * fInv;
-        aRetPoint2.x += (v.y * fRoot + v.x * afCircleRadius) * afCircleRadius * fInv;
-        aRetPoint2.y += (v.y * afCircleRadius - v.x * fRoot) * afCircleRadius * fInv;
+        aRetPoint1.x += (v.x * afCircleRadius - v.y * fRoot) * afCircleRadius * ratio;
+        aRetPoint1.y += (v.y * afCircleRadius + v.x * fRoot) * afCircleRadius * ratio;
+        aRetPoint2.x += (v.y * fRoot + v.x * afCircleRadius) * afCircleRadius * ratio;
+        aRetPoint2.y += (v.y * afCircleRadius - v.x * fRoot) * afCircleRadius * ratio;
         return true;
     }
     return false;
@@ -1114,12 +1114,12 @@ bool BSNavmeshMath::ComputeNormalAngleToTangentsFromPoint(const Sphere& arSphere
     float fsqrLength = kDelta.SqrLength();   // Q14
     if (fsqrLength < fsqrRadius || fsqrRadius <= 0.0f)
         return false;
-    float fCos = arSphere.fRadius / fsqrLength;   // Q14
-    float fSin = sqrtf(fsqrLength - fsqrRadius) / fsqrLength;   // Q14
-    arOutRightTangentNormAngle.fCos = kDelta.x * fCos - kDelta.y * fSin;
-    arOutRightTangentNormAngle.fSin = kDelta.y * fCos + kDelta.x * fSin;
-    arOutLeftTangentNormAngle.fCos = kDelta.y * fSin + kDelta.x * fCos;
-    arOutLeftTangentNormAngle.fSin = kDelta.y * fCos - kDelta.x * fSin;
+    float fsphereRadiusOverSqrLength = arSphere.fRadius / fsqrLength;   // Q14
+    float fprojDistOverSqrLength = sqrtf(fsqrLength - fsqrRadius) / fsqrLength;   // Q14
+    arOutRightTangentNormAngle.fCos = kDelta.x * fsphereRadiusOverSqrLength - kDelta.y * fprojDistOverSqrLength;
+    arOutRightTangentNormAngle.fSin = kDelta.y * fsphereRadiusOverSqrLength + kDelta.x * fprojDistOverSqrLength;
+    arOutLeftTangentNormAngle.fCos = kDelta.y * fprojDistOverSqrLength + kDelta.x * fsphereRadiusOverSqrLength;
+    arOutLeftTangentNormAngle.fSin = kDelta.y * fsphereRadiusOverSqrLength - kDelta.x * fprojDistOverSqrLength;
     return true;
 }
 
@@ -1427,8 +1427,8 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         aResults.eType = BSNavmeshMath::CCT_NONE;
         return 0;
     }
-    float difference = fradius1 - fradius2;
-    float deltaRadius_sqr = difference * difference;
+    float deltaRadius = fradius1 - fradius2;
+    float deltaRadius_sqr = deltaRadius * deltaRadius;
     if (sqr_length >= deltaRadius_sqr)
     {
         float tangent = 1.0f / sqr_length;
@@ -1436,21 +1436,21 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         if (aDirection == AD_CCW)
         {
             aResults.Results[ivalidCount].Direction = CLOCKWISE;
-            aResults.Results[ivalidCount].Circle1Param.fCos = (difference * v.x + v.y * inverse) * tangent;
-            aResults.Results[ivalidCount].Circle1Param.fSin = (difference * v.y - v.x * inverse) * tangent;
+            aResults.Results[ivalidCount].Circle1Param.fCos = (deltaRadius * v.x + v.y * inverse) * tangent;
+            aResults.Results[ivalidCount].Circle1Param.fSin = (deltaRadius * v.y - v.x * inverse) * tangent;
         }
         else
         {
             aResults.Results[ivalidCount].Direction = AD_CW;
-            aResults.Results[ivalidCount].Circle1Param.fCos = (difference * v.x - v.y * inverse) * tangent;
-            aResults.Results[ivalidCount].Circle1Param.fSin = (difference * v.y + v.x * inverse) * tangent;
+            aResults.Results[ivalidCount].Circle1Param.fCos = (deltaRadius * v.x - v.y * inverse) * tangent;
+            aResults.Results[ivalidCount].Circle1Param.fSin = (deltaRadius * v.y + v.x * inverse) * tangent;
         }
         aResults.Results[ivalidCount].Circle2Param.fCos = aResults.Results[ivalidCount].Circle1Param.fCos;
         aResults.Results[ivalidCount].Circle2Param.fSin = aResults.Results[ivalidCount].Circle1Param.fSin;
         ivalidCount++;
     }
-    float sum = fradius1 + fradius2;
-    float sumRadius_sqr = sum * sum;
+    float sumRadius = fradius1 + fradius2;
+    float sumRadius_sqr = sumRadius * sumRadius;
     if (sqr_length >= sumRadius_sqr)
     {
         float inverse2 = 1.0f / sqr_length;
@@ -1458,14 +1458,14 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         if (aDirection == AD_CCW)
         {
             aResults.Results[ivalidCount].Direction = AD_CW;
-            aResults.Results[ivalidCount].Circle1Param.fCos = (sum * v.x + v.y * tangent2) * inverse2;
-            aResults.Results[ivalidCount].Circle1Param.fSin = (sum * v.y - v.x * tangent2) * inverse2;
+            aResults.Results[ivalidCount].Circle1Param.fCos = (sumRadius * v.x + v.y * tangent2) * inverse2;
+            aResults.Results[ivalidCount].Circle1Param.fSin = (sumRadius * v.y - v.x * tangent2) * inverse2;
         }
         else
         {
             aResults.Results[ivalidCount].Direction = CLOCKWISE;
-            aResults.Results[ivalidCount].Circle1Param.fCos = (sum * v.x - v.y * tangent2) * inverse2;
-            aResults.Results[ivalidCount].Circle1Param.fSin = (sum * v.y + v.x * tangent2) * inverse2;
+            aResults.Results[ivalidCount].Circle1Param.fCos = (sumRadius * v.x - v.y * tangent2) * inverse2;
+            aResults.Results[ivalidCount].Circle1Param.fSin = (sumRadius * v.y + v.x * tangent2) * inverse2;
         }
         aResults.Results[ivalidCount].Circle2Param.fCos = -aResults.Results[ivalidCount].Circle1Param.fCos;
         aResults.Results[ivalidCount].Circle2Param.fSin = -aResults.Results[ivalidCount].Circle1Param.fSin;
@@ -1500,33 +1500,33 @@ bool BSNavmeshMath::CheckArcAgainstCircle(const Sphere& aCircle1, const AngleSin
     if (distanceXYSquared == 0.0f)
         return false;
 
-    float sum = radius1 + radius2;
-    float sumSquared = sum * sum;
+    float fsum = radius1 + radius2;
+    float sumSquared = fsum * fsum;
     if (sumSquared < distanceXYSquared)
         return true;
     if (sumSquared < fsqrLength) // Q14: A separate guard keeps the shared return before the intersection math.
         return true;
 
-    float difference = radius1 - radius2;
-    float differenceSquared = difference * difference;
+    float fdiff = radius1 - radius2;
+    float differenceSquared = fdiff * fdiff;
     if (differenceSquared > distanceXYSquared)
         return true;
     if (differenceSquared > fsqrLength) // Q14: A separate guard keeps the shared return before the intersection math.
         return true;
 
     float fr12 = radius1 * radius1;
-    float inverseDistance = 1.0f / sqrtf(distanceXYSquared);
+    float finvD = 1.0f / sqrtf(distanceXYSquared);
     float finvR1 = 1.0f / radius1;
-    float fa = (fr12 - radius2 * radius2 + distanceXYSquared) * 0.5f * inverseDistance;
+    float fa = (fr12 - radius2 * radius2 + distanceXYSquared) * 0.5f * finvD;
     float across = sqrtf(fr12 - fa * fa);
 
     const AngleSinCos angle1 = {
-        (delta.x * fa + delta.y * across) * finvR1 * inverseDistance,
-        (delta.y * fa - delta.x * across) * finvR1 * inverseDistance
+        (delta.x * fa + delta.y * across) * finvR1 * finvD,
+        (delta.y * fa - delta.x * across) * finvR1 * finvD
     };
     const AngleSinCos angle2 = {
-        (delta.x * fa - delta.y * across) * finvR1 * inverseDistance,
-        (delta.y * fa + delta.x * across) * finvR1 * inverseDistance
+        (delta.x * fa - delta.y * across) * finvR1 * finvD,
+        (delta.y * fa + delta.x * across) * finvR1 * finvD
     };
 
     if (aArc.WithinRange(angle1))
@@ -1576,22 +1576,22 @@ unsigned int BSNavmeshMath::RaySphereIntersection(NiPoint3 const& arRayStart, Ni
     arfRetTOE = FLT_MAX;
 
     float fR2 = afSphereRadius * afSphereRadius;   // src: reasoned
-    float fDeltaX = arRayDelta.x;   // src: reasoned
+    float fDx = arRayDelta.x;   // src: reasoned
     float fDy = arRayDelta.y;   // src: reasoned
     float fEx = arRayStart.x - arSphereCenter.x;   // src: reasoned (start relative to the center)
     float fEy = arRayStart.y - arSphereCenter.y;   // src: reasoned
-    float fA = fDy * fDy + fDeltaX * fDeltaX;   // src: reasoned (quadratic a). Q14: y term first, the game's operand order
-    float fDot = fEy * fDy + fEx * fDeltaX;   // src: reasoned. Q14: y term first
+    float fA = fDy * fDy + fDx * fDx;   // src: reasoned (quadratic a). Q14: y term first, the game's operand order
+    float fDot = fEy * fDy + fEx * fDx;   // src: reasoned. Q14: y term first
     float fC = fEy * fEy + fEx * fEx - fR2;   // src: reasoned (quadratic c). Q14: y term first
     float fB = 2.0f * fDot;   // src: reasoned (quadratic b)
     float fdet = fB * fB - 4.0f * fA * fC;   // src: reasoned (discriminant)
 
     if (fdet > 0.0f)
     {
-        float fInv = 1.0f / (2.0f * fA);   // src: reasoned. Q14: the reciprocal is written before the root, which keeps 2.0f in one register as the game does
+        float finv2A = 1.0f / (2.0f * fA);   // src: reasoned. Q14: the reciprocal is written before the root, which keeps 2.0f in one register as the game does
         float fRoot = sqrtf(fdet);   // src: reasoned
-        arfRetTOI = (-fB - fRoot) * fInv;
-        arfRetTOE = (fRoot - fB) * fInv;
+        arfRetTOI = (-fB - fRoot) * finv2A;
+        arfRetTOE = (fRoot - fB) * finv2A;
         return 2;
     }
 
@@ -1642,12 +1642,12 @@ bool BSNavmeshMath::FindPointOnCircleAtGivenOffsetFromLine(const NiPoint3& arPoi
                                                            const NiPoint3& arLineOffset, const NiPoint3& arCircleCenter,
                                                            float afCircleRadius, NiPoint3& arOutPointOnCircle)
 {
-    float fEnter;
+    float ffirstIntersectionParameter;
     float fExit;
     // Q14: ours, kept for the bytes (the PDB lists no locals)
-    bool bret = RaySphereIntersection(arPointOnLine + arLineOffset, arLineTangent, arCircleCenter, afCircleRadius, fEnter, fExit) == 2;
+    bool bret = RaySphereIntersection(arPointOnLine + arLineOffset, arLineTangent, arCircleCenter, afCircleRadius, ffirstIntersectionParameter, fExit) == 2;
     if (bret)
-        arOutPointOnCircle = arPointOnLine + arLineOffset + arLineTangent * fEnter;
+        arOutPointOnCircle = arPointOnLine + arLineOffset + arLineTangent * ffirstIntersectionParameter;
     return bret;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1791,7 +1791,7 @@ bool BSNavmeshMath_DoTrianglesOverlap2D(const NiPoint3& arTriAPoint0, const NiPo
     const float vertexTolerance = 0.1f;
     const bool bA0B0Equal = arTriAPoint0.squaredDistanceXY(arTriBPoint0) < vertexTolerance * vertexTolerance;
     const bool bA1B0Equal = arTriAPoint1.squaredDistanceXY(arTriBPoint0) < vertexTolerance * vertexTolerance;
-    const bool cd = arTriAPoint2.squaredDistanceXY(arTriBPoint0) < vertexTolerance * vertexTolerance;
+    const bool bA2B0Equal = arTriAPoint2.squaredDistanceXY(arTriBPoint0) < vertexTolerance * vertexTolerance;
     const bool bA0B1Equal = arTriAPoint0.squaredDistanceXY(arTriBPoint1) < vertexTolerance * vertexTolerance;
     const bool bA1B1Equal = arTriAPoint1.squaredDistanceXY(arTriBPoint1) < vertexTolerance * vertexTolerance;
     const bool bA2B1Equal = arTriAPoint2.squaredDistanceXY(arTriBPoint1) < vertexTolerance * vertexTolerance;
@@ -1800,7 +1800,7 @@ bool BSNavmeshMath_DoTrianglesOverlap2D(const NiPoint3& arTriAPoint0, const NiPo
     const bool bA2B2Equal = arTriAPoint2.squaredDistanceXY(arTriBPoint2) < vertexTolerance * vertexTolerance;
 
     float dontCare;
-    return (!bA0B0Equal && !bA1B0Equal && !cd &&
+    return (!bA0B0Equal && !bA1B0Equal && !bA2B0Equal &&
             BSNavmeshMath_IsPointInsideTriangle(arTriAPoint0, arTriAPoint1, arTriAPoint2, arTriBPoint0, dontCare, FLT_MAX, FLT_MAX)) ||
         (!bA0B1Equal && !bA1B1Equal && !bA2B1Equal &&
             BSNavmeshMath_IsPointInsideTriangle(arTriAPoint0, arTriAPoint1, arTriAPoint2, arTriBPoint1, dontCare, FLT_MAX, FLT_MAX)) ||
@@ -1810,13 +1810,13 @@ bool BSNavmeshMath_DoTrianglesOverlap2D(const NiPoint3& arTriAPoint0, const NiPo
             BSNavmeshMath_IsPointInsideTriangle(arTriBPoint0, arTriBPoint1, arTriBPoint2, arTriAPoint0, dontCare, FLT_MAX, FLT_MAX)) ||
         (!bA1B0Equal && !bA1B1Equal && !bA1B2Equal &&
             BSNavmeshMath_IsPointInsideTriangle(arTriBPoint0, arTriBPoint1, arTriBPoint2, arTriAPoint1, dontCare, FLT_MAX, FLT_MAX)) ||
-        (!cd && !bA2B1Equal && !bA2B2Equal &&
+        (!bA2B0Equal && !bA2B1Equal && !bA2B2Equal &&
             BSNavmeshMath_IsPointInsideTriangle(arTriBPoint0, arTriBPoint1, arTriBPoint2, arTriAPoint2, dontCare, FLT_MAX, FLT_MAX)) ||
         (!bA0B0Equal && !bA1B1Equal && !bA0B1Equal && !bA1B0Equal &&
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint0, arTriAPoint1, arTriBPoint0, arTriBPoint1)) ||
-        (!bA1B0Equal && !bA2B1Equal && !bA1B1Equal && !cd &&
+        (!bA1B0Equal && !bA2B1Equal && !bA1B1Equal && !bA2B0Equal &&
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint1, arTriAPoint2, arTriBPoint0, arTriBPoint1)) ||
-        (!cd && !bA0B1Equal && !bA2B1Equal && !bA0B0Equal &&
+        (!bA2B0Equal && !bA0B1Equal && !bA2B1Equal && !bA0B0Equal &&
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint2, arTriAPoint0, arTriBPoint0, arTriBPoint1)) ||
         (!bA0B1Equal && !bA1B2Equal && !bA0B2Equal && !bA1B1Equal &&
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint0, arTriAPoint1, arTriBPoint1, arTriBPoint2)) ||
@@ -1826,9 +1826,9 @@ bool BSNavmeshMath_DoTrianglesOverlap2D(const NiPoint3& arTriAPoint0, const NiPo
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint2, arTriAPoint0, arTriBPoint1, arTriBPoint2)) ||
         (!bA0B2Equal && !bA1B0Equal && !bA0B0Equal && !bA1B2Equal &&
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint0, arTriAPoint1, arTriBPoint2, arTriBPoint0)) ||
-        (!bA1B2Equal && !cd && !bA1B0Equal && !bA2B2Equal &&
+        (!bA1B2Equal && !bA2B0Equal && !bA1B0Equal && !bA2B2Equal &&
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint1, arTriAPoint2, arTriBPoint2, arTriBPoint0)) ||
-        (!bA2B2Equal && !bA0B0Equal && !cd && !bA0B2Equal &&
+        (!bA2B2Equal && !bA0B0Equal && !bA2B0Equal && !bA0B2Equal &&
             BSNavmeshMath_Find2DIntersection_BSPathfind(arTriAPoint2, arTriAPoint0, arTriBPoint2, arTriBPoint0));
 }
 }   // namespace ns_BSNavmeshMath_DoTrianglesOverlap2D

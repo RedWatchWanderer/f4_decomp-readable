@@ -9,10 +9,6 @@ namespace ns_TESReactionForm_FreeReactionList {
 // src: PC_PDB_2019 0x140165600 (TESReactionForm::FreeReactionList)
 struct GROUP_REACTION { static void operator delete(void* p); };
 extern __declspec(thread) int32_t etMemContextS; // src: reasoned (memory context id)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(char* mgr, uint32_t* state);
-void MemoryManager_Deallocate(char* mgr, void* p, bool b);
 struct ReactionList : BSSimpleList<GROUP_REACTION*> {
   void BSSimpleList_GROUP_REACTION_RemoveAll(void* a, void* b);
   ~ReactionList() { BSSimpleList_GROUP_REACTION_RemoveAll(0, 0); }
@@ -31,7 +27,7 @@ struct ReactionList : BSSimpleList<GROUP_REACTION*> {
   }
 };
 struct MemCtxScope { int32_t saved; MemCtxScope(int32_t v) { saved = etMemContextS; etMemContextS = v; } ~MemCtxScope() { etMemContextS = saved; } }; // src: reasoned
-static inline void MemFree(void* p) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false); }
+static inline void MemFree(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 inline void GROUP_REACTION::operator delete(void* p) { MemFree(p); }
 inline void ReactionList::operator delete(void* p) { MemFree(p); }
 class TESReactionForm {

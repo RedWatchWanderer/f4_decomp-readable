@@ -143,7 +143,6 @@ bool TESContainer_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x14014e2b0  shared/formcomponents/TESContainer.cpp:59
 namespace ns_ContainerObject_dtor {
-struct MemoryManager;
 struct ContainerItemExtra;
 
 class TESBoundObject;
@@ -154,12 +153,7 @@ struct ContainerObject
     ContainerItemExtra* pItemExtra;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void ContainerItemExtra_dtor(ContainerItemExtra* record);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void ContainerObject_dtor(ContainerObject* holder)
 {
@@ -167,9 +161,7 @@ void ContainerObject_dtor(ContainerObject* holder)
     if (record)
     {
         ContainerItemExtra_dtor(record);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, record, false);
+        MemoryManager::Instance().Deallocate(record, false);
     }
 }
 }   // namespace ns_ContainerObject_dtor
@@ -187,12 +179,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    uint32_t tempint = value101;
+    uint32_t tempint = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint64_t callResult291 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult291);
-    const uint32_t value471 = tempint;
-    const uint64_t callResult511 = TESForm_GetFormByNumericID(value471);
+    const uint64_t callResult511 = TESForm_GetFormByNumericID(tempint);
     const uint64_t callResult831 = RTDynamicCast(callResult511, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
     if (callResult831 == 0) {
@@ -200,9 +190,9 @@ void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
         }
     }
-    const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value1141 != 0) {
-        ContainerItemExtra_InitItem(value1141, apOwner);
+    const uint64_t itemExtra = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (itemExtra != 0) {
+        ContainerItemExtra_InitItem(itemExtra, apOwner);
     }
 }
 }   // namespace ns_ContainerObject_InitItem
@@ -363,13 +353,9 @@ void TESContainer::ClearDataComponent()
 
 extern unsigned tls_index;                     // _tls_index
 extern "C" __declspec(thread) int etMemContextS;   // dynamic-initialization guard
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern "C" unsigned MemoryManager_Instance_uiinitFence;                 // MemoryManager initFence
 
 extern "C" void ContainerObject_InitItem(void* object, void* owner);                  // ContainerObject::InitItem  // src: PDB 1.10.155
 extern "C" void ContainerItemExtra_dtor(void* extra);                                // ContainerItemExtra destructor  // src: PDB 1.10.155
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* fence);                  // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* object, int zero);       // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 class TESBoundObject;
 
@@ -419,22 +405,16 @@ void TESContainer::InitComponent(void* apOwner)
             if (extra != nullptr)
             {
                 ContainerItemExtra_dtor(extra);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, extra, 0);
+                MemoryManager::Instance().Deallocate(extra, false);
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pobj, 0);
+            MemoryManager::Instance().Deallocate(pobj, false);
         }
     }
 
     if (uiNumContainerObjects == 0)
     {
         ContainerObject** objects = pContainerObjectsA;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, objects, 0);
+        MemoryManager::Instance().Deallocate(objects, false);
     }
 
     etMemContextS = scope.saved;
@@ -445,19 +425,6 @@ namespace ns_TESContainer_RemoveContainerObject {
 extern "C" uint32_t _tls_index;
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
-
-// Returns the heap, setting it up on first use.
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // Sets the thread's allocation context until it is restored.  src: reasoned
 struct MemoryContextScope {
@@ -502,9 +469,9 @@ void TESContainer::RemoveContainerObject(ContainerObject* apCObj)
         ContainerItemExtra* extra = apCObj->pItemExtra;
         if (extra) {
             ContainerItemExtra_dtor(extra);
-            GetMemoryManager().Deallocate(extra, false);
+            MemoryManager::Instance().Deallocate(extra, false);
         }
-        GetMemoryManager().Deallocate(apCObj, false);
+        MemoryManager::Instance().Deallocate(apCObj, false);
     }
     scope.Restore();
 }
@@ -1043,13 +1010,7 @@ bool TESContainer_lambda_dd1f5248_helper_func_cdecl(ManagedObject* const& aHandl
 
 // @f4 0x14014f7b0
 namespace ns_ContainerItemExtra_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ContainerItemExtra_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ContainerItemExtra_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1057,9 +1018,7 @@ void* ContainerItemExtra_scalar_deleting_dtor(void* object, uint32_t flags)
     ContainerItemExtra_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1075,11 +1034,7 @@ struct ContainerObject
     ContainerItemExtra* pItemExtra; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ContainerItemExtra_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 ContainerObject* ContainerObject_scalar_deleting_dtor(ContainerObject* apArg1, int apArg2)
 {
@@ -1088,20 +1043,12 @@ ContainerObject* ContainerObject_scalar_deleting_dtor(ContainerObject* apArg1, i
     {
         void* value = apArg1->pItemExtra;
         ContainerItemExtra_dtor(apArg1->pItemExtra, apArg2);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         value5 = value;
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1114,11 +1061,7 @@ namespace ns_TESContainer_scalar_deleting_dtor {
 extern "C" {
     extern char TESContainer_vftable[];
     extern char BaseFormComponent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void TESContainer_FreeObjectList(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct TESContainer_scalar_deleting_dtor {
@@ -1133,9 +1076,7 @@ TESContainer_scalar_deleting_dtor::TESContainer_scalar_deleting_dtor(int flag)
     TESContainer_FreeObjectList(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_TESContainer_scalar_deleting_dtor
