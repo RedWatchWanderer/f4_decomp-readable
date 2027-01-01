@@ -663,20 +663,17 @@ uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (value1 + 0x30));
     const uint64_t value3 = outputValue1;
-    const uint64_t value4 = HUDCRC32_HDT_QUEST_ADDED;
-    if (!(value3 != value4)) {
+    if (!(value3 != HUDCRC32_HDT_QUEST_ADDED)) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestAdded(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
-    const uint64_t value5 = HUDCRC32_HDT_QUEST_COMPLETED;
-    if (!(value3 != value5)) {
+    if (!(value3 != HUDCRC32_HDT_QUEST_COMPLETED)) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestCompleted(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
-    const uint64_t value6 = HUDCRC32_HDT_QUEST_FAILED;
-    if (!(value3 != value6)) {
+    if (!(value3 != HUDCRC32_HDT_QUEST_FAILED)) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestFailed(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
@@ -6989,8 +6986,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDNotificationDisplayData_dtor(layout::BSTOptional_HUDNotificationDisplayData* self)
 {
-    uint8_t value1 = self->hasValue;
-    if (value1 != 0) {
+    if (self->hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->hasValue = false;
@@ -7652,8 +7648,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void HUDNotificationDisplayEvent_dtor(HUDNotificationDisplayEvent* self)
 {
-    uint8_t value1 = self->OptionalValue.hasValue;
-    if (value1 != 0) {
+    if (self->OptionalValue.hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->OptionalValue.hasValue = false;
@@ -7668,8 +7663,7 @@ uint64_t BSFixedString_dtor(uint64_t);
 
 uint64_t HUDNotificationEvent_dtor(layout::HUDNotificationEvent* self)
 {
-    const uint8_t value1 = self->XPChange.hasValue;
-    if (value1 == 0) {
+    if (self->XPChange.hasValue == 0) {
         const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(&self->MessageTitle)));
         return BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
     }
@@ -9672,8 +9666,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDNotificationDisplayData_ClearValue(layout::BSTOptional_HUDNotificationDisplayData* self)
 {
-    uint8_t value1 = self->hasValue;
-    if (value1 != 0) {
+    if (self->hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->hasValue = false;

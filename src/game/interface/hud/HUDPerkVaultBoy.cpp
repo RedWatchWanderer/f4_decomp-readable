@@ -630,13 +630,10 @@ void BSGFxObject_InvokeT_char(uint64_t self, uint64_t apMemberName, uint64_t aAr
     pargsA.value1 = 0;
     pargsA.value2 = 6;
     BSGFxObject_Invoke_uint(self, apMemberName, 0, reinterpret_cast<uintptr_t>(&pargsA), 1);
-    const uint32_t value22 = pargsA.value2;
-    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+    if ((static_cast<uint8_t>((pargsA.value2 >> 6)) & 1) == 0) {
         return;
     }
-    const uint64_t value32 = pargsA.value3;
-    const uint64_t value12 = pargsA.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&pargsA), value32);
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pargsA.value1, reinterpret_cast<uintptr_t>(&pargsA), pargsA.value3);
     return;
 }
 }   // namespace ns_BSGFxObject_InvokeT_char

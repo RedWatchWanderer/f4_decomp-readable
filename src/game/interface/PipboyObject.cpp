@@ -1640,7 +1640,6 @@ uint32_t PipboyObject_lambda_80efccc5_operator_call(char* self, char* parameter0
 {
     uint8_t value1 = *((apMember + 0xC));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(apMember);
         (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);
     }
     return 1;
@@ -1652,7 +1651,6 @@ uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* parameter0, char* 
 {
     uint8_t value1 = *((apMember + 0xC));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(apMember);
         (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);
     }
     return 1;

@@ -1009,9 +1009,7 @@ void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** ap
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
+    char* value2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
@@ -1019,17 +1017,14 @@ uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* ap
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *value7;
-    bool value9 = value8 == 0;
-    return value9;
+    return value8 == 0;
 }
 
 // @f4 0x140c02d60  game/interface/menus/Workshop_CaravanMenu.cpp:115
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
+    char* value2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
@@ -1037,17 +1032,14 @@ uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* ap
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *value7;
-    bool value9 = value8 == 0;
-    return value9;
+    return value8 == 0;
 }
 
 // @f4 0x140c02fa0  game/interface/menus/Workshop_CaravanMenu.cpp:101
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
+    char* value2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
@@ -1055,17 +1047,14 @@ uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* ap
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *value7;
-    bool value9 = value8 == 0;
-    return value9;
+    return value8 == 0;
 }
 
 // @f4 0x140c03000  game/interface/menus/Workshop_CaravanMenu.cpp:115
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
+    char* value2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
@@ -1073,8 +1062,7 @@ uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* ap
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *value7;
-    bool value9 = value8 == 0;
-    return value9;
+    return value8 == 0;
 }
 
 // @f4 0x140c03260  VC/Memory:1369

@@ -137,7 +137,6 @@ void ProcessObjectsCheck_dtor(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
         (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
     }
 }
@@ -201,8 +200,7 @@ bool ProcessObjectsCheck::CheckFinished() {
 void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
     self->bRunning = true;
-    ProcessObjectsLocal* value1 = self->pProcess;
-    reinterpret_cast<ProcessObjectsLocal*>(value1)->Run();
+    reinterpret_cast<ProcessObjectsLocal*>(self->pProcess)->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571
@@ -2192,8 +2190,7 @@ char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
     *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
@@ -2922,11 +2919,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects2_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (!(value1 == 0)) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (!(BSShaderManager_St == 0)) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 8)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x40);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }
@@ -2944,11 +2940,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects3_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (!(value1 == 0)) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (!(BSShaderManager_St == 0)) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 9)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }

@@ -507,16 +507,13 @@ void PipboyStatsMenu_UseRadaway()
         char* f8;
     };
     Local60 out1;
-    char* value1 = RadAwayObject_pForm;
-    BGSObjectInstance_ctor_TESForm(&out1, value1, 0);
-    char* value3 = pPlayer;
+    BGSObjectInstance_ctor_TESForm(&out1, RadAwayObject_pForm, 0);
     char* value4 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-    ActorEquipManager_EquipObject(value4, value3, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
+    ActorEquipManager_EquipObject(value4, pPlayer, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
     char* value6 = out1.f8;
     if (value6 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value6 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value8 = *reinterpret_cast<char**>(value6);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value6))[0](value6, 1);
         }
     }

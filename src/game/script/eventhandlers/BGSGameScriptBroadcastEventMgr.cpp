@@ -468,7 +468,6 @@ uint32_t BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call(char* self
     etMemContextS = 0x12;
     char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>((self + 0x18));
-    char* value4 = *reinterpret_cast<char**>(value2);
     char* value5 = *reinterpret_cast<char**>((self + 0x10));
     char* value6 = *reinterpret_cast<char**>((self + 0x8));
     (*reinterpret_cast<void (***)(char*, char*, char*, char*, char*)>(value2))[45](value2, apObject, value6, value5, value3);
@@ -1089,8 +1088,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor(CachedErrorM
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSScript_AutoMultiDispatchCallback_ctor(char* self, char* aspCallback)
 {
-    char* value1 = *reinterpret_cast<char**>(aspCallback);
-    *reinterpret_cast<char**>(self) = value1;
+    *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(aspCallback);
     char* value2 = *reinterpret_cast<char**>(aspCallback);
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));

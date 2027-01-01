@@ -2612,15 +2612,12 @@ extern char* PipboyDusty_pForm;
 uint32_t PipboyStatusData_lambda_bf5eea74_operator_call(char* self, char* arItem)
 {
     char* value1 = *reinterpret_cast<char**>(arItem);
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value3 = *((value1 + 0x1A));
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(value2);
+    uint32_t value4 = *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>((self + 0x8)));
     if (value3 == 0x1D) {
-        char* value5 = *reinterpret_cast<char**>((value1 + 0x1E0));
         uint8_t result6 = (*reinterpret_cast<uint8_t (***)(char*, uint32_t)>((value1 + 0x1E0)))[7]((value1 + 0x1E0), value4);
         if (result6 != 0) {
-            char* value7 = PipboyDusty_pForm;
-            uint32_t value8 = *reinterpret_cast<uint32_t*>((value7 + 0x14));
+            uint32_t value8 = *reinterpret_cast<uint32_t*>((PipboyDusty_pForm + 0x14));
             uint32_t value9 = *reinterpret_cast<uint32_t*>((value1 + 0x14));
             if (value9 != value8) {
                 char* value10 = *reinterpret_cast<char**>((self + 0x10));

@@ -1769,34 +1769,24 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect*);
 
 bool CountActorValueEffects_operator_call(CountActorValueEffects* arg1, layout::BSTSmartPointer_ActiveEffect* arg2)
 {
-    ActiveEffect* value131 = arg2->pPtr;
-    if (!(value131 == 0)) {
-        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value131));
+    if (!(arg2->pPtr == 0)) {
+        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(arg2->pPtr));
         if (!(callResult241 == 0)) {
-            ActiveEffect* value341 = arg2->pPtr;
-            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(value341);
-            const uint32_t value421 = callResult371->data.iFlags;
-            if (!((static_cast<uint8_t>((value421 >> 1)) & 1) == 0)) {
-                ActiveEffect* value521 = arg2->pPtr;
-                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(value521);
-                const layout::ActorValueInfo* value601 = arg1->pActorValue;
-                layout::ActorValueInfo* value631 = callResult551->data.pPrimaryAV;
-                if (value631 == value601) {
+            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(arg2->pPtr);
+            if (!((static_cast<uint8_t>((callResult371->data.iFlags >> 1)) & 1) == 0)) {
+                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(arg2->pPtr);
+                if (callResult551->data.pPrimaryAV == arg1->pActorValue) {
                     arg1->bFound = true;
                 } else {
-                    ActiveEffect* value721 = arg2->pPtr;
-                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(value721);
-                    const layout::ActorValueInfo* value801 = arg1->pActorValue;
-                    layout::ActorValueInfo* value831 = callResult751->data.pSecondaryAV;
-                    if (!(value831 != value801)) {
+                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(arg2->pPtr);
+                    if (!(callResult751->data.pSecondaryAV != arg1->pActorValue)) {
                         arg1->bFound = true;
                     }
                 }
             }
         }
     }
-    const uint8_t value981 = arg1->bFound;
-    return value981 == static_cast<uint8_t>(0);
+    return arg1->bFound == static_cast<uint8_t>(0);
 }
 }   // namespace ns_CountActorValueEffects_operator_call
 

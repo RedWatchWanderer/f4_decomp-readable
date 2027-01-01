@@ -408,8 +408,7 @@ void ActorKnowledge_ClearDetectionState(ActorKnowledge*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSDebugBindings_lambda_da6d0106_operator_call(void* self, void* parameter0, layout::NiPointer_ActorKnowledge* arpKnowledge)
 {
-    ActorKnowledge* v1 = arpKnowledge->m_pObject;
-    ActorKnowledge_ClearDetectionState(v1);
+    ActorKnowledge_ClearDetectionState(arpKnowledge->m_pObject);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSDebugBindings_lambda_da6d0106_operator_call
@@ -510,8 +509,7 @@ void BSFixedString_ctor_char(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_st_Debug_GetConfigName(char* arg0)
 {
-    char* result1 = BGSVersion_GetConfigName();
-    BSFixedString_ctor_char(arg0, result1);
+    BSFixedString_ctor_char(arg0, BGSVersion_GetConfigName());
     return arg0;
 }
 }   // namespace ns_GameScript_st_Debug_GetConfigName
@@ -524,8 +522,7 @@ void BSFixedString_ctor_char(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_st_Debug_GetPlatformName(char* arg0)
 {
-    char* result1 = BGSVersion_GetTargetFileName();
-    BSFixedString_ctor_char(arg0, result1);
+    BSFixedString_ctor_char(arg0, BGSVersion_GetTargetFileName());
     return arg0;
 }
 }   // namespace ns_GameScript_st_Debug_GetPlatformName
@@ -538,8 +535,7 @@ void BSFixedString_ctor_char(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_st_Debug_GetVersionNumber(char* arg0)
 {
-    char* result1 = BGSVersion_GetVersionNumber();
-    BSFixedString_ctor_char(arg0, result1);
+    BSFixedString_ctor_char(arg0, BGSVersion_GetVersionNumber());
     return arg0;
 }
 }   // namespace ns_GameScript_st_Debug_GetVersionNumber
@@ -1033,8 +1029,7 @@ void GameScript_st_Debug_StopStackRootProfiling(IVirtualMachine* apVM, int auiSt
             return;
         }
         IObjectHandlePolicy* result4 = apVM->GetObjectHandlePolicy();
-        void* result5 = result4->EmptyHandle();
-        GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, result5);
+        GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, result4->EmptyHandle());
     }
     else
     {
@@ -1941,8 +1936,7 @@ void ActorKnowledge_ClearDetectionState(ActorKnowledge*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSDebugBindings_lambda_e4ed6564_operator_call(void* self, BSTTuple_unsigned_int_NiPointer_ActorKnowledge* arData)
 {
-    ActorKnowledge* v1 = arData->Second.m_pObject;
-    ActorKnowledge_ClearDetectionState(v1);
+    ActorKnowledge_ClearDetectionState(arData->Second.m_pObject);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSDebugBindings_lambda_e4ed6564_operator_call
@@ -2484,7 +2478,6 @@ void GameScript_LatentPlayerMover_dtor(char* self)
     if (vm != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(vm);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
         }
     }
@@ -3529,10 +3522,8 @@ char* BSScript_TypeTraits_BSScript_Object_GetFromStackFrame(char* akFrame, uint3
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
     if (auiIndex < value1) {
-        char* value2 = *reinterpret_cast<char**>(akFrame);
-        char* result3 = BSScript_Stack_GetStackFrameVariable(value2, akFrame, auiIndex, auiPageHint);
-        char* result4 = BSScript_Variable_AsObjectReference(result3);
-        char* value5 = *reinterpret_cast<char**>(result4);
+        char* result3 = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
+        char* value5 = *reinterpret_cast<char**>(BSScript_Variable_AsObjectReference(result3));
         return value5;
     }
     return 0;

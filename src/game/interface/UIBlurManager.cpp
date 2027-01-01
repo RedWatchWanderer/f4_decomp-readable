@@ -61,8 +61,7 @@ char* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(char*);
 uint32_t UIBlurManager_ProcessEvent(char* self)
 {
     char* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);
-    char* v2 = *reinterpret_cast<char**>((instance + 0x6C8));
-    *reinterpret_cast<char**>((self + 0x18)) = v2;
+    *reinterpret_cast<char**>((self + 0x18)) = *reinterpret_cast<char**>((instance + 0x6C8));
     return Continue;
 }
 

@@ -386,8 +386,7 @@ void LevelUpMenu_AdvanceMovie(char* self)
     uint8_t value2 = *((self + 0x188));
     if (value2 == 0) {
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0xF0));
-        uint32_t value4 = value3 & 0x8f;
-        if (value4 == 0xA) {
+        if ((value3 & 0x8f) == 0xA) {
             char* result5 = BSScaleformExternalTexture_QGamebryoTexture((self + 0x120));
             if (result5 != 0) {
                 char* result6 = BSScaleformExternalTexture_QGamebryoTexture((self + 0x138));
@@ -399,8 +398,7 @@ void LevelUpMenu_AdvanceMovie(char* self)
                             uint32_t value9 = *reinterpret_cast<uint32_t*>((self + 0xF0));
                             char* value10 = *reinterpret_cast<char**>((self + 0xF8));
                             char* value11 = *reinterpret_cast<char**>((self + 0xE8));
-                            uint32_t value12 = value9 & 0x8f;
-                            bool value13 = value12 == 0xA;
+                            bool value13 = (value9 & 0x8f) == 0xA;
                             Scaleform_GFx_Value_ObjectInterface_Invoke(value11, value10, 0, "onTexturesRegistered", 0, 0, value13);
                             *((self + 0x188)) = 1;
                         }
@@ -501,14 +499,11 @@ uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 {
     char* value1 = *reinterpret_cast<char**>(arEvt);
     if (value1 != 0) {
-        char* value2 = TESObjectREFR_pPlayerRefr;
-        if (value1 == value2) {
+        if (value1 == TESObjectREFR_pPlayerRefr) {
             uint32_t value3 = *reinterpret_cast<uint32_t*>((self - 0xB8));
             char* value4 = *reinterpret_cast<char**>((self - 0xB0));
             char* value5 = *reinterpret_cast<char**>((self - 0xC0));
-            uint32_t value6 = value3 & 0x8f;
-            bool value7 = value6 == 0xA;
-            Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateGrid", 0, 0, value7);
+            Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateGrid", 0, 0, (value3 & 0x8f) == 0xA);
         }
     }
     return Continue;

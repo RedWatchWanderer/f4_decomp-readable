@@ -38,8 +38,7 @@ char* BGSSaveLoadHistory_ctor(char* self)
     Local30 out1;
     BSTArrayHeapAllocator_ctor();
     BSTArrayBase_ctor((self + 0x10));
-    uint8_t value3 = bUseSaveGameHistory_uValue_str;
-    if (value3 != 0) {
+    if (bUseSaveGameHistory_uValue_str != 0) {
         uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0x8));
         out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         out1.f8 = self;

@@ -155,20 +155,15 @@ extern uint8_t bInvertMovementThumbstick_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_ResetControlsToDefaults(StartMenuBase* self)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-    ControlMap_ClearRemappings(value1);
-    uint8_t value3 = bInvertMovementThumbstick_uValue_str;
-    if (value3 != 0) {
-        uint32_t value4 = UserEvents_QMove_local_static_guard;
-        if ((value4 & 1) == 0) {
-            uint32_t value5 = value4 | 1;
-            UserEvents_QMove_local_static_guard = value5;
+    ControlMap_ClearRemappings(BSTSingletonSDMBase_pinstanceS_ControlMap);
+    if (bInvertMovementThumbstick_uValue_str != 0) {
+        if ((UserEvents_QMove_local_static_guard & 1) == 0) {
+            UserEvents_QMove_local_static_guard = UserEvents_QMove_local_static_guard | 1;
             BSFixedString_ctor_char(UserEvents_QMove_MoveStr, "Move");
             atexit_atonexit(atexit_UserEvents_QMove_MoveStr);
         }
-        char* value9 = BSTSingletonSDMBase_pinstanceS_ControlMap;
         uint32_t value10 = 0xC - 0xa;
-        ControlMap_RemapButton(value9, UserEvents_QMove_MoveStr, value10, 0xC);
+        ControlMap_RemapButton(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents_QMove_MoveStr, value10, 0xC);
     }
     self->bControlsChanged = true;
 }

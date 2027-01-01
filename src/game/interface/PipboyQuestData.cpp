@@ -1194,8 +1194,7 @@ uint32_t PipboyQuestData_lambda_4a972eba_helper_func_cdecl(char* parameter0, cha
         }
         BSTArrayBase_dtor((apObjectiveArray + 0x10));
         BSTArrayHeapAllocator_dtor(apObjectiveArray);
-        int value5 = MemoryManager_Instance_uiinitFence;
-        if (value5 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(apObjectiveArray, false);
@@ -2460,8 +2459,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash(
 {
     uint32_t outputValue1;
     BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
-    const uint32_t value2 = outputValue1;
-    return value2;
+    return outputValue1;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash
 
@@ -2517,9 +2515,7 @@ bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty(
 bool BGSInstancedQuestObjective_QFailed(BGSInstancedQuestObjective* self)
 {
     uint32_t value1 = self->eInstanceState;
-    uint32_t value2 = value1 - 4;
-    bool value3 = value2 <= 1;
-    return value3;
+    return (value1 - 4) <= 1;
 }
 
 // @f4 0x140c3a5a0  shared/tesforms/character/BGSInstancedQuestObjective.h:36

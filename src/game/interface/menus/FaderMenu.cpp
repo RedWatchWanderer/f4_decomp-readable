@@ -71,28 +71,21 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_BSInputEventUser);
     BSTValueEventSource_FaderMenuDisplayState_dtor((reinterpret_cast<uintptr_t>(typed1) + 0xf8));
-    const uint64_t value491 = typed1->m_FadeCallback;
-    if (!(value491 == 0)) {
-        const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value491);
-        reinterpret_cast<IFadeDoneCallback*>(value491)->OnFadeComplete();
+    if (!(typed1->m_FadeCallback == 0)) {
+        reinterpret_cast<IFadeDoneCallback*>(typed1->m_FadeCallback)->OnFadeComplete();
     }
     const uint64_t value671 = typed1->m_FadeCallback;
     if (!(value671 == 0)) {
         const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value));
         if (!(atomicValue791 != 0)) {
-            const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value671);
             delete reinterpret_cast<DispatchInterface_5d*>(value671);
         }
     }
-    const uint64_t value951 = typed1->LoadingIcon;
-    if (!(value951 == 0)) {
-        const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value951);
+    if (!(typed1->LoadingIcon == 0)) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(typed1->LoadingIcon);
     }
-    const uint64_t value1171 = typed1->FadeRect_mc;
-    if (!(value1171 == 0)) {
-        const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(value1171);
-        delete reinterpret_cast<DispatchInterface_89*>(value1171);
+    if (!(typed1->FadeRect_mc == 0)) {
+        delete reinterpret_cast<DispatchInterface_89*>(typed1->FadeRect_mc);
     }
     return GameMenuBase_dtor(reinterpret_cast<uintptr_t>(typed1));
 }

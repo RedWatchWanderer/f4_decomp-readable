@@ -417,15 +417,12 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     Object4* value10;
     Actor* result;
     int casterHandle;
-    void* result2;
     void* value8;
     Object3* value5;
     unsigned char result3;
     unsigned char result4;
-    void* result5;
     NiRefObject* sub;
     long oldRefCount;
-    void* result7;
     Actor* value2;
     if (apArg1->pTarget != 0)
     {
@@ -439,7 +436,7 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     tmp2 = apArg1->hCaster;
     casterHandle = apArg1->hCaster;
     spcaster = 0;
-    result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
     value8 = spcaster;
     if (value2 != 0)
     {
@@ -456,7 +453,7 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
         }
         value8 = value5;
     }
-    result5 = ActiveEffect_Dispel(apArg1, 0);
+    ActiveEffect_Dispel(apArg1, 0);
     value10 = (Object4*)value8;
 L_83: ;
     if (value10 != 0)
@@ -465,7 +462,7 @@ L_83: ;
         oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            result7 = sub->DeleteThis();
+            sub->DeleteThis();
         }
     }
 }

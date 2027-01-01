@@ -2862,12 +2862,10 @@ uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, BGSInventoryItem*, uint32_
 
 uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(lambda_0c8daead* self, BGSInventoryItem* arItem)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->apObject);
     TESBoundObject* value2 = arItem->pObject;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self->apObject);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value3 + 0x1a);
-    const uint8_t value5 = value2->cFormType;
-    if (value5 != static_cast<uint8_t>(static_cast<uint32_t>(value4))) {
+    if (value2->cFormType != static_cast<uint8_t>(static_cast<uint32_t>(value4))) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped(reinterpret_cast<uint64_t>(arItem), 0, value3, reinterpret_cast<uint64_t>(value2));
@@ -3813,8 +3811,7 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Effe
                                 }
                                 value8->Type = 5;
                                 (*(double*)&value8->mValue) = (double)mag;
-                                Object3* result6 = ActorValueInfo_QAbbreviation(value3);
-                                void* result7 = BSFixedStringCS_ctor_char(&tmp, result6);
+                                void* result7 = BSFixedStringCS_ctor_char(&tmp, ActorValueInfo_QAbbreviation(value3));
                                 IUUIIUtils_AddItemCardInfoEntry(apArg1->itemCardArray, apArg1->newEntryParam, result7, apArg1->entryVal, 0.0f, FLT_MAX, FLT_MAX);
                                 BSFixedStringCS_dtor(&tmp);
                                 value13 = value8;
@@ -3962,10 +3959,9 @@ int InventoryUserUIInterface_lambda_32713eb1_operator_call(Object3* apArg1, Effe
     float duration;
     if ((((uint8_t)(apArg2->pEffectSetting->data_iFlags >> 15) & 1)) == 0 && apArg2->pEffectSetting->data_eArchetype == 0x1f)
     {
-        Object4* value3 = apArg1->palchItem;
         magnitude = 0.0f;
         duration = 0.0f;
-        nsStatsMenuUtils_GetEffectDisplayInfo(value3->m0, apArg2, &magnitude, &duration);
+        nsStatsMenuUtils_GetEffectDisplayInfo(apArg1->palchItem->m0, apArg2, &magnitude, &duration);
         apArg1->HPGain->m0 = (magnitude * 0.01f) + apArg1->HPGain->m0;
     }
     return BSContainer::Continue;
@@ -8127,9 +8123,8 @@ void Scaleform_GFx_Value_SetString(uint64_t self, uint64_t p)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, value2);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
         *reinterpret_cast<uint64_t*>(self) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
         *reinterpret_cast<uint64_t*>(self + 0x10) = p;

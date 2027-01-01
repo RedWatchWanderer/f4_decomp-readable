@@ -73,11 +73,9 @@ ValueModifierEffect* ValueModifierEffect_ctor(ValueModifierEffect* self, uint64_
     self->fLastAVDelta = 0.0f;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
     layout::EffectSetting* value4 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
-    layout::ActorValueInfo* value5 = value4->data.pPrimaryAV;
-    self->pWhichActorValue = reinterpret_cast<const ActorValueInfo*>(value5);
+    self->pWhichActorValue = reinterpret_cast<const ActorValueInfo*>(value4->data.pPrimaryAV);
     layout::EffectSetting* value7 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
-    const uint32_t value8 = value7->data.iFlags;
-    if ((static_cast<uint8_t>((value8 >> 10)) & 1) == 0) {
+    if ((static_cast<uint8_t>((value7->data.iFlags >> 10)) & 1) == 0) {
         return self;
     }
     self->fMagnitude = 1.0f;

@@ -180,18 +180,16 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
 {
     int value;
     Object4* value2;
-    void* value3;
     unsigned int i = 0;
     Object3* cur2;
     value = HolotapesDataA_iSize;
     if (value != 0)
     {
         value2 = HolotapesDataA_pBuffer;
-        value3 = astrKey->pData;
         cur2 = (Object3*)value2;
         do
         {
-            if (cur2->m0 == value3)
+            if (cur2->m0 == astrKey->pData)
             {
                 BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)i) << 4));
                 return true;
@@ -887,25 +885,16 @@ extern char* pPlayer;
 uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(lambda_ea6bc415* self, layout::BGSInventoryItem* arItem)
 {
     uint64_t out1;
-    char* value1 = pPlayer;
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xA40));
-    TESBoundObject* value3 = arItem->pObject;
-    if (reinterpret_cast<char*>(value3) == value2) {
-        layout::BGSInventoryItem_Stack* value4 = arItem->spStackData.pPtr;
-        char* value5 = reinterpret_cast<char*>(self->uitapebaseID);
+    char* value2 = *reinterpret_cast<char**>((pPlayer + 0xA40));
+    if (reinterpret_cast<char*>(arItem->pObject) == value2) {
         char* value6 = reinterpret_cast<char*>(self->ustapeuniqueID);
-        ExtraDataList* value7 = value4->spExtra.pPtr;
-        ExtraDataList_GetUniqueID(value7, value6, value5);
-        layout::BGSInventoryItem_Stack* value9 = arItem->spStackData.pPtr;
-        ExtraDataList* value10 = value9->spExtra.pPtr;
+        ExtraDataList_GetUniqueID(arItem->spStackData.pPtr->spExtra.pPtr, value6, reinterpret_cast<char*>(self->uitapebaseID));
+        ExtraDataList* value10 = arItem->spStackData.pPtr->spExtra.pPtr;
         char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-        layout::NiPointer_TESObjectREFR* value12 = self->sptaperef;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result11, value12);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result11, self->sptaperef);
     }
-    char* value15 = reinterpret_cast<char*>(self->ustapeuniqueID);
-    uint16_t value16 = *reinterpret_cast<uint16_t*>(value15);
-    bool value17 = value16 == 0;
-    return value17;
+    uint16_t value16 = *reinterpret_cast<uint16_t*>(self->ustapeuniqueID);
+    return value16 == 0;
 }
 }   // namespace ns_HolotapeMenu_lambda_ea6bc415_operator_call
 
@@ -1704,8 +1693,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis)
 	apThis->pVtable10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
 	unsigned __int64 terminalMenu = InterfaceStrings_QTerminalMenu();
-	unsigned __int64 v0 = terminalMenu;
-	BSFixedString_operator_assign(&apThis->CustomRendererName, v0);
+	BSFixedString_operator_assign(&apThis->CustomRendererName, terminalMenu);
 	TESAudio_ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	TerminalMenuUtils_PlayHolotapeMovie(apThis->pUIMovie);
 	return apThis;
@@ -1790,7 +1778,6 @@ void PipboyHolotapeMenu_dtor(PipboyHolotapeMenu* apThis)
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = PipboyHolotapeMenu_vftable;
 	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
-	unsigned __int64 v0 = disableCategoryDucking;
 	unsigned __int64 holotape = HUDMode_QHolotape();
 	SendHUDMessage_PopHudMode(holotape);
 	HolotapeMenu_dtor(apThis);
@@ -2025,7 +2012,6 @@ PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* 
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = PipboyHolotapeMenu_vftable;
 	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
-	unsigned __int64 v0 = disableCategoryDucking;
 	unsigned __int64 holotape = HUDMode_QHolotape();
 	SendHUDMessage_PopHudMode(holotape);
 	HolotapeMenu_dtor(apThis);
@@ -2280,11 +2266,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 void TerminalHolotapeMenu_ProcessCancel(TerminalHolotapeMenu* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    char* result2 = InterfaceStrings_QTerminalHolotapeMenu();
-    UIMessageQueue_AddMessage(value1, result2, UIMT_HIDE);
+    UIMessageQueue_AddMessage(value1, InterfaceStrings_QTerminalHolotapeMenu(), UIMT_HIDE);
     UIUtils_PlayMenuSound_char("UITerminalHolotapeProgramQuit");
-    layout::Movie* value5 = self->pUIMovie.pObject;
-    TerminalMenuUtils_StopHolotapeMovie(value5);
+    TerminalMenuUtils_StopHolotapeMovie(self->pUIMovie.pObject);
 }
 }   // namespace ns_TerminalHolotapeMenu_ProcessCancel
 

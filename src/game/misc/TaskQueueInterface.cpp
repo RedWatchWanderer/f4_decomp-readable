@@ -6229,7 +6229,6 @@ uint32_t TaskQueueInterface_lambda_20997ad3_operator_call(uint64_t self, uint64_
     if (!(value281 == 0)) {
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (!(atomicValue381 != 0)) {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
             reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
         }
     }
@@ -6262,7 +6261,6 @@ uint32_t TaskQueueInterface_lambda_20997ad3_helper_func_cdecl(uint64_t pobj)
     if (!(value281 == 0)) {
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (!(atomicValue381 != 0)) {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
             reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
         }
     }
@@ -6373,10 +6371,8 @@ uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apOb
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TaskQueueInterface_lambda_93b8699e_helper_func_cdecl(char* apObj)
 {
-    char* value1 = *reinterpret_cast<char**>(apObj);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(apObj))[20](apObj);
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(apObj);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(apObj))[45](apObj, 0);
     }
     return 0;
@@ -6393,8 +6389,7 @@ uint32_t TaskQueueInterface_lambda_046e47ec_operator_call(char* self, char* apOb
 {
     char* result1 = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        BSClothExtraData_ScaleSkinBones(result1, value2);
+        BSClothExtraData_ScaleSkinBones(result1, *reinterpret_cast<char**>(self));
     }
     return BSVisit::Continue;
 }
@@ -7892,10 +7887,8 @@ void CELLJobs_QueuePostRenderUpdate(char*, char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call(char* self, char* akKey)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* value3 = *reinterpret_cast<char**>(akKey);
-    CELLJobs_QueuePostRenderUpdate(value3, value2);
+    char* value2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    CELLJobs_QueuePostRenderUpdate(*reinterpret_cast<char**>(akKey), value2);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call
@@ -8065,8 +8058,7 @@ void BSTScatterTableKernel_GetAt_NiNodeSetHashPolicy(Object*, unsigned __int64, 
 
 void BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy(Object* apThis, Arg1* aKey, unsigned __int64 aValue)
 {
-	unsigned __int64 v0 = aKey->m_pObject >> 4;
-	BSTScatterTableKernel_GetAt_NiNodeSetHashPolicy(apThis, apThis->pTable, (unsigned int)(v0), aKey, aValue);
+	BSTScatterTableKernel_GetAt_NiNodeSetHashPolicy(apThis, apThis->pTable, (unsigned int)(aKey->m_pObject >> 4), aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy
 
@@ -8485,13 +8477,9 @@ char* bhkNPCollisionObject_GetCollisionFilterInfo(char*, uint64_t*);
 bool FilterBipedPartOnAdd_ShouldAddToWorld(char* self, char* apColObj)
 {
     uint64_t out1;
-    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &out1);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(result1);
-    uint32_t value3 = value2 >> 8;
-    uint32_t value4 = value3 & 0x1f;
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &out1));
     uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    bool value6 = value4 != value5;
-    return value6;
+    return ((value2 >> 8) & 0x1f) != value5;
 }
 
 // @f4 0x142aa3d70  bsmain/bspointerhandlemanager.h:615

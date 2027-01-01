@@ -591,8 +591,7 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
             }
             apThis->pDisguiseEffect->eState = 3;
             void* value10 = pPlayer;
-            int result6 = apThis->pDisguiseEffect->pSpell->GetSpellType();
-            PlayerCharacter_PlayMagicFailureSound(value10, result6);
+            PlayerCharacter_PlayMagicFailureSound(value10, apThis->pDisguiseEffect->pSpell->GetSpellType());
             return;
         }
         apThis->pDisguiseEffect->eState = 2;
@@ -674,10 +673,9 @@ extern uint64_t pPlayer;
 
 void DisguiseEffect_Finish(DisguiseEffect* self)
 {
-    MagicTarget* value41 = self->pTarget;
-    if (!(value41 == 0)) {
+    if (!(self->pTarget == 0)) {
         const uint64_t value181 = pPlayer;
-        const uint64_t callResult251 = MagicTarget_GetTargetAsActor(value41);
+        const uint64_t callResult251 = MagicTarget_GetTargetAsActor(self->pTarget);
         PlayerCharacter_ClearAssumedIdentity(value181, callResult251);
     }
 }

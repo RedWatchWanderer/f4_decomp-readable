@@ -4105,12 +4105,9 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
 {
     Object2* value4;
     Object2* value;
-    unsigned int value2;
-    bool value3;
     void* value51;
     Object4* value7;
     Object4* value5;
-    bool value6;
     void* value50;
     Object5* value13;
     Object5* value8;
@@ -4126,8 +4123,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     void* value47;
     Object8* value20;
     Object8* value17;
-    void* value18;
-    int value19;
     void* value44;
     void* value45;
     Object10* result5;
@@ -4136,8 +4131,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     Object11* value26;
     Object11* value22;
     BSPointerHandleSmartPointer* result6;
-    void* value24;
-    unsigned int value25;
     void* value40;
     void* value41;
     Object13* value30;
@@ -4157,9 +4150,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     if (apArg1->inIronSights->hasValue == 0)
     {
         value = apArg1->inIronSights;
-        value2 = (((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6;
         apArg1->inIronSights->AlignedBuffer = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
-        value3 = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
         value->hasValue = 1;
         value4 = value;
     }
@@ -4171,7 +4162,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
         {
             value5 = apArg1->playerIsGrabbing;
             apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer->eGrabType == 1);
-            value6 = (pPlayer->eGrabType == 1);
             value5->hasValue = 1;
             value7 = value5;
         }
@@ -4230,9 +4220,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                     if (apArg1->rolloverSuppressed->hasValue == 0)
                     {
                         value17 = apArg1->rolloverSuppressed;
-                        value18 = apArg1->rolloverSuppressed->Functor;
                         apArg1->rolloverSuppressed->AlignedBuffer = apArg1->rolloverSuppressed->Functor->RolloverSuppressed_OptionalValue_AlignedBuffer;
-                        value19 = apArg1->rolloverSuppressed->Functor->RolloverSuppressed_OptionalValue_AlignedBuffer;
                         value17->hasValue = 1;
                         value20 = value17;
                     }
@@ -4250,11 +4238,9 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                             {
                                 value22 = apArg1->isDestroyed;
                                 result6 = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->isDestroyed->Functor);
-                                value24 = result6->m_pObject;
                                 value22->AlignedBuffer = ((unsigned int)result6->m_pObject->iFormFlags >> 0x17) & 1;
                                 if (value22->hasValue == 0)
                                 {
-                                    value25 = ((unsigned int)result6->m_pObject->iFormFlags >> 0x17) & 1;
                                     value22->hasValue = 1;
                                 }
                                 value26 = value22;
@@ -8292,9 +8278,7 @@ unsigned __int64 InventoryUserUIInterface_AddEntries_lambda_c8b619b8(InventoryUs
 void InventoryUserUIInterface::UpdateInventory_Full(unsigned __int64 arValidationFunc, unsigned __int64 arSortingFunc)
 {
 	unsigned __int64 clearEntries = InventoryUserUIInterface_ClearEntries();
-	unsigned __int64 v0 = clearEntries;
 	unsigned __int64 c8b619b = InventoryUserUIInterface_AddEntries_lambda_c8b619b8(this, arValidationFunc, arSortingFunc);
-	unsigned __int64 v1 = c8b619b;
 	bEntriesInvalid = 0;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8
@@ -9590,19 +9574,16 @@ uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value5;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     if (value7 == 0) {
-        const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-        *reinterpret_cast<uint32_t*>(self + 0x18) = value8;
+        *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
         const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
         *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
         return self;
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value7)->value);
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value9;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
     const uint8_t value11 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
     *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
     return self;
@@ -12156,8 +12137,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(BSTCachedCalculation* self)
 {
-    const uint8_t value61 = self->hasValue;
-    if (!(value61 != 0)) {
+    if (!(self->hasValue != 0)) {
         const uint64_t value201 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint64_t callResult271 = InterfaceStrings_QSitWaitMenu();
         const uint64_t callResult381 = UI_GetMenuOpen_BSFixedString(value201, callResult271);
@@ -12552,7 +12532,6 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
     void* value3;
     NiRefObject* sub;
     long result2;
-    void* result3;
     Object5* sub2;
     if (apArg1->m8 == 0)
     {
@@ -12578,7 +12557,7 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
                     result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                     if (((result2 - 1) & 0x3ff) == 0)
                     {
-                        result3 = sub->DeleteThis();
+                        sub->DeleteThis();
                     }
                 }
             }
@@ -14336,39 +14315,30 @@ extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 
 uint64_t HealthiestBatteryCollector_operator_call_Stack(HealthiestBatteryCollector* arg1, layout::BGSInventoryItem_Stack* arStack)
 {
-    const BGSInventoryItem* value101 = arg1->pCurrItem;
-    TESBoundObject* value201 = value101->pObject;
+    TESBoundObject* value201 = arg1->pCurrItem->pObject;
     const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(value201);
     if (!(static_cast<uint8_t>(callResult231) == 0)) {
-        ExtraDataList* value321 = arStack->spExtra.pPtr;
-        const float callResult361 = ExtraDataList_GetHealthPerc(value321);
+        const float callResult361 = ExtraDataList_GetHealthPerc(arStack->spExtra.pPtr);
         if (callResult361 >= _mm_cvtss_f32(_mm_setzero_ps())) {
-            const float value571 = arg1->fBestHealth;
-            if (!(!(callResult361 > value571))) {
-                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
-                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
+            if (!(!(callResult361 > arg1->fBestHealth))) {
+                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1->pCurrItem);
                 const uint32_t value701 = arg1->uiStackID;
                 arg1->fBestHealth = callResult361;
                 arg1->uiBestStackID = value701;
                 arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         } else {
-            const float value491 = PowerArmor_fNewBatteryCapacity_uValue_str;
-            const float value571 = arg1->fBestHealth;
-            if (!(!(value491 > value571))) {
-                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
-                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
+            if (!(!(PowerArmor_fNewBatteryCapacity_uValue_str > arg1->fBestHealth))) {
+                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1->pCurrItem);
                 const uint32_t value701 = arg1->uiStackID;
-                arg1->fBestHealth = value491;
+                arg1->fBestHealth = PowerArmor_fNewBatteryCapacity_uValue_str;
                 arg1->uiBestStackID = value701;
                 arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         }
     }
     arg1->uiStackID = (arg1->uiStackID + 1);
-    const float value871 = PowerArmor_fNewBatteryCapacity_uValue_str;
-    const float value971 = arg1->fBestHealth;
-    return static_cast<uint8_t>(value871 > value971);
+    return static_cast<uint8_t>(PowerArmor_fNewBatteryCapacity_uValue_str > arg1->fBestHealth);
 }
 }   // namespace ns_HealthiestBatteryCollector_operator_call_Stack
 

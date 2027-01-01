@@ -37,10 +37,9 @@ void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, uns
 
 void ClearIdleCommand_DoExecute(ClearIdleCommand* apThis)
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
-	if (v0)
+	if (BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)
 	{
-	BSIdleInputWatcher_ResetInputTime(v0);
+	BSIdleInputWatcher_ResetInputTime(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher);
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{

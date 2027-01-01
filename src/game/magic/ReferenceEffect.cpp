@@ -142,10 +142,8 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint64_t ReferenceEffect_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ReferenceEffect_vftable);
-    const uint32_t value2 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value2;
-    const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value4;
+    *reinterpret_cast<uint32_t*>(self + 0x38) = BSUntypedPointerHandle_21_5_hNull;
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = BSUntypedPointerHandle_21_5_hNull;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value6 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
@@ -205,13 +203,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 {
-    char* value1 = *reinterpret_cast<char**>(apEffect);
     *reinterpret_cast<uint32_t*>((apEffect + 0x10)) = 0xBF800000;
     *((apEffect + 0x41)) = 1;
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(apEffect))[58](apEffect);
     if (result2 != 0) {
-        char* value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        ProcessLists_AddTempEffect(value3, apEffect);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apEffect);
         return true;
     }
     return false;

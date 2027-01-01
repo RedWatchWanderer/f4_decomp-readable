@@ -1170,8 +1170,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDSubtitleDisplayData_dtor(layout::BSTOptional_HUDSubtitleDisplayData* self)
 {
-    uint8_t value1 = self->hasValue;
-    if (value1 != 0) {
+    if (self->hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->hasValue = false;
@@ -1388,8 +1387,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent(BSTEventValueData* self)
 {
-    uint8_t value1 = self->OptionalValue.hasValue;
-    if (value1 != 0) {
+    if (self->OptionalValue.hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->OptionalValue.hasValue = false;
@@ -1869,8 +1867,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDSubtitleDisplayData_ClearValue(layout::BSTOptional_HUDSubtitleDisplayData* self)
 {
-    uint8_t value1 = self->hasValue;
-    if (value1 != 0) {
+    if (self->hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->hasValue = false;

@@ -235,7 +235,6 @@ bool GetSuffixForLanguage(int aLanguage, void* aSuffix)
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
 {
-    char* value1 = *reinterpret_cast<char**>(arMessage);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[1](arMessage);
     return (result2 + 0x18);
 }

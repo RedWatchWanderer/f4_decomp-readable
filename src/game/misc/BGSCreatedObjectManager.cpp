@@ -2883,10 +2883,8 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_AlchemyItem(BSTSmartPointer* se
         if (apRhs != 0) {
             uint8_t result2 = TESForm_IsCreated(reinterpret_cast<char*>(apRhs));
             if (result2 != 0) {
-                uint8_t value3 = apRhs->cFormType;
-                if (value3 == 0x30) {
-                    char* value4 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                    BGSCreatedObjectManager_IncrementRef(value4, apRhs);
+                if (apRhs->cFormType == 0x30) {
+                    BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apRhs);
                 }
             }
         }
@@ -2894,10 +2892,8 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_AlchemyItem(BSTSmartPointer* se
         if (ptmp != 0) {
             uint8_t result8 = TESForm_IsCreated(reinterpret_cast<char*>(ptmp));
             if (result8 != 0) {
-                uint8_t value9 = ptmp->cFormType;
-                if (value9 == 0x30) {
-                    char* value10 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                    BGSCreatedObjectManager_DecrementRef(value10, ptmp);
+                if (ptmp->cFormType == 0x30) {
+                    BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, ptmp);
                 }
             }
         }

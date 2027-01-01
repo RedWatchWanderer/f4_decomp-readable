@@ -197,8 +197,7 @@ extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AccumulatingValueModifierEffect_BeginHold(AccumulatingValueModifierEffect* self)
 {
-    float value1 = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
-    self->fHoldTimer = value1;
+    self->fHoldTimer = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 }
 
 // @f4 0x140c4d390  game/magic/AccumulatingValueModifierEffect.cpp:136

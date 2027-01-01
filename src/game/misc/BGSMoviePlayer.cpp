@@ -16,11 +16,9 @@ extern char* pMoviePlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSMoviePlayer_Destroy()
 {
-    char* value1 = pMoviePlayer;
-    MoviePlayer_StopCurrentMovie(value1);
-    char* value3 = pMoviePlayer;
-    if (value3 != 0) {
-        delete reinterpret_cast<MoviePlayer*>(value3);
+    MoviePlayer_StopCurrentMovie(pMoviePlayer);
+    if (pMoviePlayer != 0) {
+        delete reinterpret_cast<MoviePlayer*>(pMoviePlayer);
     }
     pMoviePlayer = 0;
 }

@@ -176,8 +176,7 @@ void AppResourceCaching_Resume()
 {
     uint64_t pcache;
     BSResource_GetCacheDrive(&pcache);
-    uint64_t value2 = pcache;
-    BSResource_CacheDrive_Resume(value2);
+    BSResource_CacheDrive_Resume(pcache);
 }
 }   // namespace ns_AppResourceCaching_Resume
 
@@ -191,8 +190,7 @@ void AppResourceCaching_Exit()
 {
     uint64_t pcache;
     BSResource_GetCacheDrive(&pcache);
-    uint64_t value2 = pcache;
-    BSResource_CacheDrive_Exit(value2);
+    BSResource_CacheDrive_Exit(pcache);
 }
 }   // namespace ns_AppResourceCaching_Exit
 
@@ -1719,7 +1717,6 @@ void Manager::Enable(bool abEnableState)
 	}
 	BSResource_UnregisterNameFoundEventSink();
 	unsigned __int64 r4 = BSResource_UnregisterArchiveRegisteredEventSink(&k8);
-	unsigned __int64 v1 = r4;
 	BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource, &k10);
 	return;
 	}
@@ -3569,16 +3566,13 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1005)
 __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __int64 apSource)
 {
     __int64 ps;
-    __int64 v1006;
     __int64 pd;
     bool bcontinue;
 
 
     unsigned char v1015;
     unsigned char pathSeparator;
-    __int64 v1039;
     unsigned int v1010;
-    v1006 = (__int64)((__int64)(apDest));
     ps = (__int64)((__int64)(apSource));
     pd = (__int64)((__int64)(apDest));
 
@@ -3610,8 +3604,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
         LCopy:;
         pd = (__int64)(pd + (__int64)1);
     } while (bcontinue != (unsigned char)0);
-    v1039 = (__int64)(v1006);
-    return (__int64)(v1039);
+    return (__int64)(apDest);
 }
 
 // @f4 0x142a9e0b0  bsresource/bsresourcestreamer.h:162

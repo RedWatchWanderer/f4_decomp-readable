@@ -816,8 +816,7 @@ void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, bool abCheckFi
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
     if (result2 != 0) {
-        char* result3 = Actor_GetBodyPartData(arActor);
-        ActorUtils_GetBodyPart3D_BGSBodyPartData(result3, result2, arePart, abTarget);
+        ActorUtils_GetBodyPart3D_BGSBodyPartData(Actor_GetBodyPartData(arActor), result2, arePart, abTarget);
     }
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor
@@ -1843,18 +1842,14 @@ uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
         char* result2 = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
         if (result2 != 0) {
             char* value3 = *reinterpret_cast<char**>(self);
-            char* value4 = *reinterpret_cast<char**>((value3 + 0x50));
             uint8_t result5 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value3 + 0x50)))[1]((value3 + 0x50), apKeyword, 0);
             if (result5 != 0) {
-                char* value6 = *reinterpret_cast<char**>((self + 0x8));
-                *reinterpret_cast<char**>(value6) = apKeyword;
+                *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8))) = apKeyword;
             }
         }
     }
-    char* value9 = *reinterpret_cast<char**>((self + 0x8));
-    char* value10 = *reinterpret_cast<char**>(value9);
-    bool value11 = value10 == 0;
-    return value11;
+    char* value10 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8)));
+    return value10 == 0;
 }
 }   // namespace ns_ActorUtils_lambda_006c0694_operator_call
 
@@ -1914,7 +1909,6 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
     char* value1 = *reinterpret_cast<char**>(self);
     float value2 = *reinterpret_cast<float*>((arData + 0x8));
     char* value3 = *reinterpret_cast<char**>(arData);
-    char* value4 = *reinterpret_cast<char**>((value1 + 0x58));
     (*reinterpret_cast<void (***)(char*, char*, float, void*)>((value1 + 0x58)))[5]((value1 + 0x58), value3, value2, arg3);
     return 1;
 }
@@ -3926,8 +3920,7 @@ char* DamageResistanceCollector_ctor(DamageResistanceCollector* self, Actor* arA
 {
     self->pCondition = reinterpret_cast<const ActorValueInfo*>(arInfo);
     self->fTotalResistance = 0.0f;
-    AIProcess* value1 = arActor->pCurrentProcess;
-    if (value1 != 0) {
+    if (arActor->pCurrentProcess != 0) {
         TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(reinterpret_cast<char*>(arActor), self);
     }
     return reinterpret_cast<char*>(self);

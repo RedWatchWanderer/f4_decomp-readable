@@ -290,8 +290,7 @@ char* ImmunityEffect_ctor(char* self)
     layout::EffectSetting* result2 = ActiveEffect_QEffectSetting(self);
     TESForm* pform = result2->data.pAssociatedForm;
     if (pform != 0) {
-        uint8_t value4 = pform->cFormType;
-        if (value4 == 0xC) {
+        if (pform->cFormType == 0xC) {
             char* value5 = *reinterpret_cast<char**>((reinterpret_cast<char*>(pform) + 0x20));
             *reinterpret_cast<char**>((self + 0x98)) = value5;
         }

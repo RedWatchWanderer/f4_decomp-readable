@@ -1120,8 +1120,7 @@ void BSFixedStringCS_ctor_2(char*, void*);
 char* BSTScatterTableEntry_ctor_int(char* self, char* apNext, void* aKey, char* aValue)
 {
     BSFixedStringCS_ctor_2(self, aKey);
-    char* value2 = *reinterpret_cast<char**>(aValue);
-    *reinterpret_cast<char**>((self + 0x8)) = value2;
+    *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;
 }
@@ -1135,8 +1134,7 @@ void BSFixedStringCS_ctor_2(char*, void*);
 char* BSTScatterTableEntry_ctor_BSFixedStringCS_TESObjectREFR(char* self, char* apNext, void* aKey, char* aValue)
 {
     BSFixedStringCS_ctor_2(self, aKey);
-    char* value2 = *reinterpret_cast<char**>(aValue);
-    *reinterpret_cast<char**>((self + 0x8)) = value2;
+    *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;
 }

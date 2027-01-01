@@ -2300,14 +2300,12 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
     };
     Local20 failureMessage;
     char* value1 = pPlayer;
-    uint32_t value2 = auiStackID | 0xffffffff;
     failureMessage.f0 = 0;
     failureMessage.f8 = 0;
-    bool result3 = PlayerCharacter_CanFastTravel(value1, value2, &failureMessage);
+    bool result3 = PlayerCharacter_CanFastTravel(value1, auiStackID | 0xffffffff, &failureMessage);
     char* value4 = failureMessage.f0;
     if (value4 != 0) {
-        int value5 = MemoryManager_Instance_uiinitFence;
-        if (value5 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value4, false);
@@ -5410,11 +5408,9 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 uint32_t BSStorage_Read_bool(char* self, char* arkValue)
 {
     uint8_t out1;
-    char* value1 = *reinterpret_cast<char**>(self);
     uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (eresult == BSStorageDefs::NONE) {
-        uint8_t value3 = out1;
-        *arkValue = value3;
+        *arkValue = out1;
     }
     return eresult;
 }
@@ -7008,7 +7004,6 @@ void GameScript_PlayBinkFunctor_dtor(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
@@ -9660,18 +9655,14 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_GetErrorMsg(char* self, char* arMessage)
 {
-    uint32_t value1 = BSFixedString_QEmptyString_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        BSFixedString_QEmptyString_local_static_guard = value2;
+    if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
+        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    char* value6 = BSFixedString_QEmptyString_empty;
     char* value7 = *reinterpret_cast<char**>((self + 0x10));
-    if (value7 == value6) {
-        char* value8 = *reinterpret_cast<char**>((self + 0x8));
-        char* value9 = *reinterpret_cast<char**>(value8);
+    if (value7 == BSFixedString_QEmptyString_empty) {
+        char* value9 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8)));
         BSFixedString_operator_assign((self + 0x10), value9);
     }
     BSFixedString_operator_assign(arMessage, (self + 0x10));
@@ -13569,8 +13560,7 @@ extern Main* appMain;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_FadeThenMainMenuCallback_OnFadeComplete()
 {
-    Main* v1 = appMain;
-    v1->bResetGame = true;
+    appMain->bResetGame = true;
 }
 
 // @f4 0x1413ce890  bsscript/bsscripttypetraitsobject.inl:287

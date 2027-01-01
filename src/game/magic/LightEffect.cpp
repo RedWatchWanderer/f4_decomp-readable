@@ -454,8 +454,7 @@ void LightEffect_Finish(LightEffect* apThis)
 	if (u582)
 	{
 	Result1* ptargetActor = MagicTarget_GetTargetAsActor(u582);
-	Result1* v1 = ptargetActor;
-	if (v1)
+	if (ptargetActor)
 	{
 	LightEffect_AttachBestLightEffect(&ptargetActor->k110);
 	}

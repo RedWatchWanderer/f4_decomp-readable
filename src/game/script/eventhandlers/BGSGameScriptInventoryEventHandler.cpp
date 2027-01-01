@@ -1844,8 +1844,7 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor(uint64_t self, uint64_t _AObject, uint64_t _AScriptName, uint64_t _ArLogger, uint64_t _IndentedPrefix)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(_AObject);
-    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = value1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = *reinterpret_cast<const uint64_t*>(_AObject);
     BSFixedString_ctor_2((self + 8), _AScriptName);
     *reinterpret_cast<uint64_t*>(self + 0x10) = _ArLogger;
     *reinterpret_cast<uint64_t*>(self + 0x18) = _IndentedPrefix;
@@ -4069,14 +4068,12 @@ void BSScript_Object_IncRef(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTScatterTableEntry_ctor_InventoryFilter(char* self, char* apNext, char* aKey, char* aValue)
 {
-    char* value1 = *reinterpret_cast<char**>(aKey);
-    *reinterpret_cast<char**>(self) = value1;
+    *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(aKey);
     char* value2 = *reinterpret_cast<char**>(aKey);
     if (value2 != 0) {
         BSScript_Object_IncRef(value2);
     }
-    char* value5 = *reinterpret_cast<char**>(aValue);
-    *reinterpret_cast<char**>((self + 0x8)) = value5;
+    *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
     char* value6 = *reinterpret_cast<char**>(aValue);
     if (value6 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value6));
@@ -4317,8 +4314,7 @@ void BSTSmartPointer_dtor_InventoryFilter(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((value1 + 0x10));
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -5633,8 +5629,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter(char* apPtr)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((apPtr + 0x10));
-            int value3 = MemoryManager_Instance_uiinitFence;
-            if (value3 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
@@ -6405,8 +6400,7 @@ void BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(char*, voi
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void std_Func_impl_Do_call_lambda_ffd3f523(char* self, void* _V0)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x28));
-    BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call((self + 0x8), _V0, v1);
+    BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call((self + 0x8), _V0, *reinterpret_cast<char**>((self + 0x28)));
 }
 
 // @f4 0x14132f4d0  VC/xrefwrap:326

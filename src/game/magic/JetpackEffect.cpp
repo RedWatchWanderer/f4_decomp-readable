@@ -190,8 +190,7 @@ uint64_t JetpackEffect_JetpackStop(uint64_t);
 
 uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* arEvt)
 {
-    const uint8_t value1 = arEvt->bEnteringMenuMode;
-    if (value1 == 0) {
+    if (arEvt->bEnteringMenuMode == 0) {
         return Continue;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x10);

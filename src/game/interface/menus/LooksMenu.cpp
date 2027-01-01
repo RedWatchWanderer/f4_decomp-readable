@@ -2354,9 +2354,8 @@ void LooksMenu_CommitCharacterPresetChange(char*, uint32_t);
 void LooksMenuUtils_ChangePresetConfirmCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
         char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-        LooksMenu_CommitCharacterPresetChange(value2, value1);
+        LooksMenu_CommitCharacterPresetChange(value2, *reinterpret_cast<uint32_t*>((arg0 + 0x18)));
     }
 }
 

@@ -398,8 +398,7 @@ extern uint8_t GameScript_bDelayFunctorFactoriesInitialized;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_InitializeFactories()
 {
-    uint8_t value1 = GameScript_bDelayFunctorFactoriesInitialized;
-    if (value1 == 0) {
+    if (GameScript_bDelayFunctorFactoriesInitialized == 0) {
         memset_2(GameScript_pDelayFunctorFactoriesA, 0, 0xF8);
         GameScript_bDelayFunctorFactoriesInitialized = 1;
     }

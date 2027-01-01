@@ -92,8 +92,7 @@ void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, layout::BSPointerHandle_TESObjectREFR* arContainerRef)
 {
     uint32_t l38;
-    uint32_t v1 = arContainerRef->iBits;
-    l38 = v1;
+    l38 = arContainerRef->iBits;
     DisableHeavyItemsFunc_FindEncumbrance(self, &l38);
 }
 }   // namespace ns_DisableHeavyItemsFunc_SetContainerRef
@@ -525,9 +524,8 @@ void ContainerMenuBase_SetContainerRef(layout::ContainerMenuBase* self, layout::
         uint32_t out1 = value1;
         DisableHeavyItemsFunc_FindEncumbrance((&self->DisableHeavyFunc), &out1);
     }
-    uint32_t value3 = self->hContainerRef.iBits;
     {
-        uint32_t out1 = value3;
+        uint32_t out1 = self->hContainerRef.iBits;
         InventoryUserUIInterface_SetInventoryRef((reinterpret_cast<char*>(&self->ContainerInv)), &out1);
     }
     BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink((reinterpret_cast<char*>(&self->ContainerInv)), (reinterpret_cast<char*>(self) + 0xE0));
@@ -540,11 +538,8 @@ void BSGFxShaderFXTarget_SetToHUDColor(BSGFxShaderFXTarget*, bool);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ContainerMenuBase_SetContainerMenuMode(layout::ContainerMenuBase* self, uint32_t aeMode)
 {
-    uint32_t value1 = aeMode - 1;
     self->eMode = aeMode;
-    BSGFxShaderFXTarget* value2 = self->pContainerList_mc._Myptr;
-    bool value3 = value1 <= 1;
-    BSGFxShaderFXTarget_SetToHUDColor(value2, value3);
+    BSGFxShaderFXTarget_SetToHUDColor(self->pContainerList_mc._Myptr, (aeMode - 1) <= 1);
 }
 
 // @f4 0x140b0ba00  game/interface/menus/ContainerMenuBase.cpp:1030
@@ -1597,10 +1592,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ContainerMenuBase_lambda_d2e32f9e_operator_call()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    char* result2 = BGSInventoryInterface_GetObjectA(value1);
-    bool value3 = result2 == 0;
-    return value3;
+    char* result2 = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface);
+    return result2 == 0;
 }
 }   // namespace ns_ContainerMenuBase_lambda_d2e32f9e_operator_call
 

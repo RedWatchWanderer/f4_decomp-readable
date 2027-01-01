@@ -281,10 +281,8 @@ char* BGSSaveLoadFile_Read(char*, char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t LoadStorageWrapper_Read(char* self, char* auiNumBytes, char* aucBytes)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x20));
-    char* result2 = BGSSaveLoadFile_Read(value1, aucBytes, auiNumBytes);
-    bool value3 = result2 != auiNumBytes;
-    return value3;
+    char* result2 = BGSSaveLoadFile_Read(*reinterpret_cast<char**>((self + 0x20)), aucBytes, auiNumBytes);
+    return result2 != auiNumBytes;
 }
 
 // @f4 0x140d0a6f0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:187
@@ -323,10 +321,8 @@ void MemoryManager_AutoScrapBuffer_ctor_uint64(uint64_t, char*, uint32_t);
 StreamBuffer* BSStorageDefs_StreamBuffer_ctor(StreamBuffer* self, char* aCapacity)
 {
     *reinterpret_cast<char**>(&self->Capacity) = aCapacity;
-    uint64_t value1 = reinterpret_cast<uint64_t>(&self->Buffer);
-    MemoryManager_AutoScrapBuffer_ctor_uint64(value1, aCapacity, 8);
-    char* value3 = reinterpret_cast<char*>(self->Buffer.pPtr);
-    self->pHead = reinterpret_cast<unsigned char*>(value3);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(reinterpret_cast<uint64_t>(&self->Buffer), aCapacity, 8);
+    self->pHead = reinterpret_cast<unsigned char*>(self->Buffer.pPtr);
     return self;
 }
 }   // namespace ns_BSStorageDefs_StreamBuffer_ctor
@@ -451,8 +447,7 @@ void std_unique_ptr_reset_BSStorageDefs(char* self, char* _Ptr)
     if (_Ptr != value1) {
         if (value1 != 0) {
             MemoryManager_AutoScrapBuffer_dtor((value1 + 0x8));
-            int value3 = MemoryManager_Instance_uiinitFence;
-            if (value3 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);

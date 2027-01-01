@@ -827,8 +827,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call(lambda_7bc3597f* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiobjectID;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiobjectID;
     char sbuffer[1024];
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "Object with save ID 0x%016I64X is missing, discarding distance event registration", v2);
     BSFixedString_operator_shl(arsError, sbuffer);

@@ -1023,7 +1023,6 @@ void Main::PostSwapProcess()
 	float fupdateTime = appTimer_fDelta;
 	EyeTrackingService_UpdateEyeTracking(fupdateTime);
 	unsigned __int64 update = PendingHeadTrackQueue_Update(fupdateTime);
-	unsigned __int64 v1 = update;
 	NonMorphFaceManagement_Update(fupdateTime);
 	}
 	}
@@ -2538,8 +2537,7 @@ char* Main_GetCameraRootMultiBound(Main* self)
 {
     char* result1 = DrawWorld_QGeometryListCullingProcess(self);
     char* value2 = *reinterpret_cast<char**>((result1 + 0x150));
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x30));
-    return value3;
+    return *reinterpret_cast<char**>((value2 + 0x30));
 }
 }   // namespace ns_Main_GetCameraRootMultiBound
 
@@ -3184,9 +3182,7 @@ extern char* Main_spWorldRoot;
 uint32_t InitTESThread_ThreadProc(InitTESThread* self)
 {
     BSGraphics_Renderer_SetContext(BSGraphics_gRenderer, 0);
-    char* value2 = Main_spWorldRoot;
-    char* value3 = appMain;
-    Main_InitTES(value3, value2);
+    Main_InitTES(appMain, Main_spWorldRoot);
     self->bThreadIsActive = false;
     BSThread_Exit(reinterpret_cast<char*>(self), 0);
     return 0;

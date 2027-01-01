@@ -1819,8 +1819,7 @@ uint64_t BSStorage_WriteString(uint64_t, uint64_t, uint8_t);
 bool BGSGameScriptMenuEventHandler_lambda_68cc1dcd_operator_call(uint64_t self, uint64_t arString)
 {
     const uint64_t callResult1 = BSFixedString_QString(arString);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult2 = BSStorage_WriteString(value2, callResult1, 1);
+    const uint64_t callResult2 = BSStorage_WriteString(*reinterpret_cast<const uint64_t*>(self), callResult1, 1);
     return static_cast<uint32_t>(callResult2) == 0;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_68cc1dcd_operator_call
@@ -2056,8 +2055,7 @@ uint64_t BSStorage_ReadString_BSFixedString(uint64_t, uint64_t, uint8_t);
 
 bool BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call(uint64_t self, uint64_t arString)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult1 = BSStorage_ReadString_BSFixedString(value1, arString, 1);
+    const uint64_t callResult1 = BSStorage_ReadString_BSFixedString(*reinterpret_cast<const uint64_t*>(self), arString, 1);
     return static_cast<uint32_t>(callResult1) == 0;
 }
 
@@ -5414,8 +5412,7 @@ char* BSTScatterTableEntry_operator_assign_EventRegistrationObjectList(char* sel
 {
     BSFixedString_operator_assign(self);
     BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObjectList_BGSGameScriptMenuEventHandler((self + 0x8), (aRhs + 0x8));
-    char* v3 = *reinterpret_cast<char**>((aRhs + 0x10));
-    *reinterpret_cast<char**>((self + 0x10)) = v3;
+    *reinterpret_cast<char**>((self + 0x10)) = *reinterpret_cast<char**>((aRhs + 0x10));
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_EventRegistrationObjectList

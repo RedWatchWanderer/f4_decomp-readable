@@ -100,18 +100,15 @@ extern uint8_t bBlockMessageBoxes_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* arEvent)
 {
-    uint8_t value1 = bBlockMessageBoxes_uValue_str;
-    if (value1 == 0) {
+    if (bBlockMessageBoxes_uValue_str == 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
         if (value2 != 0) {
             if (value2 == 8) {
-                char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
-                BGSMessageBox_ctor(4, value3, "ERROR");
+                BGSMessageBox_ctor(4, *reinterpret_cast<char**>((arEvent + 0x8)), "ERROR");
             }
             return Continue;
         }
-        char* value6 = *reinterpret_cast<char**>((arEvent + 0x8));
-        BGSMessageBox_ctor(4, value6, "ASSERT");
+        BGSMessageBox_ctor(4, *reinterpret_cast<char**>((arEvent + 0x8)), "ASSERT");
     }
     return Continue;
 }

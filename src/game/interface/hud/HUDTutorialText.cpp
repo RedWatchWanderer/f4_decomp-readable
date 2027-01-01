@@ -47,8 +47,7 @@ void BSTValueEventSink_HUDTutorialTextEvent_ctor(void*);
 Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 tutorialTextModesA = nsHUDModes_QTutorialTextModesA();
-	unsigned __int64 v0 = tutorialTextModesA;
-	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
+	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, tutorialTextModesA);
 	apThis->pVtable = HUDTutorialText_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDTutorialText_vftable_BSTEventSink;
 	BSTValueEventSink_HUDTutorialTextEvent_ctor(&apThis->kf8);

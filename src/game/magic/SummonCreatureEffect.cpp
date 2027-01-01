@@ -98,18 +98,12 @@ char* SummonCreatureEffect_ctor(char* self)
     *reinterpret_cast<char**>((self + 0xB8)) = 0;
     *reinterpret_cast<uint16_t*>((self + 0xC0)) = static_cast<uint16_t>(0);
     *((self + 0xC2)) = static_cast<uint8_t>(0);
-    float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((self + 0x98)) = value2;
-    float value3 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((self + 0x9C)) = value3;
-    float value4 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((self + 0xA0)) = value4;
-    float value5 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((self + 0xA4)) = value5;
-    float value6 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((self + 0xA8)) = value6;
-    float value7 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((self + 0xAC)) = value7;
+    *reinterpret_cast<float*>((self + 0x98)) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((self + 0x9C)) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((self + 0xA0)) = NiPoint3_ZERO_z;
+    *reinterpret_cast<float*>((self + 0xA4)) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((self + 0xA8)) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((self + 0xAC)) = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_SummonCreatureEffect_ctor
@@ -281,18 +275,8 @@ void SummonCreatureEffect_Finish(__int64 self)
     __int64 v1036;
     unsigned int v1037;
     unsigned int processLevel;
-    __int64 v1055;
     unsigned char isDead;
-    float v1069;
-    unsigned char v1070;
-    unsigned int v1071;
-    __int64 v1072;
     __int64 v1086;
-    __int64 v1087;
-    __int64 v1101;
-    __int64 v1102;
-    __int64 v1116;
-    __int64 v1117;
     unsigned char v1132;
     __int64 v1133;
     __int64 v1147;
@@ -335,27 +319,17 @@ void SummonCreatureEffect_Finish(__int64 self)
                 if ((__int64)*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
                     processLevel = (int)Actor_GetProcessLevel((__int64)(v1036));
                     if (processLevel == (unsigned int)0) {
-                        v1055 = (__int64)(v1036);
-                        isDead = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(0)));
+                        isDead = (unsigned char)((Actor *)v1036)->IsDead((int)((int)(0)));
                         if (isDead == (unsigned char)0) {
-                            v1069 = (float)((float)0);
-                            v1070 = (unsigned char)((unsigned char)1);
-                            v1071 = (unsigned int)((unsigned int)0);
-                            v1072 = (__int64)(v1036);
-                            Actor_Kill((__int64)(v1072), (int)((int)(v1071)), (float)(v1069), (unsigned char)(v1070), (unsigned char)(isDead));
+                            Actor_Kill((__int64)(v1036), (int)((int)(0)), (float)(0), (unsigned char)(1), (unsigned char)(isDead));
                         }
                         v1086 = (__int64)(*(__int64*)((char*)(v1036) + 768));
-                        v1087 = (__int64)(v1036);
-                        AIProcess_FadeAndDelete((__int64)(v1086), (__int64)(v1087));
-                        v1101 = (__int64)(self);
-                        v1102 = (__int64)(v1036);
-                        Actor_CleanupCommandedActor((__int64)(v1102), (__int64)(v1101));
+                        AIProcess_FadeAndDelete((__int64)(v1086), (__int64)(v1036));
+                        Actor_CleanupCommandedActor((__int64)(v1036), (__int64)(self));
                         goto LocalL;
                     }
                 }
-                v1116 = (__int64)(self);
-                v1117 = (__int64)(v1036);
-                Actor_CleanupCommandedActor((__int64)(v1117), (__int64)(v1116));
+                Actor_CleanupCommandedActor((__int64)(v1036), (__int64)(self));
                 v1132 = (unsigned char)((unsigned char)1);
                 v1133 = (__int64)(v1036);
                 ((Actor *)v1133)->SetDelete((unsigned char)(v1132));
@@ -711,39 +685,28 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     int tmp3;
     Object6* value18;
     void* result;
-    Object4* result2;
-    int value5;
-    void* result3;
-    void* result4;
-    void* result5;
     void* value9;
-    int result6;
-    void* result7;
     void* value14;
-    void* result8;
     NiRefObject* sub;
     long result9;
-    void* result10;
     result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
     Object4* value4;
     if (apThis->pTarget != 0)
     {
-        result2 = MagicTarget_GetTargetAsActor(apThis->pTarget);
-        value4 = result2;
+        value4 = MagicTarget_GetTargetAsActor(apThis->pTarget);
     }
     else
     {
         value4 = 0;
     }
     tmp2 = apThis->hSummonedCreature_iBits;
-    value5 = apThis->hSummonedCreature_iBits;
     spsummonedCreature = 0;
-    result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spsummonedCreature);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spsummonedCreature);
     void* value17;
     if (apThis->spSummonVisual_m_pObject != 0)
     {
-        result4 = apThis->spSummonVisual_m_pObject->FinishLoadGame(apLoadGameBuffer);
-        result5 = ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->spSummonVisual_m_pObject);
+        apThis->spSummonVisual_m_pObject->FinishLoadGame(apLoadGameBuffer);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->spSummonVisual_m_pObject);
         if (value4 != 0)
         {
             apThis->bSummonVisualPlaced = 0;
@@ -766,10 +729,10 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
         else
         {
             value9 = spsummonedCreature;
-            result6 = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, value4);
+            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, value4);
             value12 = (Object5*)value9;
         }
-        result7 = AIProcess_SetCommandingActor(value12->m300, &tmp3, value12, apThis);
+        AIProcess_SetCommandingActor(value12->m300, &tmp3, value12, apThis);
         value17 = value12;
     }
     else
@@ -779,7 +742,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
             return;
         }
         value14 = spsummonedCreature;
-        result8 = Actor_InitCommandedActor(spsummonedCreature, value4, apThis);
+        Actor_InitCommandedActor(spsummonedCreature, value4, apThis);
         value17 = value14;
     }
     value18 = (Object6*)value17;
@@ -788,7 +751,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
     if (((result9 - 1) & 0x3ff) == 0)
     {
-        result10 = sub->DeleteThis();
+        sub->DeleteThis();
     }
 }
 }   // namespace ns_SummonCreatureEffect_FinishLoadGame
@@ -1082,11 +1045,9 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         const float callResult1 = reinterpret_cast<ReferenceEffectController*>(value1)->GetElapsedTime();
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         *reinterpret_cast<float*>(self + 0x20) = callResult1;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->GetEffectPersists();
         *reinterpret_cast<uint8_t*>(self + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);

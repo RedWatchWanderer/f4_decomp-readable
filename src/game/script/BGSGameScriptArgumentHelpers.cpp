@@ -57,8 +57,7 @@ struct SingleObjectRefrHandleArgument { layout::NiPointer_TESObjectREFR pArg; IV
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(SingleObjectRefrHandleArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
-    TESObjectREFR* value1 = apArg->m_pObject;
-    self->pArg.m_pObject = value1;
+    self->pArg.m_pObject = apArg->m_pObject;
     TESObjectREFR* value2 = apArg->m_pObject;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
@@ -203,8 +202,7 @@ struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachi
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(SingleActorArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
-    TESObjectREFR* value1 = apArg->m_pObject;
-    self->pArg.m_pObject = value1;
+    self->pArg.m_pObject = apArg->m_pObject;
     TESObjectREFR* value2 = apArg->m_pObject;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
@@ -223,15 +221,13 @@ struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachi
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 SingleActorArgument* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(SingleActorArgument* self, SingleActorArgument* aOther)
 {
-    TESObjectREFR* value1 = aOther->pArg.m_pObject;
-    self->pArg.m_pObject = value1;
+    self->pArg.m_pObject = aOther->pArg.m_pObject;
     TESObjectREFR* value2 = aOther->pArg.m_pObject;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
     }
     self->pArg.m_pObject = value2;
-    IVirtualMachine* value4 = aOther->rVM;
-    self->rVM = value4;
+    self->rVM = aOther->rVM;
     return self;
 }
 }   // namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers

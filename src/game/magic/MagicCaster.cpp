@@ -1186,7 +1186,6 @@ void MagicCaster_InterruptCast(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
         (*reinterpret_cast<void (***)(char*)>(self))[9](self);
         char* value4 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value4 + 0x8));
@@ -1194,7 +1193,6 @@ void MagicCaster_InterruptCast(char* self)
         BSSoundHandle_Stop((value6 + 0x10));
         char* value8 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value8 + 0x20));
-        char* value10 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x30)) = 9;
         (*reinterpret_cast<void (***)(char*, uint32_t, uint32_t, uint32_t)>(self))[10](self, 0, 0, 0);
         MagicCaster_FinishCast(self);

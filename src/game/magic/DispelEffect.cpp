@@ -169,8 +169,7 @@ bool CheckDispelEffectTarget(char* arArgs)
 {
     char* value1 = *reinterpret_cast<char**>(arArgs);
     char* result2 = RTDynamicCast(value1, 0, MagicTarget_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
-    bool value3 = result2 != 0;
-    return value3;
+    return result2 != 0;
 }
 
 // @f4 0x140c5c370  bsmain/BSQueuedResourceCollection.h:216

@@ -96,29 +96,20 @@ static inline void Help_1(__int64& v1069, __int64& v1060, __int64& v1023, __int6
 
 unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int auiStackID, __int64 apSelf, __int64 arg1, __int64 arg2)
 {
-    __int64 v1009;
     struct { __int64 q[4]; } lframe;
     __int64 v1005;
     unsigned int v1006;
     __int64 v1007;
-    __int64 v1008;
 
     __declspec(align(16)) int functionName;
     __int64 v1023;
-    __int64 v1024;
-    __int64 v1025;
-    __int64 v1039;
     __int64 threadScrapHeap;
-    unsigned int v1053;
     unsigned int v1054;
-    __int64 v1055;
     __int64 allocate;
     __int64 v1069;
-    __int64 v1070;
     __int64 v1084;
     __int64 v1085;
     __int64 v1086;
-    __int64 v1087;
     __int64 v1101;
     __int64 v1102;
     unsigned int decRef;
@@ -139,36 +130,27 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int a
     v1005 = (__int64)((__int64)(apVM));
     v1006 = (unsigned int)((unsigned int)(auiStackID));
     v1007 = (__int64)((__int64)&functionName);
-    v1008 = (__int64)((__int64)(arg1));
-    v1009 = (__int64)((__int64)(apSelf));
     functionName = (int)((int)0);
-    BSFixedString_ctor_2((__int64)(v1007), (__int64)(v1008));
+    BSFixedString_ctor_2((__int64)(v1007), (__int64)(arg1));
     v1023 = (__int64)((__int64)(arg2));
     if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-        v1024 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-        v1025 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        MemoryManager_UpdateInitState((__int64)(v1025), (__int64)(v1024));
+        MemoryManager_UpdateInitState((__int64)(MemoryManager_Instance_cbuffer), (__int64)(MemoryManager_Instance_uiinitFence));
     }
-    v1039 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-    threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1039));
-    v1053 = (unsigned int)((int)32);
-    v1054 = (unsigned int)(v1053 + (unsigned int)(-24));
-    v1055 = (__int64)(threadScrapHeap);
-    allocate = (__int64)ScrapHeap_Allocate((__int64)(v1055), (int)((int)(v1053)), (int)((int)(v1054)));
+    threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(MemoryManager_Instance_cbuffer));
+    v1054 = (unsigned int)((unsigned int)((int)32) + (unsigned int)(-24));
+    allocate = (__int64)ScrapHeap_Allocate((__int64)(threadScrapHeap), (int)((int)(32)), (int)((int)(v1054)));
     if (allocate != (__int64)0) {
         Help_1(v1069, allocate, v1023, v1005);
     }
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(allocate);
-    arg2 = (__int64)(v1009);
-    if (v1009 != (__int64)0) {
-        v1070 = (__int64)(v1009);
-        BSScript_Object_IncRef((__int64)(v1070));
+    arg2 = (__int64)(apSelf);
+    if ((__int64)((__int64)(apSelf)) != (__int64)0) {
+        BSScript_Object_IncRef((__int64)(apSelf));
     }
     v1084 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GameVM));
     v1085 = (__int64)((__int64)&lframe);
     v1086 = (__int64)((__int64)&functionName);
-    v1087 = (__int64)((__int64)&arg2);
-    GameVM_CallMemberFunctionLatent((__int64)(v1084), (__int64)(v1087), (__int64)(v1086), (__int64)(v1085), (int)((int)(v1006)));
+    GameVM_CallMemberFunctionLatent((__int64)(v1084), (__int64)(&arg2), (__int64)(v1086), (__int64)(v1085), (int)((int)(v1006)));
     v1101 = (__int64)((__int64)(arg2));
     if (v1101 != (__int64)0) {
         v1102 = (__int64)(v1101);
@@ -6537,8 +6519,7 @@ bool BSScript_Object_GetBoundToCObject(char* self)
     char* value1 = BSScript_Object_pHandlePolicy;
     char* result3 = reinterpret_cast<char*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(value1)->EmptyHandle());
     char* result4 = BSScript_Object_GetHandle(self);
-    bool value5 = result4 != result3;
-    return value5;
+    return result4 != result3;
 }
 }   // namespace ns_BSScript_Object_GetBoundToCObject
 
@@ -9225,9 +9206,7 @@ void BSScript_ArrayWrapper_GetArrayCopy(char*, void*, char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint8_t std_Func_impl_Do_call_lambda_0b964dbe(char* self, void* _V0)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x10));
-    char* v2 = *reinterpret_cast<char**>((self + 0x8));
-    BSScript_ArrayWrapper_GetArrayCopy(v2, _V0, v1);
+    BSScript_ArrayWrapper_GetArrayCopy(*reinterpret_cast<char**>((self + 0x8)), _V0, *reinterpret_cast<char**>((self + 0x10)));
     return 1;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0b964dbe
@@ -9239,9 +9218,7 @@ void BSScript_ArrayWrapper_GetArrayCopy(char*, void*, char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint8_t std_Func_impl_Do_call_lambda_6b0764d4(char* self, void* _V0)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x10));
-    char* v2 = *reinterpret_cast<char**>((self + 0x8));
-    BSScript_ArrayWrapper_GetArrayCopy(v2, _V0, v1);
+    BSScript_ArrayWrapper_GetArrayCopy(*reinterpret_cast<char**>((self + 0x8)), _V0, *reinterpret_cast<char**>((self + 0x10)));
     return 1;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_6b0764d4

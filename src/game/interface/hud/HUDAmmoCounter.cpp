@@ -1018,13 +1018,11 @@ struct OutputRecord {
 uint32_t * HUDAmmoCounter_lambda_4010ab3c_operator_call(int64_t *argument1,uint32_t *argument2)
 {
   OutputRecord *out;
-  uint32_t *value1;
   int64_t value2;
   uint8_t *foundSlot;
 
   value2 = *argument1;
-  value1 = (uint32_t *)(value2 + 0x224);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  SpinLockGuard guard((BSSpinLock *)(value2 + 0x224));
   out = (OutputRecord *)argument2;
   foundSlot = &out->found;
   *foundSlot = 0;

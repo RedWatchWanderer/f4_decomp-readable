@@ -194,8 +194,7 @@ bool DetectLifeEffect_CheckCustomSkillUseConditions(uint64_t self, uint64_t arg2
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint64_t targetAsActor = MagicTarget_GetTargetAsActor(value1, arg2, arg3, arg4);
-    const uint64_t value3 = TESObjectREFR_pPlayerRefr;
-    return targetAsActor != value3;
+    return targetAsActor != TESObjectREFR_pPlayerRefr;
 }
 }   // namespace ns_DetectLifeEffect_CheckCustomSkillUseConditions
 
@@ -214,15 +213,13 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char DetectLifeEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pCaster;
-	if (v0)
+	if (arArgs->pCaster)
 	{
-	if (v0 == TESObjectREFR_pPlayerRefr)
+	if (arArgs->pCaster == TESObjectREFR_pPlayerRefr)
 	{
-	unsigned __int64 v1 = arArgs->pTarget;
-	if (v1)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v1);
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (targetAsActor)
 	{
 	return 1;

@@ -102,8 +102,7 @@ uint32_t GameScript_Store_GetSize(char* self)
         uint8_t result4 = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
         if (result4 != 0) {
             char* value5 = *reinterpret_cast<char**>((self + 0x28));
-            uint32_t value6 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
-            return value6;
+            return *reinterpret_cast<uint32_t*>((value5 + 0x8));
         }
         return 0;
     }
@@ -143,11 +142,9 @@ uint64_t GameScript_Store_GetPosition(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->GetIsOpen();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(self)->GetIsGood();
         if (!(static_cast<uint8_t>(callResult2) == 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-            return value5;
+            return *reinterpret_cast<const uint64_t*>(self + 0x20);
         }
         return (callResult2 | 0xffffffffffffffffULL);
     }

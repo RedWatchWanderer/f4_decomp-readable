@@ -260,8 +260,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
     {
         UISaveLoadManager_Shutdown(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
     }
-    void* result6 = HUDMode_QPauseMode();
-    SendHUDMessage_PopHudMode(result6);
+    SendHUDMessage_PopHudMode(HUDMode_QPauseMode());
     Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->m200;
     uint8_t flags = (uint8_t)(sub->Type >> 6);
     if ((flags & 1) != 0)
@@ -737,8 +736,7 @@ void PauseMenu_DoLoadGame(PauseMenu* self, int aiSaveIndex)
 {
     self->HideScreen3D = false;
     IMenu_SetMenuCanBeVisible(reinterpret_cast<char*>(self), 0);
-    char* value2 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    UISaveLoadManager_LoadSavedGame(value2, aiSaveIndex);
+    UISaveLoadManager_LoadSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, aiSaveIndex);
 }
 }   // namespace ns_PauseMenu_DoLoadGame
 
@@ -2299,21 +2297,16 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 {
 	BSSystemUtility* instance = BSSystemUtility_QInstance();
 	instance->UserEngaged = 0;
-	BSSystemUtility* v0 = instance;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	unsigned __int64 v2 = pauseMenu;
-	unsigned __int64 v3 = v2;
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
+	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
 	if (!(unsigned char)bSFixedString)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
 	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
-	unsigned __int64 v4 = mainMenu;
-	unsigned __int64 v5 = v4;
 	unsigned __int64 pauseMenu2 = InterfaceStrings_QPauseMenu();
-	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, v4);
+	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, mainMenu);
 }
 }   // namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call
 

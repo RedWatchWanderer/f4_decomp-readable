@@ -231,10 +231,8 @@ void VATSMenu_dtor(char* self)
     *reinterpret_cast<char**>(self) = VATSMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = VATSMenu_vftable_BSInputEventUser;
     *reinterpret_cast<char**>((self + 0xE0)) = VATSMenu_vftable;
-    char* result1 = HUDMode_QVATS();
-    SendHUDMessage_PopHudMode(result1);
-    char* value3 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-    ControlMap_PopInputContext(value3, UserEvents::ICI_VATS_PLAYBACK);
+    SendHUDMessage_PopHudMode(HUDMode_QVATS());
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VATS_PLAYBACK);
     char* value5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (value5 != 0) {
         BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (self + 0xE0));
@@ -253,7 +251,6 @@ void VATSMenu_dtor(char* self)
 void VATSMenu_ShouldHandleEvent(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xD8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[1]((value1 + 0xB0));
 }
 
@@ -262,7 +259,6 @@ void VATSMenu_ShouldHandleEvent(char* self)
 void VATSMenu_HandleEvent_CursorMoveEvent(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xD8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[5]((value1 + 0xB0));
 }
 
@@ -271,7 +267,6 @@ void VATSMenu_HandleEvent_CursorMoveEvent(char* self)
 void VATSMenu_HandleEvent_ThumbstickEvent(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xD8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[4]((value1 + 0xB0));
 }
 
@@ -645,12 +640,7 @@ void* VATSMenuPrivate_StaticUpdate()
     void* value14;
     bool bcanShowMenu;
     unsigned char result4;
-    void* result5;
     void* value7;
-    void* result6;
-    void* result7;
-    void* result8;
-    void* result9;
     if (VATSMenuPrivate_PotentialTargets_iSize != 0)
     {
         value = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -670,21 +660,20 @@ void* VATSMenuPrivate_StaticUpdate()
                 }
                 bvalidTargetFound = result4;
                 tmp2 = &bvalidTargetFound;
-                result5 = BSTArray_ForEach_lambda_518534b9(VATSMenuPrivate_PotentialTargets, &tmp2);
+                BSTArray_ForEach_lambda_518534b9(VATSMenuPrivate_PotentialTargets, &tmp2);
                 if (!bvalidTargetFound)
                 {
                     goto L_8c;
                 }
                 value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                result6 = InterfaceStrings_QVATSMenu();
-                result7 = UIMessageQueue_AddMessage(value7, result6, UIMT_SHOW);
+                UIMessageQueue_AddMessage(value7, InterfaceStrings_QVATSMenu(), UIMT_SHOW);
                 value13 = value7;
             }
             else
             {
                 L_8c: ;
-                result8 = BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear(VATSMenuPrivate_PotentialTargets, 1);
-                result9 = UIUtils_PlayMenuSound_char("UIVATSNoTarget");
+                BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear(VATSMenuPrivate_PotentialTargets, 1);
+                UIUtils_PlayMenuSound_char("UIVATSNoTarget");
                 value13 = value;
             }
             value14 = value13;
@@ -1077,10 +1066,9 @@ void VATSMenu_lambda_4aff7326_operator_call(unsigned __int64, Projectile*);
 unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, BSPointerHandleSmartPointer* apArg1)
 {
 	Local10 kLocal10;
-	Projectile* v0 = apArg1->m_pObject;
-	if (v0)
+	if (apArg1->m_pObject)
 	{
-	unsigned char r0 = v0->IsGrenadeProjectile();
+	unsigned char r0 = apArg1->m_pObject->IsGrenadeProjectile();
 	if ((unsigned char)r0)
 	{
 	Type4_0* v1 = apThis->abOnlyAccumulated;
@@ -2177,8 +2165,7 @@ void VATSMenuPrivate_VatsMenuObj_PlayCriticalEffects()
 {
     SendHUDMessage_ShowVATSCritAppliedAnimation();
     char* value2 = VATSCriticalButtonImageSpaceModifier_pForm;
-    float value3 = 1.0f;
-    ImageSpaceModifierInstanceForm* pimod = ImageSpaceModifierInstanceForm_Trigger(value2, value3, 0);
+    ImageSpaceModifierInstanceForm* pimod = ImageSpaceModifierInstanceForm_Trigger(value2, 1.0f, 0);
     if (pimod != 0) {
         pimod->uiFlags |= 0x8;
     }
@@ -2339,8 +2326,7 @@ void VatsMenuObj::CancelTargetSelect()
         return;
     }
     void* value14 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    void* result4 = InterfaceStrings_QVATSMenu();
-    UIMessageQueue_AddMessage(value14, result4, UIMT_HIDE);
+    UIMessageQueue_AddMessage(value14, InterfaceStrings_QVATSMenu(), UIMT_HIDE);
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_CancelTargetSelect
 
@@ -3371,8 +3357,7 @@ uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* self, char* arREFR)
     btargeted = 0x0;
     out1.f8 = &btargeted;
     BSTArray_ForEach_lambda_b157552f((value1 + 0x6A0), &out1);
-    uint8_t value3 = btargeted;
-    return value3;
+    return btargeted;
 }
 }   // namespace ns_VATSMenu_lambda_1d21f37d_operator_call
 
@@ -3467,15 +3452,12 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
     int value2;
     Object4* __restrict value3;
     void* value4;
-    void* result2;
     unsigned char result3;
     void* value11;
     void* value8;
     Object7* value9;
-    void* result4;
     NiRefObject* sub;
     long result5;
-    void* result6;
     sptarget = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &sptarget);
     value6 = (Object6*)sptarget;
@@ -3491,7 +3473,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         value3 = apArg1->isREFRTargeted;
         tmp3.m0 = sptarget;
         value4 = sptarget;
-        result2 = BSTArray_ForEach_lambda_b157552f(&value3->__this->m6a0, &tmp3, value2);
+        BSTArray_ForEach_lambda_b157552f(&value3->__this->m6a0, &tmp3, value2);
         if (tmp2 == 0)
         {
             value12 = (Object8*)value4;
@@ -3511,7 +3493,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         }
         value9 = apArg1->__this;
         tmp4 = value8;
-        result4 = BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer(&value9->m220, &tmp4);
+        BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer(&value9->m220, &tmp4);
         value11 = value8;
     }
     value12 = (Object8*)value11;
@@ -3522,7 +3504,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ff) == 0)
         {
-            result6 = sub->DeleteThis();
+            sub->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -3853,10 +3835,8 @@ extern char* TaskQueueInterface_pInstance;
 uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(layout::VATSMenuPrivate_PartInfo* arpart)
 {
     layout::VatsEffectTarget* value1 = reinterpret_cast<layout::VatsEffectTarget*>(arpart->spVatsEffectTarget.pPtr);
-    layout::BSGraphics_OcclusionQuery* value2 = value1->OcclusionQueries[0];
-    if (value2 == 0) {
-        layout::BSGraphics_OcclusionQuery* value3 = value1->OcclusionQueries[1];
-        if (value3 == 0) {
+    if (value1->OcclusionQueries[0] == 0) {
+        if (value1->OcclusionQueries[1] == 0) {
             VatsEffectTarget_CreateOcclusionQueries(value1);
             char* value5 = TaskQueueInterface_pInstance;
             TaskQueueInterface_QueueVATSOcclusionQuery(value5, (reinterpret_cast<char*>(&arpart->spVatsEffectTarget)));
@@ -4154,8 +4134,7 @@ bool VATSMenu_lambda_7290c9d2_operator_call(uint64_t self, uint64_t ahTarget)
     const uint64_t callResult1 = VATSMenuPrivate_IsValidVATSTarget_Actor(ahTarget, 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     return value5 == static_cast<uint8_t>(0);
 }
 
@@ -4399,10 +4378,9 @@ unsigned char VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(unsigned __int64, 
 unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, BSPointerHandleSmartPointer* aspProjectile)
 {
 	Local8 kLocal8;
-	Projectile* v0 = aspProjectile->m_pObject;
-	if (v0)
+	if (aspProjectile->m_pObject)
 	{
-	unsigned char r0 = v0->IsGrenadeProjectile();
+	unsigned char r0 = aspProjectile->m_pObject->IsGrenadeProjectile();
 	unsigned __int64 v1;
 	v1 = r0;
 	if ((unsigned char)r0)
@@ -4696,8 +4674,7 @@ uint32_t VATSMenu_lambda_2022b34b_operator_call(char* self, char* aspProjectile)
 {
     uint8_t result1 = Projectile_Manager_IsProjectileCellAttached(aspProjectile);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        return VATSMenu_lambda_e70009a0_operator_call(value2, aspProjectile);
+        return VATSMenu_lambda_e70009a0_operator_call(*reinterpret_cast<char**>(self), aspProjectile);
     }
     return 1;
 }
@@ -4953,12 +4930,11 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, BSPointerHan
 	if ((unsigned char)projectileCellAttached)
 	{
 	Type3_0* v0 = apThis->arFunctor;
-	Projectile* v1 = aspProjectile->m_pObject;
 	unsigned __int64 v3;
 	v3 = projectileCellAttached;
-	if (v1)
+	if (aspProjectile->m_pObject)
 	{
-	unsigned char r1 = v1->IsGrenadeProjectile();
+	unsigned char r1 = aspProjectile->m_pObject->IsGrenadeProjectile();
 	unsigned __int64 v2;
 	v2 = r1;
 	if ((unsigned char)r1)
@@ -5031,9 +5007,8 @@ void Camera::ActivateState(unsigned __int64 arData, float afTransitionSec)
 	p802->Deactivate();
 	}
 	unsigned __int64 pactivatingState = VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(this);
-	unsigned __int64 v1 = pactivatingState;
-	VATSCamera_ActorLookCameraState_Activate(v1, arData);
-	VATSCamera_BaseCamera_SetCurrentState(this, v1, afTransitionSec);
+	VATSCamera_ActorLookCameraState_Activate(pactivatingState, arData);
+	VATSCamera_BaseCamera_SetCurrentState(this, pactivatingState, afTransitionSec);
 }
 }   // namespace ns_VATSCamera_Camera_ActivateState_ActorLookCameraState
 
@@ -5071,9 +5046,8 @@ void Camera::ActivateState(unsigned __int64 arData, float afTransitionSec)
 	p802->Deactivate();
 	}
 	unsigned __int64 pactivatingState = VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(this);
-	unsigned __int64 v1 = pactivatingState;
-	VATSCamera_LookAtCameraState_Activate(v1, arData);
-	VATSCamera_BaseCamera_SetCurrentState(this, v1, afTransitionSec);
+	VATSCamera_LookAtCameraState_Activate(pactivatingState, arData);
+	VATSCamera_BaseCamera_SetCurrentState(this, pactivatingState, afTransitionSec);
 }
 }   // namespace ns_VATSCamera_Camera_ActivateState_LookAtCameraState
 
@@ -5096,12 +5070,9 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
     __int64 v1009;
     unsigned int v1010;
     __int64 v1011;
-    unsigned int v1012;
     unsigned int iindex;
-    __int64 v1026;
     NiAVObject* v1028;
     void* v1029;
-    __int64 v1030;
     __int64 v1031;
     unsigned char* v1032;
     __int64 v1033;
@@ -5120,10 +5091,8 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
     v1009 = (__int64)((__int64)&lframe);
     v1010 = (unsigned int)(v1006 & (unsigned int)2147483647);
     v1011 = (__int64)((__int64)(self) + (__int64)904);
-    v1012 = (unsigned int)((int)56);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1007);
-    iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(v1012)));
-    v1026 = (__int64)((__int64)(-1));
+    iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(56)));
     if (iindex != (unsigned int)(-1)) {
         v1028 = aP1->m_pObject;
         if (v1028 != (__int64)0) {
@@ -5136,8 +5105,7 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
         } else {
             v1029 = (void*)(*(__int64*)((char*)(v1008) + 8));
         }
-        v1030 = (__int64)(iindex);
-        v1031 = (__int64)(v1030 * (__int64)56);
+        v1031 = (__int64)((__int64)(iindex) * (__int64)56);
         v1032 = (unsigned char*)(v1031 + (__int64)v1029);
         if (v1032 != 0) {
             v1033 = (unsigned int)((unsigned int)0);
@@ -5149,12 +5117,12 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
             }
             *(__int64*)((char*)(v1032) + 8) = (__int64)(v1028);
             *(__int64*)((char*)(v1032) + 16) = (__int64)(v1033);
-            *(__int64*)((char*)(v1032) + 32) = (__int64)(v1026);
+            *(__int64*)((char*)(v1032) + 32) = (__int64)(-1);
             *(int*)((char*)(v1032) + 40) = (int)((int)(-1082130432));
             *(int*)((char*)(v1032) + 44) = (int)((int)(-1082130432));
             *(int*)((char*)(v1032) + 48) = (int)((unsigned int)(v1033));
             *(unsigned short*)((char*)(v1032) + 52) = (unsigned short)((unsigned short)(v1033));
-            *(__int64*)((char*)(v1032) + 24) = (__int64)(v1026);
+            *(__int64*)((char*)(v1032) + 24) = (__int64)(-1);
         }
         if (v1028 != (__int64)0) {
             t18 = (__int64)((__int64)&v1028->m_uiRefCount);
@@ -8528,38 +8496,28 @@ namespace ns_VATSMenuPrivate_ActionInfo_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* VATSMenuPrivate_ActionInfo_ctor(char* self, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(self) = value1;
+    *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(arg1);
     char* value2 = *reinterpret_cast<char**>(arg1);
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
     }
     *reinterpret_cast<char**>(self) = value2;
-    char* value4 = *reinterpret_cast<char**>((arg1 + 0x8));
-    *reinterpret_cast<char**>((self + 0x8)) = value4;
-    char* value5 = *reinterpret_cast<char**>((arg1 + 0x10));
-    *reinterpret_cast<char**>((self + 0x10)) = value5;
+    *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>((arg1 + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = *reinterpret_cast<char**>((arg1 + 0x10));
     char* value6 = *reinterpret_cast<char**>((arg1 + 0x10));
     if (value6 != 0) {
         long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
     }
     *reinterpret_cast<char**>((self + 0x10)) = value6;
-    uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x1C));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value9;
-    uint32_t value10 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = value10;
-    uint32_t value11 = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
-    *reinterpret_cast<uint32_t*>((self + 0x24)) = value11;
-    uint32_t value12 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
-    *reinterpret_cast<uint32_t*>((self + 0x28)) = value12;
-    uint32_t value13 = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
-    *reinterpret_cast<uint32_t*>((self + 0x2C)) = value13;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = *reinterpret_cast<uint32_t*>((arg1 + 0x1C));
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
+    *reinterpret_cast<uint32_t*>((self + 0x2C)) = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
     uint8_t value14 = *((arg1 + 0x30));
     *((self + 0x30)) = value14;
-    uint8_t value15 = *reinterpret_cast<uint8_t*>((arg1 + 0x31));
-    *((self + 0x31)) = value15;
+    *((self + 0x31)) = *reinterpret_cast<uint8_t*>((arg1 + 0x31));
     return self;
 }
 }   // namespace ns_VATSMenuPrivate_ActionInfo_ctor
@@ -9302,16 +9260,14 @@ void VATSMenuPrivate_PartInfo_dtor(layout::VATSMenuPrivate_PartInfo* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(value1);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
         }
     }
-    NiAVObject* value8 = self->spPartObj.m_pObject;
-    if (value8 != 0) {
-        reinterpret_cast<NiRefObject*>(value8)->DecRefCount();
+    if (self->spPartObj.m_pObject != 0) {
+        reinterpret_cast<NiRefObject*>(self->spPartObj.m_pObject)->DecRefCount();
     }
 }
 }   // namespace ns_VATSMenuPrivate_PartInfo_dtor
@@ -9386,8 +9342,7 @@ void VATSMenuPrivate_PotentialVATSTarget_dtor(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(value1);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -11707,10 +11662,8 @@ extern char* TaskQueueInterface_pInstance;
 void VATSMenuPrivate_PartInfo_IssueOcclusionQueries(layout::VATSMenuPrivate_PartInfo* self)
 {
     layout::VatsEffectTarget* value1 = reinterpret_cast<layout::VatsEffectTarget*>(self->spVatsEffectTarget.pPtr);
-    layout::BSGraphics_OcclusionQuery* value2 = value1->OcclusionQueries[0];
-    if (value2 == 0) {
-        layout::BSGraphics_OcclusionQuery* value3 = value1->OcclusionQueries[1];
-        if (value3 == 0) {
+    if (value1->OcclusionQueries[0] == 0) {
+        if (value1->OcclusionQueries[1] == 0) {
             VatsEffectTarget_CreateOcclusionQueries(value1);
             char* value5 = TaskQueueInterface_pInstance;
             TaskQueueInterface_QueueVATSOcclusionQuery(value5, (reinterpret_cast<char*>(&self->spVatsEffectTarget)));
@@ -13240,7 +13193,6 @@ unsigned __int64 BSTArray_DestructItems_3_2944(BSTArray*, unsigned int, unsigned
 void BSTArray_RemoveLast_BSTSmallArray(BSTArray* apThis)
 {
 	unsigned __int64 destructItems = BSTArray_DestructItems_3_2944(apThis, apThis->iSize - 1, 1);
-	unsigned __int64 v0 = destructItems;
 	--apThis->iSize;
 }
 }   // namespace ns_BSTArray_RemoveLast_BSTSmallArray

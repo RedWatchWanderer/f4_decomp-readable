@@ -266,13 +266,10 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
-    void* result9 = HUDMode_QInspectMode();
-    SendHUDMessage_PopHudMode(result9);
+    SendHUDMessage_PopHudMode(HUDMode_QInspectMode());
     void* value13 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    void* result11 = InterfaceStrings_QVignetteMenu();
-    UIMessageQueue_AddMessage(value13, result11, UIMT_HIDE);
-    void* result13 = BSFixedString_QString(&apThis->m50);
-    void* result14 = TESImageSpaceModifier_GetInspectIMod(result13);
+    UIMessageQueue_AddMessage(value13, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
+    void* result14 = TESImageSpaceModifier_GetInspectIMod(BSFixedString_QString(&apThis->m50));
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(result14);
     ImageSpaceManager_pInstance->m18->m50->m8 = bMotionBlurActive;
     --ImageSpaceManager_pInstance->m1b0;
@@ -716,16 +713,13 @@ void BSTArray_CopyTo_BGSPerk(char*, char*);
 char* WorkbenchMenuBase_ModChoiceData_operator_assign(char* arg0, char* arCopy)
 {
     if (arg0 != arCopy) {
-        char* value1 = *reinterpret_cast<char**>(arCopy);
-        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x10)) = value1;
-        char* value2 = *reinterpret_cast<char**>((arCopy + 0x8));
-        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x8)) = value2;
+        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x10)) = *reinterpret_cast<char**>(arCopy);
+        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x8)) = *reinterpret_cast<char**>((arCopy + 0x8));
         uint8_t value3 = *((arCopy + 0x30));
         *(((arg0 + 0x10) + 0x20)) = value3;
         uint8_t value4 = *((arCopy + 0x31));
         *(((arg0 + 0x10) + 0x21)) = value4;
-        char* value5 = *reinterpret_cast<char**>((arCopy + 0x10));
-        BGSTypedFormValuePair_Copy((arg0 + 0x10), value5);
+        BGSTypedFormValuePair_Copy((arg0 + 0x10), *reinterpret_cast<char**>((arCopy + 0x10)));
         BSTArray_CopyTo_BGSPerk((arCopy + 0x18), (arg0 + 0x18));
     }
     return arg0;
@@ -1364,11 +1358,10 @@ void BGSInventoryList_AddItem_ExtraDataList(char*, char*, uint16_t, char*, uint1
 uint32_t WorkbenchMenuBase_lambda_7a9d09f8_operator_call(char* self, char* arItemPair)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x8));
-    uint16_t value2 = *reinterpret_cast<uint16_t*>((arItemPair + 0x8));
     char* value3 = *reinterpret_cast<char**>(arItemPair);
     char* value4 = *reinterpret_cast<char**>((value1 + 0x300));
     char* value5 = *reinterpret_cast<char**>(self);
-    BGSInventoryList_AddItem_ExtraDataList(value5, value3, value2, value4, 0);
+    BGSInventoryList_AddItem_ExtraDataList(value5, value3, *reinterpret_cast<uint16_t*>((arItemPair + 0x8)), value4, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_WorkbenchMenuBase_lambda_7a9d09f8_operator_call

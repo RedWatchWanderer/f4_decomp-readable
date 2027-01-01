@@ -1152,8 +1152,6 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     struct { __int64 q[2]; } favChange;
     __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
-    unsigned int v1009;
     __int64 v1010;
     unsigned char v1011;
     __int64 v1025;
@@ -1162,11 +1160,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     int v_lh0;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
-    unsigned int v1033;
-    __int64 v1034;
     int v_lh2;
     unsigned int v1048;
     int v_lh3;
@@ -1174,15 +1168,11 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     __int64 v1050;
     __int64 v1051;
     __int64 v1052;
-    unsigned int v1053;
-    __int64 v1054;
     unsigned char favoritesMenu;
-    __int64 v1068;
     __int64 v1082;
     __int64 v1083;
     __int64 v1084;
     __int64 v1085;
-    unsigned int v1086;
     __int64 v1087;
     unsigned char favoritesMenu2;
     __int64 v1101;
@@ -1209,11 +1199,9 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     __int64 t37;
     v1006 = (__int64)((__int64)(self));
     v1007 = (__int64)((__int64)(self) + (__int64)392);
-    v1008 = (__int64)((__int64)&v_lh0);
-    v1009 = (unsigned int)((unsigned int)0);
     v1010 = (__int64)((__int64)(apComponent));
     v1011 = (unsigned char)((unsigned char)0);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1008), (__int64)((__int64)(apComponent)), (int)((int)(v1009)));
+    BSCRC32_GenerateCRC_uint64((__int64)(&v_lh0), (__int64)((__int64)(apComponent)), (int)((int)(0)));
     v1025 = (__int64)(*(__int64*)((char*)(v1007) + 32));
     if (v1025 != (__int64)0) {
         v1026 = (unsigned int)(*(int*)((char*)(v1007) + 4));
@@ -1221,8 +1209,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
         v1028 = (unsigned int)(v1026 - (unsigned int)1);
         v1029 = (__int64)(v1028 & v1027);
         t5 = (__int64)(v1029 << (int)1);
-        v1030 = (__int64)(v1029 + t5);
-        t6 = (__int64)(v1030 << (int)3);
+        t6 = (__int64)((__int64)(v1029 + t5) << (int)3);
         v1031 = (__int64)(v1025 + t6);
         if (v1031 != (__int64)0 && (__int64)*(__int64*)((char*)(v1031) + 16) != (__int64)0) {
             do {
@@ -1231,30 +1218,23 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
             } while (v1031 != (__int64)0 && v1031 != (__int64)*(__int64*)((char*)(v1007) + 16));
         }
     }
-    v1032 = (__int64)((__int64)&v_lh3);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (__int64)(v1010);
     v_lh2 = (int)((int)1);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1032), (__int64)(v1034), (int)((int)(v1033)));
+    BSCRC32_GenerateCRC_uint64((__int64)(&v_lh3), (__int64)(v1010), (int)((int)(0)));
     v1048 = (unsigned int)(v_lh3);
     v1049 = (__int64)(*(__int64*)((char*)(v1007) + 32));
     v1050 = (__int64)((__int64)&v_lh0);
     v1051 = (__int64)((__int64)&apComponent);
     v1052 = (__int64)((__int64)&v_lh2);
-    v1053 = (unsigned int)(v1048);
-    v1054 = (__int64)(v1007);
-    favoritesMenu = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1054), (__int64)(v1049), (int)((int)(v1053)), (__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
+    favoritesMenu = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1007), (__int64)(v1049), (int)((int)(v1048)), (__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
     if (favoritesMenu == (unsigned char)0) {
         do {
-            v1068 = (__int64)(v1007);
-            BSTScatterTableBase_Rehash_FavoritesMenu((__int64)(v1068));
+            BSTScatterTableBase_Rehash_FavoritesMenu((__int64)(v1007));
             v1082 = (__int64)(*(__int64*)((char*)(v1007) + 32));
             v1083 = (__int64)((__int64)&v_lh0);
             v1084 = (__int64)((__int64)&v_lh2);
             v1085 = (__int64)((__int64)&apComponent);
-            v1086 = (unsigned int)(v1048);
             v1087 = (__int64)(v1007);
-            favoritesMenu2 = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1087), (__int64)(v1082), (int)((int)(v1086)), (__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
+            favoritesMenu2 = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1087), (__int64)(v1082), (int)((int)(v1048)), (__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
         } while (favoritesMenu2 == (unsigned char)0);
     }
     v1011 = (unsigned char)((unsigned char)1);
@@ -2164,17 +2144,13 @@ extern uint32_t UserEvents_QPrimaryAttack_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 {
-    uint32_t value1 = UserEvents_QPrimaryAttack_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QPrimaryAttack_local_static_guard = value2;
+    if ((UserEvents_QPrimaryAttack_local_static_guard & 1) == 0) {
+        UserEvents_QPrimaryAttack_local_static_guard = UserEvents_QPrimaryAttack_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QPrimaryAttack_PrimaryAttackStr, "PrimaryAttack");
         atexit_atonexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
     }
-    char* value6 = UserEvents_QPrimaryAttack_PrimaryAttackStr;
     char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
-    bool value8 = value7 == value6;
-    return value8;
+    return value7 == UserEvents_QPrimaryAttack_PrimaryAttackStr;
 }
 }   // namespace ns_FavoritesMenu_CanHandleWhenDisabled
 
@@ -2538,8 +2514,7 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 {
-    char* v1 = *reinterpret_cast<char**>(self);
-    char* v2 = *reinterpret_cast<char**>(v1);
+    char* v2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     BGSSaveGameBuffer_SaveFormID_TESForm(v2, pForm, 0);
     return BSContainer::Continue;
 }
@@ -4660,11 +4635,8 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(char* self, char* akKey)
 {
-    char* v1 = *reinterpret_cast<char**>(self);
-    char* v2 = *reinterpret_cast<char**>(akKey);
-    char* v3 = *reinterpret_cast<char**>(v1);
-    char* v4 = *reinterpret_cast<char**>(v3);
-    BGSSaveGameBuffer_SaveFormID_TESForm(v4, v2, 0);
+    char* v3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    BGSSaveGameBuffer_SaveFormID_TESForm(*reinterpret_cast<char**>(v3), *reinterpret_cast<char**>(akKey), 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call

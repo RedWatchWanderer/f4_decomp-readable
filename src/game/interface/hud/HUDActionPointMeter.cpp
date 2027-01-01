@@ -1523,10 +1523,8 @@ void HUDComponentBase_dtor(HUDComponentBase* apArg1)
         void* value6 = sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);

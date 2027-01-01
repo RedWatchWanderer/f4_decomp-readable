@@ -2616,8 +2616,7 @@ void BGSConstructFormsInAllFilesMap_AddForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t RevertGlobalsFunctor_operator_call(char* arg0, void* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    BGSConstructFormsInAllFilesMap_AddForm(value1, apForm, 0);
+    BGSConstructFormsInAllFilesMap_AddForm(*reinterpret_cast<char**>(arg0), apForm, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_RevertGlobalsFunctor_operator_call

@@ -33,8 +33,7 @@ uint32_t GameScript_mem_FormList_Find(char* apVM, uint32_t auiStackID, char* apS
         return BGSListForm_GetItemIndex(apSelf, arg1);
     }
     uint32_t result1 = GameScript_LogFormError_TESForm(apSelf, "Cannot find a None form", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
-    uint32_t value2 = result1 | 0xffffffff;
-    return value2;
+    return result1 | 0xffffffff;
 }
 }   // namespace ns_GameScript_mem_FormList_Find
 

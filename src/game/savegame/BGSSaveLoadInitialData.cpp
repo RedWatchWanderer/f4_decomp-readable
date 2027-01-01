@@ -115,9 +115,8 @@ void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* a
     *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
     uint32_t value3 = *reinterpret_cast<uint32_t*>((apExteriorCellInitialDataShort + 0x6));
     *reinterpret_cast<uint32_t*>((self + 0xC)) = value3;
-    char* value4 = pSaveLoadGame;
     uint16_t value5 = *reinterpret_cast<uint16_t*>(apExteriorCellInitialDataShort);
-    uint32_t result6 = BGSSaveLoadFormIDMap_GetFormID((value4 + 0x30), value5);
+    uint32_t result6 = BGSSaveLoadFormIDMap_GetFormID((pSaveLoadGame + 0x30), value5);
     *reinterpret_cast<uint32_t*>(self) = result6;
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort
@@ -368,8 +367,7 @@ char* TESWorldSpace_GetCellFromKey(char*, uint32_t, uint16_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpCell, char* arpWorld)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    char* plocation = TESForm_GetFormByNumericID(value1);
+    char* plocation = TESForm_GetFormByNumericID(*reinterpret_cast<uint32_t*>((self + 0x8)));
     bool bresult = GetLocationCellOrWorld_TESForm_TESObjectCELL(plocation, arpCell, arpWorld);
     char* value4 = *reinterpret_cast<char**>(arpWorld);
     if (value4 != 0) {
@@ -377,8 +375,7 @@ bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpC
         uint16_t value6 = *reinterpret_cast<uint16_t*>((self + 0x10));
         uint32_t value7 = value5 << 0x10;
         uint32_t value8 = value7 | value6;
-        char* result9 = TESWorldSpace_GetCellFromKey(value4, value8, value6);
-        *reinterpret_cast<char**>(arpCell) = result9;
+        *reinterpret_cast<char**>(arpCell) = TESWorldSpace_GetCellFromKey(value4, value8, value6);
     }
     return bresult;
 }

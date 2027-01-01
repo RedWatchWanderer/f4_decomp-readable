@@ -318,10 +318,9 @@ unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckT
 
 unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (ptargetActor)
 	{
 	unsigned char canBeDisarmed = Actor_CanBeDisarmed(ptargetActor);

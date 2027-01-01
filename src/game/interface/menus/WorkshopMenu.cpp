@@ -1482,16 +1482,14 @@ int WorkshopMenu_lambda_7802e7d6_operator_call(__int64 obj, __int64 apForm, int 
 {
     __int64 index;
     __int64 ptr;
-    __int64 ptr2;
     __int64 value2;
     unsigned int value3;
 
     if (((TESForm *)apForm)->IsBoundObject() != 0) {
         Help_2(ptr, apForm, index);
         if (index != 0) {
-            ptr2 = *(__int64*)obj;
             value2 = 0;
-            if (*(__int64*)ptr2 != value2) {
+            if (*(__int64*)*(__int64*)obj != value2) {
                 if (((Callback2)*(__int64*)((char*)*(__int64*)apForm + 0x170))(apForm, index) != 0) {
                     auto t2 = *(__int64*)obj;
                     auto t1 = *(__int64*)(t2);
@@ -6107,14 +6105,12 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTSmartPointer_ctor_WorkshopMenu(layout::BSTSmartPointer_TESForm* self, layout::BSTSmartPointer_TESForm* aRhs)
 {
-    TESForm* value1 = aRhs->pPtr;
-    self->pPtr = value1;
+    self->pPtr = aRhs->pPtr;
     TESForm* value2 = aRhs->pPtr;
     if (value2 != 0) {
         uint8_t result3 = TESForm_IsCreated(value2);
         if (result3 != 0) {
-            uint8_t value4 = value2->cFormType;
-            if (value4 == 0x30) {
+            if (value2->cFormType == 0x30) {
                 char* value5 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                 BGSCreatedObjectManager_IncrementRef(value5, reinterpret_cast<char*>(value2));
             }
@@ -6136,16 +6132,11 @@ char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu(BSTTuple_Display
     BaseLoadedInventoryModel_ctor_WorkshopMenu(reinterpret_cast<char*>(self));
     uint32_t value2 = *reinterpret_cast<uint32_t*>(&arOtherPair->First.fItemRotation);
     *reinterpret_cast<uint32_t*>(&self->First.fItemRotation) = value2;
-    uint32_t value3 = arOtherPair->First.uiUniqueIndex;
-    self->First.uiUniqueIndex = value3;
-    uint16_t value4 = arOtherPair->First.uiColumn;
-    self->First.uiColumn = value4;
-    uint16_t value5 = arOtherPair->First.uiIndex;
-    self->First.uiIndex = value5;
-    uint16_t value6 = arOtherPair->First.uiRow;
-    self->First.uiRow = value6;
-    TESObjectREFR* value7 = arOtherPair->Second;
-    self->Second = value7;
+    self->First.uiUniqueIndex = arOtherPair->First.uiUniqueIndex;
+    self->First.uiColumn = arOtherPair->First.uiColumn;
+    self->First.uiIndex = arOtherPair->First.uiIndex;
+    self->First.uiRow = arOtherPair->First.uiRow;
+    self->Second = arOtherPair->Second;
     return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu
@@ -6160,18 +6151,12 @@ void BaseLoadedInventoryModel_ctor_WorkshopMenu(char*);
 char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2(BSTTuple_DisplayItemModel_TESObjectREFR_ptr* self, DisplayItemModel* arFirst, char* arSecond)
 {
     BaseLoadedInventoryModel_ctor_WorkshopMenu(reinterpret_cast<char*>(self));
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(&arFirst->fItemRotation);
-    *reinterpret_cast<uint32_t*>(&self->First.fItemRotation) = value2;
-    uint32_t value3 = arFirst->uiUniqueIndex;
-    self->First.uiUniqueIndex = value3;
-    uint16_t value4 = arFirst->uiColumn;
-    self->First.uiColumn = value4;
-    uint16_t value5 = arFirst->uiIndex;
-    self->First.uiIndex = value5;
-    uint16_t value6 = arFirst->uiRow;
-    self->First.uiRow = value6;
-    char* value7 = *reinterpret_cast<char**>(arSecond);
-    self->Second = reinterpret_cast<TESObjectREFR*>(value7);
+    *reinterpret_cast<uint32_t*>(&self->First.fItemRotation) = *reinterpret_cast<uint32_t*>(&arFirst->fItemRotation);
+    self->First.uiUniqueIndex = arFirst->uiUniqueIndex;
+    self->First.uiColumn = arFirst->uiColumn;
+    self->First.uiIndex = arFirst->uiIndex;
+    self->First.uiRow = arFirst->uiRow;
+    self->Second = reinterpret_cast<TESObjectREFR*>(*reinterpret_cast<char**>(arSecond));
     return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2
@@ -6288,30 +6273,18 @@ uint32_t Workshop_GetHappinessTarget(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* HappinessBarData_ctor(char* self, char* arWorkshop)
 {
-    uint32_t result1 = Workshop_GetGeneratedPower(arWorkshop);
-    *reinterpret_cast<uint32_t*>(self) = result1;
-    uint32_t result2 = Workshop_GetFood(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x4)) = result2;
-    uint32_t result3 = Workshop_GetWater(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = result3;
-    uint32_t result4 = Workshop_GetBeds(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0xC)) = result4;
-    uint32_t result5 = Workshop_GetSafety(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x10)) = result5;
-    uint32_t result6 = Workshop_GetPopulation(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x14)) = result6;
-    uint32_t result7 = Workshop_GetHappiness(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = result7;
-    uint32_t result8 = Workshop_GetFoodRating(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = result8;
-    uint32_t result9 = Workshop_GetWaterRating(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = result9;
-    uint32_t result10 = Workshop_GetSafetyRating(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x24)) = result10;
-    uint32_t result11 = Workshop_GetBedsRating(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x2C)) = result11;
-    uint32_t result12 = Workshop_GetHappinessTarget(arWorkshop);
-    *reinterpret_cast<uint32_t*>((self + 0x28)) = result12;
+    *reinterpret_cast<uint32_t*>(self) = Workshop_GetGeneratedPower(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x4)) = Workshop_GetFood(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = Workshop_GetWater(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = Workshop_GetBeds(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = Workshop_GetSafety(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x14)) = Workshop_GetPopulation(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = Workshop_GetHappiness(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = Workshop_GetFoodRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = Workshop_GetWaterRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = Workshop_GetSafetyRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x2C)) = Workshop_GetBedsRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = Workshop_GetHappinessTarget(arWorkshop);
     return self;
 }
 
@@ -6591,8 +6564,7 @@ void BSTSmartPointer_dtor_TESForm(layout::BSTSmartPointer_TESForm* self)
     if (value1 != 0) {
         uint8_t result2 = TESForm_IsCreated(value1);
         if (result2 != 0) {
-            uint8_t value3 = value1->cFormType;
-            if (value3 == 0x30) {
+            if (value1->cFormType == 0x30) {
                 char* value4 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                 BGSCreatedObjectManager_DecrementRef(value4, reinterpret_cast<char*>(value1));
             }
@@ -7597,10 +7569,9 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
 	if (v2)
 	{
 	v2->p0 = aValue->First;
@@ -7615,7 +7586,7 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	v2->u10 = aValue->Second_z;
 	}
 	}
-	return v1;
+	return (unsigned int)r0;
 }
 }   // namespace ns_BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask
 
@@ -8040,8 +8011,7 @@ void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_TESForm(
     if (apPtr != 0) {
         uint8_t result1 = TESForm_IsCreated();
         if (result1 != 0) {
-            uint8_t value2 = apPtr->cFormType;
-            if (value2 == 0x30) {
+            if (apPtr->cFormType == 0x30) {
                 char* value3 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                 BGSCreatedObjectManager_DecrementRef(value3, reinterpret_cast<char*>(apPtr));
             }

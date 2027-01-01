@@ -205,20 +205,16 @@ extern uint32_t JobListManager_DynamicJobListIndex;
 void JobListManager_ResetDynamicJobLists()
 {
     const uint32_t value1 = JobListManager_ActorProcessJobListIndex;
-    const uint64_t value2 = JobListManager_pJobListA;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(value1) * 8));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value1) * 8));
     BSJobs_JobList_Wait(value3);
     const uint32_t value5 = JobListManager_ActorRagdollVelocityUpdateListIndex;
-    const uint64_t value6 = JobListManager_pJobListA;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + (static_cast<uint64_t>(value5) * 8));
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value5) * 8));
     BSJobs_JobList_Wait(value7);
     const uint32_t value9 = JobListManager_CellAttachJobListIndex;
-    const uint64_t value10 = JobListManager_pJobListA;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + (static_cast<uint64_t>(value9) * 8));
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value9) * 8));
     BSJobs_JobList_Wait(value11);
     const uint32_t value13 = JobListManager_DynamicJobListIndex;
-    const uint64_t value14 = JobListManager_pJobListA;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + (static_cast<uint64_t>(value13) * 8));
+    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value13) * 8));
     BSJobs_JobList_Wait(value15);
     return;
 }
@@ -233,8 +229,7 @@ extern char* appMain;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_AllRenderEndJob(void*)
 {
-    char* value1 = appMain;
-    Main_StartOfFrameUpdate(value1);
+    Main_StartOfFrameUpdate(appMain);
     JobListManager_ActorAndCellUpdates(0);
     uint32_t value4 = 6 - 5;
     BSThreadStagesManager_WaitOnThreadStage(value4, 6);

@@ -907,8 +907,7 @@ extern float appTimer_fDelta;
 
 void MenuTopicManager::UpdateOutofDialogueMenuTimer()
 {
-	float v0 = fNotInMenuTimer - appTimer_fDelta;
-	fNotInMenuTimer = v0;
+	fNotInMenuTimer = fNotInMenuTimer - appTimer_fDelta;
 }
 
 // @f4 0x140ca30f0  game/dialogue/MenuTopic.cpp:336
@@ -956,13 +955,11 @@ void MenuTopicManager_SetLastSpeaker(MenuTopicManager* self, char* apActor)
 {
     uint64_t out1;
     if (apActor != 0) {
-        char* result2 = TESObjectREFR_GetHandle(apActor, &out1);
-        uint32_t value3 = *reinterpret_cast<uint32_t*>(result2);
+        uint32_t value3 = *reinterpret_cast<uint32_t*>(TESObjectREFR_GetHandle(apActor, &out1));
         self->hLastSpeaker.iBits = value3;
         return;
     }
-    uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    self->hLastSpeaker.iBits = value1;
+    self->hLastSpeaker.iBits = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_MenuTopicManager_SetLastSpeaker
 
@@ -1354,8 +1351,7 @@ void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
         self->pInputLayer.pPtr = nullptr;
         uint32_t result2 = BSInputEnableLayer_DecRef(value1);
         if (result2 == 0) {
-            int value3 = MemoryManager_Instance_uiinitFence;
-            if (value3 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);

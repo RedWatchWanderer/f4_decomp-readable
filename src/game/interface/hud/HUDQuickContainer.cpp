@@ -2592,10 +2592,8 @@ uint64_t QuickContainerStateData_operator_assign();
 BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operator_assign(BSTOptional_QuickContainerStateData* self, BSTOptional_QuickContainerStateData* arRHS)
 {
     if (!(arRHS == self)) {
-        const uint8_t value1 = arRHS->hasValue;
-        if (!(value1 == 0)) {
-            const uint8_t value2 = self->hasValue;
-            if (!(value2 == 0)) {
+        if (!(arRHS->hasValue == 0)) {
+            if (!(self->hasValue == 0)) {
                 const uint64_t callResult1 = QuickContainerStateData_operator_assign();
                 return self;
             }
@@ -2603,8 +2601,7 @@ BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operato
             self->hasValue = true;
             return self;
         }
-        const uint8_t value2 = self->hasValue;
-        if (!(value2 == 0)) {
+        if (!(self->hasValue == 0)) {
             const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(self) + 0xa0));
             BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x98);
             BSFixedStringCS_dtor(reinterpret_cast<uint64_t>(self) + 0x90);

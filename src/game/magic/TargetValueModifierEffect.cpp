@@ -259,10 +259,9 @@ unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckT
 
 unsigned char TargetValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	Result0* ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	Result0* ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (ptargetActor)
 	{
 	unsigned char checkTarget = ValueModifierEffect_CheckTarget(arArgs);

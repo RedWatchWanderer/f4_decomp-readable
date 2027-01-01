@@ -1853,8 +1853,7 @@ void BGSSaveGameBuffer_SaveDataToBuffer(layout::BGSSaveGameBuffer*, void*, void*
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(layout::BGSSaveGameBuffer* self, void* apData, void* aiSize, bool abDirectSave)
 {
-    uint32_t value1 = self->iBufferPosition;
-    BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, value1, abDirectSave);
+    BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, self->iBufferPosition, abDirectSave);
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer
 

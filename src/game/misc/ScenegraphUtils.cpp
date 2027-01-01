@@ -204,8 +204,7 @@ void ScenegraphUtils_AccumulateTransformToChild(char* apParentObject, char* apCh
 {
     NiTransform_MakeIdentity(arTransf);
     if (apParentObject != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((apParentObject + 0x6C));
-        *reinterpret_cast<uint32_t*>((arTransf + 0x3C)) = value2;
+        *reinterpret_cast<uint32_t*>((arTransf + 0x3C)) = *reinterpret_cast<uint32_t*>((apParentObject + 0x6C));
     }
     ScenegraphUtils_AccumulateTransformToChildRec(apParentObject, apChildObject, arTransf);
 }
@@ -458,6 +457,5 @@ uint32_t FindCollisionObjectFunctor_operator_call(char* arg0, char* apObject)
 {
     char* result1 = bhkNPCollisionObject_GetbhkNPCollisionObject(apObject);
     *reinterpret_cast<char**>(arg0) = result1;
-    bool value2 = result1 != 0;
-    return value2;
+    return result1 != 0;
 }

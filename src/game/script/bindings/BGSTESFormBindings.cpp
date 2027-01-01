@@ -801,9 +801,7 @@ uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword(BS
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = aP0;
     }
-    uint32_t value2 = self->Size;
-    uint32_t value3 = value2 - 1;
-    return value3;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword
 

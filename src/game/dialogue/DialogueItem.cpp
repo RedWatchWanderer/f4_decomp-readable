@@ -1057,8 +1057,7 @@ uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* se
     if (apThing != 0) {
         BSFixedString_dtor((apThing + 0x18));
         BSFixedStringCS_dtor(apThing);
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(apThing, false);

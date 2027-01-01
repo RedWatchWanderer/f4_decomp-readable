@@ -1602,12 +1602,10 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
             value5 = value4;
         }
     }
-    void* value6;
-    value6 = this->pTarget;
     penchantment = value5;
-    if (value6 && value5 != 0)
+    if (this->pTarget && value5 != 0)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(value6);
+        Actor* result4 = MagicTarget_GetTargetAsActor(this->pTarget);
         ptargetActor = result4;
         if (result4 != 0)
         {
@@ -1770,15 +1768,11 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(uint64_t);
 uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 {
     layout::EffectSetting* callResult91 = ActiveEffect_QEffectSetting(self);
-    TESForm* value141 = callResult91->data.pAssociatedForm;
-    if (!(value141 == 0)) {
+    if (!(callResult91->data.pAssociatedForm == 0)) {
         layout::EffectSetting* callResult241 = ActiveEffect_QEffectSetting(self);
-        TESForm* value291 = callResult241->data.pAssociatedForm;
-        const uint8_t value331 = value291->cFormType;
-        if (!(value331 != 0x18)) {
+        if (!(callResult241->data.pAssociatedForm->cFormType != 0x18)) {
             layout::EffectSetting* callResult421 = ActiveEffect_QEffectSetting(self);
-            TESForm* value471 = callResult421->data.pAssociatedForm;
-            return reinterpret_cast<uint64_t>(value471);
+            return reinterpret_cast<uint64_t>(callResult421->data.pAssociatedForm);
         } else {
             return static_cast<uint64_t>(0);
         }

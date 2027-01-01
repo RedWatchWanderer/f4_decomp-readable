@@ -108,8 +108,7 @@ void HUDComponentBase_SetWidgetDisplayEnabled(HUDFloatingQuestMarkers*, unsigned
 HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 fQMModesA = nsHUDModes_QFQMModesA();
-	unsigned __int64 v0 = fQMModesA;
-	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, v0);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, fQMModesA);
 	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
 	BSTArrayHeapAllocator_ctor(&apThis->FloatingQuestMarkersA);

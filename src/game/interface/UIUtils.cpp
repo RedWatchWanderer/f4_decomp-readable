@@ -1541,16 +1541,14 @@ uint8_t UIUtils_ShouldShowModSlot(char*, char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t UIUtils_lambda_a7279062_operator_call(char* self, char* aKeyword)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     char* value2 = *reinterpret_cast<char**>((self + 0x8));
     char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
-    uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, value1);
+    uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, *reinterpret_cast<char**>((self + 0x10)));
     char* value5 = *reinterpret_cast<char**>(self);
     *value5 = result4;
     char* value6 = *reinterpret_cast<char**>(self);
     uint8_t value7 = *value6;
-    bool value8 = value7 == 0;
-    return value8;
+    return value7 == 0;
 }
 }   // namespace ns_UIUtils_lambda_a7279062_operator_call
 
@@ -1629,35 +1627,26 @@ extern uint64_t pPlayer;
 bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryItem* arItem)
 {
     bool result;
-    TESBoundObject* value101 = arItem->pObject;
-    const uint8_t value191 = value101->cFormType;
-    const uint64_t value231 = reinterpret_cast<uint64_t>(self->bhasWeap);
-    *reinterpret_cast<uint8_t*>(value231) = static_cast<uint8_t>(value191 == 0x2b);
-    const uint64_t value331 = reinterpret_cast<uint64_t>(self->bhasWeap);
-    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331);
+    const uint8_t value191 = arItem->pObject->cFormType;
+    *reinterpret_cast<uint8_t*>(self->bhasWeap) = static_cast<uint8_t>(value191 == 0x2b);
+    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(self->bhasWeap);
     if (!(value361 == 0)) {
         TESBoundObject* value411 = arItem->pObject;
         const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, value191 == 0x2b);
         if (!(callResult491 == 0)) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
             if (!(value591 == 0)) {
-                const uint64_t value651 = reinterpret_cast<uint64_t>(self->apWorkbenchRef);
-                const uint64_t value691 = pPlayer;
-                const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult851 = HasNullMods(value791, value691, arItem, callResult491);
-                const uint64_t value901 = reinterpret_cast<uint64_t>(self->bhasWeap);
-                *reinterpret_cast<uint8_t*>(value901) = static_cast<uint8_t>(callResult851);
+                const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self->apWorkbenchRef);
+                const uint64_t callResult851 = HasNullMods(value791, pPlayer, arItem, callResult491);
+                *reinterpret_cast<uint8_t*>(self->bhasWeap) = static_cast<uint8_t>(callResult851);
             } else {
-                const uint64_t value971 = reinterpret_cast<uint64_t>(self->bhasWeap);
-                *reinterpret_cast<uint8_t*>(value971) = 0;
+                *reinterpret_cast<uint8_t*>(self->bhasWeap) = 0;
             }
         } else {
-            const uint64_t value971 = reinterpret_cast<uint64_t>(self->bhasWeap);
-            *reinterpret_cast<uint8_t*>(value971) = 0;
+            *reinterpret_cast<uint8_t*>(self->bhasWeap) = 0;
         }
     }
-    const uint64_t value1031 = reinterpret_cast<uint64_t>(self->bhasWeap);
-    const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(value1031);
+    const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(self->bhasWeap);
     result = value1131 == static_cast<uint8_t>(0);
     return result;
 }
@@ -2049,8 +2038,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
     {
         if ((((uint8_t)(apForm->iFormFlags >> 5) & 1)) == 0)
         {
-            void* value15 = apForm->m60;
-            if ((value15 != 0 && apForm->m60->cFormType == 0x90) && apArg1->apStack->m0 != 0)
+            if ((apForm->m60 != 0 && apForm->m60->cFormType == 0x90) && apArg1->apStack->m0 != 0)
             {
                 BGSMod_Attachment_Mod* pmod = apForm->m60;
                 void* result = BGSKeyword_GetTypedKeywordByIndex(0 + 2, apForm->m60->pAttachPoint);
@@ -2061,8 +2049,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                     if (sub->pHead != 0)
                     {
                         nsUIUtils_pModdedObject = apArg1->apItem->m0->pObject;
-                        void* result2 = BGSInventoryItem_GetInstanceData(apArg1->apItem->m0, 0);
-                        nsUIUtils_pModdedInstanceData = result2;
+                        nsUIUtils_pModdedInstanceData = BGSInventoryItem_GetInstanceData(apArg1->apItem->m0, 0);
                         ConditionCheckParams_ctor_TESForm(params, pPlayer, pPlayer, 0);
                         busable = TESCondition_IsTrueForAllButFunction(sub, params, 0x11c0);
                         nsUIUtils_pModdedObject = 0;
@@ -2285,7 +2272,6 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
     unsigned char canBeUsedOnForm;
     void* result2;
     void* result3;
-    void* value8;
     void* hoist0 = apArg1->apItem->m0->m8->m18;
     void* hoist1 = apArg1->apItem->m0->m0;
     canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(apForm, hoist1, hoist0);
@@ -2307,7 +2293,6 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
         L_63: ;
         value6 = 0;
     }
-    value8 = apArg1->bretVal;
     apArg1->bretVal->m0 = value6;
     if (canBeUsedOnForm != 0 && apArg1->bretVal->m0 != 0)
     {

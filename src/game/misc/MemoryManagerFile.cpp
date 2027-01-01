@@ -53,8 +53,7 @@ uint32_t MemoryManagerFile_Read(MemoryManagerFile* self, char* apData, char* aSi
     uint32_t result1 = BSSystemFile_DoRead((reinterpret_cast<char*>(&self->File)), apData, aSize, &uiread);
     self->File.uiFlags &= 0x80000000;
     self->File.uiFlags |= result1;
-    uint32_t value2 = uiread;
-    return value2;
+    return uiread;
 }
 
 // @f4 0x140d55270  game/misc/MemoryManagerFile.cpp:52
@@ -67,8 +66,7 @@ uint32_t MemoryManagerFile_Write(MemoryManagerFile* self, char* apData, char* aS
     uint32_t result1 = BSSystemFile_DoWrite((reinterpret_cast<char*>(&self->File)), apData, aSize, &uiwritten);
     self->File.uiFlags &= 0x80000000;
     self->File.uiFlags |= result1;
-    uint32_t value2 = uiwritten;
-    return value2;
+    return uiwritten;
 }
 
 // @f4 0x140d552a0  game/misc/MemoryManagerFile.cpp:64
@@ -81,8 +79,7 @@ uint32_t MemoryManagerFile_Size(MemoryManagerFile* self)
     uint32_t result1 = BSSystemFile_DoGetSize((reinterpret_cast<char*>(&self->File)), &uisize);
     self->File.uiFlags &= 0x80000000;
     self->File.uiFlags |= result1;
-    uint32_t value2 = uisize;
-    return value2;
+    return uisize;
 }
 
 // @f4 0x140d552d0  game/misc/MemoryManagerFile.cpp:78

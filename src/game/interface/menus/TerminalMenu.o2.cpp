@@ -184,8 +184,7 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
     __int64 menu;
     BGSTerminal_MenuItem_SetDisplayResult();
     void* result2 = BSFixedString_ctor_char(&text, "SetHolotapeButtonText");
-    void* result3 = BSFixedString_ctor_char(&menu, "TerminalMenuButtons");
-    BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, result2);
+    BSUIMessageData_SendUIStringMessage(BSFixedString_ctor_char(&menu, "TerminalMenuButtons"), UIMT_USER_EVENT, result2);
     BSFixedString_dtor(&menu);
     BSFixedString_dtor(&text);
 }

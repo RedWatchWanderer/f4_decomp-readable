@@ -106,30 +106,17 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
 {
     PipboyLogData_PopulateStatsVisitor populateVisitor;
     void* result;
-    void* result2;
-    void* value4;
-    int value5;
     BSTScatterTableEntry_BSFixedString_PipboyObject_ptr* cur;
     int cur2;
-    void* result3;
-    void* result4;
     void* value10;
     int value13;
     int64_t count;
     Object3* cur4;
     void* value16;
-    void* result5;
     void* result6;
     void* value22;
-    void* result7;
-    void* result8;
-    void* result9;
-    void* result10;
     void* result11;
     void* value28;
-    void* result12;
-    void* result13;
-    void* result14;
     void* value;
     if (apThis != 0)
     {
@@ -140,24 +127,22 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
         value = 0;
     }
     result = TESObjectREFR_Events_RegisterForTrackedStatsEvent(value);
-    result2 = PipboyArray_Clear(apThis->rStatTypeArray);
+    PipboyArray_Clear(apThis->rStatTypeArray);
     BSTScatterTableEntry_BSFixedString_PipboyObject_ptr* value11;
     if (apThis->StatMap_pTable != 0)
     {
         if (apThis->StatMap_uiSize != 0)
         {
-            value4 = apThis->StatMap_pTable;
-            value5 = apThis->StatMap_uiSize;
-            cur = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)value4;
-            cur2 = value5;
+            cur = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)apThis->StatMap_pTable;
+            cur2 = apThis->StatMap_uiSize;
             do
             {
                 cur2 = cur2 - 1;
                 if (cur->pNext != 0)
                 {
-                    result3 = BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(cur, (uint8_t*)cur + 8);
+                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(cur, (uint8_t*)cur + 8);
                     cur->pNext = 0;
-                    result4 = BSFixedString_dtor(cur);
+                    BSFixedString_dtor(cur);
                 }
                 cur = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)((uint8_t*)cur + 0x18);
             } while (cur2 != 0);
@@ -180,41 +165,39 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
         value16 = apThis->rStatTypeArray;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            result5 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         result6 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, 0);
         if (result6 != 0)
         {
-            result7 = PipboyObject_ctor(result6, value16);
-            value22 = result7;
+            value22 = PipboyObject_ctor(result6, value16);
         }
         else
         {
             value22 = 0;
         }
-        result8 = PipboyArray_AddElement(value16, value22);
-        result9 = PipboyObject_CreateMember_BSFixedStringCS(value22, PipboyLogData_StatTypeNameKeySC, (void*)TESTrackedEvents_StatCategories[cur4->m0]);
+        PipboyArray_AddElement(value16, value22);
+        PipboyObject_CreateMember_BSFixedStringCS(value22, PipboyLogData_StatTypeNameKeySC, (void*)TESTrackedEvents_StatCategories[cur4->m0]);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            result10 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         result11 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x80, 0, 0);
         if (result11 != 0)
         {
-            result12 = PipboyArray_ctor(result11, value22);
-            value28 = result12;
+            value28 = PipboyArray_ctor(result11, value22);
         }
         else
         {
             value28 = 0;
         }
-        result13 = PipboyObject_AddMember(value22, PipboyLogData_StatArrayKeySC, value28);
+        PipboyObject_AddMember(value22, PipboyLogData_StatArrayKeySC, value28);
         cur4 = (Object3*)((uint8_t*)cur4 + 4);
         count = count - 1;
     } while (count != 0);
     populateVisitor.rLogData = apThis;
     populateVisitor.m0 = PipboyLogData_PopulateStatsVisitor_vftable;
-    result14 = MiscStatManager_VisitStats(&populateVisitor);
+    MiscStatManager_VisitStats(&populateVisitor);
 }
 }   // namespace ns_PipboyLogData_Populate
 
@@ -292,8 +275,7 @@ void PipboyLogData_UpdateStat(char*, char*, uint32_t);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t PipboyLogData_ProcessEvent(char* self, char* evt)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((evt + 0x8));
-    PipboyLogData_UpdateStat((self - 0x98), evt, value1);
+    PipboyLogData_UpdateStat((self - 0x98), evt, *reinterpret_cast<uint32_t*>((evt + 0x8)));
     return Continue;
 }
 

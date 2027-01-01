@@ -487,8 +487,7 @@ void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 	{
 	p182->m_kLocal_m_Translate_x = akPos.x;
 	p182->m_kLocal_m_Translate_y = akPos.y;
-	unsigned int v1 = akPos.z;
-	p182->m_kLocal_m_Translate_z = v1;
+	p182->m_kLocal_m_Translate_z = akPos.z;
 	data.pCamera = 0;
 	data.u10 = 0;
 	data.FadeNodeDepth = 0;

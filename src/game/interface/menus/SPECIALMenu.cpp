@@ -111,8 +111,7 @@ void SPECIALMenuEvent_Notify(char* apFullName, bool abCommitted)
     Local20 out1;
     out1.f0 = apFullName;
     out1.f8 = abCommitted;
-    char* result1 = SPECIALMenuEvent_QSource();
-    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(result1, &out1);
+    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(SPECIALMenuEvent_QSource(), &out1);
 }
 }   // namespace ns_SPECIALMenuEvent_Notify
 

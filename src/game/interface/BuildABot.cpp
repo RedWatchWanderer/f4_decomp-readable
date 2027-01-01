@@ -1636,8 +1636,7 @@ uint32_t BuildABot_lambda_f618be34_operator_call(uint64_t self, uint64_t apForm)
     if (callResult2 == 0) {
         return 1;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
+    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     const uint64_t callResult3 = BuildABot_CanModBePlacedAtIdx(apForm, static_cast<uint32_t>(value7));
     if (static_cast<uint8_t>(callResult3) == 0) {
         return 1;
@@ -2604,8 +2603,7 @@ void UpdateRobot3D(Actor& arRobot)
             saveStream.apSaveGameBuffer = &saveFormBuffer;
             IAnimationGraphManagerHolder_SaveAnimationGraphManager(&arRobot.m48, &saveStream, 1);
             BGSLoadGameBuffer_CopyBuffer(BuildABot_AnimLoadFormBuffer, saveFormBuffer.Buffer, saveFormBuffer.iBufferPosition);
-            unsigned char result8 = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
-            BuildABot_AnimLoadFormBuffer_cVersion = result8;
+            BuildABot_AnimLoadFormBuffer_cVersion = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
             AnimationStreamSaveGame_dtor(&saveStream);
             BGSSaveGameBuffer_dtor(&saveFormBuffer);
         }
@@ -4474,13 +4472,11 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
     if ((static_cast<uint8_t>((value2 >> 2)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    TESForm* value3 = arEquippedItem->Item.pObject;
-    const uint64_t callResult1 = BGSKeywordForm_GetFormAsKeywordForm(value3);
+    const uint64_t callResult1 = BGSKeywordForm_GetFormAsKeywordForm(arEquippedItem->Item.pObject);
     if (callResult1 == 0) {
         return BSContainer::Continue;
     }
-    TBO_InstanceData* value5 = arEquippedItem->Item.spInstanceData.pPtr;
-    const uint64_t callResult2 = BGSKeywordForm_GetInstanceKeywordData(callResult1, value5);
+    const uint64_t callResult2 = BGSKeywordForm_GetInstanceKeywordData(callResult1, arEquippedItem->Item.spInstanceData.pPtr);
     if (callResult2 == 0) {
         return BSContainer::Continue;
     }
@@ -4488,8 +4484,7 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
     if ((callResult2 + 8) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value8 = reinterpret_cast<uint64_t>(self->hasEquippedWeapWithHint);
-    localState1.value1 = value8;
+    localState1.value1 = reinterpret_cast<uint64_t>(self->hasEquippedWeapWithHint);
     localState1.value2 = reinterpret_cast<uintptr_t>(&pkeywordBase);
     localState3 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(reinterpret_cast<uintptr_t>(BuildABot_EquipWeapFirstKeywords_at_8), reinterpret_cast<uintptr_t>(&localState3));
@@ -5215,12 +5210,8 @@ layout::Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(int);
 int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMod_ObjectIndexData* arData)
 {
     int ret_p2;
-    lambda_ad5a55a4* v1004;
-    unsigned int v1005;
-    layout::BGSMod_ObjectIndexData* v1006;
     unsigned int v1007;
     layout::Attachment_Mod* modFromID;
-    __int64 v1022;
     const lambda_c19da631* v1021;
 
     unsigned int v1023;
@@ -5230,26 +5221,19 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
     unsigned int v1027;
 
     __int64 v1029;
-    unsigned int v1030;
     unsigned int v1032;
     {
-      unsigned int v1024;
     unsigned char t5;
-    v1004 = self;
-    v1005 = (unsigned int)(static_cast<int>(arData->uiObjectID));
-    v1006 = arData;
     v1007 = (unsigned int)((int)1);
-    modFromID = BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
+    modFromID = BGSObjectInstanceExtra_GetModFromID((int)((int)(arData->uiObjectID)));
 
         if (modFromID != (__int64)0) {
           __int64 v1028;
-            v1021 = v1004->arFunctor;
-            if ((unsigned char)v1006->bDisabled == (unsigned char)0) {
-                v1022 = (__int64)(v1021->abIgnoreCollections);
-                if ((unsigned char)*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
+            v1021 = self->arFunctor;
+            if ((unsigned char)arData->bDisabled == (unsigned char)0) {
+                if ((unsigned char)*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
                     v1023 = (unsigned int)(static_cast<int>(modFromID->iFormFlags));
-                    v1024 = (unsigned int)(v1023 >> (unsigned char)7);
-                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
+                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1023 >> (unsigned char)7));
                     if (t5 != (unsigned char)0) {
                         ;
         v1032 = (unsigned int)(v1007);
@@ -5264,14 +5248,13 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
                 if (reinterpret_cast<__int64>(modFromID) == (__int64)*(__int64*)((char*)(v1025))) {
                     v1026 = (__int64)(*(__int64*)((char*)(v1025) + 8));
                     v1027 = (unsigned int)(*(unsigned char*)((char*)(v1026)));
-                    if ((unsigned char)v1006->ucIndex == (unsigned char)(v1027)) {
+                    if ((unsigned char)arData->ucIndex == (unsigned char)(v1027)) {
                         v1028 = (__int64)(((*(__int64*)((char*)(v1025) + 16))));
                         *(unsigned char*)((char*)(v1028)) = (unsigned char)((unsigned char)(v1007));
                     }
                 }
                 v1029 = (__int64)(*(__int64*)((char*)(v1025) + 16));
-                v1030 = (unsigned int)((unsigned int)0);
-                v1007 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1029)) == (unsigned char)(v1030));
+                v1007 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1029)) == (unsigned char)(0));
             }
         }
     } while (0);
@@ -10867,18 +10850,14 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call(uint64_
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61);
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value151);
+    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value61));
     const uint64_t callResult311 = reinterpret_cast<BGSKeywordForm*>((value181 + 0x158))->GetFormComponentType(value91, 0);
     if (!(static_cast<uint8_t>(callResult311) == 0)) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value61);
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value61 + 0x8);
-        BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert(value411, 0, value381);
-        const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value61 + 0x10);
-        *reinterpret_cast<uint8_t*>(value521) = 1;
+        BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert(value411, 0, *reinterpret_cast<const uint64_t*>(value61));
+        *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(value61 + 0x10)) = 1;
     }
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value61 + 0x10);
-    const uint8_t value651 = *reinterpret_cast<const uint8_t*>(value591);
+    const uint8_t value651 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(value61 + 0x10));
     return value651 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call

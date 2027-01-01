@@ -72,8 +72,7 @@ void TitleSequenceMenu_StartSequence(char* arSequenceName)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x42;
-    char* result2 = InterfaceStrings_QTitleSequenceMenu();
-    BSUIMessageData_SendUIStringMessage(result2, UIMT_UPDATE, arSequenceName);
+    BSUIMessageData_SendUIStringMessage(InterfaceStrings_QTitleSequenceMenu(), UIMT_UPDATE, arSequenceName);
     etMemContextS = value1;
 }
 
@@ -87,8 +86,7 @@ void TitleSequenceMenuUtils_StartSequence(char* arString)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x42;
-    char* result2 = InterfaceStrings_QTitleSequenceMenu();
-    BSUIMessageData_SendUIStringMessage(result2, UIMT_UPDATE, arString);
+    BSUIMessageData_SendUIStringMessage(InterfaceStrings_QTitleSequenceMenu(), UIMT_UPDATE, arString);
     etMemContextS = value1;
 }
 

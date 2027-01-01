@@ -165,8 +165,7 @@ void NightEyeEffect_Finish(char* self)
     char* value2 = *reinterpret_cast<char**>((self + 0x58));
     char* result4 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
     if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((self + 0x58));
-        reinterpret_cast<MagicTarget*>(value5)->GetTargetStatsObject();
+        reinterpret_cast<MagicTarget*>(*reinterpret_cast<char**>((self + 0x58)))->GetTargetStatsObject();
     }
 }
 

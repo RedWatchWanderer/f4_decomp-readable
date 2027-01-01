@@ -22,11 +22,8 @@ void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, TESForm* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(value1);
-    uint32_t value3 = apForm->iFormID;
-    bool value4 = value3 != value2;
-    return value4;
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>(self));
+    return apForm->iFormID != value2;
 }
 
 // @f4 0x1413f2230  game/script/bindings/BGSTESLevCharacterBindings.cpp:27

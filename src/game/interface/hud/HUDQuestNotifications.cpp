@@ -58,8 +58,7 @@ uint64_t HUDQuestVaultBoy_ctor(uint64_t self, uint64_t arFlashObject, uint64_t a
     BSTValueEventSink_HUDQuestVaultBoySwfName_ctor(self + 0xf8);
     *reinterpret_cast<uint8_t*>(self + 0x120) = 0;
     HUDComponentBase_DisableWidgetDisplay(self);
-    const float value8 = fQuestFadePerSecond_uValue_str;
-    *reinterpret_cast<float*>(self + 0xe8) = value8;
+    *reinterpret_cast<float*>(self + 0xe8) = fQuestFadePerSecond_uValue_str;
     return self;
 }
 
@@ -1797,8 +1796,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent(BSTEventValueData* self)
 {
-    uint8_t value1 = self->OptionalValue.hasValue;
-    if (value1 != 0) {
+    if (self->OptionalValue.hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->OptionalValue.hasValue = false;

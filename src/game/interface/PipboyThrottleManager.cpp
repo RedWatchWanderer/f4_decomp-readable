@@ -54,51 +54,31 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void PipboyThrottleManager_Register(__int64 self, __int64 apValue, unsigned int aId)
 {
     __int64 v1003;
-    unsigned int v1004;
-    __int64 v1005;
-    unsigned int v1006;
     unsigned int v1020;
     int v_lh3;
     __int64 v1021;
     __int64 v1022;
-    __int64 v1023;
-    unsigned int v1024;
     __int64 v1025;
-    __int64 v1026;
     unsigned char noOpPreviousValueFunctor;
-    __int64 v1040;
     __int64 v1054;
     __int64 v1055;
     __int64 v1056;
-    __int64 v1057;
-    unsigned int v1058;
-    __int64 v1059;
     unsigned char noOpPreviousValueFunctor2;
     char v_lh0;
     v1003 = (__int64)((__int64)(self) + (__int64)8);
-    v1004 = (unsigned int)((unsigned int)(aId));
-    v1005 = (__int64)((__int64)&v_lh3);
-    v1006 = (unsigned int)((unsigned int)0);
-    BSCRC32_GenerateCRC_2((__int64)(v1005), (int)((int)(v1004)), (int)((int)(v1006)));
+    BSCRC32_GenerateCRC_2((__int64)(&v_lh3), (int)((int)(aId)), (int)((int)(0)));
     v1020 = (unsigned int)(v_lh3);
     v1021 = (__int64)(*(__int64*)((char*)(v1003) + 32));
     v1022 = (__int64)((__int64)&v_lh0);
-    v1023 = (__int64)((__int64)&aId);
-    v1024 = (unsigned int)(v1020);
     v1025 = (__int64)((__int64)&apValue);
-    v1026 = (__int64)(v1003);
-    noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor((__int64)(v1026), (__int64)(v1021), (int)((int)(v1024)), (__int64)(v1023), (__int64)(v1025), (__int64)(v1022));
+    noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor((__int64)(v1003), (__int64)(v1021), (int)((int)(v1020)), (__int64)(&aId), (__int64)(v1025), (__int64)(v1022));
     if (noOpPreviousValueFunctor == (unsigned char)0) {
         do {
-            v1040 = (__int64)(v1003);
-            BSTScatterTableBase_Rehash_IPipboyThrottledValue((__int64)(v1040));
+            BSTScatterTableBase_Rehash_IPipboyThrottledValue((__int64)(v1003));
             v1054 = (__int64)(*(__int64*)((char*)(v1003) + 32));
             v1055 = (__int64)((__int64)&v_lh0);
             v1056 = (__int64)((__int64)&apValue);
-            v1057 = (__int64)((__int64)&aId);
-            v1058 = (unsigned int)(v1020);
-            v1059 = (__int64)(v1003);
-            noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor((__int64)(v1059), (__int64)(v1054), (int)((int)(v1058)), (__int64)(v1057), (__int64)(v1056), (__int64)(v1055));
+            noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor((__int64)(v1003), (__int64)(v1054), (int)((int)(v1020)), (__int64)(&aId), (__int64)(v1056), (__int64)(v1055));
         } while (noOpPreviousValueFunctor2 == (unsigned char)0);
     }
     return;

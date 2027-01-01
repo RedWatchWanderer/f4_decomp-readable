@@ -1248,17 +1248,13 @@ extern uint32_t UserEvents_QActivate_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 {
-    uint32_t value1 = UserEvents_QActivate_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QActivate_local_static_guard = value2;
+    if ((UserEvents_QActivate_local_static_guard & 1) == 0) {
+        UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
-    char* value6 = UserEvents_QActivate_ActivateStr;
     char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
-    bool value8 = value7 == value6;
-    return value8;
+    return value7 == UserEvents_QActivate_ActivateStr;
 }
 }   // namespace ns_TerminalMenu_CanHandleWhenDisabled
 
@@ -1745,23 +1741,15 @@ char* ExtraDataList_GetOriginalReference(ExtraDataList*, uint64_t*);
 uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(lambda_0be2aa1e* self, layout::BGSInventoryItem* arItem)
 {
     uint64_t out1;
-    TESBoundObject* value1 = arItem->pObject;
-    if (value1 != 0) {
-        uint8_t value2 = value1->cFormType;
-        if (value2 == 0x32) {
-            char* value3 = reinterpret_cast<char*>(self->pterminalHolotape);
-            *reinterpret_cast<char**>(value3) = reinterpret_cast<char*>(value1);
-            layout::BGSInventoryItem_Stack* value4 = arItem->spStackData.pPtr;
-            char* value5 = reinterpret_cast<char*>(self->aruiCurrentHolotapeBaseID);
-            ExtraDataList* value6 = value4->spExtra.pPtr;
+    if (arItem->pObject != 0) {
+        if (arItem->pObject->cFormType == 0x32) {
+            *reinterpret_cast<char**>(self->pterminalHolotape) = reinterpret_cast<char*>(arItem->pObject);
+            ExtraDataList* value6 = arItem->spStackData.pPtr->spExtra.pPtr;
             char* value7 = reinterpret_cast<char*>(self->arusCurrentHolotapeRefID);
-            ExtraDataList_GetUniqueID(value6, value7, value5);
-            layout::BGSInventoryItem_Stack* value9 = arItem->spStackData.pPtr;
-            ExtraDataList* value10 = value9->spExtra.pPtr;
+            ExtraDataList_GetUniqueID(value6, value7, reinterpret_cast<char*>(self->aruiCurrentHolotapeBaseID));
+            ExtraDataList* value10 = arItem->spStackData.pPtr->spExtra.pPtr;
             char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-            layout::BSPointerHandle_TESObjectREFR* value12 = self->arhHolotapeOriginalRef;
-            uint32_t value13 = *reinterpret_cast<uint32_t*>(result11);
-            value12->iBits = value13;
+            self->arhHolotapeOriginalRef->iBits = *reinterpret_cast<uint32_t*>(result11);
         }
     }
     return 0;
@@ -3366,12 +3354,9 @@ void TerminalMenu_lambda_8a3e806b_operator_call(char*, char*, char*);
 void TerminalMenu_lambda_9adff059_operator_call(char* self, char* arData)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value3 = *value1;
-    char* result4 = ExtraLinkedRef_GetReferenceFromData(value2, arData, value3);
-    char* value5 = *reinterpret_cast<char**>(arData);
-    char* value6 = *reinterpret_cast<char**>(self);
-    TerminalMenu_lambda_8a3e806b_operator_call(value6, value5, result4);
+    char* result4 = ExtraLinkedRef_GetReferenceFromData(*reinterpret_cast<char**>((self + 0x8)), arData, value3);
+    TerminalMenu_lambda_8a3e806b_operator_call(*reinterpret_cast<char**>(self), *reinterpret_cast<char**>(arData), result4);
 }
 }   // namespace ns_TerminalMenu_lambda_9adff059_operator_call
 
@@ -4845,9 +4830,7 @@ uint32_t SortedFind_HackingGame(uint32_t arArray, char* arValue, char* arFunctor
     uint8_t bfoundExact;
     bfoundExact = 0x0;
     uint32_t iretIndex = FindFirstGreaterEqualSorted_HackingGame(arArray, arValue, arFunctor, &bfoundExact);
-    uint32_t value2 = arArray | 0xffffffff;
-    uint8_t value3 = bfoundExact;
-    uint32_t value4 = value3 != 0 ? iretIndex : value2;
+    uint32_t value4 = bfoundExact != 0 ? iretIndex : (arArray | 0xffffffff);
     return value4;
 }
 }   // namespace ns_SortedFind_HackingGame
@@ -5188,8 +5171,7 @@ void BSFixedStringCS_ctor_2(char*);
 char* HackingGame_WordMapping_ctor_TerminalMenu(char* self, char* arg1)
 {
     BSFixedStringCS_ctor_2(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     uint8_t value3 = *((arg1 + 0xC));
     *((self + 0xC)) = value3;
     return self;
@@ -5500,8 +5482,7 @@ void BSFixedStringCS_operator_assign(char*);
 char* HackingGame_WordMapping_operator_assign(char* arg0, char* arg1)
 {
     BSFixedStringCS_operator_assign(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
+    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     uint8_t value3 = *((arg1 + 0xC));
     *((arg0 + 0xC)) = value3;
     return arg0;
@@ -5574,8 +5555,7 @@ void TerminalRunResultsCallback_operator_call(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
     if (value1 != 0) {
-        char* value2 = appTimer_uiLastTime;
-        if (value2 < value1) {
+        if (appTimer_uiLastTime < value1) {
             TerminalRunResultsCallback_Run();
         }
         return;
@@ -5968,12 +5948,10 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(BSTObjec
 {
     const uint64_t callResult1 = BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     BSFixedStringCS_ctor_2(callResult1, arElem);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add
 
@@ -6689,10 +6667,8 @@ extern uint8_t HackingGame_ucFlags;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetLockedOut()
 {
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 2;
-    uint32_t value3 = value2 & 1;
-    return value3;
+    uint32_t value2 = HackingGame_ucFlags >> 2;
+    return value2 & 1;
 }
 }   // namespace ns_HackingGame_GetLockedOut
 
@@ -6777,10 +6753,8 @@ extern uint8_t HackingGame_ucFlags;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetPositionDirty()
 {
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 1;
-    uint32_t value3 = value2 & 1;
-    return value3;
+    uint32_t value2 = HackingGame_ucFlags >> 1;
+    return value2 & 1;
 }
 }   // namespace ns_HackingGame_GetPositionDirty
 
@@ -6804,10 +6778,8 @@ extern uint8_t HackingGame_ucFlags;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetReplenishUsed()
 {
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 3;
-    uint32_t value3 = value2 & 1;
-    return value3;
+    uint32_t value2 = HackingGame_ucFlags >> 3;
+    return value2 & 1;
 }
 }   // namespace ns_HackingGame_GetReplenishUsed
 
@@ -7124,8 +7096,7 @@ struct BSStringT_char_21_FixedLengthMemoryManagementPol { char pad00[0x18]; char
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(BSStringT_char_21_FixedLengthMemoryManagementPol* self)
 {
-    char* value1 = self->pString;
-    char* value2 = value1 != 0 ? value1 : "";
+    char* value2 = self->pString != 0 ? self->pString : "";
     return value2;
 }
 }   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString

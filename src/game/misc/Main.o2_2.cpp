@@ -537,19 +537,11 @@ extern float appTimer_fDelta;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_OnIdle_GeneralUpdate(Main* self)
 {
-    uint8_t value1 = self->bInMenuMode;
-    if (value1 == 0) {
-        uint8_t value2 = self->bFreezeTime;
-        if (value2 == 0) {
-            char* value3 = Main_spWorldRoot;
-            float value4 = appTimer_fDelta;
-            reinterpret_cast<SceneGraph*>(value3)->SetViewDistanceBasedOnFrameRate(value4);
-            char* value7 = BSTSingletonSDMBase_pinstanceS_Calendar;
-            float value8 = appTimer_fDelta;
-            Calendar_Update(value7, value8);
-            char* value10 = appTimer_uiLastTime;
-            char* value11 = BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
-            BGSImpactManager_CleanCollisionSoundHistory(value11, value10);
+    if (self->bInMenuMode == 0) {
+        if (self->bFreezeTime == 0) {
+            reinterpret_cast<SceneGraph*>(Main_spWorldRoot)->SetViewDistanceBasedOnFrameRate(appTimer_fDelta);
+            Calendar_Update(BSTSingletonSDMBase_pinstanceS_Calendar, appTimer_fDelta);
+            BGSImpactManager_CleanCollisionSoundHistory(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, appTimer_uiLastTime);
         }
         return;
     }
@@ -621,25 +613,17 @@ void Main_OnIdle_AI(char* self)
     if (value1 == 0) {
         uint8_t value2 = *((self + 0x2A));
         if (value2 == 0) {
-            char* value3 = tes;
-            char* result4 = TES_GetSkyCell(value3);
+            char* result4 = TES_GetSkyCell(tes);
             if (result4 != 0) {
                 TESObjectCELL_CheckSkyCellActorsProcessLevel(result4);
             }
-            char* value7 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            ProcessLists_ChangeProcessLevelTempList(value7);
-            char* value9 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            ProcessLists_UpdateFollowerTempList(value9);
-            char* value11 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            ProcessLists_ProcessInitPackageLocationsQueue(value11);
-            char* value13 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            ProcessLists_ProcessInitAnimPositionQueue(value13);
-            char* value15 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            ProcessLists_ProcessSyncPositionQueue(value15);
-            char* value17 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            ProcessLists_PopIdleChatterActorList(value17);
-            char* value19 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            ProcessLists_PopRandomDialogueActorList(value19);
+            ProcessLists_ChangeProcessLevelTempList(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+            ProcessLists_UpdateFollowerTempList(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+            ProcessLists_ProcessInitPackageLocationsQueue(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+            ProcessLists_ProcessInitAnimPositionQueue(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+            ProcessLists_ProcessSyncPositionQueue(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+            ProcessLists_PopIdleChatterActorList(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+            ProcessLists_PopRandomDialogueActorList(BSTSingletonSDMBase_pinstanceS_ProcessLists);
         }
         return;
     }
@@ -1732,7 +1716,6 @@ void Main_Init_StreamingInstall()
 {
     uint8_t value1 = bSkipStreamInstall_uValue_str;
     char* result2 = BSGameStreamUtility_QInstance();
-    char* value3 = *reinterpret_cast<char**>(result2);
     (*reinterpret_cast<void (***)(char*, uint8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t, uint8_t)>(result2))[2](result2, value1, 0, 0, 0, 0, 0x0, 0x0);
 }
 }   // namespace ns_Main_Init_StreamingInstall
@@ -1747,13 +1730,11 @@ extern uint64_t Main_spWorldRoot;
 
 void Main_SetCameraFOV(uint64_t self, float afFOV)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_VATS;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x40);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(BSTSingletonSDMBase_pinstanceS_VATS + 0x40);
     if (value2 == 1) {
         return;
     }
-    const uint64_t value3 = Main_spWorldRoot;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph(value3, afFOV, 0, 0, 1);
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, afFOV, 0, 0, 1);
     BSShaderManager_SetFOV(afFOV);
 }
 }   // namespace ns_Main_SetCameraFOV
@@ -2393,12 +2374,11 @@ void Main_InitStartUpArchive()
 	BSResource_RegisterArchiveList(sResourceStartUpArchiveList_uValue_str, 0, 0);
 	if (bInvalidateOlderFiles_uValue_str)
 	{
-	Type* v0 = sResourcePrefixList_uValue_str;
-	if (v0)
+	if (sResourcePrefixList_uValue_str)
 	{
-	if (v0->u0)
+	if (sResourcePrefixList_uValue_str->u0)
 	{
-	BSResource_RegisterPrefixList(v0, "data\\", 0);
+	BSResource_RegisterPrefixList(sResourcePrefixList_uValue_str, "data\\", 0);
 	BSTextureStreamer_RefreshFromSources();
 	return;
 	}
@@ -2583,12 +2563,10 @@ void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
     if (aeSaveDataEvent >= BSSaveDataSystemUtility::SAVE_DATA_EVENT_UNSPECIFIED_FAILURE) {
         if (aeSaveDataEvent > BSSaveDataSystemUtility::SAVE_DATA_EVENT_INSUFFICIENT_SPACE_FAILURE) {
             if (aeSaveDataEvent == BSSaveDataSystemUtility::SAVE_DATA_EVENT_POST_OP) {
-                uint8_t value4 = Main_bSaveDataMenuPauseActive;
-                if (value4 != 0) {
+                if (Main_bSaveDataMenuPauseActive != 0) {
                     char* value5 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                     if (value5 != 0) {
-                        char* result6 = InterfaceStrings_QConsoleNativeUIMenu();
-                        UIMessageQueue_AddMessage(value5, result6, UIMT_HIDE);
+                        UIMessageQueue_AddMessage(value5, InterfaceStrings_QConsoleNativeUIMenu(), UIMT_HIDE);
                         Main_bSaveDataMenuPauseActive = 0;
                         return;
                     }
@@ -2596,13 +2574,11 @@ void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
                 }
             }
         } else {
-            uint8_t value1 = Main_bSaveDataMenuPauseActive;
-            if (value1 == 0) {
+            if (Main_bSaveDataMenuPauseActive == 0) {
                 char* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 if (value2 != 0) {
                     Main_bSaveDataMenuPauseActive = 1;
-                    char* result3 = InterfaceStrings_QConsoleNativeUIMenu();
-                    UIMessageQueue_AddMessage(value2, result3, UIMT_SHOW);
+                    UIMessageQueue_AddMessage(value2, InterfaceStrings_QConsoleNativeUIMenu(), UIMT_SHOW);
                 }
                 return;
             }
@@ -2743,7 +2719,6 @@ void ShaderGarbageCollectorAdd(uint64_t apObject)
         if (atomicValue381 != 0) {
             return;
         } else {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
             reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
             return;
         }
@@ -3236,69 +3211,51 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
     float v1004;
     float v1005;
     float v1006;
-    __int64 v1007;
-    __int64 v1008;
     float v1009;
     float v1010;
     float v1011;
     __int64 v1012;
     __int64 v1017;
-    __int64 v1026;
-    __int64 v1028;
     __int64 v1033;
-    __int64 v1042;
-    __int64 v1043;
-    __int64 v1044;
     __int64 v1057;
     __int64 v1058;
-    __int64 v1059;
     __int64 v1060;
     unsigned int v1074;
-    __int64 v1079;
     __int64 v1084;
     if ((__int64)(apObject) != (__int64)0) {
         v1004 = (float)(*(float*)((char*)((__int64)(apObject)) + 160));
         v1005 = (float)(*(float*)((char*)((__int64)(arDelta)) + 4));
         v1006 = (float)(*(float*)((char*)((__int64)(arDelta)) + 8));
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1007 = (__int64)((__int64)(arDelta));
-        v1008 = (__int64)((__int64)(apObject));
         v1009 = (float)(v1004 + (float)*(float*)((char*)((__int64)(arDelta))));
         v1010 = (float)(v1005 + (float)*(float*)((char*)((__int64)(apObject)) + 164));
         v1011 = (float)(v1006 + (float)*(float*)((char*)((__int64)(apObject)) + 168));
         Help_1(apObject, v1009, v1010, v1011, v1012);
         v1017 = (__int64)((__int64 (*)(float, float, float))(*(__int64*)((char*)(v1012) + 32)))((float)(v1011), (float)(v1010), (float)(v1009));
-        v1026 = (__int64)(v1017);
         if (v1017 != (__int64)0) {
-            *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-            *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
+            *(__int64*)((char*)(apObject) + 264) |= (__int64)2048;
+            *(int*)((char*)(apObject) + 188) = (int)((int)1065353216);
             (*(__int64*)((char*)(v1017)));
-            v1028 = (__int64)(v1017);
-            v1033 = (__int64)((vc0*)(v1028))->GetRTTI();
-            v1042 = (__int64)((__int64)BSFlattenedBoneTree_ms_RTTI);
-            if (v1033 == v1042) {
-                v1043 = (__int64)(v1007);
-                v1044 = (__int64)(v1026);
-                v1033 = (__int64)BSFlattenedBoneTree_AdjustBonesWorldTranslate((__int64)(v1044), (__int64)(v1043));
+            v1033 = (__int64)((vc0*)(v1017))->GetRTTI();
+            if (v1033 == (__int64)((__int64)BSFlattenedBoneTree_ms_RTTI)) {
+                v1033 = (__int64)BSFlattenedBoneTree_AdjustBonesWorldTranslate((__int64)(v1017), (__int64)(arDelta));
             }
             v1057 = (unsigned int)((unsigned int)0);
-            if ((unsigned short)(v1057) < (unsigned short)*(unsigned short*)((char*)(v1026) + 306)) {
+            if ((unsigned short)(v1057) < (unsigned short)*(unsigned short*)((char*)(v1017) + 306)) {
                 do {
-                    v1058 = (__int64)(*(__int64*)((char*)(v1026) + 296));
-                    v1059 = (__int64)(v1007);
+                    v1058 = (__int64)(*(__int64*)((char*)(v1017) + 296));
                     v1060 = (__int64)(*(__int64*)((char*)(v1058) + (v1057)*8));
-                    AdjustWorldTrans((__int64)(v1060), (__int64)(v1059));
-                    v1074 = (unsigned int)(*(unsigned short*)((char*)(v1026) + 306));
+                    AdjustWorldTrans((__int64)(v1060), (__int64)(arDelta));
+                    v1074 = (unsigned int)(*(unsigned short*)((char*)(v1017) + 306));
                     v1057 = (unsigned int)((unsigned int)(v1057) + (unsigned int)1);
                 } while ((unsigned int)(v1057) < v1074);
             }
         } else {
-            (*(__int64*)((char*)(v1008)));
-            v1079 = (__int64)(v1008);
-            v1084 = (__int64)((vc1*)(v1079))->IsGeometry();
+            (*(__int64*)((char*)(apObject)));
+            v1084 = (__int64)((vc1*)(apObject))->IsGeometry();
             if (v1084 != (__int64)0) {
-                *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-                *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
+                *(__int64*)((char*)(apObject) + 264) |= (__int64)2048;
+                *(int*)((char*)(apObject) + 188) = (int)((int)1065353216);
             }
         }
     }
@@ -4098,12 +4055,11 @@ Result0* BSTObjectArena_Reserve_float_BSPointerHandle();
 unsigned int BSTObjectArena_Add_BSPointerHandle_BSUntypedPointerHandle_Actor(BSTObjectArena* apThis, float aP0, BSPointerHandle_Actor* aP1)
 {
 	Result0* bSPointerHandle = BSTObjectArena_Reserve_float_BSPointerHandle();
-	Result0* v0 = bSPointerHandle;
-	if (v0)
+	if (bSPointerHandle)
 	{
 	unsigned int v1 = aP1->iBits;
-	v0->f0 = aP0;
-	v0->u4 = v1;
+	bSPointerHandle->f0 = aP0;
+	bSPointerHandle->u4 = v1;
 	}
 	return apThis->Size - 1;
 }
@@ -5725,8 +5681,7 @@ char* SettingT_INISettingCollection_ctor_uchar(char* self, char* apID, uint8_t a
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    char* value3 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<INISettingCollection*>(value3)->Add(reinterpret_cast<Setting*>(self));
+    reinterpret_cast<INISettingCollection*>(SettingT_INISettingCollection_pCollection)->Add(reinterpret_cast<Setting*>(self));
     etMemContextS = value1;
     return self;
 }
@@ -8178,8 +8133,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTValueEvent_HUDSubtitleDisplayData_dtor(BSTValueEvent_HUDSubtitleDisplayData* self)
 {
-    uint8_t value1 = self->OptionalValue.hasValue;
-    if (value1 != 0) {
+    if (self->OptionalValue.hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->OptionalValue.hasValue = false;
@@ -8199,8 +8153,7 @@ void SettingT_RegSettingCollection_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = SettingT_RegSettingCollection_vftable;
     SettingT_RegSettingCollection_InitCollection(self);
-    char* value2 = SettingT_RegSettingCollection_pCollection;
-    reinterpret_cast<RegSettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self));
+    reinterpret_cast<RegSettingCollection*>(SettingT_RegSettingCollection_pCollection)->Remove(reinterpret_cast<Setting*>(self));
     Setting_dtor(self);
 }
 }   // namespace ns_SettingT_RegSettingCollection_dtor
@@ -8935,8 +8888,7 @@ void ConsoleLog_dtor(ConsoleLog* self)
 {
     char* value1 = self->Buffer.pString;
     if (value1 != 0) {
-        int value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -8987,8 +8939,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void HUDSubtitleDisplayEvent_dtor(HUDSubtitleDisplayEvent* self)
 {
-    uint8_t value1 = self->OptionalValue.hasValue;
-    if (value1 != 0) {
+    if (self->OptionalValue.hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->OptionalValue.hasValue = false;
@@ -9036,8 +8987,7 @@ extern void* imp_CloseHandle;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void InitGameDataThread_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x50));
-    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
+    reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((self + 0x50)));
     BSThread_dtor(self);
 }
 }   // namespace ns_InitGameDataThread_dtor
@@ -9446,9 +9396,7 @@ unsigned __int64 BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(void*);
 void SubtitleManager_dtor(SubtitleManager* apThis)
 {
 	unsigned __int64 k282 = BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(&apThis->k28);
-	unsigned __int64 v0 = k282;
 	unsigned __int64 r1 = BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apThis->SubtitlePriorityArray);
-	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
 }
 }   // namespace ns_SubtitleManager_dtor
@@ -9665,8 +9613,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 void MessageMenuCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 2) {
-        char* value1 = BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-        MessageMenuManager_DisableCurrentWarningContext(value1);
+        MessageMenuManager_DisableCurrentWarningContext(BSTSingletonSDMBase_pinstanceS_MessageMenuManager);
     }
 }
 }   // namespace ns_MessageMenuCallback_operator_call
@@ -9757,7 +9704,6 @@ void MovementControllerNPC_OnMoveToNotHigh(char*);
 uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_operator_call(void* arg0, char* arController)
 {
     MovementControllerNPC_OnMoveToNotHigh(arController);
-    char* value2 = *reinterpret_cast<char**>((arController + 0x128));
     reinterpret_cast<IMovementMotionDrivenControl*>(arController + 0x128)->SetMotionDriven();
     return BSContainer::Continue;
 }
@@ -11226,8 +11172,7 @@ char* MainCullingCamera_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     BSTSingletonSDMBase_pinstanceS_MainCullingCamera = 0;
     *reinterpret_cast<char**>(arg0) = BSTreeManager_IQueryCullingCamera_vftable;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);

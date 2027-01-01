@@ -408,12 +408,10 @@ float BSScript_TypeTraits_float_GetFromStackFrame(char* akFrame, uint32_t auiInd
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
     if (auiIndex < value1) {
-        char* value2 = *reinterpret_cast<char**>(akFrame);
-        char* result3 = BSScript_Stack_GetStackFrameVariable(value2, akFrame, auiIndex, auiPageHint);
+        char* result3 = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
         uint32_t result4 = BSScript_TypeInfo_GetRawType(result3);
         if (result4 == 4) {
-            float value5 = *reinterpret_cast<float*>((result3 + 0x8));
-            return value5;
+            return *reinterpret_cast<float*>((result3 + 0x8));
         }
         return 0.0f;
     }

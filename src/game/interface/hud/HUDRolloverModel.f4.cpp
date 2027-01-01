@@ -1096,13 +1096,8 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
 {
     struct { __int64 q[6]; } autoDoorHandle;
     __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
     __int64 v1025;
-    __int64 v1027;
     unsigned int v1042;
-    __int64 v1043;
     __int64 v1044;
     unsigned int v1058;
     __int64 v1059;
@@ -1112,41 +1107,30 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
     unsigned int v1065;
     __int64 v_lh0;
     __int64 v1079;
-    __int64 v1081;
     __int64 v1086;
     __int64 v1095;
-    __int64 v1096;
     int v1101;
     __int64 v1122;
-    __int64 v1123;
     __int64 v1136;
-    unsigned int v1137;
     unsigned int interlockedDecrement;
-    __int64 v1140;
     __int64 v1154;
-    __int64 v1172;
     __int64 t30;
     unsigned int t32;
     *(unsigned char*)((char*)((__int64)(a1)) + 8) = (unsigned char)((unsigned char)0);
     v1006 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1007 = (__int64)((__int64)(a1));
-    v1008 = (__int64)((__int64)(a0));
-    v1009 = (__int64)(v1006 + (__int64)1072);
     {
-        MyLock* lp1 = (MyLock*)v1009;
+        MyLock* lp1 = (MyLock*)(v1006 + (__int64)1072);
         Guard g1(*lp1);
-        v1025 = (__int64)(*(__int64*)((char*)(v1008)));
-        v1027 = (__int64)(v1025 + (__int64)1072);
+        v1025 = (__int64)(*(__int64*)((char*)(a0)));
         {
-            MyLock* lp2 = (MyLock*)v1027;
+            MyLock* lp2 = (MyLock*)(v1025 + (__int64)1072);
         Guard g2(*lp2);
         *(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) = (unsigned char)((unsigned char)0);
     if ((unsigned char)*(unsigned char*)((char*)(v1025) + 1056) != (unsigned char)0) {
         v1042 = (unsigned int)(*(int*)((char*)(v1025) + 1040));
-        v1043 = (__int64)(v1025 + (__int64)1048);
         v1044 = (__int64)((__int64)&autoDoorHandle + (__int64)24);
         *(int*)((char*)((__int64)&autoDoorHandle) + 16) = (int)(v1042);
-        BSFixedStringCS_ctor_2((__int64)(v1044), (__int64)(v1043));
+        BSFixedStringCS_ctor_2((__int64)(v1044), (__int64)(v1025 + (__int64)1048));
         *(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) = (unsigned char)((unsigned char)1);
     }
     v1058 = (unsigned int)(*(unsigned char*)((char*)(v1025) + 1064));
@@ -1165,32 +1149,27 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((__int64)(v1064), (__int64)(v1063));
         v1079 = (__int64)(v_lh0);
         if (v1079 != (__int64)0) {
-            v1081 = (__int64)(v1079);
-            v1086 = (__int64)(__int64)((TESObjectREFR *)v1081)->Get3D();
+            v1086 = (__int64)(__int64)((TESObjectREFR *)v1079)->Get3D();
             if (v1086 != (__int64)0) {
                 v1095 = (__int64)((__int64)&autoDoorHandle + (__int64)24);
-                v1096 = (__int64)(v1007);
-                if ((unsigned char)*(unsigned char*)((char*)(v1007) + 8) != (unsigned char)(v1059)) {
-                    v1101 = (int)BSFixedStringCS_operator_assign((__int64)(v1096), (__int64)(v1095));
+                if ((unsigned char)*(unsigned char*)((char*)(a1) + 8) != (unsigned char)(v1059)) {
+                    v1101 = (int)BSFixedStringCS_operator_assign((__int64)(a1), (__int64)(v1095));
                     goto LocalL;
                 }
-                v1101 = (int)BSFixedStringCS_ctor_2((__int64)(v1096), (__int64)(v1095));
-                *(unsigned char*)((char*)(v1007) + 8) = (unsigned char)((unsigned char)1);
+                v1101 = (int)BSFixedStringCS_ctor_2((__int64)(a1), (__int64)(v1095));
+                *(unsigned char*)((char*)(a1) + 8) = (unsigned char)((unsigned char)1);
                 goto LocalL;
             }
         }
-        v1122 = (__int64)(*(__int64*)((char*)(v1008)));
-        v1123 = (__int64)(v1122 + (__int64)1032);
-        v1101 = (int)BSTValueEventSink_AutoLoadDoorRolloverEvent_ClearEventData((__int64)(v1123));
+        v1122 = (__int64)(*(__int64*)((char*)(a0)));
+        v1101 = (int)BSTValueEventSink_AutoLoadDoorRolloverEvent_ClearEventData((__int64)(v1122 + (__int64)1032));
         LocalL:;
         if (v1079 != (__int64)0) {
             v1136 = (__int64)(v1079 + (__int64)32);
-            v1137 = (unsigned int)((int)(-1));
             t30 = (__int64)((__int64)&*(int*)((char*)(v1136) + 8));
             interlockedDecrement = (int)_InterlockedDecrement((long*)(t30));
             t32 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
             if (t32 == (unsigned int)0) {
-                v1140 = (__int64)(*(__int64*)((char*)(v1136)));
                 ((NiRefObject*)(v1136))->DeleteThis();
             }
         }
@@ -1201,8 +1180,7 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
         }
     }
     }
-    v1172 = (__int64)(v1007);
-    return v1172;
+    return (__int64)(a1);
 }
 }   // namespace ns_HUDRolloverModel_lambda_708fe2cb_operator_call
 

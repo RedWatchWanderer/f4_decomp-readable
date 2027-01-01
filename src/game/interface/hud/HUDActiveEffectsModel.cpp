@@ -123,8 +123,7 @@ struct InterlockedWord4At8 {
 
 PlayerActiveEffectData* PlayerActiveEffectData_ctor(PlayerActiveEffectData* self, BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    ActiveEffect* value1 = arspEffect->pPtr;
-    self->spEffect.pPtr = value1;
+    self->spEffect.pPtr = arspEffect->pPtr;
     ActiveEffect* value3 = arspEffect->pPtr;
     if (value3 == 0) {
         const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();

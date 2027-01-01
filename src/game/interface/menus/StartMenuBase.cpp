@@ -294,11 +294,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_OnSaveLoadPress(char* self, char* arSaveList, char* auiBatchSize, bool aSetContinueCharacter)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    UISaveLoadManager_SetSaveLoadListParams(value1);
-    char* value3 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
+    UISaveLoadManager_SetSaveLoadListParams(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
     char* value4 = aSetContinueCharacter != 0 ? StartMenuBase_PopulateSaveLoadListForContinueCharacter_address : StartMenuBase_PopulateSaveLoadList_address;
-    UISaveLoadManager_PerformSaveValidityChecks(value3, value4, 0);
+    UISaveLoadManager_PerformSaveValidityChecks(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, value4, 0);
 }
 }   // namespace ns_StartMenuBase_OnSaveLoadPress
 
@@ -365,9 +363,7 @@ void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* a
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x208));
         char* value4 = *reinterpret_cast<char**>((self + 0x210));
         char* value5 = *reinterpret_cast<char**>((self + 0x200));
-        uint32_t value6 = value3 & 0x8f;
-        bool value7 = value6 == 0xA;
-        Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "ShowScreenshot", 0, 0, value7);
+        Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "ShowScreenshot", 0, 0, (value3 & 0x8f) == 0xA);
     }
 }
 }   // namespace ns_StartMenuBase_PrepSaveGameScreenshot

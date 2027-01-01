@@ -154,8 +154,7 @@ void GameScript_mem_Keyword_SendStoryEvent(IVirtualMachine* apVM, int auiStackID
     {
         unsigned char scriptEvent[12];
         BGSScriptEvent_ctor(scriptEvent, arg3, arg4, apArg5, apArg6, apArg7, arg5);
-        void* result2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-        BGSStoryEventManager_AddEvent(result2, BGSScriptEvent_uiIndex, scriptEvent);
+        BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSScriptEvent_uiIndex, scriptEvent);
         return;
     }
     else

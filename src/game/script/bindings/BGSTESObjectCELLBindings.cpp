@@ -22,8 +22,7 @@ void TESObjectCELL_SetCantTravelFrom(char*, bool);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_EnableFastTravel(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
-    bool value1 = arg1 == 0;
-    TESObjectCELL_SetCantTravelFrom(apSelf, value1);
+    TESObjectCELL_SetCantTravelFrom(apSelf, arg1 == 0);
 }
 }   // namespace ns_GameScript_mem_Cell_EnableFastTravel
 
@@ -95,13 +94,11 @@ extern char* tes;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 {
-    char* value1 = tes;
-    uint8_t result2 = TES_IsCellLoaded(value1, apSelf, 0);
+    uint8_t result2 = TES_IsCellLoaded(tes, apSelf, 0);
     if (result2 != 0) {
         GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
     }
-    uint32_t value5 = auiStackID | 0xffffffff;
-    TESObjectCELL_SetDetachTime_uint(apSelf, value5, 0);
+    TESObjectCELL_SetDetachTime_uint(apSelf, auiStackID | 0xffffffff, 0);
 }
 }   // namespace ns_GameScript_mem_Cell_Reset
 

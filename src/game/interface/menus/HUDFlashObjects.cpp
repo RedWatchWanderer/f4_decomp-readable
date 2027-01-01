@@ -103,8 +103,7 @@ extern char FlashStealth_vftable_BSTEventSink[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* FlashStealth_ctor(char* self, char* arFlashObject, char* apMemberName)
 {
-    char* result1 = nsHUDModes_QStealthMeterModesA();
-    HUDComponentBase_ctor(self, arFlashObject, apMemberName, result1);
+    HUDComponentBase_ctor(self, arFlashObject, apMemberName, nsHUDModes_QStealthMeterModesA());
     *reinterpret_cast<char**>(self) = FlashStealth_vftable_BSGFxDisplayObject;
     *reinterpret_cast<char**>((self + 0x50)) = FlashStealth_vftable_BSTEventSink;
     HUDComponentBase_DisableWidgetDisplay(self);
@@ -189,9 +188,8 @@ void FlashLocationText_ShowLocationText(FlashLocationText* self, uint64_t apLoca
     HUDComponentBase_EnableWidgetDisplay(reinterpret_cast<uint64_t>(self));
     const uint32_t value4 = uLocationTextDisplayTime_uValue_str;
     self->LocationTextDisplayTimer.IsActive = true;
-    const float value6 = 0.001f;
-    self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
-    self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
+    self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * 0.001f);
+    self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * 0.001f);
 }
 
 // @f4 0x140b34ab0  game/interface/menus/HUDFlashObjects.cpp:130
@@ -220,8 +218,7 @@ uint64_t FlashVaultBoyCondition_ctor(uint64_t self, uint64_t arFlashObject, uint
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSTEventSink);
     const uint64_t callResult3 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>("ConditionBoy_mc"));
     BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xf8, callResult3);
-    const uint32_t value22 = localState1.value2;
-    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+    if ((static_cast<uint8_t>((localState1.value2 >> 6)) & 1) == 0) {
         const uint64_t callResult5 = BSTValueEventSink_ConditionBoyEvent_ctor(self + 0x148);
         return self;
     }
@@ -497,13 +494,11 @@ uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink);
     const uint64_t callResult2 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>("Arc_mc"));
     BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xb0, callResult2);
-    const uint32_t value22 = localState1.value2;
-    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+    if ((static_cast<uint8_t>((localState1.value2 >> 6)) & 1) == 0) {
         return self;
     }
-    const uint64_t value32 = localState1.value3;
     const uint64_t value12 = localState1.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), value32);
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), localState1.value3);
     return self;
 }
 }   // namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor

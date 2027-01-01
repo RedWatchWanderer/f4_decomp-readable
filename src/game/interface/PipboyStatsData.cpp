@@ -311,8 +311,7 @@ void PipboyStatsData_UpdateEntry(char*, char*);
 uint32_t PipboyStatsData_ProcessEvent_ActorValueEvents(char* self, char* rEvent)
 {
     PipboyDataGroup_LockDataGroup((self - 0x98));
-    char* value2 = *reinterpret_cast<char**>(rEvent);
-    PipboyStatsData_UpdateEntry((self - 0x98), value2);
+    PipboyStatsData_UpdateEntry((self - 0x98), *reinterpret_cast<char**>(rEvent));
     PipboyDataGroup_UnlockDataGroup((self - 0x98));
     return Continue;
 }
@@ -707,7 +706,6 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     bool isStimpak;
     __int64 v1010;
     unsigned char v1011;
-    unsigned int v1012;
     __int64 v1015;
     __int64 v1029;
     __int64 v1030;
@@ -717,11 +715,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     __int64 v1058;
     unsigned int v1059;
     layout::PipboyPrimitiveValue_unsigned_int* pipboyInventoryData;
-    __int64 v1073;
-    layout::PipboyPrimitiveValue_unsigned_int* v1074;
     __int64 v1088;
-    unsigned int v1104;
-    unsigned int v1106;
     v1004 = (__int64)((__int64)(*(__int64*)pPlayer));
     v1005 = (__int64)((__int64)(self));
     if ((__int64)arEvent->pEquipper == v1004) {
@@ -750,8 +744,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
             LCopy:;
             if (isStimpak == (unsigned char)0) {
                 if (v1011 == (unsigned char)0) {
-                    v1012 = (unsigned int)((unsigned int)0);
-                    return (int)((int)(v1012));
+                    return (int)((int)(0));
                 }
             }
             v1015 = (__int64)((__int64)(self) + (__int64)(-184));
@@ -770,19 +763,15 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
             v1059 = (unsigned int)((unsigned int)(inventoryObjectCount) + (unsigned int)(-1));
             pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(v1058), (__int64)(v1044));
             if ((int)pipboyInventoryData->Value != (int)(v1059)) {
-                v1073 = (__int64)(*(__int64*)((char*)(pipboyInventoryData)));
-                v1074 = pipboyInventoryData;
                 pipboyInventoryData->Value = (int)(v1059);
-                ((vc0*)(v1074))->OnValueChanged();
+                ((vc0*)(pipboyInventoryData))->OnValueChanged();
             }
             v1088 = (__int64)(v1005 + (__int64)(-184));
             PipboyDataGroup_UnlockDataGroup((__int64)(v1088));
-            v1104 = (unsigned int)((unsigned int)0);
-            return (int)((int)(v1104));
+            return (int)((int)(0));
         }
     }
-    v1106 = (unsigned int)((unsigned int)0);
-    return (int)((int)(v1106));
+    return (int)((int)(0));
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_ActorItemEquipped
 
@@ -972,15 +961,12 @@ void PipboyStatsData_AddEffect(char*, char*, uint32_t);
 uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(PopulateActiveEffectsFunctor* arg0, layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
     uint32_t result1 = nsPipboyStatsData_GetEffectIconID(arspEffect);
-    ActiveEffect* value2 = arspEffect->pPtr;
-    if (value2 != 0) {
-        layout::EffectSetting* result3 = ActiveEffect_QEffectSetting(value2);
-        uint32_t value4 = result3->data.iFlags;
-        uint32_t value5 = value4 >> 0xf;
+    if (arspEffect->pPtr != 0) {
+        layout::EffectSetting* result3 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
+        uint32_t value5 = result3->data.iFlags >> 0xf;
         if ((value5 & 1) == 0) {
             if (result1 != 0x3B) {
-                PipboyStatsData* value6 = arg0->rStatsData;
-                PipboyStatsData_AddEffect(reinterpret_cast<char*>(value6), reinterpret_cast<char*>(arspEffect), value5);
+                PipboyStatsData_AddEffect(reinterpret_cast<char*>(arg0->rStatsData), reinterpret_cast<char*>(arspEffect), value5);
             }
         }
     }
@@ -1784,11 +1770,9 @@ EffectSetting* ActiveEffect_QEffectSetting(unsigned __int64);
 
 unsigned char nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(Object* arspEffect, unsigned int aeEffectID)
 {
-	unsigned __int64 v0 = arspEffect->pPtr;
-	if (v0)
+	if (arspEffect->pPtr)
 	{
-	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(v0);
-	EffectSetting* v1 = effectSetting;
+	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(arspEffect->pPtr);
 	if (!((unsigned char)(effectSetting->data_iFlags >> 0xf) & 1))
 	{
 	if ((unsigned int)aeEffectID != 0x3b)
@@ -1823,15 +1807,12 @@ EffectSetting* ActiveEffect_QEffectSetting(unsigned __int64);
 unsigned char nsPipboyStatsData_ShouldStoreEffectData(Object* arspEffect)
 {
 	unsigned int effectIconID = nsPipboyStatsData_GetEffectIconID();
-	unsigned __int64 v0 = arspEffect->pPtr;
-	unsigned int v1 = (unsigned int)effectIconID;
-	if (v0)
+	if (arspEffect->pPtr)
 	{
-	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(v0);
-	EffectSetting* v2 = effectSetting;
+	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(arspEffect->pPtr);
 	if (!((unsigned char)(effectSetting->data_iFlags >> 0xf) & 1))
 	{
-	if (v1 != 0x3b)
+	if ((unsigned int)effectIconID != 0x3b)
 	{
 	return 1;
 	}

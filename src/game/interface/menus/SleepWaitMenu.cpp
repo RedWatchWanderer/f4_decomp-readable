@@ -108,33 +108,25 @@ extern uint32_t UserEvents_QAccept_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
-    uint32_t value1 = UserEvents_QAccept_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QAccept_local_static_guard = value2;
+    if ((UserEvents_QAccept_local_static_guard & 1) == 0) {
+        UserEvents_QAccept_local_static_guard = UserEvents_QAccept_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QAccept_AcceptStr, "Accept");
         atexit_atonexit(atexit_UserEvents_QAccept_AcceptStr);
     }
-    char* value6 = UserEvents_QAccept_AcceptStr;
     char* value7 = *reinterpret_cast<char**>(arEventName);
-    if (value7 != value6) {
-        uint32_t value8 = UserEvents_QActivate_local_static_guard;
-        if ((value8 & 1) == 0) {
-            uint32_t value9 = value8 | 1;
-            UserEvents_QActivate_local_static_guard = value9;
+    if (value7 != UserEvents_QAccept_AcceptStr) {
+        if ((UserEvents_QActivate_local_static_guard & 1) == 0) {
+            UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
             BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
             atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
         }
-        char* value13 = UserEvents_QActivate_ActivateStr;
         char* value14 = *reinterpret_cast<char**>(arEventName);
-        if (value14 != value13) {
-            char* result16 = UserEvents_QCancel();
-            char* value17 = *reinterpret_cast<char**>(result16);
+        if (value14 != UserEvents_QActivate_ActivateStr) {
+            char* value17 = *reinterpret_cast<char**>(UserEvents_QCancel());
             char* value18 = *reinterpret_cast<char**>(arEventName);
             if (value18 == value17) {
                 char* value19 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                char* result20 = InterfaceStrings_QSleepWaitMenu(value17);
-                UIMessageQueue_AddMessage(value19, result20, UIMT_HIDE);
+                UIMessageQueue_AddMessage(value19, InterfaceStrings_QSleepWaitMenu(value17), UIMT_HIDE);
                 return true;
             }
             return false;
@@ -355,8 +347,7 @@ void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
     uint8_t out1;
     out1 = abSleeping;
-    char* result1 = HoursPassed_QEventSource();
-    BSTEventSource_HoursPassed_Event_Notify(result1, &out1);
+    BSTEventSource_HoursPassed_Event_Notify(HoursPassed_QEventSource(), &out1);
 }
 }   // namespace ns_HoursPassed_NotifyOfHoursPassed
 

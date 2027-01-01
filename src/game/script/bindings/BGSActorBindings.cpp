@@ -1096,8 +1096,7 @@ void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Acto
     }
     AIProcess_SetArrested(process, 0);
     Actor_EvaluatePackage(apSelf, 0, 0);
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_StopCombatandAlarmonActor(value5, apSelf, 1);
+    ProcessLists_StopCombatandAlarmonActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, apSelf, 1);
     return;
 }
 }   // namespace ns_GameScript_mem_Actor_ClearArrested
@@ -1300,17 +1299,14 @@ uint8_t ExtraDataList_GetQuickkeyIndex(ExtraDataList*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSActorBindings_lambda_7c024ea4_operator_call(lambda_7c024ea4* self, layout::BGSInventoryItem_Stack* arStack)
 {
-    ExtraDataList* value1 = arStack->spExtra.pPtr;
-    uint8_t cindex = ExtraDataList_GetQuickkeyIndex(value1);
+    uint8_t cindex = ExtraDataList_GetQuickkeyIndex(arStack->spExtra.pPtr);
     char* value3 = self->copenHotkey;
     uint8_t value4 = *value3;
     if (cindex == value4) {
         *value3 = 0xFF;
     }
-    char* value5 = self->copenHotkey;
-    uint8_t value6 = *value5;
-    bool value7 = value6 != 0xFF;
-    return value7;
+    uint8_t value6 = *self->copenHotkey;
+    return value6 != 0xFF;
 }
 }   // namespace ns_BGSActorBindings_lambda_7c024ea4_operator_call
 
@@ -1923,11 +1919,9 @@ bool MovementControllerNPC_GetControlsDriven(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Actor_GetPlayerControls(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* result1 = Actor_QMovementControllerNPC(apSelf);
-    char* value2 = *reinterpret_cast<char**>(result1);
+    char* value2 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
     if (value2 != 0) {
-        char* result3 = Actor_QMovementControllerNPC(apSelf);
-        char* value4 = *reinterpret_cast<char**>(result3);
+        char* value4 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
         return MovementControllerNPC_GetControlsDriven(value4);
     }
     return false;
@@ -2602,14 +2596,11 @@ bool GameScript_mem_Actor_IsPlayersLastRiddenHorse(char* apVM, char* auiStackID,
 {
     uint64_t out1;
     uint64_t out2;
-    char* value1 = pPlayer;
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* result3 = (*reinterpret_cast<char* (***)(char*, uint64_t*)>(value1))[285](value1, &out2);
+    char* result3 = (*reinterpret_cast<char* (***)(char*, uint64_t*)>(pPlayer))[285](pPlayer, &out2);
     char* result4 = TESObjectREFR_GetHandle(apSelf, &out1);
     uint32_t value5 = *reinterpret_cast<uint32_t*>(result3);
     uint32_t value6 = *reinterpret_cast<uint32_t*>(result4);
-    bool value7 = value6 == value5;
-    return value7;
+    return value6 == value5;
 }
 }   // namespace ns_GameScript_mem_Actor_IsPlayersLastRiddenHorse
 
@@ -3235,15 +3226,11 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, layout::Actor* apSelf)
 {
-    char* value1 = pPlayer;
-    Actor_AttackAlarm(apSelf, value1, 0);
-    uint32_t value3 = apSelf->m_uFlags.Flags;
-    uint32_t value4 = value3 >> 0x1e;
+    Actor_AttackAlarm(apSelf, pPlayer, 0);
+    uint32_t value4 = apSelf->m_uFlags.Flags >> 0x1e;
     if ((value4 & 1) == 0) {
-        AIProcess* value5 = apSelf->pCurrentProcess;
-        if (value5 != 0) {
-            char* value6 = pPlayer;
-            return AIProcess_EnterCombat(value5, apSelf, value6, 0);
+        if (apSelf->pCurrentProcess != 0) {
+            return AIProcess_EnterCombat(apSelf->pCurrentProcess, apSelf, pPlayer, 0);
         }
         return value4;
     }
@@ -3505,8 +3492,7 @@ void Actor_CalculateEssentialProtected(layout::Actor*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetEssential(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
-    ExtraDataList* v1 = apSelf->spExtraList.pPtr;
-    ExtraDataList_OverrideEssential(v1, arg1);
+    ExtraDataList_OverrideEssential(apSelf->spExtraList.pPtr, arg1);
     Actor_CalculateEssentialProtected(apSelf);
 }
 }   // namespace ns_GameScript_mem_Actor_SetEssential
@@ -3833,16 +3819,14 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor
             {
                 Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, 1.17549435e-38f, 1.0f, 1.0f);
                 void* value2 = apSelf->pCurrentProcess;
-                void* result2 = TESObjectREFR_GetHandle(apArg4, &tmp);
-                AIProcess_SetPathLookAtTarget(value2, result2);
+                AIProcess_SetPathLookAtTarget(value2, TESObjectREFR_GetHandle(apArg4, &tmp));
                 TESObjectREFR_SetTargeted(apArg4, 1);
                 apSelf->AddChange(0x80000000);
                 return;
             }
             AIProcess_SetScriptHeadTrackTarget(apSelf->pCurrentProcess, apSelf, apArg4, apArg4);
             void* value8 = apSelf->spExtraList;
-            void* result7 = TESObjectREFR_GetHandle(apArg4, &tmp);
-            ExtraDataList_SetHeadTrackTargetExtra(value8, result7);
+            ExtraDataList_SetHeadTrackTargetExtra(value8, TESObjectREFR_GetHandle(apArg4, &tmp));
             apSelf->AddChange(0x80000000);
             return;
         }
@@ -3944,13 +3928,10 @@ char* MovementControllerNPC_SetControlsDriven(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
-    char* result1 = Actor_QMovementControllerNPC(apSelf);
-    char* value2 = *reinterpret_cast<char**>(result1);
+    char* value2 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
     if (value2 != 0) {
-        bool value3 = arg1 == 0;
-        Actor_SetProcessMe(apSelf, value3, 0);
-        char* result5 = Actor_QMovementControllerNPC(apSelf);
-        char* value6 = *reinterpret_cast<char**>(result5);
+        Actor_SetProcessMe(apSelf, arg1 == 0, 0);
+        char* value6 = *reinterpret_cast<char**>(Actor_QMovementControllerNPC(apSelf));
         if (arg1 != 0) {
             MovementControllerNPC_SetControlsDriven(value6);
             return;
@@ -3980,8 +3961,7 @@ void Actor_CalculateEssentialProtected(layout::Actor*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetProtected(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
-    ExtraDataList* v1 = apSelf->spExtraList.pPtr;
-    ExtraDataList_OverrideProtected(v1, arg1);
+    ExtraDataList_OverrideProtected(apSelf->spExtraList.pPtr, arg1);
     Actor_CalculateEssentialProtected(apSelf);
 }
 }   // namespace ns_GameScript_mem_Actor_SetProtected
@@ -4003,21 +3983,18 @@ void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t a
     if (arg1 == value1) {
         return;
     }
-    const uint64_t value2 = TESObjectREFR_pPlayerRefr;
-    Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
+    Actor_SwitchRace(apSelf, arg1, apSelf == TESObjectREFR_pPlayerRefr, 1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
     if (value4 == 0) {
         return;
     }
-    const uint64_t value5 = tes;
-    const uint64_t callResult2 = TES_IsCellLoaded(value5, value4, 0);
+    const uint64_t callResult2 = TES_IsCellLoaded(tes, value4, 0);
     if (static_cast<uint8_t>(callResult2) == 0) {
         return;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
     AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
-    const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
+    ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
 
@@ -4396,8 +4373,7 @@ void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor
     uint64_t out1;
     if (arg3 != 0) {
         ExtraDataList* value1 = apSelf->spExtraList.pPtr;
-        char* result2 = TESObjectREFR_GetHandle(arg3, &out1);
-        ExtraDataList_SetHorse(value1, result2);
+        ExtraDataList_SetHorse(value1, TESObjectREFR_GetHandle(arg3, &out1));
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetVehicle
@@ -4594,13 +4570,11 @@ void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
     if (value1 != 0) {
         *((value1 + 0x189)) = 1;
     } else {
-        char* value2 = TESObjectREFR_pPlayerRefr;
-        if (apSelf == value2) {
+        if (apSelf == TESObjectREFR_pPlayerRefr) {
             reinterpret_cast<Actor*>(apSelf)->StopCombat();
         }
     }
-    char* value7 = *reinterpret_cast<char**>((apSelf + 0x100));
-    ExtraDataList_RemovePlayerCrimeListExtra(value7, apSelf);
+    ExtraDataList_RemovePlayerCrimeListExtra(*reinterpret_cast<char**>((apSelf + 0x100)), apSelf);
     Actor_SetAngryAtPlayer(apSelf, 0);
 }
 
@@ -4613,8 +4587,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_StopCombatAlarm(void* apVM, void* auiStackID, char* apSelf)
 {
-    char* v1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_StopCombatandAlarmonActor(v1, apSelf, 0);
+    ProcessLists_StopCombatandAlarmonActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, apSelf, 0);
     reinterpret_cast<Actor*>(apSelf)->StopCombat();
     Actor_SetAngryAtPlayer(apSelf, 0);
 }
@@ -11443,7 +11416,6 @@ void GameScript_AttachAshPileFunctor_dtor(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
@@ -17875,14 +17847,11 @@ char* BSScript_TypeTraits_BSFixedString_GetFromStackFrame(char* akFrame, uint32_
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
     if (auiIndex < value1) {
-        char* value6 = *reinterpret_cast<char**>(akFrame);
-        char* result7 = BSScript_Stack_GetStackFrameVariable(value6, akFrame, auiIndex, auiPageHint);
+        char* result7 = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
         return BSScript_Variable_AsStringReference(result7);
     }
-    uint32_t value2 = BSFixedString_QEmptyString_local_static_guard;
-    if ((value2 & 1) == 0) {
-        uint32_t value3 = value2 | 1;
-        BSFixedString_QEmptyString_local_static_guard = value3;
+    if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
+        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

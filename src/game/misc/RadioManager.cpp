@@ -1638,9 +1638,7 @@ uint32_t GetActiveReceivers(char* arTransData, BSScrapArray* arRcvrA)
     out1.f0 = arTransData;
     out1.f8 = reinterpret_cast<char*>(arRcvrA);
     BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(ReceiverMap_at_8, &out1);
-    uint32_t value2 = arRcvrA->iSize;
-    bool value3 = value2 > 0;
-    return value3;
+    return arRcvrA->iSize > 0;
 }
 }   // namespace ns_GetActiveReceivers
 
@@ -2823,8 +2821,7 @@ uint32_t TrySyncPlayback(char* arNewRcvr)
     bsynced = false;
     out1.f8 = &bsynced;
     BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(TransmitterMap_at_8, &out1);
-    uint8_t value2 = bsynced;
-    return value2;
+    return bsynced;
 }
 }   // namespace ns_TrySyncPlayback
 
@@ -2961,8 +2958,7 @@ void RadioManager_lambda_a048067f_operator_call(uint32_t, uint32_t*, void*);
 void RadioManager_lambda_a048067f_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* ahTransRef, void* apTransData)
 {
     uint32_t out1;
-    uint32_t value1 = ahTransRef->iBits;
-    out1 = value1;
+    out1 = ahTransRef->iBits;
     RadioManager_lambda_a048067f_operator_call(0, &out1, apTransData);
 }
 }   // namespace ns_RadioManager_lambda_a048067f_helper_func_cdecl
@@ -3916,8 +3912,7 @@ void RadioManager_lambda_298336ac_operator_call(uint32_t, uint32_t*, void*);
 void RadioManager_lambda_298336ac_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* ahTransRef, void* apTransData)
 {
     uint32_t out1;
-    uint32_t value1 = ahTransRef->iBits;
-    out1 = value1;
+    out1 = ahTransRef->iBits;
     RadioManager_lambda_298336ac_operator_call(0, &out1, apTransData);
 }
 }   // namespace ns_RadioManager_lambda_298336ac_helper_func_cdecl
@@ -8077,17 +8072,9 @@ void BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFuncto
     __int64 v1014;
     unsigned char valid;
     __int64 v1028;
-    unsigned int v1029;
-    __int64 v1043;
     unsigned char valid2;
-    __int64 v1057;
-    unsigned int v1058;
     __int64 v1073;
-    __int64 v1074;
     __int64 v1075;
-    __int64 v1089;
-    unsigned int v1090;
-    __int64 v1091;
     unsigned int v1105;
     v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
     v1008 = (unsigned int)((unsigned int)0);
@@ -8106,15 +8093,11 @@ void BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFuncto
                     valid = (unsigned char)BSSoundHandle_IsValid((void*)(v1014));
                     if (valid != (unsigned char)0) {
                         v1028 = (__int64)((char*)&lframe + 8);
-                        v1029 = (unsigned int)((unsigned int)0);
-                        BSSoundHandle_Release((void*)(v1028), (unsigned char)(v1029));
+                        BSSoundHandle_Release((void*)(v1028), (unsigned char)(0));
                     }
-                    v1043 = (__int64)&lframe;
-                    valid2 = (unsigned char)BSSoundHandle_IsValid((void*)(v1043));
+                    valid2 = (unsigned char)BSSoundHandle_IsValid((void*)(&lframe));
                     if (valid2 != (unsigned char)0) {
-                        v1057 = (__int64)&lframe;
-                        v1058 = (unsigned int)((unsigned int)0);
-                        BSSoundHandle_Release((void*)(v1057), (unsigned char)(v1058));
+                        BSSoundHandle_Release((void*)(&lframe), (unsigned char)(0));
                     }
                     *(__int64*)((char*)(v1012)) = (__int64)(v1008);
                 }
@@ -8124,14 +8107,10 @@ void BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFuncto
         if ((unsigned char)(v1009) != (unsigned char)0) {
             v1073 = (__int64)(*(__int64*)((char*)(v1010) + 32));
             if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1074 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
                 v1075 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((void*)(v1075), (void*)(v1074));
+                MemoryManager_UpdateInitState((void*)(v1075), (void*)(MemoryManager_Instance_uiinitFence));
             }
-            v1089 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1090 = (unsigned int)((unsigned int)0);
-            v1091 = (__int64)(v1073);
-            MemoryManager_Deallocate((void*)(v1089), (void*)(v1091), (int)(v1090));
+            MemoryManager_Deallocate((void*)(MemoryManager_Instance_cbuffer), (void*)(v1073), (int)(0));
             *(int*)((char*)(v1010) + 4) = (int)((unsigned int)(v1008));
             *(__int64*)((char*)(v1010) + 32) = (__int64)(v1008);
         }
@@ -11254,9 +11233,8 @@ void RadioManager_lambda_11b8970e_operator_call(char*, uint32_t*);
 void BSTSetBase_SetForEachConstShimFunctor_lambda_11b8970e_operator_call(char* self, char* akKey)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    out1 = value1;
+    out1 = *reinterpret_cast<uint32_t*>(akKey);
     RadioManager_lambda_11b8970e_operator_call(value2, &out1);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_11b8970e_operator_call
@@ -11353,9 +11331,8 @@ void RadioManager_lambda_689284be_operator_call(char*, uint32_t*);
 void BSTSetBase_SetForEachConstShimFunctor_lambda_689284be_operator_call(char* self, char* akKey)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    out1 = value1;
+    out1 = *reinterpret_cast<uint32_t*>(akKey);
     RadioManager_lambda_689284be_operator_call(value2, &out1);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_689284be_operator_call
@@ -14389,14 +14366,10 @@ void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue
 {
     char* value1 = *reinterpret_cast<char**>(aWhere);
     if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x4));
-        *reinterpret_cast<uint32_t*>(aValue) = value2;
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((value1 + 0x8));
-        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = value3;
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((value1 + 0xC));
-        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = value4;
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((value1 + 0x10));
-        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = value5;
+        *reinterpret_cast<uint32_t*>(aValue) = *reinterpret_cast<uint32_t*>((value1 + 0x4));
+        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = *reinterpret_cast<uint32_t*>((value1 + 0x8));
+        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = *reinterpret_cast<uint32_t*>((value1 + 0xC));
+        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = *reinterpret_cast<uint32_t*>((value1 + 0x10));
     }
 }
 
@@ -14406,14 +14379,10 @@ void BSTScatterTableBase_GetValueImpl_SceneChannel(char* self, char* aWhere, cha
 {
     char* value1 = *reinterpret_cast<char**>(aWhere);
     if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x4));
-        *reinterpret_cast<uint32_t*>(aValue) = value2;
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((value1 + 0x8));
-        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = value3;
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((value1 + 0xC));
-        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = value4;
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((value1 + 0x10));
-        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = value5;
+        *reinterpret_cast<uint32_t*>(aValue) = *reinterpret_cast<uint32_t*>((value1 + 0x4));
+        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = *reinterpret_cast<uint32_t*>((value1 + 0x8));
+        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = *reinterpret_cast<uint32_t*>((value1 + 0xC));
+        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = *reinterpret_cast<uint32_t*>((value1 + 0x10));
     }
 }
 
@@ -15142,8 +15111,7 @@ void TESObjectREFR_MakeTransmitterRepeater(char*, uint32_t, float, float, uint8_
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t WorkshopListener_ProcessEvent(char* self, char* arEvt)
 {
-    char* value1 = *reinterpret_cast<char**>((arEvt + 0x8));
-    TESObjectREFR_MakeTransmitterRepeater(value1, 0, 0.0f, 0.0f, 0x0);
+    TESObjectREFR_MakeTransmitterRepeater(*reinterpret_cast<char**>((arEvt + 0x8)), 0, 0.0f, 0.0f, 0x0);
     return Continue;
 }
 }   // namespace ns_WorkshopListener_ProcessEvent

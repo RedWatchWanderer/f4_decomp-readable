@@ -529,8 +529,7 @@ uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
 {
     char* value1 = *reinterpret_cast<char**>((self - 0xA0));
     if (value1 != 0) {
-        char* result2 = InterfaceStrings_QConsoleNativeUIMenu();
-        char* value3 = *reinterpret_cast<char**>(result2);
+        char* value3 = *reinterpret_cast<char**>(InterfaceStrings_QConsoleNativeUIMenu());
         char* value4 = *reinterpret_cast<char**>(arEvent);
         if (value4 == value3) {
             uint8_t value5 = *((arEvent + 0x8));
@@ -4041,10 +4040,8 @@ bool CreationClub_AttemptToCloseCreationClub()
     uint8_t value1 = Main_bGameDataLoaded;
     CreationClub_bIsClosing = 1;
     if (value1 == 0) {
-        uint8_t value2 = CreationClub_bChangedPluginOrder;
-        if (value2 == 0) {
-            uint8_t value3 = CreationClub_bDeletingMod;
-            if (value3 == 0) {
+        if (CreationClub_bChangedPluginOrder == 0) {
+            if (CreationClub_bDeletingMod == 0) {
                 CreationClub_CloseCreationClub();
                 return true;
             }
@@ -4056,8 +4053,7 @@ bool CreationClub_AttemptToCloseCreationClub()
         CreationClub_QueuedActions |= 0x4;
         return false;
     }
-    uint8_t value7 = CreationClub_bDeletingMod;
-    if (value7 == 0) {
+    if (CreationClub_bDeletingMod == 0) {
         CreationClub_CloseCreationClub();
         return true;
     }
@@ -5952,7 +5948,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 void CreationClub_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, apEnteredText, 0);
-	unsigned __int64 v0 = set;
 	CreationClub_QueuedActions = CreationClub_QueuedActions | 8;
 }
 }   // namespace ns_CreationClub_VirtualKeyboardDone
@@ -8716,16 +8711,14 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSPlatform_BSLegalDocument_dtor(char* self)
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
     char* value2 = *reinterpret_cast<char**>((self + 0x38));
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
     char* value5 = *reinterpret_cast<char**>((self + 0x28));
     if (value5 != 0) {
-        int value6 = MemoryManager_Instance_uiinitFence;
-        if (value6 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
@@ -8733,8 +8726,7 @@ void BSPlatform_BSLegalDocument_dtor(char* self)
     }
     char* value11 = *reinterpret_cast<char**>((self + 0x18));
     if (value11 != 0) {
-        int value12 = MemoryManager_Instance_uiinitFence;
-        if (value12 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value11, false);
@@ -8742,8 +8734,7 @@ void BSPlatform_BSLegalDocument_dtor(char* self)
     }
     char* value17 = *reinterpret_cast<char**>((self + 0x8));
     if (value17 != 0) {
-        int value18 = MemoryManager_Instance_uiinitFence;
-        if (value18 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);
@@ -11099,9 +11090,8 @@ void Scaleform_GFx_Value_SetNull(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, value2);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
         *reinterpret_cast<uint64_t*>(self) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
         return;

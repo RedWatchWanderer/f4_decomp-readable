@@ -168,8 +168,7 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
     uint32_t esizeType = value2 >> 6;
     uidataSize = 0x0;
     LoadGameSizeFromBuffer_char_uint((value1 + 0x2), &uidataSize, esizeType);
-    uint32_t value5 = uidataSize;
-    return value5;
+    return uidataSize;
 }
 
 // @f4 0x140d0aff0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:151
@@ -208,8 +207,7 @@ uint64_t GetSizeTypeSize(uint32_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value3 = GetSizeTypeSize((static_cast<uint32_t>(value2) >> 6), arg2, arg3, arg4);
     return (static_cast<uint64_t>((static_cast<uint32_t>(value3) + static_cast<uint32_t>(value3))) + 9);
 }

@@ -2101,9 +2101,8 @@ namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 {
-    ReferenceEffectController* value1 = self->pController;
-    if (value1 != 0) {
-        return reinterpret_cast<ReferenceEffectController*>(value1)->GetClearWhenCellIsUnloaded();
+    if (self->pController != 0) {
+        return reinterpret_cast<ReferenceEffectController*>(self->pController)->GetClearWhenCellIsUnloaded();
     }
     return true;
 }
@@ -2113,9 +2112,8 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_GetManagerHandlesSaveLoad(ReferenceEffect* self)
 {
-    ReferenceEffectController* value1 = self->pController;
-    if (value1 != 0) {
-        return reinterpret_cast<ReferenceEffectController*>(value1)->GetManagerHandlesSaveLoad();
+    if (self->pController != 0) {
+        return reinterpret_cast<ReferenceEffectController*>(self->pController)->GetManagerHandlesSaveLoad();
     }
     return true;
 }

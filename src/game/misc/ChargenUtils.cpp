@@ -368,11 +368,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSChargenUtils_PreLoadAllPresetTextures(char* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x510));
     char* value2 = *reinterpret_cast<char**>((self + 0x70));
     char* value3 = *reinterpret_cast<char**>((self + 0x60));
     char* value4 = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
-    BSFaceGenManager_PreLoadPresetsTextures(value4, (self + 0x540), value3, value2, value1);
+    BSFaceGenManager_PreLoadPresetsTextures(value4, (self + 0x540), value3, value2, *reinterpret_cast<uint32_t*>((self + 0x510)));
 }
 }   // namespace ns_BGSChargenUtils_PreLoadAllPresetTextures
 
@@ -531,14 +530,12 @@ void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pTargetNPC);
     if (!(value1 == 0)) {
         TESNPC_CopyMorphAndHeadDataFromNPC(arCopyTo, value1);
-        const uint64_t value3 = pPlayer;
-        const uint64_t callResult2 = Actor_GetNPC(value3);
+        const uint64_t callResult2 = Actor_GetNPC(pPlayer);
         if (!(arCopyTo != callResult2)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
             const uint64_t value6 = pPlayer;
             if (!(value5 == 0)) {
-                const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0xd00);
-                BGSCharacterTint_Entries_CopyFrom(value7, value5);
+                BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(value6 + 0xd00), value5);
                 return;
             }
             PlayerCharacter_FreeTintingData(value6, value5);
@@ -667,10 +664,8 @@ void TESNPC_SetMorphWeight(char*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSChargenUtils_SetWeight(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
-    TESNPC_SetMorphWeight(value1);
-    char* value3 = *reinterpret_cast<char**>((self + 0x60));
-    reinterpret_cast<TESNPC*>(value3)->AddChange(0x4000);
+    TESNPC_SetMorphWeight(*reinterpret_cast<char**>((self + 0x60)));
+    reinterpret_cast<TESNPC*>(*reinterpret_cast<char**>((self + 0x60)))->AddChange(0x4000);
     *((self + 0x516)) = 0x1;
 }
 }   // namespace ns_BGSChargenUtils_SetWeight
@@ -1770,8 +1765,7 @@ void BGSChargenUtils::RandomizeHead()
     int value6;
     if (pComplexionsA->iSize != 0)
     {
-        int result4 = BSRandom_UnsignedInt_uint_2(0, pComplexionsA->iSize);
-        value6 = result4;
+        value6 = BSRandom_UnsignedInt_uint_2(0, pComplexionsA->iSize);
     }
     else
     {
@@ -1793,8 +1787,7 @@ void BGSChargenUtils::RandomizeHead()
             int value13;
             if (cur2->m0 != 0)
             {
-                int result8 = BSRandom_UnsignedInt_uint_2(0, cur2->m0);
-                value13 = result8;
+                value13 = BSRandom_UnsignedInt_uint_2(0, cur2->m0);
             }
             else
             {
@@ -1822,8 +1815,7 @@ uint32_t BGSChargenUtils_GetFacialBoneRegionCount(const BGSChargenUtils* self)
     if (!(value4 == 0)) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x40);
         if (!(value5 == 0)) {
-            const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x10);
-            return value6;
+            return *reinterpret_cast<const uint32_t*>(value5 + 0x10);
         }
         return 0;
     }
@@ -3853,8 +3845,7 @@ void TESNPC_ResetMorphSliderValues(TESNPC*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSChargenUtils_ResetFacialMorphSliders(BGSChargenUtils* self)
 {
-    TESNPC* value1 = self->pTargetNPC;
-    TESNPC_ResetMorphSliderValues(value1);
+    TESNPC_ResetMorphSliderValues(self->pTargetNPC);
     self->bNeedsFullUpdate = true;
 }
 
@@ -4399,8 +4390,7 @@ uint64_t BGSLocalizedString_QString(uint64_t);
 
 uint64_t BGSChargenUtils_GetFacePartCustomizationGroupName(layout::BGSChargenUtils* self, uint64_t auiGroupIndex)
 {
-    const uint32_t value1 = self->FacePartCustomizationGroupsA.iSize;
-    if (!(static_cast<uint32_t>(auiGroupIndex) >= value1)) {
+    if (!(static_cast<uint32_t>(auiGroupIndex) >= self->FacePartCustomizationGroupsA.iSize)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupsA.pBuffer);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
         return BGSLocalizedString_QString(value3);
@@ -4412,12 +4402,10 @@ uint64_t BGSChargenUtils_GetFacePartCustomizationGroupName(layout::BGSChargenUti
 // @f4 0x140cafbf0  game/misc/ChargenUtils.cpp:1299
 uint32_t BGSChargenUtils_GetFacePartCustomizationEntryCount(layout::BGSChargenUtils* self, uint64_t auiGroupIndex)
 {
-    const uint32_t value1 = self->FacePartCustomizationGroupEntriesA.iSize;
-    if (!(static_cast<uint32_t>(auiGroupIndex) >= value1)) {
+    if (!(static_cast<uint32_t>(auiGroupIndex) >= self->FacePartCustomizationGroupEntriesA.iSize)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x10);
-        return value4;
+        return *reinterpret_cast<const uint32_t*>(value3 + 0x10);
     }
     return 0;
 }
@@ -4464,8 +4452,7 @@ const char* BGSChargenUtils::GetFacePartCustomizationEntryName(uint32_t auiGroup
 // @f4 0x140cafc60  game/misc/ChargenUtils.cpp:1329
 uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(layout::BGSChargenUtils* self, uint64_t auiGroupIndex, uint64_t auiEntryIndex)
 {
-    const uint32_t value1 = self->FacePartCustomizationGroupEntriesA.iSize;
-    if (!(static_cast<uint32_t>(auiGroupIndex) >= value1)) {
+    if (!(static_cast<uint32_t>(auiGroupIndex) >= self->FacePartCustomizationGroupEntriesA.iSize)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x10);
@@ -4473,8 +4460,7 @@ uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(layout::BGSChargenUti
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + (static_cast<uint64_t>(static_cast<uint32_t>(auiEntryIndex)) * 8));
             if (!(value6 == 0)) {
-                const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6 + 0x18);
-                return value7;
+                return *reinterpret_cast<const uint32_t*>(value6 + 0x18);
             }
             return BGSCharacterTint::Slot_Count;
         }
@@ -6276,8 +6262,7 @@ uint64_t Actor_Reset3D(Actor*, uint32_t, uint32_t, uint8_t, uint32_t);
 
 void BGSChargenUtils_ForceFullUpdate(layout::BGSChargenUtils* self)
 {
-    Actor* value1 = self->rTargetActor;
-    Actor_Reset3D(value1, 0, 0, 1, 0);
+    Actor_Reset3D(self->rTargetActor, 0, 0, 1, 0);
 }
 
 // @f4 0x140cb0e80  game/misc/ChargenUtils.cpp:1763
@@ -6738,14 +6723,12 @@ extern char* pPlayer;
 void CopyNPCFaceData(char* arCopyTo)
 {
     TESNPC_CopyMorphAndHeadDataFromNPC();
-    char* value2 = pPlayer;
-    char* result3 = Actor_GetNPC(value2);
+    char* result3 = Actor_GetNPC(pPlayer);
     if (arCopyTo == result3) {
         char* value4 = *reinterpret_cast<char**>((arCopyTo + 0x300));
         char* value5 = pPlayer;
         if (value4 != 0) {
-            char* value6 = *reinterpret_cast<char**>((value5 + 0xD00));
-            BGSCharacterTint_Entries_CopyFrom(value6, value4);
+            BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<char**>((value5 + 0xD00)), value4);
             return;
         }
         PlayerCharacter_FreeTintingData(value5, value4);
@@ -6803,21 +6786,17 @@ uint8_t CopyNPCFaceDataToActor(uint64_t arCopyTo, uint64_t apNPCToCopyFrom)
     if (!(callResult131 == 0)) {
         if (!(apNPCToCopyFrom == 0)) {
             TESNPC_CopyMorphAndHeadDataFromNPC(callResult131, apNPCToCopyFrom);
-            const uint64_t value421 = pPlayer;
-            const uint64_t callResult491 = Actor_GetNPC(value421);
+            const uint64_t callResult491 = Actor_GetNPC(pPlayer);
             if (!(callResult131 != callResult491)) {
                 const uint64_t value591 = *reinterpret_cast<const uint64_t*>(callResult131 + 0x300);
                 const uint64_t value661 = pPlayer;
                 if (!(value591 == 0)) {
-                    const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value661 + 0xd00);
-                    BGSCharacterTint_Entries_CopyFrom(value781, value591);
+                    BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(value661 + 0xd00), value591);
                 } else {
                     PlayerCharacter_FreeTintingData(value661, value591);
                 }
             }
-            const uint64_t value971 = *reinterpret_cast<const uint64_t*>(callResult131);
             reinterpret_cast<TESActorBase*>(callResult131)->AddChange(0x800);
-            const uint64_t value1111 = *reinterpret_cast<const uint64_t*>(callResult131);
             reinterpret_cast<DispatchInterface_7a*>(callResult131)->AddChange(0x4000);
             return 1;
         } else {
@@ -12463,8 +12442,7 @@ struct BSTScatterTableEntry   // the members used here
 void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(BSTScatterTableEntry* apEntry, char* apNext, char* aKey, AxisRemappingData* aValue)
 {
     if (apEntry != 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>(aKey);
-        apEntry->Key = value1;
+        apEntry->Key = *reinterpret_cast<uint32_t*>(aKey);
         uint32_t value2 = aValue->AxisMap[0];
         apEntry->Value.AxisMap[0] = value2;
         uint32_t value3 = aValue->AxisMap[1];
@@ -12487,8 +12465,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(BSTScatterTableEntry* 
 void BSTScatterTableKernel_ConstructEntry_LooksMenuEvent(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
     if (apEntry != 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>(aKey);
-        *reinterpret_cast<uint32_t*>(apEntry) = value1;
+        *reinterpret_cast<uint32_t*>(apEntry) = *reinterpret_cast<uint32_t*>(aKey);
         uint32_t value2 = *reinterpret_cast<uint32_t*>(aValue);
         *reinterpret_cast<char**>((apEntry + 0x8)) = apNext;
         *reinterpret_cast<uint32_t*>((apEntry + 0x4)) = value2;
@@ -12516,8 +12493,7 @@ void BSTScatterTableKernel_ConstructEntry_Template(void* apEntry, void* apNext, 
         void* ptr = *(void**)aKey;
         *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

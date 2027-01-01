@@ -251,8 +251,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 void PipboyInventoryMenu_EnableItem3D()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-    char* result2 = InterfaceStrings_QInventoryMenu();
-    Inventory3DManager_EnableRendering((value1 + 0x40), result2);
+    Inventory3DManager_EnableRendering((value1 + 0x40), InterfaceStrings_QInventoryMenu());
 }
 }   // namespace ns_PipboyInventoryMenu_EnableItem3D
 
@@ -479,8 +478,7 @@ void PipboyInventoryMenu_ToggleComponentFavorite()
 {
     TESForm* result1 = TESForm_GetFormByNumericID();
     if (result1 != 0) {
-        uint8_t value2 = result1->cFormType;
-        if (value2 == 8) {
+        if (result1->cFormType == 8) {
             char* value3 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
             FavoritesManager_ToggleComponentFavorite(value3, reinterpret_cast<char*>(result1));
             UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuAssign");

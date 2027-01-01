@@ -88,10 +88,8 @@ void PipboySubMenu_InvalidateData(char* self)
     char* value2 = *reinterpret_cast<char**>((self + 0x10));
     uint32_t value3 = *reinterpret_cast<uint32_t*>((value2 + 0x8));
     char* value4 = *reinterpret_cast<char**>((value2 + 0x10));
-    char* value5 = *reinterpret_cast<char**>(value2);
-    uint32_t value6 = value3 & 0x8f;
-    bool value7 = value6 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateData", 0, 0, value7);
+    bool value7 = (value3 & 0x8f) == 0xA;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(*reinterpret_cast<char**>(value2), value4, 0, "InvalidateData", 0, 0, value7);
     etMemContextS = value1;
 }
 }   // namespace ns_PipboySubMenu_InvalidateData

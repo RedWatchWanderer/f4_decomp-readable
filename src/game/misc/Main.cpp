@@ -4245,13 +4245,11 @@ extern void* imp_WaitForSingleObject;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool InitGameDataThread_IsActive()
 {
-    char* value1 = InitGameDataThread_pInstance;
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x50));
+    if (InitGameDataThread_pInstance != 0) {
+        char* value2 = *reinterpret_cast<char**>((InitGameDataThread_pInstance + 0x50));
         uint32_t result3 = reinterpret_cast<uint32_t (*)(char*, uint32_t)>(imp_WaitForSingleObject)(value2, 0);
         if (result3 == 0) {
-            char* value4 = InitGameDataThread_pInstance;
-            BSThread_Close(value4);
+            BSThread_Close(InitGameDataThread_pInstance);
             return false;
         }
         return true;
@@ -6903,7 +6901,6 @@ void BSTSingletonSDMBase_KillSDM_UI_BSTSingletonSDMOpStaticBuffer()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[1](value1, 0);
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = 0;
     }
@@ -9047,15 +9044,11 @@ extern void* imp_WaitForSingleObjectEx;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool VMInitThread_WaitEnd(char* arg0, uint32_t arg1)
 {
-    char* value1 = VMInitThread_pInstance;
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x50));
-        uint32_t value3 = arg1 | 0xffffffff;
-        reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value2, value3, 0);
-        char* value5 = VMInitThread_pInstance;
-        if (value5 != 0) {
-            char* value6 = *reinterpret_cast<char**>(value5);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value5))[0](value5, 1);
+    if (VMInitThread_pInstance != 0) {
+        char* value2 = *reinterpret_cast<char**>((VMInitThread_pInstance + 0x50));
+        reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value2, arg1 | 0xffffffff, 0);
+        if (VMInitThread_pInstance != 0) {
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(VMInitThread_pInstance))[0](VMInitThread_pInstance, 1);
         }
         VMInitThread_pInstance = 0;
     }

@@ -724,10 +724,8 @@ extern void* imp_stricmp;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CookingMenu_lambda_49c371bf_operator_call(char* self, char* arObj1, char* arObj2)
 {
-    char* value1 = *reinterpret_cast<char**>((arObj2 + 0x8));
-    char* result2 = BGSKeyword_GetDisplayName(value1);
-    char* value3 = *reinterpret_cast<char**>((arObj1 + 0x8));
-    char* result4 = BGSKeyword_GetDisplayName(value3);
+    char* result2 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj2 + 0x8)));
+    char* result4 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj1 + 0x8)));
     reinterpret_cast<void (*)(char*, char*)>(imp_stricmp)(result4, result2);
 }
 }   // namespace ns_CookingMenu_lambda_49c371bf_operator_call
@@ -740,10 +738,8 @@ extern void* imp_stricmp;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CookingMenu_lambda_49c371bf_helper_func_cdecl(char* arObj1, char* arObj2)
 {
-    char* value1 = *reinterpret_cast<char**>((arObj2 + 0x8));
-    char* result2 = BGSKeyword_GetDisplayName(value1);
-    char* value3 = *reinterpret_cast<char**>((arObj1 + 0x8));
-    char* result4 = BGSKeyword_GetDisplayName(value3);
+    char* result2 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj2 + 0x8)));
+    char* result4 = BGSKeyword_GetDisplayName(*reinterpret_cast<char**>((arObj1 + 0x8)));
     reinterpret_cast<void (*)(char*, char*)>(imp_stricmp)(result4, result2);
 }
 }   // namespace ns_CookingMenu_lambda_49c371bf_helper_func_cdecl

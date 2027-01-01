@@ -91,13 +91,10 @@ unsigned int Json_Value_asUInt(unsigned __int64);
 void ToggleComponentFavoriteCommand_Init(ToggleComponentFavoriteCommand* apThis, unsigned __int64 arParams)
 {
 	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
-	unsigned __int64 v0 = jsoncpp;
-	unsigned int asUInt = Json_Value_asUInt(v0);
+	unsigned int asUInt = Json_Value_asUInt(jsoncpp);
 	apThis->uiComponentID = (unsigned int)asUInt;
-	unsigned __int64 v1 = asUInt;
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(arParams, 1);
-	unsigned __int64 v2 = jsoncpp2;
-	unsigned int asUInt2 = Json_Value_asUInt(v2);
+	unsigned int asUInt2 = Json_Value_asUInt(jsoncpp2);
 	unsigned __int64 v3 = asUInt2;
 	apThis->uiInventoryVersion = (unsigned int)v3;
 }

@@ -948,9 +948,8 @@ void BGSSaveLoadChangesMap_GetChangeFlags(char*, char*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* BGSSaveLoadGame_GetChangeFlags(char* arg0, char* arg1, char* apForm)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((apForm + 0x14));
     char* value2 = *reinterpret_cast<char**>((arg0 + 0x350));
-    BGSSaveLoadChangesMap_GetChangeFlags(value2, arg1, value1);
+    BGSSaveLoadChangesMap_GetChangeFlags(value2, arg1, *reinterpret_cast<uint32_t*>((apForm + 0x14)));
     return arg1;
 }
 }   // namespace ns_BGSSaveLoadGame_GetChangeFlags
@@ -1153,8 +1152,7 @@ void BGSSaveLoadChangesMap_RemoveChanges(char*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x350));
-    BGSSaveLoadChangesMap_RemoveChanges(value1, aiFormID);
+    BGSSaveLoadChangesMap_RemoveChanges(*reinterpret_cast<char**>((self + 0x350)), aiFormID);
     char* value3 = *reinterpret_cast<char**>((self + 0x358));
     if (value3 != 0) {
         BGSSaveLoadChangesMap_RemoveChanges(value3, aiFormID);
@@ -1178,8 +1176,7 @@ void BGSSaveLoadGame_RevertAllChanges(BGSSaveLoadGame* self)
     BGSSaveLoadGlobalData_RevertGlobalData(1);
     BGSSaveLoadGame_RevertCurrentChanges(self, 0, 0);
     BGSSaveLoadGame_PerformQueuedInitPackageLocations(self);
-    const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_Calendar;
-    Calendar_SetRawDaysPassed(value6);
+    Calendar_SetRawDaysPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
     self->iGlobalFlags = (self->iGlobalFlags & 0xfffffffdu);
 }
 
@@ -1829,11 +1826,9 @@ char* BGSSaveLoadChangesMap_GetChangeBuffer(char*, uint64_t*, uint32_t);
 bool BGSSaveLoadGame_IsFormUnloaded(char* self, uint32_t aiFormID)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>((self + 0x350));
-    char* result2 = BGSSaveLoadChangesMap_GetChangeBuffer(value1, &out1, aiFormID);
+    char* result2 = BGSSaveLoadChangesMap_GetChangeBuffer(*reinterpret_cast<char**>((self + 0x350)), &out1, aiFormID);
     char* value3 = *reinterpret_cast<char**>(result2);
-    bool value4 = value3 != 0;
-    return value4;
+    return value3 != 0;
 }
 
 // @f4 0x140cde3d0  game/savegame/BGSSaveLoadGame.cpp:1894
@@ -1943,8 +1938,7 @@ void AddUnique_BSPointerHandle_TESObjectREFR(char*, char*);
 void BGSSaveLoadGame_QueueMoveToEditorLocation(char* self, char* arRef)
 {
     uint64_t out1;
-    char* result1 = TESObjectREFR_GetHandle(arRef, &out1);
-    AddUnique_BSPointerHandle_TESObjectREFR((self + 0xC8), result1);
+    AddUnique_BSPointerHandle_TESObjectREFR((self + 0xC8), TESObjectREFR_GetHandle(arRef, &out1));
 }
 }   // namespace ns_BGSSaveLoadGame_QueueMoveToEditorLocation
 
@@ -2103,7 +2097,6 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
     __int64 ptr2;
     __int64 ptr3;
     __int64 value4;
-    __int64 value5;
     value = *(int *)&((fields::Actor *)apActor)->iFormID;
     BSCRC32_GenerateCRC_2((__int64)&value2, value, 0);
     value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
@@ -2127,9 +2120,8 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
                 *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
                 return;
             }
-            value5 = ptr3;
             *(__int64*)(ptr + 8) = 0;
-            ((Callback)imp_memcpy_s)(ptr, 16, value5, 16);
+            ((Callback)imp_memcpy_s)(ptr, 16, ptr3, 16);
             *(__int64*)(ptr3 + 8) = 0;
             *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
         }
@@ -4431,15 +4423,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadUtilities_ScrapBuffer_4096_dtor(ScrapBuffer* self)
 {
-    char* value1 = self->pBuffer;
-    if (value1 != reinterpret_cast<char*>(self)) {
-        uint32_t value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+    if (self->pBuffer != reinterpret_cast<char*>(self)) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         char* result4 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        char* value5 = self->pBuffer;
-        ScrapHeap_Deallocate(result4, value5);
+        ScrapHeap_Deallocate(result4, self->pBuffer);
     }
 }
 }   // namespace ns_BGSSaveLoadUtilities_ScrapBuffer_4096_dtor
@@ -4575,10 +4564,8 @@ uint32_t GatherSaveFormsFunctor_operator_call(char* arg0, char* aiFormID, char* 
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arChanges);
-    out1.f0 = value1;
-    char* value2 = *reinterpret_cast<char**>((arChanges + 0x8));
-    out1.f8 = value2;
+    out1.f0 = *reinterpret_cast<uint32_t*>(arChanges);
+    out1.f8 = *reinterpret_cast<char**>((arChanges + 0x8));
     BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges(arg0, aiFormID, &out1);
     return BSContainer::Continue;
 }

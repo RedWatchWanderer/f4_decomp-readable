@@ -1197,17 +1197,14 @@ uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, cha
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
-    bool value3 = result2 == 0;
-    return value3;
+    return result2 == 0;
 }
 
 // @f4 0x140d331a0  game/misc/DeferredDeleter.cpp:61
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     return result2 == 0;
 }

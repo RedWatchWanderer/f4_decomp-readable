@@ -149,10 +149,8 @@ extern uint32_t iSaveGameFormTypeCount;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFormInfo_GetFormType(BGSSaveLoadFormInfo* self)
 {
-    uint8_t value1 = self->cData;
-    uint8_t value2 = value1 & 0x3f;
-    uint32_t value3 = iSaveGameFormTypeCount;
-    if (value2 < value3) {
+    uint8_t value2 = self->cData & 0x3f;
+    if (value2 < iSaveGameFormTypeCount) {
         uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + value2 * 4));
         return value4;
     }
@@ -2232,8 +2230,7 @@ void NiTMapBase_dtor_ENUM_FORM_ID(char* self)
 {
     *reinterpret_cast<char**>(self) = NiTMapBase_vftable_ENUM_FORM_ID;
     NiTMapBase_RemoveAll_ENUM_FORM_ID(self);
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<char**>((self + 0x10)));
 }
 }   // namespace ns_NiTMapBase_dtor_ENUM_FORM_ID
 
@@ -2699,12 +2696,9 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint6
 void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
     if (apEntry != 0) {
-        char* value1 = *reinterpret_cast<char**>(aKey);
-        *reinterpret_cast<char**>(apEntry) = value1;
-        char* value2 = *reinterpret_cast<char**>(aValue);
-        *reinterpret_cast<char**>((apEntry + 0x8)) = value2;
-        char* value3 = *reinterpret_cast<char**>((aValue + 0x8));
-        *reinterpret_cast<char**>((apEntry + 0x10)) = value3;
+        *reinterpret_cast<char**>(apEntry) = *reinterpret_cast<char**>(aKey);
+        *reinterpret_cast<char**>((apEntry + 0x8)) = *reinterpret_cast<char**>(aValue);
+        *reinterpret_cast<char**>((apEntry + 0x10)) = *reinterpret_cast<char**>((aValue + 0x8));
         char* value4 = *reinterpret_cast<char**>((aValue + 0x10));
         *reinterpret_cast<char**>((apEntry + 0x20)) = apNext;
         *reinterpret_cast<char**>((apEntry + 0x18)) = value4;

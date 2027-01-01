@@ -3038,8 +3038,7 @@ uint64_t BSTScatterTableEntry_operator_assign_StatsEventList(uint64_t self, uint
         *reinterpret_cast<uint64_t*>(self + 0x8) = value211;
         BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(value251);
     }
-    const uint64_t value511 = *reinterpret_cast<const uint64_t*>(aRhs + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value511;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(aRhs + 0x10);
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_StatsEventList

@@ -1314,8 +1314,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap(char*
     if (apItem != 0) {
         BGSCellNumericIDArrayMap_Clear(apItem);
         BSTScatterTableBase_dtor_uint_BSTArray((apItem + 0x8));
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(apItem, false);

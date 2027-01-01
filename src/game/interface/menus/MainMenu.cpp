@@ -500,7 +500,6 @@ bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(uint8_t *, char *, ui
 uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 {
     uint8_t MVar1;
-    bool v2;
     uint8_t *v3;
     uint8_t *this_00;
 
@@ -520,8 +519,7 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
                 return Continue;
             }
             this_00 = ((uint8_t *)&(BSSystemUtility::QInstance()));
-            v2 = ((BSSystemUtility *)(this_00))->GetUserSignedIn();
-            if (v2) {
+            if (((BSSystemUtility *)(this_00))->GetUserSignedIn()) {
                 ((MainMenu *)(self + -0x228))->ShowGamerTagAndIcon(true);
                 ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self + -0x208)))->Invoke((void *)(*(uint8_t **)(self + -0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), (char const *)("ReturnToMainState"), (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self + -0x200) & 0x8f) == 10);
             }
@@ -613,13 +611,10 @@ extern char* StartMenuBase_pMenu_S;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_CreateContinueConfirmation()
 {
-    char* value1 = StartMenuBase_pMenu_S;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x28));
-    char* value3 = *reinterpret_cast<char**>((value1 + 0x30));
-    char* value4 = *reinterpret_cast<char**>((value1 + 0x20));
-    uint32_t value5 = value2 & 0x8f;
-    bool value6 = value5 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value4, value3, 0, "ConfirmContinue", 0, 0, value6);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((StartMenuBase_pMenu_S + 0x28));
+    char* value3 = *reinterpret_cast<char**>((StartMenuBase_pMenu_S + 0x30));
+    char* value4 = *reinterpret_cast<char**>((StartMenuBase_pMenu_S + 0x20));
+    Scaleform_GFx_Value_ObjectInterface_Invoke(value4, value3, 0, "ConfirmContinue", 0, 0, (value2 & 0x8f) == 0xA);
 }
 }   // namespace ns_MainMenu_CreateContinueConfirmation
 
@@ -655,14 +650,12 @@ void MainMenu::ContinueLastSavedGame()
 	eMainMenuExitCondition = ::MainMenu::MMEC_CONTINUE;
 	AppResourceCaching_Pause();
 	unsigned __int64 doBeforeNewOrLoad = Main_DoBeforeNewOrLoad();
-	unsigned __int64 v0 = doBeforeNewOrLoad;
 	Main_bGameSystemsShouldUpdate = 1;
 	return;
 	}
 	unsigned __int64 refreshMenu = InterfaceStrings_QRefreshMenu();
-	unsigned __int64 v1 = refreshMenu;
 	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
-	BSUIMessageData_SendUIStringBoolMessage(mainMenu, UIMT_UPDATE, v1, 1);
+	BSUIMessageData_SendUIStringBoolMessage(mainMenu, UIMT_UPDATE, refreshMenu, 1);
 	UISaveLoadManager_ResetSaveList(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
 }
 }   // namespace ns_MainMenu_ContinueLastSavedGame
@@ -905,13 +898,10 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_SaveSettings_Derived(MainMenu* self)
 {
-    uint8_t value1 = self->CurrentDisplayDifficultyLevel.hasValue;
-    if (value1 != 0) {
+    if (self->CurrentDisplayDifficultyLevel.hasValue != 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->CurrentDisplayDifficultyLevel);
-        char* value3 = pPlayer;
-        PlayerCharacter_SetDifficultyLevel(value3, value2, 0, 0);
-        uint8_t value5 = self->CurrentDisplayDifficultyLevel.hasValue;
-        if (value5 != 0) {
+        PlayerCharacter_SetDifficultyLevel(pPlayer, value2, 0, 0);
+        if (self->CurrentDisplayDifficultyLevel.hasValue != 0) {
             self->CurrentDisplayDifficultyLevel.hasValue = false;
         }
     }
@@ -3684,16 +3674,12 @@ void BSSystemUtility_SetNoUserWarningCallback(char* self, char* val)
     std_function_void_cdecl_void_operator_assign((self + 0xC0));
     char* value2 = *reinterpret_cast<char**>((val + 0x18));
     if (value2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(value2);
-        bool value4 = value2 != val;
-        (*reinterpret_cast<void (***)(char*, bool)>(value2))[4](value2, value4);
+        (*reinterpret_cast<void (***)(char*, bool)>(value2))[4](value2, value2 != val);
         *reinterpret_cast<char**>((val + 0x18)) = 0;
     }
     char* value7 = *reinterpret_cast<char**>((val + 0x18));
     if (value7 != 0) {
-        char* value8 = *reinterpret_cast<char**>(value7);
-        bool value9 = value7 != val;
-        (*reinterpret_cast<void (***)(char*, bool)>(value7))[4](value7, value9);
+        (*reinterpret_cast<void (***)(char*, bool)>(value7))[4](value7, value7 != val);
         *reinterpret_cast<char**>((val + 0x18)) = 0;
     }
 }

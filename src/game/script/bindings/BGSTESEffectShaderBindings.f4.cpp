@@ -50,7 +50,6 @@ public:
 void GameScript_BindTESEffectShaderToScript(uint8_t *apVM)
 {
     uint8_t *self;
-    uint64_t v2;
     uint8_t *this_00;
     uint64_t v3;
     bool v5;
@@ -62,8 +61,7 @@ void GameScript_BindTESEffectShaderToScript(uint8_t *apVM)
     }
     self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
     v3 = 0;
-    v2 = v3;
-    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != (uint8_t *)0x0 ? BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor (self,"Play","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Play),apVM) : v2));
+    (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != (uint8_t *)0x0 ? BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor (self,"Play","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Play),apVM) : v3));
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }

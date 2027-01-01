@@ -221,8 +221,7 @@ void VignetteMenu_Call(char* self, char* arParams)
     char* value1 = *reinterpret_cast<char**>((arParams + 0x30));
     if (value1 == 0) {
         char* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        char* result3 = InterfaceStrings_QVignetteMenu();
-        UIMessageQueue_AddMessage(value2, result3, UIMT_HIDE);
+        UIMessageQueue_AddMessage(value2, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     }
 }
 

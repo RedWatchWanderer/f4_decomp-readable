@@ -69,8 +69,7 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 {
     uint16_t value1 = *reinterpret_cast<uint16_t*>((self + 0x8));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        return reinterpret_cast<TESForm*>(value2)->IsReference();
+        return reinterpret_cast<TESForm*>(*reinterpret_cast<char**>(self))->IsReference();
     }
     return 0;
 }
@@ -208,8 +207,7 @@ unsigned char GameScript_IsInContainer_FormOrInventoryObj(FormOrInventoryObj* aV
 	if (aValue->usUniqueID)
 	{
 	unsigned __int64 r0 = aValue->pFormOrContainer->IsReference();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
 	if (aValue->usUniqueID)
 	{

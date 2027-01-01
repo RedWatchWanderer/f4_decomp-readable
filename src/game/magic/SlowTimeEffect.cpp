@@ -658,15 +658,13 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char TargetIsPlayer(Object* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (targetAsActor)
 	{
 	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(arArgs->pTarget);
-	unsigned __int64 v1 = r1;
-	if (v1 == TESObjectREFR_pPlayerRefr)
+	if (r1 == TESObjectREFR_pPlayerRefr)
 	{
 	return 1;
 	}

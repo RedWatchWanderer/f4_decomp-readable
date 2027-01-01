@@ -513,12 +513,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameVM_PreSave(GameVM* self)
 {
-    IVMSaveLoadInterface* v1 = self->pSaveLoadInterface;
-    char* v2 = BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
-    GameScript_CustomEventHandler_PreSave(v2, v1);
-    IVMSaveLoadInterface* v4 = self->pSaveLoadInterface;
-    char* v5 = BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
-    GameScript_LOSEventHandler_PreSave(v5, v4);
+    GameScript_CustomEventHandler_PreSave(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, self->pSaveLoadInterface);
+    GameScript_LOSEventHandler_PreSave(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, self->pSaveLoadInterface);
 }
 }   // namespace ns_GameVM_PreSave
 
@@ -802,46 +798,31 @@ extern char* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameVM_UnregisterForAllEvents_BSTSmartPointer(char* self, char* apObject)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
-    GameScript_AnimCallbackMgr_RemoveAllEvents(value1);
-    char* value3 = *reinterpret_cast<char**>((self + 0x1E0));
+    GameScript_AnimCallbackMgr_RemoveAllEvents(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr);
     char* value4 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
     char* result5 = reinterpret_cast<char*>(reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1E0)->EmptyHandle());
     GameScript_CombatEventHandler_UnregisterForAllHitEvents(value4, apObject, result5);
-    char* value7 = *reinterpret_cast<char**>((self + 0x1E0));
     char* value8 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
     char* result9 = reinterpret_cast<char*>(reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1E0)->EmptyHandle());
     GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(value8, apObject, result9);
     char* value11 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
     GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(value11, apObject);
-    char* value13 = BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
-    GameScript_CustomEventHandler_UnregisterForAllCustomEvents(value13, apObject);
-    char* value15 = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
-    GameScript_DistanceEventHandler_UnregisterForAllDistanceEvents(value15, apObject);
+    GameScript_CustomEventHandler_UnregisterForAllCustomEvents(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, apObject);
+    GameScript_DistanceEventHandler_UnregisterForAllDistanceEvents(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, apObject);
     char* value17 = BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
     GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(value17, apObject);
-    char* value19 = BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
-    GameScript_LOSEventHandler_UnregisterForAllLOSEvents(value19, apObject);
-    char* value21 = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
-    GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(value21, apObject);
-    char* value23 = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
-    GameScript_MenuEventHandler_UnregisterForLooksMenuEvent(value23, apObject);
-    char* value25 = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
-    GameScript_MenuEventHandler_UnregisterForAllTutorialEvents(value25, apObject);
-    char* value27 = BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
-    GameScript_SleepEventHandler_UnregisterObjForEvents(value27, apObject);
-    char* value29 = BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
-    GameScript_TeleportEventHandler_UnregisterObjForEvents(value29, apObject);
-    char* value31 = BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
-    GameScript_TimerEventHandler_CancelAllTimers(value31, apObject);
-    char* value33 = BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
-    GameScript_TimerEventHandler_CancelAllGameTimeTimers(value33, apObject);
+    GameScript_LOSEventHandler_UnregisterForAllLOSEvents(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, apObject);
+    GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, apObject);
+    GameScript_MenuEventHandler_UnregisterForLooksMenuEvent(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, apObject);
+    GameScript_MenuEventHandler_UnregisterForAllTutorialEvents(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, apObject);
+    GameScript_SleepEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler, apObject);
+    GameScript_TeleportEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, apObject);
+    GameScript_TimerEventHandler_CancelAllTimers(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, apObject);
+    GameScript_TimerEventHandler_CancelAllGameTimeTimers(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, apObject);
     char* value35 = BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
     GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(value35, apObject);
-    char* value37 = BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
-    GameScript_WaitEventHandler_UnregisterObjForEvents(value37, apObject);
+    GameScript_WaitEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, apObject);
     char* value39 = *reinterpret_cast<char**>((self + 0xB0));
-    char* value40 = *reinterpret_cast<char**>(value39);
     (*reinterpret_cast<void (***)(char*, char*)>(value39))[42](value39, apObject);
 }
 }   // namespace ns_GameVM_UnregisterForAllEvents_BSTSmartPointer
@@ -1420,17 +1401,13 @@ extern char* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameVM_ForceReleaseObject(char* self, char* aObject)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1E0));
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1E0)->EmptyHandle());
     if (aObject != result2) {
         GameVM_UnregisterForAllEvents_uint64(self, aObject);
         GameScript_ObjectBindPolicy_HandleObjectDeletion((self + 0x288), aObject);
-        char* value5 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-        GameScript_CombatEventHandler_ForceReleaseObject(value5, aObject);
-        char* value7 = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
-        GameScript_DistanceEventHandler_ForceReleaseObject(value7, aObject);
-        char* value9 = BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
-        GameScript_LOSEventHandler_ForceReleaseObject(value9, aObject);
+        GameScript_CombatEventHandler_ForceReleaseObject(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, aObject);
+        GameScript_DistanceEventHandler_ForceReleaseObject(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, aObject);
+        GameScript_LOSEventHandler_ForceReleaseObject(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, aObject);
         GameScript_Profiler_UnregisterObjectForProfile((self + 0x4F0), aObject);
     }
 }
@@ -1525,7 +1502,6 @@ void GameVM_DumpStackFrameToLog(char* self, char* auiStackID, char* auiFrame)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xC0));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*, char*, char*, uint32_t)>(value1))[2](value1, auiStackID, auiFrame, 0);
     }
 }
@@ -1818,8 +1794,7 @@ extern uint8_t bVMEnableProfiling_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameVM_GetProfiler(char* self)
 {
-    uint8_t value1 = bVMEnableProfiling_uValue_str;
-    if (value1 != 0) {
+    if (bVMEnableProfiling_uValue_str != 0) {
         return (self + 0x4F0);
     }
     return 0;
@@ -2068,19 +2043,17 @@ unsigned __int64 GameVM_SendEventToRelated(GameVM*, unsigned __int64, unsigned _
 
 unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, unsigned __int64 asEventName, unsigned __int64 aArgs, unsigned __int64 aFilter, BSTSmartPointer_BSScript_IStackCallbackFunctor* apCallback)
 {
-	IStackCallbackFunctor* v0 = apCallback->pPtr;
-	if (v0)
+	if (apCallback->pPtr)
 	{
-	v0->StartMultiDispatch();
+	apCallback->pPtr->StartMultiDispatch();
 	}
 	pImpl->SendEvent(ahObject, asEventName, aArgs, aFilter, apCallback);
 	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(this, ahObject, asEventName, aArgs, aFilter, apCallback);
-	IStackCallbackFunctor* v1 = apCallback->pPtr;
 	unsigned __int64 v2;
 	v2 = sendEventToRelated;
-	if (v1)
+	if (apCallback->pPtr)
 	{
-	unsigned __int64 r3 = v1->EndMultiDispatch();
+	unsigned __int64 r3 = apCallback->pPtr->EndMultiDispatch();
 	v2 = r3;
 	}
 	return v2;
@@ -4988,8 +4961,7 @@ void BSScript_Object_IncRef(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameVM_lambda_f3f42e8e_operator_call(char* self, char* apObj)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = BSTObjectArena_Reserve_Object(value1);
+    char* result2 = BSTObjectArena_Reserve_Object(*reinterpret_cast<char**>(self));
     if (result2 != 0) {
         *reinterpret_cast<char**>(result2) = apObj;
         if (apObj != 0) {
@@ -5173,7 +5145,6 @@ void BGSGameVM_lambda_381c7b3e_operator_call(char* self, char* aMessage)
     BSFixedString_ctor(&out2);
     char* value2 = *reinterpret_cast<char**>((self + 0x8));
     char* value3 = *reinterpret_cast<char**>(self);
-    char* value4 = *reinterpret_cast<char**>((value2 + 0x1E0));
     reinterpret_cast<GameScript::HandlePolicy*>(value2 + 0x1E0)->ConvertHandleToString(reinterpret_cast<unsigned __int64>(value3), *reinterpret_cast<BSFixedString*>(&out2));
     buffer.f400 = 0;
     buffer.f408 = 0;
@@ -5197,8 +5168,7 @@ void BSFixedString_ctor_2(char*, void*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* BGSGameVM_lambda_452e3826_ctor(lambda_452e3826* self, char* _AObject, void* _AScriptName, char* _This)
 {
-    char* v1 = *reinterpret_cast<char**>(_AObject);
-    *reinterpret_cast<char**>(&self->aObject) = v1;
+    *reinterpret_cast<char**>(&self->aObject) = *reinterpret_cast<char**>(_AObject);
     BSFixedString_ctor_2((reinterpret_cast<char*>(&self->aScriptName)), _AScriptName);
     self->__this = reinterpret_cast<GameVM*>(_This);
     return reinterpret_cast<char*>(self);
@@ -8470,9 +8440,8 @@ void BSScript_Object_IncRef(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t std_Callable_obj_ApplyX_Object(char* self, char* _V0)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(_V0);
-    char* result3 = BSTObjectArena_Reserve_Object(value1);
+    char* result3 = BSTObjectArena_Reserve_Object(*reinterpret_cast<char**>(self));
     if (result3 != 0) {
         *reinterpret_cast<char**>(result3) = value2;
         if (value2 != 0) {
@@ -9011,8 +8980,7 @@ uint64_t EffectEventRelayFunctor_ctor(uint64_t self, uint64_t asEventName, uint6
     *reinterpret_cast<uint64_t*>(self + 0x18) = aFilter;
     *reinterpret_cast<uint64_t*>(self + 0x8) = aArgs;
     *reinterpret_cast<uint64_t*>(self + 0x10) = arVM;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apCallback);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value5;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(apCallback);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apCallback);
     if (value7 == 0) {
         return self;
@@ -10901,7 +10869,6 @@ void EventCallbackAdapter_dtor(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
@@ -11045,7 +11012,6 @@ void LatentCallback_dtor(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
@@ -11604,7 +11570,6 @@ extern Type* appMain;
 
 void ExitToMainMenuCallback_operator_call()
 {
-	Type* v0 = appMain;
 	appMain->u25 = 1;
 }
 }   // namespace ns_ExitToMainMenuCallback_operator_call

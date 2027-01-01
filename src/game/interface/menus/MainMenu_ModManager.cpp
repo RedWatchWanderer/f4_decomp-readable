@@ -587,8 +587,7 @@ void ModManager_AttemptToCloseManager(char*);
 void StartMenuBase_AttemptCloseModManager(StartMenuBase* self)
 {
     uint32_t value1 = self->MenuObj.Type;
-    uint32_t value2 = value1 & 0x8f;
-    if (value2 == 0xA) {
+    if ((value1 & 0x8f) == 0xA) {
         ModManager_AttemptToCloseManager((reinterpret_cast<char*>(&self->MenuObj)));
     }
 }
@@ -7900,10 +7899,8 @@ BSUserContent::~BSUserContent()
         void* value7 = sub->pBuffer;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->pBuffer;
-            int value3 = sub->m10;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = sub->pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPlatform_BSUserContent_ReleaseNote_dtor(cur);
@@ -8263,8 +8260,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
 {
     char* value1 = self->sId.pString;
     if (value1 != 0) {
-        int value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -8272,8 +8268,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value5 = self->sUpdated.pString;
     if (value5 != 0) {
-        int value6 = MemoryManager_Instance_uiinitFence;
-        if (value6 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
@@ -8281,8 +8276,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value9 = self->sPublished.pString;
     if (value9 != 0) {
-        int value10 = MemoryManager_Instance_uiinitFence;
-        if (value10 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value9, false);
@@ -8290,8 +8284,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value13 = self->sVersionName.pString;
     if (value13 != 0) {
-        int value14 = MemoryManager_Instance_uiinitFence;
-        if (value14 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value13, false);
@@ -8299,8 +8292,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value17 = self->sDescription.pString;
     if (value17 != 0) {
-        int value18 = MemoryManager_Instance_uiinitFence;
-        if (value18 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);

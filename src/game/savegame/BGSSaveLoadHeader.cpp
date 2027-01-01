@@ -440,9 +440,8 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadFileEntry_SetPlayTime(BGSSaveLoadFileEntry* self, char* apString)
 {
-    uint32_t value1 = MemoryManager_Instance_uiinitFence;
     char* value2 = self->pPlayTime;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
@@ -479,9 +478,8 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadFileEntry_SetRaceName(BGSSaveLoadFileEntry* self, char* apString)
 {
-    uint32_t value1 = MemoryManager_Instance_uiinitFence;
     char* value2 = self->pRaceName;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);

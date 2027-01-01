@@ -110,8 +110,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
         {
             void* result4 = BSFixedString_QString(&arRolloverParams->m8);
             ButtonHintData_SetButtonVisible(&m3e0, 1);
-            void* result6 = BSFixedStringCS_ctor_char(&tmp, result4);
-            ButtonHintData_SetButtonText(&m3e0, result6);
+            ButtonHintData_SetButtonText(&m3e0, BSFixedStringCS_ctor_char(&tmp, result4));
             BSFixedStringCS_dtor(&tmp);
             ButtonHintData_SetButtonDisabled(&m3e0, (arRolloverParams->ActivateButtonEnabled == 0));
         }
@@ -134,8 +133,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
         {
             void* result19 = BSFixedString_QString(&arRolloverParams->m10);
             ButtonHintData_SetButtonVisible(&m478, 1);
-            void* result21 = BSFixedStringCS_ctor_char(&tmp, result19);
-            ButtonHintData_SetButtonText(&m478, result21);
+            ButtonHintData_SetButtonText(&m478, BSFixedStringCS_ctor_char(&tmp, result19));
             BSFixedStringCS_dtor(&tmp);
             ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->SecondaryButtonEnabled == 0));
         }
@@ -144,8 +142,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
             if (arRolloverParams->Holotape != 0)
             {
                 ButtonHintData_SetButtonVisible(&m478, 1);
-                void* result26 = BSFixedStringCS_ctor_char(&tmp, "$PLAY");
-                ButtonHintData_SetButtonText(&m478, result26);
+                ButtonHintData_SetButtonText(&m478, BSFixedStringCS_ctor_char(&tmp, "$PLAY"));
                 BSFixedStringCS_dtor(&tmp);
                 ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->ActivateButtonEnabled == 0));
             }
@@ -1672,18 +1669,15 @@ BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_
 {
     BSTOptional_ShowRolloverParameters* result;
     if (!(arRHS == self)) {
-        const uint8_t value141 = arRHS->hasValue;
-        if (!(value141 == 0)) {
-            const uint8_t value201 = self->hasValue;
-            if (!(value201 == 0)) {
+        if (!(arRHS->hasValue == 0)) {
+            if (!(self->hasValue == 0)) {
                 ShowRolloverParameters_operator_assign();
             } else {
                 ShowRolloverParameters_ctor_HUDRollover();
                 self->hasValue = true;
             }
         } else {
-            const uint8_t value581 = self->hasValue;
-            if (!(value581 == 0)) {
+            if (!(self->hasValue == 0)) {
                 BSFixedString_dtor((reinterpret_cast<uint64_t>(self) + 16));
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x8);
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self));

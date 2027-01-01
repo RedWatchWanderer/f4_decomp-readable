@@ -239,8 +239,7 @@ extern char DamageEffect_vftable[];
 char* DamageEffect_ctor(char* self, char* apCaster, char* apSpell, char* apEffect)
 {
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
-    char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
-    ValueModifierEffect_ctor_ActorValueInfo(self, apCaster, apSpell, apEffect, value2);
+    ValueModifierEffect_ctor_ActorValueInfo(self, apCaster, apSpell, apEffect, *reinterpret_cast<char**>((result1 + 0xD8)));
     *reinterpret_cast<char**>(self) = DamageEffect_vftable;
     return self;
 }

@@ -739,9 +739,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool OwnedController_EffectShouldFaceTarget(OwnedController* self)
 {
-    uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    uint32_t value2 = self->hFacingTarget.iBits;
-    bool value3 = value2 != value1;
+    bool value3 = self->hFacingTarget.iBits != BSUntypedPointerHandle_21_5_hNull;
     return value3;
 }
 }   // namespace ns_OwnedController_EffectShouldFaceTarget
@@ -1148,16 +1146,12 @@ float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReference
         const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value1));
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
         if (!(static_cast<uint8_t>(callResult2) != 0)) {
-            const uint64_t value5 = reinterpret_cast<uint64_t>(self->pEffect);
-            layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(value5);
-            const float value7 = callResult3->data.fDualCastScale;
-            return value7;
+            layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(reinterpret_cast<uint64_t>(self->pEffect));
+            return callResult3->data.fDualCastScale;
         }
-        const float value5 = 1.0f;
-        return value5;
+        return 1.0f;
     }
-    const float value3 = 1.0f;
-    return value3;
+    return 1.0f;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetScale
 
@@ -1464,9 +1458,8 @@ void ActiveEffectReferenceEffectController_RemoveHitEffect(ActiveEffectReference
     uint64_t out1;
     layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
     out1 = apHitEffect;
-    layout::BSSimpleList_ReferenceEffect* value2 = value1->pHitEffects;
-    if (value2 != 0) {
-        BSSimpleList_ReferenceEffect_Remove(value2, &out1, 0, 0);
+    if (value1->pHitEffects != 0) {
+        BSSimpleList_ReferenceEffect_Remove(value1->pHitEffects, &out1, 0, 0);
     }
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect
@@ -2303,10 +2296,9 @@ unsigned char WeaponEnchantmentController_IsReadyForAttach(const WeaponEnchantme
 	if (p282)
 	{
 	Result0* r0 = p282->IsNode();
-	Result0* v1 = r0;
-	if (v1)
+	if (r0)
 	{
-	if (v1->u134)
+	if (r0->u134)
 	{
 	return 1;
 	}

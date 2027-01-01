@@ -492,23 +492,18 @@ extern uint32_t S3_PipboyManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_PlayPipboyOpenAnim(layout::PipboyManager* self, char* arMenuToOpen)
 {
-    uint32_t value1 = S3_PipboyManager;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        S3_PipboyManager = value2;
+    if ((S3_PipboyManager & 1) == 0) {
+        S3_PipboyManager = S3_PipboyManager | 1;
         BSFixedString_ctor_char(strpipboyOpened, "pipboyOpened");
         atexit_atonexit(atexit_PipboyManager_PlayPipboyOpenAnim_strpipboyOpened);
     }
-    uint8_t value6 = self->bPipboyOpening;
-    if (value6 == 0) {
+    if (self->bPipboyOpening == 0) {
         self->bPipboyOpening = true;
         BSFixedString_operator_assign((reinterpret_cast<char*>(&self->strMenuToOpen)), arMenuToOpen);
-        char* value8 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-        PlayerCamera_StartPipboyMode(value8, 0);
+        PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
         BSFixedString_operator_assign((reinterpret_cast<char*>(&self->strOpenAnimEvent)), strpipboyOpened);
         PipboyManager_StartAnimationGraphListening(self);
-        char* value12 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueShowPipboy(value12, DO_ACTION_PIPBOY);
+        TaskQueueInterface_QueueShowPipboy(TaskQueueInterface_pInstance, DO_ACTION_PIPBOY);
     }
 }
 }   // namespace ns_PipboyManager_PlayPipboyOpenAnim
@@ -583,32 +578,15 @@ void atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded();
 void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAnim)
 {
     void* result;
-    void* result2;
-    void* result3;
-    void* result4;
     BSFixedString* result5;
-    BSFixedString* result6;
-    void* result7;
     void* result8;
-    void* result9;
     void* result10;
-    void* result11;
-    void* result12;
-    void* result13;
-    void* result14;
     void* value17;
-    void* result15;
-    void* result16;
-    void* result17;
-    void* result18;
-    void* result19;
-    void* result20;
-    void* result21;
     if ((S4_PipboyManager & 1) == 0)
     {
         S4_PipboyManager = S4_PipboyManager | 1;
         result = BSFixedString_ctor_char(strholotapeLoaded, "holotapeLoaded");
-        result2 = atexit_atonexit(atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded);
+        atexit_atonexit(atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded);
     }
     if (bPipboyOpening == 0)
     {
@@ -618,22 +596,19 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        result3 = BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
-        result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
+        atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     result5 = BGSNote_GetNoteProgram(apHolotape);
     void* value14;
     if (result5->pData != BSFixedString_QEmptyString_empty)
     {
-        result6 = BGSNote_GetNoteProgram(apHolotape);
-        result7 = BSFixedString_QString(result6);
-        result8 = BSstristr_BGSModelMaterialSwap(result7, ".swf");
+        result8 = BSstristr_BGSModelMaterialSwap(BSFixedString_QString(BGSNote_GetNoteProgram(apHolotape)), ".swf");
         if (result8 == 0)
         {
             goto L_fd;
         }
-        result9 = InterfaceStrings_QPipboyHolotapeMenu();
-        value14 = result9;
+        value14 = InterfaceStrings_QPipboyHolotapeMenu();
     }
     else
     {
@@ -641,34 +616,30 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
         void* value13;
         if (result10 != 0)
         {
-            result11 = InterfaceStrings_QTerminalMenu();
-            value13 = result11;
+            value13 = InterfaceStrings_QTerminalMenu();
         }
         else
         {
-            result12 = InterfaceStrings_QVoiceHolotape();
-            value13 = result12;
+            value13 = InterfaceStrings_QVoiceHolotape();
         }
         value14 = value13;
     }
-    result13 = BSFixedString_operator_assign(&m190, value14);
+    BSFixedString_operator_assign(&m190, value14);
     L_fd: ;
-    result14 = PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
+    PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
     value17 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    result15 = InterfaceStrings_QSitWaitMenu();
-    result16 = UIMessageQueue_AddMessage(value17, result15, UIMT_UPDATE);
+    UIMessageQueue_AddMessage(value17, InterfaceStrings_QSitWaitMenu(), UIMT_UPDATE);
     if (abNoAnim == 0)
     {
-        result17 = BSFixedString_operator_assign(&m198, strholotapeLoaded);
-        result18 = PipboyManager_StartAnimationGraphListening(this);
+        BSFixedString_operator_assign(&m198, strholotapeLoaded);
+        PipboyManager_StartAnimationGraphListening(this);
         TaskQueueInterface_QueueShowPipboy(TaskQueueInterface_pInstance, DO_ACTION_PIPBOY_LOAD_HOLOTAPE);
         return;
     }
     if (bPipboyOpening == 0)
     {
-        result19 = BSFixedString_QEmptyString();
-        result20 = BSFixedString_operator_assign(&m198, result19);
-        result21 = PipboyManager_OnPipboyOpenAnim(this);
+        BSFixedString_operator_assign(&m198, BSFixedString_QEmptyString());
+        PipboyManager_OnPipboyOpenAnim(this);
     }
 }
 }   // namespace ns_PipboyManager_PlayPipboyLoadHolotapeAnim
@@ -1696,24 +1667,18 @@ void PipboyManager_PlayItemAnimOnClose(layout::PipboyManager* self)
         char* f8;
     };
     Local60 out1;
-    TESBoundObject* value1 = self->pItemAnimOnClose;
-    if (value1 != 0) {
-        char* value2 = pPlayer;
-        char* value3 = *reinterpret_cast<char**>((value2 + 0x300));
-        uint8_t result4 = AIProcess_FindSpecialIdletoPlay(value3, value2, DO_ACTION_ACTIVATE, value1, 0x0);
+    if (self->pItemAnimOnClose != 0) {
+        char* value3 = *reinterpret_cast<char**>((pPlayer + 0x300));
+        uint8_t result4 = AIProcess_FindSpecialIdletoPlay(value3, pPlayer, DO_ACTION_ACTIVATE, self->pItemAnimOnClose, 0x0);
         if (result4 == 0) {
-            TESBoundObject* value5 = self->pItemAnimOnClose;
-            char* value6 = StimpakObject_pForm;
-            if (reinterpret_cast<char*>(value5) != value6) {
-                BGSObjectInstance_ctor_TESForm(&out1, reinterpret_cast<char*>(value5), 0);
-                char* value8 = pPlayer;
+            if (reinterpret_cast<char*>(self->pItemAnimOnClose) != StimpakObject_pForm) {
+                BGSObjectInstance_ctor_TESForm(&out1, reinterpret_cast<char*>(self->pItemAnimOnClose), 0);
                 char* value9 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-                ActorEquipManager_EquipObject(value9, value8, &out1, 0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0);
+                ActorEquipManager_EquipObject(value9, pPlayer, &out1, 0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0);
                 char* value11 = out1.f8;
                 if (value11 != 0) {
                     long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value11 + 0x8)));
                     if (interlockedDecrement == 0) {
-                        char* value13 = *reinterpret_cast<char**>(value11);
                         (*reinterpret_cast<void (***)(char*, uint32_t)>(value11))[0](value11, 1);
                     }
                 }
@@ -1914,8 +1879,7 @@ uint64_t PipboyManager_GetRendererEnabled()
     const uint64_t callResult1 = InterfaceStrings_QPipboyMenu();
     layout::Interface3D_Renderer* prenderer = Interface3D_Renderer_GetByName(callResult1);
     if (!(prenderer == 0)) {
-        const uint8_t value3 = prenderer->bEnabled;
-        return static_cast<uint64_t>(static_cast<uint32_t>(value3));
+        return static_cast<uint64_t>(static_cast<uint32_t>(prenderer->bEnabled));
     }
     return reinterpret_cast<uint64_t>(prenderer);
 }
@@ -2172,8 +2136,7 @@ char* Interface3D_Renderer_Offscreen_QPipboyEffectControl(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_TriggerVScan()
 {
-    char* result1 = InterfaceStrings_QPipboyMenu();
-    char* prenderer = Interface3D_Renderer_GetByName(result1);
+    char* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
     if (prenderer != 0) {
         char* result3 = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
         *reinterpret_cast<uint32_t*>((result3 + 0x50)) = 0;
@@ -2190,8 +2153,7 @@ char* Interface3D_Renderer_Offscreen_QPipboyEffectControl(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_TriggerFlicker()
 {
-    char* result1 = InterfaceStrings_QPipboyMenu();
-    char* prenderer = Interface3D_Renderer_GetByName(result1);
+    char* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
     if (prenderer != 0) {
         char* result3 = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
         *reinterpret_cast<uint32_t*>((result3 + 0x54)) = 0;
@@ -2388,11 +2350,9 @@ char* InterfaceStrings_QPipboyMenu();
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool PipboyManager_GetLoadMenuImmediate(char* self, char* arMenuName)
 {
-    char* result1 = InterfaceStrings_QPipboyMenu();
-    char* value2 = *reinterpret_cast<char**>(result1);
+    char* value2 = *reinterpret_cast<char**>(InterfaceStrings_QPipboyMenu());
     char* value3 = *reinterpret_cast<char**>(arMenuName);
-    bool value4 = value3 == value2;
-    return value4;
+    return value3 == value2;
 }
 }   // namespace ns_PipboyManager_GetLoadMenuImmediate
 
@@ -2570,23 +2530,19 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_DisablePipboyShader(char* self)
 {
-    char* result1 = InterfaceStrings_QPipboyMenu();
-    char* prenderer = Interface3D_Renderer_GetByName(result1);
+    char* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
     if (prenderer != 0) {
         Interface3D_Renderer_Disable(prenderer);
         Interface3D_Renderer_Release(prenderer);
     }
-    uint32_t value6 = BSFixedString_QEmptyString_local_static_guard;
-    if ((value6 & 1) == 0) {
-        uint32_t value7 = value6 | 1;
-        BSFixedString_QEmptyString_local_static_guard = value7;
+    if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
+        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign((self + 0x100), BSFixedString_QEmptyString_empty);
-    char* value12 = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
-    if (value12 != 0) {
-        PowerArmorGeometry_HidePipboyPAGeometry(value12);
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry != 0) {
+        PowerArmorGeometry_HidePipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
     }
 }
 
@@ -2664,16 +2620,13 @@ void PipboyManager_UpdateCursorConstraint(void*, bool abEnable)
 	unsigned char usingGamepad = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
 	if ((unsigned char)usingGamepad)
 	{
-	unsigned __int64 v0 = usingGamepad;
 	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer);
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
 	if ((unsigned char)actorInPowerArmor)
 	{
-	unsigned int v2 = uPipboyConstraintHeight_PowerArmor_uValue_str;
 	MenuCursor_SetCursorConstraintsRaw(v1, uPipboyConstraintTLX_PowerArmor_uValue_str, uPipboyConstraintTLY_PowerArmor_uValue_str, uPipboyConstraintWidth_PowerArmor_uValue_str, uPipboyConstraintHeight_PowerArmor_uValue_str);
 	return;
 	}
-	unsigned int v3 = uPipboyConstraintHeight_uValue_str;
 	MenuCursor_SetCursorConstraintsRaw(v1, uPipboyConstraintTLX_uValue_str, uPipboyConstraintTLY_uValue_str, uPipboyConstraintWidth_uValue_str, uPipboyConstraintHeight_uValue_str);
 	return;
 	}

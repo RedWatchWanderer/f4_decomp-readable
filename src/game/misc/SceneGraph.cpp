@@ -35,8 +35,7 @@ uint64_t SceneGraph_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SceneGraph_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x160) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>(self + 0x168) = static_cast<uint16_t>(0);
-    const float value5 = fDefaultFOV_uValue_str;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph(self, value5, 1, 0, static_cast<uint8_t>(0));
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(self, fDefaultFOV_uValue_str, 1, 0, static_cast<uint8_t>(0));
     return self;
 }
 }   // namespace ns_SceneGraph_ctor

@@ -69,7 +69,6 @@ void BGSSaveLoadFile_dtor(char* self)
 void BGSSaveLoadFile_Read(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x108));
-    char* value2 = *reinterpret_cast<char**>(value1);
     char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[5](value1);
     *reinterpret_cast<uint64_t*>((value1 + 0x8)) += reinterpret_cast<uint64_t>(result3);
 }
@@ -136,13 +135,11 @@ extern char* pSaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSSaveLoadFile_Open(char* self)
 {
-    char* value1 = pSaveLoadManager;
-    uint8_t value2 = *((value1 + 0x3C));
+    uint8_t value2 = *((pSaveLoadManager + 0x3C));
     if (value2 != 0) {
         return true;
     }
     char* value3 = *reinterpret_cast<char**>((self + 0x108));
-    char* value4 = *reinterpret_cast<char**>(value3);
     return (*reinterpret_cast<bool (***)(char*, uint32_t, uint32_t)>(value3))[9](value3, 0, 0);
 }
 }   // namespace ns_BGSSaveLoadFile_Open
@@ -155,19 +152,15 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 
 uint64_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* self)
 {
-    BGSSaveLoadManager* value1 = pSaveLoadManager;
-    const uint8_t value2 = value1->bSimulatedMode;
-    if (!(value2 == 0)) {
-        const uint32_t value3 = self->iSimulatedFilePosition;
-        return static_cast<uint64_t>(value3);
+    if (!(pSaveLoadManager->bSimulatedMode == 0)) {
+        return static_cast<uint64_t>(self->iSimulatedFilePosition);
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(self->pFile);
     const int32_t value4 = *reinterpret_cast<const int32_t*>(value3 + 0x60);
     if (!(static_cast<uint32_t>(static_cast<int64_t>(value4)) == 0xffffffffu)) {
         return static_cast<uint64_t>(static_cast<int64_t>(value4));
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x180);
-    return value5;
+    return *reinterpret_cast<const uint64_t*>(value3 + 0x180);
 }
 }   // namespace ns_BGSSaveLoadFile_GetFilePosition
 
@@ -178,14 +171,11 @@ extern char* pSaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFile_GetFileSize(char* self)
 {
-    char* value1 = pSaveLoadManager;
-    uint8_t value2 = *((value1 + 0x3C));
+    uint8_t value2 = *((pSaveLoadManager + 0x3C));
     if (value2 != 0) {
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x110));
-        return value5;
+        return *reinterpret_cast<uint32_t*>((self + 0x110));
     }
-    char* value3 = *reinterpret_cast<char**>((self + 0x108));
-    return reinterpret_cast<NiFile*>(value3)->GetFileSize();
+    return reinterpret_cast<NiFile*>(*reinterpret_cast<char**>((self + 0x108)))->GetFileSize();
 }
 }   // namespace ns_BGSSaveLoadFile_GetFileSize
 
@@ -229,7 +219,6 @@ extern unsigned int NiFile_ms_iSeekSet;
 
 void BGSSaveLoadFile::SeekSet(int aiPosition)
 {
-	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
 	{
 	iSimulatedFilePosition = (unsigned int)aiPosition;
@@ -279,7 +268,6 @@ extern unsigned int NiFile_ms_iSeekCur;
 
 void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 {
-	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
 	{
 	iSimulatedFilePosition = iSimulatedFilePosition + (unsigned int)aiPosition;
@@ -406,39 +394,33 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFileEntry_dtor(char* self)
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
     char* value2 = *reinterpret_cast<char**>(self);
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
-    int value5 = MemoryManager_Instance_uiinitFence;
     char* value6 = *reinterpret_cast<char**>((self + 0x20));
-    if (value5 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value6, false);
-    int value10 = MemoryManager_Instance_uiinitFence;
     char* value11 = *reinterpret_cast<char**>((self + 0x18));
-    if (value10 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value11, false);
-    int value15 = MemoryManager_Instance_uiinitFence;
     char* value16 = *reinterpret_cast<char**>((self + 0x8));
-    if (value15 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value16, false);
-    int value20 = MemoryManager_Instance_uiinitFence;
     char* value21 = *reinterpret_cast<char**>((self + 0x10));
-    if (value20 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value21, false);
-    int value25 = MemoryManager_Instance_uiinitFence;
     char* value26 = *reinterpret_cast<char**>((self + 0x28));
-    if (value25 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value26, false);
@@ -507,9 +489,7 @@ extern char* pSaveLoadManager;
 void BGSSaveLoadFileEntry_LoadGame(BGSSaveLoadFileEntry* self)
 {
     uint32_t value1 = self->iDeviceID;
-    char* value2 = self->pFileName;
-    char* value3 = pSaveLoadManager;
-    BGSSaveLoadManager_LoadGame(value3, value2, value1, 0, 0x1, 0x0);
+    BGSSaveLoadManager_LoadGame(pSaveLoadManager, self->pFileName, value1, 0, 0x1, 0x0);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_LoadGame
 
@@ -525,11 +505,8 @@ extern char* pSaveLoadManager;
 void BGSSaveLoadFileEntry_DeleteGame(BGSSaveLoadFileEntry* self)
 {
     uint32_t value1 = self->iDeviceID;
-    char* value2 = self->pFileName;
-    char* value3 = pSaveLoadManager;
-    BGSSaveLoadManager_DeleteSaveFile(value3, value2, value1, 0);
-    char* value5 = pSaveLoadManager;
-    BGSSaveLoadManager_RemoveSaveGame(value5, self);
+    BGSSaveLoadManager_DeleteSaveFile(pSaveLoadManager, self->pFileName, value1, 0);
+    BGSSaveLoadManager_RemoveSaveGame(pSaveLoadManager, self);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_DeleteGame
 
@@ -997,8 +974,7 @@ void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry*);
 uint32_t BGSSaveLoadFileEntry_GetScreenshotHeight(BGSSaveLoadFileEntry* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t value2 = self->iScreenshotHeight;
-    return value2;
+    return self->iScreenshotHeight;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshotHeight
 
@@ -1012,7 +988,6 @@ void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry*);
 uint32_t BGSSaveLoadFileEntry_GetScreenshotWidth(BGSSaveLoadFileEntry* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t value2 = self->iScreenshotWidth;
-    return value2;
+    return self->iScreenshotWidth;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshotWidth

@@ -44,11 +44,9 @@ uint64_t CreditsMenu_dtor(uint64_t self)
         if (value6 == 0) {
             return GameMenuBase_dtor(self);
         }
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5a*>(value6)->Invoke(1);
         return GameMenuBase_dtor(self);
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
     const uint64_t callResult3 = reinterpret_cast<BSGFxShaderFXTarget*>(value5)->Invoke(1);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     if (value8 == 0) {

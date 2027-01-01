@@ -1598,8 +1598,7 @@ Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
         result->m0 = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
         result->m10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
         result->me0 = TerminalHolotapeMenu_vftable;
-        void* result3 = InterfaceStrings_QTerminalMenu();
-        BSFixedString_operator_assign(&result->m48, result3);
+        BSFixedString_operator_assign(&result->m48, InterfaceStrings_QTerminalMenu());
         TESAudio_ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
         TerminalMenuUtils_PlayHolotapeMovie(result->pUIMovie);
     }

@@ -210,10 +210,9 @@ Object* BSTCachedCalculation_lambda_983ee647_operator_call(Object* apThis)
 	p102->u8 = 1;
 	}
 	}
-	Type4_0* v1 = p102->p0;
 	Type4_0* v2;
-	v2 = v1;
-	if (!v1 || v1->u1a != 0x29)
+	v2 = p102->p0;
+	if (!p102->p0 || p102->p0->u1a != 0x29)
 	{
 	v2 = 0;
 	}
@@ -825,8 +824,7 @@ Object* BSTCachedCalculation_lambda_bcb0777f_operator_call(Object* apThis)
 	unsigned __int64 v0 = pPlayer;
 	kLocal8.f0 = 0.0f;
 	BGSEntryPoint_HandleEntryPoint(0x4a, v0, r0, &kLocal8);
-	float v1 = kLocal8.f0;
-	apThis->f0 = v1;
+	apThis->f0 = kLocal8.f0;
 	if (apThis->u4)
 	{
 	return apThis;
@@ -1371,16 +1369,13 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
     void* value4;
     Object2* value;
     ViewCasterData* result;
-    void* result2;
     Object5* value7;
     void* value6;
     NiRefObject* sub;
     long result3;
-    void* result4;
     int value14;
     Object7* sub2;
     long result5;
-    void* result6;
     if (apArg1->m8 == 0)
     {
         value4 = apArg1->m10;
@@ -1400,7 +1395,7 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
             value4 = value;
         }
         tmp = 0;
-        result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
         if (apArg1->m8 != 0)
         {
             if (apArg1->m0 != (void*)tmp)
@@ -1419,7 +1414,7 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
                     result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
                     if (((result3) & 0x3ff) == 0)
                     {
-                        result4 = sub->DeleteThis();
+                        sub->DeleteThis();
                     }
                 }
             }
@@ -1441,7 +1436,7 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
             result5 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
             if (((result5) & 0x3ff) == 0)
             {
-                result6 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
             value14 = result5;
         }
@@ -1589,7 +1584,6 @@ uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t self)
         if (!(value82 == 0)) {
             const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
             if (!(atomicValue801 != 0)) {
-                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value82);
                 reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(1);
             }
         }
@@ -1679,7 +1673,6 @@ Object* BSTCachedCalculation_lambda_de2e7829_operator_call(Object* apArg1)
     Object3* value5;
     Object3* value2;
     BSPointerHandleSmartPointer* result2;
-    void* result3;
     unsigned char result4;
     if (apArg1->m1 == 0)
     {
@@ -1692,8 +1685,7 @@ Object* BSTCachedCalculation_lambda_de2e7829_operator_call(Object* apArg1)
             {
                 value2 = apArg1->m10;
                 result2 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m10->m10);
-                result3 = GetAsActor_TESForm(result2->m_pObject);
-                value2->m0 = result3;
+                value2->m0 = GetAsActor_TESForm(result2->m_pObject);
                 if (value2->m8 == 0)
                 {
                     value2->m8 = 1;
@@ -5329,12 +5321,10 @@ struct EventOut {
 
 uint32_t * BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(int64_t argument1,uint32_t *argument2)
 {
-  uint32_t *value1;
   EventOut *out = (EventOut *)argument2;
   uint8_t *flagOut = &out->j;
 
-  value1 = (uint32_t *)(argument1 + 0x50);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  SpinLockGuard guard((BSSpinLock *)(argument1 + 0x50));
   out->l = 0;
   if (*(char *)(argument1 + 0x40) != '\0') {
     out->a = *(uint32_t *)(argument1 + 8);
@@ -10522,21 +10512,18 @@ struct BSTOptional_BSTOptional_BGSLocalizedString {
 
 void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(BSTOptional_BSTOptional_BGSLocalizedString* typed1, uint64_t arValue)
 {
-    const uint8_t value61 = typed1->hasValue;
-    if (!(value61 == 0)) {
+    if (!(typed1->hasValue == 0)) {
         if (!(arValue == reinterpret_cast<uintptr_t>(typed1))) {
             const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
             if (!(value201 == 0)) {
-                const uint8_t value261 = typed1->field8;
-                if (!(value261 == 0)) {
+                if (!(typed1->field8 == 0)) {
                     BSFixedStringCS_operator_assign();
                 } else {
                     BSFixedStringCS_ctor_2();
                     typed1->field8 = 1;
                 }
             } else {
-                const uint8_t value571 = typed1->field8;
-                if (!(value571 == 0)) {
+                if (!(typed1->field8 == 0)) {
                     BSFixedStringCS_dtor();
                     typed1->field8 = 0;
                 }

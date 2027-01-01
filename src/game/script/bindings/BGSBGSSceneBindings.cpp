@@ -181,7 +181,6 @@ unsigned __int64 BGSScene_EndAllSceneDialogue(BGSScene*);
 void GameScript_mem_Scene_Stop(void*, void*, BGSScene* apSelf)
 {
 	unsigned __int64 endAllSceneDialogue = BGSScene_EndAllSceneDialogue(apSelf);
-	unsigned __int64 v0 = endAllSceneDialogue;
 	apSelf->m_uFlags = apSelf->m_uFlags | 0x100000;
 }
 }   // namespace ns_GameScript_mem_Scene_Stop

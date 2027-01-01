@@ -414,12 +414,10 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char ActiveEffect_CheckTargetActorsOnly(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = targetAsActor;
-	if (v1)
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
+	if (targetAsActor)
 	{
 	return 1;
 	}
@@ -1782,7 +1780,6 @@ bool ActiveEffect::GetAllowMultipleCastingSourceStacking() const
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ActiveEffect_SetExplosionLocation(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     (*reinterpret_cast<void (***)(char*)>((self + 0x10)))[30]((self + 0x10));
 }
 
@@ -1793,12 +1790,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActiveEffect_ClearTarget(ActiveEffect* self)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    uint8_t value2 = *((value1 + 0x100D));
+    uint8_t value2 = *((BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100D));
     if (value2 == 0) {
         ActiveEffect_StopHitEffects();
-        MagicTarget* value4 = self->pTarget;
-        if (value4 != 0) {
+        if (self->pTarget != 0) {
             reinterpret_cast<ActiveEffect*>(self)->ClearTargetImpl();
             self->pTarget = nullptr;
         }

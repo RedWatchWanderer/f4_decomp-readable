@@ -474,10 +474,8 @@ void atexit_HackingGame_AllWordsMap()
                     void* value8 = cur2->m0;
                     if (cur2->m10 != 0)
                     {
-                        void* value4 = cur2->m0;
-                        int value5 = cur2->m10;
-                        void* cur3 = value4;
-                        unsigned __int64 cur4 = (unsigned int)value5;
+                        void* cur3 = cur2->m0;
+                        unsigned __int64 cur4 = (unsigned int)cur2->m10;
                         do
                         {
                             BSFixedStringCS_dtor(cur3);

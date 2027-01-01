@@ -1056,8 +1056,7 @@ uint32_t PipboyMapData_ProcessEvent_PlayerUpdateEvent(char* self)
     char* value1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x1E0));
     if (value2 <= 0) {
-        char* value3 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-        uint8_t result4 = PlayerCamera_QCameraEquals(value3, 1);
+        uint8_t result4 = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
         if (result4 == 0) {
             PipboyMapData_UpdatePlayerMarkerPosition((self - 0xA0));
             PipboyMapData_UpdatePlayerMarkerRotation((self - 0xA0));
@@ -4902,7 +4901,6 @@ char* std_function_bool_cdecl_unsigned_char_unsigned_char_ctor(char* self, char*
         *reinterpret_cast<char**>((self + 0x18)) = value1;
         return self;
     }
-    char* value2 = *reinterpret_cast<char**>(value1);
     if (value1 == _Right) {
         char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, self);
         *reinterpret_cast<char**>((self + 0x18)) = result4;
@@ -4922,7 +4920,6 @@ char* std_function_bool_cdecl_float_float_ctor(char* self, char* _Right)
         *reinterpret_cast<char**>((self + 0x18)) = value1;
         return self;
     }
-    char* value2 = *reinterpret_cast<char**>(value1);
     if (value1 == _Right) {
         char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, self);
         *reinterpret_cast<char**>((self + 0x18)) = result4;
@@ -4942,7 +4939,6 @@ char* std_function_bool_cdecl_bool_bool_ctor(char* self, char* _Right)
         *reinterpret_cast<char**>((self + 0x18)) = value1;
         return self;
     }
-    char* value2 = *reinterpret_cast<char**>(value1);
     if (value1 == _Right) {
         char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, self);
         *reinterpret_cast<char**>((self + 0x18)) = result4;
@@ -5571,7 +5567,6 @@ char* PipboyPrimitiveValue_unsigned_char_operator_assign(char* self, uint8_t aVa
 {
     uint8_t value1 = *((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -7674,8 +7669,7 @@ void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 void PipboyPrimitiveValue_unsigned_char_SerializeChanges(char* self, char* arSerializer)
 {
     PipboyValue_SerializeChanges(self);
-    char* value2 = *reinterpret_cast<char**>(arSerializer);
-    BSByteBuffer_Write(value2, (self + 0x18), 1);
+    BSByteBuffer_Write(*reinterpret_cast<char**>(arSerializer), (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_char_SerializeChanges
 
@@ -8460,8 +8454,7 @@ bool std_Func_impl_Do_call_lambda_203712f3(char* self, char* _V0, char* _V1)
 {
     uint8_t value1 = *_V1;
     uint8_t value2 = *_V0;
-    bool value3 = value2 != value1;
-    return value3;
+    return value2 != value1;
 }
 
 // @f4 0x140c309f0  VC/functional:516
