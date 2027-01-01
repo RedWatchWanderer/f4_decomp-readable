@@ -8934,11 +8934,8 @@ extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 
 void Scaleform_GFx_DisplayObjectBase_SetScale9Grid(uint64_t self,uint64_t gr)
 {
-  uint64_t renderNode;
-
-  renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode();
-  Scaleform_Render_TreeNode_SetScale9Grid((uint64_t)(renderNode), (uint64_t)(gr));
-  return;
+  uint64_t renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode();
+  Scaleform_Render_TreeNode_SetScale9Grid(renderNode, gr);
 }
 
 // @f4 0x1421ea810  Scaleform/gfx/GFx_DisplayObject.cpp:563

@@ -3021,9 +3021,8 @@ uint64_t BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(NiAVObject*, uint64
 
 uint64_t BGSMod_DetachParentsAddedByNode(layout::NiPointer_NiAVObject* arspNode, uint64_t arRoot)
 {
-    uint64_t outputValue1;
     NiAVObject* value1 = arspNode->m_pObject;
-    outputValue1 = arRoot;
+    uint64_t outputValue1 = arRoot;
     const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }

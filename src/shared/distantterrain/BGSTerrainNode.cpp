@@ -400,8 +400,7 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t*, int32_t);
 
 void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
 {
-    uint32_t i;
-    if (((uint8_t)(*(uint8_t*)(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if (((uint8_t)(*(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0)) {
         BGSTerrainNode_UnloadData(self, aeDataToUnload);
     }
     if (((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x2) != (uint8_t)0x0)) {
@@ -412,7 +411,7 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffff3ffu);
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x200);
     }
-    i = 0;
+    uint32_t i = 0;
     do {
         if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
             if ((((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {

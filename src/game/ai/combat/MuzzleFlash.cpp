@@ -417,7 +417,7 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     {
         value11 = afDelta / BSTimer_fGlobalTimeMultiplier;
     }
-    fEnableTimer = fEnableTimer - value11;
+    fEnableTimer -= value11;
     if (bEnabled != 0)
     {
         float value13 = fDurationTimer - value11;

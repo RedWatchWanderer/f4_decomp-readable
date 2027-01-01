@@ -503,11 +503,11 @@ void Main::ForceUpdateTextures()
     TextureUpdateStage::Reset();
 
     bool wasEnabled = TextureUpdateStage_bNoUpgradeS;
-    if (bCommitTexturesOnMenuLoad_uValue_str == false)
+    if (!bCommitTexturesOnMenuLoad_uValue_str)
         wasEnabled = false;
     TextureUpdateStage_bNoUpgradeS = wasEnabled;
 
-    if (TextureUpdateStage_bBatchSubmitted == false || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue)
+    if (!TextureUpdateStage_bBatchSubmitted || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue)
     {
         BSTextureStreamer::ReleaseBatch(*TextureUpdateStage_pCurTextureBatch);
         TextureUpdateStage_uiTextureBatchTag = 0;
@@ -520,7 +520,7 @@ void Main::ForceUpdateTextures()
     ResetAllToggles();
     Main::UpdateTextures(100000.0f);
     bool submitted = BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
-    TextureUpdateStage_bBatchSubmitted = TextureUpdateStage_bBatchSubmitted | submitted;
+    TextureUpdateStage_bBatchSubmitted |= submitted;
     TextureUpdateStage::WaitBatch();
 
     long count = TextureUpdateInProgress_uiLockCount;

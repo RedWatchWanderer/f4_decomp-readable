@@ -3522,39 +3522,22 @@ void* std_Func_impl_Get_SetPapyrusVarFunctor(UnkObject* self) {
 
 // @f4 0x140553650  VC/sstream:359
 uint32_t std_basic_stringbuf_Getstate(uint64_t self,uint8_t _Mode)
-
 {
-
-  uint32_t value1;
-
-  value1 = 0;
+  uint32_t value1 = 0;
 
   if ((_Mode & 1) == 0) {
-
     value1 = 4;
-
   }
-
   if ((_Mode & 2) == 0) {
-
-    value1 = value1 | 2;
-
+    value1 |= 2;
   }
-
   if ((_Mode & 8) != 0) {
-
-    value1 = value1 | 8;
-
+    value1 |= 8;
   }
-
   if ((_Mode & 4) != 0) {
-
-    value1 = value1 | 0x10;
-
+    value1 |= 0x10;
   }
-
   return value1;
-
 }
 
 // @f4 0x140553680  VC/sstream:315

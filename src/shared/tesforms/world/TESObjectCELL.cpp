@@ -13278,51 +13278,27 @@ void TESObjectREFR_Events_SendCellFullyLoaded();
 void TESObjectREFR_Events_SendCellReadyToApplyDecals(uint64_t);
 
 void TESObjectCELL_UpdateAllRefsLoaded(TESObjectCELL* self)
-
 {
+  layout::LOADED_CELL_DATA* pLoadedData2 = reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData);
 
-  layout::LOADED_CELL_DATA* pLoadedData2;
-
-  pLoadedData2 = reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData);
-
-  if ((pLoadedData2 != 0) && ((static_cast<char>(pLoadedData2->bRefsFullyLoaded) == '\0' || (static_cast<char>(pLoadedData2->bDecalsQueued) != '\0')))) {
-
+  if ((pLoadedData2 != 0) && ((!pLoadedData2->bRefsFullyLoaded || pLoadedData2->bDecalsQueued))) {
     if ((pLoadedData2->iQueuedRefCount == 0) &&
-
        (((pLoadedData2->iCriticalQueuedRefCount == 0 && (pLoadedData2->CombinedObjectsAttached.Value != 0)) &&
-
         (pLoadedData2->RefsAttachedDelay == 0)))) {
-
-      if (static_cast<char>(pLoadedData2->bRefsFullyLoaded) == '\0') {
-
+      if (!pLoadedData2->bRefsFullyLoaded) {
         TESObjectREFR_Events_SendCellFullyLoaded();
-
       }
-
-      if (static_cast<char>((reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData))->bDecalsQueued) != '\0') {
-
+      if (reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData)->bDecalsQueued) {
         TESObjectREFR_Events_SendCellReadyToApplyDecals((uint64_t)(self));
-
       }
-
-      (reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData))->bRefsFullyLoaded = true;
-
-      (reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData))->bDecalsQueued = false;
-
+      reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData)->bRefsFullyLoaded = true;
+      reinterpret_cast<layout::LOADED_CELL_DATA*>(self->pLoadedData)->bDecalsQueued = false;
       return;
-
     }
-
     if (pLoadedData2->RefsAttachedDelay != 0) {
-
-      pLoadedData2->RefsAttachedDelay = pLoadedData2->RefsAttachedDelay + -1;
-
+      --pLoadedData2->RefsAttachedDelay;
     }
-
   }
-
-  return;
-
 }
 
 // @f4 0x1403c20f0  shared/tesforms/world/TESObjectCELL.cpp:9566

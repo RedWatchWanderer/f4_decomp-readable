@@ -102,7 +102,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_73_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x14233f1e0  Scaleform/render/Render_MatrixPool.cpp:168

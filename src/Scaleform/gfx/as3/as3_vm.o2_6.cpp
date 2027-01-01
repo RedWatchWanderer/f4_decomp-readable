@@ -4943,20 +4943,18 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SlotContainerType(uint64_t
 void Scaleform_ArrayBase_PushBack_SlotContainerType(ArrayBase* self,layout::SlotContainerType_Pair* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_SlotContainerType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + -0x38 + static_cast<int64_t>(self->Data.Size) * 0x38);
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x38 + static_cast<int64_t>(self->Data.Size) * 0x38);
   if (value2 != (int64_t *)0x0) {
     if (val->Key.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Key.pObject) + 0x18);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = reinterpret_cast<int64_t>(val->Key.pObject);
     value2[1] = val->Prev;
     Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((uint64_t)(value2 + 2), (uint64_t)(&val->Value));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_SlotContainerType
 
@@ -5891,20 +5889,18 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Slots(uint64_t, uint64_t, 
 void Scaleform_ArrayData_PushBack_Slots(layout::ArrayData_Pair* self,layout::Slots_Pair* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Slots((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + -0x38 + static_cast<int64_t>(self->Size) * 0x38);
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x38 + static_cast<int64_t>(self->Size) * 0x38);
   if (value2 != (int64_t *)0x0) {
     if (val->Key.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Key.pObject) + 0x18);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = reinterpret_cast<int64_t>(val->Key.pObject);
     value2[1] = val->Prev;
     Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((uint64_t)(value2 + 2), (uint64_t)(&val->Value));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Slots
 

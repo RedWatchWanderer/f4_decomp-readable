@@ -1659,35 +1659,31 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 
 static __forceinline void Help_1(__int64& v1044, __int64& v1043, __int64& v1042, __int64& v1045)
 {
-    v1044 = (__int64)(v1043 & v1042);
-    v1045 = (__int64)(v1044 << (unsigned char)4);
+    v1044 = v1043 & v1042;
+    v1045 = v1044 << (unsigned char)4;
 }
 
 unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, __int64 arRewardItem, unsigned int aCount)
 {
-    unsigned int v1006;
     unsigned char v1013;
     unsigned int v1022;
     bool v1053;
     bool miscItem;
-    __int64 v1007;
     __int64 v1008;
 
-    v1006 = (unsigned int)(aCount);
-    v1007 = arRewardItem;
+    unsigned int v1006 = aCount;
+    __int64 v1007 = arRewardItem;
     {
         __int64& v1008_in1 = v1008;
         __int64 a0_in1 = apBase;
         unsigned char& v1013_in1 = v1013;
         unsigned int& v1022_in1 = v1022;
         v1008_in1 = a0_in1;
-        v1013_in1 = (unsigned char)TESContainer_ContainerCanHoldForm();
+        v1013_in1 = TESContainer_ContainerCanHoldForm();
         v1022_in1 = (unsigned int)v1013_in1;
     }
     if (v1008 != 0) {
         int v_lh2;
-        __int64 v1040;
-        unsigned int v1023;
 
         unsigned int v1041;
         __int64 v1042;
@@ -1696,36 +1692,34 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
         __int64 v1045;
         __int64 v1046;
 
-        unsigned int v1048;
-
-        v1023 = *(unsigned int*)((char*)(v1008) + 20);
+        unsigned int v1023 = *(unsigned int*)((char*)(v1008) + 20);
         BSCRC32_GenerateCRC_2((void*)&v_lh2, (int)v1023, 0);
-        v1040 = *(__int64*)Workshop_ScrappableItemsMap_pTable;
+        __int64 v1040 = *(__int64*)Workshop_ScrappableItemsMap_pTable;
         __int64 v1047;
         if (v1040 != 0) {
             v1041 = *(unsigned int*)Workshop_ScrappableItemsMap_uiSize;
             v1042 = (__int64)(unsigned int)v_lh2;
-            v1043 = (__int64)(unsigned int)(v1041 - 1);
+            v1043 = (__int64)(v1041 - 1);
             Help_1(v1044, v1043, v1042, v1045);
-            v1046 = (__int64)(v1045 + v1040);
+            v1046 = v1045 + v1040;
             if (v1046 != 0 && *(__int64*)((char*)(v1046) + 8) != 0) {
                 v1047 = *(__int64*)Workshop_ScrappableItemsMap_pTerminator;
                 do {
                     if (*(int*)((char*)(v1046)) == (int)(v1023)) goto Lfound;
-                    v1046 = (__int64)(*(__int64*)((char*)(v1046) + 8));
+                    v1046 = *(__int64*)((char*)(v1046) + 8);
                 } while (v1046 != 0 && v1046 != v1047);
             }
         }
-        if ((unsigned char)(v1022) == (unsigned char)0) goto LsetTrue;
+        if ((unsigned char)v1022 == 0) goto LsetTrue;
         Lfound:;
         v1053 = false;
-        if ((unsigned char)(v1022) == (unsigned char)0) goto Ldone;
-        v1048 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 26));
-        if ((unsigned char)(v1048) != (unsigned char)43 && (unsigned char)(v1048) != (unsigned char)29) goto Ldone;
+        if ((unsigned char)v1022 == 0) goto Ldone;
+        unsigned int v1048 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 26));
+        if ((unsigned char)v1048 != 43 && (unsigned char)v1048 != 29) goto Ldone;
         LsetTrue:;
         v1053 = true;
         Ldone:;
-        miscItem = (*(unsigned char*)((char*)(v1008) + 26) == (unsigned char)35);
+        miscItem = *(unsigned char*)((char*)(v1008) + 26) == 35;
     } else {
         v1053 = false;
         miscItem = false;

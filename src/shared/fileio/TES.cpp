@@ -4377,12 +4377,11 @@ void TES_UnloadAddonNodes(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0xf8) = 0;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return;
     }
     delete reinterpret_cast<IOTask*>(value1);
-    return;
 }
 }   // namespace ns_TES_UnloadAddonNodes
 

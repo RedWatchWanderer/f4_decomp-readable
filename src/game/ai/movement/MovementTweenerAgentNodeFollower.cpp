@@ -317,7 +317,7 @@ void* MovementTweenerAgentNodeFollower_QClassAgentType()
 {
     if ((S2_MovementTweenerAgentNodeFollower & 1) == 0)
     {
-        S2_MovementTweenerAgentNodeFollower = S2_MovementTweenerAgentNodeFollower | 1;
+        S2_MovementTweenerAgentNodeFollower |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentNodeFollower, "Node Follower");
         atexit_atonexit(atexit_MovementTweenerAgentNodeFollower_QClassAgentType_typeString);
     }

@@ -696,38 +696,28 @@ void* Actor_StopMoving(void*, float);
 
 void DialoguePackage::SetSceneGenerated(bool abFlag)
 {
-    Object2* tmp;
-    Object3* tmp2;
-    int tmp3;
     Object6* value16;
-    void* result;
-    int value2;
-    void* result2;
-    void* value10;
-    Object4* value11;
     void* value8;
     void* value9;
     void* value4;
     void* value5;
     void* result3;
     void* result4;
-    void* value15;
     Object5* sub;
     long result5;
     void* result6;
-    int value21;
     Object7* sub2;
     long result7;
     void* result8;
     bSceneGenerated = abFlag;
-    tmp = 0;
-    result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&md0, &tmp);
-    tmp3 = hTargetActor_iBits;
-    value2 = hTargetActor_iBits;
-    tmp2 = 0;
-    result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
-    value10 = tmp;
-    value11 = (Object4*)tmp2;
+    Object2* tmp = 0;
+    void* result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&md0, &tmp);
+    int tmp3 = hTargetActor_iBits;
+    int value2 = hTargetActor_iBits;
+    Object3* tmp2 = 0;
+    void* result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
+    void* value10 = tmp;
+    Object4* value11 = (Object4*)tmp2;
     if (tmp != 0)
     {
         if (tmp2 == 0)
@@ -749,7 +739,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         value10 = value8;
         value11 = (Object4*)value9;
     }
-    value15 = value10;
+    void* value15 = value10;
     if (value11 != 0)
     {
         sub = (Object5*)&value11->m20;
@@ -762,7 +752,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
     }
     value16 = (Object6*)value15;
     L_ba: ;
-    value21 = -1;
+    int value21 = -1;
     if (value16 != 0)
     {
         sub2 = (Object7*)&value16->m20;

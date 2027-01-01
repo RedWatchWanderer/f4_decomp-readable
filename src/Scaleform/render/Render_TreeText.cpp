@@ -1365,29 +1365,16 @@ uint8_t Scaleform_Render_TreeText_IsMultiline(uint64_t self)
 
 // @f4 0x1423f2a30  Scaleform/render/Render_TreeText.cpp:443
 uint8_t Scaleform_Render_TreeText_IsWordWrap(uint64_t self)
-
 {
-
-  int64_t value1;
-
-  value1 = *(int64_t *)
-
+  int64_t value1 = *(int64_t *)
            (*(int64_t *)
-
              (*(int64_t *)((self & 0xfffffffffffff000) + 0x20) + 0x28 +
-
-             ((int64_t)((self - (self & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) *
-
+             ((int64_t)((self - (self & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) *
              8) + 0x90);
-
   if (value1 != 0) {
-
     return *(uint8_t *)(value1 + 0x148) >> 3 & 1;
-
   }
-
   return 0;
-
 }
 
 // @f4 0x1423f2a90  Scaleform/render/Render_TreeText.cpp:748

@@ -10423,7 +10423,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
+          (spSmartPointerOut.m_pObject->refCount >> 11) !=
               index) {
         aHandle.handle = 0;
         spSmartPointerOut.Set(0);
@@ -10444,7 +10444,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
+          (spSmartPointerOut.m_pObject->refCount >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }
@@ -11738,8 +11738,7 @@ uint64_t ScriptLocals_CheckActionFlag(uint64_t, uint64_t, uint32_t);
 
 uint8_t Script_OnSayToDoneFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
-    uint64_t pTopic;
-    pTopic = 0;
+    uint64_t pTopic = 0;
     Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&pTopic));
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (!(apRefObject == 0)) {

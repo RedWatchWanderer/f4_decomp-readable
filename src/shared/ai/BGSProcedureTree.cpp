@@ -1482,7 +1482,6 @@ void TESCondition_InitItem(uint64_t);
 void BGSProcedureTreeBranch_InitItem(int64_t self,uint64_t apForm)
 
 {
-
   int64_t *childrenA_pBuffer;
 
   int64_t index;
@@ -1492,27 +1491,20 @@ void BGSProcedureTreeBranch_InitItem(int64_t self,uint64_t apForm)
   TESCondition_InitItem((uint64_t)(self + 8));
 
   if (((fields::BGSProcedureTreeBranch *)self)->ChildrenA_iSize != 0) {
-
     value3 = (uint64_t)((fields::BGSProcedureTreeBranch *)self)->ChildrenA_iSize;
 
     index = 0;
 
     do {
-
       childrenA_pBuffer = *(int64_t **)(index + *(int64_t *)&((fields::BGSProcedureTreeBranch *)self)->ChildrenA_pBuffer);
 
-      (*reinterpret_cast<const StoredCallback1*>((*childrenA_pBuffer + 0x10)))((uint64_t)(childrenA_pBuffer), (uint64_t)(apForm));
+      (*reinterpret_cast<const StoredCallback1*>((*childrenA_pBuffer + 0x10)))((uint64_t)(childrenA_pBuffer), apForm);
 
-      index = index + 8;
+      index += 8;
 
-      value3 = value3 - 1;
-
+      --value3;
     } while (value3 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BGSProcedureTreeBranch_InitItem
 

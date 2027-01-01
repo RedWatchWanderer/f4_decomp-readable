@@ -8253,7 +8253,6 @@ void NumericBase::ULong2String(char* buff, unsigned long value, bool separator, 
 
 // @f4 0x1421ba550  Scaleform/kernel/SF_MsgFormat.cpp:495
 namespace ns_Scaleform_NumericBase_ULongLong2String {
-
 struct Flags0 {
     unsigned int Precision : 5;
     unsigned int Width : 5;
@@ -8315,8 +8314,8 @@ void NumericBase::ULongLong2String(char* buff, uint64_t value, bool separator, u
             this->ValueStr = p;
             *p = this->b5.SeparatorChar;
         }
-        this->ValueStr = this->ValueStr - 1;
-        group = group - 1;
+        --this->ValueStr;
+        --group;
         *(this->ValueStr) = digits[(uint8_t)rem];
         val = q;
     } while (val != 0);

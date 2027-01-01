@@ -9948,43 +9948,29 @@ void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
 
 {
-
-  uint64_t *value1;
-
   uint64_t value2;
 
-  value1 = *(uint64_t **)(self + 8);
+  uint64_t *value1 = *(uint64_t **)(self + 8);
 
   if (value1 != (uint64_t *)0x0) {
-
     if (*(uint32_t *)(self + 0x18) != 0) {
-
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
 
       do {
-
         (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(0));
 
-        value1 = value1 + 0xd;
+        value1 += 0xd;
 
-        value2 = value2 - 1;
-
+        --value2;
       } while (value2 != 0);
-
     }
 
     if (abFreeMemory != '\0') {
-
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-
     }
 
     *(uint32_t *)(self + 0x18) = 0;
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Clear
 

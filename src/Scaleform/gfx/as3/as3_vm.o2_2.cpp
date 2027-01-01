@@ -1043,7 +1043,7 @@ void* Scaleform_GFx_AS3_SPtr_scalar_deleting_dtor_GASRefCountBase(Scaleform_GFx_
             if ((apArg1->pObject->RefCount & 0x3fffff) != 0)
             {
                 void* value2 = apArg1->pObject;
-                apArg1->pObject->RefCount = apArg1->pObject->RefCount - 1;
+                --apArg1->pObject->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
             }
         }
@@ -1133,7 +1133,7 @@ void* Scaleform_GFx_AS3_SPtr_scalar_deleting_dtor_Instances_fl_Namespace_AS3_All
             if ((apArg1->pObject->RefCount & 0x3fffff) != 0)
             {
                 void* value2 = apArg1->pObject;
-                apArg1->pObject->RefCount = apArg1->pObject->RefCount - 1;
+                --apArg1->pObject->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
             }
         }

@@ -8602,7 +8602,7 @@ extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor();
-  self[0xe] = self[0xe] | 1;
+  self[0xe] |= 1;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_vftable);
   return self;
 }

@@ -16636,13 +16636,11 @@ void BSPathingLocation_dtor(uint64_t);
 void Actor_DoGetPathingLocation(int64_t self,uint64_t arRetLocation)
 
 {
-  uint64_t actor;
   uint8_t value2 [48];
 
-  actor = Pathing_MakePathingLocation_Actor((uint64_t)(BSTSingletonSDMBase_pinstanceS_Pathing),(uint64_t)(value2),(uint64_t)(self + -0x128));
-  BSPathingLocation_operator_assign((uint64_t)(arRetLocation),(uint64_t)(actor));
+  uint64_t actor = Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing,(uint64_t)(value2),(uint64_t)(self - 0x128));
+  BSPathingLocation_operator_assign(arRetLocation,actor);
   BSPathingLocation_dtor((uint64_t)(value2));
-  return;
 }
 }   // namespace ns_Actor_DoGetPathingLocation
 

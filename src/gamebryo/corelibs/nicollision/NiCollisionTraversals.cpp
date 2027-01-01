@@ -2639,15 +2639,8 @@ void NiCollisionData_CreateOBB(uint8_t*, int32_t);
 
 bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint8_t* pkObj2, uint8_t* kRecord0, uint8_t* kRecord1)
 {
-    uint64_t pkCD1;
-    uint64_t pkCD2;
-    uint32_t t2;
-    uint32_t t3;
-    uint64_t t4;
-    uint64_t t5;
-    bool testOBBCollisions;
-    pkCD1 = *(uint64_t *)&((fields::NiAVObject *)pkObj1)->m_spCollisionObject_m_pObject;
-    pkCD2 = *(uint64_t *)&((fields::NiAVObject *)pkObj2)->m_spCollisionObject_m_pObject;
+    uint64_t pkCD1 = *(uint64_t *)&((fields::NiAVObject *)pkObj1)->m_spCollisionObject_m_pObject;
+    uint64_t pkCD2 = *(uint64_t *)&((fields::NiAVObject *)pkObj2)->m_spCollisionObject_m_pObject;
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)pkCD1 + 0x60) == (uint64_t)0)) {
         NiCollisionData_CreateWorldVertices(pkCD1);
     }
@@ -2658,11 +2651,11 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint
     NiCollisionData_UpdateWorldVertices(pkCD2);
     NiCollisionData_CreateOBB((uint8_t*)pkCD1, (int32_t)*(uint32_t*)(kRecord0 + 0x1c));
     NiCollisionData_CreateOBB((uint8_t*)pkCD2, (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x1c));
-    t2 = *(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x18);
-    t3 = *(uint32_t*)(kRecord0 + 0x18);
-    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x10);
-    t5 = *(uint64_t*)(kRecord0 + 0x10);
-    testOBBCollisions = NiCollisionData_TestOBBCollisions((uint8_t*)pkCD1, fDeltaTime, (uint8_t*)pkCD2, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
+    uint32_t t2 = *(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x18);
+    uint32_t t3 = *(uint32_t*)(kRecord0 + 0x18);
+    uint64_t t4 = *(uint64_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x10);
+    uint64_t t5 = *(uint64_t*)(kRecord0 + 0x10);
+    bool testOBBCollisions = NiCollisionData_TestOBBCollisions((uint8_t*)pkCD1, fDeltaTime, (uint8_t*)pkCD2, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
     return testOBBCollisions;
 }
 

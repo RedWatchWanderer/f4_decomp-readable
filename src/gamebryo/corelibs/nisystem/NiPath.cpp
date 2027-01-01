@@ -284,5 +284,4 @@ void NiPath_StripAbsoluteBase_NiPath_Win32();
 void NiPath_StripAbsoluteBase(void)
 {
     NiPath_StripAbsoluteBase_NiPath_Win32();
-    return;
 }

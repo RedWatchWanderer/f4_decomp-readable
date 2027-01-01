@@ -876,41 +876,22 @@ namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex 
 extern uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 0x5f);
-
   return 0xffffffff;
-
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex
 

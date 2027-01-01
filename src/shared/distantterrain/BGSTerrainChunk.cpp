@@ -521,11 +521,6 @@ unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(__int64);
 void BGSBtrDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
 {
     struct { __int64 q[52]; } lframe;
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v_lh0;
     __int64 v1022;
     __int64 v1023;
@@ -540,16 +535,16 @@ void BGSBtrDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
     __int64 v1044;
     __int64 t6;
     __int64 t7;
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(apStream));
-    v1004 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
-    v1005 = (__int64)((__int64)&lframe + (__int64)16);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-    *(int*)((char*)((__int64)&lframe) + 412) = (int)((unsigned int)(auiMinReferences));
-    v1006 = (__int64)((__int64)&v_lh0);
-    v1007 = (__int64)((__int64)&lframe);
-    v1008 = (__int64)(v1004 + (__int64)384);
-    v_lh0 = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1006);
+    *(__int64*)((char*)&lframe + 16) = apStream;
+    __int64 v1004 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
+    __int64 v1005 = (__int64)&lframe + 16;
+    *(__int64*)&lframe = v1005;
+    *(int*)((char*)&lframe + 412) = (int)(auiMinReferences);
+    __int64 v1006 = (__int64)&v_lh0;
+    __int64 v1007 = (__int64)&lframe;
+    __int64 v1008 = v1004 + 384;
+    v_lh0 = 0;
+    *(__int64*)((char*)&lframe + 8) = v1006;
     {
         __int64& v1008_in1 = v1008;
         __int64& v1007_in1 = v1007;
@@ -567,27 +562,26 @@ void BGSBtrDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
         __int64& v1043_in1 = v1043;
         __int64& t7_in1 = t7;
         __int64& v1044_in1 = v1044;
-        BSResource_REntryCache_ForEach_lambda_5daafa0c((__int64)(v1008_in1), (__int64)(v1007_in1));
-        v1022_in1 = (__int64)(v_lh0_in1);
-        if (v1022_in1 != (__int64)0) {
-            v1023_in1 = (__int64)(v1022_in1);
-            v1024_in1 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
-            v1029_in1 = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1023_in1));
-            if (v1029_in1 != (unsigned char)0) {
+        BSResource_REntryCache_ForEach_lambda_5daafa0c(v1008_in1, v1007_in1);
+        v1022_in1 = v_lh0_in1;
+        if (v1022_in1 != 0) {
+            v1023_in1 = v1022_in1;
+            v1024_in1 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
+            v1029_in1 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1023_in1);
+            if (v1029_in1 != 0) {
                 v1038_in1 = (unsigned int)(*(int*)((char*)(v1024_in1) + 82688));
-                v1039_in1 = (__int64)(v1022_in1);
+                v1039_in1 = v1022_in1;
                 v1040_in1 = (int)(v1038_in1 + (unsigned int)127);
-                v1041_in1 = (unsigned int)(v1040_in1 & (unsigned int)127);
-                t6_in1 = (__int64)(v1041_in1 << (int)1);
-                v1042_in1 = (__int64)(v1041_in1 + t6_in1);
-                v1043_in1 = (__int64)(v1042_in1 + (__int64)9952);
-                t7_in1 = (__int64)(v1043_in1 << (int)3);
-                v1044_in1 = (__int64)(v1024_in1 + t7_in1);
-                BSResource_EntryQueue_Push_BGSTerrainChunk((__int64)(v1044_in1), (__int64)(v1039_in1));
+                v1041_in1 = v1040_in1 & (unsigned int)127;
+                t6_in1 = v1041_in1 << 1;
+                v1042_in1 = v1041_in1 + t6_in1;
+                v1043_in1 = v1042_in1 + (__int64)9952;
+                t7_in1 = v1043_in1 << 3;
+                v1044_in1 = v1024_in1 + t7_in1;
+                BSResource_EntryQueue_Push_BGSTerrainChunk(v1044_in1, v1039_in1);
             }
         }
     }
-    return;
 }
 }   // namespace ns_BGSBtrDB_OutputCache
 

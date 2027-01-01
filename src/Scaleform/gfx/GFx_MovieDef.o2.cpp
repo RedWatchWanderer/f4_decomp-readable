@@ -866,14 +866,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_String(uint64_t, uint64_t,
 
 void Scaleform_ArrayData_PushBack_String(Scaleform_ArrayData* self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->Data) + (self->Size + -1) * 8;
+  int64_t value1 = reinterpret_cast<int64_t>(self->Data) + (self->Size - 1) * 8;
   if (value1 != 0) {
-    Scaleform_String_ctor_SF_String((uint64_t)(value1), (uint64_t)(val));
+    Scaleform_String_ctor_SF_String((uint64_t)(value1), val);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_String
 

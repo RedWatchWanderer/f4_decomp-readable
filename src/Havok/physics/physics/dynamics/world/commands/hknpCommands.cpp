@@ -1101,15 +1101,11 @@ extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
 void hknpSetBodyCollisionFilterInfoCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t bodyId_m_value;
-  uint64_t value2;
-
-  bodyId_m_value = ((fields::hknpSetBodyCollisionFilterInfoCommand *)self)->m_bodyId_m_value;
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("setBodyCollisionFilterInfo Id="));
-  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(" filterInfo="));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(((fields::hknpSetBodyCollisionFilterInfoCommand *)self)->m_collisionFilterInfo));
-  return;
+  uint32_t bodyId_m_value = ((fields::hknpSetBodyCollisionFilterInfoCommand *)self)->m_bodyId_m_value;
+  uint64_t value2 = hkOstream_operator_shl_char_2(out, (uint64_t)("setBodyCollisionFilterInfo Id="));
+  value2 = hkOstream_operator_shl_uint(value2, (uint64_t)(bodyId_m_value));
+  value2 = hkOstream_operator_shl_char_2(value2, (uint64_t)(" filterInfo="));
+  hkOstream_operator_shl_uint(value2, (uint64_t)(((fields::hknpSetBodyCollisionFilterInfoCommand *)self)->m_collisionFilterInfo));
 }
 }   // namespace ns_hknpSetBodyCollisionFilterInfoCommand_printCommand
 

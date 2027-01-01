@@ -1233,26 +1233,25 @@ extern uint64_t hkOArchive_isOk(uint64_t, uint64_t);
 
 uint32_t * hkServerDebugDisplayHandler_displayAnnotation(int64_t argument1,uint32_t *argument2,uint64_t argument3,int argument4, uint32_t argument5)
 {
-  bool value1;
   uint32_t strLen;
   uint32_t value4;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    strLen = (uint32_t)hkString_strLen((uint64_t)(argument3));
+  if (*(int64_t *)(argument1 - 0x18) != 0) {
+    strLen = (uint32_t)hkString_strLen(argument3);
     value4 = 0xffff;
     if ((int)strLen < 0xffff) {
       value4 = strLen;
     }
-    hkOArchive_write32u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(value4 + 0xf));
-    hkOArchive_write8u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint8_t)(0x14));
-    hkOArchive_write16u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)(value4 & 0xffff));
-    hkOArchive_writeRaw((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)(argument3), (uint32_t)(value4));
-    hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)argument4));
-    hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument5));
+    hkOArchive_write32u(*(uint64_t *)(argument1 - 0x18), value4 + 0xf);
+    hkOArchive_write8u(*(uint64_t *)(argument1 - 0x18), (uint8_t)(0x14));
+    hkOArchive_write16u(*(uint64_t *)(argument1 - 0x18), (uint64_t)(value4 & 0xffff));
+    hkOArchive_writeRaw(*(uint64_t *)(argument1 - 0x18), argument3, value4);
+    hkOArchive_write64u(*(uint64_t *)(argument1 - 0x18), (uint64_t)((int64_t)argument4));
+    hkOArchive_write32(*(uint64_t *)(argument1 - 0x18), argument5);
   }
-  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
+  bool value1 = *(int64_t *)(argument1 - 0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 - 0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;

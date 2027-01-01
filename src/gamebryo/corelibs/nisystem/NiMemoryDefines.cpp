@@ -2568,11 +2568,9 @@ extern uint64_t NiMemManager_ms_pkMemManager;
 
 uint64_t NiExternalAlignedMalloc(uint64_t arg1, uint64_t arg2)
 {
-    uint64_t outputValue1;
-    uint64_t outputValue2;
-    outputValue1 = arg2;
+    uint64_t outputValue1 = arg2;
     const uint64_t value2 = NiMemManager_ms_pkMemManager;
-    outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->AllocateExternal(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xd), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;

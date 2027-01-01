@@ -16149,33 +16149,19 @@ void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop(void* obj
 void hknpBodyCinfo_ctor(uint64_t);
 
 void hkArrayUtil_construct_hknpBodyCinfo(int64_t t,uint32_t n)
-
 {
-
   uint64_t value1;
 
   if (0 < (int)n) {
-
     value1 = (uint64_t)n;
-
     do {
-
       if (t != 0) {
-
         hknpBodyCinfo_ctor((uint64_t)(t));
-
       }
-
-      t = t + 0x60;
-
-      value1 = value1 - 1;
-
+      t += 0x60;
+      --value1;
     } while (value1 != 0);
-
   }
-
-  return;
-
 }
 
 // @f4 0x14022e550  Havok/common/base/container/array/hkArrayUtil.inl:66

@@ -1019,7 +1019,7 @@ void BSTObjectArena_ClearFront_PathingTaskData(BSTObjectArena* self, uint8_t abF
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
         }
     }
-    self->pCurrHeadPos = self->pCurrHeadPos + 1;
+    ++self->pCurrHeadPos;
     if ((uint64_t)self->pCurrHeadPos >= self->pHead + 0x100)
     {
         BSTObjectArena_RemoveHeadPage_PathingTaskData(self, abFreeMemory);

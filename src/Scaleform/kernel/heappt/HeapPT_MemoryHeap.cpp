@@ -350,27 +350,16 @@ namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap {
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
 
 uint64_t Scaleform_MemoryHeapPT_GetAllocHeap(uint64_t self,uint64_t thisPtr)
-
 {
-
   return *(uint64_t *)
-
           (*(int64_t *)
-
             (*(int64_t *)
-
               (*(int64_t *)
-
                 (*(int64_t *)
-
                   (*(int64_t *)(Scaleform_HeapPT_GlobalPageTable + 8 + (thisPtr >> 0x34) * 0x10) +
-
                   (uint64_t)((uint32_t)(thisPtr >> 0x28) & 0xfff) * 0x10) +
-
                 (uint64_t)((uint32_t)(thisPtr >> 0x1c) & 0xfff) * 0x10) +
-
               (thisPtr >> 0x14 & 0xff) * 0x10) + (thisPtr >> 0xc & 0xff) * 8) + 0x28);
-
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap
 

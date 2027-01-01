@@ -2665,18 +2665,14 @@ extern uint64_t security_cookie;
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet(Stage* self,int *result)
 {
-  int64_t *value1;
-  int64_t value2;
   uint8_t buffer48 [32];
   uint8_t buffer28 [16];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer48;
-  value1 = *(int64_t **)
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer48;
+  int64_t *value1 = *(int64_t **)
             (*(int64_t *)(reinterpret_cast<int64_t>(self->pTraits.pObject->pVM) + 0x2d0) + 0x10);
-  value2 = ((Callback2R)(*(uint64_t *)(*value1 + 0x90)))((uint64_t)(value1), (uint64_t)(buffer28));
+  int64_t value2 = ((Callback2R)(*(uint64_t *)(*value1 + 0x90)))((uint64_t)(value1), (uint64_t)(buffer28));
   *result = (int)(*(float *)(value2 + 0xc) - *(float *)(value2 + 4));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet
 

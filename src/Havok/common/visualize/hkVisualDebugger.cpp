@@ -36,7 +36,7 @@ void hkVisualDebugger_createRequiredAndDefaultProcessList(uint8_t *, uint8_t *, 
 void hkVisualDebugger_createClient(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 extern "C" __declspec(dllimport) uint8_t * __stdcall TlsGetValue(uint32_t);
 
-inline bool IsOk(uint8_t *s) { uint8_t r[8]; return *(char *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)s + 0x20)))(s,r) != 0; }
+inline bool IsOk(uint8_t *s) { uint8_t r[8]; return *(char *)(**(vfunc_t **)(*(int64_t *)s + 0x20))(s,r) != 0; }
 struct hkStringBuf {
     char *m_data; int m_size; int m_capacityAndFlags;
     hkStringBuf(char *p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap | 0x80000000) {}
@@ -47,16 +47,13 @@ struct StrBuf {
 };
 void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *incommingMemory)
 {
-    uint8_t * v1;
-    uint8_t *this_00;
-    uint8_t *this_01;
     uint8_t *this_02;
     uint8_t *streamWriter;
     uint8_t *clients_m_data;
 
-    (*(vfunc_t *)(*(vfunc_t **)(*hkSingleton_hkError_s_instance + 0x50)))(hkSingleton_hkError_s_instance,0xbebefec4,"Capturing to memory stream");
-    v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x20);
+    (**(vfunc_t **)(*hkSingleton_hkError_s_instance + 0x50))(hkSingleton_hkError_s_instance,0xbebefec4,"Capturing to memory stream");
+    uint8_t * v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    uint8_t *this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x20);
     if (this_00 != (uint8_t *)0x0) {
         *(uint32_t *)(this_00 + 8) = 0xffff0001;
         *(uint8_t ***)this_00 = (uint8_t **)(&hkMemoryTrackStreamWriter_vftable);
@@ -67,7 +64,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
         this_00 = (uint8_t *)0x0;
     }
     v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x28);
+    uint8_t *this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x28);
     if (this_01 != (uint8_t *)0x0) {
         this_02 = (uint8_t *)hkMemoryTrackStreamReader_ctor(this_01,incommingMemory,hkMemoryTrackStreamReader::MEMORY_INPLACE,true);
     }
@@ -87,7 +84,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
         hkReferencedObject_removeReference(this_00);
         hkReferencedObject_removeReference(this_02);
         {
-        clients_m_data = (uint8_t *)((int64_t)(((fields::hkVisualDebugger *)self)->m_clients_m_size + -1) * 0x10 + *(int64_t *)&((fields::hkVisualDebugger *)self)->m_clients_m_data);
+        clients_m_data = (uint8_t *)((int64_t)(((fields::hkVisualDebugger *)self)->m_clients_m_size - 1) * 0x10 + *(int64_t *)&((fields::hkVisualDebugger *)self)->m_clients_m_data);
         StrBuf viewerNames;
         hkVisualDebugger_createRequiredAndDefaultProcessList(self,clients_m_data,(uint8_t *)&viewerNames);
         {
@@ -101,7 +98,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
         streamWriter = hkOArchive_getStreamWriter(*(uint8_t **)(*(int64_t *)(clients_m_data + 8) + 0x30));
         reinterpret_cast<hkStreamWriter*>(streamWriter)->flush();
         viewerNames.m_string.m_size = 0;
-        if ((int)viewerNames.m_string.m_capacityAndFlags >= 0) {
+        if (viewerNames.m_string.m_capacityAndFlags >= 0) {
             reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(viewerNames.m_string.m_data, viewerNames.m_string.m_capacityAndFlags & 0x3fffffff);
         }
         }
@@ -115,7 +112,6 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     }
 
     (*(void (**)(int64_t *))(*hkSingleton_hkError_s_instance + 0x58))(hkSingleton_hkError_s_instance);
-    return;
 }
 }   // namespace ns_hkVisualDebugger_capture_hkMemoryTrack
 

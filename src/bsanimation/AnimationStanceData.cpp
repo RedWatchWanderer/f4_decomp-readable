@@ -2198,34 +2198,22 @@ void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int6
 float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
-    unsigned int v1003;
-    unsigned int v1004;
-    __int64 v1005;
-    unsigned int v1006;
-    unsigned int v1007;
-    __int64 v1008;
-    __int64 v1009;
-    unsigned int uigridOffset;
-    __int64 v1011;
-    float v1025;
-    float v1026;
-    float v1027;
-    v1004 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation))));
-    v1003 = (unsigned int)(*(signed char*)((char*)((__int64)(self)) + 13));
-    v1006 = (unsigned int)(v1003 * v1004);
-    v1007 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
-    uigridOffset = (unsigned int)(v1006 + v1007);
-    v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
-    v1008 = (__int64)(__int64)&lframe;
-    v1009 = (__int64)(__int64)(arFireLocationTransformData);
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(v1009), (__int64)(v1008), (__int64)((__int64)(arFireLocationTransformData)), (int)((int)(uigridOffset)));
-    v1025 = (float)(*(float*)((char*)((__int64)&lframe) + 16));
-    v1026 = (float)(*(float*)((char*)((__int64)&lframe) + 20));
-    *(float*)((char*)(v1005) + (v1011)*4) = (float)(v1025);
-    v1027 = (float)(*(float*)((char*)((__int64)&lframe) + 24));
-    *(float*)((char*)(v1005) + (v1011)*4 + 8) = (float)(v1027);
-    *(float*)((char*)(v1005) + (v1011)*4 + 4) = (float)(v1026);
+    unsigned int v1004 = (unsigned int)(*(signed char*)((char*)(arGridLocation)));
+    unsigned int v1003 = (unsigned int)(*(signed char*)((char*)(self) + 13));
+    unsigned int v1006 = v1003 * v1004;
+    unsigned int v1007 = (unsigned int)(*(signed char*)((char*)(arGridLocation) + 1));
+    unsigned int uigridOffset = v1006 + v1007;
+    __int64 v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
+    __int64 v1005 = *(__int64*)((char*)(self) + 32);
+    __int64 v1008 = (__int64)&lframe;
+    __int64 v1009 = arFireLocationTransformData;
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(v1009, v1008, arFireLocationTransformData, (int)uigridOffset);
+    float v1025 = *(float*)((char*)&lframe + 16);
+    float v1026 = *(float*)((char*)&lframe + 20);
+    *(float*)((char*)(v1005) + (v1011)*4) = v1025;
+    float v1027 = *(float*)((char*)&lframe + 24);
+    *(float*)((char*)(v1005) + (v1011)*4 + 8) = v1027;
+    *(float*)((char*)(v1005) + (v1011)*4 + 4) = v1026;
     return v1027;
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_AddFireLocationData

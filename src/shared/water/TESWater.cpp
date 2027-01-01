@@ -1555,41 +1555,24 @@ typedef uint64_t (*StoredCallback2)(uint64_t);
 typedef uint64_t (*StoredCallback3)(uint64_t);
 
 uint64_t TESWaterSystem_GetWaterGeometry(int64_t self,int64_t *apWaterRef)
-
 {
-
   int64_t *value1;
-
   int64_t value2;
 
   if (apWaterRef != (int64_t *)0x0) {
-
     value1 = (int64_t *)reinterpret_cast<TESObjectREFR*>(apWaterRef)->Get3D();
-
     if (value1 != (int64_t *)0x0) {
-
-      ((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount = ((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount + 1;
-
+      ++((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount;
       value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x20)))((uint64_t)(value1));
-
       if ((value2 != 0) && (value1 = *(int64_t **)value1[0x25], value1 != (int64_t *)0x0)) {
-
         value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x20)))((uint64_t)(value1));
-
         if (value2 != 0) {
-
           return *(uint64_t *)value1[0x25];
-
         }
-
       }
-
     }
-
   }
-
   return 0;
-
 }
 }   // namespace ns_TESWaterSystem_GetWaterGeometry
 

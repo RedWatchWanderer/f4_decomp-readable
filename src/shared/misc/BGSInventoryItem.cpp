@@ -3905,9 +3905,8 @@ bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc
 {
     char v1;
     bool v2;
-    int64_t pstack;
 
-    pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
+    int64_t pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
     do {
         if (pstack == 0) {
 LAB:
@@ -3918,7 +3917,7 @@ LAB:
             if (pstack != 0) {
 LocalLAB:
                 BGSInventoryItem_WriteStackData(self,RefHandle(pstack),(uint8_t *)(arWriteFunc));
-                if ((abManualMerge == '\0') && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
+                if (!abManualMerge && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
                     TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance,ahListOwner,*(uint8_t **)self);
                 }
                 v2 = true;

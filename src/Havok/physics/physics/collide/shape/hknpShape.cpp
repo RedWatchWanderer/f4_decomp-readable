@@ -582,8 +582,7 @@ void hknpShape_buildMassProperties(int64_t *self,uint64_t massConfig,uint64_t ma
   uint8_t aabb [32];
 
   ((hknpShape *)self)->calcAabb(*(const hkTransformf *)g_vectorfConstants_29_m128_f32_0, *(hkAabb *)aabb);
-  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), (uint64_t)(massConfig), (uint64_t)(aabb), (uint64_t)(massPropertiesOut));
-  return;
+  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), massConfig, (uint64_t)(aabb), massPropertiesOut);
 }
 }   // namespace ns_hknpShape_buildMassProperties
 

@@ -2782,7 +2782,7 @@ void Scaleform_HashSetBase_setRawCapacity_Abc(HashTable** table, void* pheapAddr
                 Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_5(&newHash.pTable, pheapAddr, entry, hash);
                 if (entry->Second) {
                     if (entry->Second & 1) {
-                        entry->Second = entry->Second - 1;
+                        --entry->Second;
                     } else {
                         RefCountedNode* held = reinterpret_cast<RefCountedNode*>(entry->Second);
                         uint32_t count = held->RefCount;
