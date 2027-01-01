@@ -250,8 +250,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyInventoryMenu_EnableItem3D()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-    Inventory3DManager_EnableRendering((value1 + 0x40), InterfaceStrings_QInventoryMenu());
+    char* pipboyManager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
+    Inventory3DManager_EnableRendering((pipboyManager + 0x40), InterfaceStrings_QInventoryMenu());
 }
 }   // namespace ns_PipboyInventoryMenu_EnableItem3D
 
@@ -476,11 +476,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyInventoryMenu_ToggleComponentFavorite()
 {
-    TESForm* result1 = TESForm_GetFormByNumericID();
-    if (result1 != 0) {
-        if (result1->cFormType == 8) {
-            char* value3 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-            FavoritesManager_ToggleComponentFavorite(value3, reinterpret_cast<char*>(result1));
+    TESForm* form = TESForm_GetFormByNumericID();
+    if (form != 0) {
+        if (form->cFormType == 8) {
+            char* favoritesManager = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+            FavoritesManager_ToggleComponentFavorite(favoritesManager, reinterpret_cast<char*>(form));
             UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuAssign");
         }
         return;

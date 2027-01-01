@@ -57,19 +57,19 @@ public:
 void NiFloatController_CopyMembers(NiFloatController* self, NiFloatController* pDest, uint64_t kCloning)
 {
     NiTimeController_CopyMembers();
-    NiFloatData* value291 = self->m_spFloatData.m_pObject;
-    if (!(value291 == 0)) {
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(kCloning);
-        NiFloatData* value501 = pDest->m_spFloatData.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
+    NiFloatData* floatData = self->m_spFloatData.m_pObject;
+    if (!(floatData == 0)) {
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(floatData)->CreateClone(kCloning);
+        NiFloatData* oldFloatData = pDest->m_spFloatData.m_pObject;
+        if (!(reinterpret_cast<uint64_t>(oldFloatData) == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             pDest->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult441);
-            if (!(value501 == 0)) {
-                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
+            if (!(oldFloatData == 0)) {
+                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFloatData)->value));
                 if (!(atomicValue771 != 0)) {
-                    reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
+                    reinterpret_cast<DispatchInterface_56*>(oldFloatData)->DeleteThis();
                     return;
                 } else {
                     return;
@@ -369,18 +369,18 @@ void* NiFloatController::NiFloatController_dtor()
 // @f4 0x141c568f0  gamebryo/corelibs/nianimation/NiFloatController.cpp:32
 uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 == 0)) {
-        *reinterpret_cast<uint32_t*>(uiNumKeys) = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
-        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
-        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        return *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    const uint64_t floatData = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (!(floatData == 0)) {
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = *reinterpret_cast<const uint32_t*>(floatData + 0x10);
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(floatData + 0x20);
+        const uint8_t keySize = *reinterpret_cast<const uint8_t*>(floatData + 0x24);
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(keySize));
+        return *reinterpret_cast<const uint64_t*>(floatData + 0x18);
     }
-    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
-    return value1;
+    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(floatData);
+    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(floatData);
+    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(floatData);
+    return floatData;
 }
 
 // @f4 0x141c56920  gamebryo/corelibs/nianimation/NiFloatController.cpp:44

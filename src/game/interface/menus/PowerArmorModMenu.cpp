@@ -4295,11 +4295,11 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     __int64 threadScrapHeap;
     __declspec(align(16)) int eresult;
     unsigned int uiindex;
-    __int64 v1040;
+    __int64 buffer;
     __int64 v1041;
     __int64 v1042;
     __int64 v1043;
-    __int64 v1044;
+    __int64 size;
     __int64 v1045;
     unsigned int v1046;
     unsigned int v1047;
@@ -4332,7 +4332,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
-    v1040 = (__int64)(v1010->pBuffer);
+    buffer = (__int64)(v1010->pBuffer);
     v1041 = (__int64)((__int64)&lframe + (__int64)32);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(arFunc);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
@@ -4341,9 +4341,9 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1042);
     v1043 = (__int64)((__int64)&eresult);
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1043);
-    if (v1040 != (__int64)0) {
-        v1044 = (unsigned int)(static_cast<int>(v1010->uiSize));
-        v1045 = (__int64)(v1044 + v1040);
+    if (buffer != (__int64)0) {
+        size = (unsigned int)(static_cast<int>(v1010->uiSize));
+        v1045 = (__int64)(size + buffer);
         if (v1045 != (__int64)0) {
             v1046 = (unsigned int)((unsigned int)(v1007));
             v1047 = (unsigned int)((unsigned int)(v1007));
@@ -4352,7 +4352,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
             if ((unsigned char)(v1048) == (unsigned char)0) {
                 v1105 = (unsigned int)(*(int*)((char*)(v1045)));
                 v1106 = (unsigned int)(v1046);
-                v1051 = (__int64)(v1106 + v1040);
+                v1051 = (__int64)(v1106 + buffer);
                 v1052 = (unsigned int)((unsigned int)(v1105 >> (unsigned char)4) & (unsigned int)1048575);
                 goto LType;
             }

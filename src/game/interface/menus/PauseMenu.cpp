@@ -751,18 +751,18 @@ void UIMessageQueue_AddMessage(unsigned __int64, unsigned __int64, unsigned int)
 
 void PauseMenu_DoSaveGame(void*, int aiSaveIndex)
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
+	unsigned __int64 uiSaveLoadManager = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 	if (!(unsigned int)aiSaveIndex)
 	{
-	UISaveLoadManager_SaveNewGame(v0);
+	UISaveLoadManager_SaveNewGame(uiSaveLoadManager);
 	}
 	else
 	{
-	UISaveLoadManager_OverwriteSave(v0, (unsigned int)aiSaveIndex - 1);
+	UISaveLoadManager_OverwriteSave(uiSaveLoadManager, (unsigned int)aiSaveIndex - 1);
 	}
-	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+	unsigned __int64 uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	UIMessageQueue_AddMessage(v1, pauseMenu, UIMT_HIDE);
+	UIMessageQueue_AddMessage(uiMessageQueue, pauseMenu, UIMT_HIDE);
 }
 }   // namespace ns_PauseMenu_DoSaveGame
 
@@ -2164,8 +2164,8 @@ void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t acButto
         const uint64_t callResult281 = InterfaceStrings_QPauseMenu();
         BSUIMessageData_SendUIStringMessage(callResult281, UIMT_USER_EVENT, callResult201);
     } else {
-        const uint8_t value581 = bQuitConfirmed;
-        bQuitConfirmed = static_cast<uint8_t>((static_cast<uint8_t>(acButtonPressed) == 1) ? 0 : static_cast<uint32_t>(value581));
+        const uint8_t quitConfirmed = bQuitConfirmed;
+        bQuitConfirmed = static_cast<uint8_t>((static_cast<uint8_t>(acButtonPressed) == 1) ? 0 : static_cast<uint32_t>(quitConfirmed));
     }
 }
 }   // namespace ns_NoExitSaveQuitConfirmCallBack_operator_call
@@ -2191,8 +2191,8 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
             BSFixedString_ctor_char(QQuitToDesktop_QuitToDesktopStr, "QuitToDesktop");
             atexit_atonexit(atexit_QQuitToDesktop_QuitToDesktopStr);
         }
-        void* result3 = InterfaceStrings_QPauseMenu();
-        BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, QQuitToDesktop_QuitToDesktopStr); return;
+        void* pauseMenuName = InterfaceStrings_QPauseMenu();
+        BSUIMessageData_SendUIStringMessage(pauseMenuName, UIMT_USER_EVENT, QQuitToDesktop_QuitToDesktopStr); return;
     }
     bQuitConfirmed = (apArg2 == 1 ? 0 : bQuitConfirmed);
 }
@@ -2528,8 +2528,8 @@ void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if (!((value101 & 0x20) != 0)) {
         const uint64_t callResult251 = GetTickCount64();
-        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0xc08);
-        *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - value311));
+        const uint64_t lastPlayingTimeUpdate = *reinterpret_cast<const uint64_t*>(self + 0xc08);
+        *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - lastPlayingTimeUpdate));
     }
     const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if (!((value451 & 0x20) != 0)) {

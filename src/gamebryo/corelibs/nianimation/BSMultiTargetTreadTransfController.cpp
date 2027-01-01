@@ -266,8 +266,8 @@ BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInter
 // @f4 0x141c1aae0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:414
 uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self, uint64_t ausIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
+    const uint64_t links = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(links + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     return *reinterpret_cast<const uint64_t*>(value2 + 0x8);
 }
 
@@ -304,8 +304,8 @@ void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t ausIndex
 // @f4 0x141c1ab50  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:441
 void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uint64_t ausIndex, uint64_t apTarget)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
+    const uint64_t links = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(links + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = apTarget;
     if (apTarget == 0) {
         return;

@@ -176,12 +176,12 @@ extern void* imp_SetEvent;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_StartThreads()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
-    if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x68));
+    char* jobListManager = BSTSingletonSDMBase_pinstanceS_JobListManager;
+    if (jobListManager != 0) {
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((jobListManager + 0x68));
         if (value2 == 0) {
-            *reinterpret_cast<uint32_t*>((value1 + 0x68)) = 1;
-            reinterpret_cast<void (*)(char*)>(imp_SetEvent)(*reinterpret_cast<char**>((value1 + 0x58)));
+            *reinterpret_cast<uint32_t*>((jobListManager + 0x68)) = 1;
+            reinterpret_cast<void (*)(char*)>(imp_SetEvent)(*reinterpret_cast<char**>((jobListManager + 0x58)));
         }
         return;
     }
@@ -196,12 +196,12 @@ extern void* imp_WaitForSingleObjectEx;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_WaitForThreads(char* arg0, uint32_t arg1)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
-    if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x68));
+    char* jobListManager = BSTSingletonSDMBase_pinstanceS_JobListManager;
+    if (jobListManager != 0) {
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((jobListManager + 0x68));
         if (value2 == 1) {
-            *reinterpret_cast<uint32_t*>((value1 + 0x68)) = 0;
-            char* value3 = *reinterpret_cast<char**>((value1 + 0x60));
+            *reinterpret_cast<uint32_t*>((jobListManager + 0x68)) = 0;
+            char* value3 = *reinterpret_cast<char**>((jobListManager + 0x60));
             reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value3, arg1 | 0xffffffff, 0);
         }
         return;
@@ -495,9 +495,9 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_AsyncCollisionQuery()
 {
-    char* value2 = *reinterpret_cast<char**>((pPlayer + 0xB8));
-    if (value2 != 0) {
-        char* result3 = TESObjectCELL_GetbhkWorld(value2);
+    char* parentCell = *reinterpret_cast<char**>((pPlayer + 0xB8));
+    if (parentCell != 0) {
+        char* result3 = TESObjectCELL_GetbhkWorld(parentCell);
         if (result3 != 0) {
             bhkCollisionQuery_Process(result3);
         }
@@ -1087,10 +1087,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_ObstacleManager()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+    char* navMeshObstacleManager = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
     uint32_t value2 = etMemContextS;
     etMemContextS = 0x4B;
-    NavMeshObstacleManager_Update(value1);
+    NavMeshObstacleManager_Update(navMeshObstacleManager);
     etMemContextS = value2;
 }
 }   // namespace ns_JobListManager_ObstacleManager
@@ -1112,18 +1112,18 @@ extern char* appMain;
 void JobListManager_PathUpdates(void*)
 {
     DynamicNavmesh_Update(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    char* value3 = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+    char* navMeshObstacleManager = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
     uint32_t value4 = etMemContextS;
     etMemContextS = 0x4B;
-    NavMeshObstacleManager_Update(value3);
-    char* value6 = JobListManager_pPostPhysicsUpdateJobList;
+    NavMeshObstacleManager_Update(navMeshObstacleManager);
+    char* postPhysicsUpdateJobList = JobListManager_pPostPhysicsUpdateJobList;
     char* value7 = appMain;
     etMemContextS = value4;
-    Main_OnIdle_UpdatePathingAndNavMesh(value7, value6);
+    Main_OnIdle_UpdatePathingAndNavMesh(value7, postPhysicsUpdateJobList);
     uint32_t value9 = etMemContextS;
-    char* value10 = BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
+    char* movementNavmeshBoundsManager = BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
     etMemContextS = 0x4C;
-    MovementNavmeshBoundsManager_Update(value10);
+    MovementNavmeshBoundsManager_Update(movementNavmeshBoundsManager);
     etMemContextS = value9;
 }
 }   // namespace ns_JobListManager_PathUpdates
@@ -1213,8 +1213,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void JobListManager_MemCleanup_VisData(void*)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
-    (*reinterpret_cast<void (***)(char*)>(value1))[2](value1);
+    char* terrainVisibilityDataDB = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
+    (*reinterpret_cast<void (***)(char*)>(terrainVisibilityDataDB))[2](terrainVisibilityDataDB);
     (*reinterpret_cast<void (***)(char*)>(BSTSingletonSDMBase_pinstanceS_BSVisDB))[2](BSTSingletonSDMBase_pinstanceS_BSVisDB);
 }
 }   // namespace ns_JobListManager_MemCleanup_VisData
@@ -1402,13 +1402,13 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
     bool bplayerCloth;
     if (!(apTransformSet == 0)) {
-        const uint32_t value121 = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
-        if (!(value121 == 0xffffffffu)) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
-            const uint64_t value351 = pPlayer;
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value231 + (static_cast<uint64_t>(value121) * 8));
+        const uint32_t rootIdx = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
+        if (!(rootIdx == 0xffffffffu)) {
+            const uint64_t boneMapBuffer = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
+            const uint64_t player = pPlayer;
+            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(boneMapBuffer + (static_cast<uint64_t>(rootIdx) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);
-            bplayerCloth = value351 == callResult461;
+            bplayerCloth = player == callResult461;
         } else {
             bplayerCloth = static_cast<bool>(0);
         }
@@ -1644,10 +1644,10 @@ void JobListManager_lambda_051171c2_helper_func_cdecl(char* parameter0, uint32_t
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
-    char* value3 = JobListManager_pPostPhysicsUpdateJobList;
-    char* value4 = *reinterpret_cast<char**>((value3 + 0x8));
+    char* postPhysicsUpdateJobList = JobListManager_pPostPhysicsUpdateJobList;
+    char* value4 = *reinterpret_cast<char**>((postPhysicsUpdateJobList + 0x8));
     reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, arg1 | 0xffffffff, 0);
-    BSJobs_JobList_Wait(value3);
+    BSJobs_JobList_Wait(postPhysicsUpdateJobList);
 }
 
 // @f4 0x140cbf1a0  game/misc/JobListManager.cpp:935
@@ -1937,10 +1937,10 @@ void JobListManager_lambda_051171c2_operator_call(char* self, uint32_t parameter
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
-    char* value3 = JobListManager_pPostPhysicsUpdateJobList;
-    char* value4 = *reinterpret_cast<char**>((value3 + 0x8));
+    char* postPhysicsUpdateJobList = JobListManager_pPostPhysicsUpdateJobList;
+    char* value4 = *reinterpret_cast<char**>((postPhysicsUpdateJobList + 0x8));
     reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, parameter0 | 0xffffffff, 0);
-    BSJobs_JobList_Wait(value3);
+    BSJobs_JobList_Wait(postPhysicsUpdateJobList);
 }
 }   // namespace ns_JobListManager_lambda_051171c2_operator_call
 

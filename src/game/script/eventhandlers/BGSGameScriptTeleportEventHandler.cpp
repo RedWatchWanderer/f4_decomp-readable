@@ -98,17 +98,17 @@ uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
     BSTArray_Clear_BSScript_Object((self + 0x20), 1);
     BSTArrayBase_dtor(self + 0x30);
     const uint64_t callResult3 = BSTArrayHeapAllocator_dtor(self + 0x20);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value5 == 0) {
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (vm == 0) {
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value5 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1);
     if (atomicValue6 != 0) {
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
-    const uint64_t callResult4 = reinterpret_cast<IVirtualMachine*>(value5)->Invoke(1);
+    const uint64_t callResult4 = reinterpret_cast<IVirtualMachine*>(vm)->Invoke(1);
     BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     return callResult4;
 }
@@ -544,10 +544,10 @@ void* GameScript_TeleportEventHandler_scalar_deleting_dtor(TeleportEventHandler*
     BSTArrayHeapAllocator_dtor(&apArg1->m20);
     if (apArg1->spVM != 0)
     {
-        IVirtualMachine* value4 = apArg1->spVM;
+        IVirtualMachine* vm = apArg1->spVM;
         if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
-            value4->vf0(1);
+            vm->vf0(1);
         }
     }
     BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;

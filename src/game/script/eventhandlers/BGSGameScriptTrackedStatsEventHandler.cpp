@@ -3362,10 +3362,10 @@ void* GameScript_TrackedStatsEventHandler_scalar_deleting_dtor(TrackedStatsEvent
     BSTScatterTableBase_KillTable_StatsEventList(&apArg1->m28, BSTScatterTableKernel_NoOpFunctor_StatsEventList, 1);
     if (apArg1->spVM != 0)
     {
-        IVirtualMachine* value2 = apArg1->spVM;
+        IVirtualMachine* vm = apArg1->spVM;
         if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            vm->vf0(1);
         }
     }
     apArg1->m0 = BSTEventSink_TESTrackedStatsEvent_vftable;

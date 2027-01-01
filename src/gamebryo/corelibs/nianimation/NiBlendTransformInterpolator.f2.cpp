@@ -596,12 +596,12 @@ extern float NiBlendInterpolator_INVALID_TIME;
 
 uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, uint64_t kItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kItem);
-    if (!(value1 == 0)) {
-        const float value91 = *reinterpret_cast<const float*>(kItem + 0xc);
-        if (!(_mm_cvtss_f32(_mm_setzero_ps()) == value91)) {
-            const uint8_t value161 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-            if (!((value161 & 1) == 0)) {
+    const uint64_t interpolator = *reinterpret_cast<const uint64_t*>(kItem);
+    if (!(interpolator == 0)) {
+        const float normalizedWeight = *reinterpret_cast<const float*>(kItem + 0xc);
+        if (!(_mm_cvtss_f32(_mm_setzero_ps()) == normalizedWeight)) {
+            const uint8_t flags = *reinterpret_cast<const uint8_t*>(self + 0x18);
+            if (!((flags & 1) == 0)) {
                 *reinterpret_cast<uint32_t*>(fTime) = *reinterpret_cast<const uint32_t*>(kItem + 0x18);
             }
             const float value361 = *reinterpret_cast<const float*>(fTime);

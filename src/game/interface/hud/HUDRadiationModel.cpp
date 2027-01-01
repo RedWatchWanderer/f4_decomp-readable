@@ -124,18 +124,18 @@ bool PlayerRadiationDamageData::IsRadsEffect()
     if (spEffect != 0)
     {
         EffectSetting* reffectSetting = ActiveEffect_QEffectSetting(spEffect);
-        void* value2 = reffectSetting->data_pPrimaryAV;
+        void* primaryAV = reffectSetting->data_pPrimaryAV;
         ActorValue* result2 = BSTSingletonImplicit_ActorValue_QInstance();
-        void* value6 = value2;
-        if (result2->pRADS != value2)
+        void* value6 = primaryAV;
+        if (result2->pRADS != primaryAV)
         {
-            void* value4 = reffectSetting->data_pSecondaryAV;
+            void* secondaryAV = reffectSetting->data_pSecondaryAV;
             ActorValue* result3 = BSTSingletonImplicit_ActorValue_QInstance();
-            if (result3->pRADS != value4)
+            if (result3->pRADS != secondaryAV)
             {
                 return false;
             }
-            value6 = value4;
+            value6 = secondaryAV;
         }
         return true;
     }
@@ -1077,7 +1077,7 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         }
         value8 = value7;
     }
-    float value11 = value6;
+    float result = value6;
     void* value12 = value8;
     if (value8->AlignedBuffer != 0)
     {
@@ -1092,10 +1092,10 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
             }
             value10 = value9;
         }
-        value11 = value6 + value10->m0;
+        result = value6 + value10->m0;
         value12 = value10;
     }
-    return value11;
+    return result;
 }
 }   // namespace ns_HUDRadiationModel_lambda_caf07508_operator_call
 

@@ -611,10 +611,10 @@ extern void* imp_Sleep;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LoadingMenu_StartTestingLoadingMenu()
 {
-    char* value1 = pPlayer;
+    char* player = pPlayer;
     char* value2 = tes;
     LoadingMenu_bTestingLoadingMenu_S = 1;
-    TES_ShowLoadingMenu(value2, *reinterpret_cast<char**>((value1 + 0xCC8)), 0, 0);
+    TES_ShowLoadingMenu(value2, *reinterpret_cast<char**>((player + 0xCC8)), 0, 0);
     if (LoadingMenu_bTestingLoadingMenu_S != 0) {
         for (;;) {
             Main_Run_WindowsMessageLoop(appMain);
@@ -1840,7 +1840,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1004;
-    unsigned int v1007;
+    unsigned int formFlags;
     unsigned char v1009;
     unsigned char defaultLoadScreen;
     __int64 v1038;
@@ -1861,7 +1861,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     unsigned int addUninitialized2;
     __int64 v1081;
     __int64 v1083;
-    BSTArray_TESLoadScreen_ptr* v1084;
+    BSTArray_TESLoadScreen_ptr* validScreens;
     __int64 v1085;
     __int64 v1086;
     unsigned int v1087;
@@ -1875,8 +1875,8 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     __int64 t29;
     v1004 = (__int64)((__int64)(*(__int64*)appMain));
     if ((unsigned char)*(unsigned char*)((char*)(v1004) + 37) != (unsigned char)0) {
-        v1007 = (unsigned int)(static_cast<int>(apForm->iFormFlags));
-        v1009 = (unsigned char)((unsigned char)(v1007 >> (unsigned char)10) & (unsigned char)1);
+        formFlags = (unsigned int)(static_cast<int>(apForm->iFormFlags));
+        v1009 = (unsigned char)((unsigned char)(formFlags >> (unsigned char)10) & (unsigned char)1);
     } else {
         v1009 = (unsigned char)TESLoadScreen_CanDisplay((__int64)(apForm));
     }
@@ -1926,18 +1926,18 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
                 }
             }
         }
-        v1084 = a0->rValidScreensA;
+        validScreens = a0->rValidScreensA;
         v1085 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         v1086 = (__int64)((__int64)&lframe);
-        v1087 = (unsigned int)(static_cast<int>(v1084->iAllocSize));
-        v1088 = (__int64)(reinterpret_cast<__int64>(v1084) + (__int64)16);
+        v1087 = (unsigned int)(static_cast<int>(validScreens->iAllocSize));
+        v1088 = (__int64)(reinterpret_cast<__int64>(validScreens) + (__int64)16);
         *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1085);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1084);
+        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(validScreens);
         addUninitialized3 = (int)BSTArrayBase_AddUninitialized((__int64)(v1088), (__int64)(v1086), (int)((int)(v1087)), (int)((int)(8)));
         if (addUninitialized3 != (unsigned int)(-1)) {
             v1104 = (unsigned int)(addUninitialized3);
             t29 = (__int64)(v1104 << (int)3);
-            v1106 = (__int64)((__int64)(v1084->pBuffer) + t29);
+            v1106 = (__int64)((__int64)(validScreens->pBuffer) + t29);
             v1107 = (unsigned int)((int)1);
             if (v1106 == (__int64)0) {
       return (int)((int)(v1107));

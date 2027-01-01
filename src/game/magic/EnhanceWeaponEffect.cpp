@@ -1593,25 +1593,25 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
     void* value5 = 0;
     if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm != 0)
     {
-        void* value4 = 0;
+        void* associatedForm = 0;
         if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm->cFormType == 0x18)
         {
             EffectSetting* result3;
             result3 = ActiveEffect_QEffectSetting(this);
-            value4 = result3->data_pAssociatedForm;
-            value5 = value4;
+            associatedForm = result3->data_pAssociatedForm;
+            value5 = associatedForm;
         }
     }
     penchantment = value5;
     if (this->pTarget && value5 != 0)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(this->pTarget);
-        ptargetActor = result4;
-        if (result4 != 0)
+        Actor* targetAsActor = MagicTarget_GetTargetAsActor(this->pTarget);
+        ptargetActor = targetAsActor;
+        if (targetAsActor != 0)
         {
             tmp3.ptargetActor = &ptargetActor;
             tmp3.penchantment = &penchantment;
-            AIProcess_ForEachEquippedWeapon_lambda_83504d80(result4->pCurrentProcess, &tmp3);
+            AIProcess_ForEachEquippedWeapon_lambda_83504d80(targetAsActor->pCurrentProcess, &tmp3);
         }
     }
 }

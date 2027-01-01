@@ -660,8 +660,8 @@ extern uint64_t HUDCRC32_HDT_QUEST_FAILED;
 uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (value1 + 0x30));
+    const uint64_t notificationsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (notificationsBuffer + 0x30));
     const uint64_t value3 = outputValue1;
     if (!(value3 != HUDCRC32_HDT_QUEST_ADDED)) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestAdded(self);

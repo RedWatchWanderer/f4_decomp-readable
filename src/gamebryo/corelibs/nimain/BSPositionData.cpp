@@ -41,10 +41,10 @@ void BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
     uint32_t uisize;
     NiExtraData_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    const uint64_t istr = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
     uisize = 0;
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     BSPositionData_LoadData(self, arStream, uisize);
 }
 }   // namespace ns_BSPositionData_LoadBinary
@@ -269,7 +269,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, N
 	NiBinaryStream* p3982 = apArg1.m_pkIstr;
 	kLocal10.u0 = 0;
 	p3982->Read(&kLocal10, 4);
-	BSPositionData* v2;
+	BSPositionData* result;
 	if (kLocal10.u0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -294,13 +294,13 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, N
 	}
 	BSPositionData_LoadData(v1, &apArg1, kLocal10.u0);
 	NiObjectNET_AddExtraData(arGeom, v1);
-	v2 = v1;
+	result = v1;
 	}
 	else
 	{
-	v2 = 0;
+	result = 0;
 	}
-	return v2;
+	return result;
 }
 }   // namespace ns_BSPositionData_CreateFromEarlyVersion
 

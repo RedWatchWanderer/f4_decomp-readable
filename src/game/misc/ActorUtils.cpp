@@ -194,13 +194,13 @@ uint8_t ActorUtils_PlayerCanStimpak(layout::TESObjectREFR* arActor)
 
 {
   uint64_t instanceData;
-  int64_t value2;
+  int64_t form;
   char value3;
 
-  value2 = KeywordPlayerCanStimpak_pForm;
+  form = KeywordPlayerCanStimpak_pForm;
   if (KeywordPlayerCanStimpak_pForm != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value2), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(form), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
     if (value3 != '\0') {
       value3 = (char)(ActorUtils_IsRobot((uint64_t)(arActor)));
       if (value3 == '\0') {
@@ -222,14 +222,14 @@ uint8_t ActorUtils_IsRobot(layout::TESObjectREFR* arActor)
 {
   int64_t value1;
   uint64_t instanceData;
-  char value3;
+  char hasKeyword;
 
   value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
   value1 = *(int64_t *)(value1 + 0x850);
   if (value1 != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
-    if (value3 != '\0') {
+    hasKeyword = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    if (hasKeyword != '\0') {
       return 1;
     }
   }
@@ -1839,8 +1839,8 @@ namespace ns_ActorUtils_lambda_006c0694_operator_call {
 uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
 {
     if (apKeyword != 0) {
-        char* result2 = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
-        if (result2 != 0) {
+        char* formEditorID = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
+        if (formEditorID != 0) {
             char* value3 = *reinterpret_cast<char**>(self);
             uint8_t result5 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value3 + 0x50)))[1]((value3 + 0x50), apKeyword, 0);
             if (result5 != 0) {

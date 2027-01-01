@@ -1600,8 +1600,8 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, BSTS
             Object5* value5 = (Object5*)sptarget;
             BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->pPtr->m68, &sptarget->m38);
             NiRefObject* sub = (NiRefObject*)&value5->m20;
-            long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result4 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }

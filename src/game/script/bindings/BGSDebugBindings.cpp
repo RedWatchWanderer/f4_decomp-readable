@@ -1024,12 +1024,12 @@ void GameScript_st_Debug_StopStackRootProfiling(IVirtualMachine* apVM, int auiSt
     {
         if (arg2 != 0)
         {
-            void* result2 = BSScript_Object_GetHandle(arg2);
-            GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, result2);
+            void* handle = BSScript_Object_GetHandle(arg2);
+            GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, handle);
             return;
         }
-        IObjectHandlePolicy* result4 = apVM->GetObjectHandlePolicy();
-        GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, result4->EmptyHandle());
+        IObjectHandlePolicy* objectHandlePolicy = apVM->GetObjectHandlePolicy();
+        GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, objectHandlePolicy->EmptyHandle());
     }
     else
     {
@@ -3520,10 +3520,10 @@ char* BSScript_Variable_AsObjectReference(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSScript_TypeTraits_BSScript_Object_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
-    if (auiIndex < value1) {
-        char* result3 = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
-        char* value5 = *reinterpret_cast<char**>(BSScript_Variable_AsObjectReference(result3));
+    uint32_t size = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
+    if (auiIndex < size) {
+        char* stackFrameVariable = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
+        char* value5 = *reinterpret_cast<char**>(BSScript_Variable_AsObjectReference(stackFrameVariable));
         return value5;
     }
     return 0;

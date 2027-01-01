@@ -477,21 +477,21 @@ uint8_t NiControllerSequence_CreateAllSequencesFromFile_NiStream(uint64_t, uint6
 uint8_t NiControllerSequence_CreateAllSequencesFromFile_char(uint64_t pcFilename,uint64_t kSequences)
 {
   char value1;
-  uint8_t value2;
+  uint8_t result;
   uint64_t niStream;
   uint8_t value4 [1792];
 
   NiStream_ctor((uint64_t)(value4));
   value1 = (char)(NiStream_Load_char((uint64_t)(value4), (uint64_t)(pcFilename)));
   if (value1 == 0) {
-    value2 = 0;
+    result = 0;
   }
   else {
     niStream = NiControllerSequence_CreateAllSequencesFromFile_NiStream((uint64_t)(value4), (uint64_t)(kSequences));
-    value2 = (uint8_t)niStream;
+    result = (uint8_t)niStream;
   }
   NiStream_dtor((uint64_t)(value4));
-  return value2;
+  return result;
 }
 
 // @f4 0x141c136f0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2842
@@ -825,12 +825,12 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(NiControllerSequence* self
     __int64 v_l402;
     __int64 v_l322;
     __int64 v_l323;
-    unsigned int v1091;
-    NiTextKey* v1092;
+    unsigned int numKeys;
+    NiTextKey* keys;
     __int64 v1093;
     __int64 v1094;
     __int64 v1097;
-    unsigned char v1103;
+    unsigned char isKeyMatch;
     float v1112;
     __int64 v_l324;
     __int64 v_l403;
@@ -870,22 +870,22 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(NiControllerSequence* self
     v_l323 = (__int64)((__int64)&pair1.v_l32);
     BSFixedString_operator_assign((__int64)(v_l323), (__int64)(kTextKey));
     if (self->m_spTextKeys.m_pObject != (__int64)0) {
-        v1091 = (unsigned int)(static_cast<int>(self->m_spTextKeys.m_pObject->m_uiNumKeys));
-        v1092 = self->m_spTextKeys.m_pObject->m_pKeys;
-        if (v1091 != (unsigned int)0) {
+        numKeys = (unsigned int)(static_cast<int>(self->m_spTextKeys.m_pObject->m_uiNumKeys));
+        keys = self->m_spTextKeys.m_pObject->m_pKeys;
+        if (numKeys != (unsigned int)0) {
             do {
                 v1093 = (unsigned int)(v1045);
-                v1094 = (__int64)(reinterpret_cast<__int64>(v1092) + (__int64)8);
+                v1094 = (__int64)(reinterpret_cast<__int64>(keys) + (__int64)8);
                 v1097 = (__int64)(v1094 + (__int64)(v1093 << (unsigned char)4));
-                v1103 = (unsigned char)((NiTextKeyMatch *)&kMatchObject)->IsKeyMatch(*(const BSFixedString *)v1097);
-                if (v1103 != (unsigned char)0) {
+                isKeyMatch = (unsigned char)((NiTextKeyMatch *)&kMatchObject)->IsKeyMatch(*(const BSFixedString *)v1097);
+                if (isKeyMatch != (unsigned char)0) {
                     v1148 = (unsigned int)(v1045);
                     v1149 = (__int64)(v1148 + v1148);
-                    v1112 = (float)(*(float*)((char*)(v1092) + (v1149)*8));
+                    v1112 = (float)(*(float*)((char*)(keys) + (v1149)*8));
                     goto LocalL;
                 }
                 v1045 = (unsigned int)(v1045 + (unsigned int)1);
-            } while (v1045 < v1091);
+            } while (v1045 < numKeys);
         }
     }
     v1112 = (float)((float)(*(float*)real_ff7fffff));
@@ -2698,9 +2698,9 @@ void NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kSt
 {
     reinterpret_cast<NiStream*>(kStream)->SaveLinkID(*reinterpret_cast<const uint64_t*>(self));
     reinterpret_cast<DispatchInterface_26*>(kStream)->SaveLinkID(*reinterpret_cast<const uint64_t*>(self + 0x8));
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<NiBinaryStream*>(value7)->DoWrite(self + 0x19, 1);
-    *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);
+    const uint64_t ostr = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self + 0x19, 1);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult3);
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_SaveBinary
 
@@ -4386,20 +4386,20 @@ extern uint8_t NiBlendInterpolator_INVALID_INDEX;
 
 void NiControllerSequence_InterpArrayItem_ClearValues(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value131 == 0)) {
+    const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(self);
+    if (!(oldInterpolator == 0)) {
         *reinterpret_cast<uint64_t*>(self) = 0;
-        const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpolator)->value));
         if (!(atomicValue281 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
         }
     }
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value401 == 0)) {
+    const uint64_t oldInterpCtlr = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(oldInterpCtlr == 0)) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
-        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value401)->value));
+        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpCtlr)->value));
         if (!(atomicValue571 != 0)) {
-            reinterpret_cast<DispatchInterface_42*>(value401)->DeleteThis();
+            reinterpret_cast<DispatchInterface_42*>(oldInterpCtlr)->DeleteThis();
         }
     }
     *reinterpret_cast<uint64_t*>(self + 0x10) = 0;

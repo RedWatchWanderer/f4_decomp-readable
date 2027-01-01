@@ -182,7 +182,7 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     uint8_t * a1 = (uint8_t *)&kStream;
     int64_t *v1;
     int64_t v2;
-    SphereBV *v3;
+    SphereBV *memory;
     float fRadius;
     uint64_t fExtent0;
     uint64_t fExtent1;
@@ -205,19 +205,19 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    v3 = (SphereBV *)((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
-    if (v3) {
+    memory = (SphereBV *)((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    if (memory) {
         float r = fRadius;
-        v3->vt = &NiSphereBV_vftable;
-        v3->c[0] = NiPoint3_ZERO;
-        v3->c[1] = NiPoint3_ZERO_y;
-        v3->c[2] = NiPoint3_ZERO_z;
-        v3->r = 0;
-        v3->c[0] = kCenter[0];
-        v3->c[1] = kCenter[1];
-        v3->c[2] = kCenter[2];
-        v3->r = r;
-        return (NiBoundingVolume *)(v3);
+        memory->vt = &NiSphereBV_vftable;
+        memory->c[0] = NiPoint3_ZERO;
+        memory->c[1] = NiPoint3_ZERO_y;
+        memory->c[2] = NiPoint3_ZERO_z;
+        memory->r = 0;
+        memory->c[0] = kCenter[0];
+        memory->c[1] = kCenter[1];
+        memory->c[2] = kCenter[2];
+        memory->r = r;
+        return (NiBoundingVolume *)(memory);
     }
     return (NiBoundingVolume *)(0);
 }

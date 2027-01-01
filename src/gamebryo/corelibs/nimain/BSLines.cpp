@@ -74,13 +74,13 @@ extern uint64_t IRendererResourceManager_pInstance;
 void BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
 {
     BSGeometry_CopyMembers();
-    const uint64_t value211 = reinterpret_cast<uint64_t>(pkDest->pRendererData);
-    if (!(value211 == 0)) {
-        reinterpret_cast<IRendererResourceManager*>(IRendererResourceManager_pInstance)->DecRefLines(value211);
+    const uint64_t oldRendererData = reinterpret_cast<uint64_t>(pkDest->pRendererData);
+    if (!(oldRendererData == 0)) {
+        reinterpret_cast<IRendererResourceManager*>(IRendererResourceManager_pInstance)->DecRefLines(oldRendererData);
     }
-    const uint64_t value491 = reinterpret_cast<uint64_t>(self->pRendererData);
-    if (!(value491 == 0)) {
-        reinterpret_cast<DispatchInterface1429765f0_47*>(IRendererResourceManager_pInstance)->IncRefLines(value491);
+    const uint64_t rendererData = reinterpret_cast<uint64_t>(self->pRendererData);
+    if (!(rendererData == 0)) {
+        reinterpret_cast<DispatchInterface1429765f0_47*>(IRendererResourceManager_pInstance)->IncRefLines(rendererData);
     }
     BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pkDest), reinterpret_cast<uint64_t>(self->pRendererData));
     pkDest->usLineCount = static_cast<uint16_t>(static_cast<uint32_t>(self->usLineCount));

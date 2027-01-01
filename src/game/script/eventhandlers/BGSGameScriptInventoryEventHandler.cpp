@@ -198,8 +198,8 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x40) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESContainerChangedEvent);
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x38) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESEquipEvent);
     BSTScatterTableBase_dtor_InventoryFilter((self + 0x50));
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (value6 == 0) {
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    if (vm == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
@@ -207,7 +207,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1);
     if (atomicValue7 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
@@ -216,7 +216,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
-    delete reinterpret_cast<IVirtualMachine*>(value6);
+    delete reinterpret_cast<IVirtualMachine*>(vm);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
@@ -1387,21 +1387,21 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(lambda_5eb
 {
     TESForm* v1;
     char *v2;
-    uint32_t v3;
+    uint32_t formID;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } buffer;
 
     v1 = self->pfilterForm;
     buffer.f1 = (char *)0x0;
-    v3 = 0;
+    formID = 0;
     buffer.f2 = 0;
     if (v1 != 0) {
-        v3 = v1->iFormID;
+        formID = v1->iFormID;
         v2 = (char *)((TESForm *)v1)->GetFormEditorID();
     }
     else {
         v2 = "<null form>";
     }
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.f0,"%s%s (%08X)",reinterpret_cast<uint64_t>(self->apLinePrefix),v2,v3);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.f0,"%s%s (%08X)",reinterpret_cast<uint64_t>(self->apLinePrefix),v2,formID);
     v2 = "";
     if (buffer.f1 != (char *)0x0) {
         v2 = buffer.f1;
@@ -4069,9 +4069,9 @@ void BSScript_Object_IncRef(char*);
 char* BSTScatterTableEntry_ctor_InventoryFilter(char* self, char* apNext, char* aKey, char* aValue)
 {
     *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(aKey);
-    char* value2 = *reinterpret_cast<char**>(aKey);
-    if (value2 != 0) {
-        BSScript_Object_IncRef(value2);
+    char* key = *reinterpret_cast<char**>(aKey);
+    if (key != 0) {
+        BSScript_Object_IncRef(key);
     }
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
     char* value6 = *reinterpret_cast<char**>(aValue);

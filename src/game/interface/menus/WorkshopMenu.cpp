@@ -6106,13 +6106,13 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 char* BSTSmartPointer_ctor_WorkshopMenu(layout::BSTSmartPointer_TESForm* self, layout::BSTSmartPointer_TESForm* aRhs)
 {
     self->pPtr = aRhs->pPtr;
-    TESForm* value2 = aRhs->pPtr;
-    if (value2 != 0) {
-        uint8_t result3 = TESForm_IsCreated(value2);
+    TESForm* rhs = aRhs->pPtr;
+    if (rhs != 0) {
+        uint8_t result3 = TESForm_IsCreated(rhs);
         if (result3 != 0) {
-            if (value2->cFormType == 0x30) {
-                char* value5 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                BGSCreatedObjectManager_IncrementRef(value5, reinterpret_cast<char*>(value2));
+            if (rhs->cFormType == 0x30) {
+                char* createdObjectManager = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
+                BGSCreatedObjectManager_IncrementRef(createdObjectManager, reinterpret_cast<char*>(rhs));
             }
         }
     }
@@ -6130,8 +6130,8 @@ void BaseLoadedInventoryModel_ctor_WorkshopMenu(char*);
 char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu(BSTTuple_DisplayItemModel_TESObjectREFR_ptr* self, BSTTuple_DisplayItemModel_TESObjectREFR_ptr* arOtherPair)
 {
     BaseLoadedInventoryModel_ctor_WorkshopMenu(reinterpret_cast<char*>(self));
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(&arOtherPair->First.fItemRotation);
-    *reinterpret_cast<uint32_t*>(&self->First.fItemRotation) = value2;
+    uint32_t itemRotation = *reinterpret_cast<uint32_t*>(&arOtherPair->First.fItemRotation);
+    *reinterpret_cast<uint32_t*>(&self->First.fItemRotation) = itemRotation;
     self->First.uiUniqueIndex = arOtherPair->First.uiUniqueIndex;
     self->First.uiColumn = arOtherPair->First.uiColumn;
     self->First.uiIndex = arOtherPair->First.uiIndex;
@@ -6565,8 +6565,8 @@ void BSTSmartPointer_dtor_TESForm(layout::BSTSmartPointer_TESForm* self)
         uint8_t result2 = TESForm_IsCreated(value1);
         if (result2 != 0) {
             if (value1->cFormType == 0x30) {
-                char* value4 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                BGSCreatedObjectManager_DecrementRef(value4, reinterpret_cast<char*>(value1));
+                char* createdObjectManager = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
+                BGSCreatedObjectManager_DecrementRef(createdObjectManager, reinterpret_cast<char*>(value1));
             }
             return;
         }
@@ -7048,10 +7048,10 @@ __int64 nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(__int64 obj, unsi
             delete ((IOTask*)ptr);
         }
     }
-    __int64 ptr2 = *(__int64*)(obj + 0xc0);
-    if (ptr2 != 0) {
-        if (_InterlockedDecrement((long*)(ptr2 + 0x30)) == 0) {
-            delete ((VObject2*)ptr2);
+    __int64 materialSwapMaterialTask = *(__int64*)(obj + 0xc0);
+    if (materialSwapMaterialTask != 0) {
+        if (_InterlockedDecrement((long*)(materialSwapMaterialTask + 0x30)) == 0) {
+            delete ((VObject2*)materialSwapMaterialTask);
         }
     }
     BSTArray_Clear_BSModelDB_1(obj + 136, 1);
@@ -7068,13 +7068,13 @@ void SimpleAnimationGraphManagerHolder_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void WorkshopMenuGeometry_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x28));
-    if (value1 != 0) {
-        reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
+    char* oldDisplay3DRoot = *reinterpret_cast<char**>((self + 0x28));
+    if (oldDisplay3DRoot != 0) {
+        reinterpret_cast<NiRefObject*>(oldDisplay3DRoot)->DecRefCount();
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0x20));
-    if (value5 != 0) {
-        reinterpret_cast<NiRefObject*>(value5)->DecRefCount();
+    char* oldSpdbGlass = *reinterpret_cast<char**>((self + 0x20));
+    if (oldSpdbGlass != 0) {
+        reinterpret_cast<NiRefObject*>(oldSpdbGlass)->DecRefCount();
     }
     SimpleAnimationGraphManagerHolder_dtor(self);
 }
@@ -7431,10 +7431,10 @@ void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, in
     }
     if (apArg1->spdbGlass != 0)
     {
-        NiRefObject* value3 = apArg1->spdbGlass;
+        NiRefObject* oldSpdbGlass = apArg1->spdbGlass;
         if (_InterlockedDecrement((long*)&apArg1->spdbGlass->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldSpdbGlass->DeleteThis();
         }
     }
     SimpleAnimationGraphManagerHolder_dtor(apArg1);
@@ -8012,8 +8012,8 @@ void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_TESForm(
         uint8_t result1 = TESForm_IsCreated();
         if (result1 != 0) {
             if (apPtr->cFormType == 0x30) {
-                char* value3 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                BGSCreatedObjectManager_DecrementRef(value3, reinterpret_cast<char*>(apPtr));
+                char* createdObjectManager = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
+                BGSCreatedObjectManager_DecrementRef(createdObjectManager, reinterpret_cast<char*>(apPtr));
             }
         }
     }

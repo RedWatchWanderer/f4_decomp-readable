@@ -534,9 +534,9 @@ struct HUDExplosiveAmmoCounter
 unsigned int HUDExplosiveAmmoCounter_ProcessEvent(HUDExplosiveAmmoCounter* apThis, HUDExplosiveAmmoCounterData* arEvent)
 {
 	apThis->u8 = arEvent->Count;
-	unsigned int v0 = arEvent->Type;
+	unsigned int type = arEvent->Type;
 	apThis->u10 = 1;
-	apThis->uc = v0;
+	apThis->uc = type;
 	return Continue;
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_ProcessEvent
@@ -1724,7 +1724,7 @@ bool HUDAmmoCounter_lambda_ba15a9ef_operator_call(Object* apArg1)
     Object6* value15;
     Object7* value11;
     Object6* value12;
-    Object7* value7;
+    Object7* functor;
     Object8* result2;
     if (apArg1->__this->CurrentCrosshairMode_hasValue != 0)
     {
@@ -1772,14 +1772,14 @@ bool HUDAmmoCounter_lambda_ba15a9ef_operator_call(Object* apArg1)
         value12 = apArg1->nextIsWeaponReticle;
         if (apArg1->nextIsWeaponReticle->Functor->hasValue == 0)
         {
-            value7 = apArg1->nextIsWeaponReticle->Functor;
+            functor = apArg1->nextIsWeaponReticle->Functor;
             result2 = BSTCachedCalculation_lambda_2e96cedd_operator_call(apArg1->nextIsWeaponReticle->Functor->Functor);
-            value7->AlignedBuffer = result2->OptionalValue_AlignedBuffer;
-            if (value7->hasValue == 0)
+            functor->AlignedBuffer = result2->OptionalValue_AlignedBuffer;
+            if (functor->hasValue == 0)
             {
-                value7->hasValue = 1;
+                functor->hasValue = 1;
             }
-            value11 = value7;
+            value11 = functor;
         }
         value12->AlignedBuffer = (((unsigned int)(value11->AlignedBuffer - 1)) <= 5);
         if (value12->hasValue == 0)

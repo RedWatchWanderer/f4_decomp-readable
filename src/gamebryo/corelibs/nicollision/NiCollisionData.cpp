@@ -37,15 +37,15 @@ uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
 void NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkDest)
 {
     NiCollisionObject_CopyMembers();
-    const uint32_t value2 = self->m_ePropagationMode;
-    pkDest->m_ePropagationMode = value2;
-    const uint32_t value4 = self->m_eCollisionMode;
-    pkDest->m_eCollisionMode = value4;
-    const uint64_t value6 = reinterpret_cast<uint64_t>(self->m_pkModelABV);
-    if (value6 == 0) {
+    const uint32_t propagationMode = self->m_ePropagationMode;
+    pkDest->m_ePropagationMode = propagationMode;
+    const uint32_t collisionMode = self->m_eCollisionMode;
+    pkDest->m_eCollisionMode = collisionMode;
+    const uint64_t modelABV = reinterpret_cast<uint64_t>(self->m_pkModelABV);
+    if (modelABV == 0) {
         return;
     }
-    const uint64_t callResult2 = reinterpret_cast<NiBoundingVolume*>(value6)->Clone();
+    const uint64_t callResult2 = reinterpret_cast<NiBoundingVolume*>(modelABV)->Clone();
     NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
 }
 }   // namespace ns_NiCollisionData_CopyMembers

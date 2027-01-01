@@ -186,10 +186,10 @@ void FlashLocationText_ShowLocationText(FlashLocationText* self, uint64_t apLoca
     BSFixedString_operator_shl((reinterpret_cast<uint64_t>(&self->MostRecentLocationText)));
     BSGFxDisplayObject_SetText(reinterpret_cast<uint64_t>(self), apLocationText);
     HUDComponentBase_EnableWidgetDisplay(reinterpret_cast<uint64_t>(self));
-    const uint32_t value4 = uLocationTextDisplayTime_uValue_str;
+    const uint32_t locationTextDisplayTime = uLocationTextDisplayTime_uValue_str;
     self->LocationTextDisplayTimer.IsActive = true;
-    self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * 0.001f);
-    self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * 0.001f);
+    self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(locationTextDisplayTime))) * 0.001f);
+    self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(locationTextDisplayTime))) * 0.001f);
 }
 
 // @f4 0x140b34ab0  game/interface/menus/HUDFlashObjects.cpp:130

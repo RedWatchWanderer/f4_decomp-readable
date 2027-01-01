@@ -387,13 +387,13 @@ void Console_KillSDM()
         *reinterpret_cast<char**>(BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager) = ConsoleHotkeyManager_vftable;
         BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = 0;
     }
-    char* value5 = Console_pCompiler;
-    if (value5 != 0) {
-        ScriptCompiler_dtor(value5);
+    char* oldCompiler = Console_pCompiler;
+    if (oldCompiler != 0) {
+        ScriptCompiler_dtor(oldCompiler);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(oldCompiler, false);
     }
 }
 }   // namespace ns_Console_KillSDM
@@ -769,7 +769,7 @@ extern uint64_t BSStringUtilities_IsWhitespace(uint64_t);
 
 void ReadConsoleFiles(uint8_t *apUserName)
 {
-  char value1;
+  char isWhitespace;
   uint64_t value2;
   int64_t value3;
 
@@ -799,7 +799,7 @@ void ReadConsoleFiles(uint8_t *apUserName)
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleHotkeyArray));
     ConsoleHotkeyArray_iSize = 0;
   }
-  while ((apUserName != (uint8_t *)0x0 && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), value1 != '\0'))) {
+  while ((apUserName != (uint8_t *)0x0 && (isWhitespace = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), isWhitespace != '\0'))) {
     apUserName = apUserName + 1;
   }
   ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(1));
@@ -1216,33 +1216,33 @@ unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, v
 {
     Object* spref;
     NiRefObject* sub;
-    long result2;
+    long oldRefCount;
     spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
-    unsigned char value3;
+    unsigned char result;
     if (spref != 0)
     {
         if ((spref->m1a == 0x41 ? spref : 0) == 0)
         {
             goto L_35;
         }
-        value3 = 0;
+        result = 0;
     }
     else
     {
         L_35: ;
-        value3 = 1;
+        result = 1;
     }
     if (spref != 0)
     {
         sub = (NiRefObject*)&spref->m20;
-        result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
     }
-    return value3;
+    return result;
 }
 }   // namespace ns_Console_lambda_8a87c8c0_operator_call
 
@@ -1272,33 +1272,33 @@ unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg
 {
     Object* tmp;
     NiRefObject* sub;
-    long result2;
+    long oldRefCount;
     tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &tmp);
-    unsigned char value3;
+    unsigned char result;
     if (tmp != 0)
     {
         if ((tmp->m1a == 0x41 ? tmp : 0) == 0)
         {
             goto L_32;
         }
-        value3 = 0;
+        result = 0;
     }
     else
     {
         L_32: ;
-        value3 = 1;
+        result = 1;
     }
     if (tmp != 0)
     {
         sub = (NiRefObject*)&tmp->m20;
-        result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
     }
-    return value3;
+    return result;
 }
 }   // namespace ns_Console_lambda_8a87c8c0_helper_func_cdecl
 
@@ -3610,10 +3610,10 @@ ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** i
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t ButtonEvent_GetBSButtonCode(layout::ButtonEvent* self)
 {
-    uint32_t value1 = self->eDevice;
-    uint32_t value2 = value1 == 2 ? 0x10000 : 0;
-    uint32_t value3 = self->iIDCode;
-    return value2 | value3;
+    uint32_t device = self->eDevice;
+    uint32_t value2 = device == 2 ? 0x10000 : 0;
+    uint32_t idCode = self->iIDCode;
+    return value2 | idCode;
 }
 
 // @f4 0x141262560  bscore/BSTArray.inl:519

@@ -368,10 +368,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSChargenUtils_PreLoadAllPresetTextures(char* self)
 {
-    char* value2 = *reinterpret_cast<char**>((self + 0x70));
-    char* value3 = *reinterpret_cast<char**>((self + 0x60));
-    char* value4 = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
-    BSFaceGenManager_PreLoadPresetsTextures(value4, (self + 0x540), value3, value2, *reinterpret_cast<uint32_t*>((self + 0x510)));
+    char* characterPresets = *reinterpret_cast<char**>((self + 0x70));
+    char* targetNPC = *reinterpret_cast<char**>((self + 0x60));
+    char* faceGenManager = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
+    BSFaceGenManager_PreLoadPresetsTextures(faceGenManager, (self + 0x540), targetNPC, characterPresets, *reinterpret_cast<uint32_t*>((self + 0x510)));
 }
 }   // namespace ns_BGSChargenUtils_PreLoadAllPresetTextures
 
@@ -527,18 +527,18 @@ extern uint64_t pPlayer;
 
 void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pTargetNPC);
-    if (!(value1 == 0)) {
-        TESNPC_CopyMorphAndHeadDataFromNPC(arCopyTo, value1);
+    const uint64_t targetNPC = reinterpret_cast<uint64_t>(self->pTargetNPC);
+    if (!(targetNPC == 0)) {
+        TESNPC_CopyMorphAndHeadDataFromNPC(arCopyTo, targetNPC);
         const uint64_t callResult2 = Actor_GetNPC(pPlayer);
         if (!(arCopyTo != callResult2)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
-            const uint64_t value6 = pPlayer;
-            if (!(value5 == 0)) {
-                BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(value6 + 0xd00), value5);
+            const uint64_t oldTintingData = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
+            const uint64_t oldPlayer = pPlayer;
+            if (!(oldTintingData == 0)) {
+                BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(oldPlayer + 0xd00), oldTintingData);
                 return;
             }
-            PlayerCharacter_FreeTintingData(value6, value5);
+            PlayerCharacter_FreeTintingData(oldPlayer, oldTintingData);
             return;
         }
         return;
@@ -1466,8 +1466,8 @@ uint32_t BGSChargenUtils_GetHeadPartTypeFromFacialRegion(char* self)
     char* value2 = *reinterpret_cast<char**>((value1 + 0x1B8));
     FacialBoneRegion* pregion = TESRace_GetFacialBoneRegion_uint(value2);
     if (pregion != 0) {
-        uint32_t value4 = pregion->eAssociatedHeadPartType;
-        return value4;
+        uint32_t associatedHeadPartType = pregion->eAssociatedHeadPartType;
+        return associatedHeadPartType;
     }
     return BGSHeadPart::HeadPartCount;
 }
@@ -1781,8 +1781,8 @@ void BGSChargenUtils::RandomizeHead()
     Object4* cur2 = (Object4*)&ma8;
     do
     {
-        unsigned char result7 = BGSHeadPart_GetMustHeadPartBeUnique(i);
-        if (result7 != 0)
+        unsigned char mustHeadPartBeUnique = BGSHeadPart_GetMustHeadPartBeUnique(i);
+        if (mustHeadPartBeUnique != 0)
         {
             int value13;
             if (cur2->m0 != 0)
@@ -1808,10 +1808,10 @@ uint64_t TESActorBase_GetSex(uint64_t);
 
 uint32_t BGSChargenUtils_GetFacialBoneRegionCount(const BGSChargenUtils* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pTargetNPC);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x1b8);
-    const uint64_t callResult1 = TESActorBase_GetSex(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)))) * 8) + 0x698);
+    const uint64_t targetNPC = reinterpret_cast<uint64_t>(self->pTargetNPC);
+    const uint64_t formRace = *reinterpret_cast<const uint64_t*>(targetNPC + 0x1b8);
+    const uint64_t callResult1 = TESActorBase_GetSex(targetNPC);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(formRace + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)))) * 8) + 0x698);
     if (!(value4 == 0)) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x40);
         if (!(value5 == 0)) {
@@ -1853,9 +1853,9 @@ void BGSChargenUtils_GetFacialBoneRegionName(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x60));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x1B8));
-    char* result3 = TESRace_GetFacialBoneRegion_uint(value2);
-    if (result3 != 0) {
-        BGSLocalizedString_QString((result3 + 0x28));
+    char* facialBoneRegion = TESRace_GetFacialBoneRegion_uint(value2);
+    if (facialBoneRegion != 0) {
+        BGSLocalizedString_QString((facialBoneRegion + 0x28));
     }
 }
 }   // namespace ns_BGSChargenUtils_GetFacialBoneRegionName
@@ -4052,9 +4052,9 @@ int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
     unsigned int uiindex;
     unsigned int value;
     unsigned int value2;
-    __int64 value3;
+    __int64 tintingData;
     __int64 ptr2;
-    __int64 ptr3;
+    __int64 skinToneCustomizationPalette;
     unsigned int uicolor;
     __int64 value5;
     unsigned int uinumColors;
@@ -4064,17 +4064,17 @@ int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
     uiindex = value | -1;
     if (ptr != 0) {
         value2 = *(unsigned short*)(ptr + 0x1c);
-        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BGSChargenUtils *)obj)->pTargetNPC + 0x300);
-        if (value3 == 0) goto done;
-        ptr2 = BGSCharacterTint_Entries_GetEntryByID(value3, value2);
+        tintingData = *(__int64*)((char*)*(__int64 *)&((fields::BGSChargenUtils *)obj)->pTargetNPC + 0x300);
+        if (tintingData == 0) goto done;
+        ptr2 = BGSCharacterTint_Entries_GetEntryByID(tintingData, value2);
         if (ptr2 == 0) goto done;
-        ptr3 = *(__int64 *)&((fields::BGSChargenUtils *)obj)->pSkinToneCustomizationPalette;
+        skinToneCustomizationPalette = *(__int64 *)&((fields::BGSChargenUtils *)obj)->pSkinToneCustomizationPalette;
         uicolor = *(int*)(ptr2 + 0x18);
         value5 = 0;
-        uinumColors = *(int*)(ptr3 + 0x40);
+        uinumColors = *(int*)(skinToneCustomizationPalette + 0x40);
         again:
         if ((unsigned int)value5 < uinumColors) {
-            ptr4 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x30) + (value5 + (value5 << 1)) * 8);
+            ptr4 = *(__int64*)((char*)*(__int64*)(skinToneCustomizationPalette + 0x30) + (value5 + (value5 << 1)) * 8);
             if (ptr4 != 0) {
                 if ((*(unsigned char*)(ptr4 + 0x40) & 2) != 0) {
                     value7 = 0;
@@ -4403,8 +4403,8 @@ uint64_t BGSChargenUtils_GetFacePartCustomizationGroupName(layout::BGSChargenUti
 uint32_t BGSChargenUtils_GetFacePartCustomizationEntryCount(layout::BGSChargenUtils* self, uint64_t auiGroupIndex)
 {
     if (!(static_cast<uint32_t>(auiGroupIndex) >= self->FacePartCustomizationGroupEntriesA.iSize)) {
-        const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
+        const uint64_t buffer = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(buffer + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
         return *reinterpret_cast<const uint32_t*>(value3 + 0x10);
     }
     return 0;
@@ -4453,8 +4453,8 @@ const char* BGSChargenUtils::GetFacePartCustomizationEntryName(uint32_t auiGroup
 uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(layout::BGSChargenUtils* self, uint64_t auiGroupIndex, uint64_t auiEntryIndex)
 {
     if (!(static_cast<uint32_t>(auiGroupIndex) >= self->FacePartCustomizationGroupEntriesA.iSize)) {
-        const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
+        const uint64_t buffer = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(buffer + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x10);
         if (!(static_cast<uint32_t>(auiEntryIndex) >= value4)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
@@ -6723,15 +6723,15 @@ extern char* pPlayer;
 void CopyNPCFaceData(char* arCopyTo)
 {
     TESNPC_CopyMorphAndHeadDataFromNPC();
-    char* result3 = Actor_GetNPC(pPlayer);
-    if (arCopyTo == result3) {
-        char* value4 = *reinterpret_cast<char**>((arCopyTo + 0x300));
-        char* value5 = pPlayer;
-        if (value4 != 0) {
-            BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<char**>((value5 + 0xD00)), value4);
+    char* npc = Actor_GetNPC(pPlayer);
+    if (arCopyTo == npc) {
+        char* oldTintingData = *reinterpret_cast<char**>((arCopyTo + 0x300));
+        char* oldPlayer = pPlayer;
+        if (oldTintingData != 0) {
+            BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<char**>((oldPlayer + 0xD00)), oldTintingData);
             return;
         }
-        PlayerCharacter_FreeTintingData(value5, value4);
+        PlayerCharacter_FreeTintingData(oldPlayer, oldTintingData);
         return;
     }
 }
@@ -6788,12 +6788,12 @@ uint8_t CopyNPCFaceDataToActor(uint64_t arCopyTo, uint64_t apNPCToCopyFrom)
             TESNPC_CopyMorphAndHeadDataFromNPC(callResult131, apNPCToCopyFrom);
             const uint64_t callResult491 = Actor_GetNPC(pPlayer);
             if (!(callResult131 != callResult491)) {
-                const uint64_t value591 = *reinterpret_cast<const uint64_t*>(callResult131 + 0x300);
-                const uint64_t value661 = pPlayer;
-                if (!(value591 == 0)) {
-                    BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(value661 + 0xd00), value591);
+                const uint64_t oldTintingData = *reinterpret_cast<const uint64_t*>(callResult131 + 0x300);
+                const uint64_t oldPlayer = pPlayer;
+                if (!(oldTintingData == 0)) {
+                    BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(oldPlayer + 0xd00), oldTintingData);
                 } else {
-                    PlayerCharacter_FreeTintingData(value661, value591);
+                    PlayerCharacter_FreeTintingData(oldPlayer, oldTintingData);
                 }
             }
             reinterpret_cast<TESActorBase*>(callResult131)->AddChange(0x800);
@@ -8630,8 +8630,8 @@ void ClearArray_BGSCharacterTint(layout::BSTArray_BSTArray_Entry* arArray, uint8
 {
     uint64_t deleter;
     BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(arArray, &deleter);
-    char* value2 = reinterpret_cast<char*>(arArray->pBuffer);
-    if (value2 != 0) {
+    char* buffer = reinterpret_cast<char*>(arArray->pBuffer);
+    if (buffer != 0) {
         if (abFreeMemory != 0) {
             BSTArrayHeapAllocator_Deallocate(reinterpret_cast<char*>(arArray));
         }

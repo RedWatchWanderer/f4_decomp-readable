@@ -287,8 +287,8 @@ char* ImmunityEffect_ctor(char* self)
 {
     ValueModifierEffect_ctor();
     *reinterpret_cast<char**>(self) = ImmunityEffect_vftable;
-    layout::EffectSetting* result2 = ActiveEffect_QEffectSetting(self);
-    TESForm* pform = result2->data.pAssociatedForm;
+    layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting(self);
+    TESForm* pform = effectSetting->data.pAssociatedForm;
     if (pform != 0) {
         if (pform->cFormType == 0xC) {
             char* value5 = *reinterpret_cast<char**>((reinterpret_cast<char*>(pform) + 0x20));

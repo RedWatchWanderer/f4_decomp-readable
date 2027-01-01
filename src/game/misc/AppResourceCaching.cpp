@@ -3474,15 +3474,15 @@ void BSTScatterTableBase_Rehash_ID_AppResourceCaching(uint64_t);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(layout::BSTScatterTableBase_ID_unsigned_int* self,layout::BSResource_ID* aKey,uint64_t aValue)
 
 {
-  uint32_t value1;
+  uint32_t file;
   char appResourceCaching;
   uint8_t auStackX_8 [8];
 
-  value1 = aKey->uiFile;
-  appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+  file = aKey->uiFile;
+  appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(file),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
   while (appResourceCaching == '\0') {
     BSTScatterTableBase_Rehash_ID_AppResourceCaching((uint64_t)(self));
-    appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+    appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(file),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
   }
   return;
 }

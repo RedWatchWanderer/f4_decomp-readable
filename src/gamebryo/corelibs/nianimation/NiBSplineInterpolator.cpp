@@ -104,9 +104,9 @@ void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
             NiBSplineBasisData* value9 = pkDest->m_spBasisData;
             if (result3 != 0)
             {
-                void* value8 = pkDest->m_spBasisData;
+                void* basisData = pkDest->m_spBasisData;
                 _InterlockedIncrement((long*)&result3->m_uiRefCount);
-                value9 = (NiBSplineBasisData*)value8;
+                value9 = (NiBSplineBasisData*)basisData;
             }
             pkDest->m_spBasisData = (NiBSplineBasisData*)result3;
             if (value9 != 0)
@@ -407,14 +407,14 @@ uint64_t NiBSplineBasisData_GetDegree3Basis(uint64_t);
 uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usChannel)
 
 {
-  uint16_t value1;
-  int value2;
+  uint16_t channelCount;
+  int controlHandle;
   uint32_t *degree3Basis;
 
-  value1 = (uint16_t)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount());
-  if ((usChannel < value1) && (self[4] != 0)) {
-    value2 = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
-    if (value2 != 0xffff) {
+  channelCount = (uint16_t)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount());
+  if ((usChannel < channelCount) && (self[4] != 0)) {
+    controlHandle = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
+    if (controlHandle != 0xffff) {
       degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(self[5]));
       return *degree3Basis;
     }

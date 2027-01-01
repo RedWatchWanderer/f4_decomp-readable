@@ -1662,8 +1662,8 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                 BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiflags, 4, 4);
                 tmp4 = 0;
                 BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &tmp4);
-                void* result6 = TESForm_GetFormByNumericID(tmp4);
-                void* pmod = RTDynamicCast(result6, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
+                void* form = TESForm_GetFormByNumericID(tmp4);
+                void* pmod = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
                 if (pmod != 0)
                 {
                     ImageSpaceModifierInstanceForm* pinstance = (ImageSpaceModifierInstanceForm*)(ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0));

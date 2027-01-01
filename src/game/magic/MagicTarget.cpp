@@ -1303,16 +1303,16 @@ unsigned __int64 MagicTarget::Dispel(unsigned __int64 apSetting, unsigned __int6
 	kLocalm28.p0 = &apCaster;
 	kLocalm28.p8 = &apSetting;
 	Result0* r0 = GetActiveEffectList();
-	unsigned __int64 v0;
-	v0 = (unsigned __int64)r0;
+	unsigned __int64 result;
+	result = (unsigned __int64)r0;
 	if (r0)
 	{
 	++r0->u18;
 	unsigned __int64 aeb720c = BSTArray_ForEach_lambda_aeb720c5(r0, &kLocalm28);
 	--r0->u18;
-	v0 = aeb720c;
+	result = aeb720c;
 	}
-	return v0;
+	return result;
 }
 }   // namespace ns_MagicTarget_Dispel_EffectSetting_Actor
 
@@ -1453,16 +1453,16 @@ unsigned __int64 MagicTarget::Dispel(unsigned int aeID, unsigned __int64 apCaste
 	kLocalm28.p0 = &apCaster;
 	kLocalm28.p8 = &aeID;
 	Result0* r0 = GetActiveEffectList();
-	unsigned __int64 v0;
-	v0 = (unsigned __int64)r0;
+	unsigned __int64 result;
+	result = (unsigned __int64)r0;
 	if (r0)
 	{
 	++r0->u18;
 	unsigned __int64 f184e = BSTArray_ForEach_lambda_f184e560(r0, &kLocalm28);
 	--r0->u18;
-	v0 = f184e;
+	result = f184e;
 	}
-	return v0;
+	return result;
 }
 }   // namespace ns_MagicTarget_Dispel_EffectArchetypes
 
@@ -3976,8 +3976,8 @@ uint32_t MagicTarget_GetMagicTargetFormID(char* self)
     if (result2 != 0) {
         return *reinterpret_cast<uint32_t*>((self - 0xFC));
     }
-    char* result4 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetTargetStatsObject());
-    return *reinterpret_cast<uint32_t*>((result4 + 0x14));
+    char* targetStatsObject = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetTargetStatsObject());
+    return *reinterpret_cast<uint32_t*>((targetStatsObject + 0x14));
 }
 
 // @f4 0x140c6d2a0  game/magic/MagicTarget.cpp:1574
@@ -3990,7 +3990,7 @@ uint64_t MagicTarget_GetMagicTargetByNumericID(void)
 
   int64_t *value1;
 
-  uint64_t value2;
+  uint64_t magicTarget;
 
   value1 = (int64_t *)TESForm_GetFormByNumericID();
 
@@ -4000,9 +4000,9 @@ uint64_t MagicTarget_GetMagicTargetByNumericID(void)
 
     if (value1 != (int64_t *)0x0) {
 
-      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(value1)->GetMagicTarget());
+      magicTarget = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(value1)->GetMagicTarget());
 
-      return value2;
+      return magicTarget;
 
     }
 
@@ -4039,11 +4039,11 @@ void MagicTarget_AdjustResistedEffects(char* self, uint64_t arAffectedAV)
 {
     uint64_t out1;
     out1 = arAffectedAV;
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList());
-    if (result2 != 0) {
-        *((result2 + 0x18)) += 1;
-        BSTArray_ForEach_lambda_4204faf8(result2, &out1);
-        *((result2 + 0x18)) -= 1;
+    char* activeEffectList = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList());
+    if (activeEffectList != 0) {
+        *((activeEffectList + 0x18)) += 1;
+        BSTArray_ForEach_lambda_4204faf8(activeEffectList, &out1);
+        *((activeEffectList + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_AdjustResistedEffects
@@ -4663,13 +4663,13 @@ uint64_t EffectItem_IsUsageMonitorEffect(uint64_t, uint64_t, uint64_t);
 
 uint64_t MagicTarget_lambda_fcde67ea_operator_call(lambda_fcde67ea* self, layout::BSTSmartPointer_ActiveEffect* arspActiveEffect)
 {
-    ActiveEffect* value131 = arspActiveEffect->pPtr;
-    if (!(value131 == 0)) {
+    ActiveEffect* activeEffect = arspActiveEffect->pPtr;
+    if (!(activeEffect == 0)) {
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self->apSpell);
-        if (!(reinterpret_cast<uint64_t>(value131->pSpell) != value271)) {
-            const uint32_t value361 = value131->uiFlags;
-            if (!((static_cast<uint8_t>(((static_cast<uint64_t>((value361 >> 15)) & 0xffffffffffffff00ULL) | (~static_cast<uint8_t>((value361 >> 15))))) & 1) == 0)) {
-                EffectItem* value511 = value131->pEffect;
+        if (!(reinterpret_cast<uint64_t>(activeEffect->pSpell) != value271)) {
+            const uint32_t flags = activeEffect->uiFlags;
+            if (!((static_cast<uint8_t>(((static_cast<uint64_t>((flags >> 15)) & 0xffffffffffffff00ULL) | (~static_cast<uint8_t>((flags >> 15))))) & 1) == 0)) {
+                EffectItem* value511 = activeEffect->pEffect;
                 const uint64_t callResult551 = EffectItem_IsUsageMonitorEffect(reinterpret_cast<uint64_t>(value511), reinterpret_cast<uint64_t>(arspActiveEffect), value271);
                 if (!(static_cast<uint8_t>(callResult551) != 0)) {
                     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self->apLastEffect);
@@ -4912,16 +4912,16 @@ float ActiveEffect_GetMagnitude(uint64_t, uint64_t);
 
 uint32_t MagicTarget_lambda_0269be6f_operator_call(lambda_0269be6f* self, layout::BSTSmartPointer_ActiveEffect* arspActiveEffect)
 {
-    ActiveEffect* value1 = arspActiveEffect->pPtr;
-    if (value1 == 0) {
+    ActiveEffect* activeEffect = arspActiveEffect->pPtr;
+    if (activeEffect == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self->pmonitorEffect);
-    if (reinterpret_cast<uint64_t>(value1->pEffect) != value3) {
+    if (reinterpret_cast<uint64_t>(activeEffect->pEffect) != value3) {
         return BSContainer::Continue;
     }
     const uint64_t value5 = reinterpret_cast<uint64_t>(self->fresult);
-    const float callResult1 = ActiveEffect_GetMagnitude(reinterpret_cast<uint64_t>(value1), value3);
+    const float callResult1 = ActiveEffect_GetMagnitude(reinterpret_cast<uint64_t>(activeEffect), value3);
     const float value7 = *reinterpret_cast<const float*>(value5);
     *reinterpret_cast<float*>(value5) = (callResult1 + value7);
     return BSContainer::Continue;
@@ -12038,18 +12038,18 @@ void BSTArray_ForEach_KeywordDispelFunctor(char*, char*);
 uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* apKeyword)
 {
     if (apKeyword != 0) {
-        uint8_t result1 = BGSKeyword_IsType(apKeyword, BGSKeyword::DispelEffect);
-        if (result1 != 0) {
+        uint8_t isType = BGSKeyword_IsType(apKeyword, BGSKeyword::DispelEffect);
+        if (isType != 0) {
             char* value2 = *reinterpret_cast<char**>(arg0);
             char* value3 = *reinterpret_cast<char**>((value2 + 0x58));
             if (value3 != 0) {
                 *reinterpret_cast<char**>((arg0 + 0x8)) = apKeyword;
                 char* value4 = *reinterpret_cast<char**>((value2 + 0x58));
-                char* result6 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value4)->GetActiveEffectList());
-                if (result6 != 0) {
-                    *((result6 + 0x18)) += 1;
-                    BSTArray_ForEach_KeywordDispelFunctor(result6, arg0);
-                    *((result6 + 0x18)) -= 1;
+                char* activeEffectList = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value4)->GetActiveEffectList());
+                if (activeEffectList != 0) {
+                    *((activeEffectList + 0x18)) += 1;
+                    BSTArray_ForEach_KeywordDispelFunctor(activeEffectList, arg0);
+                    *((activeEffectList + 0x18)) -= 1;
                 }
             }
         }

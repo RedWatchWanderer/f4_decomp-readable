@@ -152,35 +152,35 @@ void ShaderReferenceEffect_dtor(ShaderReferenceEffect* apThis)
     ReferenceEffect_Detach(apThis);
     if (apThis->spLastRootNode_m_pObject != 0)
     {
-        NiRefObject* value2 = apThis->spLastRootNode_m_pObject;
+        NiRefObject* oldLastRootNode = apThis->spLastRootNode_m_pObject;
         long count0 = _InterlockedDecrement((long*)&apThis->spLastRootNode_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->DeleteThis();
+            oldLastRootNode->DeleteThis();
         }
     }
     if (apThis->spTexturePaletteTexture_m_pObject != 0)
     {
-        NiTexture* value4 = apThis->spTexturePaletteTexture_m_pObject;
+        NiTexture* oldTexturePaletteTexture = apThis->spTexturePaletteTexture_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spTexturePaletteTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldTexturePaletteTexture->DeleteThis();
         }
     }
     if (apThis->spTextureBlockOutTexture_m_pObject != 0)
     {
-        Object4* value6 = apThis->spTextureBlockOutTexture_m_pObject;
+        Object4* oldTextureBlockOutTexture = apThis->spTextureBlockOutTexture_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spTextureBlockOutTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value6->DeleteThis();
+            oldTextureBlockOutTexture->DeleteThis();
         }
     }
     if (apThis->spTextureShaderTexture_m_pObject != 0)
     {
-        Object5* value8 = apThis->spTextureShaderTexture_m_pObject;
+        Object5* oldTextureShaderTexture = apThis->spTextureShaderTexture_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spTextureShaderTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value8->DeleteThis();
+            oldTextureShaderTexture->DeleteThis();
         }
     }
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->mb0);
@@ -538,8 +538,8 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
             if (value9 != 0)
             {
                 NiRefObject* sub = (NiRefObject*)&value9->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }

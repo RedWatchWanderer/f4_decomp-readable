@@ -150,21 +150,21 @@ uint64_t GameScript_WaitEventHandler_dtor(uint64_t self)
     BSTArray_Clear_BSScript_Object((self + 0x28), 1);
     BSTArrayBase_dtor(self + 0x38);
     BSTArrayHeapAllocator_dtor(self + 0x28);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value6 == 0) {
+    const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (oldVm == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldVm + 0x8)->fetch_sub(1) - 1);
     if (atomicValue7 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
     }
-    delete reinterpret_cast<IVirtualMachine*>(value6);
+    delete reinterpret_cast<IVirtualMachine*>(oldVm);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
     BSTSingletonSDMBase_pinstanceS_WaitEventHandler = 0;

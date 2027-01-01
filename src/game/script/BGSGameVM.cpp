@@ -809,8 +809,8 @@ void GameVM_UnregisterForAllEvents_BSTSmartPointer(char* self, char* apObject)
     GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(value11, apObject);
     GameScript_CustomEventHandler_UnregisterForAllCustomEvents(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, apObject);
     GameScript_DistanceEventHandler_UnregisterForAllDistanceEvents(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, apObject);
-    char* value17 = BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
-    GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(value17, apObject);
+    char* inventoryEventHandler = BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
+    GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(inventoryEventHandler, apObject);
     GameScript_LOSEventHandler_UnregisterForAllLOSEvents(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, apObject);
     GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, apObject);
     GameScript_MenuEventHandler_UnregisterForLooksMenuEvent(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, apObject);
@@ -819,8 +819,8 @@ void GameVM_UnregisterForAllEvents_BSTSmartPointer(char* self, char* apObject)
     GameScript_TeleportEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, apObject);
     GameScript_TimerEventHandler_CancelAllTimers(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, apObject);
     GameScript_TimerEventHandler_CancelAllGameTimeTimers(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, apObject);
-    char* value35 = BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
-    GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(value35, apObject);
+    char* trackedStatsEventHandler = BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
+    GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(trackedStatsEventHandler, apObject);
     GameScript_WaitEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, apObject);
     char* value39 = *reinterpret_cast<char**>((self + 0xB0));
     (*reinterpret_cast<void (***)(char*, char*)>(value39))[42](value39, apObject);
@@ -1208,9 +1208,9 @@ void GameVM_ForceReleaseObject(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GameVM_ProcessEvent_InputEnableLayerDestroyedEvent(char* self, char* arEvt)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arEvt);
-    if (value1 != 0xFFFFFFFF) {
-        char* result2 = GameScript_HandlePolicy_GetHandleForInputEnableLayerID(value1);
+    uint32_t owningThread = *reinterpret_cast<uint32_t*>(arEvt);
+    if (owningThread != 0xFFFFFFFF) {
+        char* result2 = GameScript_HandlePolicy_GetHandleForInputEnableLayerID(owningThread);
         GameVM_ForceReleaseObject((self - 0x18), result2);
     }
     return Continue;
@@ -1223,11 +1223,11 @@ uint64_t GameVM_ForceReleaseObject(uint64_t, uint64_t);
 
 uint32_t GameVM_ProcessEvent_TESFormDeleteEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvt);
-    if (value1 == 0) {
+    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(arEvt);
+    if (owningThread == 0) {
         return Continue;
     }
-    const uint64_t callResult1 = GameScript_HandlePolicy_GetHandleForFormID(value1);
+    const uint64_t callResult1 = GameScript_HandlePolicy_GetHandleForFormID(owningThread);
     GameVM_ForceReleaseObject(self - 0x28, callResult1);
     return Continue;
 }
@@ -1500,9 +1500,9 @@ namespace ns_GameVM_DumpStackFrameToLog {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameVM_DumpStackFrameToLog(char* self, char* auiStackID, char* auiFrame)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xC0));
-    if (value1 != 0) {
-        (*reinterpret_cast<void (***)(char*, char*, char*, uint32_t)>(value1))[2](value1, auiStackID, auiFrame, 0);
+    char* debugInterface = *reinterpret_cast<char**>((self + 0xC0));
+    if (debugInterface != 0) {
+        (*reinterpret_cast<void (***)(char*, char*, char*, uint32_t)>(debugInterface))[2](debugInterface, auiStackID, auiFrame, 0);
     }
 }
 }   // namespace ns_GameVM_DumpStackFrameToLog

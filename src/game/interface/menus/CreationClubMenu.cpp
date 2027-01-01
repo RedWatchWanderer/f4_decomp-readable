@@ -530,8 +530,8 @@ uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
     char* value1 = *reinterpret_cast<char**>((self - 0xA0));
     if (value1 != 0) {
         char* value3 = *reinterpret_cast<char**>(InterfaceStrings_QConsoleNativeUIMenu());
-        char* value4 = *reinterpret_cast<char**>(arEvent);
-        if (value4 == value3) {
+        char* lock = *reinterpret_cast<char**>(arEvent);
+        if (lock == value3) {
             uint8_t value5 = *((arEvent + 0x8));
             if (value5 == 0) {
                 CreationClub_HandleStorePurchasesComplete(value3);
@@ -2946,10 +2946,10 @@ extern char CreationClub_AsyncLogLock[];
 void CreationClub_BnetInt32CallbackFn(uint32_t aeResult, char* aRequestID, int aiInt32)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
-    char* result2 = CreationClub_GetAsyncRequestByID(aRequestID);
-    if (result2 != 0) {
-        *reinterpret_cast<uint32_t*>((result2 + 0x14)) = aeResult;
-        *reinterpret_cast<uint32_t*>((result2 + 0x20)) = aiInt32;
+    char* asyncRequest = CreationClub_GetAsyncRequestByID(aRequestID);
+    if (asyncRequest != 0) {
+        *reinterpret_cast<uint32_t*>((asyncRequest + 0x14)) = aeResult;
+        *reinterpret_cast<uint32_t*>((asyncRequest + 0x20)) = aiInt32;
     }
     BSReadWriteLock_UnlockRead(CreationClub_AsyncLogLock);
 }
@@ -4037,9 +4037,9 @@ extern uint8_t Main_bGameDataLoaded;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool CreationClub_AttemptToCloseCreationClub()
 {
-    uint8_t value1 = Main_bGameDataLoaded;
+    uint8_t gameDataLoaded = Main_bGameDataLoaded;
     CreationClub_bIsClosing = 1;
-    if (value1 == 0) {
+    if (gameDataLoaded == 0) {
         if (CreationClub_bChangedPluginOrder == 0) {
             if (CreationClub_bDeletingMod == 0) {
                 CreationClub_CloseCreationClub();
@@ -11090,8 +11090,8 @@ void Scaleform_GFx_Value_SetNull(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
+        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
         *reinterpret_cast<uint64_t*>(self) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
         return;

@@ -1438,7 +1438,7 @@ void Main::StartOfFrameUpdate()
     uint8_t *self = (uint8_t *)this;
     uint8_t BVar1;
     uint8_t *this_00;
-    bool v2;
+    bool isPointInCellExterior;
     uint8_t *this_01;
     uint8_t *v3;
     uint8_t *v4;
@@ -1451,8 +1451,8 @@ void Main::StartOfFrameUpdate()
         point.f1 = *(float *)(pPlayer + 0xd4);
         point.f2 = *(float *)(pPlayer + 0xd8);
         if ((this_00 != (uint8_t *)0x0) && (((uint8_t)this_00[0x40] & 1) == 0)) {
-            v2 = ((TESObjectCELL *)(this_00))->IsPointInCellExterior(*(NiPoint3 const *)(&point.f0));
-            if (!v2) {
+            isPointInCellExterior = ((TESObjectCELL *)(this_00))->IsPointInCellExterior(*(NiPoint3 const *)(&point.f0));
+            if (!isPointInCellExterior) {
                 v4 = (uint8_t *)0x0;
                 v5 = v4;
                 if (((uint8_t)this_00[0x40] & 1) == 0) {
@@ -1714,9 +1714,9 @@ extern uint8_t bSkipStreamInstall_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_Init_StreamingInstall()
 {
-    uint8_t value1 = bSkipStreamInstall_uValue_str;
-    char* result2 = BSGameStreamUtility_QInstance();
-    (*reinterpret_cast<void (***)(char*, uint8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t, uint8_t)>(result2))[2](result2, value1, 0, 0, 0, 0, 0x0, 0x0);
+    uint8_t skipStreamInstall = bSkipStreamInstall_uValue_str;
+    char* gameStreamUtility = BSGameStreamUtility_QInstance();
+    (*reinterpret_cast<void (***)(char*, uint8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t, uint8_t)>(gameStreamUtility))[2](gameStreamUtility, skipStreamInstall, 0, 0, 0, 0, 0x0, 0x0);
 }
 }   // namespace ns_Main_Init_StreamingInstall
 
@@ -4057,9 +4057,9 @@ unsigned int BSTObjectArena_Add_BSPointerHandle_BSUntypedPointerHandle_Actor(BST
 	Result0* bSPointerHandle = BSTObjectArena_Reserve_float_BSPointerHandle();
 	if (bSPointerHandle)
 	{
-	unsigned int v1 = aP1->iBits;
+	unsigned int bits = aP1->iBits;
 	bSPointerHandle->f0 = aP0;
-	bSPointerHandle->u4 = v1;
+	bSPointerHandle->u4 = bits;
 	}
 	return apThis->Size - 1;
 }
@@ -9687,8 +9687,8 @@ bool PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor
             }
         }
         NiRefObject* sub2 = (NiRefObject*)&spactor[1];
-        long result6 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
-        if ((result6 & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
+        if ((refCount & 0x3ff) == 0)
         {
             sub2->DeleteThis();
         }

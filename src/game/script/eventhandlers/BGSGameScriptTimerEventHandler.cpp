@@ -181,17 +181,17 @@ uint64_t GameScript_TimerEventHandler_dtor(uint64_t self)
     BSTArray_dtor_TimerEventHandler(self + 0x58);
     BSTArray_dtor_TimerEventHandler(self + 0x40);
     const uint64_t callResult5 = BSTArray_dtor_TimerEventHandler(self + 0x28);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value7 == 0) {
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (vm == 0) {
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1);
     if (atomicValue8 != 0) {
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
     }
-    const uint64_t callResult6 = reinterpret_cast<IVirtualMachine*>(value7)->Invoke(1);
+    const uint64_t callResult6 = reinterpret_cast<IVirtualMachine*>(vm)->Invoke(1);
     BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
     return callResult6;
 }
@@ -1918,12 +1918,12 @@ int BGSGameScriptTimerEventHandler_lambda_0319b62d_operator_call(Object2_46fa70*
     {
         GameScript_TimerEventHandler* value = apArg1->__this;
         tmp = apArg2;
-        IVirtualMachine* value2 = value->pVM;
+        IVirtualMachine* vm = value->pVM;
         BSScript_ICachedErrorMessage_ctor(&tmp2, apArg2);
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
         tmp2.m8 = &tmp;
         BSFixedString_ctor(tmp3);
-        value2->PostCachedErrorToLogger(&tmp2, 0);
+        vm->PostCachedErrorToLogger(&tmp2, 0);
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
@@ -2041,12 +2041,12 @@ int BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call(Object2* apArg1
     {
         GameScript_TimerEventHandler* value = apArg1->__this;
         tmp = apArg2;
-        IVirtualMachine* value2 = value->pVM;
+        IVirtualMachine* vm = value->pVM;
         BSScript_ICachedErrorMessage_ctor(&tmp2, apArg2);
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_vftable;
         tmp2.m8 = &tmp;
         BSFixedString_ctor(tmp3);
-        value2->PostCachedErrorToLogger(&tmp2, 0);
+        vm->PostCachedErrorToLogger(&tmp2, 0);
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
@@ -7583,24 +7583,24 @@ public:
 
 uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!(value41 != 0)) {
+    const uint32_t heapArraySize = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (!(heapArraySize != 0)) {
         return 0;
     } else {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(self);
-        *reinterpret_cast<uint32_t*>(arElement) = *reinterpret_cast<const uint32_t*>(value171);
-        *reinterpret_cast<uint32_t*>(arElement + 0x4) = *reinterpret_cast<const uint32_t*>(value171 + 0x4);
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value171 + 0x8);
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arElement + 0x8);
-        if (!(value301 == value341)) {
+        const uint64_t heapArrayBuffer = *reinterpret_cast<const uint64_t*>(self);
+        *reinterpret_cast<uint32_t*>(arElement) = *reinterpret_cast<const uint32_t*>(heapArrayBuffer);
+        *reinterpret_cast<uint32_t*>(arElement + 0x4) = *reinterpret_cast<const uint32_t*>(heapArrayBuffer + 0x4);
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(heapArrayBuffer + 0x8);
+        const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(arElement + 0x8);
+        if (!(value301 == oldVm)) {
             if (!(value301 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value);
             }
             *reinterpret_cast<uint64_t*>(arElement + 0x8) = value301;
-            if (!(value341 == 0)) {
-                const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(value341)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
+            if (!(oldVm == 0)) {
+                const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(oldVm)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
                 if (!((atomicValue641 - 1) != 0)) {
-                    delete reinterpret_cast<DispatchInterface_51*>(value341);
+                    delete reinterpret_cast<DispatchInterface_51*>(oldVm);
                 }
             }
         }

@@ -1993,10 +1993,10 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apAr
     BSFixedString_dtor(&apArg1->Name, apArg2);
     if (apArg1->spGBNode != 0)
     {
-        NiNode* value2 = apArg1->spGBNode;
+        NiNode* oldGbNode = apArg1->spGBNode;
         if (_InterlockedDecrement((long*)&apArg1->spGBNode->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldGbNode->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

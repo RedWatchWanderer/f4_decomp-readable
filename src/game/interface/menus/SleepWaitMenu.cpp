@@ -125,8 +125,8 @@ bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
             char* value17 = *reinterpret_cast<char**>(UserEvents_QCancel());
             char* value18 = *reinterpret_cast<char**>(arEventName);
             if (value18 == value17) {
-                char* value19 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                UIMessageQueue_AddMessage(value19, InterfaceStrings_QSleepWaitMenu(value17), UIMT_HIDE);
+                char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+                UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QSleepWaitMenu(value17), UIMT_HIDE);
                 return true;
             }
             return false;
@@ -256,13 +256,13 @@ void SleepWaitMenu::UpdateCurrentTime()
     {
         Calendar_GetTimeDateString(BSTSingletonSDMBase_pinstanceS_Calendar, dateString, 0x104, 0);
         void* value2 = MenuObj_mValue;
-        void* value3 = MenuObj_pObjectInterface;
+        void* objectInterface = MenuObj_pObjectInterface;
         Scaleform_GFx_Value dateObj;
         dateObj.pObjectInterface = 0;
         dateObj.mValue = dateString;
         int value4 = MenuObj_Type;
         dateObj.Type = 6;
-        Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, 0, "SetCurrentTime", &dateObj, 1, ((value4 & 0x8f) == 0xa));
+        Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value2, 0, "SetCurrentTime", &dateObj, 1, ((value4 & 0x8f) == 0xa));
     }
 }
 }   // namespace ns_SleepWaitMenu_UpdateCurrentTime

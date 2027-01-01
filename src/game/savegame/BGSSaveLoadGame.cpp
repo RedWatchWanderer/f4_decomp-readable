@@ -1153,9 +1153,9 @@ void BGSSaveLoadChangesMap_RemoveChanges(char*, uint32_t);
 void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 {
     BGSSaveLoadChangesMap_RemoveChanges(*reinterpret_cast<char**>((self + 0x350)), aiFormID);
-    char* value3 = *reinterpret_cast<char**>((self + 0x358));
-    if (value3 != 0) {
-        BGSSaveLoadChangesMap_RemoveChanges(value3, aiFormID);
+    char* oldChangesMap = *reinterpret_cast<char**>((self + 0x358));
+    if (oldChangesMap != 0) {
+        BGSSaveLoadChangesMap_RemoveChanges(oldChangesMap, aiFormID);
     }
 }
 }   // namespace ns_BGSSaveLoadGame_ClearChanges
@@ -2091,17 +2091,17 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
 {
     unsigned int value;
-    __int64 value2;
-    __int64 value3;
+    __int64 crc;
+    __int64 table;
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
-    __int64 value4;
+    __int64 terminator;
     value = *(int *)&((fields::Actor *)apActor)->iFormID;
-    BSCRC32_GenerateCRC_2((__int64)&value2, value, 0);
-    value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
-    if (value3 != 0) {
-        ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)value2) << 4) + value3;
+    BSCRC32_GenerateCRC_2((__int64)&crc, value, 0);
+    table = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
+    if (table != 0) {
+        ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)crc) << 4) + table;
         if (*(__int64*)(ptr + 8) != 0) {
             ptr2 = 0;
             while (*(int*)ptr != (int)value) {
@@ -2111,10 +2111,10 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
                 return;
             }
             ptr3 = *(__int64*)(ptr + 8);
-            value4 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator;
-            if (ptr3 == value4) {
+            terminator = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator;
+            if (ptr3 == terminator) {
                 if (ptr2 != 0) {
-                    *(__int64*)(ptr2 + 8) = value4;
+                    *(__int64*)(ptr2 + 8) = terminator;
                 }
                 *(__int64*)(ptr + 8) = 0;
                 *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
@@ -4427,8 +4427,8 @@ void BGSSaveLoadUtilities_ScrapBuffer_4096_dtor(ScrapBuffer* self)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        char* result4 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(result4, self->pBuffer);
+        char* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        ScrapHeap_Deallocate(threadScrapHeap, self->pBuffer);
     }
 }
 }   // namespace ns_BGSSaveLoadUtilities_ScrapBuffer_4096_dtor

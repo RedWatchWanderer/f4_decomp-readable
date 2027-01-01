@@ -5937,8 +5937,8 @@ bool KillHighProcessActor(BSPointerHandle_Actor* apArg1)
             Object2* value2 = (Object2*)tmp;
             Actor_Kill(tmp, 0, 0.0f, 1, 0);
             NiRefObject* sub = (NiRefObject*)&value2->m20;
-            long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result3 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -6360,8 +6360,8 @@ int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apObj)
 {
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<NiAVObject*>(apObj)->IsLight());
-    if (result2 != 0) {
+    char* light = reinterpret_cast<char*>(reinterpret_cast<NiAVObject*>(apObj)->IsLight());
+    if (light != 0) {
         reinterpret_cast<NiAVObject*>(apObj)->SetAppCulled(false);
     }
     return 0;

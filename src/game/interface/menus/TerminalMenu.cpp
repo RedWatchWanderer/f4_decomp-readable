@@ -1253,8 +1253,8 @@ bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
         BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
-    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
-    return value7 == UserEvents_QActivate_ActivateStr;
+    char* userEvent = *reinterpret_cast<char**>((apEvent + 0x28));
+    return userEvent == UserEvents_QActivate_ActivateStr;
 }
 }   // namespace ns_TerminalMenu_CanHandleWhenDisabled
 
@@ -3297,7 +3297,7 @@ unsigned char BGSInventoryItem_IsQuestObject(void*, unsigned int);
 
 int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, ContainerObject* apContObj)
 {
-    int value9 = 1;
+    int result = 1;
     if (apContObj != 0)
     {
         BGSInventoryItem* value = apArg1->ritem;
@@ -3318,9 +3318,9 @@ int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, ContainerObject* 
                 value7 = 0;
             }
         }
-        value9 = value7;
+        result = value7;
     }
-    return value9;
+    return result;
 }
 }   // namespace ns_TerminalMenu_lambda_4ef44d26_operator_call
 
@@ -3355,8 +3355,8 @@ void TerminalMenu_lambda_9adff059_operator_call(char* self, char* arData)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x10));
     uint8_t value3 = *value1;
-    char* result4 = ExtraLinkedRef_GetReferenceFromData(*reinterpret_cast<char**>((self + 0x8)), arData, value3);
-    TerminalMenu_lambda_8a3e806b_operator_call(*reinterpret_cast<char**>(self), *reinterpret_cast<char**>(arData), result4);
+    char* reference = ExtraLinkedRef_GetReferenceFromData(*reinterpret_cast<char**>((self + 0x8)), arData, value3);
+    TerminalMenu_lambda_8a3e806b_operator_call(*reinterpret_cast<char**>(self), *reinterpret_cast<char**>(arData), reference);
 }
 }   // namespace ns_TerminalMenu_lambda_9adff059_operator_call
 

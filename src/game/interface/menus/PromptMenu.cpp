@@ -75,17 +75,17 @@ void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
     if (result2 != 0) {
         char* result4 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
-        char* requestObj = *reinterpret_cast<char**>((self + 0x100));
+        char* oldRequestObj = *reinterpret_cast<char**>((self + 0x100));
         char* value6 = *reinterpret_cast<char**>((result4 + 0x18));
-        if (value6 != requestObj) {
+        if (value6 != oldRequestObj) {
             if (value6 != 0) {
                 long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
             }
             *reinterpret_cast<char**>((self + 0x100)) = value6;
-            if (requestObj != 0) {
-                long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((requestObj + 0x8)));
+            if (oldRequestObj != 0) {
+                long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequestObj + 0x8)));
                 if (interlockedDecrement == 0) {
-                    delete reinterpret_cast<IPromptMenuRequest*>(requestObj);
+                    delete reinterpret_cast<IPromptMenuRequest*>(oldRequestObj);
                 }
             }
         }
@@ -346,11 +346,11 @@ extern char IUIMessageData_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PromptMenuData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldRequestObj = *reinterpret_cast<char**>((self + 0x18));
+    if (oldRequestObj != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequestObj + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<IPromptMenuRequest*>(value1);
+            delete reinterpret_cast<IPromptMenuRequest*>(oldRequestObj);
         }
     }
     *reinterpret_cast<char**>(self) = IUIMessageData_vftable;

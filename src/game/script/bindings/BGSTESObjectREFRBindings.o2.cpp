@@ -11693,10 +11693,10 @@ void* GameScript_MoveToFunctor_scalar_deleting_dtor(MoveToFunctor* apArg1, int a
     }
     if (apArg1->spVM != 0)
     {
-        BSScript_IVirtualMachine* value3 = apArg1->spVM;
+        BSScript_IVirtualMachine* vm = apArg1->spVM;
         if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
-            value3->vf0(1);
+            vm->vf0(1);
         }
     }
     GameScript_DelayFunctor_dtor(apArg1);

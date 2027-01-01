@@ -847,12 +847,12 @@ void BookMenu_SetButtonVisibility(char*, uint32_t, uint32_t, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BookMenu_Call(char* self, char* arParams)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arParams + 0x28));
-    if (value1 == 3) {
-        char* value2 = *reinterpret_cast<char**>((arParams + 0x20));
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((value2 + 0x30));
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((value2 + 0x10));
-        BookMenu_SetButtonVisibility(self, value5, value4, *reinterpret_cast<uint32_t*>((value2 + 0x50)));
+    uint32_t argCount = *reinterpret_cast<uint32_t*>((arParams + 0x28));
+    if (argCount == 3) {
+        char* args = *reinterpret_cast<char**>((arParams + 0x20));
+        uint32_t value4 = *reinterpret_cast<uint32_t*>((args + 0x30));
+        uint32_t value5 = *reinterpret_cast<uint32_t*>((args + 0x10));
+        BookMenu_SetButtonVisibility(self, value5, value4, *reinterpret_cast<uint32_t*>((args + 0x50)));
     }
 }
 }   // namespace ns_BookMenu_Call

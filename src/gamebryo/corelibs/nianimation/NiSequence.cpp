@@ -129,7 +129,7 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
 {
     __int64 v1010;
     __int64 objectFromLinkID;
-    __int64 v1038;
+    __int64 oldTextKeys;
     unsigned int uiSize;
     __int64 v1060;
     __int64 v1069;
@@ -138,7 +138,7 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
     __int64 objectFromLinkID2;
     unsigned int v1088;
     __int64 v1090;
-    unsigned int v1104;
+    unsigned int oldCtrlSize;
     unsigned int v1105;
     __int64 v1106;
     __int64 v1108;
@@ -158,18 +158,18 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
     v1010 = (__int64)((__int64)(self));
     NiObject_LinkObject();
     objectFromLinkID = (__int64)NiStream_GetObjectFromLinkID((__int64)(kStream));
-    v1038 = (__int64)(*(__int64*)((char*)(v1010) + 72));
-    if (v1038 != objectFromLinkID) {
+    oldTextKeys = (__int64)(*(__int64*)((char*)(v1010) + 72));
+    if (oldTextKeys != objectFromLinkID) {
         if (objectFromLinkID != (__int64)0) {
             t4 = (__int64)((__int64)&*(int*)((char*)(objectFromLinkID) + 8));
             t6 = (int)_InterlockedIncrement((long*)(t4));
         }
         *(__int64*)((char*)(v1010) + 72) = (__int64)(objectFromLinkID);
-        if (v1038 != (__int64)0) {
-            t8 = (__int64)((__int64)&*(int*)((char*)(v1038) + 8));
+        if (oldTextKeys != (__int64)0) {
+            t8 = (__int64)((__int64)&*(int*)((char*)(oldTextKeys) + 8));
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == (int)0) {
-                ((NiRefObject*)(v1038))->DeleteThis();
+                ((NiRefObject*)(oldTextKeys))->DeleteThis();
             }
         }
     }
@@ -193,8 +193,8 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
                 *(int*)NiTArray_local_static_guard_NiTransformController = (int)(v1088 | (unsigned int)1);
                 atexit_atonexit((__int64)(v1090));
             }
-            v1104 = (unsigned int)(*(unsigned short*)((char*)(v1010) + 66));
-            if (ui >= v1104) {
+            oldCtrlSize = (unsigned int)(*(unsigned short*)((char*)(v1010) + 66));
+            if (ui >= oldCtrlSize) {
                 v1105 = (unsigned int)(ui + (unsigned int)1);
                 *(unsigned short*)((char*)(v1010) + 66) = (unsigned short)((unsigned short)(v1105));
                 if ((__int64)(objectFromLinkID2) != (__int64)(*(__int64*)NiTArray_tcmp_NiTransformController)) {

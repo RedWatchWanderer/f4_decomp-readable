@@ -351,11 +351,11 @@ void ContainerMenu::AddTempFusionCore()
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             void* spnewExtra = 0;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                spnewExtra = ExtraDataList_ctor(result4);
+                spnewExtra = ExtraDataList_ctor(memory);
             }
             BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, spnewExtra, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, newItem);
@@ -364,8 +364,8 @@ void ContainerMenu::AddTempFusionCore()
             value11 = spnewExtra;
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result9 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -2661,21 +2661,21 @@ static bool IsValid(const void* cur, const void* end)
 int nsContainerMenu_BatteryCollector_operator_call(BatteryCollector* a0, layout::BGSInventoryItem* arItem)
 {
     layout::BGSInventoryItem_Stack* v1004;
-    TESBoundObject* v1007;
+    TESBoundObject* currItem;
     unsigned char powerArmorBattery;
-    unsigned int v1023;
+    unsigned int count;
 
     a0->pCurrItem = arItem;
     a0->uiStackID = 0;
     v1004 = arItem->spStackData.pPtr;
     while (IsValid((const void*)v1004, 0))
     {
-        v1007 = a0->pCurrItem->pObject;
-        powerArmorBattery = PowerArmor_IsPowerArmorBattery(v1007);
+        currItem = a0->pCurrItem->pObject;
+        powerArmorBattery = PowerArmor_IsPowerArmorBattery(currItem);
         if (powerArmorBattery != 0)
         {
-            v1023 = v1004->uiCount;
-            BSTArray_Add_nsContainerMenu(reinterpret_cast<__int64>(a0), (int)v1023, a0->pCurrItem->pObject, (int)a0->uiStackID);
+            count = v1004->uiCount;
+            BSTArray_Add_nsContainerMenu(reinterpret_cast<__int64>(a0), (int)count, a0->pCurrItem->pObject, (int)a0->uiStackID);
         }
         a0->uiStackID += 1;
         v1004 = v1004->spNextStack.pPtr;
@@ -2699,8 +2699,8 @@ void BSTArray_Add_nsContainerMenu(char*, uint32_t, TESBoundObject*, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(BatteryCollector* arg0, layout::BGSInventoryItem_Stack* arStack)
 {
-    TESBoundObject* value2 = arg0->pCurrItem->pObject;
-    uint8_t result3 = PowerArmor_IsPowerArmorBattery(value2);
+    TESBoundObject* currItem = arg0->pCurrItem->pObject;
+    uint8_t result3 = PowerArmor_IsPowerArmorBattery(currItem);
     if (result3 != 0) {
         BSTArray_Add_nsContainerMenu(reinterpret_cast<char*>(arg0), arStack->uiCount, arg0->pCurrItem->pObject, arg0->uiStackID);
     }

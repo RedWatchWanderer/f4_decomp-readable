@@ -97,12 +97,12 @@ bool Object::GameScript_Store_GetIsEOS()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_Store_GetSize(char* self)
 {
-    uint8_t result2 = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();
-    if (result2 != 0) {
-        uint8_t result4 = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
-        if (result4 != 0) {
-            char* value5 = *reinterpret_cast<char**>((self + 0x28));
-            return *reinterpret_cast<uint32_t*>((value5 + 0x8));
+    uint8_t isOpen = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();
+    if (isOpen != 0) {
+        uint8_t isGood = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
+        if (isGood != 0) {
+            char* stream = *reinterpret_cast<char**>((self + 0x28));
+            return *reinterpret_cast<uint32_t*>((stream + 0x8));
         }
         return 0;
     }

@@ -440,11 +440,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadFileEntry_SetPlayTime(BGSSaveLoadFileEntry* self, char* apString)
 {
-    char* value2 = self->pPlayTime;
+    char* oldPlayTime = self->pPlayTime;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPlayTime, 0);
     self->pPlayTime = reinterpret_cast<char*>(apString);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayTime
@@ -459,11 +459,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadFileEntry_SetPlayerName(BGSSaveLoadFileEntry* self, char* apString)
 {
-    char* playerName = self->pPlayerName;
+    char* oldPlayerName = self->pPlayerName;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, playerName, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPlayerName, 0);
     self->pPlayerName = reinterpret_cast<char*>(apString);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName
@@ -478,11 +478,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadFileEntry_SetRaceName(BGSSaveLoadFileEntry* self, char* apString)
 {
-    char* value2 = self->pRaceName;
+    char* oldRaceName = self->pRaceName;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldRaceName, 0);
     self->pRaceName = reinterpret_cast<char*>(apString);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetRaceName

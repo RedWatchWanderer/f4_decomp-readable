@@ -162,9 +162,9 @@ void ValueModifierEffect_Finish();
 void NightEyeEffect_Finish(char* self)
 {
     ValueModifierEffect_Finish();
-    char* value2 = *reinterpret_cast<char**>((self + 0x58));
-    char* result4 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
-    if (result4 != 0) {
+    char* target = *reinterpret_cast<char**>((self + 0x58));
+    char* targetStatsObject = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(target)->GetTargetStatsObject());
+    if (targetStatsObject != 0) {
         reinterpret_cast<MagicTarget*>(*reinterpret_cast<char**>((self + 0x58)))->GetTargetStatsObject();
     }
 }

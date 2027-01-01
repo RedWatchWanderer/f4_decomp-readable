@@ -242,8 +242,8 @@ void ContainerMenuBase_dtor(__int64 obj)
         Interface3D_Renderer_Release(byName);
     }
     *(int *)&((fields::ContainerMenuBase *)obj)->hContainerRef_iBits = (unsigned int)BSUntypedPointerHandle_21_5_hNull;
-    __int64 value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value7, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
+    __int64 uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     Rumble_AutoRumblePause_dtor(obj + 1044);
     if (*(__int64 *)&((fields::ContainerMenuBase *)obj)->PartialContainerUpdateList_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 1016);
@@ -518,10 +518,10 @@ void BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink(char*, char*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ContainerMenuBase_SetContainerRef(layout::ContainerMenuBase* self, layout::BSPointerHandle_TESObjectREFR* ahContainerRef)
 {
-    uint32_t value1 = ahContainerRef->iBits;
-    self->hContainerRef.iBits = value1;
+    uint32_t containerRefBits = ahContainerRef->iBits;
+    self->hContainerRef.iBits = containerRefBits;
     {
-        uint32_t out1 = value1;
+        uint32_t out1 = containerRefBits;
         DisableHeavyItemsFunc_FindEncumbrance((&self->DisableHeavyFunc), &out1);
     }
     {

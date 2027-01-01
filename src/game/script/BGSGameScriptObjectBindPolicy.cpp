@@ -1728,7 +1728,7 @@ int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(lambda_6431ab12*
     __int64 v1068;
     __int64 v1069;
     __int64 v1083;
-    __int64 v1097;
+    __int64 elementErrorName;
     __int64 v1098;
     const BSFixedString* v1099;
     layout::BSTSmartPointer_StructTypeInfo* v1100;
@@ -1777,10 +1777,10 @@ int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(lambda_6431ab12*
         v1083 = (__int64)((__int64)&elementVar);
         BSScript_Variable_Cleanup((__int64)(v1083));
     } else {
-        v1097 = (__int64)(self->asElementErrorName);
+        elementErrorName = (__int64)(self->asElementErrorName);
         v1098 = (__int64)(reinterpret_cast<__int64>(self) + (__int64)16);
         *(__int64*)((char*)((__int64)&elementVar) + 48) = (__int64)(asElementName);
-        *(__int64*)((char*)((__int64)&elementVar) + 32) = (__int64)(v1097);
+        *(__int64*)((char*)((__int64)&elementVar) + 32) = (__int64)(elementErrorName);
         v1099 = self->asPropName;
         *(__int64*)((char*)((__int64)&elementVar) + 24) = (__int64)(v1098);
         *(__int64*)((char*)((__int64)&elementVar) + 40) = (__int64)(v1099);
@@ -5037,9 +5037,9 @@ uint64_t GameScript_ObjectBindPolicy_QueuedObject_ctor_BGSGameScriptObjectBindPo
 uint64_t BSTScatterTableDefaultKVStorage_ctor_ObjectBindPolicy(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(aKey);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value3;
-    if (!(value3 != 1)) {
+    const uint32_t size = *reinterpret_cast<const uint32_t*>(aValue);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = size;
+    if (!(size != 1)) {
         if (!((self + 16) == 0)) {
             GameScript_ObjectBindPolicy_QueuedObject_ctor_BGSGameScriptObjectBindPolicy((self + 16), aValue + 0x8);
             return self;
@@ -5236,9 +5236,9 @@ uint64_t GameScript_ObjectBindPolicy_QueuedObject_ctor_BGSGameScriptObjectBindPo
 
 uint64_t BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_ctor(uint64_t self, uint64_t arOther)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arOther);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    if (!(value1 != 1)) {
+    const uint32_t size = *reinterpret_cast<const uint32_t*>(arOther);
+    *reinterpret_cast<uint32_t*>(self) = size;
+    if (!(size != 1)) {
         if (!((self + 8) == 0)) {
             GameScript_ObjectBindPolicy_QueuedObject_ctor_BGSGameScriptObjectBindPolicy((self + 8), (arOther + 8));
             return self;
@@ -5452,14 +5452,14 @@ QueuedObject* GameScript_ObjectBindPolicy_QueuedObject_ctor_BGSGameScriptObjectB
         BSScript_Object_IncRef(arg1->kCreatedObject.pPtr);
     }
     self->kBoundInfo.pkChildScript.pPtr = arg1->kBoundInfo.pkChildScript.pPtr;
-    layout::BSScript_BoundScript* value6 = arg1->kBoundInfo.pkChildScript.pPtr;
-    if (value6 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value6));
+    layout::BSScript_BoundScript* childScript = arg1->kBoundInfo.pkChildScript.pPtr;
+    if (childScript != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(childScript));
     }
     self->kBoundInfo.pkParentScript.pPtr = arg1->kBoundInfo.pkParentScript.pPtr;
-    layout::BSScript_BoundScript* value9 = arg1->kBoundInfo.pkParentScript.pPtr;
-    if (value9 != 0) {
-        long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>(value9));
+    layout::BSScript_BoundScript* parentScript = arg1->kBoundInfo.pkParentScript.pPtr;
+    if (parentScript != 0) {
+        long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>(parentScript));
     }
     return self;
 }

@@ -529,8 +529,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
             value7 = (Object2*)value5;
         }
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

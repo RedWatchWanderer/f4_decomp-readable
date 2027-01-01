@@ -523,8 +523,8 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNam
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    char* value7 = *reinterpret_cast<char**>((self + 0x10));
-    if (value7 == BSFixedString_QEmptyString_empty) {
+    char* cachedValue = *reinterpret_cast<char**>((self + 0x10));
+    if (cachedValue == BSFixedString_QEmptyString_empty) {
         BSFixedString_operator_shl((self + 0x10), *reinterpret_cast<char**>((self + 0x8)));
     }
     BSFixedString_operator_assign(arMessage, (self + 0x10));

@@ -1940,21 +1940,21 @@ extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 float GameScript_st_Game_GetRealHoursPassed(void)
 {
-    int64_t v1;
+    int64_t player;
     uint64_t UVar2;
     float v3;
 
-    v1 = pPlayer;
+    player = pPlayer;
     if ((*(uint8_t *)(pPlayer + 0xe02) & 0x20) == 0) {
         UVar2 = GetTickCount64();
-        *(int64_t *)(v1 + 0xc10) = *(int64_t *)(v1 + 0xc10) + (UVar2 - *(int64_t *)(v1 + 0xc08));
-        if ((*(uint8_t *)(v1 + 0xe02) & 0x20) == 0) {
+        *(int64_t *)(player + 0xc10) = *(int64_t *)(player + 0xc10) + (UVar2 - *(int64_t *)(player + 0xc08));
+        if ((*(uint8_t *)(player + 0xe02) & 0x20) == 0) {
             UVar2 = GetTickCount64();
-            *(uint64_t *)(v1 + 0xc08) = UVar2;
+            *(uint64_t *)(player + 0xc08) = UVar2;
         }
     }
-    v3 = (float)*(int64_t *)(v1 + 0xc10);
-    if (*(int64_t *)(v1 + 0xc10) < 0) {
+    v3 = (float)*(int64_t *)(player + 0xc10);
+    if (*(int64_t *)(player + 0xc10) < 0) {
         v3 = v3 + 1.8446744e+19f;
     }
     return v3 * 0.001f * 0.016666668f * 0.016666668f;
@@ -2299,10 +2299,10 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
         uint32_t f8;
     };
     Local20 failureMessage;
-    char* value1 = pPlayer;
+    char* player = pPlayer;
     failureMessage.f0 = 0;
     failureMessage.f8 = 0;
-    bool result3 = PlayerCharacter_CanFastTravel(value1, auiStackID | 0xffffffff, &failureMessage);
+    bool result3 = PlayerCharacter_CanFastTravel(player, auiStackID | 0xffffffff, &failureMessage);
     char* value4 = failureMessage.f0;
     if (value4 != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7000,11 +7000,11 @@ void GameScript_DelayFunctor_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_PlayBinkFunctor_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x28));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* vm = *reinterpret_cast<char**>((self + 0x28));
+    if (vm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
         if (interlockedDecrement == 0) {
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
         }
     }
     BSFixedString_dtor((self + 0x10));
@@ -9660,8 +9660,8 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_GetErrorMsg(char* 
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    char* value7 = *reinterpret_cast<char**>((self + 0x10));
-    if (value7 == BSFixedString_QEmptyString_empty) {
+    char* cachedValue = *reinterpret_cast<char**>((self + 0x10));
+    if (cachedValue == BSFixedString_QEmptyString_empty) {
         char* value9 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8)));
         BSFixedString_operator_assign((self + 0x10), value9);
     }

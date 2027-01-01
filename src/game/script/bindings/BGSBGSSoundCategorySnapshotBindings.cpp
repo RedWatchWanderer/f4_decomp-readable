@@ -406,8 +406,8 @@ uint32_t BSScript_TypeInfo_GetRawType(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 float BSScript_TypeTraits_float_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
-    if (auiIndex < value1) {
+    uint32_t size = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
+    if (auiIndex < size) {
         char* result3 = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
         uint32_t result4 = BSScript_TypeInfo_GetRawType(result3);
         if (result4 == 4) {

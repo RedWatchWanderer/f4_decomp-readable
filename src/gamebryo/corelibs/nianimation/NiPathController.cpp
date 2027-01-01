@@ -553,10 +553,10 @@ void NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x74, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x78, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x7c, 2);
-    NiPosData* value23 = self->m_spPathData.m_pObject;
-    reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
-    NiFloatData* value26 = self->m_spPctData.m_pObject;
-    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
+    NiPosData* pathData = self->m_spPathData.m_pObject;
+    reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(pathData));
+    NiFloatData* pctData = self->m_spPctData.m_pObject;
+    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(pctData));
 }
 }   // namespace ns_NiPathController_SaveBinary
 
@@ -619,18 +619,18 @@ void NiPathController_dtor(NiPathController* apArg1)
     NiFree_NiMemoryDefines(apArg1->m_pfPartialLength);
     if (apArg1->m_spPctData != 0)
     {
-        NiFloatData* value6 = apArg1->m_spPctData;
+        NiFloatData* oldPctData = apArg1->m_spPctData;
         if (_InterlockedDecrement((long*)&apArg1->m_spPctData->m_uiRefCount) == 0)
         {
-            value6->DeleteThis();
+            oldPctData->DeleteThis();
         }
     }
     if (apArg1->m_spPathData != 0)
     {
-        NiPosData* value8 = apArg1->m_spPathData;
+        NiPosData* oldPathData = apArg1->m_spPathData;
         if (_InterlockedDecrement((long*)&apArg1->m_spPathData->m_uiRefCount) == 0)
         {
-            value8->DeleteThis();
+            oldPathData->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
@@ -1058,7 +1058,7 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     __int64 v1059;
     NiFloatData* v1060;
     unsigned int v1078;
-    NiFloatData* v1093;
+    NiFloatData* pctData;
     unsigned char ucSize;
     __int64 v1098;
     unsigned int v1099;
@@ -1110,12 +1110,12 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     }
     v1078 = (unsigned int)(uiNumKeys);
     NiFloatData_ReplaceAnim((__int64)(v1010->m_spPctData.m_pObject), (__int64)(pkKeys), (int)((int)(v1078)), (int)((int)(eType)));
-    v1093 = v1010->m_spPctData.m_pObject;
+    pctData = v1010->m_spPctData.m_pObject;
     v1010->m_uiLastPctIdx = (int)((unsigned int)(v1007));
-    if (v1093 != (__int64)0) {
-        v1007 = (unsigned int)(static_cast<int>(v1093->m_uiNumKeys));
-        ucSize = (unsigned int)(v1093->m_ucKeySize);
-        v1098 = (__int64)(v1093->m_pkKeys);
+    if (pctData != (__int64)0) {
+        v1007 = (unsigned int)(static_cast<int>(pctData->m_uiNumKeys));
+        ucSize = (unsigned int)(pctData->m_ucKeySize);
+        v1098 = (__int64)(pctData->m_pkKeys);
     } else {
         v1098 = (__int64)(v1007);
         ucSize = (unsigned char)((unsigned char)0);

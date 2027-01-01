@@ -3703,8 +3703,8 @@ int GameScript_FindUniqueIDVisitor_operator_call(Object* apArg1, void* arExtra)
     {
         NiRefObject* sub = (NiRefObject*)&value6->m20;
         int value8 = apArg1->eResult;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -5234,8 +5234,8 @@ void ExtraDataList_SetUniqueID(ExtraDataList*, uint16_t, uint32_t);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, layout::BGSInventoryItem_Stack* arStack)
 {
-    ExtraDataList* v3 = arStack->spExtra.pPtr;
-    ExtraDataList_SetUniqueID(v3, *reinterpret_cast<uint16_t*>((self + 0x1C)), *reinterpret_cast<uint32_t*>((self + 0x18)));
+    ExtraDataList* extra = arStack->spExtra.pPtr;
+    ExtraDataList_SetUniqueID(extra, *reinterpret_cast<uint16_t*>((self + 0x1C)), *reinterpret_cast<uint32_t*>((self + 0x18)));
     *((self + 0x1E)) = 0x1;
 }
 

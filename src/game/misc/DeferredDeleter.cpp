@@ -303,8 +303,8 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
             value18 = (Object5*)value2;
         }
         NiRefObject* sub = (NiRefObject*)&value18->m20;
-        long result13 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result13 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -563,9 +563,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DeferredDeleter_DeleteTempEffects()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
+    char* tempEffectQueuePolicy = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
     for (;;) {
-        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(value1))[1](value1);
+        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(tempEffectQueuePolicy))[1](tempEffectQueuePolicy);
         if (result3 == 0) {
             break;
         }
@@ -740,59 +740,59 @@ extern char* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DeferredDeleter_Shutdown()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy;
-    if (value1 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 0);
+    char* animationQueuePolicy = BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy;
+    if (animationQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(animationQueuePolicy))[0](animationQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy = 0;
     }
-    char* value4 = BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy;
-    if (value4 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 0);
+    char* baseObjectQueuePolicy = BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy;
+    if (baseObjectQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(baseObjectQueuePolicy))[0](baseObjectQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy = 0;
     }
-    char* value7 = BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy;
-    if (value7 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value7))[0](value7, 0);
+    char* referenceQueuePolicy = BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy;
+    if (referenceQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(referenceQueuePolicy))[0](referenceQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy = 0;
     }
-    char* value10 = BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy;
-    if (value10 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value10))[0](value10, 0);
+    char* actor3DQueuePolicy = BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy;
+    if (actor3DQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(actor3DQueuePolicy))[0](actor3DQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy = 0;
     }
-    char* value13 = BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy;
-    if (value13 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value13))[0](value13, 0);
+    char* bipedAnimQueuePolicy = BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy;
+    if (bipedAnimQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(bipedAnimQueuePolicy))[0](bipedAnimQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy = 0;
     }
-    char* value16 = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
-    if (value16 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value16))[0](value16, 0);
+    char* tempEffectQueuePolicy = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
+    if (tempEffectQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(tempEffectQueuePolicy))[0](tempEffectQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy = 0;
     }
-    char* value19 = BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy;
-    if (value19 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value19))[0](value19, 0);
+    char* queuedFileQueuePolicy = BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy;
+    if (queuedFileQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(queuedFileQueuePolicy))[0](queuedFileQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy = 0;
     }
-    char* value22 = BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
-    if (value22 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value22))[0](value22, 0);
+    char* cloneReserverQueuePolicy = BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
+    if (cloneReserverQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(cloneReserverQueuePolicy))[0](cloneReserverQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy = 0;
     }
-    char* value25 = BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
-    if (value25 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value25))[0](value25, 0);
+    char* muzzleFlashQueuePolicy = BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
+    if (muzzleFlashQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(muzzleFlashQueuePolicy))[0](muzzleFlashQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy = 0;
     }
-    char* value28 = BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
-    if (value28 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value28))[0](value28, 0);
+    char* movieResourceQueuePolicy = BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
+    if (movieResourceQueuePolicy != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(movieResourceQueuePolicy))[0](movieResourceQueuePolicy, 0);
         BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy = 0;
     }
-    char* value31 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
-    if (value31 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value31))[0](value31, 0);
+    char* ddQueueCollection = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
+    if (ddQueueCollection != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(ddQueueCollection))[0](ddQueueCollection, 0);
         BSTSingletonSDMBase_pinstanceS_DDQueueCollection = 0;
     }
 }
@@ -1083,9 +1083,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DDQueueCollection_DeleteAllTempEffects()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
+    char* tempEffectQueuePolicy = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
     for (;;) {
-        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(value1))[1](value1);
+        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(tempEffectQueuePolicy))[1](tempEffectQueuePolicy);
         if (result3 == 0) {
             break;
         }
@@ -1306,8 +1306,8 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_TESBoundObject(char* self, char* aObject, char* aQueue)
 {
-    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
-    if (result2 != 0) {
+    uint8_t isDeletingDefferred = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
+    if (isDeletingDefferred != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
         QueueWithOverflow_TESBoundObject_64_Push((aQueue + 0x80), aObject);
@@ -1327,8 +1327,8 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_MuzzleFlash(char* self, char* aObject, char* aQueue)
 {
-    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
-    if (result2 != 0) {
+    uint8_t isDeletingDefferred = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
+    if (isDeletingDefferred != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
         QueueWithOverflow_MuzzleFlash_32_Push((aQueue + 0x80), aObject);
@@ -1348,8 +1348,8 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_MovieResource(char* self, char* aObject, char* aQueue)
 {
-    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
-    if (result2 != 0) {
+    uint8_t isDeletingDefferred = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
+    if (isDeletingDefferred != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x46;
         QueueWithOverflow_MovieResource_4_Push((aQueue + 0x80), aObject);
@@ -1369,8 +1369,8 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_BSPointerHandle(char* self, char* aObject, char* aQueue)
 {
-    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
-    if (result2 != 0) {
+    uint8_t isDeletingDefferred = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
+    if (isDeletingDefferred != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
         QueueWithOverflow_Push_BSPointerHandle_2048((aQueue + 0xF00), aObject);
@@ -1390,8 +1390,8 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_BipedAnim(char* self, char* aObject, char* aQueue)
 {
-    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
-    if (result2 != 0) {
+    uint8_t isDeletingDefferred = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
+    if (isDeletingDefferred != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
         QueueWithOverflow_Push_BipedAnim((aQueue + 0x80), aObject);
@@ -9269,8 +9269,8 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(BSTLocklessQueue_O
         pallocedObj->m_pObject = (IOTask*)value4;
         if (value5 != 0)
         {
-            long result2 = _InterlockedDecrement((long*)&value5->iRefCount);
-            if ((result2) == 0)
+            long refCount = _InterlockedDecrement((long*)&value5->iRefCount);
+            if ((refCount) == 0)
             {
                 delete value5;
             }

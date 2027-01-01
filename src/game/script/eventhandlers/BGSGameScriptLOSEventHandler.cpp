@@ -167,11 +167,11 @@ void GameScript_LOSEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x20) - 0x20)) = GameScript_LOSEventHandler_vftable;
     BSTArray_dtor_LOSEventData((self + 0x20));
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    if (value2 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+    char* oldVm = *reinterpret_cast<char**>((self + 0x10));
+    if (oldVm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<BSScript::IVirtualMachine*>(value2);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(oldVm);
         }
     }
     BSTSingletonSDMBase_pinstanceS_LOSEventHandler = 0;
@@ -3715,10 +3715,10 @@ void* GameScript_LOSEventHandler_scalar_deleting_dtor(LOSEventHandler* apArg1, i
     BSTArray_dtor_LOSEventData(&apArg1->m20, apArg2);
     if (apArg1->pVM != 0)
     {
-        IVirtualMachine* value2 = apArg1->pVM;
+        IVirtualMachine* vm = apArg1->pVM;
         if (_InterlockedDecrement((long*)&apArg1->pVM->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            vm->vf0(1);
         }
     }
     BSTSingletonSDMBase_pinstanceS_LOSEventHandler = 0;

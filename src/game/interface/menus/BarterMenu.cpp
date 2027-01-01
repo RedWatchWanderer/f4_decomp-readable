@@ -1777,8 +1777,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t self, uint64_t arEntry, uint64_t arbRemove, uint64_t arg4)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem(value1, arEntry, arbRemove, arg4);
+    const uint64_t inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem(inventoryInterface, arEntry, arbRemove, arg4);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (callResult1 != value3) {
         return BSContainer::Continue;
@@ -6748,8 +6748,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 void nsBarterMenu_HideMenuCallback_operator_call(HideMenuCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(value1, InterfaceStrings_QBarterMenu(), UIMT_HIDE);
+        char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+        UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QBarterMenu(), UIMT_HIDE);
     }
     ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(arg0->pThisMenu), 0);
     arg0->pThisMenu->ConfirmingTrade = false;
@@ -7865,9 +7865,9 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char
 void Scaleform_GFx_Value_Invoke_BarterMenu(char* self, char* name, char* presult)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    char* value3 = *reinterpret_cast<char**>(self);
+    char* objectInterface = *reinterpret_cast<char**>(self);
     bool value5 = (value1 & 0x8f) == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, *reinterpret_cast<char**>((self + 0x10)), presult, name, 0, 0, value5);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, *reinterpret_cast<char**>((self + 0x10)), presult, name, 0, 0, value5);
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu
 

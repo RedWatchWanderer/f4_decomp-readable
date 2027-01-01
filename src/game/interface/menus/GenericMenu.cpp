@@ -80,13 +80,13 @@ void GenericMenu_dtor(char* self)
     if (GenericMenu_bSkipPipboyDefaultClose_S == 0) {
         SendHUDMessage_PopHudMode(HUDMode_QPipboy());
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0xE0));
-    if (value5 != 0) {
-        ScriptCompiler_dtor(value5);
+    char* oldCompiler = *reinterpret_cast<char**>((self + 0xE0));
+    if (oldCompiler != 0) {
+        ScriptCompiler_dtor(oldCompiler);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(oldCompiler, false);
     }
     GameMenuBase_dtor(self);
 }

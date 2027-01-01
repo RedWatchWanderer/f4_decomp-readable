@@ -39,10 +39,10 @@ char* BGSSaveLoadHistory_ctor(char* self)
     BSTArrayHeapAllocator_ctor();
     BSTArrayBase_ctor((self + 0x10));
     if (bUseSaveGameHistory_uValue_str != 0) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0x8));
+        uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
         out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         out1.f8 = self;
-        BSTArrayBase_SetAllocSize((self + 0x10), &out1, value4, 0x40, 0x8);
+        BSTArrayBase_SetAllocSize((self + 0x10), &out1, allocSize, 0x40, 0x8);
     }
     return self;
 }

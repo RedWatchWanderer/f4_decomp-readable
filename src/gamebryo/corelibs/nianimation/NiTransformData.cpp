@@ -675,10 +675,10 @@ void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTim
     }
     if (this->m_usNumScaleKeys != 0)
     {
-        int value3 = this->m_eScaleType;
+        int scaleType = this->m_eScaleType;
         uitempKeys = this->m_usNumScaleKeys;
         pkKeys = this->m_pkScaleKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value3, &pkKeys, &uitempKeys, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, scaleType, &pkKeys, &uitempKeys, fStartTime, fEndTime);
         this->m_usNumScaleKeys = (*(unsigned short*)&uitempKeys);
         this->m_pkScaleKeys = pkKeys;
     }

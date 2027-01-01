@@ -1814,8 +1814,8 @@ bool BGSSaveLoadManager_LoadMostRecentSaveGame(layout::BGSSaveLoadManager* self)
     if (self->pMostRecentSaveGame == 0) {
         return false;
     }
-    uint32_t value2 = self->iMostRecentSaveGameDeviceID;
-    bool result3 = LoadGameJob_Run(self, self->pMostRecentSaveGame, value2, 0, 0x1, 0x0);
+    uint32_t mostRecentSaveGameDeviceID = self->iMostRecentSaveGameDeviceID;
+    bool result3 = LoadGameJob_Run(self, self->pMostRecentSaveGame, mostRecentSaveGameDeviceID, 0, 0x1, 0x0);
     return result3;
 }
 }   // namespace ns_BGSSaveLoadManager_LoadMostRecentSaveGame
@@ -2291,11 +2291,11 @@ uint32_t BGSSaveLoadManager_BuildSaveGameList(layout::BGSSaveLoadManager*, uint3
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(layout::BGSSaveLoadManager* self)
 {
-    uint32_t value1 = self->PlayerIDNameMap.uiSize;
-    if (value1 == self->PlayerIDNameMap.uiFree) {
+    uint32_t playerIDNameMapSize = self->PlayerIDNameMap.uiSize;
+    if (playerIDNameMapSize == self->PlayerIDNameMap.uiFree) {
         return BGSSaveLoadManager_BuildSaveGameList(self, 0);
     }
-    return value1;
+    return playerIDNameMapSize;
 }
 }   // namespace ns_BGSSaveLoadManager_FillPlayerIDNameMap
 
@@ -2469,11 +2469,11 @@ char* BSSaveDataSystemUtility_QInstance();
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_ChangeDisplayPlayerID(char* self, char* aNewID)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xD8));
-    if (aNewID != value1) {
+    char* oldDisplayPlayerID = *reinterpret_cast<char**>((self + 0xD8));
+    if (aNewID != oldDisplayPlayerID) {
         *reinterpret_cast<char**>((self + 0xD8)) = aNewID;
-        char* result2 = BSSaveDataSystemUtility_QInstance();
-        *reinterpret_cast<char**>((result2 + 0x18)) = aNewID;
+        char* saveDataSystemUtility = BSSaveDataSystemUtility_QInstance();
+        *reinterpret_cast<char**>((saveDataSystemUtility + 0x18)) = aNewID;
     }
 }
 }   // namespace ns_BGSSaveLoadManager_ChangeDisplayPlayerID
@@ -3454,8 +3454,8 @@ extern layout::BGSSaveLoadManager* pSaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
 {
-    char* result1 = BSSaveDataSystemUtility_QInstance();
-    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, const char*, uint32_t, uint32_t)>(result1))[5](result1, "-SAVE-", 0, 0);
+    char* saveDataSystemUtility = BSSaveDataSystemUtility_QInstance();
+    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, const char*, uint32_t, uint32_t)>(saveDataSystemUtility))[5](saveDataSystemUtility, "-SAVE-", 0, 0);
     pSaveLoadManager->bHasSaveData = result3 != 0;
 }
 }   // namespace ns_BGSSaveLoadManager_SysUtilDeleteCompleteCallback
@@ -8566,11 +8566,11 @@ uint32_t BSTArray_InsertUninitialized_BSStringT(char* self, uint32_t aiIndex)
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* buffer = *reinterpret_cast<char**>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, buffer, allocSize, aiIndex, 0x10);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSStringT

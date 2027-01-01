@@ -318,13 +318,13 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&apThis->pFilterHolder__Myptr, &apThis->m20);
     {
       __declspec(align(8)) Object3* sub2 = (Object3*)&apThis->m70;
-      unsigned int value20 = apThis->ShaderFXObjectsA_iAllocSize;
+      unsigned int allocSize = apThis->ShaderFXObjectsA_iAllocSize;
       StackObj60 tmp;
       void* value21;
       value21 = apThis->pFilterHolder__Myptr;
       (&tmp.m0)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
       tmp.m8 = sub2;
-      uint32_t result18 = BSTArrayBase_AddUninitialized(&sub2->m10, &tmp, value20, 8);
+      uint32_t result18 = BSTArrayBase_AddUninitialized(&sub2->m10, &tmp, allocSize, 8);
       void** p = (void**)sub2->m0 + result18;
       if (p != 0)
       {
@@ -1403,8 +1403,8 @@ void PipboyMenu_UpdateStoredPipboyPage(char* arEventName)
         CurrPage = 3;
         return;
     }
-    char* result21 = UserEvents_QQuickRadio(value19);
-    char* value23 = *reinterpret_cast<char**>(result21);
+    char* quickRadioString = UserEvents_QQuickRadio(value19);
+    char* value23 = *reinterpret_cast<char**>(quickRadioString);
     char* value24 = *reinterpret_cast<char**>(arEventName);
     uint32_t value25 = value24 == value23 ? 4 : CurrPage;
     CurrPage = value25;
@@ -1530,8 +1530,8 @@ void PipboyMenu_UpdatePipboyData(char* self)
     PipboyMenu_RefreshCursor(self);
     uint32_t value22 = *reinterpret_cast<uint32_t*>((self + 0x28));
     char* value23 = *reinterpret_cast<char**>((self + 0x30));
-    char* value24 = *reinterpret_cast<char**>((self + 0x20));
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value24, value23, 0, "InvalidateData", 0, 0, (value22 & 0x8f) == 0xA);
+    char* objectInterface = *reinterpret_cast<char**>((self + 0x20));
+    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value23, 0, "InvalidateData", 0, 0, (value22 & 0x8f) == 0xA);
 }
 }   // namespace ns_PipboyMenu_UpdatePipboyData
 
@@ -2147,8 +2147,8 @@ void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
 {
     *((self + 0x25A)) = abShow;
     PipboyMenu_RefreshCursor(self);
-    char* value2 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-    PipboyManager_TriggerScreenEffect(value2, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
+    char* pipboyManager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
+    PipboyManager_TriggerScreenEffect(pipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
 }
 
 // @f4 0x140b960f0  game/interface/menus/PipboyMenu.cpp:153
@@ -2350,8 +2350,8 @@ int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
             TravelMarkerStateChange_NotifyOfChange(aMapMarker, pdata, apArg1->aMarkerID->m0, 0);
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

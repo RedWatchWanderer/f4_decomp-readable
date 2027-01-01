@@ -640,7 +640,7 @@ void* VATSMenuPrivate_StaticUpdate()
     void* value14;
     bool bcanShowMenu;
     unsigned char result4;
-    void* value7;
+    void* uiMessageQueue;
     if (VATSMenuPrivate_PotentialTargets_iSize != 0)
     {
         value = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -665,9 +665,9 @@ void* VATSMenuPrivate_StaticUpdate()
                 {
                     goto L_8c;
                 }
-                value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                UIMessageQueue_AddMessage(value7, InterfaceStrings_QVATSMenu(), UIMT_SHOW);
-                value13 = value7;
+                uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+                UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVATSMenu(), UIMT_SHOW);
+                value13 = uiMessageQueue;
             }
             else
             {
@@ -1071,9 +1071,9 @@ unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, BSPointerHan
 	unsigned char r0 = apArg1->m_pObject->IsGrenadeProjectile();
 	if ((unsigned char)r0)
 	{
-	Type4_0* v1 = apThis->abOnlyAccumulated;
+	Type4_0* onlyAccumulated = apThis->abOnlyAccumulated;
 	unsigned __int64 handle = TESObjectREFR_GetHandle(apArg1->m_pObject, &kLocal10);
-	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, v1->u0);
+	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, onlyAccumulated->u0);
 	if ((unsigned char)r2)
 	{
 	VATSMenu_lambda_4aff7326_operator_call(apThis->addPotentialTarget, apArg1->m_pObject);
@@ -2164,8 +2164,8 @@ extern char* VATSCriticalButtonImageSpaceModifier_pForm;
 void VATSMenuPrivate_VatsMenuObj_PlayCriticalEffects()
 {
     SendHUDMessage_ShowVATSCritAppliedAnimation();
-    char* value2 = VATSCriticalButtonImageSpaceModifier_pForm;
-    ImageSpaceModifierInstanceForm* pimod = ImageSpaceModifierInstanceForm_Trigger(value2, 1.0f, 0);
+    char* form = VATSCriticalButtonImageSpaceModifier_pForm;
+    ImageSpaceModifierInstanceForm* pimod = ImageSpaceModifierInstanceForm_Trigger(form, 1.0f, 0);
     if (pimod != 0) {
         pimod->uiFlags |= 0x8;
     }
@@ -2325,8 +2325,8 @@ void VatsMenuObj::CancelTargetSelect()
         UIUtils_PlayMenuSound_char("UIMenuCancel");
         return;
     }
-    void* value14 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value14, InterfaceStrings_QVATSMenu(), UIMT_HIDE);
+    void* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVATSMenu(), UIMT_HIDE);
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_CancelTargetSelect
 
@@ -2717,9 +2717,9 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
         Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QChangePart_ChangePartStr)
         {
-            Object3* result7 = UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
+            Object3* cursorString = UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
             Object2* result8 = apEvent->QUserEvent();
-            if (result8->m0 != result7->pData && apEvent->eEventType != IET_BUTTON)
+            if (result8->m0 != cursorString->pData && apEvent->eEventType != IET_BUTTON)
             {
                 return false;
             }
@@ -3449,7 +3449,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
     Object8* value12;
     void* result;
     Object6* value6;
-    int value2;
+    int hcurrentTargetBits;
     Object4* __restrict value3;
     void* value4;
     unsigned char result3;
@@ -3457,7 +3457,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
     void* value8;
     Object7* value9;
     NiRefObject* sub;
-    long result5;
+    long oldRefCount;
     sptarget = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &sptarget);
     value6 = (Object6*)sptarget;
@@ -3467,13 +3467,13 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         {
             return BSContainer::Continue;
         }
-        value2 = apArg1->hcurrentTarget->iBits;
+        hcurrentTargetBits = apArg1->hcurrentTarget->iBits;
         tmp2 = 0;
         tmp3.m8 = &tmp2;
         value3 = apArg1->isREFRTargeted;
         tmp3.m0 = sptarget;
         value4 = sptarget;
-        BSTArray_ForEach_lambda_b157552f(&value3->__this->m6a0, &tmp3, value2);
+        BSTArray_ForEach_lambda_b157552f(&value3->__this->m6a0, &tmp3, hcurrentTargetBits);
         if (tmp2 == 0)
         {
             value12 = (Object8*)value4;
@@ -3501,8 +3501,8 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
     if (value12 != 0)
     {
         sub = (NiRefObject*)&value12->m20;
-        result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -3834,12 +3834,12 @@ extern char* TaskQueueInterface_pInstance;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(layout::VATSMenuPrivate_PartInfo* arpart)
 {
-    layout::VatsEffectTarget* value1 = reinterpret_cast<layout::VatsEffectTarget*>(arpart->spVatsEffectTarget.pPtr);
-    if (value1->OcclusionQueries[0] == 0) {
-        if (value1->OcclusionQueries[1] == 0) {
-            VatsEffectTarget_CreateOcclusionQueries(value1);
-            char* value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (reinterpret_cast<char*>(&arpart->spVatsEffectTarget)));
+    layout::VatsEffectTarget* vatsEffectTarget = reinterpret_cast<layout::VatsEffectTarget*>(arpart->spVatsEffectTarget.pPtr);
+    if (vatsEffectTarget->OcclusionQueries[0] == 0) {
+        if (vatsEffectTarget->OcclusionQueries[1] == 0) {
+            VatsEffectTarget_CreateOcclusionQueries(vatsEffectTarget);
+            char* taskQueueInterface = TaskQueueInterface_pInstance;
+            TaskQueueInterface_QueueVATSOcclusionQuery(taskQueueInterface, (reinterpret_cast<char*>(&arpart->spVatsEffectTarget)));
         }
     }
     VATSMenuPrivate_PartInfo_IssueRaycast(arpart);
@@ -8504,11 +8504,11 @@ char* VATSMenuPrivate_ActionInfo_ctor(char* self, char* arg1)
     *reinterpret_cast<char**>(self) = value2;
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>((arg1 + 0x8));
     *reinterpret_cast<char**>((self + 0x10)) = *reinterpret_cast<char**>((arg1 + 0x10));
-    char* value6 = *reinterpret_cast<char**>((arg1 + 0x10));
-    if (value6 != 0) {
-        long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
+    char* aimObj = *reinterpret_cast<char**>((arg1 + 0x10));
+    if (aimObj != 0) {
+        long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>((aimObj + 0x8)));
     }
-    *reinterpret_cast<char**>((self + 0x10)) = value6;
+    *reinterpret_cast<char**>((self + 0x10)) = aimObj;
     *reinterpret_cast<uint32_t*>((self + 0x18)) = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
     *reinterpret_cast<uint32_t*>((self + 0x1C)) = *reinterpret_cast<uint32_t*>((arg1 + 0x1C));
     *reinterpret_cast<uint32_t*>((self + 0x20)) = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
@@ -9255,15 +9255,15 @@ void VatsEffectTarget_dtor(VatsEffectTarget*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void VATSMenuPrivate_PartInfo_dtor(layout::VATSMenuPrivate_PartInfo* self)
 {
-    VatsEffectTarget* value1 = self->spVatsEffectTarget.pPtr;
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    VatsEffectTarget* oldVatsEffectTarget = self->spVatsEffectTarget.pPtr;
+    if (oldVatsEffectTarget != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldVatsEffectTarget));
         if (interlockedDecrement == 0) {
-            VatsEffectTarget_dtor(value1);
+            VatsEffectTarget_dtor(oldVatsEffectTarget);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldVatsEffectTarget), false);
         }
     }
     if (self->spPartObj.m_pObject != 0) {
@@ -9337,15 +9337,15 @@ void VatsEffectTarget_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void VATSMenuPrivate_PotentialVATSTarget_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    char* oldOcclusionTarget = *reinterpret_cast<char**>((self + 0x10));
+    if (oldOcclusionTarget != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldOcclusionTarget));
         if (interlockedDecrement == 0) {
-            VatsEffectTarget_dtor(value1);
+            VatsEffectTarget_dtor(oldOcclusionTarget);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(oldOcclusionTarget, false);
         }
         return;
     }
@@ -9359,13 +9359,13 @@ void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 layout::BSTSmartPointer_VATSCommand* BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu(layout::BSTSmartPointer_VATSCommand* self, layout::BSTSmartPointer_VATSCommand* aRhs)
 {
-    VATSCommand* value1 = aRhs->pPtr;
+    VATSCommand* rhs = aRhs->pPtr;
     char* ptmp = reinterpret_cast<char*>(self->pPtr);
-    if (reinterpret_cast<char*>(value1) != ptmp) {
-        if (value1 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value1));
+    if (reinterpret_cast<char*>(rhs) != ptmp) {
+        if (rhs != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(rhs));
         }
-        self->pPtr = value1;
+        self->pPtr = rhs;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptmp);
     }
     return self;
@@ -10706,12 +10706,12 @@ void BSTSmallArrayHeapAllocator_2944_Allocate(void* apArg1, void* auiMinNewSize,
 void BSWrap_int(uint64_t ariVal, uint32_t aiMin, uint32_t aiMax)
 {
     if (!(static_cast<int32_t>(aiMin) >= static_cast<int32_t>(aiMax))) {
-        const uint32_t value111 = *reinterpret_cast<const uint32_t*>(ariVal);
-        if (!(static_cast<int32_t>(value111) >= static_cast<int32_t>(aiMin))) {
-            *reinterpret_cast<uint32_t*>(ariVal) = ((aiMax - static_cast<uint32_t>((static_cast<int32_t>(((aiMin - value111) - 1)) % static_cast<int32_t>((aiMax - aiMin))))) - 1);
+        const uint32_t oldAriVal = *reinterpret_cast<const uint32_t*>(ariVal);
+        if (!(static_cast<int32_t>(oldAriVal) >= static_cast<int32_t>(aiMin))) {
+            *reinterpret_cast<uint32_t*>(ariVal) = ((aiMax - static_cast<uint32_t>((static_cast<int32_t>(((aiMin - oldAriVal) - 1)) % static_cast<int32_t>((aiMax - aiMin))))) - 1);
         } else {
-            if (!(static_cast<int32_t>(value111) < static_cast<int32_t>(aiMax))) {
-                *reinterpret_cast<uint32_t*>(ariVal) = (static_cast<uint32_t>((static_cast<int32_t>((value111 - aiMin)) % static_cast<int32_t>((aiMax - aiMin)))) + aiMin);
+            if (!(static_cast<int32_t>(oldAriVal) < static_cast<int32_t>(aiMax))) {
+                *reinterpret_cast<uint32_t*>(ariVal) = (static_cast<uint32_t>((static_cast<int32_t>((oldAriVal - aiMin)) % static_cast<int32_t>((aiMax - aiMin)))) + aiMin);
             }
         }
     }
@@ -11661,12 +11661,12 @@ extern char* TaskQueueInterface_pInstance;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void VATSMenuPrivate_PartInfo_IssueOcclusionQueries(layout::VATSMenuPrivate_PartInfo* self)
 {
-    layout::VatsEffectTarget* value1 = reinterpret_cast<layout::VatsEffectTarget*>(self->spVatsEffectTarget.pPtr);
-    if (value1->OcclusionQueries[0] == 0) {
-        if (value1->OcclusionQueries[1] == 0) {
-            VatsEffectTarget_CreateOcclusionQueries(value1);
-            char* value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (reinterpret_cast<char*>(&self->spVatsEffectTarget)));
+    layout::VatsEffectTarget* vatsEffectTarget = reinterpret_cast<layout::VatsEffectTarget*>(self->spVatsEffectTarget.pPtr);
+    if (vatsEffectTarget->OcclusionQueries[0] == 0) {
+        if (vatsEffectTarget->OcclusionQueries[1] == 0) {
+            VatsEffectTarget_CreateOcclusionQueries(vatsEffectTarget);
+            char* taskQueueInterface = TaskQueueInterface_pInstance;
+            TaskQueueInterface_QueueVATSOcclusionQuery(taskQueueInterface, (reinterpret_cast<char*>(&self->spVatsEffectTarget)));
         }
     }
     VATSMenuPrivate_PartInfo_IssueRaycast(self);

@@ -189,7 +189,7 @@ void AbsorbEffect::ModifyOnStart()
     uint8_t *self = (uint8_t *)this;
     int64_t v3;
     struct { int64_t v; } w_v4;
-    float v5;
+    float magnitude;
     uint32_t home_8;
     int64_t spcaster;
 
@@ -198,9 +198,9 @@ void AbsorbEffect::ModifyOnStart()
     spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((uint8_t *)&home_8, (uint8_t *)&spcaster);
     v3 = *(int64_t *)self;
-    v5 = ((ActiveEffect *)(self))->GetMagnitude();
+    magnitude = ((ActiveEffect *)(self))->GetMagnitude();
     w_v4.v = spcaster;
-    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-v5,0);
+    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-magnitude,0);
     if (w_v4.v != 0) {
         DecRefCount((uint8_t *)(w_v4.v + 0x20));
     }

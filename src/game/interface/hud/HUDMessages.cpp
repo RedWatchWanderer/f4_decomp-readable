@@ -4309,8 +4309,8 @@ uint32_t BSGFxObject_dtor(uint64_t self)
     BSTArray_dtor_BSGFxFunctionBase((self + 0x20));
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value2 >> 6)) & 1) == 0)) {
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value4, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
+        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
         *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
         return 0;

@@ -40,7 +40,7 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)pkDest;
     uint8_t * a2 = (uint8_t *)&kCloning;
-    uint32_t v1;
+    uint32_t dynamicDataSize;
     uint8_t *v2;
 
     ((BSGeometry *)(self))->CopyMembers((BSGeometry *)(a1), *(NiCloningProcess *)(a2));
@@ -53,13 +53,13 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
     BSGeometry_SetRendererData(a1,*(uint64_t *)(self + 0x148));
     *(uint16_t *)(a1 + 0x160) = *(uint16_t *)(self + 0x160);
     *(uint16_t *)(a1 + 0x162) = *(uint16_t *)(self + 0x162);
-    v1 = *(uint32_t *)(self + 0x170);
-    if (v1 != *(uint32_t *)(a1 + 0x170)) {
+    dynamicDataSize = *(uint32_t *)(self + 0x170);
+    if (dynamicDataSize != *(uint32_t *)(a1 + 0x170)) {
         NiFree((void *)(*(uint8_t **)(a1 + 0x180)));
-        v2 = ((uint8_t *)(NiMalloc((uint64_t)v1)));
+        v2 = ((uint8_t *)(NiMalloc((uint64_t)dynamicDataSize)));
         *(uint8_t **)(a1 + 0x180) = v2;
     }
-    *(uint32_t *)(a1 + 0x170) = v1;
+    *(uint32_t *)(a1 + 0x170) = dynamicDataSize;
 
     memcpy_s(*(uint8_t **)(a1 + 0x180),(uint64_t)*(uint32_t *)(self + 0x170),*(uint8_t **)(self + 0x180), (uint64_t)*(uint32_t *)(self + 0x170));
     return;

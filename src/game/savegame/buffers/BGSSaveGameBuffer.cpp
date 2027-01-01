@@ -96,16 +96,16 @@ extern layout::BGSSaveLoadManager* pSaveLoadManager;
 void BGSSaveGameBuffer_Save(layout::BGSSaveGameBuffer* self, char* apFile)
 {
     SaveGameDataToFileFunction(apFile, (reinterpret_cast<char*>(self) + 0x14), 4);
-    uint32_t value3 = self->iBufferPosition;
+    uint32_t bufferPosition = self->iBufferPosition;
     if (pSaveLoadManager->bSimulatedMode != 0) {
-        if (value3 != 0) {
-            BGSSaveLoadFile_Write(apFile, 0, value3);
+        if (bufferPosition != 0) {
+            BGSSaveLoadFile_Write(apFile, 0, bufferPosition);
         }
         return;
     }
     if (self->Buffer.pBuffer != 0) {
-        if (value3 != 0) {
-            BGSSaveLoadFile_Write(apFile, self->Buffer.pBuffer, value3);
+        if (bufferPosition != 0) {
+            BGSSaveLoadFile_Write(apFile, self->Buffer.pBuffer, bufferPosition);
         }
     }
 }

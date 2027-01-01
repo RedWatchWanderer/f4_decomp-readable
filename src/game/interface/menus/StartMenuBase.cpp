@@ -357,13 +357,13 @@ extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* arSaveEntry)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, aiSaveIndex, arSaveEntry, UIST_SCENE);
+    char* uiSaveLoadManager = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
+    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(uiSaveLoadManager, aiSaveIndex, arSaveEntry, UIST_SCENE);
     if (result2 != 0) {
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x208));
         char* value4 = *reinterpret_cast<char**>((self + 0x210));
-        char* value5 = *reinterpret_cast<char**>((self + 0x200));
-        Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "ShowScreenshot", 0, 0, (value3 & 0x8f) == 0xA);
+        char* objectInterface = *reinterpret_cast<char**>((self + 0x200));
+        Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value4, 0, "ShowScreenshot", 0, 0, (value3 & 0x8f) == 0xA);
     }
 }
 }   // namespace ns_StartMenuBase_PrepSaveGameScreenshot
@@ -437,8 +437,8 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
             BSFixedString_ctor_char(&UserEvents_QRightStick_RightStickStr, "RightStick");
             atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
         }
-        Object2* result4 = apEvent->QUserEvent();
-        if (result4->pData != UserEvents_QRightStick_RightStickStr)
+        Object2* userEvent = apEvent->QUserEvent();
+        if (userEvent->pData != UserEvents_QRightStick_RightStickStr)
         {
             return false;
         }

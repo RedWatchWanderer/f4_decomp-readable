@@ -6360,7 +6360,7 @@ Object* BSTCachedCalculation_lambda_bf069a7c_operator_call(Object* apArg1)
     Object4* value4;
     void* value3;
     NiRefObject* sub;
-    long result2;
+    long oldRefCount;
     Object6* sub2;
     if (apArg1->m8 == 0)
     {
@@ -6382,8 +6382,8 @@ Object* BSTCachedCalculation_lambda_bf069a7c_operator_call(Object* apArg1)
                 if (value4 != 0)
                 {
                     sub = (NiRefObject*)&value4->m20;
-                    result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                    if (((result2 - 1) & 0x3ff) == 0)
+                    oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                    if (((oldRefCount - 1) & 0x3ff) == 0)
                     {
                         sub->DeleteThis();
                     }
@@ -6534,7 +6534,7 @@ uint64_t BSTCachedCalculation_lambda_dbafc51c_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value61 != 0)) {
-        const uint64_t value201 = pPlayer;
+        const uint64_t player = pPlayer;
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
         if (!(value361 != 0)) {
@@ -6547,7 +6547,7 @@ uint64_t BSTCachedCalculation_lambda_dbafc51c_operator_call(uint64_t self)
                 *reinterpret_cast<uint8_t*>(value321 + 0x8) = 1;
             }
         }
-        const uint64_t callResult781 = Actor_IsInCombatWithActor(*reinterpret_cast<const uint64_t*>(value321), value201);
+        const uint64_t callResult781 = Actor_IsInCombatWithActor(*reinterpret_cast<const uint64_t*>(value321), player);
         const uint8_t value831 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult781);
         if (!(value831 != 0)) {
@@ -6570,7 +6570,7 @@ uint64_t BSTCachedCalculation_lambda_dd470f01_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value61 != 0)) {
-        const uint64_t value201 = pPlayer;
+        const uint64_t player = pPlayer;
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
         if (!(value361 != 0)) {
@@ -6583,7 +6583,7 @@ uint64_t BSTCachedCalculation_lambda_dd470f01_operator_call(uint64_t self)
                 *reinterpret_cast<uint8_t*>(value321 + 0x8) = 1;
             }
         }
-        const uint64_t callResult781 = Actor_GetHostileToActor(*reinterpret_cast<const uint64_t*>(value321), value201);
+        const uint64_t callResult781 = Actor_GetHostileToActor(*reinterpret_cast<const uint64_t*>(value321), player);
         const uint8_t value831 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult781);
         if (!(value831 != 0)) {

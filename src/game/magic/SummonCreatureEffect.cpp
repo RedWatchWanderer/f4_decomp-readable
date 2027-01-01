@@ -151,13 +151,13 @@ void ActiveEffect_ClearTargetImpl(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SummonCreatureEffect_ClearTargetImpl(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xB8));
-    if (value1 != 0) {
-        *reinterpret_cast<char**>((value1 + 0x30)) = 0;
+    char* summonVisual = *reinterpret_cast<char**>((self + 0xB8));
+    if (summonVisual != 0) {
+        *reinterpret_cast<char**>((summonVisual + 0x30)) = 0;
     }
-    char* value2 = *reinterpret_cast<char**>((self + 0x58));
-    if (value2 != 0) {
-        reinterpret_cast<MagicTarget*>(value2)->InvalidateCommandedActorEffect(reinterpret_cast<ActiveEffect*>(self));
+    char* target = *reinterpret_cast<char**>((self + 0x58));
+    if (target != 0) {
+        reinterpret_cast<MagicTarget*>(target)->InvalidateCommandedActorEffect(reinterpret_cast<ActiveEffect*>(self));
     }
     ActiveEffect_ClearTargetImpl(self);
 }
@@ -688,7 +688,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     void* value9;
     void* value14;
     NiRefObject* sub;
-    long result9;
+    long oldRefCount;
     result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
     Object4* pownerActor;
     if (apThis->pTarget != 0)
@@ -748,8 +748,8 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     value18 = (Object6*)value17;
     L_ed: ;
     sub = (NiRefObject*)&value18->m20;
-    result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-    if (((result9 - 1) & 0x3ff) == 0)
+    oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+    if (((oldRefCount - 1) & 0x3ff) == 0)
     {
         sub->DeleteThis();
     }
@@ -998,18 +998,18 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
     }
     if (apThis->spCloneTask_m_pObject != 0)
     {
-        BGSArtObjectCloneTask* value9 = apThis->spCloneTask_m_pObject;
+        BGSArtObjectCloneTask* cloneTask = apThis->spCloneTask_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spCloneTask_m_pObject->iRefCount) == 0)
         {
-            value9->vf0(1);
+            cloneTask->vf0(1);
         }
     }
     if (apThis->spArtObject3D_m_pObject != 0)
     {
-        NiAVObject* value11 = apThis->spArtObject3D_m_pObject;
+        NiAVObject* oldArtObject3D = apThis->spArtObject3D_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spArtObject3D_m_pObject->m_uiRefCount) == 0)
         {
-            value11->DeleteThis();
+            oldArtObject3D->DeleteThis();
         }
     }
     apThis->m60 = BSTEventSink_BSAnimationGraphEvent_vftable;
@@ -1722,7 +1722,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
 {
     int64_t *v1;
     int64_t v2;
-    uint32_t v3;
+    uint32_t length;
     uint8_t *v4;
     uint8_t *instance;
     char *v6;
@@ -1738,8 +1738,8 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
     }
     v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
     if (*(int64_t *)v4 == *(int64_t *)(arEventC + 8)) {
-        v3 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength();
-        if (v3 != 0) {
+        length = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength();
+        if (length != 0) {
             v2 = *(int64_t *)(self + 0x20);
             if (v2 != 0) {
                 instance = (uint8_t *)BSAudioManager_QInstance();

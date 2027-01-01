@@ -1089,8 +1089,8 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
     if (value8 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value8->m20;
-        long result7 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result7 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -2437,7 +2437,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     __int64 v1103;
     __int64 v1104;
     __int64 v1119;
-    unsigned char v1126;
+    unsigned char shouldShowModSlot;
     __int64 v1136;
     __int64 v1137;
     unsigned int v1138;
@@ -2500,12 +2500,12 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1104), (__int64)(&lframe), (__int64)(v1103));
     }
     v1119 = (__int64)(*(__int64*)((char*)(self)));
-    v1126 = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot((__int64)(apForm));
+    shouldShowModSlot = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot((__int64)(apForm));
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
     *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)3);
     v1136 = (__int64)((__int64)&lframe);
     v1137 = (__int64)(const char*)"filterFlag";
-    v1138 = (unsigned int)((v1126 != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
+    v1138 = (unsigned int)((shouldShowModSlot != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
     v1139 = (unsigned int)(v1138 + (unsigned int)2);
     *(int*)((char*)((__int64)&lframe) + 16) = (int)(v1139);
     v1140 = (__int64)(*(__int64*)((char*)(self) + 8));

@@ -151,13 +151,13 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
                 ButtonHintData_SetButtonVisible(&m478, 0);
             }
         }
-        uint8_t value35 = arRolloverParams->Legendary;
+        uint8_t legendary = arRolloverParams->Legendary;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m280);
-        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value35);
+        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, legendary);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
-        uint8_t value39 = arRolloverParams->TaggedForSearch;
+        uint8_t taggedForSearch = arRolloverParams->TaggedForSearch;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m330);
-        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value39);
+        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, taggedForSearch);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
     }
     BSGFxObject_Invoke(&m8, "AdjustRolloverPositions", 0);

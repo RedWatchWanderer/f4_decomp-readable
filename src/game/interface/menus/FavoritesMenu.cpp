@@ -1154,7 +1154,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     __int64 v1007;
     __int64 v1010;
     unsigned char v1011;
-    __int64 v1025;
+    __int64 favoritedComponentsTable;
     unsigned int v1026;
     __int64 v1027;
     int v_lh0;
@@ -1202,15 +1202,15 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     v1010 = (__int64)((__int64)(apComponent));
     v1011 = (unsigned char)((unsigned char)0);
     BSCRC32_GenerateCRC_uint64((__int64)(&v_lh0), (__int64)((__int64)(apComponent)), (int)((int)(0)));
-    v1025 = (__int64)(*(__int64*)((char*)(v1007) + 32));
-    if (v1025 != (__int64)0) {
+    favoritedComponentsTable = (__int64)(*(__int64*)((char*)(v1007) + 32));
+    if (favoritedComponentsTable != (__int64)0) {
         v1026 = (unsigned int)(*(int*)((char*)(v1007) + 4));
         v1027 = (unsigned int)(v_lh0);
         v1028 = (unsigned int)(v1026 - (unsigned int)1);
         v1029 = (__int64)(v1028 & v1027);
         t5 = (__int64)(v1029 << (int)1);
         t6 = (__int64)((__int64)(v1029 + t5) << (int)3);
-        v1031 = (__int64)(v1025 + t6);
+        v1031 = (__int64)(favoritedComponentsTable + t6);
         if (v1031 != (__int64)0 && (__int64)*(__int64*)((char*)(v1031) + 16) != (__int64)0) {
             do {
                 if ((__int64)*(__int64*)((char*)(v1031)) == v1010) goto LType;
@@ -2149,8 +2149,8 @@ bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
         BSFixedString_ctor_char(&UserEvents_QPrimaryAttack_PrimaryAttackStr, "PrimaryAttack");
         atexit_atonexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
     }
-    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
-    return value7 == UserEvents_QPrimaryAttack_PrimaryAttackStr;
+    char* userEvent = *reinterpret_cast<char**>((apEvent + 0x28));
+    return userEvent == UserEvents_QPrimaryAttack_PrimaryAttackStr;
 }
 }   // namespace ns_FavoritesMenu_CanHandleWhenDisabled
 

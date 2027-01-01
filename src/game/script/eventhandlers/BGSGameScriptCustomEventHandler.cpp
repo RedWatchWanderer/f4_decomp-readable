@@ -131,11 +131,11 @@ void GameScript_CustomEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x28) - 0x28)) = GameScript_CustomEventHandler_vftable;
     BSTScatterTableBase_dtor_CustomEventRelay((self + 0x28));
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    if (value2 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+    char* oldVm = *reinterpret_cast<char**>((self + 0x10));
+    if (oldVm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<BSScript::IVirtualMachine*>(value2);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(oldVm);
         }
     }
     BSTSingletonSDMBase_pinstanceS_CustomEventHandler = 0;
@@ -1779,7 +1779,7 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
     __int64 v1005;
     __int64 v1007;
     __int64 v1008;
-    __int64 v1014;
+    __int64 saveHandle;
     __int64 v1023;
     __int64 v_lh0;
     unsigned int v1024;
@@ -1798,9 +1798,9 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
     if ((unsigned char)*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
         v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
         v1008 = (__int64)(*(__int64*)((char*)((__int64)(apObj))));
-        v1014 = (__int64)((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject((__int64)(v1008));
+        saveHandle = (__int64)((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject((__int64)(v1008));
         v1023 = (__int64)(*(__int64*)((char*)(self) + 8));
-        v_lh0 = (__int64)(v1014);
+        v_lh0 = (__int64)(saveHandle);
         if ((unsigned char)*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {
             if ((__int64)*(__int64*)((char*)(v1023) + 16) != v1005) {
                 v1024 = (unsigned int)((unsigned int)(v1005) + (unsigned int)8);

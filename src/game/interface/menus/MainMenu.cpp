@@ -868,8 +868,8 @@ extern char MainMenu_ValidateUserFinishedFS[];
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_UserValidatedCB(bool abOperationResult)
 {
-    char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_ValidateUserFinishedFS, abOperationResult);
+    char* mainMenuName = InterfaceStrings_QMainMenu();
+    BSUIMessageData_SendUIStringBoolMessage(mainMenuName, UIMT_USER_EVENT, MainMenu_ValidateUserFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_UserValidatedCB
 
@@ -899,8 +899,8 @@ extern char* pPlayer;
 void MainMenu_SaveSettings_Derived(MainMenu* self)
 {
     if (self->CurrentDisplayDifficultyLevel.hasValue != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->CurrentDisplayDifficultyLevel);
-        PlayerCharacter_SetDifficultyLevel(pPlayer, value2, 0, 0);
+        uint32_t currentDisplayDifficultyLevel = *reinterpret_cast<uint32_t*>(&self->CurrentDisplayDifficultyLevel);
+        PlayerCharacter_SetDifficultyLevel(pPlayer, currentDisplayDifficultyLevel, 0, 0);
         if (self->CurrentDisplayDifficultyLevel.hasValue != 0) {
             self->CurrentDisplayDifficultyLevel.hasValue = false;
         }
@@ -1685,11 +1685,11 @@ void LoginFunctions_GetBnetServerStatus()
         void* f18;
     };
     Local20 out1;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BSPlatform;
+    char* platform = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     out1.f0 = std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo;
     out1.f8 = LoginFunctions_BnetServerStatusCallback;
     out1.f18 = &out1;
-    BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(value1, &out1);
+    BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(platform, &out1);
 }
 }   // namespace ns_LoginFunctions_GetBnetServerStatus
 
@@ -1884,10 +1884,10 @@ void LoginFunctions_AcceptLegalDocument(int aiLegalDocIndex)
     };
     Local20 out1;
     out1.f8 = aiLegalDocIndex;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BSPlatform;
+    char* platform = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     out1.f0 = std_Func_impl_vftable_lambda_a83b60c3;
     out1.f18 = &out1;
-    BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(value1, aiLegalDocIndex, &out1);
+    BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(platform, aiLegalDocIndex, &out1);
 }
 }   // namespace ns_LoginFunctions_AcceptLegalDocument
 
@@ -2286,8 +2286,8 @@ extern char MainMenu_LoadSaveListFinishedFS[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MainMenu_lambda_c9ce6a58_operator_call(char* self, uint8_t aResult)
 {
-    char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, aResult);
+    char* mainMenuName = InterfaceStrings_QMainMenu();
+    BSUIMessageData_SendUIStringBoolMessage(mainMenuName, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, aResult);
 }
 }   // namespace ns_MainMenu_lambda_c9ce6a58_operator_call
 

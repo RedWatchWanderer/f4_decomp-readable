@@ -203,8 +203,8 @@ void ExamineMenu_ModdedItemHasKeyword(char* apKeyword)
 {
     char* pkeyworddata = BGSKeywordForm_GetFormAsKeywordForm(nsUIUtils_pModdedObject);
     if (pkeyworddata != 0) {
-        char* value3 = nsUIUtils_pModdedInstanceData;
-        reinterpret_cast<IKeywordFormBase*>(pkeyworddata + 0x8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(apKeyword), reinterpret_cast<const TBO_InstanceData*>(value3));
+        char* moddedInstanceData = nsUIUtils_pModdedInstanceData;
+        reinterpret_cast<IKeywordFormBase*>(pkeyworddata + 0x8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(apKeyword), reinterpret_cast<const TBO_InstanceData*>(moddedInstanceData));
     }
 }
 }   // namespace ns_ExamineMenu_ModdedItemHasKeyword
@@ -1398,8 +1398,8 @@ void ExamineMenu_GetBuildConfirmQuestion(char* self, char* apBufferA, uint32_t a
     if (value3 != 0) {
         char* result5 = reinterpret_cast<char*>(reinterpret_cast<ExamineMenu*>(self)->QCurrentModChoiceData());
         char* value6 = *reinterpret_cast<char**>((result5 + 0x8));
-        char* result8 = TESFullName_GetFullName_TESForm(*reinterpret_cast<char**>((value6 + 0x60)));
-        BSsprintf_char_uint64(apBufferA, aBufferLength, "$$Make %s?", result8);
+        char* fullName = TESFullName_GetFullName_TESForm(*reinterpret_cast<char**>((value6 + 0x60)));
+        BSsprintf_char_uint64(apBufferA, aBufferLength, "$$Make %s?", fullName);
     }
 }
 }   // namespace ns_ExamineMenu_GetBuildConfirmQuestion
@@ -6138,7 +6138,7 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     layout::Attachment_Mod* pmod;
     const lambda_2b2a6e42* v1021;
 
-    unsigned int v1023;
+    unsigned int formFlags;
 
     __int64 v1025;
     __int64 v1026;
@@ -6155,8 +6155,8 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
             v1021 = self->arFunctor;
             if ((unsigned char)arData->bDisabled == (unsigned char)0) {
                 if ((unsigned char)*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
-                    v1023 = (unsigned int)(static_cast<int>(pmod->iFormFlags));
-                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1023 >> (unsigned char)7));
+                    formFlags = (unsigned int)(static_cast<int>(pmod->iFormFlags));
+                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(formFlags >> (unsigned char)7));
                     if (t5 != (unsigned char)0) {
                         ;
         v1032 = (unsigned int)(v1007);
@@ -13141,12 +13141,12 @@ void BSTArrayBase_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MiscItemFinder_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
-    if (value1 != 0) {
-        Scaleform_GFx_Movie_Release(value1);
+    char* oldUiMovie = *reinterpret_cast<char**>((self + 0x30));
+    if (oldUiMovie != 0) {
+        Scaleform_GFx_Movie_Release(oldUiMovie);
     }
-    char* value3 = *reinterpret_cast<char**>((self + 0x8));
-    if (value3 != 0) {
+    char* requiredItemsBuffer = *reinterpret_cast<char**>((self + 0x8));
+    if (requiredItemsBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = 0;
     }
@@ -14038,16 +14038,16 @@ void BSTEventSource_ShowingFeaturedItemVaultBoyEvent::BSTEventSource_ShowingFeat
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExitCallback_OnAccept(char* self)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    *reinterpret_cast<uint8_t*>((v1 + 0x2F1)) = 0x1;
+    char* thisMenu = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<uint8_t*>((thisMenu + 0x2F1)) = 0x1;
 }
 
 // @f4 0x140b30ef0  game/interface/menus/ExamineMenu.cpp:403
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ModConfirmCallback_OnAccept(char* self)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(v1))[23](v1, 0);
+    char* thisMenu = *reinterpret_cast<char**>((self + 0x8));
+    (*reinterpret_cast<void (***)(char*, uint32_t)>(thisMenu))[23](thisMenu, 0);
 }
 
 // @f4 0x140b30f00  game/interface/menus/ExamineMenu.cpp:373
@@ -14350,8 +14350,8 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
         }
         if ((void*)revent->m0 != (void*)UserEvents_QLTrigger_LTriggerStr)
         {
-            BSFixedString* result4 = (BSFixedString*)UserEvents_QRTrigger();
-            if (revent->m0 != (void*)result4->pData)
+            BSFixedString* rTriggerString = (BSFixedString*)UserEvents_QRTrigger();
+            if (revent->m0 != (void*)rTriggerString->pData)
             {
                 return false;
             }
@@ -14711,8 +14711,8 @@ void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Scaleform_GFx_Value_VisitElements_ExamineMenu(char* self, void* visitor)
 {
-    char* v2 = *reinterpret_cast<char**>(self);
-    Scaleform_GFx_Value_ObjectInterface_VisitElements(v2, *reinterpret_cast<char**>((self + 0x10)), visitor, 0, 0xFFFFFFFF);
+    char* objectInterface = *reinterpret_cast<char**>(self);
+    Scaleform_GFx_Value_ObjectInterface_VisitElements(objectInterface, *reinterpret_cast<char**>((self + 0x10)), visitor, 0, 0xFFFFFFFF);
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_ExamineMenu
 
@@ -14723,8 +14723,8 @@ void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Scaleform_GFx_Value_VisitElements_uint(char* self, void* visitor, uint32_t idx, int count)
 {
-    char* v2 = *reinterpret_cast<char**>(self);
-    Scaleform_GFx_Value_ObjectInterface_VisitElements(v2, *reinterpret_cast<char**>((self + 0x10)), visitor, idx, count);
+    char* objectInterface = *reinterpret_cast<char**>(self);
+    Scaleform_GFx_Value_ObjectInterface_VisitElements(objectInterface, *reinterpret_cast<char**>((self + 0x10)), visitor, idx, count);
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_uint
 

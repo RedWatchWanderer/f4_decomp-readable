@@ -1914,22 +1914,22 @@ void nsWS_Caravan_MessageData_Clear(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    if (vm == 0) {
+    const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    if (oldVm == 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
         *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
-    const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldVm + 0x8)->fetch_sub(1) - 1);
     if (atomicValue9 != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
         *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return;
     }
-    reinterpret_cast<IVirtualMachine*>(vm)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
+    reinterpret_cast<IVirtualMachine*>(oldVm)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
     *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;

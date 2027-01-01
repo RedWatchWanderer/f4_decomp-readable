@@ -224,9 +224,9 @@ HUDMeter* HUDMeter_ctor(HUDMeter* apThis)
 	apThis->pVtable = HUDMeter_vftable_BSGFxDisplayObject;
 	apThis->fOldPercent = 0x42c80000;
 	apThis->pVtable50 = HUDMeter_vftable_BSTEventSink;
-	unsigned int v0 = iHUDElementDisplayTime_uValue_str;
+	unsigned int hudElementDisplayTime = iHUDElementDisplayTime_uValue_str;
 	apThis->bForceVisible = 0;
-	apThis->uiDisplayTime = v0;
+	apThis->uiDisplayTime = hudElementDisplayTime;
 	return apThis;
 }
 

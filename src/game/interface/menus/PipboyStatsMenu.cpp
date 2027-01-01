@@ -508,8 +508,8 @@ void PipboyStatsMenu_UseRadaway()
     };
     Local60 out1;
     BGSObjectInstance_ctor_TESForm(&out1, RadAwayObject_pForm, 0);
-    char* value4 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-    ActorEquipManager_EquipObject(value4, pPlayer, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
+    char* actorEquipManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
+    ActorEquipManager_EquipObject(actorEquipManager, pPlayer, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
     char* value6 = out1.f8;
     if (value6 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value6 + 0x8)));

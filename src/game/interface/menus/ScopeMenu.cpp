@@ -120,21 +120,21 @@ void ScopeMenu_dtor(char* self)
     if (value15 != 0) {
         reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
     }
-    char* value21 = *reinterpret_cast<char**>((self + 0xE8));
-    if (value21 != 0) {
-        uint32_t result22 = BSInputEnableLayer_DecRef(value21);
+    char* oldInputLayer = *reinterpret_cast<char**>((self + 0xE8));
+    if (oldInputLayer != 0) {
+        uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value21, false);
+            MemoryManager_Instance_cbuffer.Deallocate(oldInputLayer, false);
         }
     }
-    char* value29 = *reinterpret_cast<char**>((self + 0xE0));
-    if (value29 != 0) {
-        long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((value29 + 0x8)));
+    char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
+    if (oldFadeCallback != 0) {
+        long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((oldFadeCallback + 0x8)));
         if (interlockedDecrement3 == 0) {
-            delete reinterpret_cast<ScopeMenuUtil::FadeCallback*>(value29);
+            delete reinterpret_cast<ScopeMenuUtil::FadeCallback*>(oldFadeCallback);
         }
     }
     GameMenuBase_dtor(self);
@@ -603,10 +603,10 @@ L_82:
     pPlayer->me01 |= 4;
     if (weapon.spInstanceData != 0)
     {
-        Object2* value12 = weapon.spInstanceData;
+        Object2* instanceData = weapon.spInstanceData;
         if (_InterlockedDecrement((long*)&weapon.spInstanceData->uiRefCount) == 0)
         {
-            value12->vf0(1);
+            instanceData->vf0(1);
         }
     }
 }
@@ -928,9 +928,9 @@ extern char IFadeDoneCallback_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        Scaleform_RefCountImpl_Release(value1);
+    char* oldMenu = *reinterpret_cast<char**>((self + 0x18));
+    if (oldMenu != 0) {
+        Scaleform_RefCountImpl_Release(oldMenu);
     }
     *reinterpret_cast<char**>(self) = IFadeDoneCallback_vftable;
 }

@@ -278,8 +278,8 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
     uint64_t pkKeys;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (value1 <= 0) {
+    const uint32_t numKeys = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (numKeys <= 0) {
         return;
     }
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
@@ -351,12 +351,12 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
+        int numKeys = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(NiAnimationKey::BOOLKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::BOOLKEY, value4, value3, numKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiBoolData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)

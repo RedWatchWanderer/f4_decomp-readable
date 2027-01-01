@@ -310,10 +310,10 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Faction_CanPayCrimeGold(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* value1 = pPlayer;
-    uint32_t result3 = reinterpret_cast<PlayerCharacter*>(value1)->GetCrimeGoldValue(reinterpret_cast<const TESFaction*>(apSelf));
-    uint32_t result4 = TESObjectREFR_GetGoldAmount(value1);
-    return result4 >= result3;
+    char* player = pPlayer;
+    uint32_t crimeGoldValue = reinterpret_cast<PlayerCharacter*>(player)->GetCrimeGoldValue(reinterpret_cast<const TESFaction*>(apSelf));
+    uint32_t result4 = TESObjectREFR_GetGoldAmount(player);
+    return result4 >= crimeGoldValue;
 }
 }   // namespace ns_GameScript_mem_Faction_CanPayCrimeGold
 

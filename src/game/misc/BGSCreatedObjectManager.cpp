@@ -1456,19 +1456,19 @@ unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x100, 0, false);
-	unsigned __int64 v0;
+	unsigned __int64 result;
 	if (r1)
 	{
 	unsigned __int64 r2 = EnchantmentItem_ctor(r1);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BGSCreatedObjectManager_InitEnchantment(v0, arEffectDataA, (unsigned char)((unsigned char)abWeapon));
-	TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, v0);
-	return v0;
+	BGSCreatedObjectManager_InitEnchantment(result, arEffectDataA, (unsigned char)((unsigned char)abWeapon));
+	TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, result);
+	return result;
 }
 }   // namespace ns_MagicItemCreationHelpers_CreateNewEnchantment
 

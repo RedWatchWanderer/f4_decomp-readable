@@ -586,9 +586,9 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
-    if (value1 != 0) {
-        delete reinterpret_cast<NiFile*>(value1);
+    char* oldFile = *reinterpret_cast<char**>((self + 0x30));
+    if (oldFile != 0) {
+        delete reinterpret_cast<NiFile*>(oldFile);
     }
     *reinterpret_cast<char**>((self + 0x30)) = 0;
 }

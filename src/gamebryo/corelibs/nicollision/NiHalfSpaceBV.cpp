@@ -35,18 +35,18 @@ NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 kStream)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-	NiBoundingVolume* v0;
+	NiBoundingVolume* result;
 	if (r1)
 	{
 	NiBoundingVolume* niPoint = NiHalfSpaceBV_ctor_NiPoint3(r1, NiPoint3_ZERO, NiPoint3_UNIT_Y);
-	v0 = niPoint;
+	result = niPoint;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	v0->LoadBinary(kStream);
-	return v0;
+	result->LoadBinary(kStream);
+	return result;
 }
 }   // namespace ns_NiHalfSpaceBV_CreateFromStream
 

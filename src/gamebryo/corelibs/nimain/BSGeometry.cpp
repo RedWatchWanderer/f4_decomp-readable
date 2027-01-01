@@ -419,8 +419,8 @@ void BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
 {
     NiAVObject_SaveBinary();
     NiBound_SaveBinary(reinterpret_cast<uint64_t>(&self->kModelBound), kStream);
-    layout::BSSkin_Instance* value4 = self->spSkinInstance.m_pObject;
-    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value4));
+    layout::BSSkin_Instance* skinInstance = self->spSkinInstance.m_pObject;
+    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(skinInstance));
     NiProperty* value7 = self->spProperties[1].m_pObject;
     reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
     NiProperty* value10 = self->spProperties[0].m_pObject;

@@ -74,11 +74,11 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
     if (!(typed1->m_FadeCallback == 0)) {
         reinterpret_cast<IFadeDoneCallback*>(typed1->m_FadeCallback)->OnFadeComplete();
     }
-    const uint64_t value671 = typed1->m_FadeCallback;
-    if (!(value671 == 0)) {
-        const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value));
+    const uint64_t oldFadeCallback = typed1->m_FadeCallback;
+    if (!(oldFadeCallback == 0)) {
+        const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFadeCallback)->value));
         if (!(atomicValue791 != 0)) {
-            delete reinterpret_cast<DispatchInterface_5d*>(value671);
+            delete reinterpret_cast<DispatchInterface_5d*>(oldFadeCallback);
         }
     }
     if (!(typed1->LoadingIcon == 0)) {

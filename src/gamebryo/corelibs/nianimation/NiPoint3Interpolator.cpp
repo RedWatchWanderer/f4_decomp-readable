@@ -74,22 +74,22 @@ void NiPoint3Interpolator_LoadBinary(uint64_t self, uint64_t kStream)
     NiKeyBasedInterpolator_LoadBinary();
     NiPoint3_LoadBinary(self + 0x18, kStream);
     const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value411 == callResult361) {
+    const uint64_t oldPoint3Data = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldPoint3Data == callResult361) {
         return;
     } else {
         if (!(callResult361 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
-        if (value411 == 0) {
+        if (oldPoint3Data == 0) {
             return;
         } else {
-            const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value411)->value));
+            const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPoint3Data)->value));
             if (atomicValue681 != 0) {
                 return;
             } else {
-                reinterpret_cast<NiRefObject*>(value411)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldPoint3Data)->DeleteThis();
                 return;
             }
         }
@@ -420,12 +420,12 @@ public:
 
 void NiPoint3Interpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value131 == 0)) {
+    const uint64_t oldPoint3Data = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(oldPoint3Data == 0)) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPoint3Data)->value));
         if (!(atomicValue331 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldPoint3Data)->DeleteThis();
         }
     }
     *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);

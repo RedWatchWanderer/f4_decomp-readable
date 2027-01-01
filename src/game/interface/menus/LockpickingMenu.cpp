@@ -529,12 +529,12 @@ bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
         BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
-    char* value7 = *reinterpret_cast<char**>(arEventName);
-    if (value7 == UserEvents_QCancel_CancelStr) {
+    char* eventName = *reinterpret_cast<char**>(arEventName);
+    if (eventName == UserEvents_QCancel_CancelStr) {
         if (uiUnlockDoorDelayTimer == 0) {
-            char* value9 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            char* result10 = InterfaceStrings_QLockpickingMenu(UserEvents_QCancel_CancelStr);
-            UIMessageQueue_AddMessage(value9, result10, UIMT_HIDE);
+            char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+            char* lockpickingMenuName = InterfaceStrings_QLockpickingMenu(UserEvents_QCancel_CancelStr);
+            UIMessageQueue_AddMessage(uiMessageQueue, lockpickingMenuName, UIMT_HIDE);
             return true;
         }
         return false;
@@ -1426,10 +1426,10 @@ template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
 
 bool BSGraphics_State_GetWideScreen(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x78);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x7c);
+    const uint32_t backBufferWidth = *reinterpret_cast<const uint32_t*>(self + 0x78);
+    const uint32_t backBufferHeight = *reinterpret_cast<const uint32_t*>(self + 0x7c);
     const float value3 = 1.3333334f;
-    return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value1))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2)))) > value3;
+    return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferWidth))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferHeight)))) > value3;
 }
 
 // @f4 0x14129f6b0  bscore/BSTArray.inl:1478

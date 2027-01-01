@@ -141,22 +141,22 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
     {
         tmp2 = sfQuestArray.pObjectInterface->pMovieRoot;
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(sfQuestArray.pObjectInterface, sfQuestArray.mValue, 0, -1);
-        Object4* value5 = (Object4*)BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-        PipboyArray* obj = value5->m5a0;
+        Object4* pipboyDataManager = (Object4*)BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+        PipboyArray* obj = pipboyDataManager->m5a0;
         tmp3.pmovie = &tmp2;
         tmp3.sfQuestArray = &sfQuestArray;
         uint32_t value10 = 0;
         if ((PipboyArray_GetSize(obj)) != 0)
         {
             int cur = 0;
-            int result5;
+            int size;
             do
             {
-                auto t1 = (void**)value5->m5a0->Elements_pBuffer;
+                auto t1 = (void**)pipboyDataManager->m5a0->Elements_pBuffer;
                 PipboyQuestMenu_lambda_28924bb7_operator_call(&tmp3, (t1)[(unsigned int)cur]);
-                result5 = PipboyArray_GetSize(value5->m5a0);
+                size = PipboyArray_GetSize(pipboyDataManager->m5a0);
                 cur = 1 + cur;
-            } while (((unsigned int)(cur)) < (unsigned int)result5);
+            } while (((unsigned int)(cur)) < (unsigned int)size);
             value10 = (uint32_t)cur;
             value11 = value10;
         }

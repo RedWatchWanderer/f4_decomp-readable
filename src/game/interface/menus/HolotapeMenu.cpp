@@ -889,8 +889,8 @@ uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(lambda_ea6bc415* self, layou
     if (reinterpret_cast<char*>(arItem->pObject) == value2) {
         char* value6 = reinterpret_cast<char*>(self->ustapeuniqueID);
         ExtraDataList_GetUniqueID(arItem->spStackData.pPtr->spExtra.pPtr, value6, reinterpret_cast<char*>(self->uitapebaseID));
-        ExtraDataList* value10 = arItem->spStackData.pPtr->spExtra.pPtr;
-        char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
+        ExtraDataList* extra = arItem->spStackData.pPtr->spExtra.pPtr;
+        char* result11 = ExtraDataList_GetOriginalReference(extra, &out1);
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result11, self->sptaperef);
     }
     uint16_t value16 = *reinterpret_cast<uint16_t*>(self->ustapeuniqueID);
@@ -2265,8 +2265,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TerminalHolotapeMenu_ProcessCancel(TerminalHolotapeMenu* self)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value1, InterfaceStrings_QTerminalHolotapeMenu(), UIMT_HIDE);
+    char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QTerminalHolotapeMenu(), UIMT_HIDE);
     UIUtils_PlayMenuSound_char("UITerminalHolotapeProgramQuit");
     TerminalMenuUtils_StopHolotapeMovie(self->pUIMovie.pObject);
 }

@@ -821,9 +821,9 @@ Object* BSTCachedCalculation_lambda_bcb0777f_operator_call(Object* apThis)
 	if (!apThis->u4)
 	{
 	unsigned __int64 r0 = BSTCachedCalculation_lambda_d824e8ea_operator_call(apThis->u8);
-	unsigned __int64 v0 = pPlayer;
+	unsigned __int64 player = pPlayer;
 	kLocal8.f0 = 0.0f;
-	BGSEntryPoint_HandleEntryPoint(0x4a, v0, r0, &kLocal8);
+	BGSEntryPoint_HandleEntryPoint(0x4a, player, r0, &kLocal8);
 	apThis->f0 = kLocal8.f0;
 	if (apThis->u4)
 	{
@@ -1281,8 +1281,8 @@ uint64_t BSTCachedCalculation_lambda_cde4dfa0_operator_call(uint64_t self)
         const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
         if (!(value241 != 0)) {
-            const uint64_t value301 = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-            const uint64_t callResult421 = BSInputEnableManager_UserEventEnabled(value301, 12);
+            const uint64_t inputEnableManager = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+            const uint64_t callResult421 = BSInputEnableManager_UserEventEnabled(inputEnableManager, 12);
             const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
             *reinterpret_cast<uint8_t*>(value201) = static_cast<uint8_t>(callResult421);
             if (!(value471 != 0)) {

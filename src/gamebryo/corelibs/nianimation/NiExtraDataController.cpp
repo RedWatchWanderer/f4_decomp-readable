@@ -738,10 +738,10 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
     BSFixedString_dtor(&apArg1->m50);
     if (apArg1->m_spInterpolator != 0)
     {
-        NiInterpolator* value4 = apArg1->m_spInterpolator;
+        NiInterpolator* oldInterpolator = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldInterpolator->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);

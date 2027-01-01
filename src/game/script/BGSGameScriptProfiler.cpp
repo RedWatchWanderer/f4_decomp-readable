@@ -3391,8 +3391,8 @@ extern uint64_t BSTimer_uiFrequency;
 uint64_t BSTimer_GetHighPrecisionTickCountMicroseconds(const BSTimer* self)
 {
     const uint64_t callResult91 = BSTimer_GetHighPrecisionTime();
-    const uint64_t value161 = self->iHighPrecisionInitTime;
-    return (((callResult91 - value161) * 0xf4240) / BSTimer_uiFrequency);
+    const uint64_t highPrecisionInitTime = self->iHighPrecisionInitTime;
+    return (((callResult91 - highPrecisionInitTime) * 0xf4240) / BSTimer_uiFrequency);
 }
 }   // namespace ns_BSTimer_GetHighPrecisionTickCountMicroseconds
 

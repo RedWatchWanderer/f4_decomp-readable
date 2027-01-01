@@ -358,8 +358,8 @@ void TESTrackedEvents_KillSDM()
     LocationCleared_UnregisterSink(DungeonClearedHandler);
     DaysPassed_UnregisterSink(DaysPassedMiscHandler);
     HoursPassed_UnregisterSink(HoursPassedHandler);
-    char* value6 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink((value6 + 0x8), InventoryMiscStatHandler);
+    char* inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+    BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink((inventoryInterface + 0x8), InventoryMiscStatHandler);
     JunkItemFound_UnregisterSink(JunkItemFoundHandler);
     ChestLooted_UnregisterSink(ChestLootedHandler);
     BooksRead_UnregisterSink(BookReadHandler);
@@ -4367,8 +4367,8 @@ extern unsigned char TESTrackedEvents_strPocketsPicked[];
 
 uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
-    if (!(value41 == 0)) {
+    const uint64_t sinksBuffer = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
+    if (!(sinksBuffer == 0)) {
         const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvt);
         if (!(value111 == 0)) {
             if (!(value111 != TESObjectREFR_pPlayerRefr)) {
@@ -4421,8 +4421,8 @@ extern unsigned char TESTrackedEvents_strJunkCollected[];
 
 uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
-    MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strJunkCollected), value1, 1);
+    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(arEvent);
+    MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strJunkCollected), owningThread, 1);
     return Continue;
 }
 }   // namespace ns_JunkItemFoundStatHandler_ProcessEvent
@@ -4526,8 +4526,8 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
     if (value8 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value8->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

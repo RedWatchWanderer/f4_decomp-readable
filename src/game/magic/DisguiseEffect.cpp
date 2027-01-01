@@ -287,9 +287,9 @@ void DisguiseEffect::InitiateDetectionCheck()
 	{
 	v0 = 0;
 	}
-	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+	unsigned __int64 processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
 	initiateDetection.u0 = (unsigned __int64)v0;
-	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &initiateDetection);
+	ProcessLists_ForHighProcessArray_DisguiseEffect(processLists, &initiateDetection);
 	DetectionCollector_Start(v0);
 	v0->u30 = 0;
 	Actor* poldIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer);
@@ -572,8 +572,8 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
                 void* peffect = MagicTarget_FindEffect(&tmp->m110, EffectArchetypes::DISGUISE, 1);
                 apThis->pDisguiseEffect = (DisguiseEffect*)peffect;
                 NiRefObject* sub = (NiRefObject*)&value2->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result3 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -590,8 +590,8 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
                 ActiveEffect_Dispel(apThis->pDisguiseEffect, 0);
             }
             apThis->pDisguiseEffect->eState = 3;
-            void* value10 = pPlayer;
-            PlayerCharacter_PlayMagicFailureSound(value10, apThis->pDisguiseEffect->pSpell->GetSpellType());
+            void* player = pPlayer;
+            PlayerCharacter_PlayMagicFailureSound(player, apThis->pDisguiseEffect->pSpell->GetSpellType());
             return;
         }
         apThis->pDisguiseEffect->eState = 2;
@@ -674,9 +674,9 @@ extern uint64_t pPlayer;
 void DisguiseEffect_Finish(DisguiseEffect* self)
 {
     if (!(self->pTarget == 0)) {
-        const uint64_t value181 = pPlayer;
+        const uint64_t player = pPlayer;
         const uint64_t callResult251 = MagicTarget_GetTargetAsActor(self->pTarget);
-        PlayerCharacter_ClearAssumedIdentity(value181, callResult251);
+        PlayerCharacter_ClearAssumedIdentity(player, callResult251);
     }
 }
 }   // namespace ns_DisguiseEffect_Finish

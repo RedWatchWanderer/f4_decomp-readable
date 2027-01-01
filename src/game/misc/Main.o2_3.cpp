@@ -2535,8 +2535,8 @@ char* DrawWorld_QGeometryListCullingProcess(void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* Main_GetCameraRootMultiBound(Main* self)
 {
-    char* result1 = DrawWorld_QGeometryListCullingProcess(self);
-    char* value2 = *reinterpret_cast<char**>((result1 + 0x150));
+    char* geometryListCullingProcess = DrawWorld_QGeometryListCullingProcess(self);
+    char* value2 = *reinterpret_cast<char**>((geometryListCullingProcess + 0x150));
     return *reinterpret_cast<char**>((value2 + 0x30));
 }
 }   // namespace ns_Main_GetCameraRootMultiBound

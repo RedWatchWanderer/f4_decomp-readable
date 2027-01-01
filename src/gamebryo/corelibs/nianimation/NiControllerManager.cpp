@@ -237,9 +237,9 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
             NiRefObject* value12 = pkDest->m_spObjectPalette;
             if (result6 != 0)
             {
-                void* value11 = pkDest->m_spObjectPalette;
+                void* objectPalette = pkDest->m_spObjectPalette;
                 _InterlockedIncrement((long*)&result6->m8);
-                value12 = (NiRefObject*)value11;
+                value12 = (NiRefObject*)objectPalette;
             }
             pkDest->m_spObjectPalette = (NiRefObject*)result6;
             if (value12 != 0)
@@ -278,16 +278,16 @@ void NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint8_t*>(self + 0xa8) = static_cast<uint8_t>(bCumulative != 0);
     NiStream_ReadMultipleLinkIDs(kStream);
     const uint64_t callResult821 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
-    if (!(value871 == callResult821)) {
+    const uint64_t oldObjectPalette = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+    if (!(oldObjectPalette == callResult821)) {
         if (!(callResult821 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult821)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult821;
-        if (!(value871 == 0)) {
-            const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
+        if (!(oldObjectPalette == 0)) {
+            const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldObjectPalette)->value));
             if (!(atomicValue1201 != 0)) {
-                reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
+                reinterpret_cast<DispatchInterface_81*>(oldObjectPalette)->DeleteThis();
                 return;
             } else {
                 return;
@@ -3689,7 +3689,7 @@ void NiControllerSequence_PopulatePoseSequence(__int64, __int64, int, __int64, u
 
 __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequence, __int64 pkSequenceToSynchronize)
 {
-    unsigned int v1009;
+    unsigned int tempBlendSeqsUsed;
     unsigned int uiArraySize;
     __int64 v1011;
     __int64 v1014;
@@ -3721,7 +3721,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 v1154;
     __int64 v1155;
     __int64 v1183;
-    __int64 v1214;
+    __int64 target;
     __int64 v1230;
     unsigned int v1231;
     __int64 v1233;
@@ -3737,21 +3737,21 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 t46;
     int t48;
     unsigned char t51;
-    v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 188));
+    tempBlendSeqsUsed = (unsigned int)(*(int*)((char*)((__int64)(self)) + 188));
     uiArraySize = (unsigned int)(*(int*)((char*)((__int64)(pkSequence)) + 24));
     v1011 = (unsigned int)((unsigned int)0);
     v1014 = (__int64)((__int64)(self));
     v_lh0.value = (int)((unsigned int)(v1011));
     v1015 = (unsigned int)((unsigned int)(v1011));
     ui = (unsigned int)((unsigned int)(v1011));
-    if (v1009 != (unsigned int)0) {
+    if (tempBlendSeqsUsed != (unsigned int)0) {
         v1017 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 176));
         LocalL:;
         v1018 = (__int64)(*(__int64*)((char*)(v1017)));
         if ((int)*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
             ui = (unsigned int)(ui + (unsigned int)1);
             v1017 = (__int64)(v1017 + (__int64)8);
-            if (ui < v1009) goto LocalL;
+            if (ui < tempBlendSeqsUsed) goto LocalL;
         } else {
             v1015 = (__int64)(v1018);
         }
@@ -3838,8 +3838,8 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
         if ((__int64)*(__int64*)((char*)(v1015) + 96) == v1011) {
             *(__int64*)((char*)(v1015) + 96) = (__int64)(v1014);
         }
-        v1214 = (__int64)(*(__int64*)((char*)(v1014) + 56));
-        BSFixedString_operator_assign((__int64)(v1015 + (__int64)136), (__int64)(v1214 + (__int64)16));
+        target = (__int64)(*(__int64*)((char*)(v1014) + 56));
+        BSFixedString_operator_assign((__int64)(v1015 + (__int64)136), (__int64)(target + (__int64)16));
         v1019 = (unsigned char)((unsigned char)1);
     }
     v1230 = (__int64)(pkSequenceToSynchronize);

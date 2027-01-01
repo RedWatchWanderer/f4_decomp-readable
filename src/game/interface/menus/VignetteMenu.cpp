@@ -218,10 +218,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void VignetteMenu_Call(char* self, char* arParams)
 {
-    char* value1 = *reinterpret_cast<char**>((arParams + 0x30));
-    if (value1 == 0) {
-        char* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(value2, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
+    char* userData = *reinterpret_cast<char**>((arParams + 0x30));
+    if (userData == 0) {
+        char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+        UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     }
 }
 

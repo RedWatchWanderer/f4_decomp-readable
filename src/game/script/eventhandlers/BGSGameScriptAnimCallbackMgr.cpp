@@ -4722,9 +4722,9 @@ char* GameScript_Internal_AnimationEventCallback_ctor_BSTSmartPointer(char* self
 {
     *reinterpret_cast<uint32_t*>(self) = 0;
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(apTargetObj);
-    char* value2 = *reinterpret_cast<char**>(apTargetObj);
-    if (value2 != 0) {
-        BSScript_Object_IncRef(value2);
+    char* targetObj = *reinterpret_cast<char**>(apTargetObj);
+    if (targetObj != 0) {
+        BSScript_Object_IncRef(targetObj);
     }
     *reinterpret_cast<uint32_t*>((self + 0x10)) = auiSenderFormID;
     BSFixedString_ctor_2((self + 0x18), asEventName);
@@ -4911,9 +4911,9 @@ char* GameScript_CleanupCallbacksFunctor_ctor(char* self, char* aspTargetObj)
     *reinterpret_cast<char**>((self + 0x30)) = 0;
     *reinterpret_cast<uint32_t*>((self + 0x38)) = 0;
     *reinterpret_cast<char**>((self + 0x40)) = *reinterpret_cast<char**>(aspTargetObj);
-    char* value3 = *reinterpret_cast<char**>(aspTargetObj);
-    if (value3 != 0) {
-        BSScript_Object_IncRef(value3);
+    char* targetObj = *reinterpret_cast<char**>(aspTargetObj);
+    if (targetObj != 0) {
+        BSScript_Object_IncRef(targetObj);
     }
     return self;
 }
@@ -5263,11 +5263,11 @@ void BSTSmartPointer_dtor_LatentAnimationCallback(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>((value1 + 0x10));
-            if (value3 != 0) {
-                long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value3 + 0x8)));
+            char* vm = *reinterpret_cast<char**>((value1 + 0x10));
+            if (vm != 0) {
+                long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
                 if (interlockedDecrement2 == 0) {
-                    (*reinterpret_cast<void (***)(char*, uint32_t)>(value3))[0](value3, 1);
+                    (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
                 }
             }
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5426,15 +5426,15 @@ void BSTObjectArena_dtor_GameScript(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_CleanupCallbacksFunctor_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x40));
-    if (value1 != 0) {
-        uint32_t result2 = BSScript_Object_DecRef(value1);
+    char* oldTargetObj = *reinterpret_cast<char**>((self + 0x40));
+    if (oldTargetObj != 0) {
+        uint32_t result2 = BSScript_Object_DecRef(oldTargetObj);
         if (result2 == 0) {
-            BSScript_Object_dtor(value1);
+            BSScript_Object_dtor(oldTargetObj);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(oldTargetObj, false);
         }
     }
     BSTObjectArena_dtor_GameScript(self);
@@ -5790,13 +5790,13 @@ void BSScript_Object_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 layout::BSTSmartPointer_Object* BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(layout::BSTSmartPointer_Object* self, layout::BSTSmartPointer_Object* aRhs)
 {
-    layout::BSScript_Object* value1 = aRhs->pPtr;
+    layout::BSScript_Object* rhs = aRhs->pPtr;
     char* ptmp = reinterpret_cast<char*>(self->pPtr);
-    if (reinterpret_cast<char*>(value1) != ptmp) {
-        if (value1 != 0) {
-            BSScript_Object_IncRef(value1);
+    if (reinterpret_cast<char*>(rhs) != ptmp) {
+        if (rhs != 0) {
+            BSScript_Object_IncRef(rhs);
         }
-        self->pPtr = value1;
+        self->pPtr = rhs;
         if (ptmp != 0) {
             uint32_t result4 = BSScript_Object_DecRef(ptmp);
             if (result4 == 0) {
@@ -7385,8 +7385,8 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSGameScriptAnim
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    char* value7 = *reinterpret_cast<char**>((self + 0x10));
-    if (value7 == BSFixedString_QEmptyString_empty) {
+    char* cachedValue = *reinterpret_cast<char**>((self + 0x10));
+    if (cachedValue == BSFixedString_QEmptyString_empty) {
         BSFixedString_operator_shl((self + 0x10), *reinterpret_cast<char**>((self + 0x8)));
     }
     BSFixedString_operator_assign(arMessage, (self + 0x10));
@@ -8281,11 +8281,11 @@ void BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(char* apPt
     if (apPtr != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
-            char* value2 = *reinterpret_cast<char**>((apPtr + 0x10));
-            if (value2 != 0) {
-                long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+            char* vm = *reinterpret_cast<char**>((apPtr + 0x10));
+            if (vm != 0) {
+                long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
                 if (interlockedDecrement2 == 0) {
-                    (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
+                    (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
                 }
             }
             if (MemoryManager_Instance_uiinitFence != 2) {

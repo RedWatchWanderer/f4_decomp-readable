@@ -135,9 +135,9 @@ extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* se
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ProcessObjectsCheck_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
+    char* process = *reinterpret_cast<char**>(self);
+    if (process != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>((process + 0x8)))[0]((process + 0x8), 1);
     }
 }
 

@@ -536,8 +536,8 @@ void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 void StimpakEffect_LoadGame(char* self, char* apLoadGameBuffer)
 {
     DualValueModifierEffect_LoadGame();
-    uint8_t result3 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
-    if (result3 >= 0x1D) {
+    uint8_t version = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
+    if (version >= 0x1D) {
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0xB8), 1, 1);
     }
 }

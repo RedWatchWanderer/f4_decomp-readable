@@ -3818,15 +3818,15 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor
             if (arg2 != 0)
             {
                 Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, 1.17549435e-38f, 1.0f, 1.0f);
-                void* value2 = apSelf->pCurrentProcess;
-                AIProcess_SetPathLookAtTarget(value2, TESObjectREFR_GetHandle(apArg4, &tmp));
+                void* currentProcess = apSelf->pCurrentProcess;
+                AIProcess_SetPathLookAtTarget(currentProcess, TESObjectREFR_GetHandle(apArg4, &tmp));
                 TESObjectREFR_SetTargeted(apArg4, 1);
                 apSelf->AddChange(0x80000000);
                 return;
             }
             AIProcess_SetScriptHeadTrackTarget(apSelf->pCurrentProcess, apSelf, apArg4, apArg4);
-            void* value8 = apSelf->spExtraList;
-            ExtraDataList_SetHeadTrackTargetExtra(value8, TESObjectREFR_GetHandle(apArg4, &tmp));
+            void* extraList = apSelf->spExtraList;
+            ExtraDataList_SetHeadTrackTargetExtra(extraList, TESObjectREFR_GetHandle(apArg4, &tmp));
             apSelf->AddChange(0x80000000);
             return;
         }
@@ -3979,21 +3979,21 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
-    if (arg1 == value1) {
+    const uint64_t race = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
+    if (arg1 == race) {
         return;
     }
     Actor_SwitchRace(apSelf, arg1, apSelf == TESObjectREFR_pPlayerRefr, 1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
-    if (value4 == 0) {
+    const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
+    if (parentCell == 0) {
         return;
     }
-    const uint64_t callResult2 = TES_IsCellLoaded(tes, value4, 0);
+    const uint64_t callResult2 = TES_IsCellLoaded(tes, parentCell, 0);
     if (static_cast<uint8_t>(callResult2) == 0) {
         return;
     }
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
-    AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
+    const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
+    AIProcess_Set3DUpdateFlag(currentProcess, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
     ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
@@ -4372,8 +4372,8 @@ void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor
 {
     uint64_t out1;
     if (arg3 != 0) {
-        ExtraDataList* value1 = apSelf->spExtraList.pPtr;
-        ExtraDataList_SetHorse(value1, TESObjectREFR_GetHandle(arg3, &out1));
+        ExtraDataList* extraList = apSelf->spExtraList.pPtr;
+        ExtraDataList_SetHorse(extraList, TESObjectREFR_GetHandle(arg3, &out1));
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetVehicle
@@ -4566,9 +4566,9 @@ extern char* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* value1 = *reinterpret_cast<char**>((apSelf + 0x328));
-    if (value1 != 0) {
-        *((value1 + 0x189)) = 1;
+    char* combatController = *reinterpret_cast<char**>((apSelf + 0x328));
+    if (combatController != 0) {
+        *((combatController + 0x189)) = 1;
     } else {
         if (apSelf == TESObjectREFR_pPlayerRefr) {
             reinterpret_cast<Actor*>(apSelf)->StopCombat();
@@ -11412,11 +11412,11 @@ void GameScript_DelayFunctor_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_AttachAshPileFunctor_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x20));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* vm = *reinterpret_cast<char**>((self + 0x20));
+    if (vm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
         if (interlockedDecrement == 0) {
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
         }
     }
     GameScript_DelayFunctor_dtor(self);
@@ -17845,10 +17845,10 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSScript_TypeTraits_BSFixedString_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
-    if (auiIndex < value1) {
-        char* result7 = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
-        return BSScript_Variable_AsStringReference(result7);
+    uint32_t size = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
+    if (auiIndex < size) {
+        char* stackFrameVariable = BSScript_Stack_GetStackFrameVariable(*reinterpret_cast<char**>(akFrame), akFrame, auiIndex, auiPageHint);
+        return BSScript_Variable_AsStringReference(stackFrameVariable);
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;

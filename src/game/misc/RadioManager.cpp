@@ -3886,9 +3886,9 @@ extern "C" uint32_t RadioManager_lambda_593b10fd_operator_call(lambda_593b10fd* 
     void* local50 = nullptr;
     uint8_t* rdi = r8 + 8;
     uint32_t edx = *reinterpret_cast<uint32_t*>(rbx);
-    uint32_t local40;
-    BSCRC32_GenerateCRC_2(&local40, edx, 0);
-    uint32_t r8d = local40;
+    uint32_t crc;
+    BSCRC32_GenerateCRC_2(&crc, edx, 0);
+    uint32_t r8d = crc;
     void* rdx = *reinterpret_cast<void**>(rdi + 0x20);
     void* rax = &local50;
     void* r9 = rbx;
@@ -14364,12 +14364,12 @@ Entry* BSTScatterTableKernel_GetOccupied_Handles(Entry* apStart, Entry* apEnd)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue)
 {
-    char* value1 = *reinterpret_cast<char**>(aWhere);
-    if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>(aValue) = *reinterpret_cast<uint32_t*>((value1 + 0x4));
-        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = *reinterpret_cast<uint32_t*>((value1 + 0x8));
-        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = *reinterpret_cast<uint32_t*>((value1 + 0xC));
-        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = *reinterpret_cast<uint32_t*>((value1 + 0x10));
+    char* curr = *reinterpret_cast<char**>(aWhere);
+    if (curr != 0) {
+        *reinterpret_cast<uint32_t*>(aValue) = *reinterpret_cast<uint32_t*>((curr + 0x4));
+        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = *reinterpret_cast<uint32_t*>((curr + 0x8));
+        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = *reinterpret_cast<uint32_t*>((curr + 0xC));
+        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = *reinterpret_cast<uint32_t*>((curr + 0x10));
     }
 }
 
@@ -14377,12 +14377,12 @@ void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableBase_GetValueImpl_SceneChannel(char* self, char* aWhere, char* aValue)
 {
-    char* value1 = *reinterpret_cast<char**>(aWhere);
-    if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>(aValue) = *reinterpret_cast<uint32_t*>((value1 + 0x4));
-        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = *reinterpret_cast<uint32_t*>((value1 + 0x8));
-        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = *reinterpret_cast<uint32_t*>((value1 + 0xC));
-        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = *reinterpret_cast<uint32_t*>((value1 + 0x10));
+    char* curr = *reinterpret_cast<char**>(aWhere);
+    if (curr != 0) {
+        *reinterpret_cast<uint32_t*>(aValue) = *reinterpret_cast<uint32_t*>((curr + 0x4));
+        *reinterpret_cast<uint32_t*>((aValue + 0x4)) = *reinterpret_cast<uint32_t*>((curr + 0x8));
+        *reinterpret_cast<uint32_t*>((aValue + 0x8)) = *reinterpret_cast<uint32_t*>((curr + 0xC));
+        *reinterpret_cast<uint32_t*>((aValue + 0xC)) = *reinterpret_cast<uint32_t*>((curr + 0x10));
     }
 }
 

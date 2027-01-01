@@ -181,10 +181,10 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     (&apThis->XPChange_hasValue)[0] = 0;
     apThis->SuppressNotification = 0;
     TESFullName* sub = (TESFullName*)&arQuest.m28;
-    void* result3 = sub->GetFullName();
+    void* fullName = sub->GetFullName();
     tempTitleString.pString = 0;
     tempTitleString.m8 = 0;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, result3, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, fullName, 0);
     if (tempTitleString.pString == 0 || tempTitleString.pString->m0 == 0)
     {
         bSuppress = 1;

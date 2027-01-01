@@ -319,8 +319,8 @@ void Actor_ForceUpdateCachedMovementType(unsigned __int64);
 
 void GameScript_mem_InputEnableLayer_EnableRunning(void*, void*, BSInputEnableLayer* apSelf, unsigned __int64 arg1)
 {
-	unsigned int v0 = apSelf->uiLayerID;
-	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x100, arg1, UserEvents::SENDER_SCRIPT);
+	unsigned int layerID = apSelf->uiLayerID;
+	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layerID, 0x100, arg1, UserEvents::SENDER_SCRIPT);
 	Actor_ForceUpdateCachedMovementType(pPlayer);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableRunning
@@ -341,8 +341,8 @@ void Actor_ForceUpdateCachedMovementType(unsigned __int64);
 
 void GameScript_mem_InputEnableLayer_EnableSprinting(void*, void*, BSInputEnableLayer* apSelf, unsigned __int64 arg1)
 {
-	unsigned int v0 = apSelf->uiLayerID;
-	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x400, arg1, UserEvents::SENDER_SCRIPT);
+	unsigned int layerID = apSelf->uiLayerID;
+	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layerID, 0x400, arg1, UserEvents::SENDER_SCRIPT);
 	Actor_ForceUpdateCachedMovementType(pPlayer);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableSprinting

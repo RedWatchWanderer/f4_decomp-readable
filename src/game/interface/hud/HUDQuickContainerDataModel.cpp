@@ -9575,14 +9575,14 @@ uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    if (value7 == 0) {
+    const uint64_t callbackObj = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    if (callbackObj == 0) {
         *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
         const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
         *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
         return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value7)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callbackObj)->value);
     *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
     const uint8_t value11 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
     *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
@@ -12141,9 +12141,9 @@ uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(BSTCachedCalculation
         const uint64_t value201 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint64_t callResult271 = InterfaceStrings_QSitWaitMenu();
         const uint64_t callResult381 = UI_GetMenuOpen_BSFixedString(value201, callResult271);
-        const uint8_t value431 = self->hasValue;
+        const uint8_t oldHasValue = self->hasValue;
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult381);
-        if (!(value431 != 0)) {
+        if (!(oldHasValue != 0)) {
             self->hasValue = true;
         }
     }
@@ -12531,7 +12531,7 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
     Object3* value4;
     void* value3;
     NiRefObject* sub;
-    long result2;
+    long oldRefCount;
     Object5* sub2;
     if (apArg1->m8 == 0)
     {
@@ -12554,8 +12554,8 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
                 if (value4 != 0)
                 {
                     sub = (NiRefObject*)&value4->m20;
-                    result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                    if (((result2 - 1) & 0x3ff) == 0)
+                    oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                    if (((oldRefCount - 1) & 0x3ff) == 0)
                     {
                         sub->DeleteThis();
                     }
@@ -14315,8 +14315,8 @@ extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 
 uint64_t HealthiestBatteryCollector_operator_call_Stack(HealthiestBatteryCollector* arg1, layout::BGSInventoryItem_Stack* arStack)
 {
-    TESBoundObject* value201 = arg1->pCurrItem->pObject;
-    const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(value201);
+    TESBoundObject* currItem = arg1->pCurrItem->pObject;
+    const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(currItem);
     if (!(static_cast<uint8_t>(callResult231) == 0)) {
         const float fcurHealth = ExtraDataList_GetHealthPerc(arStack->spExtra.pPtr);
         if (fcurHealth >= _mm_cvtss_f32(_mm_setzero_ps())) {

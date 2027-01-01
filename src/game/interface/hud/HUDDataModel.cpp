@@ -307,8 +307,8 @@ void GameUIModel_OnIdle_PollControls()
     if (BSTSingletonSDMBase_pinstanceS_HUDDataModel == 0) {
         return;
     }
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
-    BSInputEventQueue_StartInputProcessing(value5, BSTSingletonSDMBase_pinstanceS_HUDDataModel);
+    const uint64_t inputEventQueue = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
+    BSInputEventQueue_StartInputProcessing(inputEventQueue, BSTSingletonSDMBase_pinstanceS_HUDDataModel);
     return;
 }
 }   // namespace ns_GameUIModel_OnIdle_PollControls
@@ -551,13 +551,13 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer[
 
 uint32_t GameUIModel_ProcessEvent_RevertPlayerCharacterEvent()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_HUDDataModel;
-    if (value1 == 0) {
+    const uint64_t hudDataModel = BSTSingletonSDMBase_pinstanceS_HUDDataModel;
+    if (hudDataModel == 0) {
         const uint64_t callResult1 = HUDDataModel_ctor(reinterpret_cast<uintptr_t>(BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer));
         BSTSingletonSDMBase_pinstanceS_HUDDataModel = callResult1;
         return Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<HUDDataModel*>(value1)->Invoke(0);
+    const uint64_t callResult1 = reinterpret_cast<HUDDataModel*>(hudDataModel)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_HUDDataModel = 0;
     const uint64_t callResult2 = HUDDataModel_ctor(reinterpret_cast<uintptr_t>(BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer));
     BSTSingletonSDMBase_pinstanceS_HUDDataModel = callResult2;

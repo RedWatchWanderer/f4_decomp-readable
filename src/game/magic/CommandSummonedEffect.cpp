@@ -140,9 +140,9 @@ void Object::CommandSummonedEffect_Start()
         tmp = 0;
         tmp2 = (this->hCaster);
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
-        void* result2 = MagicTarget_GetTargetAsActor(this->pTarget);
+        void* targetAsActor = MagicTarget_GetTargetAsActor(this->pTarget);
         value4 = (Object2*)tmp;
-        Actor_TransferCommandedActor(result2, tmp);
+        Actor_TransferCommandedActor(targetAsActor, tmp);
     }
     if (value4)
     {

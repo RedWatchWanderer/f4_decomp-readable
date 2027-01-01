@@ -586,8 +586,8 @@ void ModManager_AttemptToCloseManager(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_AttemptCloseModManager(StartMenuBase* self)
 {
-    uint32_t value1 = self->MenuObj.Type;
-    if ((value1 & 0x8f) == 0xA) {
+    uint32_t menuObjType = self->MenuObj.Type;
+    if ((menuObjType & 0x8f) == 0xA) {
         ModManager_AttemptToCloseManager((reinterpret_cast<char*>(&self->MenuObj)));
     }
 }

@@ -73,7 +73,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
 {
     unsigned int uiRecASize;
     __int64 count;
-    unsigned int value2;
+    unsigned int oldReceiverSize;
     __int64 value3;
     __int64 value4;
     __int64 ptr;
@@ -82,11 +82,11 @@ void BSAnimNoteListener_dtor(__int64 obj)
     if (uiRecASize != 0) {
         count = uiRecASize;
         do {
-            value2 = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
-            if ((unsigned short)value2 == 0) {
+            oldReceiverSize = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+            if ((unsigned short)oldReceiverSize == 0) {
                 value3 = 0;
             } else {
-                value4 = (unsigned int)(unsigned short)((unsigned short)value2 - 1);
+                value4 = (unsigned int)(unsigned short)((unsigned short)oldReceiverSize - 1);
                 ptr = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
                 *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
                 value3 = *(__int64*)(ptr + value4 * 8);
@@ -373,8 +373,8 @@ public:
 
 void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
 {
-    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(self + 0x12);
-    if (static_cast<uint16_t>(0) >= value231) {
+    const uint16_t receiverSize = *reinterpret_cast<const uint16_t*>(self + 0x12);
+    if (static_cast<uint16_t>(0) >= receiverSize) {
         return;
     } else {
         uint32_t ui = 0;

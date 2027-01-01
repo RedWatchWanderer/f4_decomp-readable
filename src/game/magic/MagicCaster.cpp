@@ -4204,9 +4204,9 @@ void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 {
     uint32_t eid = 0;
     for (;;) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(functor);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
-        BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
+        const uint64_t caster = *reinterpret_cast<const uint64_t*>(functor);
+        const uint64_t soundsHandleBuffer = *reinterpret_cast<const uint64_t*>(caster + 0x8);
+        BSSoundHandle_Stop(soundsHandleBuffer + (static_cast<uint64_t>(eid) * 8), soundsHandleBuffer);
         eid = (eid + 1);
         if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
             continue;

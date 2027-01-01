@@ -267,8 +267,8 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
     SendHUDMessage_PopHudMode(HUDMode_QInspectMode());
-    void* value13 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value13, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
+    void* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     void* result14 = TESImageSpaceModifier_GetInspectIMod(BSFixedString_QString(&apThis->m50));
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(result14);
     ImageSpaceManager_pInstance->m18->m50->m8 = bMotionBlurActive;
@@ -296,26 +296,26 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     BSTArrayHeapAllocator_dtor(&apThis->QueuedCraftingComponentsA_pBuffer);
     if (apThis->spdbItem3DGeometry_m_pObject != 0)
     {
-        NiNode* value28 = apThis->spdbItem3DGeometry_m_pObject;
+        NiNode* oldSpdbItem3DGeometry = apThis->spdbItem3DGeometry_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spdbItem3DGeometry_m_pObject->m_uiRefCount) == 0)
         {
-            value28->DeleteThis();
+            oldSpdbItem3DGeometry->DeleteThis();
         }
     }
     void* value34 = apThis->spRecipeExtraDataList_pPtr;
     if (apThis->spRecipeExtraDataList_pPtr != 0)
     {
-        void* value30 = apThis->spRecipeExtraDataList_pPtr;
+        void* oldRecipeExtraDataList = apThis->spRecipeExtraDataList_pPtr;
         if (_InterlockedDecrement((long*)&apThis->spRecipeExtraDataList_pPtr->uiRefCount) == 0)
         {
-            ExtraDataList_dtor(value30);
+            ExtraDataList_dtor(oldRecipeExtraDataList);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value30, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldRecipeExtraDataList, 0);
         }
-        value34 = value30;
+        value34 = oldRecipeExtraDataList;
     }
     if (apThis->spWorkbenchRef_m_pObject != 0)
     {
@@ -1173,11 +1173,11 @@ bool WorkbenchMenuBase_GetWorkbenchHasInventory(const CookingMenu*)
 // @f4 0x140bec310  game/interface/menus/WorkbenchMenuBase.cpp:514
 uint64_t WorkbenchMenuBase_QCurrentModChoiceData(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x2e8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2e0);
-    if (!(value1 >= value2)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2d0);
-        return ((static_cast<uint64_t>(value1) * 0x38) + value3);
+    const uint32_t modChoiceIndex = *reinterpret_cast<const uint32_t*>(self + 0x2e8);
+    const uint32_t modChoiceArraySize = *reinterpret_cast<const uint32_t*>(self + 0x2e0);
+    if (!(modChoiceIndex >= modChoiceArraySize)) {
+        const uint64_t modChoiceArrayBuffer = *reinterpret_cast<const uint64_t*>(self + 0x2d0);
+        return ((static_cast<uint64_t>(modChoiceIndex) * 0x38) + modChoiceArrayBuffer);
     }
     return static_cast<uint64_t>(0);
 }

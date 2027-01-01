@@ -2623,9 +2623,9 @@ void ShadowSceneNode_AddLight_BSLight(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xC8));
-    if (value1 != 0) {
-        ShadowSceneNode_AddLight_BSLight(arShadowSceneNode, value1);
+    char* light = *reinterpret_cast<char**>((self + 0xC8));
+    if (light != 0) {
+        ShadowSceneNode_AddLight_BSLight(arShadowSceneNode, light);
     }
 }
 
@@ -3484,7 +3484,7 @@ struct SoundHandle {
 
 uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEventC, uint8_t *a2)
 {
-    uint32_t v1;
+    uint32_t length;
     uint8_t *v2;
     uint8_t *v3;
     uint8_t *instance;
@@ -3492,7 +3492,7 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEv
     float fdistance;
 
     v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
-    if ((*(int64_t *)v2 == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (v1 = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), v1 != 0)) {
+    if ((*(int64_t *)v2 == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (length = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), length != 0)) {
         v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
         if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
             instance = (uint8_t *)BSAudioManager_QInstance();
@@ -3509,11 +3509,11 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEv
         ((BSSoundHandle *)((uint8_t *)&handle))->Play();
         return Continue;
     }
-    if ((FixedStrings_strImod == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (v1 = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), v1 != 0)) {
+    if ((FixedStrings_strImod == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (length = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), length != 0)) {
         ImageSpaceModifierInstanceForm::Trigger(*(BSFixedString const *)((uint8_t *)(&arEventC->PayloadC)));
         return Continue;
     }
-    if ((FixedStrings_strRimod == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (v1 = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), v1 != 0)) {
+    if ((FixedStrings_strRimod == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (length = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), length != 0)) {
         ImageSpaceModifierInstanceForm::Stop(*(BSFixedString const *)((uint8_t *)(&arEventC->PayloadC)));
     }
     return Continue;

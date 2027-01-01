@@ -715,27 +715,27 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
 {
     uint64_t pkKeys;
     if (!(typed1->m_uiNumUOffsetKeys == 0)) {
-        const uint32_t value391 = typed1->m_eUOffsetType;
+        const uint32_t uOffsetType = typed1->m_eUOffsetType;
         pkKeys = typed1->m_pkUOffsetKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value391, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, uOffsetType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
         typed1->m_pkUOffsetKeys = pkKeys;
     }
     if (!(typed1->m_uiNumVOffsetKeys == 0)) {
-        const uint32_t value941 = typed1->m_eVOffsetType;
+        const uint32_t vOffsetType = typed1->m_eVOffsetType;
         pkKeys = typed1->m_pkVOffsetKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value941, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, vOffsetType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
         typed1->m_pkVOffsetKeys = pkKeys;
     }
     if (!(typed1->m_uiNumUTilingKeys == 0)) {
-        const uint32_t value1491 = typed1->m_eUTilingType;
+        const uint32_t uTilingType = typed1->m_eUTilingType;
         pkKeys = typed1->m_pkUTilingKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value1491, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, uTilingType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
         typed1->m_pkUTilingKeys = pkKeys;
     }
     if (!(typed1->m_uiNumVTilingKeys == 0)) {
-        const uint32_t value2041 = typed1->m_eVTilingType;
+        const uint32_t vTilingType = typed1->m_eVTilingType;
         pkKeys = typed1->m_pkVTilingKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value2041, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, vTilingType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
         typed1->m_pkVTilingKeys = pkKeys;
     }
 }

@@ -160,14 +160,14 @@ void LoadGameSizeFromBuffer_char_uint(char*, uint32_t*, uint32_t);
 uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 {
     uint32_t uidataSize;
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 == 0) {
+    char* buffer = *reinterpret_cast<char**>(self);
+    if (buffer == 0) {
         return 0;
     }
-    uint8_t value2 = *value1;
+    uint8_t value2 = *buffer;
     uint32_t esizeType = value2 >> 6;
     uidataSize = 0x0;
-    LoadGameSizeFromBuffer_char_uint((value1 + 0x2), &uidataSize, esizeType);
+    LoadGameSizeFromBuffer_char_uint((buffer + 0x2), &uidataSize, esizeType);
     return uidataSize;
 }
 
@@ -208,8 +208,8 @@ uint64_t GetSizeTypeSize(uint32_t, uint64_t, uint64_t, uint64_t);
 uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
-    const uint64_t value3 = GetSizeTypeSize((static_cast<uint32_t>(value2) >> 6), arg2, arg3, arg4);
-    return (static_cast<uint64_t>((static_cast<uint32_t>(value3) + static_cast<uint32_t>(value3))) + 9);
+    const uint64_t sizeTypeSize = GetSizeTypeSize((static_cast<uint32_t>(value2) >> 6), arg2, arg3, arg4);
+    return (static_cast<uint64_t>((static_cast<uint32_t>(sizeTypeSize) + static_cast<uint32_t>(sizeTypeSize))) + 9);
 }
 
 // @f4 0x140d0b0b0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:312
@@ -239,8 +239,8 @@ void BGSSaveFormBuffer::GetFormType()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t value2 = *value1;
+    char* buffer = *reinterpret_cast<char**>(self);
+    uint8_t value2 = *buffer;
     uint32_t value3 = value2 >> 6;
     return value3;
 }

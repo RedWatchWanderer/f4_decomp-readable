@@ -310,15 +310,15 @@ uint64_t GameScript_CombatEventHandler_dtor(uint64_t self)
     BSTScatterTableBase_KillTable_RadiationDamageRegistrationList((self + 0xa8), reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList), 1);
     BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(self + 0x70, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList), 1);
     BSTScatterTableBase_KillTable_HitRegistrationList(self + 0x38, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_HitRegistrationList), 1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value7 == 0) {
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (vm == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
         BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1);
     if (atomicValue8 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
@@ -326,7 +326,7 @@ uint64_t GameScript_CombatEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
     }
-    delete reinterpret_cast<IVirtualMachine*>(value7);
+    delete reinterpret_cast<IVirtualMachine*>(vm);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
@@ -5327,8 +5327,8 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call(lambda_46
         const uint64_t callResult3 = GameScript_OutputEventRegistrationToLog(value8, reinterpret_cast<uintptr_t>("radiation"), value7, aspRegisteredObj, value6);
         return BSContainer::Continue;
     }
-    const uint64_t value7 = reinterpret_cast<uint64_t>(self->aScriptName);
-    const uint64_t callResult3 = BSScript_IsTypeOrParentType(value7, reinterpret_cast<uint64_t>(aspRegisteredObj->pPtr));
+    const uint64_t scriptName = reinterpret_cast<uint64_t>(self->aScriptName);
+    const uint64_t callResult3 = BSScript_IsTypeOrParentType(scriptName, reinterpret_cast<uint64_t>(aspRegisteredObj->pPtr));
     if (static_cast<uint8_t>(callResult3) == 0) {
         return BSContainer::Continue;
     }
@@ -6355,7 +6355,7 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(Objec
     int value6;
     void* value3;
     void* value4;
-    void* value5;
+    void* handleReaderWriter;
     int value7;
     if (apArg1->bretVal->m0 != 0 && (apArg1->aSaveKeyFunctor->aHandleReaderWriter->WriteHandle(apArg1->aSaveKeyFunctor->arStorage, aKey->m0)) != 0)
     {
@@ -6372,10 +6372,10 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(Objec
         {
             value3 = &apValue->pPtr->m8;
             value4 = apArg1->aSaveLoadInterface;
-            value5 = apArg1->aHandleReaderWriter;
+            handleReaderWriter = apArg1->aHandleReaderWriter;
             tmp.arStorage = apArg1->arStorage;
             tmp.aSaveLoadInterface = value4;
-            if ((GameScript_SaveMap_HitFilterSet(value3, &tmp2, &tmp, value4, value5, apArg1->arStorage)) != 0)
+            if ((GameScript_SaveMap_HitFilterSet(value3, &tmp2, &tmp, value4, handleReaderWriter, apArg1->arStorage)) != 0)
             {
                 value6 = 0 + 1;
                 goto L_95;

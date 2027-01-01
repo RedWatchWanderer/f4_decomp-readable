@@ -491,10 +491,10 @@ void NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 2);
-    NiPosData* value23 = self->m_spPathData.m_pObject;
-    reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
-    NiFloatData* value26 = self->m_spPctData.m_pObject;
-    reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
+    NiPosData* pathData = self->m_spPathData.m_pObject;
+    reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(pathData));
+    NiFloatData* pctData = self->m_spPctData.m_pObject;
+    reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(pctData));
 }
 }   // namespace ns_NiPathInterpolator_SaveBinary
 
@@ -804,17 +804,17 @@ void NiPathInterpolator::ReplacePctKeys(NiFloatKey* pkKeys, unsigned int uiNumKe
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, uiNumKeys, eType);
         }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+        Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
         Object2* value5;
-        if (result2 != 0)
+        if (memory != 0)
         {
-            NiObject_ctor(result2);
-            result2->m10 = 0;
-            result2->m0 = NiFloatData_vftable;
-            result2->m18 = 0;
-            result2->m20 = 0;
-            result2->m24 = 0;
-            value5 = result2;
+            NiObject_ctor(memory);
+            memory->m10 = 0;
+            memory->m0 = NiFloatData_vftable;
+            memory->m18 = 0;
+            memory->m20 = 0;
+            memory->m24 = 0;
+            value5 = memory;
         }
         else
         {
@@ -825,9 +825,9 @@ void NiPathInterpolator::ReplacePctKeys(NiFloatKey* pkKeys, unsigned int uiNumKe
             NiFloatData* value7 = m_spPctData;
             if (value5 != 0)
             {
-                void* value6 = m_spPctData;
+                void* pctData = m_spPctData;
                 _InterlockedIncrement((long*)&value5->m_uiRefCount);
-                value7 = (NiFloatData*)value6;
+                value7 = (NiFloatData*)pctData;
             }
             m_spPctData = (NiFloatData*)value5;
             if (value7 != 0)

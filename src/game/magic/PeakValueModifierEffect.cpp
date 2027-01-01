@@ -1370,10 +1370,10 @@ void* PeakValueModifierEffect_scalar_deleting_dtor(PeakValueModifierEffect* apAr
     ActiveEffect_ClearTarget(apArg1, apArg2);
     if (apArg1->spNext != 0)
     {
-        ActiveEffect* value2 = apArg1->spNext;
+        ActiveEffect* next = apArg1->spNext;
         if (_InterlockedDecrement((long*)&apArg1->spNext->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            next->vf0(1);
         }
     }
     ActiveEffect_dtor(apArg1);

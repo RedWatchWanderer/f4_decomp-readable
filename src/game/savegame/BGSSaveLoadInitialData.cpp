@@ -109,14 +109,14 @@ extern char* pSaveLoadGame;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* apExteriorCellInitialDataShort)
 {
-    int16_t value1 = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x2));
-    *reinterpret_cast<uint32_t*>((self + 0x4)) = value1;
-    int16_t value2 = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x4));
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((apExteriorCellInitialDataShort + 0x6));
-    *reinterpret_cast<uint32_t*>((self + 0xC)) = value3;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>(apExteriorCellInitialDataShort);
-    uint32_t result6 = BGSSaveLoadFormIDMap_GetFormID((pSaveLoadGame + 0x30), value5);
+    int16_t cellX = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x2));
+    *reinterpret_cast<uint32_t*>((self + 0x4)) = cellX;
+    int16_t cellY = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = cellY;
+    uint32_t detachTime = *reinterpret_cast<uint32_t*>((apExteriorCellInitialDataShort + 0x6));
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = detachTime;
+    uint16_t worldSpaceIDIndex = *reinterpret_cast<uint16_t*>(apExteriorCellInitialDataShort);
+    uint32_t result6 = BGSSaveLoadFormIDMap_GetFormID((pSaveLoadGame + 0x30), worldSpaceIDIndex);
     *reinterpret_cast<uint32_t*>(self) = result6;
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort
@@ -181,10 +181,10 @@ void ReferenceInitialData_Initialize_MovedReferenceInitialData(char* self, char*
     *reinterpret_cast<uint32_t*>(self) = result1;
     uint32_t result2 = BGSNumericIDIndex_GetNumericID((apMovedReferenceInitialData + 0x1B));
     *reinterpret_cast<uint32_t*>((self + 0x8)) = result2;
-    int16_t value3 = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x1E));
-    *reinterpret_cast<uint32_t*>((self + 0xC)) = value3;
-    int16_t value4 = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x20));
-    *reinterpret_cast<uint32_t*>((self + 0x10)) = value4;
+    int16_t originalCellX = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x1E));
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = originalCellX;
+    int16_t originalCellY = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x20));
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = originalCellY;
     char* value5 = *reinterpret_cast<char**>((apMovedReferenceInitialData + 0x3));
     *reinterpret_cast<char**>((self + 0x14)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((apMovedReferenceInitialData + 0xB));
@@ -369,13 +369,13 @@ bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpC
 {
     char* plocation = TESForm_GetFormByNumericID(*reinterpret_cast<uint32_t*>((self + 0x8)));
     bool bresult = GetLocationCellOrWorld_TESForm_TESObjectCELL(plocation, arpCell, arpWorld);
-    char* value4 = *reinterpret_cast<char**>(arpWorld);
-    if (value4 != 0) {
+    char* world = *reinterpret_cast<char**>(arpWorld);
+    if (world != 0) {
         int16_t value5 = *reinterpret_cast<int16_t*>((self + 0xC));
         uint16_t value6 = *reinterpret_cast<uint16_t*>((self + 0x10));
         uint32_t value7 = value5 << 0x10;
         uint32_t value8 = value7 | value6;
-        *reinterpret_cast<char**>(arpCell) = TESWorldSpace_GetCellFromKey(value4, value8, value6);
+        *reinterpret_cast<char**>(arpCell) = TESWorldSpace_GetCellFromKey(world, value8, value6);
     }
     return bresult;
 }

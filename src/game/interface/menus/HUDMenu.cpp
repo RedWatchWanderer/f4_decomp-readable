@@ -1316,8 +1316,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
     unsigned int value17;
     __int64 count;
     __int64 value18;
-    __int64 ptr3;
-    __int64 ptr4;
+    __int64 oldPipboyPAGlass;
+    __int64 oldPaDashDials;
     __int64 value25;
     __int64 value28;
     __int64 value31;
@@ -1399,22 +1399,22 @@ void PowerArmorGeometry_dtor(__int64 obj)
     BSTArray_Clear_NiNode(obj + 296, 1);
     BSTArrayBase_dtor(obj + 312);
     BSTArrayHeapAllocator_dtor(obj + 296);
-    ptr3 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPipboyPAGlass_m_pObject;
-    if (ptr3 != 0) {
-        ptr6 = (__int64)(int*)(ptr3 + 8);
+    oldPipboyPAGlass = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPipboyPAGlass_m_pObject;
+    if (oldPipboyPAGlass != 0) {
+        ptr6 = (__int64)(int*)(oldPipboyPAGlass + 8);
         interlockedDecrement2 = _InterlockedDecrement((long*)ptr6);
         if (interlockedDecrement2 == 0) {
-            *(__int64*)ptr3;
-            ((VObject2*)ptr3)->DeleteThis();
+            *(__int64*)oldPipboyPAGlass;
+            ((VObject2*)oldPipboyPAGlass)->DeleteThis();
         }
     }
-    ptr4 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
-    if (ptr4 != 0) {
-        ptr7 = (__int64)(int*)(ptr4 + 8);
+    oldPaDashDials = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
+    if (oldPaDashDials != 0) {
+        ptr7 = (__int64)(int*)(oldPaDashDials + 8);
         interlockedDecrement3 = _InterlockedDecrement((long*)ptr7);
         if (interlockedDecrement3 == 0) {
-            *(__int64*)ptr4;
-            ((VObject3*)ptr4)->DeleteThis();
+            *(__int64*)oldPaDashDials;
+            ((VObject3*)oldPaDashDials)->DeleteThis();
         }
     }
     *(__int64*)(obj + 0xc0) = (__int64)BSTValueEventSink_CurrentRadiationSourceCount_vftable;

@@ -780,15 +780,15 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* OwnedController_GetAttachRoot(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 == 0) {
-        char* result3 = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
-        if (result3 != 0) {
-            return reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(result3)->Get3D());
+    char* attachRootOverride = *reinterpret_cast<char**>((self + 0x18));
+    if (attachRootOverride == 0) {
+        char* targetReference = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
+        if (targetReference != 0) {
+            return reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(targetReference)->Get3D());
         }
-        return result3;
+        return targetReference;
     }
-    return value1;
+    return attachRootOverride;
 }
 
 // @f4 0x140c7d3a0  game/magic/ReferenceEffectControllers.cpp:250
@@ -1005,15 +1005,15 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0x28), 1, 1);
     OwnedController_LoadGame(self, apLoadGameBuffer);
-    char* value3 = Main_spWeatherRoot;
-    char* value4 = *reinterpret_cast<char**>((self + 0x18));
-    if (value4 != value3) {
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+    char* weatherRoot = Main_spWeatherRoot;
+    char* oldAttachRootOverride = *reinterpret_cast<char**>((self + 0x18));
+    if (oldAttachRootOverride != weatherRoot) {
+        if (weatherRoot != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((weatherRoot + 0x8)));
         }
-        *reinterpret_cast<char**>((self + 0x18)) = value3;
-        if (value4 != 0) {
-            reinterpret_cast<NiRefObject*>(value4)->DecRefCount();
+        *reinterpret_cast<char**>((self + 0x18)) = weatherRoot;
+        if (oldAttachRootOverride != 0) {
+            reinterpret_cast<NiRefObject*>(oldAttachRootOverride)->DecRefCount();
         }
     }
 }
@@ -1140,10 +1140,10 @@ uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 
 float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReferenceEffectController* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pEffect);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
-    if (!((static_cast<uint8_t>((value2 >> 12)) & 1) == 0)) {
-        const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value1));
+    const uint64_t effect = reinterpret_cast<uint64_t>(self->pEffect);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(effect + 0x84);
+    if (!((static_cast<uint8_t>((flags >> 12)) & 1) == 0)) {
+        const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(effect));
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
         if (!(static_cast<uint8_t>(callResult2) != 0)) {
             layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(reinterpret_cast<uint64_t>(self->pEffect));
@@ -1198,8 +1198,8 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* ActiveEffectReferenceEffectController_GetSourcePosition(ActiveEffectReferenceEffectController* self)
 {
-    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
-    NiNode* value2 = value1->spSourceNode.m_pObject;
+    layout::ActiveEffect* effect = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
+    NiNode* value2 = effect->spSourceNode.m_pObject;
     return (reinterpret_cast<char*>(&value2->m_kWorld.m_Translate));
 }
 
@@ -1456,10 +1456,10 @@ void BSSimpleList_ReferenceEffect_Remove(layout::BSSimpleList_ReferenceEffect*, 
 void ActiveEffectReferenceEffectController_RemoveHitEffect(ActiveEffectReferenceEffectController* self, uint64_t apHitEffect)
 {
     uint64_t out1;
-    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
+    layout::ActiveEffect* effect = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
     out1 = apHitEffect;
-    if (value1->pHitEffects != 0) {
-        BSSimpleList_ReferenceEffect_Remove(value1->pHitEffects, &out1, 0, 0);
+    if (effect->pHitEffects != 0) {
+        BSSimpleList_ReferenceEffect_Remove(effect->pHitEffects, &out1, 0, 0);
     }
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect

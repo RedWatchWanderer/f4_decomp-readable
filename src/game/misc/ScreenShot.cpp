@@ -192,9 +192,9 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, layout::NiPointer_NiTexture* as
     layout::NiTexture* value8 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
     BSGraphics_Renderer_UnmapTexture(BSGraphics_gRenderer, value8->pRendererTexture);
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-    layout::NiTexture* value12 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
-    if (value12 != 0) {
-        reinterpret_cast<NiRefObject*>(value12)->DecRefCount();
+    layout::NiTexture* oldScreenshot = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
+    if (oldScreenshot != 0) {
+        reinterpret_cast<NiRefObject*>(oldScreenshot)->DecRefCount();
     }
 }
 }   // namespace ns_ScreenShot_SaveScreenShot

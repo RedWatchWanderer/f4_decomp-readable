@@ -114,7 +114,7 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int a
     __int64 v1102;
     unsigned int decRef;
     __int64 v1116;
-    __int64 v1130;
+    __int64 initFence;
     __int64 v1131;
     __int64 v1145;
     unsigned int v1146;
@@ -159,9 +159,9 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int a
             v1116 = (__int64)(v1101);
             BSScript_Object_dtor((__int64)(v1116));
             if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1130 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+                initFence = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
                 v1131 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1131), (__int64)(v1130));
+                MemoryManager_UpdateInitState((__int64)(v1131), (__int64)(initFence));
             }
             v1145 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
             v1146 = (unsigned int)((unsigned int)0);
@@ -6516,10 +6516,10 @@ extern char* BSScript_Object_pHandlePolicy;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BSScript_Object_GetBoundToCObject(char* self)
 {
-    char* value1 = BSScript_Object_pHandlePolicy;
-    char* result3 = reinterpret_cast<char*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(value1)->EmptyHandle());
-    char* result4 = BSScript_Object_GetHandle(self);
-    return result4 != result3;
+    char* handlePolicy = BSScript_Object_pHandlePolicy;
+    char* result3 = reinterpret_cast<char*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(handlePolicy)->EmptyHandle());
+    char* handle = BSScript_Object_GetHandle(self);
+    return handle != result3;
 }
 }   // namespace ns_BSScript_Object_GetBoundToCObject
 

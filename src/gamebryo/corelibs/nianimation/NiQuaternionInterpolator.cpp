@@ -80,22 +80,22 @@ void NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     NiKeyBasedInterpolator_LoadBinary();
     NiQuaternion_LoadBinary(self + 0x18, kStream);
     const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value411 == callResult361) {
+    const uint64_t oldQuaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldQuaternionData == callResult361) {
         return;
     } else {
         if (!(callResult361 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
-        if (value411 == 0) {
+        if (oldQuaternionData == 0) {
             return;
         } else {
-            const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value411)->value));
+            const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldQuaternionData)->value));
             if (atomicValue681 != 0) {
                 return;
             } else {
-                reinterpret_cast<NiRefObject*>(value411)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldQuaternionData)->DeleteThis();
                 return;
             }
         }
@@ -425,12 +425,12 @@ public:
 
 void NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value131 == 0)) {
+    const uint64_t oldQuaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(oldQuaternionData == 0)) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldQuaternionData)->value));
         if (!(atomicValue331 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldQuaternionData)->DeleteThis();
         }
     }
     *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
@@ -451,21 +451,21 @@ unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInter
 // @f4 0x141c43a90  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:48
 uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
-        return value1;
+    const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(quaternionData != 0)) {
+        return quaternionData;
     }
-    return static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(value1 + 0x10));
+    return static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(quaternionData + 0x10));
 }
 
 // @f4 0x141c43ab0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:58
 uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
-        return value1;
+    const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(quaternionData != 0)) {
+        return quaternionData;
     }
-    return static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(value1 + 0x20));
+    return static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(quaternionData + 0x20));
 }
 
 // @f4 0x141c43ad0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:72
@@ -479,21 +479,21 @@ unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolat
 // @f4 0x141c43ae0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:79
 uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
-        return value1;
+    const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(quaternionData != 0)) {
+        return quaternionData;
     }
-    return *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    return *reinterpret_cast<const uint64_t*>(quaternionData + 0x18);
 }
 
 // @f4 0x141c43b00  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:94
 uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
-        return value1;
+    const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(quaternionData != 0)) {
+        return quaternionData;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(quaternionData + 0x24);
     return static_cast<uint64_t>(static_cast<uint32_t>(value2));
 }
 

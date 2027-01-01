@@ -1727,12 +1727,12 @@ int Object2::BGSGameScriptMenuEventHandler_lambda_f9f22f9d_operator_call(BSTSmar
             (&tmp2.m8)[0] = this->apLinePrefix;
             (&tmp2.m10)[0] = this->apEventMessage;
             (&tmp2.m18)[0] = this->apEventData;
-            void* value2 = this->arLogger;
+            void* logger = this->arLogger;
             BSScript_ICachedErrorMessage_ctor(&tmp);
             tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_vftable;
             tmp.m8 = &tmp2.m8;
             BSFixedString_ctor(&tmp2.m0);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value2, &tmp, BSScript::ErrorLogger::ERR_INFO);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &tmp, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor(&tmp2.m0);
             BSScript_ICachedErrorMessage_dtor(&tmp);
         }

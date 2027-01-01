@@ -104,13 +104,13 @@ void ActiveEffect_ClearTargetImpl(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_ClearTargetImpl(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xA0));
-    if (value1 != 0) {
-        ScriptLocals_dtor(value1);
+    char* oldEffectLocals = *reinterpret_cast<char**>((self + 0xA0));
+    if (oldEffectLocals != 0) {
+        ScriptLocals_dtor(oldEffectLocals);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+        MemoryManager_Instance_cbuffer.Deallocate(oldEffectLocals, false);
     }
     ActiveEffect_ClearTargetImpl(self);
 }
@@ -163,18 +163,18 @@ void ScriptEffect_Finish(ScriptEffect* self)
 {
     if (self->pScript != 0) {
         if (self->pTarget != 0) {
-            ScriptLocals* value4 = self->pEffectLocals;
-            char* result5 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self->pTarget)->GetTargetStatsObject());
-            Script_RunScriptEffectFinish(self->pScript, result5, value4);
+            ScriptLocals* effectLocals = self->pEffectLocals;
+            char* targetStatsObject = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self->pTarget)->GetTargetStatsObject());
+            Script_RunScriptEffectFinish(self->pScript, targetStatsObject, effectLocals);
         }
     }
-    ScriptLocals* value8 = self->pEffectLocals;
-    if (value8 != 0) {
-        ScriptLocals_dtor(value8);
+    ScriptLocals* oldEffectLocals = self->pEffectLocals;
+    if (oldEffectLocals != 0) {
+        ScriptLocals_dtor(oldEffectLocals);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value8), false);
+        MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldEffectLocals), false);
         self->pEffectLocals = nullptr;
     }
 }
