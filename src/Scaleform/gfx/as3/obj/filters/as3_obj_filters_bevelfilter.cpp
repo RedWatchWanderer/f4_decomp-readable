@@ -8684,6 +8684,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_dtor(BlurFilter* self) 
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_dtor
 
 // @f4 0x1423dc3b0
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_filters
+                {
+                    struct BlurFilter
+                    {
+                        char pad0[0x40];
+                        void* FilterData; // +0x40
+                    };
+                }
+            }
+        }
+    }
+}
+
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
     void Scaleform_GFx_AS3_Instance_dtor(void* param);
@@ -8691,7 +8712,7 @@ extern "C" {
 
 void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_dtor(void* param)
 {
-    void* sub_ptr = *(void**)((uint8_t*)param + 0x40);
+    void* sub_ptr = ((Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter*)param)->FilterData;
     if (sub_ptr != nullptr)
     {
         Scaleform_RefCountImpl_Release(sub_ptr);
@@ -8733,6 +8754,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_dtor(ColorMatrix
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_dtor
 
 // @f4 0x1423dc450
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_filters
+                {
+                    struct ColorMatrixFilter
+                    {
+                        char pad0[0x40];
+                        void* FilterData; // +0x40
+                    };
+                }
+            }
+        }
+    }
+}
+
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
     void Scaleform_GFx_AS3_Instance_dtor(void* param);
@@ -8740,7 +8782,7 @@ extern "C" {
 
 void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_dtor(void* param)
 {
-    void* sub_ptr = *(void**)((uint8_t*)param + 0x40);
+    void* sub_ptr = ((Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter*)param)->FilterData;
     if (sub_ptr != nullptr)
     {
         Scaleform_RefCountImpl_Release(sub_ptr);
@@ -8983,6 +9025,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_dtor(GlowFilter* self) 
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_dtor
 
 // @f4 0x1423dc720
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_filters
+                {
+                    struct GlowFilter
+                    {
+                        char pad0[0x40];
+                        void* FilterData; // +0x40
+                    };
+                }
+            }
+        }
+    }
+}
+
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
     void Scaleform_GFx_AS3_Instance_dtor(void* param);
@@ -8990,7 +9053,7 @@ extern "C" {
 
 void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_dtor(void* param)
 {
-    void* sub_ptr = *(void**)((uint8_t*)param + 0x40);
+    void* sub_ptr = ((Scaleform::GFx::AS3::Instances::fl_filters::GlowFilter*)param)->FilterData;
     if (sub_ptr != nullptr)
     {
         Scaleform_RefCountImpl_Release(sub_ptr);

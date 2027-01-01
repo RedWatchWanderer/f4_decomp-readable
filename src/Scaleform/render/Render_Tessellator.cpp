@@ -3664,12 +3664,32 @@ Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::SetRectToR
 // name: copy record
 
 // src: reasoned name (copies a float, its >0 flag and a dword from a source record into a target object)
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Tessellator
+        {
+            char pad0[0x20];
+            bool HasEpsilon; // +0x20
+            char pad21[0x393];
+            uint32_t IntersectionEpsilon; // +0x3B4
+        };
+
+        struct ToleranceParams
+        {
+            char pad0[0xC];
+            uint32_t IntersectionEpsilon; // +0xC
+        };
+    }
+}
+
 void CopyFloatAndPositiveFlag(void* target, const void* source)
 {
     float value = *(const float*)source;
     *(float*)((char*)target + 0x1c) = value;
-    *(uint8_t*)((char*)target + 0x20) = value > 0.0f;
-    *(uint32_t*)((char*)target + 0x3b4) = *(const uint32_t*)((const char*)source + 0xc);
+    ((Scaleform::Render::Tessellator*)target)->HasEpsilon = value > 0.0f;
+    ((Scaleform::Render::Tessellator*)target)->IntersectionEpsilon = ((Scaleform::Render::ToleranceParams*)source)->IntersectionEpsilon;
 }
 
 // @f4 0x142374790  Scaleform/render/Render_Tessellator.cpp:2180

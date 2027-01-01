@@ -1145,7 +1145,8 @@ public:
     int eState;
     int eLastState;
     int eSpeed;
-    char pad20[0x10];
+    int RetryTimer_fStartTime; // +0x20
+    char pad20[0xC];
     CombatPathController* spPathController;
     unsigned int Flags;
     char pad3c[4];
@@ -1172,7 +1173,7 @@ void CombatPath::Resume()
 
     int handle = hActor;
     eState = ::CombatPath::FOLLOWING;
-    *(int*)((char*)this + 0x20) = 0xff7fffff;
+    this->RetryTimer_fStartTime = 0xff7fffff;
 
     Locals loc;
     loc.actor.m_pObject = 0;

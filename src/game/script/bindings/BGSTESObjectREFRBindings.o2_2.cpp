@@ -4422,6 +4422,15 @@ void* BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue
 
 // @f4 0x14143b070  bsscript/bsscripttypetraitsarray.inl:56
+namespace BSScript
+{
+    struct Variable
+    {
+        char pad0[0x8];
+        void* uiValue; // +0x8
+    };
+}
+
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
@@ -4429,7 +4438,7 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue(void* a
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(apArg2);
     return apArg1;

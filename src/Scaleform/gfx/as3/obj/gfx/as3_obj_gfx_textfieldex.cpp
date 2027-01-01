@@ -13805,6 +13805,27 @@ void Scaleform_GFx_TextField_ClearImageSubstitutor(layout::TextField* self)
 
 // @f4 0x1424125d0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focuseventex.cpp:52
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_gfx
+                {
+                    struct FocusEventEx
+                    {
+                        char pad0[0x60];
+                        bool ShiftKey; // +0x60
+                    };
+                }
+            }
+        }
+    }
+}
+
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void Scaleform_GFx_AS3_Instances_fl_events_Event_Clone(uint64_t, uint64_t);
 
@@ -13838,7 +13859,7 @@ int64_t * Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone(int64_t arg1,int
     }
     *value2 = *value1;
   }
-  *(uint8_t *)(value3 + 0x60) = *(uint8_t *)(arg1 + 0x60);
+  *(uint8_t *)(value3 + 0x60) = ((Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx*)arg1)->ShiftKey;
   *(uint32_t *)(value3 + 100) = *(uint32_t *)(arg1 + 100);
   *(uint32_t *)(value3 + 0x70) = *(uint32_t *)(arg1 + 0x70);
   return arg2;

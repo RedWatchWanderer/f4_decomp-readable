@@ -7365,7 +7365,9 @@ struct NiControllerSequence {
 
 // The controller manager's sequence list (+0x50) and its count (+0x5A).
 struct NiControllerManager {
-    uint8_t pad00[0x50];                     // 00
+    uint8_t pad00[0x10];
+    uint16_t m_uFlags; // +0x10
+    uint8_t pad00_1[0x3E];
     NiControllerSequence** m_kSequenceArray_m_pBase;   // 50
     uint16_t m_kSequenceArray_m_usMaxSize;                          // 58
     uint16_t m_kSequenceArray_m_usSize;                          // 5A
@@ -7453,7 +7455,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                         }
                         NiControllerSequence_Activate(explosion, 0, false, 1.0f, 0.0f, NULL, false);
                         *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(explosion) + 0x6C) = 0xFF7FFFFF;  // -FLT_MAX
-                        *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(manager) + 0x10) |= 8;
+                        manager->m_uFlags |= 8;
                     }
                 }
             }

@@ -1268,6 +1268,15 @@ void* hknpUnaryAction::hknpUnaryAction_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x14005a9d0  shared/havok/BGSMotorAction.cpp:123
 namespace ns_BGSMotorAction_Action_Attach {
+namespace BGSMotorAction
+{
+    struct Action
+    {
+        char pad0[0x31];
+        bool bAttached; // +0x31
+    };
+}
+
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpActionManager_addAction(__int64, __int64, __int64);
 __int64 hknpBSWorld_getActionManager(__int64);
@@ -1282,7 +1291,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
     unsigned int value3;
     __int64 value4;
     __int64 value5;
-    bres = *(unsigned char*)(obj + 0x31) == 0;
+    bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
     if (bres) {
         value2 = apWorld;
         value3 = 1;
@@ -1295,7 +1304,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
             value3 = (unsigned int)value2 + 2;
         }
         hknpActionManager_addAction(hknpBSWorld_getActionManager(apWorld), (__int64)&value4, obj);
-        *(unsigned char*)(obj + 0x31) = 1;
+        ((BGSMotorAction::Action*)obj)->bAttached = 1;
         if (value2 != 0) {
             value5 = value2;
             if (value3 == 0) {

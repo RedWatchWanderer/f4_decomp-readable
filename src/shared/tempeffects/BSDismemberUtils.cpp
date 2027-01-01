@@ -6361,9 +6361,18 @@ int BSTObjectArena_QSize_BSSubIndexTriShape(BSTObjectArena* p) { return p->Size;
 }   // namespace ns_BSTObjectArena_QSize_BSSubIndexTriShape
 
 // @f4 0x1402a1a00  shared/tempeffects/BSDismember.h:393
+namespace BSDismember
+{
+    struct DismembermentData
+    {
+        char pad0[0x347150];
+        unsigned int uiStride; // +0x347150
+    };
+}
+
 unsigned int BSDismember_DismembermentData_QStride(void* self)
 {
-    return *(unsigned int*)((char*)self + 0x347150);
+    return ((BSDismember::DismembermentData*)self)->uiStride;
 }
 
 // @f4 0x1402a1a10  bscore/bsstring.h:698

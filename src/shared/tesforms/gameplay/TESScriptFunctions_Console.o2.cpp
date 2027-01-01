@@ -17570,13 +17570,22 @@ extern "C" SetPapyrusVarFunctor* SetPapyrusVarFunctor_ctor(SetPapyrusVarFunctor*
 
 // @f4 0x140549a60  bsscript/BSScriptVariable.h:59
 namespace ns_BSScript_Variable_ctor {
+namespace BSScript
+{
+    struct Variable
+    {
+        char pad0[0x8];
+        uintptr_t uiValue; // +0x8
+    };
+}
+
 void BSScript_Variable_Assign(void*);
 
 void* BSScript_Variable_ctor(void* apArg1)
 {
     *(uintptr_t*)apArg1 = 0;
     *(int*)apArg1 = 0;
-    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
+    ((BSScript::Variable*)apArg1)->uiValue = 0;
     BSScript_Variable_Assign(apArg1);
     return apArg1;
 }

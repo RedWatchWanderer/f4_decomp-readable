@@ -55,6 +55,21 @@ void Scaleform::Render::DrawableImage::CalcFilterRect(Rect<float>* result, const
 
 // @f4 0x1422d8330  Scaleform/render/Render_DrawableImage.cpp:676
 namespace ns_Scaleform_Render_DrawableImage_ColorTransform {
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace ContextImpl
+        {
+            struct Context
+            {
+                char pad0[0x93];
+                bool DIChangesRequired; // +0x93
+            };
+        }
+    }
+}
+
 namespace Scaleform {
 namespace Render {
 class DICommand;
@@ -94,7 +109,7 @@ void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,u
     s18 = security_cookie ^ (uint64_t)buf_88;
     this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,rect,cxform);
     if ((*(int64_t *)(self + 0xb0) != 0) && (v1 = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), v1 != 0)) {
-        *(uint8_t *)(v1 + 0x93) = 1;
+        ((Scaleform::Render::ContextImpl::Context*)v1)->DIChangesRequired = 1;
     }
     v2 = ((Scaleform::Render::DICommand *)(this_00))->ExecuteSWOnAddCommand((Scaleform::Render::DrawableImage *)(self));
     if (!v2) {

@@ -100,6 +100,18 @@ void Scaleform_Render_calcMiter_Scaleform_Render_CornerVertex(CornerVertex v0, C
 
 // @f4 0x1424695c0
 namespace ns_Scaleform_Render_TextMeshLayer_ctor {
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct PrimitiveFill
+        {
+            char pad0[0x8];
+            int RefCount; // +0x8
+        };
+    }
+}
+
 extern char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 void Scaleform_RefCountImpl_AddRef(void* p);
 
@@ -150,7 +162,7 @@ TextMeshLayer::TextMeshLayer(TextMeshLayer const& __that)
 
     void* fill = __that.pFill;
     if (fill != 0)
-        ++*(int*)((uint8_t*)fill + 8);
+        ++((Scaleform::Render::PrimitiveFill*)fill)->RefCount;
     pFill = __that.pFill;
 
     SizeScale = __that.SizeScale;

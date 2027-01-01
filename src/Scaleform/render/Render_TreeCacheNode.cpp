@@ -1457,6 +1457,18 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_GetPatternChain
 
 // @f4 0x142361150  Scaleform/render/Render_TreeCacheNode.cpp:2076
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Bundle
+        {
+            char pad0[0x30];
+            bool NeedUpdate; // +0x30
+        };
+    }
+}
+
 struct StreamResult
 {
     void* begin;
@@ -1529,7 +1541,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamRe
     {
         void* unk98 = stream->SorterShapeNode_pBundle;
         if (unk98 != 0)
-            *(uint8_t*)((uint8_t*)unk98 + 0x30) = 1;
+            ((Scaleform::Render::Bundle*)unk98)->NeedUpdate = 1;
         stream->SorterShapeNode_pChain = 0;
         stream->SorterShapeNode_ChainHeight = 0;
         return true;

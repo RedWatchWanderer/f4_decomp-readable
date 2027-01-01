@@ -3072,9 +3072,18 @@ int bhkWorld_QNumClothUpdateSteps(void)
 // @f4 0x141daa460  bshavok/BSClothUtils.h:201
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
+namespace BSClothUtils
+{
+    struct BSTransformSet
+    {
+        char pad0[0x30];
+        void* spSkeleton; // +0x30
+    };
+}
+
 void* BSClothUtils_BSTransformSet_QSkeleton(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x30);
+    return ((BSClothUtils::BSTransformSet*)self)->spSkeleton;
 }
 
 // @f4 0x141daa470  bscore/BSTScatterTable.h:163

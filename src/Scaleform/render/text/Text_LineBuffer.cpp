@@ -130,6 +130,24 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, in
 // @f4 0x1423e9190  Scaleform/render/text/Text_LineBuffer.h:334
 // src: PC_PDB_2019 0x1423e9190 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace Text
+        {
+            namespace LineBuffer
+            {
+                struct GlyphIterator
+                {
+                    char pad0[0x68];
+                    uint8_t HighlighterIter_CurDesc_Info_Flags; // +0x68
+                };
+            }
+        }
+    }
+}
+
 uint64_t Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t, uint8_t*, uint64_t, uint64_t);
 void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(uint8_t*);
 
@@ -144,7 +162,7 @@ uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t
     *(uint64_t*)(self + 0x50) = (uint64_t)0;
     *(uint64_t*)(self + 0x58) = (uint64_t)0;
     *(uint64_t*)(self + 0x60) = (uint64_t)0;
-    ((uint8_t*)(self + 0x68))[0] = (uint8_t)0x0;
+    (&((Scaleform::Render::Text::LineBuffer::GlyphIterator*)self)->HighlighterIter_CurDesc_Info_Flags)[0] = (uint8_t)0x0;
     *(uint64_t*)(self + 0x28) = (uint64_t)0;
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
     *(uint64_t*)(self + 0x70) = (uint64_t)0;

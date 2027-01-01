@@ -1420,6 +1420,21 @@ Traits* Scaleform_GFx_AS3_ClassTraits_Traits_ctor_AS3_All(Traits* apArg1, VM* vm
 
 // @f4 0x142064560  Scaleform/gfx/as3/as3_traits.cpp:1399
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            struct VM
+            {
+                char pad0[0x1A0];
+                __int64 CurrentDomain; // +0x1A0
+            };
+        }
+    }
+}
+
 struct VM_vol
 {
     uint8_t pad0[0xf0];
@@ -1499,7 +1514,7 @@ Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, 
     v1007 = this;
     v1017 = (*(__int64*)((char*)(vm) + 240) != 0 && *(unsigned char*)Scaleform_GFx_AS3_VMAppDomain_Enabled != 0)
         ? GetParent(vm)
-        : *(__int64*)((char*)(vm) + 416);
+        : ((Scaleform::GFx::AS3::VM*)vm)->CurrentDomain;
     retrieveParentClassTraits = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(v1006, v1005, v1017);
     Scaleform_GFx_AS3_Traits_ctor(v1007, v1006, retrieveParentClassTraits, 1, 0);
     v1007->m0 = (void*)&Scaleform_GFx_AS3_ClassTraits_Traits_vftable;
@@ -8823,13 +8838,25 @@ void __fastcall Scaleform_GFx_ImageResource_ImageDelegate_dtor(ImageDelegate* th
 }   // namespace ns_Scaleform_GFx_ImageResource_ImageDelegate_dtor
 
 // @f4 0x14206c1a0
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct ImageDelegate
+        {
+            char pad0[0x28];
+            void* pImage; // +0x28
+        };
+    }
+}
+
 extern "C" {
     typedef void (*FUN_VTABLE_CALL_14206C170)(void*);
     void Scaleform_Render_Image_dtor(void* param);
 }
 
 void Scaleform_Render_ImageDelegate_dtor(void* self) {
-    void* target = *(void**)((uint8_t*)self + 0x28);
+    void* target = ((Scaleform::Render::ImageDelegate*)self)->pImage;
     if (target != nullptr) {
         void** vtable = (void**)(*(void**)target);
         FUN_VTABLE_CALL_14206C170 func = (FUN_VTABLE_CALL_14206C170)(*(void**)((uint8_t*)vtable + 0x10));
@@ -8839,13 +8866,28 @@ void Scaleform_Render_ImageDelegate_dtor(void* self) {
 }
 
 // @f4 0x14206c1d0
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace Text
+        {
+            struct ImageDesc
+            {
+                char pad0[0x10];
+                void* pImage; // +0x10
+            };
+        }
+    }
+}
+
 extern "C" {
     typedef void (*FUN_VTABLE_CALL_14206C1D0)(void*);
     void Scaleform_RefCountNTSImplCore_dtor(void* param);
 }
 
 void Scaleform_Render_Text_ImageDesc_dtor(void* self) {
-    void* target = *(void**)((uint8_t*)self + 0x10);
+    void* target = ((Scaleform::Render::Text::ImageDesc*)self)->pImage;
     if (target != nullptr) {
         void** vtable = (void**)(*(void**)target);
         FUN_VTABLE_CALL_14206C1D0 func = (FUN_VTABLE_CALL_14206C1D0)(*(void**)((uint8_t*)vtable + 0x10));
@@ -11939,16 +11981,29 @@ void Scaleform_GFx_AS3_MovieRoot_StickyVarNode_dtor(StickyVarNode* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_StickyVarNode_dtor
 
 // @f4 0x14206e0b0
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct StrokeStyleType
+        {
+            char pad0[0x18];
+            void* pFill; // +0x18
+            void* pDashes; // +0x20
+        };
+    }
+}
+
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
 
 void Scaleform_Render_StrokeStyleType_dtor(void* self) {
-    void* ptr1 = *(void**)((uint8_t*)self + 0x20);
+    void* ptr1 = ((Scaleform::Render::StrokeStyleType*)self)->pDashes;
     if (ptr1 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr1);
     }
-    void* ptr2 = *(void**)((uint8_t*)self + 0x18);
+    void* ptr2 = ((Scaleform::Render::StrokeStyleType*)self)->pFill;
     if (ptr2 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr2);
     }

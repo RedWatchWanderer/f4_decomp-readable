@@ -256,6 +256,18 @@ MeshGenerator::MeshGenerator(MemoryHeap* h) throw()
 
 // @f4 0x142323510  Scaleform/render/Render_MeshKey.h:257
 namespace ns_Scaleform_Render_MeshKeyManager_ctor {
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct MeshKeyManager
+        {
+            char pad0[0x58];
+            __int64 pRenderHeap; // +0x58
+        };
+    }
+}
+
 struct Object
 {
     void* volatile vtable; // +0x0
@@ -291,7 +303,7 @@ __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 renderHea
     __int64 resultNode = (__int64)((nextNode != (__int64)0) ? prevNode : nullNode);
     *(__int64*)((char*)(nextNode)) = (__int64)(resultNode);
     *(__int64*)((char*)(node) + 24) = (__int64)(resultNode);
-    *(__int64*)((char*)(selfAddr) + 88) = (__int64)(renderHeap);
+    ((Scaleform::Render::MeshKeyManager*)selfAddr)->pRenderHeap = (__int64)(renderHeap);
     return (__int64)(selfAddr);
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_ctor

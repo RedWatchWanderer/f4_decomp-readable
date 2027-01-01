@@ -133,6 +133,15 @@ void* Scaleform_HeapMH_RootMH_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142039290  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:253
 namespace ns_Scaleform_MemoryHeapMH_AddRef {
+namespace Scaleform
+{
+    struct MemoryHeapMH
+    {
+        char pad0[0x20];
+        unsigned int RefCount; // +0x20
+    };
+}
+
 class hkDefaultImage;
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
@@ -146,7 +155,7 @@ void Scaleform_MemoryHeapMH_AddRef(hkDefaultImage* object)
 {
     char* manager = Scaleform_HeapMH_GlobalRootMH;
     EnterCriticalSection(manager + 8);
-    ++*reinterpret_cast<int*>(reinterpret_cast<char*>(object) + 0x20);
+    ++((Scaleform::MemoryHeapMH*)object)->RefCount;
     LeaveCriticalSection(manager + 8);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_AddRef

@@ -6123,7 +6123,8 @@ public:
 
     char pad00[0x128];
     IMovementState positionSource;
-    char pad148[0x1f0];
+    char pad148[0x1E8];
+    CombatController* spMovementController; // +0x318
     char pad318[8];
     CombatController* pCombatController;
 };
@@ -6133,7 +6134,7 @@ extern NiPoint3& CombatUtilities_CalculateHeadingVector(float heading, NiPoint3&
 // src: PC_PDB_2019 0x140dafcc0
 bool Actor::GetLookAtVector(NiPoint3& arVector) const
 {
-    CombatController* link = *(CombatController**)((uint8_t*)this + 0x318);
+    CombatController* link = this->spMovementController;
     bool result = false;
     if (link) {
         IMovementQueryState* pqueryState = link->GetInterface(IMovementQueryState_TypeString);

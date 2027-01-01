@@ -5026,6 +5026,17 @@ void hksi_lua_getglobal(lua_State* s, const char* k)
 
 // @f4 0x141a517d0  Havok/script/vm/virtualmachine/lua_impl.inl:1191
 namespace ns_hkbInternal_hksi_lua_getmetatable {
+namespace hkbInternal
+{
+    struct lua_State
+    {
+        char pad0[0x80];
+        uint32_t m_cEnv_t; // +0x80
+        char pad84[0x4];
+        uint64_t m_cEnv_v; // +0x88
+    };
+}
+
 struct HksObject {
     uint64_t a;
     uint64_t v;
@@ -5070,8 +5081,8 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
         uint8_t* slot = s->m_apistack_base;
         uint8_t* up = *(uint8_t**)(slot - 8);
         uint64_t value = *(uint64_t*)(up + 0x18);
-        *(uint32_t*)((uint8_t*)s + 0x80) = 5;
-        *(uint64_t*)((uint8_t*)s + 0x88) = value;
+        ((hkbInternal::lua_State*)s)->m_cEnv_t = 5;
+        ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         obj = (const HksObject*)((uint8_t*)s + 0x80);
     } else {
         int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
@@ -6856,6 +6867,17 @@ int hksi_lua_cmp(hkbInternal::lua_State* s, int ix1, int ix2) {
 
 // @f4 0x141a52f40  Havok/script/vm/virtualmachine/lua_impl.inl:1275
 namespace ns_hkbInternal_hksi_lua_rawget {
+namespace hkbInternal
+{
+    struct lua_State
+    {
+        char pad0[0x80];
+        uint32_t m_cEnv_t; // +0x80
+        char pad84[0x4];
+        uint64_t m_cEnv_v; // +0x88
+    };
+}
+
 struct HksObject
 {
     uint32_t value;
@@ -6904,8 +6926,8 @@ void hksi_lua_rawget(lua_State* s, int index)
         HksObject* source = s->m_apistack_base;
         void* prior = *(void**)((uint8_t*)source - 8);
         uint64_t value = *(uint64_t*)((uint8_t*)prior + 0x18);
-        *(uint32_t*)((uint8_t*)s + 0x80) = 5;
-        *(uint64_t*)((uint8_t*)s + 0x88) = value;
+        ((hkbInternal::lua_State*)s)->m_cEnv_t = 5;
+        ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         entry = (const HksObject*)((uint8_t*)s + 0x80);
     }
     else

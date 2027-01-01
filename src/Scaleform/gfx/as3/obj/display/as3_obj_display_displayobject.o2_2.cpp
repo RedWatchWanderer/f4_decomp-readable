@@ -830,6 +830,27 @@ void Bitmap::Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataGet_SPtr(SP
 
 // @f4 0x1422574a0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:67
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataSet {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_display
+                {
+                    struct BitmapData
+                    {
+                        char pad0[0x50];
+                        void* pDefImpl; // +0x50
+                    };
+                }
+            }
+        }
+    }
+}
+
 struct Bitmap {
     uint64_t unk00;
     uint64_t _pRCC;
@@ -861,7 +882,7 @@ void Bitmap::bitmapDataSet(void* result, void* value)
     if (p60) {
         void* p70 = pBitmapData;
         if (p70)
-            p70 = *(void**)((char*)p70 + 0x50);
+            p70 = ((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)p70)->pDefImpl;
         Scaleform_GFx_AS3_AvmBitmap_SetResourceMovieDef(p60, p70);
     }
 
@@ -2003,6 +2024,27 @@ void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_AS3_Obj_Display_Al
 // @f4 0x142257990  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:339
 // src: PC_PDB_2019 0x142257990 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_display
+                {
+                    struct BitmapData
+                    {
+                        char pad0[0x20];
+                        unsigned long RefCount; // +0x20
+                    };
+                }
+            }
+        }
+    }
+}
+
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_display_BitmapData_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint8_t*);
@@ -2038,7 +2080,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_SPtr(uint8_t* self,
             if (((uint8_t)((uint8_t)t2 & (uint8_t)0x1) != (uint8_t)0x0)) {
                 *(uint64_t*)(result) = (t2 + 0xffffffffffffffffull);
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) & 0x3fffff) != 0)) {
+                if (((((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)t2)->RefCount & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }

@@ -5418,13 +5418,25 @@ ObjStruct::ObjStruct() {}
 
 // @f4 0x14272a0e0
 namespace ns_BSScript_UnlinkedTypes_ObjVariable_ctor_BSScriptCompiledScriptLoader {
+namespace BSScript
+{
+    namespace UnlinkedTypes
+    {
+        struct ObjVariable
+        {
+            char pad0[0x8];
+            unsigned int uiUserFlags; // +0x8
+        };
+    }
+}
+
 void BSFixedString_ctor_2(void*, void*);
 
 void* BSScript_UnlinkedTypes_ObjVariable_ctor_BSScriptCompiledScriptLoader(void* apArg1, void* apArg2)
 {
     BSFixedString_ctor_2(apArg1, apArg2);
     int value = *(int*)((uint8_t*)apArg2 + 8);
-    *(int*)((uint8_t*)apArg1 + 8) = value;
+    ((BSScript::UnlinkedTypes::ObjVariable*)apArg1)->uiUserFlags = value;
     uint8_t flag = *(uint8_t*)((uint8_t*)apArg2 + 0xc);
     *(uint8_t*)((uint8_t*)apArg1 + 0xc) = flag;
     return apArg1;

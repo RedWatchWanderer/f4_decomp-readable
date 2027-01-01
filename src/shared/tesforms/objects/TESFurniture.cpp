@@ -5395,9 +5395,23 @@ uint32_t MaskByteAt17FBy1(const uint8_t* fields) {
 // @f4 0x14031a1d0  shared/tesforms/objects/BGSMod_Object.h:276
 // movzx eax, byte ptr [rcx + 0xc5]. // src: reasoned name
 
+namespace BGSMod
+{
+    namespace Attachment
+    {
+        struct Mod
+        {
+            char pad0[0xC2];
+            unsigned char cTargetFormType; // +0xC2
+            char padC3[0x2];
+            char cPriority; // +0xC5
+        };
+    }
+}
+
 unsigned char BGSMod_Attachment_Mod_QPriority(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xc5);
+    return ((BGSMod::Attachment::Mod*)self)->cPriority;
 }
 
 // @f4 0x14031a1e0  shared/tesforms/objects/BGSMod_Object.h:270
@@ -5405,7 +5419,7 @@ unsigned char BGSMod_Attachment_Mod_QPriority(void* self, void* a2)
 
 unsigned char BGSMod_Attachment_Mod_QTarget(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xc2);
+    return ((BGSMod::Attachment::Mod*)self)->cTargetFormType;
 }
 
 // @f4 0x14031a1f0  bscore/BSTScatterTable.h:163

@@ -1211,9 +1211,18 @@ void* BSProceduralGeometry_Geometry_QTexCoords(void* self)
 // @f4 0x141cdd150  bsmain/BSProceduralGeometry.h:50
 // mov rax, qword ptr [rcx + 0x18]. // src: reasoned name
 
+namespace BSProceduralGeometry
+{
+    struct Geometry
+    {
+        char pad0[0x18];
+        void* pTriIndices; // +0x18
+    };
+}
+
 void* BSProceduralGeometry_Geometry_QTriIndices(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x18);
+    return ((BSProceduralGeometry::Geometry*)self)->pTriIndices;
 }
 
 // @f4 0x141cdd160  bsmain/BSProceduralGeometry.h:51

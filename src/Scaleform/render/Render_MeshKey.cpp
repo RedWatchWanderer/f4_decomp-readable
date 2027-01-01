@@ -1051,9 +1051,21 @@ Rect<float> MeshKeySet::GetCorrectBounds(const Matrix2x4<float>& m, float morphR
 
 // @f4 0x14236e380  Scaleform/render/Render_MeshKey.h:190
 // Scaleform_Render_MeshKeySet_GetData: forward a virtual call to the held object.
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct MeshKeySet
+        {
+            char pad0[0x20];
+            void* pDelegate; // +0x20
+        };
+    }
+}
+
 void Scaleform_Render_MeshKeySet_GetData(void* self)
 {
-    void* obj = *(void**)((char*)self + 0x20);
+    void* obj = ((Scaleform::Render::MeshKeySet*)self)->pDelegate;
     void** vt = *(void***)((char*)obj + 0x10);
     ((void(__fastcall*)(void*))vt[3])((char*)obj + 0x10);
 }

@@ -173,6 +173,24 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor(ObjectSlot* s
 // @f4 0x1421cc7d0  Scaleform/render/Render_States.h:185
 namespace ns_Scaleform_Render_UserDataState_Data_ctor {
 // rewrite: vol (insights L0646)
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace UserDataState
+        {
+            struct Data
+            {
+                char pad0[0x18];
+                float RendererFloat; // +0x18
+                bool BatchingDisabled; // +0x1C
+                char pad1D[0x3];
+                uint32_t Flags; // +0x20
+            };
+        }
+    }
+}
+
 
 // src: PC_PDB_2019 0x1421cc7d0 (declaration types; members are read and written at byte offsets)
 
@@ -191,9 +209,9 @@ uint64_t Scaleform_Render_UserDataState_Data_ctor(uint64_t self)
     ((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x8))->f = 1;
     *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_Render_UserDataState_Data_vftable;
     Scaleform_StringLH_ctor_SF_String((uint8_t*)(self + (uint64_t)0x10));
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x18) = 0;
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x1c) = (uint8_t)0x0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x20) = 0;
+    ((Scaleform::Render::UserDataState::Data*)self)->RendererFloat = 0;
+    ((Scaleform::Render::UserDataState::Data*)self)->BatchingDisabled = (uint8_t)0x0;
+    ((Scaleform::Render::UserDataState::Data*)self)->Flags = 0;
     return self;
 }
 }   // namespace ns_Scaleform_Render_UserDataState_Data_ctor

@@ -18986,6 +18986,21 @@ uint64_t Scaleform_GFx_AS3_TR_ReadValueMn_ctor(uint64_t self, uint64_t file, uin
 }
 
 // @f4 0x142062dc0  Scaleform/gfx/as3/as3_vmread.h:413
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            struct ReadValueMnObject
+            {
+                char pad0[0x8];
+                __int64 OpStack; // +0x8
+            };
+        }
+    }
+}
+
 void Scaleform_GFx_AS3_Multiname_ctor_VMFile(__int64, __int64, __int64, __int64);
 void Scaleform_GFx_AS3_StackReader_CheckObject(__int64, __int64, __int64);
 void Scaleform_GFx_AS3_StackReader_Read(__int64, __int64);
@@ -19006,7 +19021,7 @@ __int64 Scaleform_GFx_AS3_ReadValueMnObject_ctor(__int64 obj, __int64 obj2, __in
     *(__int64*)ptr2 += (__int64)-32;
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(ptr3, obj2, value, value2);
     Scaleform_GFx_AS3_StackReader_Read(obj, obj + 48);
-    __int64 ptr5 = *(__int64*)((char*)obj + 8);
+    __int64 ptr5 = ((Scaleform::GFx::AS3::ReadValueMnObject*)obj)->OpStack;
     __int64 ptr6 = obj + 96;
     *(int*)ptr6 = (unsigned int)*(int*)*(__int64*)ptr5;
     *(__int64*)((char*)ptr6 + 8) = *(__int64*)((char*)*(__int64*)ptr5 + 8);
