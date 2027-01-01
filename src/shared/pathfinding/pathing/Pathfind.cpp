@@ -8083,7 +8083,7 @@ public:
     void* unk10;            // +0x10
     Base f18;      // +0x18
 
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3);
+    bool BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3);
 };
 
 struct FunctorF {
@@ -8093,7 +8093,7 @@ struct FunctorF {
 
 extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
 
-void Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
+bool Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     FunctorF functor;
     functor.owner = this;
@@ -8104,6 +8104,7 @@ void Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(ui
     if (bres && aiInitialSize != 0) {
         f18.iSize = aiInitialSize;
     }
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup
 

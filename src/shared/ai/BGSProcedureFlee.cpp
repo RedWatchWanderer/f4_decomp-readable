@@ -3682,11 +3682,10 @@ struct vc0 {
 };
 
 
-void IMovementState_GetMovementRadius(__int64 self)
+float IMovementState_GetMovementRadius(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetMovementRadius();
-    return;
+    return ((vc0*)((__int64)(self)))->DoGetMovementRadius();
 }
 
 // @f4 0x1406d85a0  shared/ai/BGSProcedure.h:354

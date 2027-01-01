@@ -182765,7 +182765,7 @@
 },
 {
 "address":"0x1406d8590",
-"symbol":"?IMovementState_GetMovementRadius@@YAX_J@Z",
+"symbol":"?IMovementState_GetMovementRadius@@YAM_J@Z",
 "size":7
 },
 {

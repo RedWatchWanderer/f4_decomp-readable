@@ -86873,7 +86873,7 @@
 },
 {
 "address":"0x1407750b0",
-"symbol":"?BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup@Cls@ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup@@QEAAXII@Z",
+"symbol":"?BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup@Cls@ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup@@QEAA_NII@Z",
 "size":87
 },
 {
@@ -218333,7 +218333,7 @@
 },
 {
 "address":"0x14061e1c0",
-"symbol":"?TESTopic_GetFormEditorIDLength@ns_TESTopic_GetFormEditorIDLength@@YAXPEAUTESTopic@1@@Z",
+"symbol":"?TESTopic_GetFormEditorIDLength@ns_TESTopic_GetFormEditorIDLength@@YAIPEAUTESTopic@1@@Z",
 "size":9
 },
 {

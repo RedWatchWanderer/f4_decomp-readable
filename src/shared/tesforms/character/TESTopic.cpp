@@ -3165,9 +3165,9 @@ struct TESTopic
 
 int BSFixedString_QLength(void*);
 
-void TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
+unsigned int TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
 {
-    BSFixedString_QLength(&apArg1->cFormEditorID);
+    return BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 }   // namespace ns_TESTopic_GetFormEditorIDLength
 

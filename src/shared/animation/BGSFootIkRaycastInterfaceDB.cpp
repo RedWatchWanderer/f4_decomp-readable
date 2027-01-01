@@ -3843,14 +3843,14 @@ struct HashMap {
 };
 
 // Removes the entry for the given key from the map.
-void BSTHashMapBase_RemoveAt_hkbCharacter(HashMap* map, void** aKey, void* value)
+bool BSTHashMapBase_RemoveAt_hkbCharacter(HashMap* map, void** aKey, void* value)
 {
     ScatterTable* table = &map->table;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     ExtractValueFunctor functor;
     functor.pValueStore = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(table, table->entries, hash, aKey, &functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(table, table->entries, hash, aKey, &functor);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_hkbCharacter
 

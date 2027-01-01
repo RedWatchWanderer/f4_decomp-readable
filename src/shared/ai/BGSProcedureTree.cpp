@@ -1581,12 +1581,13 @@ struct BGSProcedureTreeBranch
     uint32_t ChildrenA_iSize;
 };
 
-void BGSProcedureTreeBranch_GetCanSucceed(const BGSProcedureTreeBranch* container)
+bool BGSProcedureTreeBranch_GetCanSucceed(const BGSProcedureTreeBranch* container)
 {
     uint32_t ichildrenCount = container->ChildrenA_iSize;
     bool bresult = false;
     for (uint32_t i = 0; i < ichildrenCount && !bresult; ++i)
         bresult = container->ChildrenA_pBuffer[i]->GetCanSucceed();
+    return bresult;
 }
 }   // namespace ns_BGSProcedureTreeBranch_GetCanSucceed
 
