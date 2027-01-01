@@ -3138,7 +3138,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureGuardParamTypes(
 
 // @f4 0x1406e3d20  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureGuardAreaParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureGuardAreaParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
@@ -3168,7 +3168,7 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTy
 
 // @f4 0x1406e3d40  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureGuardParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureGuardParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

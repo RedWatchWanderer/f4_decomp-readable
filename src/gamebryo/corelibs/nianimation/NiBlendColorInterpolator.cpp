@@ -223,7 +223,7 @@ extern "C" NiBlendColorInterpolator* NiBlendColorInterpolator_ctor(NiBlendColorI
 }   // namespace ns_NiBlendColorInterpolator_ctor
 
 // @f4 0x141c31e60  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:43
-// NiBlendColorInterpolator_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
+// NiBlendColorInterpolator_InterpolatorIsCorrectType: calls IsColorAValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner_141c31e60 {
 public:

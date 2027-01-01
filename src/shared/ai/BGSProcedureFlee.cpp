@@ -3736,7 +3736,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFleeParamTypes(v
 
 // @f4 0x1406d8620  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFleeParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureFleeParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

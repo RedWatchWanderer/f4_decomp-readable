@@ -3870,7 +3870,7 @@ void* GetIndexedObjectRecord(void* context, unsigned int iparamIndex)
 
 // @f4 0x1406fd720  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureSandboxParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureSandboxParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

@@ -447,7 +447,7 @@ void hkReferencedObjectLock_dtor(uint64_t *self)
 
 // @f4 0x1414ba4f0  Havok/common/base/object/HkReferencedObject.cpp:47
 namespace ns_hkReferencedObjectLock_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -6796,7 +6796,7 @@ unsigned char TESForm::GetMustBeVisibleDistant() const
 
 // @f4 0x14042b390  shared/tesforms/world/TESObjectREFR.h:556
 namespace ns_TESObjectREFR_GetMustUpdate {
-// TESObjectREFR_GetMustUpdate: calls virtual function 37 of the object held at +0xE0.
+// TESObjectREFR_GetMustUpdate: calls GetMustUpdate of the object held at +0xE0.
 // src: reasoned (name unknown)
 class TESBoundObject {
 public:

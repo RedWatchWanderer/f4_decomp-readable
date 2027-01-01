@@ -1073,7 +1073,7 @@ void* BGSProcedureTyped_QExpectedParamType_kProcedureWaitParamTypes(void* self, 
 
 // @f4 0x140714bd0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureWaitParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureWaitParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureWaitParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureWaitParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureWaitParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

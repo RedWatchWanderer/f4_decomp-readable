@@ -1065,7 +1065,7 @@ void hkPseudoRandomGenerator_operator_new(void)
 
 // @f4 0x141745a10  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:24
 namespace ns_hkaDefaultAnimationControl_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1095,7 +1095,7 @@ void hkaDefaultAnimationControl_operator_new(unsigned long long nbytes)
 
 // @f4 0x141745a40  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.h:45
 namespace ns_hkbBehaviorGraph_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1140,7 +1140,7 @@ void hkbNodeInfo_operator_new(void)
 
 // @f4 0x141745ac0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphInternalState.h:24
 namespace ns_hkbNodeInternalStateInfo_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1170,7 +1170,7 @@ void hkbNodeInternalStateInfo_operator_new(unsigned long long nbytes)
 
 // @f4 0x141745af0  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.h:175
 namespace ns_hkbReferencedGeneratorSyncInfo_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1200,7 +1200,7 @@ void hkbReferencedGeneratorSyncInfo_operator_new(unsigned long long nbytes)
 
 // @f4 0x141745b20  Havok/behavior/behavior/variables/hkbVariableValueSet.h:23
 namespace ns_hkbVariableValueSet_operator_new_hkbBehaviorGraph {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

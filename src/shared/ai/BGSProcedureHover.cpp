@@ -1754,7 +1754,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureHoverParamTypes(
 
 // @f4 0x1406e6df0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureHoverParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureHoverParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

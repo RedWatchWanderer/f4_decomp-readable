@@ -13449,7 +13449,7 @@ struct QuickContainerGroupedStack
     BSTArray<uint16_t, BSTSmallArrayHeapAllocator<8> > aStackIDs;
 };
 
-// The owner the grouping lambda asks whether a stack belongs in the list (virtual slot 53).
+// The owner the grouping lambda asks whether a stack belongs in the list.
 class ExamineMenu
 {
 public:

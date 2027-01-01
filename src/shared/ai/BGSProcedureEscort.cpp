@@ -2549,7 +2549,7 @@ const char* BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes(cons
 
 // @f4 0x1406d1890  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureEscortParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureEscortParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

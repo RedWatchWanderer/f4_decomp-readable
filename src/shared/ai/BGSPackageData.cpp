@@ -1513,7 +1513,7 @@ const BSFixedString& BGSPackageDataLocationWrapper::GetTypeName() const
 
 // @f4 0x1406aa1d0  shared/ai/BGSPackageData.cpp:456
 namespace ns_BGSPackageDataLocationWrapper_AllocateLocation {
-// BGSPackageDataLocationWrapper_AllocateLocation: calls virtual function 1 of the object held at +0x10.
+// BGSPackageDataLocationWrapper_AllocateLocation: calls Clone of the object held at +0x10.
 // src: reasoned (name unknown)
 class IAIWorldLocation {
 public:

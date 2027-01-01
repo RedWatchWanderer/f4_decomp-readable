@@ -2060,7 +2060,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1417be850  Havok/common/visualize/shape/hkDisplayCapsule.h:17
 namespace ns_hkDisplayCapsule_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2090,7 +2090,7 @@ void hkDisplayCapsule_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417be880  Havok/common/visualize/shape/hkDisplayConvex.h:17
 namespace ns_hkDisplayConvex_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2120,7 +2120,7 @@ void hkDisplayConvex_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417be8b0  Havok/common/visualize/shape/hkDisplaySphere.h:17
 namespace ns_hkDisplaySphere_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2150,7 +2150,7 @@ void hkDisplaySphere_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417be8e0  Havok/common/visualize/shape/hkDisplayWireframe.h:17
 namespace ns_hkDisplayWireframe_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2180,7 +2180,7 @@ void hkDisplayWireframe_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417be910  Havok/common/base/types/geometry/hkGeometry.h:30
 namespace ns_hkGeometry_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -231,7 +231,7 @@ NiBlendFloatInterpolator* NiBlendFloatInterpolator_ctor(NiBlendFloatInterpolator
 }
 
 // @f4 0x141c254b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:43
-// NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
+// NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls IsFloatValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:

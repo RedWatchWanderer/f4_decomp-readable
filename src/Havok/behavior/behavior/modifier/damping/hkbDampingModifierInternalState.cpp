@@ -144,7 +144,7 @@ hkbDampingModifierInternalState* hkbDampingModifierInternalState_ctor(hkbDamping
 
 // @f4 0x141fcb1a0  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:24
 namespace ns_hkbDampingModifierInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

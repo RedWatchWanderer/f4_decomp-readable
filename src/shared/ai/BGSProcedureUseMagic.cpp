@@ -2757,7 +2757,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseMagicParamTyp
 
 // @f4 0x14070ec30  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureUseMagicParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureUseMagicParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

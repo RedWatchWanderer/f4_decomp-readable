@@ -2080,7 +2080,7 @@ void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new(void)
 
 // @f4 0x141f175d0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.h:35
 namespace ns_hkcdPlanarGeometry_VertexStorage_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

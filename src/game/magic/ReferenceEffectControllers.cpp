@@ -1075,7 +1075,7 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 
 // @f4 0x140c7d7e0  game/magic/ReferenceEffectControllers.cpp:425
 namespace ns_ActiveEffectReferenceEffectController_HandleEvent {
-// ActiveEffectReferenceEffectController_HandleEvent: calls virtual function 16 of the object held at +0x08.
+// ActiveEffectReferenceEffectController_HandleEvent: calls HandleEvent of the object held at +0x08.
 // src: reasoned (name unknown)
 class ActiveEffect {
 public:
@@ -1163,7 +1163,7 @@ float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReference
 
 // @f4 0x140c7d870  game/magic/ReferenceEffectControllers.cpp:456
 namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot {
-// ActiveEffectReferenceEffectController_SwitchAttachedRoot: calls virtual function 17 of the object held at +0x08.
+// ActiveEffectReferenceEffectController_SwitchAttachedRoot: calls SwitchAttachedRoot of the object held at +0x08.
 // src: reasoned (name unknown)
 class ActiveEffect {
 public:

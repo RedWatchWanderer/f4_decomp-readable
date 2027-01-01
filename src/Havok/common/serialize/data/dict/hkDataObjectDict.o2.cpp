@@ -433,7 +433,7 @@ void* VecArrayImplementation_getWorld(const VecArrayImplementation* self) {
 
 // @f4 0x1417d4e50  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1667
 namespace ns_ArrayOfTuplesImplementation_View_getWorld {
-// ArrayOfTuplesImplementation_View_getWorld: calls virtual function 7 of the object held at +0x10.
+// ArrayOfTuplesImplementation_View_getWorld: calls getWorld of the object held at +0x10.
 // src: reasoned (name unknown)
 class ArrayOfTuplesImplementation {
 public:

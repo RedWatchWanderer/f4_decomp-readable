@@ -719,7 +719,7 @@ bool PowerArmorModMenu::GetCanRepairSelectedItem()
 
 // @f4 0x140ba34c0  game/interface/menus/PowerArmorModMenu.cpp:176
 namespace ns_PowerArmorModMenu_GetCurrent3D {
-// PowerArmorModMenu_GetCurrent3D: calls virtual function 140 of the object held at +0x2F8.
+// PowerArmorModMenu_GetCurrent3D: calls Get3D of the object held at +0x2F8.
 // src: reasoned (name unknown)
 class TESObjectREFR {
 public:

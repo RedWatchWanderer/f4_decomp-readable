@@ -2528,7 +2528,7 @@ void hkbSharedEventQueue_dtor(hkbSharedEventQueue* buffer)
 
 // @f4 0x1418c5490  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:60
 namespace ns_hkbAttachmentFixupSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2573,7 +2573,7 @@ void hkbAttachmentManager_operator_new(void)
 
 // @f4 0x1418c54f0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:45
 namespace ns_hkbAttachmentSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2603,7 +2603,7 @@ void hkbAttachmentSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5520  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:94
 namespace ns_hkbCharacterControllerSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2633,7 +2633,7 @@ void hkbCharacterControllerSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5560  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:143
 namespace ns_hkbDockingSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2663,7 +2663,7 @@ void hkbDockingSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5590  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:113
 namespace ns_hkbFootIkSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2693,7 +2693,7 @@ void hkbFootIkSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c55c0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:133
 namespace ns_hkbHandIkFixupSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2723,7 +2723,7 @@ void hkbHandIkFixupSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c55f0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:123
 namespace ns_hkbHandIkSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2753,7 +2753,7 @@ void hkbHandIkSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5620  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:76
 namespace ns_hkbRagdollSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

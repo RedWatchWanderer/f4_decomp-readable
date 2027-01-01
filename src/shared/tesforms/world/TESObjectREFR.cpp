@@ -4269,7 +4269,7 @@ void TESObjectREFR_SetFullLODRef(TESObjectREFR* ref, bool abVal) {
 
 // @f4 0x1403f3c90  shared/tesforms/world/TESObjectREFR.cpp:4887
 namespace ns_TESObjectREFR_GetDangerous {
-// TESObjectREFR_GetDangerous: calls virtual function 32 of the object held at +0xE0.
+// TESObjectREFR_GetDangerous: calls GetDangerous of the object held at +0xE0.
 // src: reasoned (name unknown)
 class TESBoundObject {
 public:
@@ -18360,7 +18360,7 @@ void TESObjectREFR::TESObjectREFR_Get3D_BSScrapArray()
 
 // @f4 0x140407d60  shared/tesforms/world/TESObjectREFR.cpp:7612
 namespace ns_TESObjectREFR_GetRandomAnim {
-// TESObjectREFR_GetRandomAnim: calls virtual function 28 of the object held at +0xE0.
+// TESObjectREFR_GetRandomAnim: calls GetRandomAnim of the object held at +0xE0.
 // src: reasoned (name unknown)
 class TESBoundObject {
 public:

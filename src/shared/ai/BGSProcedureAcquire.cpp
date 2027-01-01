@@ -1880,7 +1880,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureAcquireParamType
 
 // @f4 0x1406c3820  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureAcquireParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureAcquireParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

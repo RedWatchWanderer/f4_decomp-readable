@@ -1758,7 +1758,7 @@ const void* BGSProcedureTyped_QExpectedParamType_kProcedureDoneParamTypes(Contex
 
 // @f4 0x1406c18a0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureDoneParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureDoneParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

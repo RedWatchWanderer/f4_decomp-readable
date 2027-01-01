@@ -6410,7 +6410,7 @@ void* hkPointerMap_int_int_hkContainerHeapAllocator_operator_new()
 
 // @f4 0x1418a1cf0  Havok/behavior/behavior/statemachine/hkbStateMachine.h:471
 namespace ns_hkbStateMachine_EventPropertyArray_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -6440,7 +6440,7 @@ void hkbStateMachine_EventPropertyArray_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418a1d20  Havok/behavior/behavior/statemachine/hkbStateMachine.h:491
 namespace ns_hkbStateMachine_StateInfo_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -6470,7 +6470,7 @@ void hkbStateMachine_StateInfo_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418a1d50  Havok/behavior/behavior/statemachine/hkbStateMachine.h:49
 namespace ns_hkbStateMachine_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

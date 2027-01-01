@@ -1573,7 +1573,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamT
 
 // @f4 0x1406da2d0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFlightGrabParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureFlightGrabParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

@@ -404,7 +404,7 @@ CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor()
 }   // namespace ns_NiColorExtraDataController_ctor
 
 // @f4 0x141c3a1c0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:100
-// NiColorExtraDataController_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
+// NiColorExtraDataController_InterpolatorIsCorrectType: calls IsColorAValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:

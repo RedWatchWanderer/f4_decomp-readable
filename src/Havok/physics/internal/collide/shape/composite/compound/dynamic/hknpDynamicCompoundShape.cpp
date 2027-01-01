@@ -25241,7 +25241,7 @@ SlotRecord* hkArray::append() {
 
 // @f4 0x14153d010  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:407
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals: calls virtual function 6 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals: calls getHits of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -25431,7 +25431,7 @@ layout::hkcdDynamicTree_Codec32* hkcdDynamicTree_DynamicStorage_getNodesBuffer_h
 
 // @f4 0x14153d0d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:402
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals: calls virtual function 5 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals: calls getNumHits of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -25655,7 +25655,7 @@ uint32_t hkIntVector_getU32(const uint32_t* values, int32_t index) {
 
 // @f4 0x14153d170  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:397
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals: calls virtual function 4 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals: calls hasHit of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -27591,7 +27591,7 @@ namespace hkcdDynamicTree
 
 // @f4 0x141541b10  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:392
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals: calls virtual function 2 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals: calls reset of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:

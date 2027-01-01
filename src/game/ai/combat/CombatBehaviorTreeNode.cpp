@@ -327,7 +327,7 @@ void CombatBehaviorTreeNode::SetParent(CombatBehaviorTreeNode* apParent) {
 
 // @f4 0x1410cbc40  game/ai/combat/CombatBehaviorTreeNode.cpp:220
 namespace ns_CombatBehaviorTreeWrapperNode_GetName {
-// CombatBehaviorTreeWrapperNode_GetName: calls virtual function 1 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_GetName: calls GetName of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -354,7 +354,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_GetName()
 
 // @f4 0x1410cbc60  game/ai/combat/CombatBehaviorTreeNode.cpp:221
 namespace ns_CombatBehaviorTreeWrapperNode_Enter {
-// CombatBehaviorTreeWrapperNode_Enter: calls virtual function 2 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_Enter: calls Enter of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -382,7 +382,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Enter()
 
 // @f4 0x1410cbc80  game/ai/combat/CombatBehaviorTreeNode.cpp:222
 namespace ns_CombatBehaviorTreeWrapperNode_Exit {
-// CombatBehaviorTreeWrapperNode_Exit: calls virtual function 3 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_Exit: calls Exit of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -411,7 +411,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Exit()
 
 // @f4 0x1410cbca0  game/ai/combat/CombatBehaviorTreeNode.cpp:223
 namespace ns_CombatBehaviorTreeWrapperNode_Update {
-// CombatBehaviorTreeWrapperNode_Update: calls virtual function 4 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_Update: calls Update of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -441,7 +441,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Update()
 
 // @f4 0x1410cbcc0  game/ai/combat/CombatBehaviorTreeNode.cpp:224
 namespace ns_CombatBehaviorTreeWrapperNode_Abort {
-// CombatBehaviorTreeWrapperNode_Abort: calls virtual function 5 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_Abort: calls Abort of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -472,7 +472,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Abort()
 
 // @f4 0x1410cbce0  game/ai/combat/CombatBehaviorTreeNode.cpp:226
 namespace ns_CombatBehaviorTreeWrapperNode_SaveGame {
-// CombatBehaviorTreeWrapperNode_SaveGame: calls virtual function 6 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_SaveGame: calls SaveGame of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -504,7 +504,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_SaveGame()
 
 // @f4 0x1410cbd00  game/ai/combat/CombatBehaviorTreeNode.cpp:227
 namespace ns_CombatBehaviorTreeWrapperNode_LoadGame {
-// CombatBehaviorTreeWrapperNode_LoadGame: calls virtual function 7 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_LoadGame: calls LoadGame of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -537,7 +537,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_LoadGame()
 
 // @f4 0x1410cbd20  game/ai/combat/CombatBehaviorTreeNode.cpp:233
 namespace ns_CombatBehaviorTreeWrapperNode_Validate {
-// CombatBehaviorTreeWrapperNode_Validate: calls virtual function 8 of the object held at +0x28.
+// CombatBehaviorTreeWrapperNode_Validate: calls Validate of the object held at +0x28.
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:

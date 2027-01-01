@@ -1525,7 +1525,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureHoldPositionPara
 
 // @f4 0x1406e5020  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureHoldPositionParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureHoldPositionParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

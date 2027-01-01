@@ -4206,7 +4206,7 @@ void ArrayDataBase<Render::FillStyleType, AllocatorGH<Render::FillStyleType, 259
 
 // @f4 0x14231dd50  Scaleform/gfx/GFx_ShapeSwf.h:245
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal {
-// Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls virtual function 14 of the object held at +0x28.
+// Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls SetRectBoundsLocal of the object held at +0x28.
 // src: reasoned (name unknown)
 class ShapeDataBase {
 public:

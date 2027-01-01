@@ -179,7 +179,7 @@ ConstructedObject* NiBoolInterpController_ctor(ConstructedObject* object)
 }
 
 // @f4 0x141c55860  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:67
-// NiBoolInterpController_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
+// NiBoolInterpController_InterpolatorIsCorrectType: calls IsBoolValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:

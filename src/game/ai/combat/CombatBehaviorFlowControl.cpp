@@ -543,7 +543,7 @@ bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* apNode)
 
 // @f4 0x1410c3fe0  game/ai/combat/CombatBehaviorFlowControl.cpp:345
 namespace ns_IndexChildSelector_SelectChild {
-// IndexChildSelector_SelectChild: calls virtual function 10 of the given object (this object is not used).
+// IndexChildSelector_SelectChild: calls GetValue of the given object (this object is not used).
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:

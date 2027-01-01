@@ -5077,7 +5077,7 @@ void *Scaleform_Render_RenderQueueProcessor_GetEmitItemBuffer(void *object) {
 
 // @f4 0x14232d000  Scaleform/render/Render_Primitive.h:1191
 namespace ns_Scaleform_Render_ComplexMesh_GetFillCount {
-// Scaleform_Render_ComplexMesh_GetFillCount: calls virtual function 10 of the object held at +0x58.
+// Scaleform_Render_ComplexMesh_GetFillCount: calls GetFillCount of the object held at +0x58.
 // src: reasoned (name unknown)
 class MeshProvider {
 public:

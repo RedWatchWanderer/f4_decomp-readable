@@ -720,7 +720,7 @@ void BGSProcedureTreeProcedure_Process_Visitor::BGSProcedureTreeProcedure_Proces
 
 // @f4 0x140705cd0  shared/ai/BGSProcedureTree.cpp:256
 namespace ns_BGSProcedureTreeProcedure_Validate {
-// BGSProcedureTreeProcedure_Validate: calls virtual function 6 of the object held at +0x10.
+// BGSProcedureTreeProcedure_Validate: calls Validate of the object held at +0x10.
 // src: reasoned (name unknown)
 class IProcedure {
 public:
@@ -749,7 +749,7 @@ void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_Validate()
 
 // @f4 0x140705cf0  shared/ai/BGSProcedureTree.cpp:262
 namespace ns_BGSProcedureTreeProcedure_ValidateExecState {
-// BGSProcedureTreeProcedure_ValidateExecState: calls virtual function 7 of the object held at +0x10.
+// BGSProcedureTreeProcedure_ValidateExecState: calls ValidateExecState of the object held at +0x10.
 // src: reasoned (name unknown)
 class IProcedure {
 public:
@@ -833,7 +833,7 @@ void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetParameterListToPoin
 
 // @f4 0x140705d30  shared/ai/BGSProcedureTree.cpp:280
 namespace ns_BGSProcedureTreeProcedure_CreateExecState {
-// BGSProcedureTreeProcedure_CreateExecState: calls virtual function 8 of the object held at +0x10.
+// BGSProcedureTreeProcedure_CreateExecState: calls CreateExecState of the object held at +0x10.
 // src: reasoned (name unknown)
 class IProcedure {
 public:
@@ -980,7 +980,7 @@ extern "C" void BGSProcedureTreeProcedure_ReceiveVisitor(Obj* self, Obj* arVisit
 
 // @f4 0x140705e00  shared/ai/BGSProcedureTree.cpp:288
 namespace ns_BGSProcedureTreeProcedure_GetFlagOverrides {
-// BGSProcedureTreeProcedure_GetFlagOverrides: calls virtual function 28 of the object held at +0x10.
+// BGSProcedureTreeProcedure_GetFlagOverrides: calls GetFlagOverrides of the object held at +0x10.
 // src: reasoned (name unknown)
 class IProcedure {
 public:
@@ -1031,7 +1031,7 @@ void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetFlagOverrides()
 
 // @f4 0x140705e20  shared/ai/BGSProcedureTree.cpp:293
 namespace ns_BGSProcedureTreeProcedure_SetFlagOverrides {
-// BGSProcedureTreeProcedure_SetFlagOverrides: calls virtual function 29 of the object held at +0x10.
+// BGSProcedureTreeProcedure_SetFlagOverrides: calls SetFlagOverrides of the object held at +0x10.
 // src: reasoned (name unknown)
 class IProcedure {
 public:

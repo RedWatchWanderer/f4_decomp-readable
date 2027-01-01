@@ -8897,7 +8897,7 @@ int Actor::Actor_GetAnimationSex()
 
 // @f4 0x140d746a0  game/ai/Actor.cpp:2301
 namespace ns_Actor_IsAutoCalc {
-// Actor_IsAutoCalc: calls virtual function 76 of the object held at +0xE0.
+// Actor_IsAutoCalc: calls IsAutoCalc of the object held at +0xE0.
 // src: reasoned (name unknown)
 class TESBoundObject {
 public:

@@ -1333,7 +1333,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureForceGreetParamT
 
 // @f4 0x1406e1a30  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureForceGreetParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureForceGreetParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

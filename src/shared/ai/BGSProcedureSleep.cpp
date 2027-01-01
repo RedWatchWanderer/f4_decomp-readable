@@ -2950,7 +2950,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSleepParamTypes(
 
 // @f4 0x140701f70  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureSitParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureSitParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
@@ -2980,7 +2980,7 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes(ui
 
 // @f4 0x140701f90  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureSleepParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureSleepParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

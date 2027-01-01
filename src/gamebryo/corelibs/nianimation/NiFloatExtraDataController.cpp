@@ -414,7 +414,7 @@ CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor()
 
 // @f4 0x141c25bd0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:100
 namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType {
-// NiFloatExtraDataController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
+// NiFloatExtraDataController_InterpolatorIsCorrectType: calls IsFloatValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class NiInterpolator {
 public:

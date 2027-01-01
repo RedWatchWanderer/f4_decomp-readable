@@ -2415,7 +2415,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureTravelParamTypes
 
 // @f4 0x140705670  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureTravelParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureTravelParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

@@ -8240,7 +8240,7 @@ float FontData::GetAdvance(unsigned glyphIndex) const
 
 // @f4 0x14230a220  Scaleform/gfx/GFx_FontResource.h:469
 namespace ns_Scaleform_GFx_FontDataBound_GetAdvance {
-// Scaleform_GFx_FontDataBound_GetAdvance: calls virtual function 3 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetAdvance: calls GetAdvance of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -9134,7 +9134,7 @@ int Scaleform_GFx_CompactedFont_GetFontFlags(const Scaleform_GFx_CompactedFont* 
 
 // @f4 0x14230ad60  Scaleform/gfx/GFx_FontResource.h:477
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphBounds {
-// Scaleform_GFx_FontDataBound_GetGlyphBounds: calls virtual function 7 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphBounds: calls GetGlyphBounds of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -9278,7 +9278,7 @@ float FontData::GetGlyphHeight(unsigned int glyphIndex) const
 
 // @f4 0x14230afc0  Scaleform/gfx/GFx_FontResource.h:475
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphHeight {
-// Scaleform_GFx_FontDataBound_GetGlyphHeight: calls virtual function 6 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphHeight: calls GetGlyphHeight of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -9627,7 +9627,7 @@ int FontData::GetGlyphIndex(unsigned short code)
 
 // @f4 0x14230b240  Scaleform/gfx/GFx_FontResource.h:467
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphIndex {
-// Scaleform_GFx_FontDataBound_GetGlyphIndex: calls virtual function 2 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphIndex: calls GetGlyphIndex of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -9885,7 +9885,7 @@ float Scaleform_GFx_FontData_GetGlyphWidth(FontData* self, unsigned int glyphInd
 
 // @f4 0x14230b660  Scaleform/gfx/GFx_FontResource.h:474
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphWidth {
-// Scaleform_GFx_FontDataBound_GetGlyphWidth: calls virtual function 5 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphWidth: calls GetGlyphWidth of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10199,7 +10199,7 @@ namespace Scaleform
 
 // @f4 0x14230bbc0  Scaleform/gfx/GFx_FontResource.h:471
 namespace ns_Scaleform_GFx_FontDataBound_GetKerningAdjustment {
-// Scaleform_GFx_FontDataBound_GetKerningAdjustment: calls virtual function 4 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetKerningAdjustment: calls GetKerningAdjustment of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10415,7 +10415,7 @@ void* Scaleform_GFx_FontData_GetName(FontData* self)
 
 // @f4 0x14230bd00  Scaleform/gfx/GFx_FontResource.h:461
 namespace ns_Scaleform_GFx_FontDataBound_GetName {
-// Scaleform_GFx_FontDataBound_GetName: calls virtual function 1 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetName: calls GetName of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10709,7 +10709,7 @@ void* IndexedEntries::Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int
 
 // @f4 0x14230bdf0  Scaleform/gfx/GFx_FontResource.h:507
 namespace ns_Scaleform_GFx_FontDataBound_GetPermanentGlyphShape {
-// Scaleform_GFx_FontDataBound_GetPermanentGlyphShape: calls virtual function 14 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetPermanentGlyphShape: calls GetPermanentGlyphShape of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10953,7 +10953,7 @@ bool Scaleform_Render_Font_GetTemporaryGlyphShape()
 
 // @f4 0x14230bf20  Scaleform/gfx/GFx_FontResource.h:516
 namespace ns_Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape {
-// Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape: calls virtual function 15 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape: calls GetTemporaryGlyphShape of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -11307,7 +11307,7 @@ float Scaleform_GFx_FontData_GetTextureGlyphHeight(FontData* object)
 
 // @f4 0x14230c0b0  Scaleform/gfx/GFx_FontResource.h:501
 namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphHeight {
-// Scaleform_GFx_FontDataBound_GetTextureGlyphHeight: calls virtual function 13 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetTextureGlyphHeight: calls GetTextureGlyphHeight of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -11703,7 +11703,7 @@ bool Scaleform_Render_Font_IsHintedRasterGlyph()
 
 // @f4 0x14230c210  Scaleform/gfx/GFx_FontResource.h:489
 namespace ns_Scaleform_GFx_FontDataBound_IsHintedRasterGlyph {
-// Scaleform_GFx_FontDataBound_IsHintedRasterGlyph: calls virtual function 9 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_IsHintedRasterGlyph: calls IsHintedRasterGlyph of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -11747,7 +11747,7 @@ bool Scaleform_Render_Font_IsHintedVectorGlyph()
 
 // @f4 0x14230c230  Scaleform/gfx/GFx_FontResource.h:483
 namespace ns_Scaleform_GFx_FontDataBound_IsHintedVectorGlyph {
-// Scaleform_GFx_FontDataBound_IsHintedVectorGlyph: calls virtual function 8 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_IsHintedVectorGlyph: calls IsHintedVectorGlyph of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:

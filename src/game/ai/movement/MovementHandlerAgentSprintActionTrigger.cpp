@@ -435,7 +435,7 @@ void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSpr
 
 // @f4 0x140f39dd0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:305
 namespace ns_MovementHandlerAgentSprintActionTrigger_GetIsSprinting {
-// MovementHandlerAgentSprintActionTrigger_GetIsSprinting: calls virtual function 31 of the object held at +0x10.
+// MovementHandlerAgentSprintActionTrigger_GetIsSprinting: calls DoGetSprinting of the object held at +0x10.
 // src: reasoned (name unknown)
 class IMovementState {
 public:

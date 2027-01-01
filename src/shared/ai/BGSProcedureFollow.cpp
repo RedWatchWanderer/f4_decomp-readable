@@ -3642,7 +3642,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFollowToParamTyp
 
 // @f4 0x1406e0ab0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFollowParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureFollowParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
@@ -3672,7 +3672,7 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes
 
 // @f4 0x1406e0ad0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFollowToParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureFollowToParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:

@@ -2044,7 +2044,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureOrbitParamTypes(
 
 // @f4 0x1406ebe20  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureOrbitParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureOrbitParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
