@@ -118036,7 +118036,7 @@
 },
 {
 "address":"0x140686cc0",
-"symbol":"?BSTScrapHashMap_BSFixedString_NiAVObject_ctor@@YAPEAXPEAX@Z",
+"symbol":"?BSTScrapHashMap_BSFixedString_NiAVObject_ctor@@YAPEAXPEAXI@Z",
 "size":27
 },
 {
@@ -305423,7 +305423,7 @@
 },
 {
 "address":"0x1401cb420",
-"symbol":"?BSTScatterTable_ctor_BSClonePools@@YAPEAXPEAX@Z",
+"symbol":"?BSTScatterTable_ctor_BSClonePools@@YAPEAXPEAXI@Z",
 "size":23
 },
 {

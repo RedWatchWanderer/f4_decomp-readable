@@ -1787,12 +1787,12 @@ void* BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject(BSTScatterTabl
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject
 
 // @f4 0x140686cc0  bscore/bstscraphashmap.h:83
-void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void*);
+void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_NiAVObject_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_NiAVObject_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_NiAVObject(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_NiAVObject(ptr, auiBaseSize);
     return apArg1;
 }
 

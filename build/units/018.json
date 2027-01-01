@@ -11887,7 +11887,7 @@
 },
 {
 "address":"0x1402d9dd0",
-"symbol":"?BSTScatterTable_ctor_BGSSoundCategory@@YAPEAXPEAX@Z",
+"symbol":"?BSTScatterTable_ctor_BGSSoundCategory@@YAPEAXPEAXI@Z",
 "size":23
 },
 {

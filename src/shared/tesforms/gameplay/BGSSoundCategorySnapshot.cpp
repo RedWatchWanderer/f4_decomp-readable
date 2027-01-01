@@ -902,11 +902,11 @@ void* BSTHashMapBase_ctor_BGSSoundCategory(void* apArg1, unsigned int auiBaseSiz
 }   // namespace ns_BSTHashMapBase_ctor_BGSSoundCategory
 
 // @f4 0x1402d9dd0  bscore/BSTScatterTable.h:1593
-void BSTScatterTableBase_ctor_BGSSoundCategory(void* apThis);
+void BSTScatterTableBase_ctor_BGSSoundCategory(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BGSSoundCategory(void* apThis)
+void* BSTScatterTable_ctor_BGSSoundCategory(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSSoundCategory(apThis);
+	BSTScatterTableBase_ctor_BGSSoundCategory(apThis, auiSize);
 	return apThis;
 }
 

@@ -1351,11 +1351,11 @@ void* BSTHashMapBase_ctor_BSClonePools(void* apArg1, unsigned int auiBaseSize)
 }   // namespace ns_BSTHashMapBase_ctor_BSClonePools
 
 // @f4 0x1401cb420  bscore/BSTScatterTable.h:1593
-void BSTScatterTableBase_ctor_BSClonePools(void* apThis);
+void BSTScatterTableBase_ctor_BSClonePools(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BSClonePools(void* apThis)
+void* BSTScatterTable_ctor_BSClonePools(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSClonePools(apThis);
+	BSTScatterTableBase_ctor_BSClonePools(apThis, auiSize);
 	return apThis;
 }
 
