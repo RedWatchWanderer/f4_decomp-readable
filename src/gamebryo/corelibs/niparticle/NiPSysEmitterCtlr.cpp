@@ -509,11 +509,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 {
 	if (!(unsigned short)auiArg1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
 	if (!r1)
 	{
 	return 0;
@@ -523,11 +519,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	}
 	if ((unsigned short)auiArg1 == 1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
 	if (r4)
 	{
 	return NiBoolInterpolator_ctor_bool(r4, 0);
@@ -555,11 +547,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 {
 	if (!(unsigned short)auiArg1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
 	if (!r1)
 	{
 	return 0;
@@ -569,11 +557,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	}
 	if ((unsigned short)auiArg1 == 1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
 	if (r4)
 	{
 	return NiBlendBoolInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
@@ -1019,10 +1003,6 @@ public:
 
 // Placeholder callees (Q9 debt): bound by address, signatures inferred from the call sites.
 extern void NiPSysModifierCtlr_dtor(NiPSysEmitterCtlr* holder);
-extern void MemoryManager_UpdateInitState(unsigned char* lock, int* state);
-extern void MemoryManager_Deallocate(unsigned char* lock, void* holder, void* arg);
-extern unsigned char MemoryManager_Instance_cbuffer;   // registry lock
-extern int MemoryManager_Instance_uiinitFence;             // registry lock state
 
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(unsigned int a2)
 {
@@ -1034,10 +1014,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(uns
     }
     NiPSysModifierCtlr_dtor(this);
     if ((a2 & 1u) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, nullptr);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1597,11 +1574,7 @@ struct NiBoolData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiBoolData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
@@ -1611,11 +1584,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
     {
         if (m_spBoolData == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, eType, uiNumKeys);
-            }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = (Object2*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
             Object2* value5;
             if (result2 != 0)
             {
@@ -1695,11 +1664,7 @@ struct NiFloatData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFloatData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 
@@ -1709,11 +1674,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
     {
         if (m_spFloatData == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
-            }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = (Object2*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
             Object2* value5;
             if (result2 != 0)
             {

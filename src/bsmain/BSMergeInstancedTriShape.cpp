@@ -11,6 +11,7 @@
 #include "types/BSTriShape.h"
 #include "types/BSMergeInstancedTriShape.h"
 #include "types/BSFadeNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cd7c60  bsmain/BSMergeInstancedTriShape.cpp:65
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
@@ -436,10 +437,6 @@ bool BSMergeInstancedTriShape::GetRenderable(unsigned int auiLODMode, unsigned i
 }   // namespace ns_BSMergeInstancedTriShape_GetRenderable
 
 // @f4 0x141cd8370
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMergeInstancedTriShape_dtor(void*, int);
 
 void* BSMergeInstancedTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -447,11 +444,7 @@ void* BSMergeInstancedTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSMergeInstancedTriShape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

@@ -1069,19 +1069,12 @@ struct BGSRegisteredStoryEvent
     void* Name_pString;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
 void BGSRegisteredStoryEvent_dtor(BGSRegisteredStoryEvent* object)
 {
     void* allocation = object->Name_pString;
     if (allocation != NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
         object->Name_pString = NULL;
     }
 }
@@ -1120,11 +1113,7 @@ BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_scalar_deleting_dtor(BGSRegiste
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1206,11 +1195,6 @@ void BGSStoryEventArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t a
 
 // @f4 0x1407ee150  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_DestructItems {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 template<class Char, int Max> class DynamicMemoryManagementPol {};
 template<class Char, int Max, template<class, int> class Policy>
 class BSStringT : private Policy<Char, Max> {
@@ -1220,9 +1204,7 @@ public:
     ~BSStringT() {
         Char* buffer = pString;
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
             pString = 0;
         }
     }

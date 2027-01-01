@@ -265,17 +265,6 @@ namespace ns_NiTAbstractPoolAllocator_unsigned_int64_SDMShutdown {
 // MemoryManager::UpdateInitState (in a comment). MemoryManager::Deallocate is bound by name. The allocator is a private
 // stand-in until include/ has it.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;   // the main heap
-extern int32_t MemoryManager_Instance_uiinitFence;         // its initialization state
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);   // MemoryManager::UpdateInitState (src: PDB 1.10.155)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PDB 1.10.155 (class, member and function names)
 template <class T>
 class NiTAbstractPoolAllocator
@@ -302,7 +291,7 @@ void NiTAbstractPoolAllocator<uint64_t>::_SDMShutdown()
     while (pkCurr)
     {
         AllocNode* pkNext = pkCurr->m_pkNext;
-        GetMemoryManager().Deallocate(pkCurr, false);
+        MemoryManager::Instance().Deallocate(pkCurr, false);
         pkCurr = pkNext;
     }
     NiTAbstractPoolAllocator_unsigned_int64_ms_pkBlockHeader = 0;
@@ -312,24 +301,6 @@ void NiTAbstractPoolAllocator<uint64_t>::_SDMShutdown()
 
 // @f4 0x141bc6720  gamebryo/corelibs/nimain/nitabstractpoolallocatorsinglethread.inl:65
 namespace ns_NiTAbstractPoolAllocatorSingleThread_unsigned_int64_SDMShutdown {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode
 {
     NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* m_pkNext; // 0x00
@@ -345,7 +316,7 @@ void NiTAbstractPoolAllocatorSingleThread_unsigned_int64_SDMShutdown()
     while (pkCurr)
     {
         NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* pkNext = pkCurr->m_pkNext;
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), pkCurr, false);
+        MemoryManager::Instance().Deallocate(pkCurr, false);
         pkCurr = pkNext;
     }
     NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader = NULL;

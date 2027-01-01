@@ -273,21 +273,14 @@ struct NiBlendAccumTransformInterpolator
 	unsigned __int64 m_pkAccumArray;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* NiBlendAccumTransformInterpolator_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void NiBlendInterpolator_dtor(NiBlendAccumTransformInterpolator*);
 
 void NiBlendAccumTransformInterpolator_dtor(NiBlendAccumTransformInterpolator* apThis)
 {
 	unsigned __int64 u682 = apThis->m_pkAccumArray;
 	apThis->pVtable = NiBlendAccumTransformInterpolator_vftable;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u682, false);
+	MemoryManager::Instance().Deallocate((void*)u682, false);
 	NiBlendInterpolator_dtor(apThis);
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_dtor
