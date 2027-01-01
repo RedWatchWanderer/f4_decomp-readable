@@ -798,10 +798,7 @@ void CombatBehaviorCoverAdvance::Enter()
                           GetCombatController(), 0x201, coverRange, maximumCoverRange))
                     : 0;
 
-                void* const pResultStorage = operator new(sizeof(CombatCoverSearchResult));
-                spCoverSearchResult = pResultStorage != 0
-                    ? new (pResultStorage) CombatCoverSearchResult(spCoverSearch)
-                    : 0;
+                spCoverSearchResult = new CombatCoverSearchResult(spCoverSearch);
 
                 CombatPathingGoalPolicyFindCover coverGoal(spCoverSearch);
 

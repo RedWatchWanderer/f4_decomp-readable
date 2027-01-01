@@ -1222,11 +1222,7 @@ void GameScript::Profiler::UnregisterScriptForProfile(const BSFixedString& asScr
     BSLog* plog;
     if (kWatchedScripts.GetValue(*rpName, plog))
     {
-        if (plog)
-        {
-            plog->~BSLog();
-            operator delete(plog);
-        }
+        delete plog;
         kWatchedScripts.Remove(*rpName);
     }
 }

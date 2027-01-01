@@ -192,8 +192,7 @@ GrenadeProjectile::GrenadeProjectile(const ProjectileLaunchData& arLaunchData) :
         }
         TESObjectREFR_SetAngleOnReference(this, refAngle);
     }
-    void* pMem = operator new(sizeof(BGSDecalGroup));   // the decal group's storage, tested before the placement construction (the PDB lists no such local)
-    pDecalGroup = pMem ? new (pMem) BGSDecalGroup(true, true) : 0;
+    pDecalGroup = new BGSDecalGroup(true, true);
 }
 }   // namespace ns_GrenadeProjectile_ctor_ProjectileLaunchData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

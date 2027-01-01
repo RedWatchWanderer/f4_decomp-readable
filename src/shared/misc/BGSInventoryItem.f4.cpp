@@ -359,7 +359,7 @@ BGSInventoryItem& BGSInventoryItem::GetScratchItem()
 {
     if (!pitem) {
         pitem = new (MemoryManager::Instance().Allocate(sizeof(BGSInventoryItem), 0, false)) BGSInventoryItem(
-            0, new (operator new(sizeof(ExtraDataList))) ExtraDataList(), 1);
+            0, new ExtraDataList(), 1);
     }
     return *pitem;
 }
@@ -1083,7 +1083,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
     if (!pextra) {
         if (!bAttach)
             return;
-        pextra = new (operator new(sizeof(BGSObjectInstanceExtra))) BGSObjectInstanceExtra();
+        pextra = new BGSObjectInstanceExtra();
         rextralist->AddExtra(pextra);
         if (!pextra)
             return;

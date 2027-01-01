@@ -811,8 +811,7 @@ template<>
 // src: PC_PDB_2019 0x1406e0780
 IProcedure* BSTDerivedCreator<BGSProcedureFollowTo, IProcedure>::Create() const
 {
-    void* storage = operator new(sizeof(BGSProcedureFollowTo));
-    return new (storage) BGSProcedureFollowTo;
+    return new BGSProcedureFollowTo;
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create
 

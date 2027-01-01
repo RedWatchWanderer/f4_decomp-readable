@@ -48,11 +48,7 @@ public:
 NiObject* NiMultiTargetTransformController::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = operator new(sizeof(NiMultiTargetTransformController));
-    if (memory) {
-        return new (memory) NiMultiTargetTransformController;
-    }
-    return 0;
+    return new NiMultiTargetTransformController;
 }
 }   // namespace ns_NiMultiTargetTransformController_CreateObject
 

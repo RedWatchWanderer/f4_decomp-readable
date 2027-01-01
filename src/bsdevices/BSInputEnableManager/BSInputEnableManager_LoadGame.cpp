@@ -185,8 +185,7 @@ bool BSInputEnableManager::LoadGame(const BSStorage &akLoadBuffer) {
             BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_SetSize(&kLayers, newSize);
             BSTArray_SetSize_BSInputEnableLayer(&kLayerWrappers, newSize);
             for (unsigned i = oldSize; i < newSize; ++i) {
-                void *memory = operator new(sizeof(BSInputEnableLayer));
-                BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(i);
+                BSInputEnableLayer *layer = new BSInputEnableLayer(i);
                 static_cast<LayerHandle *>(kLayerWrappers.data)[i].set(layer);
             }
             if (kDebugNames.size > 0)

@@ -290,7 +290,7 @@ void BSShaderData::AddAlphaProperty(NiAVObject* apTarget)
 {
     AllocatorContext context(0x1C);
     if ((bAlphaBlend || bAlphaTest) && !bRefraction) {
-        NiAlphaProperty* alpha = new (operator new(sizeof(NiAlphaProperty))) NiAlphaProperty;
+        NiAlphaProperty* alpha = new NiAlphaProperty;
         alpha->SetAlphaBlending(bAlphaBlend);
         alpha->SetSrcBlendMode(eAlphaSrcBlendMode);
         alpha->SetDestBlendMode(eAlphaDestBlendMode);
@@ -516,19 +516,19 @@ BSShaderProperty* BSShaderData::GetShaderProperty()
     BSShaderProperty* property = 0;
     switch (eLightingShader) {
     case 0:
-        property = new (operator new(sizeof(BSLightingShaderProperty))) BSLightingShaderProperty;
+        property = new BSLightingShaderProperty;
         break;
     case 1:
-        property = new (operator new(sizeof(BSWaterShaderProperty))) BSWaterShaderProperty;
+        property = new BSWaterShaderProperty;
         break;
     case 2:
-        property = new (operator new(sizeof(BSEffectShaderProperty))) BSEffectShaderProperty;
+        property = new BSEffectShaderProperty;
         break;
     case 3:
-        property = new (operator new(sizeof(BSSkyShaderProperty))) BSSkyShaderProperty;
+        property = new BSSkyShaderProperty;
         break;
     case 4:
-        property = new (operator new(sizeof(BSGrassShaderProperty))) BSGrassShaderProperty;
+        property = new BSGrassShaderProperty;
         break;
     }
     return property;

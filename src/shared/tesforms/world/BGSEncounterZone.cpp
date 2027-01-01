@@ -1191,8 +1191,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x140373800
 TESForm* ConcreteFormFactory<BGSEncounterZone, 106>::Create() {
-    void* storage = operator new(sizeof(BGSEncounterZone));
-    return new (storage) BGSEncounterZone;
+    return new BGSEncounterZone;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create
 

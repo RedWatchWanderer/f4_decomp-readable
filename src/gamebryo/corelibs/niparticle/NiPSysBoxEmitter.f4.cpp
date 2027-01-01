@@ -101,10 +101,6 @@ public:
 NiObject* NiPSysBoxEmitter::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = operator new(sizeof(NiPSysBoxEmitter));
-    if (memory) {
-        return new (memory) NiPSysBoxEmitter;
-    }
-    return 0;
+    return new NiPSysBoxEmitter;
 }
 }   // namespace ns_NiPSysBoxEmitter_CreateObject

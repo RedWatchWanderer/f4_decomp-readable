@@ -143,8 +143,7 @@ template<>
 // src: PC_PDB_2019 0x14031d980
 TESForm* ConcreteFormFactory<TESLevItem, 56>::Create()
 {
-    void* storage = operator new(sizeof(TESLevItem));
-    return new (storage) TESLevItem;
+    return new TESLevItem;
 }
 }   // namespace ns_ConcreteFormFactory_TESLevItem_56_Create
 

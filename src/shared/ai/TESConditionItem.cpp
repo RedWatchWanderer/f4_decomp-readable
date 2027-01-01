@@ -92,10 +92,7 @@ FUNCTION_DATA::~FUNCTION_DATA() throw()
         do {
             if (*param && TESParameters::GetParamIsString(*this, i)) {
                 BSFixedString* pstring = (BSFixedString*)*param;
-                if (pstring) {
-                    pstring->~BSFixedString();
-                    operator delete(pstring);
-                }
+                delete pstring;
                 *param = nullptr;
             }
             ++i;

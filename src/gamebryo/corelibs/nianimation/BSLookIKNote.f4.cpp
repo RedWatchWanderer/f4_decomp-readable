@@ -63,11 +63,7 @@ public:
 NiObject* BSLookIKNote::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = operator new(sizeof(BSLookIKNote));
-    if (memory) {
-        return new (memory) BSLookIKNote;
-    }
-    return 0;
+    return new BSLookIKNote;
 }
 }   // namespace ns_BSLookIKNote_CreateObject
 

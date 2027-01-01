@@ -3484,8 +3484,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase>::Create()
 {
-    void* memory = operator new(0x38);  // sizeof(CombatSuppressiveFireBehavior)
-    return memory ? new (memory) CombatSuppressiveFireBehavior : 0;
+    return new CombatSuppressiveFireBehavior;
 }
 }   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create
 

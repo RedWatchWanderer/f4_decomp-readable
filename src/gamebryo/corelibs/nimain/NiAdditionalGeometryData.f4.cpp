@@ -50,11 +50,7 @@ public:
 NiObject* NiAdditionalGeometryData::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = operator new(sizeof(NiAdditionalGeometryData));
-    if (memory) {
-        return new (memory) NiAdditionalGeometryData;
-    }
-    return 0;
+    return new NiAdditionalGeometryData;
 }
 }   // namespace ns_NiAdditionalGeometryData_CreateObject
 

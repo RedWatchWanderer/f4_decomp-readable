@@ -82,9 +82,5 @@ public:
 NiObject* NiPSysCylinderEmitter::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = operator new(sizeof(NiPSysCylinderEmitter));
-    if (memory) {
-        return new (memory) NiPSysCylinderEmitter;
-    }
-    return 0;
+    return new NiPSysCylinderEmitter;
 }
