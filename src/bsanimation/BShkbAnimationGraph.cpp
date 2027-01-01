@@ -1182,7 +1182,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -1216,7 +1216,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
                 } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
                 if ((newVal & 0xffff) == 0)
                 {
-                    ((HkReferencedObject*)tfinder[0])->vf3();
+                    ((HkReferencedObject*)tfinder[0])->deleteThisReferencedObject();
                 }
             }
         }
