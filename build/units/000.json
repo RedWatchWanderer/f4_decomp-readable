@@ -207358,7 +207358,7 @@
 }
 },
 {
-"source":"src/bnet/BNet/bnet_BNet_DoInitialize.cpp",
+"source":"src/bnet/bnet/bnet_BNet_DoInitialize.cpp",
 "compiler":"vs2012",
 "flags":[
 "/O2",
@@ -207399,7 +207399,7 @@
 }
 },
 {
-"source":"src/bnet/BNet/bnet_BNet_Initialize.cpp",
+"source":"src/bnet/bnet/bnet_BNet_Initialize.cpp",
 "compiler":"vs2012",
 "flags":[
 "/O2",
