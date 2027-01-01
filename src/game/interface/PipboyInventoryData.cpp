@@ -1392,9 +1392,9 @@ uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char
 {
     uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
     if (value2 == hPlayer) {
-        char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
-        if (value3 != 0) {
-            uint32_t type = reinterpret_cast<BGSPerkEntry*>(value3)->GetType();
+        char* perkEntry = *reinterpret_cast<char**>((arEvent + 0x8));
+        if (perkEntry != 0) {
+            uint32_t type = reinterpret_cast<BGSPerkEntry*>(perkEntry)->GetType();
             if (type != 1) {
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), WEAP_ID);
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ARMO_ID);

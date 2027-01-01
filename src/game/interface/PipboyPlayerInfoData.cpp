@@ -1333,8 +1333,8 @@ extern uint64_t pPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
-    if (value111 == pPlayer) {
+    const uint64_t actorAffected = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
+    if (actorAffected == pPlayer) {
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arEvent + 0x8));
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value211 + 0x1a);
         if (static_cast<uint8_t>(static_cast<uint32_t>(value241)) == 0x2b) {

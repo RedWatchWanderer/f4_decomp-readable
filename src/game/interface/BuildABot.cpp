@@ -4473,11 +4473,11 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
-    if (value1 == 0) {
+    const uint64_t equipSlot = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
+    if (equipSlot == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(equipSlot + 0x38);
     if ((static_cast<uint8_t>((value2 >> 2)) & 1) == 0) {
         return BSContainer::Continue;
     }

@@ -281,7 +281,7 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
     unsigned char perkRank;
     unsigned int v1046;
     unsigned int size;
-    __int64 v1063;
+    __int64 sinksBuffer;
     __int64 v1064;
     unsigned int size2;
     __int64 v1079;
@@ -293,7 +293,7 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
     __int64 v1099;
     __int64 v1101;
     v1009 = (unsigned int)(*(int*)hPlayer);
-    __int64 v1096;
+    __int64 lock;
     if (*(int*)((char*)(evt) + 4) == (int)(v1009)) {
         PipboyDataGroup_LockDataGroup(self + (__int64)(-152));
         v1026 = *(__int64*)((char*)(evt) + 8);
@@ -315,9 +315,9 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
         size = PipboyArray_GetSize(*(__int64*)((char*)(self) + 8));
         if (size == (unsigned int)0) goto L140c337e9;
         do {
-            v1063 = *(__int64*)((char*)(self) + 16);
+            sinksBuffer = *(__int64*)((char*)(self) + 16);
             v1064 = (unsigned int)(v1027);
-            if (*(__int64*)((char*)(v1063) + (v1064)*8) == v1026) goto LType;
+            if (*(__int64*)((char*)(sinksBuffer) + (v1064)*8) == v1026) goto LType;
             v1027 = (unsigned int)(v1027) + (unsigned int)1;
             size2 = PipboyArray_GetSize(*(__int64*)((char*)(self) + 8));
         } while ((unsigned int)(v1027) < size2);
@@ -336,9 +336,9 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
         } while (v1029 != v1079);
         goto LocalL;
         LType:;
-        v1096 = *(__int64*)((char*)(self) + 8);
+        lock = *(__int64*)((char*)(self) + 8);
         v1097 = (unsigned int)(v1027);
-        v1099 = *(__int64*)((char*)(v1096) + 24);
+        v1099 = *(__int64*)((char*)(lock) + 24);
         v1101 = *(__int64*)((char*)(v1099) + (v1097)*8);
         PipboyPerksData_UpdatePerkChainRank(self + (__int64)(-152), v1101, (int)(v1046));
         L140c337e9:;

@@ -10017,13 +10017,13 @@ void ForEachArmorAddonToBeReequipped_QueueAddonsFunctor(Actor* arWearer, uint64_
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
     uint64_t localState2 = functor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState2));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;
@@ -10055,13 +10055,13 @@ void ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor(Actor* arWear
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
     uint64_t localState2 = functor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState2));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;

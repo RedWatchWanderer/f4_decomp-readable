@@ -14164,7 +14164,7 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
     int v_lh0;
     __int64 v1021;
 
-    __int64 v1029;
+    __int64 result;
     __int64 v1051;
     unsigned int v1052;
 
@@ -14180,20 +14180,20 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
     }
     float deltaTime;
     deltaTime = self->fDeltaTime;
-    v1029 = MuzzleFlash_Update((__int64)(self->pFlash), deltaTime, v1021);
+    result = MuzzleFlash_Update((__int64)(self->pFlash), deltaTime, v1021);
     if ((unsigned char)self->bRemoved != (unsigned char)0) {
-        v1029 = DeferredDeleter_Add_MuzzleFlash((__int64)(self->pFlash));
+        result = DeferredDeleter_Add_MuzzleFlash((__int64)(self->pFlash));
     }
     if (v1021 != (__int64)0) {
         __int64 t9;
         v1051 = v1021 + (__int64)32;
-        Help_1(v1052, t9, v1051, v1029);
-        t11 = (int)(v1029) & (unsigned int)1023;
+        Help_1(v1052, t9, v1051, result);
+        t11 = (int)(result) & (unsigned int)1023;
         if (t11 == (unsigned int)0) {
-            v1029 = ((NiRefObject*)(v1051))->DeleteThis();
+            result = ((NiRefObject*)(v1051))->DeleteThis();
         }
     }
-    return v1029;
+    return result;
 }
 }   // namespace ns_ProcessListJobs_MFJobData_Process
 

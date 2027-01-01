@@ -442,8 +442,8 @@ extern uint64_t pPlayer;
 
 uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEvent);
-    if (value2 == pPlayer) {
+    const uint64_t actorHandle = *reinterpret_cast<const uint64_t*>(arEvent);
+    if (actorHandle == pPlayer) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
         if (value3 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x68) = static_cast<uint8_t>(0);

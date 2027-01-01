@@ -2564,7 +2564,7 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
     __int64 v1010;
     __int64 v1011;
     __int64 v1039;
-    HandleManager* v1040;
+    HandleManager* combatController;
     __int64 v1041;
     unsigned int count2;
     __int64 table2;
@@ -2595,11 +2595,11 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
     }
     v1039 = *(__int64*)BSFixedString_QEmptyString_empty;
     if (*(__int64*)((char*)(self) + 200) != v1039) {
-        v1040 = *(HandleManager**)((char*)(self) + 16);
+        combatController = *(HandleManager**)((char*)(self) + 16);
         v1041 = (unsigned int)0;
-        if (v1040 != (__int64)0) {
-            count2 = v1040->count;
-            table2 = (__int64)v1040->table;
+        if (combatController != (__int64)0) {
+            count2 = combatController->count;
+            table2 = (__int64)combatController->table;
             v_lh0 = (int)(count2);
             v1046 = (table2 != (__int64)0) ? (__int64)BSUntypedPointerHandle_21_5_hNull : (__int64)&v_lh0;
             *(__int64*)((char*)((__int64)&spattacker) + 16) = table2;

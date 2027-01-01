@@ -2010,7 +2010,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
     __int64 v1033;
     __int64 v1034;
     unsigned int interlockedDecrement;
-    unsigned int v1052;
+    unsigned int combatGroupsSize;
     __int64 t4;
     __int64 t8;
     unsigned int t10;
@@ -2044,9 +2044,9 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
                     } while (v1013 < (unsigned int)*(int*)((char*)(v1012) + 48));
                 }
             }
-            v1052 = (unsigned int)(*(unsigned short*)((char*)(self) + 26));
+            combatGroupsSize = (unsigned int)(*(unsigned short*)((char*)(self) + 26));
             i = i + (unsigned int)1;
-        } while (i < v1052);
+        } while (i < combatGroupsSize);
     }
     return (int)(1);
 }
