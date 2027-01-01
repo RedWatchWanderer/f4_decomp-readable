@@ -194,7 +194,7 @@ void hkInspectProcess_init(__int64 self)
     __int64 v1214;
     __int64 v_lh0;
     v1005 = self;
-    if (reinterpret_cast<__int64&>(reinterpret_cast<fields::hkInspectProcess*>(self)->m_autoUpdateList_m_data) != (__int64)0) {
+    if (*(__int64*)((char*)(self) + 64) != (__int64)0) {
         v1006 = *(__int64*)((char*)(self) + 24);
         v1007 = (unsigned int)(47);
         hkOArchive_write32u(v1006, (int)(v1007));

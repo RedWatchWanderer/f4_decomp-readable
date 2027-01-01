@@ -820,18 +820,12 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
 
 // @f4 0x140339ff0  shared/tesforms/objects/TESObjectCONT.cpp:497
 namespace ns_TESObjectCONT_HandleOpenStart {
-struct TESObjectCONT
-{
-    char pad0[0x60];
-    uint64_t SoundTagComponent; // +0x60
-};
-
 uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void TESObjectCONT_HandleOpenStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
     if (static_cast<uint8_t>(abSnap) == 0) {
-        const uint64_t value1 = reinterpret_cast<TESObjectCONT*>(self)->SoundTagComponent;
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
         if (value1 != 0) {
             if (apItemActivated != 0) {
                 TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
