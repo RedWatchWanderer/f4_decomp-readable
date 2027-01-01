@@ -2162,7 +2162,7 @@ struct BSTAlignedHeapArrayAllocator
 template <>
 struct BSTAlignedHeapArrayAllocator<16>
 {
-    class Allocator;
+    class Allocator : public BSTAlignedHeapArrayAllocatorBase {};
 };
 
 // src: PDB 1.10.155 (bases; the constructor that reserves and constructs, the item access, the appending and the
@@ -2183,7 +2183,7 @@ public:
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 
     unsigned int Add(T aItem)
     {
@@ -2522,29 +2522,6 @@ namespace BSSkin
     };
 
 }
-
-// src: PDB 1.10.155 (the aligned instance: bases, the constructor that reserves and constructs, the item access,
-// the destructor and InitialSetup; the reserve parameter names are ours)
-template <>
-class BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator> : public BSTAlignedHeapArrayAllocatorBase, public BSTArrayBase
-{
-public:
-    BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize) { InitialSetup(aiReserveSize, aiInitialSize); }
-    ~BSTArray()
-    {
-        if (QBuffer())
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-
-    BSSkin::BoundTransform& operator[](unsigned int auiIndex) { return static_cast<BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-    const BSSkin::BoundTransform& operator[](unsigned int auiIndex) const { return static_cast<const BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-
-private:
-    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize);
-};
 
 namespace BSSkin
 {

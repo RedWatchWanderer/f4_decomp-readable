@@ -1,5 +1,6 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
@@ -6620,77 +6621,9 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
 // @f4 0x14137a230  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_d9281a0a {
 // src: PC_PDB_2019 0x14137a230
-struct GridDistantArray;
-struct NiDirectionalLight;
 class lambda_d9281a0a2b23aa21a9e0a0f8519828da;
-typedef lambda_d9281a0a2b23aa21a9e0a0f8519828da LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(const ForEachReferenceFunc<LoadedRefFunc>& func, TESObjectCELL* apStartCell);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_d9281a0a(const LoadedRefFunc& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
-// src: PC_PDB_2019 0x14137a230
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    // Q14: End the grid callback's lifetime before visiting an individual cell.
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(func, apStartCell);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_d9281a0a(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_d9281a0a(arFunc);
-done:
-    return result;
-}
 }   // namespace ns_TES_ForEachLoadedReference_lambda_d9281a0a
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_d9281a0a::lambda_d9281a0a2b23aa21a9e0a0f8519828da& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x14137a380  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM {
