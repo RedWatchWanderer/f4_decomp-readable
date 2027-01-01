@@ -38,7 +38,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
-// src: PC_PDB_2019 NiPointer<T> (T* m_pObject)
 
 // src: PC_PDB_2019 class NiColor
 struct NiColor {

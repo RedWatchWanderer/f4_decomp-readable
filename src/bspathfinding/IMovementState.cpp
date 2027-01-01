@@ -943,7 +943,6 @@ void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, NiPoin
 
 // @f4 0x1424cbf10  bspathfinding/IMovementState.cpp:412
 namespace ns_NullMovementState_DoGetEulerAngles {
-// src: RTTI
 
 extern NiPoint3 NiPoint3_ZERO; // the stored point
 

@@ -438,7 +438,6 @@ namespace ns_CombatAnimation_GetEventData_NiPoint3 {
 // CombatAnimation::GetEventData (Game/AI/Combat/CombatAnimation.cpp): time of an animation event in the clip data and
 // the clip's translation up to it, scaled by the actor's scale.
 
-// src: PC_PDB_2019 (NiPoint3)
 
 
 namespace AnimationSystemUtils

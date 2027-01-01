@@ -12,7 +12,6 @@
 
 // @f4 0x14071a940  shared/ai/Package.cpp:6530
 namespace ns_TESPackage_GetLocationRadius {
-// src: PC_PDB_2019 (NiPoint3)
 
 class TESForm
 {

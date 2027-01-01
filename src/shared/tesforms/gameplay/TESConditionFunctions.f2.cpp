@@ -1727,7 +1727,6 @@ private:
     uint64_t : 64;
 };
 
-// src: reasoned name for the vector populated by the movement query.
 
 class ActorState {
 public:

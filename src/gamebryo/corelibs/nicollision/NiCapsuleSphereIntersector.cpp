@@ -53,7 +53,6 @@ NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(NiCapsuleBV* kCapsule, Ni
 }   // namespace ns_NiCapsuleSphereIntersector_ctor
 
 // @f4 0x141bfe970  gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector.cpp:38
-// Source: FNV nicapsulesphereintersector.cpp, x64 layouts verified.
 
 struct OriginDirectionPair
 {

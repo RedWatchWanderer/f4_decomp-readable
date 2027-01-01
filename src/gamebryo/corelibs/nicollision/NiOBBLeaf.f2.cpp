@@ -16,7 +16,6 @@ namespace ns_NiOBBLeaf_FindIntersections {
 // src: PC_PDB_2019 0x141c05eb0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, constructors, assignment, the difference, operator-=, Cross, Unitize)
 
 
 // src: PDB 1.10.155 (members, GetWorldTransform): only the world transform is used here

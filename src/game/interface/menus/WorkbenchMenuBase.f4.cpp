@@ -449,7 +449,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: PDB 1.10.155 (member, the conversion, operator->)
 
 class HandleManager;
 

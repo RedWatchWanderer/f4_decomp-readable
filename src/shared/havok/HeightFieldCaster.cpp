@@ -4875,7 +4875,6 @@ namespace BSCRC32 {
 // src: PC_PDB_2019
 class TESObjectREFR;
 
-// src: PC_PDB_2019
 
 // src: PC_PDB_2019
 template <class Key>

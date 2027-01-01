@@ -3614,7 +3614,6 @@ struct Unknown_Functor {
     BSScrapArray_TESObjectCELL_ptr* allocator;
 };
 
-// src: PC_PDB_2019 (class NiPoint3)
 
 class TESWorldSpace;
 

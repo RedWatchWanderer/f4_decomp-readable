@@ -3631,7 +3631,6 @@ template bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::AppendTo
 
 // @f4 0x1408b0210  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_154e0a9a {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {

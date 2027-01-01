@@ -17422,7 +17422,6 @@ public:
     }
 };
 
-// src: Gamebryo (NiPointer)
 
 class HandleManager;
 class TESObjectREFR;

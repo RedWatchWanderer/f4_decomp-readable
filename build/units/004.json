@@ -287962,7 +287962,7 @@
 },
 {
 "address":"0x1410b8990",
-"symbol":"?CombatUtilities_GetAimAnglesFromVector@ns_CombatUtilities_GetAimAnglesFromVector@@YAXAEBUNiPoint3@1@AEAM1@Z",
+"symbol":"?CombatUtilities_GetAimAnglesFromVector@ns_CombatUtilities_GetAimAnglesFromVector@@YAXAEBVNiPoint3@@AEAM1@Z",
 "size":263
 },
 {
@@ -288122,7 +288122,7 @@
 "?NI_HALF_PI_CombatUtilities@ns_CombatUtilities_GetAngleToProjectedPoint@@3MA":"0x1437cd124",
 "?NiPoint2_ZERO@ns_CombatUtilities_CalculateAnticipatedLocationAndAim@@3VNiPoint2@@A":"0x145c08fd8",
 "?NiPoint3_GetUnclampedZAngleFromVector@ns_CombatUtilities_GetAimAnglesFromVector@@YAMAEBULocalNiPoint3@1@@Z":"0x141b8f7d0",
-"?NiPoint3_GetUnclampedZAngleFromVector@ns_CombatUtilities_GetAimAnglesFromVector@@YAMAEBUNiPoint3@1@@Z":"0x141b8f7d0",
+"?NiPoint3_GetUnclampedZAngleFromVector@ns_CombatUtilities_GetAimAnglesFromVector@@YAMAEBVNiPoint3@@@Z":"0x141b8f7d0",
 "?NiPoint3_GetZAngleFromVector@ns_CombatUtilities_CalculateAnticipatedLocationAndAim@@YAMPEBVNiPoint3@@@Z":"0x141b8f780",
 "?NiPoint3_UNIT_Z@ns_CombatUtilities_CalculateAnticipatedLocationSimple@@3VNiPoint3@@B":"0x1438487c0",
 "?NiPoint3_ZERO@ns_CombatUtilities_CalculateAnticipatedLocationAndAim@@3VNiPoint3@@A":"0x145c08da0",

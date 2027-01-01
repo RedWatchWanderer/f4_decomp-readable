@@ -97,8 +97,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignments, the conversion, the
-// dereference, Acquire and Release with their parameters)
 
 // src: PC_PDB_2019 0x140e256f0 (Add); src: PDB 1.10.155 (class template, its bases, Add and its parameter)
 template <class T, class TAllocator>

@@ -278,7 +278,6 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
 
 // @f4 0x1407ffe10  shared/animation/AnimationSystemUtils.cpp:390
 namespace ns_AnimationSystemUtils_SumAnimationDataToTime {
-// A point (three floats), copied float by float.
 
 
 class P_FE10Source;
@@ -692,7 +691,6 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
 
 // @f4 0x1408019b0  shared/animation/AnimationSystemUtils.cpp:1593
 namespace ns_AnimationSystemUtils_GetAnimationEndpoint_NiQuaternion {
-// A three component vector scaled in place.  src: reasoned name
 
 // The object the measurement is taken from.  src: reasoned name
 struct MeasuredObject {

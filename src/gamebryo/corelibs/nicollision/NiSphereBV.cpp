@@ -134,7 +134,6 @@ void BSTArrayBase_ctor(void* array);
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
 
-// A point or a direction in 3D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 
 // The point (0, 0, 0).  src: reasoned (.data)
 extern NiPoint3 NiPoint3_ZERO;

@@ -14,7 +14,6 @@ namespace ns_NiSphereBV_SphereTriTestIntersect {
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 class NiStream;
 
-// src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiPoint3 NiPoint3_ZERO;

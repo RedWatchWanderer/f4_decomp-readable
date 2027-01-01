@@ -1411,7 +1411,8 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (NiPoint3)
+// Q14: the assignment is written member by member; the implicit one copies the point through integer
+// registers and the code is 29 bytes shorter.
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -3132,7 +3133,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
     return aLhs.pData == aRhs.pData;
 }
 
-// src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, conversion and operator->)
 
 // The kit's BSUntypedPointerHandle_21_5.h and BSPointerHandle.h are flag-only under Q5 and declare no members, so private
 // stand-ins carry the PDB's members this function needs; BSPointerHandle's copy constructor makes a handle argument or
@@ -3597,7 +3597,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
     return aLhs.pData == aRhs.pData;
 }
 
-// src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, conversion and operator->)
 
 // The kit's BSUntypedPointerHandle_21_5.h and BSPointerHandle.h are flag-only under Q5 and declare no members, so private
 // stand-ins carry the PDB's members this function needs; BSPointerHandle's copy constructor makes a handle argument or

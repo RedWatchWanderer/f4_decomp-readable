@@ -838,7 +838,6 @@ namespace ns_ExtraDataList_SetWaterCurrentLinearVelocity {
 // ExtraDataList::SetWaterCurrentLinearVelocity: stores a water current's linear velocity in the reference's current
 // action array, creating the array only for a non-zero velocity, and adding a new action if there is none yet.
 
-// src: PC_PDB_2019 (NiPoint3)
 
 // NiPoint3::ZERO (not in the shared symbol map yet)
 extern const NiPoint3 NiPoint3_ZERO;

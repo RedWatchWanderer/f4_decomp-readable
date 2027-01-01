@@ -404,7 +404,6 @@ void BGSAIWorldLocationPointRadius_Allocate(const NiPoint3* arPoint, TESObjectRE
 
 // @f4 0x1400080c0  shared/ai/BGSAIWorldLocationPointRadius.cpp:92
 namespace ns_BGSAIWorldLocationPointRadius_Allocate_2 {
-// src: PC_PDB_2019 (NiPoint3)
 
 class TESWorldSpace;
 

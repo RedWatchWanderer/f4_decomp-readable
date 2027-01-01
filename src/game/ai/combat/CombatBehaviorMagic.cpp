@@ -1708,7 +1708,6 @@ bool CombatBehaviorMagic_lambda_50634135_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x141161760  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_CombatInventoryItem_CombatInventoryItem_CombatBehaviorMagic {
-// A small intrusive smart pointer (only what this unit uses).
 
 // The heap or in-place block of a small array.
 template <uint32_t N>
@@ -1803,7 +1802,6 @@ CombatBehaviorExpression<EquipItemFunc>::operator CombatInventoryItem*() const {
 
 // @f4 0x1411617c0  game/ai/combat/CombatBehaviorExpression.h:144
 namespace ns_CombatBehaviorMemberFunc_operator_cast_CombatInventoryItem_CombatInventoryItem_CombatBehaviorMagic {
-// A small intrusive smart pointer (only what this unit uses).
 
 // The heap or in-place block of a small array.
 template <uint32_t N>

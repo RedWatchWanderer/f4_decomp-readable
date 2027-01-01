@@ -460,8 +460,6 @@ struct Entry;
 }
 
 
-// src: PC_PDB_2019 NiObject
-// src: PC_PDB_2019 NiPoint3
 extern const NiPoint3 NiPoint3_ZERO;
 // src: PC_PDB_2019 NiBound
 // Alignment inferred from bound placement in containing objects.

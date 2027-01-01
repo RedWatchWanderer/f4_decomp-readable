@@ -85,7 +85,6 @@ private:
     NiPointer(const NiPointer&);
 };
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
 // The sixteen byte aligned point.

@@ -519,7 +519,6 @@ namespace ns_TESNPC_GetWeight {
 //      copies of them have them)
 // Private stand-ins until include/ has these types.
 
-// src: PDB 1.10.155 (members, the constructor from coordinates, operator= and their parameters)
 
 // src: PDB 1.10.155 (members, the constructor, operator+=, operator*, Dot and their parameters)
 class NiPoint2

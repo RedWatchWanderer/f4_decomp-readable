@@ -105,7 +105,6 @@ namespace ns_NiBoxSphereIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bfc030 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 
-// src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 
 // src: PDB 1.10.155 (members)
 class NiBox

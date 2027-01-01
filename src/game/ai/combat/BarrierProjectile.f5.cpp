@@ -77,7 +77,6 @@ public:
 };
 
 
-// src: reasoned (Gamebryo intrusive smart pointer NiPointer<T>)
 
 class NiAVObject : public NiObjectNET
 {

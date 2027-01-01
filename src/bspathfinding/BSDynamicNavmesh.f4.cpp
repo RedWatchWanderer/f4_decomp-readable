@@ -138,7 +138,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
 
 
 

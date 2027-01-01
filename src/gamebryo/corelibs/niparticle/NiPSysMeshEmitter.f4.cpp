@@ -651,7 +651,6 @@ namespace ns_NiTArray_SetSize_BSTriShape {
 class BSTriShape : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -718,7 +717,6 @@ namespace ns_NiTArray_SetSize_NiGeometry {
 class NiGeometry : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>

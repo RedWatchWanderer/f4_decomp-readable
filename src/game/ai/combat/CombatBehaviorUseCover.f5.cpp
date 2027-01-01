@@ -1255,7 +1255,6 @@ private:
     NiPointer(NiPointer&);
 };
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
 
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its

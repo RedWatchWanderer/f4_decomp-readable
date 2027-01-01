@@ -6451,7 +6451,6 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 class bhkNPCollisionObject : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
 
 // BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>

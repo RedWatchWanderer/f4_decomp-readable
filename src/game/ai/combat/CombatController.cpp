@@ -11231,7 +11231,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
 
 // src: PC_PDB_2019 (class name)
 class CombatObject : public NiRefObject

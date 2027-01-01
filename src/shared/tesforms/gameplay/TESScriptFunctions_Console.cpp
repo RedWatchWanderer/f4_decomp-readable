@@ -6048,7 +6048,6 @@ bool Script_SetTrilinearThreshold(void* apParameters, void* apCompiledParams, vo
 // @f4 0x140520150  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:3426
 namespace ns_Script_SetVelFunction {
 
-// src: PC_PDB_2019 NiPoint3
 
 // src: PC_PDB_2019 TESObjectREFR (the virtual function this function calls)
 class TESObjectREFR {
@@ -8577,7 +8576,6 @@ extern "C" bool Script_RenderTestCellFunction()
 
 // @f4 0x140524850  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9852
 namespace ns_Script_RenderTestHereFunction {
-// src: PC_PDB_2019 NiPoint3
 
 // One row of a rotation matrix (padded to 16 bytes).
 struct Unknown_MatrixRow {

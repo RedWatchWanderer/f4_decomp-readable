@@ -2797,7 +2797,6 @@ int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSIntToType(in
 
 // @f4 0x14001c290  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {

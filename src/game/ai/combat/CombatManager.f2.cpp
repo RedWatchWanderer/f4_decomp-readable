@@ -27,7 +27,6 @@ namespace ns_CombatManager_CheckExplosionAttack {
 // src: PC_PDB_2019 0x1410855d0 (CombatManager::CheckExplosionAttack, Game/AI/Combat/CombatManager.cpp): an explosion that
 // does real damage over a big enough area makes the combat manager count the actors around the targeted point.
 
-// src: modding community (NiPoint3)
 
 
 extern const float fDangerousProjectileExplosionRadius_uValue_str;   // 30.0f, the smallest damage radius worth reacting to

@@ -1720,7 +1720,6 @@ namespace ns_NiOBBox_ComputeNormal {
 // src: PC_PDB_2019 0x141c0ba70 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts)
 
-// src: PDB 1.10.155 (members, constructors, assignment, the difference, the dot product, Unitize)
 
 // src: PDB 1.10.155 (members, ComputeNormal and its parameters)
 class NiOBBox
@@ -1780,7 +1779,6 @@ inline float NiAbs(float fValue)
     return (float)fabs(fValue);
 }
 
-// src: PDB 1.10.155 (members, constructors, the difference, the dot product)
 
 // src: PDB 1.10.155 (members, GetWorldCenter, GetWorldBasis, GetWorldExtent, TestIntersection and its parameters)
 class NiOBBox

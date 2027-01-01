@@ -477,7 +477,6 @@ public:
     };
 };
 
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>

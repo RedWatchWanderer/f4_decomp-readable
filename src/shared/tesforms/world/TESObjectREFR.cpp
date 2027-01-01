@@ -26720,7 +26720,6 @@ void TESObjectREFR::SpeakSoundHelper(const char* apSoundFile, BSSoundHandle& arS
 
 // @f4 0x140412510  shared/tesforms/world/TESObjectREFR.cpp:15705
 namespace ns_AnimationUtils_SetBipTransform {
-// src: PC_PDB_2019 NiPoint3 layout
 
 // src: reasoned from the four-component rotation rows
 class NiPoint4

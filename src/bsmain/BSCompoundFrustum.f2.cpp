@@ -111,7 +111,6 @@ void BSCompoundFrustum::AddPortal(BSPortal* apPortal, bool)
 
 // @f4 0x141cf1780  bsmain/BSCompoundFrustum.cpp:302
 namespace ns_BSCompoundFrustum_AddOcclusionPlane {
-// src: F03 GeometryCommands::FUN_00aa8910; FO4 layouts and call bindings independently reconstructed.
 // Unknown plane name: address of its three-point constructor retained as the type placeholder.
 struct NiPlane{NiPoint3 m_kNormal;float m_fConstant;NiPlane(){NiPlane_ctor();}NiPlane(const NiPoint3*,const NiPoint3*,const NiPoint3*);void NiPlane_ctor();int ClassifyPoint(const NiPoint3* point){float value=m_kNormal.x*point->x+m_kNormal.y*point->y+m_kNormal.z*point->z-m_fConstant;if(value<0.0f)return 2;else if(value>0.0f)return 1;else return 0;}};
 struct __declspec(align(16)) NiFrustumPlanes{NiPlane m_akCullingPlanes[6];unsigned m_uiActivePlanes,m_uiBasePlaneStates;NiFrustumPlanes():m_uiActivePlanes(0x3f),m_uiBasePlaneStates(0x3f){}__forceinline void ClearPlane(int bit){m_uiActivePlanes&=~(1<<bit);}};

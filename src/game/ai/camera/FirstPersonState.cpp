@@ -278,7 +278,6 @@ namespace ns_FirstPersonState_GetTranslation {
 // src: modding community (CommonLibF4's TESCameraState virtual functions: this is the GetTranslation slot of
 // FirstPersonState's vtable)
 
-// A point or direction in world space.  src: modding community
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 

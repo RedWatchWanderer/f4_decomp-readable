@@ -181,7 +181,6 @@ private:
     const NiRTTI* m_pkBaseRTTI;
 };
 
-// src: PDB 1.10.155 (members, constructors, assignment)
 
 // src: PDB 1.10.155 (virtual slots 0 to 2, IsKindOf and DynamicCast with their parameters); an object is of a kind
 // when its class or one of its bases has that RTTI

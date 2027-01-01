@@ -1732,7 +1732,6 @@ public:
     Handle hHandle;
 };
 
-// Smart pointer that holds a reference on its object.
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

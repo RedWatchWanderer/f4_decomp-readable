@@ -3510,7 +3510,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (member, the constructor, the destructor, the conversion, operator->)
 
 // src: PDB 1.10.155 (member)
 template <unsigned int IndexBits, unsigned int AgeBits>

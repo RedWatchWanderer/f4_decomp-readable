@@ -653,7 +653,6 @@ namespace ns_CombatCoverEdge_CheckLocationBlocked {
 // src: PC_PDB_2019 0x141008bb0 (CombatCoverEdge::CheckLocationBlocked, bool (const NiPoint3&) const): projects the location
 // onto the cover edge and reports it blocked when the cover there reaches at least the location's height.
 
-// src: PC_PDB_2019 (NiPoint3)
 
 // src: PC_PDB_2019 (CombatCoverEdge, reduced)
 class CombatCoverEdge

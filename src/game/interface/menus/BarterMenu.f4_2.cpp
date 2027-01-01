@@ -127,7 +127,6 @@ public:
     static BGSSoundDescriptorForm* GetPutdownSound(TESForm* apForm, bool abDefault);
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment, the conversion and the dereference)
 
 struct BSPointerHandleEntryStandIn
 {

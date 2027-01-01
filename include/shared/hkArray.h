@@ -7,6 +7,8 @@
 class hkMemoryAllocator;
 class hkResult;
 struct hkContainerHeapAllocator;
+struct hkContainerTempAllocator;
+struct hkContainerDebugAllocator;
 
 template<class T> class hkArrayBase
 {

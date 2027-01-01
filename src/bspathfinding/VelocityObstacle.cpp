@@ -611,7 +611,6 @@ void VelocityObstacle_ObstaclePolygon_ClosePolygon(char* object)
 
 // @f4 0x1425640c0  bspathfinding/VelocityObstacle.cpp:551
 namespace ns_VelocityObstacle_ObstaclePolygon_IsPointInside {
-// A point in space.  src: Gamebryo naming
 
 // What a test reports back; not looked at here.
 struct TestResult {

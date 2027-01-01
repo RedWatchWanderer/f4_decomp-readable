@@ -544,7 +544,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
 
 // src: reasoned name (owns one reference to an object looked up by handle and drops it when it goes out of scope)
 
@@ -6210,7 +6209,6 @@ public:
     }
 };
 
-// src: Gamebryo (NiPointer)
 
 // src: PC_PDB_2019 (Actor: a handle-reachable reference, its BSHandleRefObject at 0x20)
 class Actor

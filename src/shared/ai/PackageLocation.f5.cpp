@@ -52,7 +52,8 @@ class TESWorldSpace : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (NiPoint3)
+// Q14: the copy is written out member by member; with the implicit copy PackageLocation::IsAtLocation
+// copies the start value of its two points through integer registers (772 bytes instead of 792).
 
 // src: RTTI (TESObjectCELL: TESForm at 0, TESFullName at 20)
 // src: modding-community layout (the name string at 28 and the cell flags at 40)

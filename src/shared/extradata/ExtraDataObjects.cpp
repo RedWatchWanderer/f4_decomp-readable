@@ -11483,7 +11483,6 @@ inline float NiAbs(float afValue)
     return afValue < 0.0f ? -afValue : afValue;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
 
 // src: PC_PDB_2019 (NiPoint4)
 class __declspec(align(16)) NiPoint4

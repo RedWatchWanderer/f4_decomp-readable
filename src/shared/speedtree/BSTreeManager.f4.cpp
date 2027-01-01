@@ -417,7 +417,6 @@ struct Unknown_ContextScope {
 class NiVisibleArray;
 class BSMultiBoundShape;
 
-// A point.  src: PC_PDB_2019 NiPoint3
 
 // A transform.  src: PC_PDB_2019 NiTransform
 struct NiTransform {

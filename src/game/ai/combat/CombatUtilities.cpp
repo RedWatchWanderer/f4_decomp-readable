@@ -6775,7 +6775,6 @@ template unsigned int AddUnique<BSFastNavmeshEdgeHandle, Functor, BSScrapArrayAl
 
 // @f4 0x1410bb800  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckNavmeshLineOfSightFilter {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -6959,7 +6958,6 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
 
 // @f4 0x1410bbc60  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckPathingLineOfSightFilter {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -7143,7 +7141,6 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
 
 // @f4 0x1410bc0c0  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckStraightPathLineOfSightFilter {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -9375,7 +9372,6 @@ HalfSpace::HalfSpace(const NiPoint3& arPoint, float afAngle) {
 
 // @f4 0x1410be450  game/ai/combat/CombatMathUtilities.h:83
 namespace ns_CombatMathUtilities_Plane_ctor_float {
-// src: Gamebryo (NiPoint3)
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 

@@ -10,7 +10,6 @@
 
 // @f4 0x141611750  bsanimation/AnimationClipDataSingleton.cpp:1086
 namespace ns_AddDataToBoundAnimArray {
-// src: PC_PDB_2019 (class names)
 
 class NiQuaternion {
 public:

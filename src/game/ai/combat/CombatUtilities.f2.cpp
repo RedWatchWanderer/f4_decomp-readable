@@ -2511,13 +2511,6 @@ namespace ns_CombatUtilities_GetAimAnglesFromVector {
 
 extern const float NI_HALF_PI_CombatUtilities;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 float NiPoint3_GetUnclampedZAngleFromVector(const NiPoint3& arVector);
 
 void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arfHorizontalAngle, float& arfVerticalAngle)

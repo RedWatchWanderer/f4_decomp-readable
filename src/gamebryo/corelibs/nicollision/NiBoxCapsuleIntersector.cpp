@@ -64,7 +64,6 @@ namespace ns_NiBoxCapsuleIntersector_Pseudodistance {
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 class NiStream;
 
-// src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 
 // src: PDB 1.10.155 (members)
 class NiSegment

@@ -4712,8 +4712,6 @@ namespace ns_Projectile_Move_NiPoint3 {
 // src: PC_PDB_2019 0x140fd25a0 (function name, parameter name)
 // src: PDB 1.10.155 (class, base, member, method, parameter, local and function names, layouts)
 
-// src: PDB 1.10.155 (members, the default constructor and the sum with their parameters); a private stand-in until
-// include/ has it
 
 // src: PDB 1.10.155 (the union's array member, SetXMVector and its parameter, with the body of the game's own copy
 // 0x14000b180); the union's other member is not used here

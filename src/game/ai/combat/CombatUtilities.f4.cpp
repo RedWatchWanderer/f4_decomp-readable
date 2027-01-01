@@ -922,7 +922,6 @@ namespace ns_CalculateAnticipatedPathLocation {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, the copy constructor and assignment it declares, operator+=)
 
 // src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator-); a point held in one SSE register,
 // 16-byte aligned, as its size and the game's aligned copies show

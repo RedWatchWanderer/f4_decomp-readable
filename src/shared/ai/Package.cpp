@@ -3264,7 +3264,12 @@ public:
     uint8_t cFormType;           // 1a
 };
 
-// src: PC_PDB_2019 (NiPoint3)
+// Q14: the copy is written out member by member; with the implicit copy TESPackage::GetLocationCoord copies
+// its start value with integer moves, saves one register less and keeps its values in other saved registers
+// (different code, 4 bytes longer).
+// Q14: the assignment is written out member by member; with the implicit assignment
+// TESPackage::GetLocationCoord compiles to the same instructions, but keeps the package location and this in
+// other saved registers.
 
 // src: RTTI (TESObjectCELL: TESForm at 0, TESFullName at 20)
 // src: modding-community layout (the name string at 28 and the cell flags at 40)

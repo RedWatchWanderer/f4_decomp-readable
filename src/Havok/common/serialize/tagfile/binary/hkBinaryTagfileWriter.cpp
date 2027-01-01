@@ -1,5 +1,4 @@
 // Functions of Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter in the original source (src: PDB 1.10.155).
-#define HKARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include "hkPlanarPrelude.h"
@@ -97,7 +96,7 @@ struct Elem {
     uint64_t f;
 };
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_dtor
 
 // @f4 0x1417e8ad0  Havok/common/base/container/array/hkarray.inl:533
@@ -111,7 +110,7 @@ struct Elem {
     uint64_t f[3];
 };
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkArray_Writer_ObjectDetails_hkContainerTempAllocator_dtor
 
 // @f4 0x1417e8b30  Havok/common/base/container/array/hkarray.inl:533
@@ -125,7 +124,7 @@ struct Elem {
     uint64_t f[3];
 };
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_dtor
 
 // @f4 0x1417e8cd0
@@ -192,8 +191,8 @@ struct Writer
     uint8_t pad39[0x1f];
     unsigned char m58;
     uint8_t pad59[0xf];
-    hkArray<uint8_t> m_bitfieldBuf;
-    hkArray<Elem24> m_details;
+    hkArray<uint8_t, hkContainerTempAllocator> m_bitfieldBuf;
+    hkArray<Elem24, hkContainerTempAllocator> m_details;
     unsigned char m_listenerCache[0x28];
 };
 
@@ -823,7 +822,7 @@ struct Elem {
     uint64_t f;
 };
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x1417ea230  Havok/common/base/container/array/hkarray.h:343
@@ -837,7 +836,7 @@ struct Elem {
     uint64_t f[3];
 };
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkArray_Writer_ObjectDetails_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x1417ea290  Havok/common/base/container/array/hkarray.h:343
@@ -851,7 +850,7 @@ struct Elem {
     uint64_t f[3];
 };
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x1417ea2f0  Havok/common/base/container/pointermap/hkMap.cxx:67

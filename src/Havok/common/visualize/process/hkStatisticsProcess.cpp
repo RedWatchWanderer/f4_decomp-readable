@@ -1,5 +1,4 @@
 // Functions of Havok/common/visualize/process/hkStatisticsProcess in the original source (src: PDB 1.10.155).
-#define HKARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <stdint.h>

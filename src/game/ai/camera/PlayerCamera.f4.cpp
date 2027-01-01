@@ -494,7 +494,6 @@ namespace ns_PlayerCamera_GetCameraPosition {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, constructors, the copy constructor and assignment it declares, operator+=, operator*)
 
 // NiPoint3::UNIT_Z (src: PDB 1.10.155), a static member the shared map does not name
 extern NiPoint3 NiPoint3_UNIT_Z;

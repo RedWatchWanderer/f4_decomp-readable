@@ -5,7 +5,6 @@
 #include "hkAabb16.h"
 #include "types/hknpBroadPhaseConfig.h"
 #include "types/hknpHybridBroadPhaseTaskContext.h"
-#include "shared/hkArray.h"
 
 // @f4 0x14178b0a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:453
 namespace ns_hknpHybridBroadPhase_update {
@@ -264,6 +263,19 @@ class hknpSimulationThreadContext
 {
 public:
     hknpWorld* m_world;     // +0x00 (hkPadSpu<hknpWorld*>)
+};
+
+template <class T>
+class hkArray
+{
+public:
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+
+    T* m_data;          // +0x00
+    int m_size;         // +0x08
+    int m_capacityAndFlags;     // +0x0c
 };
 
 template <class T0, class T1, class T2>

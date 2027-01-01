@@ -5981,7 +5981,6 @@ namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Add {
 class TESWaterNormals : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
 // BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>
 struct TESWaterNormalsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -6018,7 +6017,6 @@ public:
 class TESWaterReflections : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
 // BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>
 struct TESWaterReflectionsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

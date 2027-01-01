@@ -5177,7 +5177,6 @@ int BGSBtrDB_OutputModelInfoFunctor::BGSBtrDB_OutputModelInfoFunctor_operator_ca
 
 // @f4 0x1407bd250  shared/distantterrain/BGSTerrainChunk.cpp:192
 namespace ns_BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call {
-// A position in the world.
 
 // What the refresh visitor captures: the shader data and the object whose position (+0xA0) is used.
 struct GeometryRefreshCapture {

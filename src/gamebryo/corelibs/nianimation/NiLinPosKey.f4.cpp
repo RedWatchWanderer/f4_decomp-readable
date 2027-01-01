@@ -136,7 +136,6 @@ inline void NiMemcpy(void* pvDest, size_t uiDestSize, const void* pvSrc, size_t 
     memcpy_s(pvDest, uiDestSize, pvSrc, uiCount);
 }
 
-// src: PC_PDB_2019
 
 // src: PC_PDB_2019
 class NiAnimationKey {
