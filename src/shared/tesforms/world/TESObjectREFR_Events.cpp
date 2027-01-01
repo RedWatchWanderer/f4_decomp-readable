@@ -2149,7 +2149,7 @@ struct TESEquipEvent {
     uint8_t bEquipped;
 };
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -2175,7 +2175,7 @@ extern "C" void TESObjectREFR_Events_SendEquip(NiPointer_TESObjectREFR* ahActor,
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
 }
@@ -2868,7 +2868,7 @@ struct JobArguments {
     void* second;           // +0x10
 };
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -2893,7 +2893,7 @@ void TESObjectREFR_Events_SendWNPCTransferEvent(JobArguments* aspWNPCRef, void* 
         ControlBlock* control = &submitted->control;
         long count = _InterlockedExchangeAdd(&control->count, -1) - 1;
         if ((count & 0x3ff) == 0)
-            reinterpret_cast<TESObjectREFR*>(control)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(control)->DeleteThis();
     }
 }
 }   // namespace ns_TESObjectREFR_Events_SendWNPCTransferEvent
@@ -4184,7 +4184,7 @@ struct TESSellEvent {
     uint16_t usUniqueID;
 };
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -4208,7 +4208,7 @@ extern "C" void TESObjectREFR_Events_SendSellEvent(NiPointer_TESObjectREFR* apSe
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
 }
@@ -4440,7 +4440,7 @@ struct TESSpellCastEvent {
     uint32_t uiSpellFormID;
 };
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -4464,7 +4464,7 @@ extern "C" void TESObjectREFR_Events_SendSpellCast(NiPointer_TESObjectREFR* ahCa
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
 }
@@ -4663,7 +4663,7 @@ struct TESObjectREFRTranslationEvent {
     uint32_t eType;
 };
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -4687,7 +4687,7 @@ extern "C" void TESObjectREFR_Events_SendTranslationEvent(NiPointer_TESObjectREF
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
 }
@@ -5460,7 +5460,7 @@ namespace ns_TESObjectREFR_Events_SendLimbCrippleEvent {
 void* QSource_TESLimbCrippleEvent(void* a, bool b, void** c, bool d);
 void BSTEventSource_TESLimbCrippleEvent_Notify(void* obj, void* args);
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -5491,7 +5491,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, layout::NiPointe
         void* sub = (char*)ref + 0x20;
         if ((_InterlockedDecrement((long*)((char*)sub + 8)) & 0x3ff) == 0) {
             void** vtbl = *(void***)sub;
-            reinterpret_cast<TESObjectREFR*>(sub)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(sub)->DeleteThis();
         }
     }
 

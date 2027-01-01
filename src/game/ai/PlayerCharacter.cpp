@@ -19620,7 +19620,7 @@ struct PlayerCharacter {
     uint32_t eCurrentCommand;
 };
 
-struct Actor {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -19637,7 +19637,7 @@ extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, T
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
             if ((val & 0x3ff) == 0) {
-                reinterpret_cast<Actor*>(rc)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
             }
             ptr = result;
         }

@@ -1426,7 +1426,7 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 extern "C" bool Workshop_QNewItemMode();
 extern "C" char Workshop_hPlacementItem;
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -1448,7 +1448,7 @@ extern "C" bool Workshop_NewItemQueued()
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return bl;

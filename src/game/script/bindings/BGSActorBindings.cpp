@@ -610,7 +610,7 @@ struct ErrorReporter {
     void** vtable;
 };
 
-struct BGSPerk {
+struct TESFullName {
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
@@ -696,7 +696,7 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
             void** vtable = arg1->name.vtable;
             const char* format = sPerkAdded_uValue_str;
             char buffer[0x400];
-            const char* value = reinterpret_cast<BGSPerk*>(&arg1->name)->GetFullName();
+            const char* value = reinterpret_cast<TESFullName*>(&arg1->name)->GetFullName();
             BSsprintf_char_uint64(buffer, sizeof(buffer), format, value);
             bool enabled = true;
             SendHUDMessage_ShowHUDMessage(buffer, 0, enabled, enabled);

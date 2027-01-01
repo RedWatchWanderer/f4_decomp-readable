@@ -678,7 +678,7 @@ struct CombatBehaviorSearchInvestigateDoor {
     uint8_t unk0c[0x14];
 };
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -700,7 +700,7 @@ extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearc
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long v = old - 1;
         if ((v & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
 }

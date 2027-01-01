@@ -1002,7 +1002,7 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 bool TESObjectREFR_IsSpline(void*);
 Result Workshop_UpdateForegroundReference_Workshop_FindCurrentPowerGenerator(void*, bool);
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -1031,7 +1031,7 @@ void Workshop_UpdateForegroundReferenceJob(void* arContext)
             Inner* inner = (Inner*)((uint8_t*)obj + 0x20);
             if (((_InterlockedExchangeAdd(&inner->refCount, -1) - 1) & 0x3ff) == 0)
             {
-                reinterpret_cast<TESObjectREFR*>(inner)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(inner)->DeleteThis();
             }
         }
     }
@@ -11941,7 +11941,7 @@ extern "C" void* Workshop_hLastWorkshop;
 class PlayerCharacter;
 extern "C" PlayerCharacter* pPlayer;
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -11957,7 +11957,7 @@ extern "C" bool Workshop_GetPlayerInPlayableArea()
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
         return r;
     }

@@ -3685,7 +3685,7 @@ struct BSPointerHandle_TESObjectREFR {
     uint32_t iBits;
 };
 
-struct TESObjectREFR {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -3702,7 +3702,7 @@ extern "C" int TESAudio_lambda_5856d309_helper_func_cdecl(BSPointerHandle_TESObj
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long v = old - 1;
         if ((v & 0x3ff) == 0) {
-            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;

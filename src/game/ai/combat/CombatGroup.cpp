@@ -1096,7 +1096,7 @@ struct RefCounted {
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(__int64, __int64);
 __declspec(noalias) int CombatGroup_UpdateDetection(__int64, __int64, __int64, __int64);
 
-struct Actor {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 };
@@ -1149,7 +1149,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         if (ptr2 != 0) {
             RefCounted* ref2 = (RefCounted*)(ptr2 + 32);
             if ((_InterlockedDecrement(&ref2->refCount) & 0x3ff) == 0) {
-                reinterpret_cast<Actor*>(ref2)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(ref2)->DeleteThis();
             }
             ptr = spmember.first;
         }
@@ -1157,7 +1157,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         if (ptr != 0) {
             RefCounted* ref = (RefCounted*)(ptr + 32);
             if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0) {
-                reinterpret_cast<Actor*>(ref)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(ref)->DeleteThis();
             }
         }
     }
