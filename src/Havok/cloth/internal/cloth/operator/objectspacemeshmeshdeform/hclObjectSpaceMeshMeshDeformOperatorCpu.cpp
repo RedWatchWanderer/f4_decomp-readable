@@ -255,12 +255,6 @@ struct hkMonitorStream {
     }
     static hkMonitorStream &getInstance() { return *hkMonitorStream_m_instance.getData(); }
 };
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
-};
 struct hclTriangleBuffer {
     const void *m_bufferStart;
     unsigned m_numElements;
@@ -518,14 +512,6 @@ public:
 	hkPadSpu<char*> m_capacity;
 	hkPadSpu<char*> m_capacityMinus16;
 	hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
 };
 
 struct hclTriangleBuffer

@@ -617,10 +617,7 @@ class hkFreeList
 {
 	public:
 
-		struct Element
-		{
-			Element* m_next;
-		};
+		struct Element;
 
 		struct Block
 		{
@@ -1246,10 +1243,7 @@ namespace ns_hkAlgorithm_quickSortRecursive_hkFreeList {
 class hkFreeList
 {
 public:
-    struct Element
-    {
-        Element* m_next;
-    };
+    struct Element;
 };
 
 namespace hkAlgorithm

@@ -2068,39 +2068,6 @@ public:
     struct LocalBlockP {
         hkVector4f m_localPosition[16];
     };
-    struct LocalBlockPN {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-    };
-    struct LocalBlockPNT {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
-    struct LocalBlockUnpackedPN {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-    };
-    struct LocalBlockUnpackedPNT {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-    };
-    struct LocalBlockUnpackedPNTB {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-        hkVector4f m_localBiTangent[16];
-    };
 
     template <class BLOCK, class DATA, class POS, class NRM, class TAN, class BIT, class ENTRY>
     static void _boneSpaceDeformBlock(
@@ -2147,13 +2114,6 @@ namespace hclNSBoneSpaceDeformer {
         __forceinline void next() { m_currentPacked++; }
     };
 
-    struct UnpackedBlockData {
-        const hkVector4f* m_currentUnpacked;
-        __forceinline UnpackedBlockData(const hkVector4f* p = 0) : m_currentUnpacked(p) {}
-        __forceinline void unpack(hkVector4f& vOut) const { vOut = *m_currentUnpacked; }
-        __forceinline void next() { m_currentUnpacked++; }
-    };
-
     struct FloatComponent : public BaseComponent {
         const hclVectorBuffer& m_vectorBuffer;
         explicit FloatComponent(const hclVectorBuffer& vectorBuffer) : m_vectorBuffer(vectorBuffer) {}
@@ -2166,15 +2126,6 @@ namespace hclNSBoneSpaceDeformer {
         }
     };
 
-    struct SIMDComponent : public BaseComponent {
-        const hclVectorBuffer& m_vectorBuffer;
-        explicit SIMDComponent(const hclVectorBuffer& vectorBuffer) : m_vectorBuffer(vectorBuffer) {}
-        __forceinline void store(uint32_t vertexIndex, const hkVector4f& v) const
-        {
-            *reinterpret_cast<hkVector4f*>(static_cast<uint8_t*>(m_vectorBuffer.m_bufferStart) +
-                                           m_vectorBuffer.m_stride * vertexIndex) = v;
-        }
-    };
 }
 
 // src: PC_PDB_2019 0x141e61e70

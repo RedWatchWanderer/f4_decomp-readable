@@ -31,10 +31,6 @@ uint64_t hclOutputConvertOperator_ctor(uint8_t* self)
 
 // @f4 0x141ec0fe0  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:21
 namespace ns_hclOutputConvertOperator_dtor {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclOutputConvertOperator
 {

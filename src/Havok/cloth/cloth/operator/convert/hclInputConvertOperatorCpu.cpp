@@ -45,10 +45,6 @@ hclOperator* hclInputConvertOperator_ctor(hclOperator* self)
 
 // @f4 0x141ec0810  Havok/cloth/cloth/operator/convert/hclInputConvertOperatorCpu.cpp:22
 namespace ns_hclInputConvertOperator_dtor {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclInputConvertOperator
 {

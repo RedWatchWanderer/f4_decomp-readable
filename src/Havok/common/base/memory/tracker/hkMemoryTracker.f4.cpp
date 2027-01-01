@@ -62,15 +62,7 @@ namespace hkString
 class hkMemoryTracker
 {
 public:
-    // src: PC_PDB_2019 (hkMemoryTracker::TypeDefinition)
-    struct TypeDefinition
-    {
-        const char* m_typeName;      // 00
-        const char* m_library;       // 08
-        unsigned short m_size;       // 10
-        unsigned char m_alignment;   // 12
-        unsigned char m_type;        // 13
-    };
+    struct TypeDefinition;
 
     virtual ~hkMemoryTracker() {}
     virtual void onNewReferencedObject(const char* typeName, unsigned __int64 size, void* ptr) = 0;

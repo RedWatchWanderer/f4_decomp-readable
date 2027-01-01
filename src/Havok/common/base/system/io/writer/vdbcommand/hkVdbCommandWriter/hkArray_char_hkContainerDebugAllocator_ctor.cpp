@@ -58,11 +58,10 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #define s_alloc hkContainerDebugAllocator_s_alloc
 #include "hkPlanarPrelude.h"
 
-namespace HavokError { struct hkFileLine { const char* f; int l; }; }
-namespace hkaQuantizedAnimationBuilder { struct Range { hkUint8 d[16]; }; }
-namespace hkRadixSort { struct SortData32 { hkUint32 a, b; }; }
-namespace hkTaskScheduler { struct TaskInfo { hkUint8 d[24]; }; }
-struct hkMassElement { hkUint8 d[80]; };
-namespace hknpShapeScalingUtil { struct ShapePair { hkUint8 d[16]; }; }
+namespace HavokError {  }
+namespace hkaQuantizedAnimationBuilder {  }
+namespace hkRadixSort {  }
+namespace hkTaskScheduler {  }
+namespace hknpShapeScalingUtil {  }
 
 template hkArray<char,hkContainerDebugAllocator>::hkArray(int);

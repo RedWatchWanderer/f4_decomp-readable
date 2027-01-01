@@ -655,10 +655,7 @@ public:
     {
     };
 
-    struct PrioritizedTask
-    {
-        uint8_t m_reserved[8];
-    };
+    struct PrioritizedTask;
 
     GetNextTaskResult finishTaskAndGetNextInGraph(PrioritizedTask* nextTask, WaitingMode waitingMode,
                                                  hkHandle<unsigned char, 255, GraphIdDiscriminant> graphId,
@@ -1256,14 +1253,6 @@ template hkArray<hkTaskQueue::PrioritizedTask, hkContainerHeapAllocator>::~hkArr
 // @f4 0x1417634d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417634d0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2139,12 +2128,6 @@ public:
     int m_numRemainingTasks;
 };
 
-class hkTaskQueueEx : public hkTaskQueue
-{
-public:
-    void addAvailableTasksInGraph(GraphId graphId, LockMode lockMode);
-};
-
 template hkTaskQueue::GraphId hkFreeListArray<hkTaskQueue::GraphInfo, hkTaskQueue::GraphId, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::allocate();
 }   // namespace ns_hkFreeListArray_allocate_hkTaskQueue
 
@@ -2263,14 +2246,6 @@ template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 namespace ns_hkArray_clearAndDeallocate_PrioritizedTask {
 // src: PC_PDB_2019 0x140060630 (twin 0x141764100)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -2283,14 +2258,6 @@ template struct hkArray<Elem>;
 // @f4 0x141764160  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TaskInfo {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141764160)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

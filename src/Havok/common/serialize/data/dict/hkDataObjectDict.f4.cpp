@@ -146,12 +146,7 @@ class hkTypeManager : public hkReferencedObject
 public:
     struct Type;
     enum SubType {};
-    struct Type
-    {
-        hkTypeManager::SubType m_subType;   // 0x0
-        hkTypeManager::Type* m_parent;   // 0x8
-        __declspec(align(8)) unsigned char m_extra[0x8];   // 0x10
-    };
+    struct Type;
     virtual ~hkTypeManager();   // slot 0 (+0x0)
     hkTypeManager::Type* addClass(const char* clsName);
     hkTypeManager::Type* m_homogenousClass;   // 0x10
@@ -645,27 +640,8 @@ public:
     hkMemoryAllocator* m_allocator;   // 0x18
     hkTypeManager m_typeManager;   // 0x20
 };
-class hkDataClassDict : public hkDataClassImpl
-{
-public:
-    struct Enum;
-    struct MemberInfo;
-    hkDataWorldDict* m_world;   // 0x10
-    __declspec(align(8)) unsigned char m_name[0x8];   // 0x18: unnamed type in the PDB (no record); its bytes up to the next field
-    int m_version;   // 0x20
-    hkRefPtr<hkDataClassDict> m_parent;   // 0x28
-    hkArrayBase<hkDataClassDict::Enum *> m_enums;   // 0x30
-    hkArrayBase<hkDataClassDict::MemberInfo> m_memberInfo;   // 0x40
-    hkArrayBase<hkDataClassDict::MemberInfo> m_hiddenMemberInfo;   // 0x50
-};
-class hkDataObjectDict : public hkDataObjectImpl
-{
-public:
-    struct MemberData;
-    hkRefPtr<hkDataClassDict const > m_class;   // 0x10
-    hkArrayBase<hkDataObjectDict::MemberData> m_memberData;   // 0x18
-    unsigned int m_createdDuringPatching;   // 0x28
-};
+class hkDataClassDict;
+class hkDataObjectDict;
 class hkDataClass
 {
 public:
@@ -788,13 +764,7 @@ class hkTypeManager : public hkReferencedObject
 public:
     struct Type;
     enum SubType {};   // enumerators are not in the PDB facts
-    // havok/source/common/serialize/typemanager/hktypemanager.h:125  (size 0x18)
-    struct Type
-    {
-        hkTypeManager::SubType m_subType;   // 0x0
-        hkTypeManager::Type* m_parent;   // 0x8
-        __declspec(align(8)) unsigned char m_extra[0x8];   // 0x10: unnamed type in the PDB (no record); its bytes up to the next field
-    };
+    struct Type;
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~hkTypeManager();   // slot 0 (+0x0)
     hkTypeManager::Type* m_homogenousClass;   // 0x10
@@ -851,13 +821,6 @@ class hkDataClassDict : public hkDataClassImpl
 public:
     struct Enum;
     struct MemberInfo;
-    // Havok/common/serialize/data/dict/hkdataobjectdict.cpp:334  (size 0x18)
-    struct Enum
-    {
-        struct Item;
-        __declspec(align(8)) unsigned char m_name[0x8];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
-        hkArrayBase<hkDataClassDict::Enum::Item> m_items;   // 0x8
-    };
     // Havok/common/serialize/data/dict/hkdataobjectdict.cpp:300  (size 0x20)
     struct MemberInfo
     {
@@ -1054,13 +1017,7 @@ class hkTypeManager : public hkReferencedObject
 public:
     struct Type;
     enum SubType {};   // enumerators are not in the PDB facts
-    // havok/source/common/serialize/typemanager/hktypemanager.h:125  (size 0x18)
-    struct Type
-    {
-        hkTypeManager::SubType m_subType;   // 0x0
-        hkTypeManager::Type* m_parent;   // 0x8
-        __declspec(align(8)) unsigned char m_extra[0x8];   // 0x10: unnamed type in the PDB (no record); its bytes up to the next field
-    };
+    struct Type;
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~hkTypeManager();   // slot 0 (+0x0)
     hkTypeManager::Type* m_homogenousClass;   // 0x10
@@ -1117,21 +1074,6 @@ class hkDataClassDict : public hkDataClassImpl
 public:
     struct Enum;
     struct MemberInfo;
-    // Havok/common/serialize/data/dict/hkdataobjectdict.cpp:334  (size 0x18)
-    struct Enum
-    {
-        struct Item;
-        __declspec(align(8)) unsigned char m_name[0x8];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
-        hkArrayBase<hkDataClassDict::Enum::Item> m_items;   // 0x8
-    };
-    // Havok/common/serialize/data/dict/hkdataobjectdict.cpp:300  (size 0x20)
-    struct MemberInfo
-    {
-        __declspec(align(8)) unsigned char m_name[0x8];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
-        __declspec(align(8)) unsigned char m_default[0x8];   // 0x8: unnamed type in the PDB (no record); its bytes up to the next field
-        hkTypeManager::Type* m_type;   // 0x10
-        const void* m_valuePtr;   // 0x18
-    };
     // virtual list not emitted: base hkDataClassImpl: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
     hkResult removeMember(InternedString name);   // callee 0x1417d60a0
     hkDataWorldDict* m_world;   // 0x10
@@ -1146,12 +1088,6 @@ class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
     struct MemberData;
-    // Havok/common/serialize/data/dict/hkdataobjectdict.cpp:743  (size 0x10)
-    struct MemberData
-    {
-        __declspec(align(8)) unsigned char m_memberName[0x8];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
-        __declspec(align(8)) unsigned char m_value[0x8];   // 0x8: unnamed type in the PDB (no record); its bytes up to the next field
-    };
     // virtual list not emitted: base hkDataObjectImpl: slot 1 (+0x8) holds _purecall, not a hkDataObjectImpl member (folded code or pure virtual)
     void removeMember(InternedString name, bool destroyStructs);   // callee 0x1417d61a0
     hkRefPtr<hkDataClassDict const > m_class;   // 0x10
@@ -1168,12 +1104,6 @@ public:
 struct StructArrayImplementation : public hkDataArrayImpl
 {
     struct MemberData;
-    // Havok/common/serialize/data/dict/hkdataobjectdict.cpp:2192  (size 0x10)
-    struct MemberData
-    {
-        __declspec(align(8)) unsigned char m_memberName[0x8];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
-        hkDataArrayImpl* m_values;   // 0x8
-    };
     // virtual list not emitted: base hkDataArrayImpl: slot 1 (+0x8) holds _purecall, not a hkDataArrayImpl member (folded code or pure virtual)
     void removeMember(InternedString s);   // callee 0x1417d6000
     hkArrayBase<StructArrayImplementation::MemberData> m_memberData;   // 0x10

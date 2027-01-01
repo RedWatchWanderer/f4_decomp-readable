@@ -74,10 +74,7 @@ hclClothRunTimeSequence::hclClothRunTimeSequence(const hclOperatorExecutionData&
 // @f4 0x141e202f0  Havok/cloth/cloth/job/operatorsequence/hclOperatorSequenceJobCpu.cpp:50
 namespace ns_hclOperatorSequenceJob_ctor {
 // src: PC_PDB_2019 0x141e202f0
-struct hclOperatorExecutionData
-{
-    char data[0x28];
-};
+class hclOperatorExecutionData;
 
 struct Head
 {

@@ -3453,11 +3453,7 @@ struct hkAabb16
     void hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hk1AxisSweep16(int size);
 };
 
-struct SortData16
-{
-    uint16_t m_key;
-    uint16_t m_userData;
-};
+struct SortData16;
 
 struct hkArray_hkRadixSort_SortData16
 {
@@ -3605,11 +3601,7 @@ struct hkAabb16
     void hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hk1AxisSweep16(int size);
 };
 
-struct SortData16
-{
-    uint16_t m_key;
-    uint16_t m_userData;
-};
+struct SortData16;
 
 struct hkArray_hkRadixSort_SortData16
 {
@@ -3760,11 +3752,7 @@ struct hkAabb16
     void hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hk1AxisSweep16(int size);
 };
 
-struct SortData16
-{
-    uint16_t m_key;
-    uint16_t m_userData;
-};
+struct SortData16;
 
 struct hkArray_hkRadixSort_SortData16
 {

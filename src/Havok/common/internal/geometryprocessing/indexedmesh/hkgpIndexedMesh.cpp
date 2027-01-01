@@ -3825,10 +3825,7 @@ void DefaultEdgeCollapseInterface::removeTriangle(hkgpIndexedMeshDefinitions::Ve
 // @f4 0x14197d3b0  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.cpp:30
 namespace ns_hkgpIndexedMeshInternals_DefaultEdgeCollapseInterface_removeVertex {
 namespace hkgpIndexedMeshDefinitions {
-// src: PC_PDB_2019 (hkgpIndexedMeshDefinitions::Vertex), 32 bytes
-struct Vertex {
-    uint8_t m_data[32];
-};
+struct Vertex;
 }
 
 namespace hkgpIndexedMeshInternals {
@@ -4067,15 +4064,9 @@ template void hkArray<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocat
 // @f4 0x14197d810  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.cpp:29
 namespace ns_hkgpIndexedMeshInternals_DefaultEdgeCollapseInterface_validTriangleSet {
 namespace hkgpIndexedMeshDefinitions {
-// src: PC_PDB_2019 (hkgpIndexedMeshDefinitions::Vertex), 32 bytes
-struct Vertex {
-    uint8_t m_data[32];
-};
+struct Vertex;
 
-// src: PC_PDB_2019 (hkgpIndexedMeshDefinitions::Triangle)
-struct Triangle {
-    uint8_t m_data[16];
-};
+struct Triangle;
 }
 
 

@@ -22,15 +22,6 @@ void hkSocket_getAddress(uint64_t self,uint64_t hostOut,uint32_t *portOut)
 
 // @f4 0x141997780  Havok/common/base/system/io/socket/hkSocket.cpp:172
 namespace ns_hkSocket_ReaderAdapter_read {
-struct hkSocket {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void isOk();
-    virtual void close();
-    virtual int read(void* buffer, int count);
-};
 
 struct ReaderAdapter {
     uint64_t unk00;
@@ -83,16 +74,6 @@ void* hkSocket_ReaderAdapter_isOk(hkSocket_ReaderAdapter* apArg1, void* apArg2)
 
 // @f4 0x141997830  Havok/common/base/system/io/socket/hkSocket.cpp:193
 namespace ns_hkSocket_WriterAdapter_write {
-struct hkSocket {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void isOk();
-    virtual void close();
-    virtual void unk30();
-    virtual int write(void* buffer, int count);
-};
 
 struct WriterAdapter {
     uint64_t unk00;
@@ -169,13 +150,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

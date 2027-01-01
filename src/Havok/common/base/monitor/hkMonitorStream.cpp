@@ -211,12 +211,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void* blockAlloc(unsigned int size);
-};
-
 // src: reasoned; the per-thread context keeps a second allocator at +0x60
 struct ThreadContext {
     char unk00[0x60];

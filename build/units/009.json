@@ -107985,7 +107985,7 @@
 },
 {
 "address":"0x141991d00",
-"symbol":"?findCharacterData@hkbProjectAssetManager@ns_hkbProjectAssetManager_findCharacterData@@QEBAPEBUhkbCharacterData@2@PEBD@Z",
+"symbol":"?findCharacterData@hkbProjectAssetManager@ns_hkbProjectAssetManager_findCharacterData@@QEBAPEBVhkbCharacterData@2@PEBD@Z",
 "size":38
 },
 {
@@ -124588,7 +124588,7 @@
 },
 {
 "address":"0x141dfaf40",
-"symbol":"?hclConvexGeometryShape_getClosestPoint4Virtual@ns_hclConvexGeometryShape_getClosestPoint4Virtual@@YAXPEAUhclConvexGeometryShape@1@PEBT__m128@@1PEBG11PEAT3@@Z",
+"symbol":"?hclConvexGeometryShape_getClosestPoint4Virtual@ns_hclConvexGeometryShape_getClosestPoint4Virtual@@YAXPEAVhclConvexGeometryShape@1@PEBT__m128@@1PEBG11PEAT3@@Z",
 "size":353
 },
 {
@@ -124755,7 +124755,7 @@
 "?hclConvexGeometryShape_getClosestPoint@ns_hclConvexGeometryShape_getClosestPoint4@@YAXPEAUContext@1@PEBT__m128@@1G11PEAT3@@Z":"0x141f82dc0",
 "?hclConvexGeometryShape_getClosestPoint@ns_hclConvexGeometryShape_getClosestPoint4@@YAXPEAUhclConvexGeometryShape@1@PEBT__m128@@1G11PEAT3@@Z":"0x141f82dc0",
 "?hclConvexGeometryShape_getClosestPoint@ns_hclConvexGeometryShape_getClosestPoint4Virtual@@YAXPEAUContext@1@PEBT__m128@@1G11PEAT3@@Z":"0x141f82dc0",
-"?hclConvexGeometryShape_getClosestPoint@ns_hclConvexGeometryShape_getClosestPoint4Virtual@@YAXPEAUhclConvexGeometryShape@1@PEBT__m128@@1G11PEAT3@@Z":"0x141f82dc0",
+"?hclConvexGeometryShape_getClosestPoint@ns_hclConvexGeometryShape_getClosestPoint4Virtual@@YAXPEAVhclConvexGeometryShape@1@PEBT__m128@@1G11PEAT3@@Z":"0x141f82dc0",
 "?hclConvexGeometryShape_getClosestPoint@ns_hclConvexGeometryShape_getClosestPointVirtual@@YAXXZ":"0x141f82dc0",
 "?hclConvexGeometryShape_vftable@ns_finishLoadedObjecthclConvexGeometryShape@@3PAEA":"0x142e87e38",
 "?hclConvexGeometryShape_vftable@ns_getVtablehclConvexGeometryShape@@3PAEA":"0x142e87e38",

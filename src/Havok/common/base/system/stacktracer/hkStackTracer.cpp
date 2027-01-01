@@ -62,10 +62,7 @@ namespace hkStackTracer
 class CallTree
 {
  public:
-    struct Node
-    {
-        uint64_t data[3];
-    };
+    struct Node;
 
     void operator=(CallTree const& rhs);
 
@@ -907,12 +904,6 @@ namespace ns_hkStackTracer_scalar_deleting_dtor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkStackTracer_dtor();
-
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
 
 struct ThreadData {
     void* unk00;

@@ -396,14 +396,6 @@ void hclGatherAllVerticesOperator::_execute_simd_PN(const hclBuffer& meshIn, con
 
 // @f4 0x141e26340  Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperatorCpu.cpp:121
 namespace ns_hclGatherAllVerticesOperator_execute_float_P {
-// Buffer member names below are inferred from setup and use.
-struct hclVectorBuffer
-{
-    hkVector4f* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {

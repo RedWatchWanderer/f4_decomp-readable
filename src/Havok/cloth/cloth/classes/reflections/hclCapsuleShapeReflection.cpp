@@ -292,9 +292,7 @@ namespace ns_hclCapsuleShape_createTransformedShape {
 struct hclShape : hkReferencedObject {
     int m_type; // src: PDB 1.10.155 hkEnum<enum hclShapeType,int>
 
-    struct hclShapeBufferStorage {
-        char m_storage[512];
-    };
+    struct hclShapeBufferStorage;
 };
 
 struct __declspec(align(16)) hclCapsuleShape : hclShape {
@@ -359,9 +357,7 @@ struct hkTransformf {
 struct hclShape : hkReferencedObject {
     int m_type; // src: PDB 1.10.155 hkEnum<enum hclShapeType,int>
 
-    struct hclShapeBufferStorage {
-        char m_storage[512];
-    };
+    struct hclShapeBufferStorage;
 };
 
 struct __declspec(align(16)) hclCapsuleShape : hclShape {

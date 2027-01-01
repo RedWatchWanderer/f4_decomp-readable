@@ -154,13 +154,7 @@ public:
     hkExternalJobProfiler* m_externalJobProfiler;   // 0x340
     unsigned char pad_0348[0x8];
 };
-// havok/source/common/base/thread/jobqueue/hkjobqueue.h:73  (size 0x8)
-class hkExternalJobProfiler
-{
-public:
-    // virtual list not emitted: no vftable symbol for hkExternalJobProfiler in the symbol map
-    virtual ~hkExternalJobProfiler();   // the vptr at 0 (declared only)
-};
+class hkExternalJobProfiler;
 extern "C" void hkSemaphore_release_hkWin32Semaphore_2(hkSemaphore * semaphore, int count);   // hkSemaphore::release (PDB 1.10.155; no decorated name in the symbol map, so the call binds by address)
 extern "C" void hkSemaphore_acquire_hkWin32Semaphore_2(hkSemaphore * semaphore);   // hkSemaphore::acquire (PDB 1.10.155; binds by address)
 

@@ -212,12 +212,7 @@ struct hkContainerHeapAllocator : hkMemoryAllocator
 	static hkContainerHeapAllocator s_alloc;
 };
 
-// Single bone-space blend entry; the buffer is freed in 64-byte blocks.
-// src: PDB 1.10.155
-struct OneBlendEntryBlock
-{
-	unsigned char m_pad[0x40];
-};
+struct OneBlendEntryBlock;
 
 // src: PDB 1.10.155
 struct hkArray_hclBoneSpaceDeformer_OneBlendEntryBlock
@@ -697,12 +692,7 @@ struct hkContainerHeapAllocator : hkMemoryAllocator
 	static hkContainerHeapAllocator s_alloc;
 };
 
-// Single bone-space blend entry; the buffer is freed in 64-byte blocks.
-// src: PDB 1.10.155
-struct OneBlendEntryBlock
-{
-	unsigned char m_pad[0x40];
-};
+struct OneBlendEntryBlock;
 
 // src: PDB 1.10.155
 struct hkArray_hclBoneSpaceDeformer_OneBlendEntryBlock

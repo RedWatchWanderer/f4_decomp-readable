@@ -17,10 +17,6 @@
 
 // @f4 0x141f5c0c0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape.cpp:87
 namespace ns_hkMemoryMeshShape_ctor_hkFinishLoadedObjectFlag {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hkMemoryMeshShape
 {

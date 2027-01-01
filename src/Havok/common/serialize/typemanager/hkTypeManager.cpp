@@ -1596,9 +1596,7 @@ struct hkContainerHeapAllocator
 class hkTypeManager
 {
 public:
-    struct Type
-    {
-    };
+    struct Type;
 };
 
 template<class T, class Alloc>
@@ -2135,10 +2133,7 @@ void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey();
 void hkString_strFree_hkMemoryAllocator(void* self, const char* name);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy(void* self, void* arg);
 
-struct Object
-{
-    void* m_map_m_elem;
-};
+struct Object;
 
 void hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_remove(Object* self, void* it)
 {

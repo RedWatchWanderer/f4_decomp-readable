@@ -352,14 +352,6 @@ class hkPlatformObjectWriter : public hkObjectWriter
 {
 public:
     class Cache;
-    // Havok/common/serialize/serialize/platform/hkplatformobjectwriter.h:23  (size 0x40)
-    class Cache : public hkReferencedObject
-    {
-    public:
-        hkPointerMap<void const *,void *,hkContainerHeapAllocator> m_platformClassFromHostClass;   // 0x10
-        hkPointerMap<hkClass const *,int,hkContainerHeapAllocator> m_platformClassComputed;   // 0x20
-        hkArray<void *,hkContainerHeapAllocator> m_allocations;   // 0x30
-    };
     // src: Source/Common/Serialize/Serialize/Platform/hkPlatformObjectWriter.h:48
     virtual hkResult writeObject(hkStreamWriter* stream, const void* object, const hkClass& klass, hkRelocationInfo& reloc);
     virtual hkResult writeRaw(hkStreamWriter* stream, const void* data, int dataLen);
@@ -401,14 +393,6 @@ private:
 public:
     hkBool m_writeSerializeIgnore;   // 0x138
 };
-// Havok/common/base/reflection/hkcustomattributes.h:17  (size 0x10)
-class hkCustomAttributes
-{
-public:
-    struct Attribute;
-    const hkCustomAttributes::Attribute* m_attributes;   // 0x0
-    int m_numAttributes;   // 0x8
-};
 // Havok/common/serialize/packfile/binary/hkpackfilesectionheader.h:26  (size 0x40)
 class hkPackfileSectionHeader
 {
@@ -424,16 +408,6 @@ public:
     int m_importsOffset;   // 0x28
     int m_endOffset;   // 0x2c
     int m_pad[4];   // 0x30
-};
-// Havok/common/serialize/copier/hkobjectcopier.h:22  (size 0x20)
-class hkObjectCopier : public hkReferencedObject
-{
-public:
-    enum ObjectCopierFlagBits {};   // enumerators are not in the PDB facts
-    hkStructureLayout m_layoutIn;   // 0x10
-    hkStructureLayout m_layoutOut;   // 0x14
-    hkFlags<hkObjectCopier::ObjectCopierFlagBits,unsigned int> m_flags;   // 0x18
-    hkBool m_byteSwap;   // 0x1c
 };
 // Havok/common/serialize/serialize/hkrelocationinfo.h:16  (size 0x48)
 class hkRelocationInfo

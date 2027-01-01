@@ -360,7 +360,7 @@ struct hkTypeManager
     unsigned int m_memSizeAndExternalCount;
     int m_count;
     void* m_homogenousClass;
-    struct Type {};
+    struct Type;
     Type* m_builtInTypes[10];
 };
 
@@ -782,10 +782,7 @@ void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass& klass,
 
 // @f4 0x1417cb320  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3477
 namespace ns_hkDataWorldDict_addClassMember {
-struct Result
-{
-    uint64_t unk00;
-};
+struct Result;
 
 struct ObjectTracker
 {
@@ -1005,9 +1002,7 @@ void hkDataWorldDict_findObjectsByBaseClass(const hkDataWorldDict* self, const c
 
 // @f4 0x1417cbb20  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3557
 namespace ns_hkDataWorldDict_findObjectsByExactClass {
-struct ObjectTracker {
-    unsigned long long m_allocator;
-};
+struct ObjectTracker;
 
 struct hkArray_hkDataObjectImpl_ptr_hkContainerTempAllocator {
     void* m_data;   // +0x00
@@ -6296,7 +6291,7 @@ const char* hkString_strDup(const char* s);
 const char* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void* map, const char* key, const char* def);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* map, const char* key, const char* val);
 struct Obj { char pad[0x10]; struct Impl* m_impl; };
-struct Impl { char pad[0x20]; ClassDecl* cls; };
+struct Impl;
 struct StructArrayImplementation { char pad[0x20]; struct hkDataClassDict* m_class; };
 struct hkDataClassDict { char pad[0x10]; hkDataWorldDict* m_world; };
 struct StructArrayImplementation_Object { char pad[0x10]; StructArrayImplementation* m_impl; };
@@ -7144,31 +7139,6 @@ hkInt64 hkDataObjectDict::asInt(const _hkDataObject_MemberHandle* handle)
 
 // @f4 0x1417d2000  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2501
 namespace ns_StructArrayImplementation_Object_asObject {
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();
-    virtual void getWorld();
-    virtual void asStridedBasicArray();
-    virtual void getUnderlyingIntegerSize();
-    virtual void swizzleObjectMember();
-    virtual void asVec();
-    virtual void setVec();
-    virtual void asString();
-    virtual void setString();
-    virtual void asReal();
-    virtual void setReal();
-    virtual void asInt();
-    virtual void setInt();
-    virtual void asInt64();
-    virtual void setInt64();
-    virtual void* asObject(int index);
-};
 
 struct Entry {
     void* unk00;            // 00
@@ -7254,37 +7224,6 @@ hkDataObjectImpl* StructArrayImplementation::asObject(int i) const {
 // @f4 0x1417d20c0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1740
 namespace ns_ArrayOfTuplesImplementation_View_asObject {
 class hkDataObjectImpl;
-// src: reasoned; the object the view forwards to
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();
-    virtual void getWorld();
-    virtual void asStridedBasicArray();
-    virtual void getUnderlyingIntegerSize();
-    virtual void swizzleObjectMember();
-    virtual void asVec();
-    virtual void setVec();
-    virtual void asString();
-    virtual void setString();
-    virtual void asReal();
-    virtual void setReal();
-    virtual void asInt();
-    virtual void setInt();
-    virtual void asInt64();
-    virtual void setInt64();
-    virtual void* asObject(int index);
-};
-
-struct ArrayOfTuplesImplementation {
-    char unk00[0x18];
-    hkDataArrayImpl* m_impl;  // 18
-};
 
 struct View {
     void* unk00;          // 00
@@ -8898,11 +8837,7 @@ public:
     };
 };
 
-class hkDataWorldDict
-{
-public:
-    unsigned char m_pad[0x120];
-};
+class hkDataWorldDict;
 
 class hkDataClassDict
 {
@@ -9418,13 +9353,6 @@ void RealArrayView_clear(RealArrayView*)
 
 // @f4 0x1417d3020  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2642
 namespace ns_StructArrayImplementation_clear {
-struct hkDataArrayImpl {
-    virtual void unk00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-};
 
 struct MemberData {
     uint64_t m_memberName;
@@ -10198,13 +10126,6 @@ inline InternedString hkDataClassDict::intern(const char* in) const
 {
     return m_world->m_tracker->intern(in);
 }
-
-class hkDataObject_Value
-{
-public:
-    hkDataObjectImpl* m_impl;
-    hkDataObject_MemberHandle m_handle;
-};
 
 class hkDataObjectDict : public hkDataObjectImpl
 {
@@ -12898,12 +12819,6 @@ int VecArrayImplementation_getSize(const VecArrayImplementation* view)
 // @f4 0x1417d4980  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1699
 namespace ns_ArrayOfTuplesImplementation_View_getSize {
 int hkTypeManager_Type_getTupleSize(void* format);
-
-class ArrayOfTuplesImplementation {
-public:
-    virtual void Slot00();
-    virtual void* getType();
-};
 
 struct View {
     void* unk00;               // 00

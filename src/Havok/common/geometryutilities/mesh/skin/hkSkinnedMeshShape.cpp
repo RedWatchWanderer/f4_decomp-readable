@@ -674,10 +674,7 @@ hkStorageSkinnedMeshShape::BoneSetId hkStorageSkinnedMeshShape::addBoneSet(const
 
 // @f4 0x141f58290  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkSkinnedMeshShape_BoneSection {
-struct BoneSection
-{
-    uint8_t unk00[0x10];
-};
+struct BoneSection;
 
 void hkSkinnedMeshShape_BoneSection_ctor(BoneSection* item);
 

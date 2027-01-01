@@ -78,10 +78,6 @@ void* getVtablehclStaticShadowBufferDefinition()
 
 // @f4 0x141e02bb0  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBufferDefinition.h:68
 namespace ns_hclStaticShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclStaticShadowBufferDefinition
 {
