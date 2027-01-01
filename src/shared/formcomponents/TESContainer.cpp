@@ -1206,7 +1206,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1215,7 +1215,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer
 
@@ -1223,8 +1223,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESContainer(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESContainer(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429abc30  bsresource/bsresourcestreamer.h:162
@@ -1232,8 +1232,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer
 
@@ -1241,8 +1241,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer);
 }
 
 // @f4 0x1429abc50  bsresource/bsresourcestreamer.h:162
@@ -1250,8 +1250,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer
 
@@ -1262,9 +1262,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ClipboardContainer is statically initialised with the TESContainer vtable)
 // Registers the exit-time destructor of that TESContainer object.
-int RegisterExitDestructor_TESContainer()
+void RegisterExitDestructor_TESContainer()
 {
-    return atexit_atonexit(atexit_ClipboardContainer);
+    atexit_atonexit(atexit_ClipboardContainer);
 }
 }   // namespace ns_init_ClipboardContainer
 

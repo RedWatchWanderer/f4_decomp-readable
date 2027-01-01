@@ -3650,7 +3650,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3659,7 +3659,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTra
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener
 
@@ -3667,8 +3667,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTra
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTrapListener(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTrapListener(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d9dc0  bsresource/bsresourcestreamer.h:162
@@ -3676,8 +3676,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTr
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener
 
@@ -3686,8 +3686,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener
 
@@ -3696,8 +3696,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTra
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener
 
@@ -3706,8 +3706,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapL
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener
 
@@ -3716,8 +3716,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListene
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener
 
@@ -3741,8 +3741,8 @@ namespace ns_init_BSAttachTechniques_AttachTechniqueM_TESTrapListener {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener;
 void* atexit_atonexit(void*);
 
-void* init_BSAttachTechniques_AttachTechniqueM_TESTrapListener(void) {
-    return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener);
+void init_BSAttachTechniques_AttachTechniqueM_TESTrapListener(void) {
+    atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener);
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_TESTrapListener
 
@@ -3792,10 +3792,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrapListener {
 extern float fHk2BSScaleSC_TESTrapListener;
 extern float fBS2HkScaleSC_TESTrapListener;
 
-float init_bhkConvert_fBS2HkScaleSC_TESTrapListener()
+void init_bhkConvert_fBS2HkScaleSC_TESTrapListener()
 {
     fBS2HkScaleSC_TESTrapListener = 1.0f / fHk2BSScaleSC_TESTrapListener;
-    return 1.0f / fHk2BSScaleSC_TESTrapListener;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrapListener
 

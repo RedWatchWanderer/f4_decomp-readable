@@ -1158,13 +1158,13 @@ void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimens
 struct BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object
 {
     void* BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(const bool* flag);
-    void* BSFaceGenUtils_CopyBaseVertsToBackBuffer();
+    void BSFaceGenUtils_CopyBaseVertsToBackBuffer();
 };
 
-void* BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
+void BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
 {
     bool doCopyToBackBuffer = true;
-    return BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&doCopyToBackBuffer);
+    BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&doCopyToBackBuffer);
 }
 
 // @f4 0x140689ba0  shared/facegen/BSFaceGenUtils.cpp:1947
@@ -8999,10 +8999,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils {
 extern float fHk2BSScaleSC_BSFaceGenUtils;
 extern float fBS2HkScaleSC_BSFaceGenUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils()
+void init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils()
 {
     fBS2HkScaleSC_BSFaceGenUtils = 1.0f / fHk2BSScaleSC_BSFaceGenUtils;
-    return 1.0f / fHk2BSScaleSC_BSFaceGenUtils;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils
 

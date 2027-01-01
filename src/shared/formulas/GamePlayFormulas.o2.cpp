@@ -1276,7 +1276,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Gam
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePlayFormulas() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePlayFormulas() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1285,7 +1285,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePl
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePlayFormulas);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePlayFormulas);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePlayFormulas
 
@@ -1293,8 +1293,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePl
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GamePlayFormulas(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GamePlayFormulas(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a29820  bsresource/BSResourceEntryDB.h:534
@@ -1316,8 +1316,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GameP
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas
 
@@ -1326,8 +1326,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePl
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas
 
@@ -1336,8 +1336,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFor
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas
 
@@ -1346,8 +1346,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFor
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas
 
@@ -1356,8 +1356,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePla
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas
 
@@ -1366,8 +1366,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Game
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas
 
@@ -1405,10 +1405,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_GamePlayFormulas {
 extern float fHk2BSScaleSC_GamePlayFormulas;
 extern float fBS2HkScaleSC_GamePlayFormulas;
 
-float init_bhkConvert_fBS2HkScaleSC_GamePlayFormulas()
+void init_bhkConvert_fBS2HkScaleSC_GamePlayFormulas()
 {
     fBS2HkScaleSC_GamePlayFormulas = 1.0f / fHk2BSScaleSC_GamePlayFormulas;
-    return 1.0f / fHk2BSScaleSC_GamePlayFormulas;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GamePlayFormulas
 

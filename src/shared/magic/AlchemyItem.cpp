@@ -2641,9 +2641,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 
@@ -2653,9 +2653,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem
 

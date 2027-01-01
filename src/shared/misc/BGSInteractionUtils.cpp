@@ -6243,13 +6243,12 @@ LocalHkVector4Comparison hkSimdFloat32::hkSimdFloat32_greater(const hkSimdFloat3
 }   // namespace ns_hkSimdFloat32_greater
 
 // @f4 0x1401a3100  Havok/physics/physics/collide/shape/convex/hknpConvexShape.inl:74
-uint32_t hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
+void hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
 {
     *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | 1);
     *reinterpret_cast<float*>(self + 0x14) = radius;
     *reinterpret_cast<uint16_t*>(self + 0x30) = static_cast<uint16_t>(numVertices);
     *reinterpret_cast<uint16_t*>(self + 0x32) = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
-    return 0xfff0;
 }
 
 // @f4 0x1401a3130  Havok/physics/physics/collide/shape/hknpShape.inl:60

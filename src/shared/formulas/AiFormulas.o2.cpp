@@ -2064,10 +2064,9 @@ void InitINISetting_bHealthRegenFromRacePlayerOnly_General()
 extern float fHk2BSScaleSC_AiFormulas;
 extern float fBS2HkScaleSC_AiFormulas;
 
-float init_bhkConvert_fBS2HkScaleSC_AiFormulas()
+void init_bhkConvert_fBS2HkScaleSC_AiFormulas()
 {
     fBS2HkScaleSC_AiFormulas = 1.0f / fHk2BSScaleSC_AiFormulas;
-    return 1.0f / fHk2BSScaleSC_AiFormulas;
 }
 
 // @f4 0x1429e41c0  shared/formulas/AiFormulas.cpp:485

@@ -1640,9 +1640,9 @@ void atexit_ComponentMap();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_ComponentMap()
+void init_ComponentMap()
 {
-    return atexit_atonexit(atexit_ComponentMap);
+    atexit_atonexit(atexit_ComponentMap);
 }
 
 // @f4 0x1429a2a60  shared/formcomponents/BGSSoundTagComponent.cpp:19

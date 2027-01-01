@@ -8506,8 +8506,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile
 
@@ -8516,8 +8516,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile
 
@@ -8526,8 +8526,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile
 
@@ -8536,8 +8536,8 @@ namespace ns_init_TESFile_TransientFormTypeMap {
 extern uint8_t atexit_TESFile_TransientFormTypeMap;
 void* atexit_atonexit(void*);
 
-void* init_TESFile_TransientFormTypeMap(void) {
-    return atexit_atonexit(&atexit_TESFile_TransientFormTypeMap);
+void init_TESFile_TransientFormTypeMap(void) {
+    atexit_atonexit(&atexit_TESFile_TransientFormTypeMap);
 }
 }   // namespace ns_init_TESFile_TransientFormTypeMap
 

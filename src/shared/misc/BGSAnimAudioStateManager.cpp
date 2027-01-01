@@ -3989,7 +3989,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3998,7 +3998,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAni
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager
 
@@ -4006,8 +4006,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAni
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimAudioStateManager(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimAudioStateManager(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429ad130  bsresource/bsresourcestreamer.h:162
@@ -4015,8 +4015,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAn
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager
 
@@ -4025,8 +4025,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAni
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager
 
@@ -4035,8 +4035,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager
 
@@ -4045,8 +4045,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioSt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager
 
@@ -4111,10 +4111,10 @@ void atexit_PlayAtTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundPlayAt" string and schedules its release.  src: STRING "SoundPlayAt"
-int init_PlayAtTagC()
+void init_PlayAtTagC()
 {
     BSFixedString_ctor_char(&PlayAtTagC, "SoundPlayAt");
-    return atexit_atonexit(atexit_PlayAtTagC);
+    atexit_atonexit(atexit_PlayAtTagC);
 }
 }   // namespace ns_init_PlayAtTagC
 
@@ -4127,10 +4127,10 @@ void atexit_PlayTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundPlay" string and schedules its release.  src: STRING "SoundPlay"
-int init_PlayTagC()
+void init_PlayTagC()
 {
     BSFixedString_ctor_char(&PlayTagC, "SoundPlay");
-    return atexit_atonexit(atexit_PlayTagC);
+    atexit_atonexit(atexit_PlayTagC);
 }
 }   // namespace ns_init_PlayTagC
 
@@ -4143,10 +4143,10 @@ void atexit_ReleaseAllTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundAnimationEnd" string and schedules its release.  src: STRING "SoundAnimationEnd"
-int init_ReleaseAllTagC()
+void init_ReleaseAllTagC()
 {
     BSFixedString_ctor_char(&ReleaseAllTagC, "SoundAnimationEnd");
-    return atexit_atonexit(atexit_ReleaseAllTagC);
+    atexit_atonexit(atexit_ReleaseAllTagC);
 }
 }   // namespace ns_init_ReleaseAllTagC
 
@@ -4158,10 +4158,10 @@ void atexit_ReleaseTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundRelease" string and schedules its release.  src: STRING "SoundRelease"
-int init_ReleaseTagC()
+void init_ReleaseTagC()
 {
     BSFixedString_ctor_char(&ReleaseTagC, "SoundRelease");
-    return atexit_atonexit(atexit_ReleaseTagC);
+    atexit_atonexit(atexit_ReleaseTagC);
 }
 
 // @f4 0x1429ad2a0  shared/misc/BGSAnimAudioStateManager.cpp:77
@@ -4173,10 +4173,10 @@ void atexit_StopTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundStop" string and schedules its release.  src: STRING "SoundStop"
-int init_StopTagC()
+void init_StopTagC()
 {
     BSFixedString_ctor_char(&StopTagC, "SoundStop");
-    return atexit_atonexit(atexit_StopTagC);
+    atexit_atonexit(atexit_StopTagC);
 }
 }   // namespace ns_init_StopTagC
 

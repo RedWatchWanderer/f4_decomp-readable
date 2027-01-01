@@ -9163,7 +9163,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9172,7 +9172,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDec
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager
 
@@ -9180,8 +9180,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDec
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDecalManager(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDecalManager(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429ad890  bscore/bstsingleton.h:138
@@ -9205,8 +9205,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager
 
@@ -9215,8 +9215,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager
 
@@ -9225,8 +9225,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDec
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager
 
@@ -9235,8 +9235,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecal
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager
 
@@ -9245,8 +9245,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManage
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager
 
@@ -9440,14 +9440,14 @@ struct AllocationContext
     }
 };
 
-int32_t init_BGSDecalManager_iMaxDecals()
+void init_BGSDecalManager_iMaxDecals()
 {
     AllocationContext context;
     context.Enter(0x63);
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(BGSDecalManager_iMaxDecals);
     context.Leave();
-    return atexit_atonexit(atexit_BGSDecalManager_iMaxDecals);
+    atexit_atonexit(atexit_BGSDecalManager_iMaxDecals);
 }
 }   // namespace ns_init_BGSDecalManager_iMaxDecals
 
@@ -9526,14 +9526,14 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-int init_BGSDecalManager_iMaxSkinDecals()
+void init_BGSDecalManager_iMaxSkinDecals()
 {
     AllocationContextScope context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&BGSDecalManager_iMaxSkinDecals);
     context.Leave();
-    return atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecals);
+    atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecals);
 }
 }   // namespace ns_init_BGSDecalManager_iMaxSkinDecals
 
@@ -9568,14 +9568,14 @@ struct AllocationContextScope
     }
 };
 
-int init_BGSDecalManager_iMaxSkinDecalsPerFrame()
+void init_BGSDecalManager_iMaxSkinDecalsPerFrame()
 {
     AllocationContextScope allocation;
     allocation.Enter(0x63);
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&BGSDecalManager_iMaxSkinDecalsPerFrame);
     allocation.Leave();
-    return atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecalsPerFrame);
+    atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecalsPerFrame);
 }
 }   // namespace ns_init_BGSDecalManager_iMaxSkinDecalsPerFrame
 
@@ -10383,11 +10383,10 @@ extern unsigned char ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_vf
 extern void* sDecalTempEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sDecalTempEffectFactory()
+void atexit_sDecalTempEffectFactory()
 {
     sDecalTempEffectFactory = ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_vftable;
     ITempEffectFactory_UnregisterFactory(2);
     sDecalTempEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sDecalTempEffectFactory

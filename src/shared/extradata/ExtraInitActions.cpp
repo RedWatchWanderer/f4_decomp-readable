@@ -1568,9 +1568,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitAc
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions);
 }
 
 // @f4 0x1429a2770  bsresource/bsresourcestreamer.h:162
@@ -1578,9 +1578,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitAct
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions);
 }
 
 // @f4 0x1429a2780  bsanimation/BSSubGraphDataTypes.h:71

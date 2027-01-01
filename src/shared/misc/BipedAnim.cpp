@@ -6532,8 +6532,8 @@ namespace ns_init_BSAttachTechniques_AttachTechniqueM_BipedAnim {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim;
 void* atexit_atonexit(void*);
 
-void* init_BSAttachTechniques_AttachTechniqueM_BipedAnim(void) {
-    return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim);
+void init_BSAttachTechniques_AttachTechniqueM_BipedAnim(void) {
+    atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim);
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BipedAnim
 

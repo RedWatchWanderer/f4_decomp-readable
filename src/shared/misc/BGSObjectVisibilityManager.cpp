@@ -502,9 +502,9 @@ struct Stream;
 
 extern Stream* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(Stream* stream, void* position);
 
-Stream* BGSObjectVisibilityManager_ObjectVisibilityData_LoadFrom(char* object, Stream* arStreamer)
+void BGSObjectVisibilityManager_ObjectVisibilityData_LoadFrom(char* object, Stream* arStreamer)
 {
-    return BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(arStreamer, object), object + 0xc);
+    BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(arStreamer, object), object + 0xc);
 }
 }   // namespace ns_BGSObjectVisibilityManager_ObjectVisibilityData_LoadFrom
 

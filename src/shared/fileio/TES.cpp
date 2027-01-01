@@ -7867,13 +7867,12 @@ namespace ns_LoadingStatusChanged_RaiseLoadingStatusChangedEvent {
 uint64_t LoadingStatusChanged_QEventSource();
 uint64_t BSTEventSource_LoadingStatusChanged_Event_Notify(uint64_t, uint64_t);
 
-uint64_t LoadingStatusChanged_RaiseLoadingStatusChangedEvent(uint64_t abisLoading)
+void LoadingStatusChanged_RaiseLoadingStatusChangedEvent(uint64_t abisLoading)
 {
     uint8_t outputValue1;
     outputValue1 = static_cast<uint8_t>(abisLoading);
     const uint64_t callResult1 = LoadingStatusChanged_QEventSource();
-    const uint64_t callResult2 = BSTEventSource_LoadingStatusChanged_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult2;
+    BSTEventSource_LoadingStatusChanged_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_LoadingStatusChanged_RaiseLoadingStatusChangedEvent
 
