@@ -847,8 +847,7 @@ uint64_t Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3
     if (value3 == 0) {
         return value1;
     }
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    return AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(value4), self, arg4);
+    return AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(*reinterpret_cast<const uint8_t*>(self + 0x18)), self, arg4);
 }
 }   // namespace ns_Reset3DMobIterator_Operate
 

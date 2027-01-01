@@ -7437,7 +7437,6 @@ inline uint32_t decref_13(int64_t * v1, int64_t * v4)
 void TESObjectCELL::ClearPortalGraph()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
     int64_t v3;
     int64_t *v4;
 
@@ -7449,8 +7448,7 @@ void TESObjectCELL::ClearPortalGraph()
         v4 = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
         if (v4 != (int64_t *)0x0) {
             *(uint64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8) = 0;
-            v1 = v4 + 1;
-            decref_13(v1, v4);
+            decref_13(v4 + 1, v4);
         }
         if ((((uint8_t)self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != (uint8_t *)0x0)) {
             ((TESWorldSpace *)(*(uint8_t **)(self + 200)))->ClearPortalGraph();

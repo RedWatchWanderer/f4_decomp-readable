@@ -1191,9 +1191,8 @@ Functor::~Functor()
     p = f->Functor__Impl;
     if (p)
     {
-        void** v2 = p->vtbl;
         bool heap = (p != (FnImpl*)f);
-        ((void(*)(FnImpl*, bool))v2[4])(p, heap);
+        ((void(*)(FnImpl*, bool))p->vtbl[4])(p, heap);
         f->Functor__Impl = nullptr;
     }
     vptr = (void**)TESObjectREFRDef_IAliasFunctor_vftable;
@@ -5767,9 +5766,8 @@ uint64_t BGSTerrainManager_GetLODLandRoot()
 // @f4 0x14054f040  bscore/BSTArray.inl:546
 uint64_t BSTArray_GetLast_BSPointerHandle(layout::BSTArray_BSPointerHandle_TESObjectREFR* self)
 {
-    const uint32_t value1 = self->iSize;
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
-    return value2 + (static_cast<uint64_t>((value1 - 1)) * 4);
+    return value2 + (static_cast<uint64_t>((self->iSize - 1)) * 4);
 }
 
 // @f4 0x14054f050  gamebryo/corelibs/nimain/NiTexture.inl:35
@@ -7258,8 +7256,7 @@ extern __declspec(thread) uint64_t Script_pScopeRef;
 
 uint64_t Script_QScopeRef()
 {
-    const uint64_t value241 = Script_pScopeRef;
-    return value241;
+    return Script_pScopeRef;
 }
 
 // @f4 0x14054ffc0  shared/tesforms/gameplay/BGSListForm.h:122
@@ -8918,8 +8915,7 @@ extern uint8_t bEnableWetnessMaterials_uValue_str;
 
 void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
-    const uint8_t value1 = bEnableWetnessMaterials_uValue_str;
-    if (!(value1 == 0)) {
+    if (!(bEnableWetnessMaterials_uValue_str == 0)) {
         *reinterpret_cast<float*>(self + 0x2f8) = afWetnessLevel;
         return;
     }

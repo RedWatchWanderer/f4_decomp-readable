@@ -422,19 +422,17 @@ unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1*
 	{
 	if (apThis->cReflections == (unsigned char)arOther->cReflections)
 	{
-	unsigned char v0 = arOther->cReverb;
-	if (apThis->cReverb == (unsigned char)v0)
+	if (apThis->cReverb == (unsigned char)arOther->cReverb)
 	{
 	if (apThis->ucDecayHFRatio == (unsigned char)arOther->ucDecayHFRatio)
 	{
 	if (apThis->ucReflectionDelay == (unsigned char)arOther->ucReflectionDelay)
 	{
-	if (apThis->ucReverbDelay == (signed char)((unsigned char)v0))
+	if (apThis->ucReverbDelay == (signed char)((unsigned char)arOther->cReverb))
 	{
 	if (apThis->ucDiffusionPct == (unsigned char)arOther->ucDiffusionPct)
 	{
-	unsigned char v1 = arOther->ucDensityPct;
-	if (apThis->ucDensityPct == (unsigned char)v1)
+	if (apThis->ucDensityPct == (unsigned char)arOther->ucDensityPct)
 	{
 	return 1;
 	}

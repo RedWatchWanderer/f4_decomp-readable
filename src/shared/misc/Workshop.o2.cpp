@@ -1951,11 +1951,10 @@ struct hknpShapeInstance {
 
 hknpShapeInstance* hknpShapeInstance_ctor_Workshop(hknpShapeInstance* self)
 {
-    __m128 v0 = g_vectorfConstants_29_m128_f32_0;
     __m128 v1 = g_vectorfConstants_30_m128_f32_0;
     __m128 v2 = g_vectorfConstants_31_m128_f32_0;
     __m128 v3 = g_vectorfConstants_32_m128_f32_0;
-    self->m_transform.m_quad = v0;
+    self->m_transform.m_quad = g_vectorfConstants_29_m128_f32_0;
     self->m_transform_m_rotation_m_col1.m_quad = v1;
     self->m_transform_m_rotation_m_col2.m_quad = v2;
     self->m_transform_m_translation.m_quad = v3;
@@ -6520,9 +6519,8 @@ uint32_t BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call(ui
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    Workshop_ExtraData_RemoveConnection(value4, value3, value1, 0, 1);
+    Workshop_ExtraData_RemoveConnection(value4, *reinterpret_cast<const uint64_t*>(value2 + 0x8), value1, 0, 1);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call
@@ -6538,8 +6536,7 @@ public:
 
 uint64_t BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     if (!(value3 != 0)) {
         std::_Xbad_function_call();
@@ -6601,12 +6598,9 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 bool BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call(uint64_t self, uint64_t akKey)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(akKey);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(value4) = callResult1;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(akKey));
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(value1)) = callResult1;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value1));
     return value7 == static_cast<uint64_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call
@@ -6894,8 +6888,7 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
             tmp5.HasChanged = 0x0; tmp5.ActivateDistChange = 0x0;
             tmp5.ConnectionTypeChange = 1;
             tmp5.Handle = BSUntypedPointerHandle_21_5_hNull;
-            void* result4 = Workshop_QSource_PickRefUpdateEvent(value5);
-            BSTEventSource_PickRefUpdateEvent_Notify(result4, &tmp5);
+            BSTEventSource_PickRefUpdateEvent_Notify(Workshop_QSource_PickRefUpdateEvent(value5), &tmp5);
         }
     }
     if (value3 != 0)
@@ -9292,17 +9285,12 @@ uint32_t BSTObjectArena_Add_PowerUtils(BSTObjectArena* self, GridSaveLoadData* a
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_PowerUtils();
     if (!(callResult1 == 0)) {
-        const uint32_t value2 = arElem->uiNode;
-        *reinterpret_cast<uint32_t*>(callResult1) = value2;
-        const uint32_t value4 = arElem->kConnection.uiConnection;
-        *reinterpret_cast<uint32_t*>(callResult1 + 0x4) = value4;
-        const uint32_t value6 = arElem->kConnection.uiConnector;
-        *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = value6;
-        const uint32_t value8 = self->Size;
-        return (value8 - 1);
+        *reinterpret_cast<uint32_t*>(callResult1) = arElem->uiNode;
+        *reinterpret_cast<uint32_t*>(callResult1 + 0x4) = arElem->kConnection.uiConnection;
+        *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = arElem->kConnection.uiConnector;
+        return (self->Size - 1);
     }
-    const uint32_t value2 = self->Size;
-    return (value2 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_PowerUtils
 
@@ -13232,7 +13220,6 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
     StackObj20 tmp;
     void* tmp2;
     void* result;
-    void* result2;
     Object3* sub;
     Object4* cur;
     int count;
@@ -13245,7 +13232,7 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
 
     if (tmp.m18 != 0)
     {
-        result2 = tmp.m18->_Delete_this((tmp.m18 != (void*)&tmp));
+        tmp.m18->_Delete_this((tmp.m18 != (void*)&tmp));
     }
 
     sub = (Object3*)&arGrid->m8;
@@ -13261,7 +13248,7 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
                 --count;
                 if (cur->pNext != 0)
                 {
-                    void* result3 = BSTScatterTableKernel_NoOpFunctor_BSTSet(cur, (uint8_t*)cur + 8);
+                    BSTScatterTableKernel_NoOpFunctor_BSTSet(cur, (uint8_t*)cur + 8);
                     cur->pNext = 0;
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x18);

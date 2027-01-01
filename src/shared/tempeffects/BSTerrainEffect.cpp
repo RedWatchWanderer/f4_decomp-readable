@@ -329,8 +329,7 @@ unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afTimeDelta)
 	updateData.pCamera = 0;
 	updateData.FadeNodeDepth = 0;
 	apThis->fAge = f202;
-	float v4 = fCellAppTime;
-	updateData.fTime = v4;
+	updateData.fTime = fCellAppTime;
 	p883->UpdateControllers(&updateData);
 	BSTerrainEffect_SampleAdjustments(apThis, &apThis->DynamicAdjustmentsA);
 	BSTerrainEffect_ApplyAdjustments(apThis);

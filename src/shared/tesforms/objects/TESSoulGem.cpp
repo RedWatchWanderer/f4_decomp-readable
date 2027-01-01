@@ -569,8 +569,7 @@ void TESSoulGem_InitItemImpl(uint64_t self, uint64_t arg2)
     }
     const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
-    const uint32_t value5 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESSoulGem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x168) = callResult4;
     return;

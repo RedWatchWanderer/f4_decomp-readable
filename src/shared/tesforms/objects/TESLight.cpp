@@ -1313,8 +1313,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESForm_DefaultFormIDResolver_BGSLensFlare_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSLensFlare_RTTI_Type_Descriptor), 0);
     return callResult2;
 }

@@ -2677,63 +2677,39 @@ void BSReadWriteLock_UnlockWrite(__int64);
 void TESNPC_StoreUniqueActor(__int64 apActor)
 {
     __int64 originalObjectReference;
-    __int64 v1015;
-    __int64 v1016;
     __int64 pnpc;
-    __int64 v1030;
-    unsigned int v1031;
-    __int64 v1032;
-    unsigned int v1046;
     int v_lh1;
     __int64 v1047;
     __int64 v1048;
-    __int64 v1049;
     __int64 v1050;
     __int64 v1051;
-    unsigned int v1052;
     __int64 tESNPC;
-    __int64 v1066;
     __int64 v1080;
     __int64 v1081;
     __int64 v1082;
-    __int64 v1083;
     __int64 v1084;
-    unsigned int v1085;
     unsigned char tESNPC2;
-    __int64 v1099;
     Actor* pprevActor;
     originalObjectReference = (__int64)TESObjectREFR_GetOriginalObjectReference();
-    v1015 = (__int64)((__int64)UniqueActorLock);
-    v1016 = (__int64)(originalObjectReference);
     pnpc = (__int64)(originalObjectReference);
-    BSReadWriteLock_LockForWrite((__int64)(v1015));
-    v1030 = (__int64)((__int64)&v_lh1);
-    v1031 = (unsigned int)((unsigned int)0);
-    v1032 = (__int64)(v1016);
-    BSCRC32_GenerateCRC_uint64((void*)((__int64)(v1030)), (__int64)(v1032), (int)((int)(v1031)));
-    v1046 = (unsigned int)(v_lh1);
+    BSReadWriteLock_LockForWrite((__int64)(UniqueActorLock));
+    BSCRC32_GenerateCRC_uint64((void*)((__int64)(&v_lh1)), (__int64)(originalObjectReference), (int)((int)(0)));
     v1047 = (__int64)((__int64)(*(__int64*)UniqueActorMap_pTable));
     v1048 = (__int64)((__int64)&pprevActor);
-    v1049 = (__int64)((__int64)&pnpc);
     v1050 = (__int64)((__int64)UniqueActorMap_at_8);
     v1051 = (__int64)((__int64)&apActor);
-    v1052 = (unsigned int)(v1046);
-    tESNPC = (__int64)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC((__int64)(v1050), (__int64)(v1047), (int)((int)(v1052)), (void*)((__int64)(v1049)), (void*)((__int64)(v1051)), (void*)((__int64)(v1048)));
+    tESNPC = (__int64)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC((__int64)(v1050), (__int64)(v1047), (int)((int)(v_lh1)), (void*)((__int64)(&pnpc)), (void*)((__int64)(v1051)), (void*)((__int64)(v1048)));
     if ((unsigned char)(tESNPC) == (unsigned char)0) {
         do {
-            v1066 = (__int64)((__int64)UniqueActorMap_at_8);
-            BSTScatterTableBase_Rehash_TESNPC_Actor((__int64)(v1066));
+            BSTScatterTableBase_Rehash_TESNPC_Actor((__int64)(UniqueActorMap_at_8));
             v1080 = (__int64)((__int64)(*(__int64*)UniqueActorMap_pTable));
             v1081 = (__int64)((__int64)&pprevActor);
             v1082 = (__int64)((__int64)&apActor);
-            v1083 = (__int64)((__int64)&pnpc);
             v1084 = (__int64)((__int64)UniqueActorMap_at_8);
-            v1085 = (unsigned int)(v1046);
-            tESNPC2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC((__int64)(v1084), (__int64)(v1080), (int)((int)(v1085)), (void*)((__int64)(v1083)), (void*)((__int64)(v1082)), (void*)((__int64)(v1081)));
+            tESNPC2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC((__int64)(v1084), (__int64)(v1080), (int)((int)(v_lh1)), (void*)((__int64)(&pnpc)), (void*)((__int64)(v1082)), (void*)((__int64)(v1081)));
         } while (tESNPC2 == (unsigned char)0);
     }
-    v1099 = (__int64)((__int64)UniqueActorLock);
-    BSReadWriteLock_UnlockWrite((__int64)(v1099));
+    BSReadWriteLock_UnlockWrite((__int64)(UniqueActorLock));
     return;
 }
 }   // namespace ns_TESNPC_StoreUniqueActor
@@ -2758,7 +2734,6 @@ uint64_t TESNPC_GetShortName(uint64_t self)
 {
     const uint64_t callResult1 = BGSLocalizedString_QString((self + 0x298));
     if (callResult1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x120);
         return reinterpret_cast<TESFullName*>(self + 0x120)->GetFullName();
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(callResult1);
@@ -2793,32 +2768,21 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     __int64 v1037;
     __int64 v1038;
     __int64 v1053;
-    unsigned int v1054;
     __int64 v1059;
     __int64 v1068;
     __int64 v1069;
-    layout::BSTHashMap_unsigned_int_float* v1070;
-    __int64 v1071;
-    unsigned int v1072;
-    unsigned int v1073;
     __int64 v1074;
     unsigned int v1088;
     __int64 v1089;
     __int64 v1090;
     __int64 v1091;
-    unsigned int v1092;
     __int64 v1093;
-    __int64 v1094;
     unsigned char noOpPreviousValueFunctor;
-    __int64 v1108;
     __int64 v1122;
     __int64 v1123;
     __int64 v1124;
     __int64 v1125;
-    unsigned int v1126;
-    __int64 v1127;
     unsigned char noOpPreviousValueFunctor2;
-    unsigned int v1141;
     __int64 v_lh3;
     afValue = (float)((float)(afValue));
     v1006 = (unsigned int)((unsigned int)(auiPresetID));
@@ -2844,8 +2808,7 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
                 return (unsigned char)(v1053 & 0xff);
             }
             if ((__int64)self->pMorphSliderValues == (__int64)0) {
-                v1054 = (unsigned int)((int)48);
-                v1059 = (__int64)operator_new((int)((int)(v1054)));
+                v1059 = (__int64)operator_new((int)((int)(48)));
                 v1068 = (unsigned int)((unsigned int)0);
                 if (v1059 != (__int64)0) {
                     v1069 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_uint_float);
@@ -2858,36 +2821,26 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
                 }
                 self->pMorphSliderValues = reinterpret_cast<layout::BSTHashMap_unsigned_int_float*>((__int64)(v1059));
             }
-            v1070 = self->pMorphSliderValues;
-            v1071 = (__int64)((__int64)&lframe);
-            v1072 = (unsigned int)((unsigned int)0);
-            v1073 = (unsigned int)(v1006);
-            v1074 = (__int64)(reinterpret_cast<__int64>(v1070) + (__int64)8);
-            BSCRC32_GenerateCRC_2((__int64)(v1071), (int)((int)(v1073)), (int)((int)(v1072)));
+            v1074 = (__int64)(reinterpret_cast<__int64>(self->pMorphSliderValues) + (__int64)8);
+            BSCRC32_GenerateCRC_2((__int64)(&lframe), (int)((int)(v1006)), (int)((int)(0)));
             v1088 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
             v1089 = (__int64)(*(__int64*)((char*)(v1074) + 32));
             v1090 = (__int64)((__int64)&v_lh3);
             v1091 = (__int64)((__int64)&auiPresetID);
-            v1092 = (unsigned int)(v1088);
             v1093 = (__int64)((__int64)&afValue);
-            v1094 = (__int64)(v1074);
-            noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1094), (__int64)(v1089), (int)((int)(v1092)), (__int64)(v1091), (__int64)(v1093), (__int64)(v1090));
+            noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1074), (__int64)(v1089), (int)((int)(v1088)), (__int64)(v1091), (__int64)(v1093), (__int64)(v1090));
             if (noOpPreviousValueFunctor == (unsigned char)0) {
                 do {
-                    v1108 = (__int64)(v1074);
-                    BSTScatterTableBase_Rehash_uint_float((__int64)(v1108));
+                    BSTScatterTableBase_Rehash_uint_float((__int64)(v1074));
                     v1122 = (__int64)(*(__int64*)((char*)(v1074) + 32));
                     v1123 = (__int64)((__int64)&v_lh3);
                     v1124 = (__int64)((__int64)&afValue);
                     v1125 = (__int64)((__int64)&auiPresetID);
-                    v1126 = (unsigned int)(v1088);
-                    v1127 = (__int64)(v1074);
-                    noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1127), (__int64)(v1122), (int)((int)(v1126)), (__int64)(v1125), (__int64)(v1124), (__int64)(v1123));
+                    noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1074), (__int64)(v1122), (int)((int)(v1088)), (__int64)(v1125), (__int64)(v1124), (__int64)(v1123));
                 } while (noOpPreviousValueFunctor2 == (unsigned char)0);
             }
         }
-        v1141 = (unsigned int)(v_lh0);
-        return (unsigned char)(v1141);
+        return (unsigned char)(v_lh0);
     }
     v1053 = (unsigned char)((unsigned char)0);
     return (unsigned char)(v1053);
@@ -3435,18 +3388,11 @@ __int64 TESRace_GetFacialBoneRegion_uint(__int64, int);
 
 void TESNPC_GetFacialBoneRegionTransform(layout::TESNPC* self, unsigned int auiRegionID, Transform* arTransform)
 {
-    layout::TESNPC* v1004;
     layout::BSTHashMap_unsigned_int_Transform* v1005;
-    Transform* v1006;
     unsigned int v1007;
-    __int64 v1008;
     __int64 v1009;
     unsigned char transform;
-    TESRace* v1023;
-    unsigned int v1024;
     __int64 uint;
-    __int64 v1038;
-    Transform* v1039;
     float v1043;
     float v1044;
     float v1045;
@@ -3456,45 +3402,38 @@ void TESNPC_GetFacialBoneRegionTransform(layout::TESNPC* self, unsigned int auiR
     float v1049;
     float v1050;
     float v1051;
-    v1004 = self;
     v1005 = self->pFacialBoneRegionSliderValues;
-    v1006 = arTransform;
     v1007 = (unsigned int)((unsigned int)(auiRegionID));
     if (v1005 != (__int64)0) {
-        v1008 = (__int64)((__int64)&auiRegionID);
         v1009 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)8);
-        transform = (unsigned char)BSTScatterTableBase_GetAtImpl_Transform((__int64)(v1009), (__int64)(v1008));
+        transform = (unsigned char)BSTScatterTableBase_GetAtImpl_Transform((__int64)(v1009), (__int64)(&auiRegionID));
         if (transform != (unsigned char)0) return;
     }
-    v1023 = v1004->pFormRace;
-    if (v1023 != (__int64)0) {
-        v1024 = (unsigned int)(v1007);
-        uint = (__int64)TESRace_GetFacialBoneRegion_uint((__int64)(v1023), (int)((int)(v1024)));
+    if (self->pFormRace != (__int64)0) {
+        uint = (__int64)TESRace_GetFacialBoneRegion_uint((__int64)(self->pFormRace), (int)((int)(v1007)));
         if (uint != (__int64)0) {
-            v1038 = (__int64)(uint);
-            v1039 = v1006;
-            BGSCharacterMorph_Transform_operator_assign((__int64)(v1039), (__int64)(v1038));
+            BGSCharacterMorph_Transform_operator_assign((__int64)(arTransform), (__int64)(uint));
             return;
         }
     }
     v1043 = (float)((float)(*(float*)NiPoint3_ZERO));
-    v1006->kPosition.x = (float)(v1043);
+    arTransform->kPosition.x = (float)(v1043);
     v1044 = (float)((float)(*(float*)NiPoint3_ZERO_y));
-    v1006->kPosition.y = (float)(v1044);
+    arTransform->kPosition.y = (float)(v1044);
     v1045 = (float)((float)(*(float*)NiPoint3_ZERO_z));
-    v1006->kPosition.z = (float)(v1045);
+    arTransform->kPosition.z = (float)(v1045);
     v1046 = (float)((float)(*(float*)NiPoint3_ZERO));
-    v1006->kRotation.x = (float)(v1046);
+    arTransform->kRotation.x = (float)(v1046);
     v1047 = (float)((float)(*(float*)NiPoint3_ZERO_y));
-    v1006->kRotation.y = (float)(v1047);
+    arTransform->kRotation.y = (float)(v1047);
     v1048 = (float)((float)(*(float*)NiPoint3_ZERO_z));
-    v1006->kRotation.z = (float)(v1048);
+    arTransform->kRotation.z = (float)(v1048);
     v1049 = (float)((float)(*(float*)NiPoint3_ZERO));
-    v1006->kScale.x = (float)(v1049);
+    arTransform->kScale.x = (float)(v1049);
     v1050 = (float)((float)(*(float*)NiPoint3_ZERO_y));
-    v1006->kScale.y = (float)(v1050);
+    arTransform->kScale.y = (float)(v1050);
     v1051 = (float)((float)(*(float*)NiPoint3_ZERO_z));
-    v1006->kScale.z = (float)(v1051);
+    arTransform->kScale.z = (float)(v1051);
     return;
 }
 }   // namespace ns_TESNPC_GetFacialBoneRegionTransform
@@ -6584,63 +6523,44 @@ uint64_t TESNPC_GetTextForParsedSubTag(layout::TESNPC* self, const BSFixedString
 {
     uint64_t result;
     const uint64_t value41 = reinterpret_cast<uint64_t>(aSubTag->pData);
-    const uint64_t value71 = PronounSubTag;
-    if (!(value41 != value71)) {
+    if (!(value41 != PronounSubTag)) {
         const uint64_t callResult161 = TESActorBase_GetSex();
-        const uint64_t value211 = sPronounFemale_uValue_str;
-        const uint64_t value301 = sPronounMale_uValue_str;
-        result = (static_cast<uint32_t>(callResult161) == 0) ? value301 : value211;
+        result = (static_cast<uint32_t>(callResult161) == 0) ? sPronounMale_uValue_str : sPronounFemale_uValue_str;
     } else {
-        const uint64_t value461 = PronounObjSubTag;
-        if (!(value41 != value461)) {
+        if (!(value41 != PronounObjSubTag)) {
             const uint64_t callResult551 = TESActorBase_GetSex();
-            const uint64_t value601 = sPronounObjFemale_uValue_str;
-            const uint64_t value691 = sPronounObjMale_uValue_str;
-            result = (static_cast<uint32_t>(callResult551) == 0) ? value691 : value601;
+            result = (static_cast<uint32_t>(callResult551) == 0) ? sPronounObjMale_uValue_str : sPronounObjFemale_uValue_str;
         } else {
-            const uint64_t value851 = PronounPosSubTag;
-            if (!(value41 != value851)) {
+            if (!(value41 != PronounPosSubTag)) {
                 const uint64_t callResult941 = TESActorBase_GetSex();
-                const uint64_t value991 = sPronounPosFemale_uValue_str;
-                const uint64_t value1081 = sPronounPosMale_uValue_str;
-                result = (static_cast<uint32_t>(callResult941) == 0) ? value1081 : value991;
+                result = (static_cast<uint32_t>(callResult941) == 0) ? sPronounPosMale_uValue_str : sPronounPosFemale_uValue_str;
             } else {
-                const uint64_t value1241 = PronounPosObjSubTag;
-                if (!(value41 != value1241)) {
+                if (!(value41 != PronounPosObjSubTag)) {
                     const uint64_t callResult1331 = TESActorBase_GetSex();
-                    const uint64_t value1381 = sPronounPosObjFemale_uValue_str;
                     const uint64_t value1471 = sPronounPosObjMale_uValue_str;
-                    result = (static_cast<uint32_t>(callResult1331) == 0) ? value1471 : value1381;
+                    result = (static_cast<uint32_t>(callResult1331) == 0) ? value1471 : sPronounPosObjFemale_uValue_str;
                 } else {
-                    const uint64_t value1631 = PronounRefSubTag;
-                    if (!(value41 != value1631)) {
+                    if (!(value41 != PronounRefSubTag)) {
                         const uint64_t callResult1721 = TESActorBase_GetSex();
-                        const uint64_t value1771 = sPronounRefFemale_uValue_str;
                         const uint64_t value1861 = sPronounRefMale_uValue_str;
-                        result = (static_cast<uint32_t>(callResult1721) == 0) ? value1861 : value1771;
+                        result = (static_cast<uint32_t>(callResult1721) == 0) ? value1861 : sPronounRefFemale_uValue_str;
                     } else {
-                        const uint64_t value2021 = PronounIntSubTag;
-                        if (!(value41 != value2021)) {
+                        if (!(value41 != PronounIntSubTag)) {
                             const uint64_t callResult2111 = TESActorBase_GetSex();
-                            const uint64_t value2161 = sPronounIntFemale_uValue_str;
                             const uint64_t value2251 = sPronounIntMale_uValue_str;
-                            result = (static_cast<uint32_t>(callResult2111) == 0) ? value2251 : value2161;
+                            result = (static_cast<uint32_t>(callResult2111) == 0) ? value2251 : sPronounIntFemale_uValue_str;
                         } else {
-                            const uint64_t value2411 = RaceSubTag;
-                            if (!(value41 != value2411)) {
+                            if (!(value41 != RaceSubTag)) {
                                 TESRace* value2501 = self->pFormRace;
                                 const uint64_t callResult2571 = TESFullName_GetFullName_TESForm(reinterpret_cast<uint64_t>(value2501));
                                 result = callResult2571;
                             } else {
-                                const uint64_t value2701 = GenderSubTag;
-                                if (!(value41 != value2701)) {
+                                if (!(value41 != GenderSubTag)) {
                                     const uint64_t callResult2791 = TESActorBase_GetSex();
-                                    const uint64_t value2841 = sGenderFemale_uValue_str;
                                     const uint64_t value2931 = sGenderMale_uValue_str;
-                                    result = (static_cast<uint32_t>(callResult2791) == 0) ? value2931 : value2841;
+                                    result = (static_cast<uint32_t>(callResult2791) == 0) ? value2931 : sGenderFemale_uValue_str;
                                 } else {
-                                    const uint64_t value3091 = ShortNameSubTag;
-                                    if (!(value41 != value3091)) {
+                                    if (!(value41 != ShortNameSubTag)) {
                                         const uint64_t callResult3181 = TESNPC_GetShortName();
                                         result = callResult3181;
                                     } else {
@@ -9135,7 +9055,6 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 TESNPC_GetDefaultNPC(void)
 {
     __int64 value;
-    __int64 value2;
     __int64 formOfTypeAtIndex;
     __int64 ptr;
     __int64 result = TESNPC_pDefaultNPC;
@@ -9147,9 +9066,8 @@ __int64 TESNPC_GetDefaultNPC(void)
         if (value != 0) {
             value = TESNPC_ctor(value);
         }
-        value2 = value;
         TESNPC_pDefaultNPC = value;
-        TESForm_SetTemporary(value2);
+        TESForm_SetTemporary(value);
         *(__int64*)(TESNPC_pDefaultNPC + 0x1b8) = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 17, 0);
         formOfTypeAtIndex = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 13, 0);
         ptr = TESNPC_pDefaultNPC;
@@ -10560,18 +10478,11 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
     Object2* result;
 
     void* value3;
-    void* result2;
     void* result3;
     unsigned char result4;
-    void* result5;
-    void* result6;
-    void* result7;
     void* value10;
     unsigned char result8;
-    void* result9;
-    void* result10;
     void* result11;
-    void* result12;
     result = apArg2->IsTriShape();
     ptriShape = (BSTriShape*)result;
     Object4* __restrict value2;
@@ -10583,7 +10494,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
         tmp3.ptriShape = &ptriShape;
         value3 = value2->m0;
         tmp3.pcustomTriShape = &pcustomTriShape;
-        result2 = NiNode_ForEachChild_lambda_3566300a(value3, &tmp3);
+        NiNode_ForEachChild_lambda_3566300a(value3, &tmp3);
         if (pcustomTriShape != 0)
         {
             result3 = BSGraphics_Utility_GetCustomizationRemapExtraData(pcustomTriShape);
@@ -10597,22 +10508,22 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
                     if (tmp4 != 0)
                     {
                         auto t1 = pcustomTriShape->spSkinInstance;
-                        result5 = TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
+                        TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
                     }
-                    result6 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
+                    BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
                     value15 = result3;
                 }
             }
             else
             {
-                result7 = MemoryManager_AutoScrapBuffer_ctor_uint64(&tmp4, (ptriShape->VertexCount + ptriShape->VertexCount * 2) << 2, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&tmp4, (ptriShape->VertexCount + ptriShape->VertexCount * 2) << 2, 8);
                 value10 = (*(void**)&tmp4);
                 result8 = BSGraphics_Utility_CreateCustomizationRemapData(ptriShape, pcustomTriShape, (*(void**)&tmp4));
                 if (result8 != 0)
                 {
-                    result9 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, value10);
+                    BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, value10);
                 }
-                result10 = MemoryManager_AutoScrapBuffer_dtor(&tmp4);
+                MemoryManager_AutoScrapBuffer_dtor(&tmp4);
                 value15 = value10;
             }
         }
@@ -10621,7 +10532,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
             result11 = NiObjectNET_GetExtraData(ptriShape, BSFaceGenBaseMorphExtraData_sTag);
             if (result11 != 0)
             {
-                result12 = BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(result11, ptriShape);
+                BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(result11, ptriShape);
             }
         }
     }
@@ -10648,26 +10559,21 @@ public:
 
 bool TESNPC_lambda_3566300a_operator_call(uint64_t self, uint64_t apCustChild)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(value61);
+    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value121 + 0x10);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(apCustChild + 0x10);
     if (!(value191 != value151)) {
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(apCustChild);
         const uint64_t callResult311 = reinterpret_cast<NiObject*>(apCustChild)->IsTriShape(apCustChild, value121);
         if (!(callResult311 == 0)) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value391);
+            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
             const uint16_t value451 = *reinterpret_cast<const uint16_t*>(value421 + 0x164);
             const uint16_t value521 = *reinterpret_cast<const uint16_t*>(callResult311 + 0x164);
             if (!(value521 != static_cast<uint16_t>(static_cast<uint32_t>(value451)))) {
-                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-                *reinterpret_cast<uint64_t*>(value611) = callResult311;
+                *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8)) = callResult311;
             }
         }
     }
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value681);
+    const uint64_t value741 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     return value741 == static_cast<uint64_t>(0);
 }
 }   // namespace ns_TESNPC_lambda_3566300a_operator_call
@@ -10733,8 +10639,7 @@ uint64_t TESNPC_AddHeadPart(TESNPC*, uint64_t, uint8_t, uint32_t, uint8_t);
 
 uint32_t TESNPC_lambda_fdc2ba58_operator_call(lambda_fdc2ba58* self, uint64_t apExtra)
 {
-    TESNPC* value1 = self->__this;
-    TESNPC_AddHeadPart(value1, apExtra, 1, 0, 1);
+    TESNPC_AddHeadPart(self->__this, apExtra, 1, 0, 1);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_fdc2ba58_operator_call
@@ -11115,10 +11020,8 @@ uint32_t TESNPC_lambda_e90c382f_operator_call(lambda_e90c382f* self, uint64_t ap
         if (!(callResult301 == 0)) {
             const uint64_t callResult531 = BSstristr_BGSModelMaterialSwap(callResult301, reinterpret_cast<uintptr_t>("skin_bone"));
             if (!(callResult531 != callResult301)) {
-                const uint64_t value631 = reinterpret_cast<uint64_t>(self->aUpdate3D);
-                const TESNPC* value671 = self->__this;
-                const uint8_t value731 = *reinterpret_cast<const uint8_t*>(value631);
-                TESNPC_MorphFaceBone(reinterpret_cast<uint64_t>(value671), apObj, static_cast<uint32_t>(value731));
+                const uint8_t value731 = *reinterpret_cast<const uint8_t*>(self->aUpdate3D);
+                TESNPC_MorphFaceBone(reinterpret_cast<uint64_t>(self->__this), apObj, static_cast<uint32_t>(value731));
             }
         }
     }

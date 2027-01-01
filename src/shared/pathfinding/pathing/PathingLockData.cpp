@@ -199,8 +199,7 @@ uint32_t PathingLockData_GetClassType()
 {
     uint32_t icrc;
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>("PathingLockData"), BSCRC32::FORCE_CASE_NONE, 0);
-    const uint32_t value2 = icrc;
-    return value2;
+    return icrc;
 }
 
 // @f4 0x140779e50  shared/pathfinding/pathing/PathingLockData.cpp:69

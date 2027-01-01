@@ -151,7 +151,6 @@ void GridCellArray_Set_GridCell(layout::GridCellArray* self, uint64_t aiX, uint6
                 *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * idim) + static_cast<uint32_t>(aiY))) * 8)) = reinterpret_cast<uint64_t>(value3);
                 return;
             }
-            const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<DispatchInterface1401d2d30_26*>(self)->ClearItem();
             return;
         }
@@ -881,9 +880,7 @@ extern layout::TES* tes;
 
 uint64_t GridCell_lambda_ecdd78d9_operator_call(uint64_t self, uint64_t apCell)
 {
-    layout::TES* value1 = tes;
-    NiNode* value2 = value1->pObjRoot;
-    TESObjectCELL_AttachToWorld(apCell, value2);
+    TESObjectCELL_AttachToWorld(apCell, tes->pObjRoot);
     TESObjectCELL_AttachModels(apCell, 1);
     return TESObjectCELL_RegisterCombinedObjectVisibility(apCell);
 }
@@ -899,9 +896,7 @@ extern layout::TES* tes;
 
 uint64_t GridCell_lambda_ecdd78d9_helper_func_cdecl(uint64_t apCell)
 {
-    layout::TES* value1 = tes;
-    NiNode* value2 = value1->pObjRoot;
-    TESObjectCELL_AttachToWorld(apCell, value2);
+    TESObjectCELL_AttachToWorld(apCell, tes->pObjRoot);
     TESObjectCELL_AttachModels(apCell, 1);
     return TESObjectCELL_RegisterCombinedObjectVisibility(apCell);
 }

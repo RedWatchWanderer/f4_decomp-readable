@@ -411,13 +411,11 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESImageSpaceModifier_GetDialogueIMod()
 {
-    const uint8_t value1 = bShouldUseDialogueImageSpace_uValue_str;
-    const uint64_t value2 = TESImageSpaceModifier_pDialogueIMod;
-    if (value1 == 0) {
-        return value2;
+    if (bShouldUseDialogueImageSpace_uValue_str == 0) {
+        return TESImageSpaceModifier_pDialogueIMod;
     }
-    if (value2 != 0) {
-        return value2;
+    if (TESImageSpaceModifier_pDialogueIMod != 0) {
+        return TESImageSpaceModifier_pDialogueIMod;
     }
     const uint64_t callResult1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(callResult1 + 0xb48);

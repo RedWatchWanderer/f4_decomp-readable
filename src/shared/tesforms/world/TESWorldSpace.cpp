@@ -7564,8 +7564,7 @@ uint64_t NiTMapBase_dtor_TESWorldSpace(layout::NiTMapBase_DFALL_NiTMapItem_TESFi
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_TESWorldSpace);
     NiTMapBase_RemoveAll_TESWorldSpace();
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_ppkHashTable);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(reinterpret_cast<uint64_t>(self->m_ppkHashTable));
 }
 }   // namespace ns_NiTMapBase_dtor_TESWorldSpace
 
@@ -8825,8 +8824,7 @@ void BSTScatterTableKernel_ConstructEntry_TESObjectCELL(void* apEntry, void* apN
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
@@ -8839,8 +8837,7 @@ void BSTScatterTableKernel_ConstructEntry_BSSimpleList(void* apEntry, void* apNe
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
@@ -8853,8 +8850,7 @@ void BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer(void* apEntry, void
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
@@ -8867,8 +8863,7 @@ void BSTScatterTableKernel_ConstructEntry_uint_BGSLocation(void* apEntry, void* 
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

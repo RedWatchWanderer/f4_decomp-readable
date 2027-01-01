@@ -884,31 +884,17 @@ void BGSDebris_RemoveDebrisData(__int64 self, __int64 apDebrisData)
 {
     __int64 v1002;
     __int64 v1004;
-    unsigned int v1005;
-    unsigned int v1006;
-    __int64 v1020;
-    __int64 v1034;
     __int64 v1035;
-    __int64 v1049;
-    unsigned int v1050;
-    __int64 v1051;
     v1002 = (__int64)((__int64)(apDebrisData));
     v1004 = (__int64)((__int64)(self) + (__int64)40);
-    v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (unsigned int)((unsigned int)0);
-    BSSimpleList_BGSDebrisData_Remove((__int64)(v1004), &apDebrisData, (int)((int)(v1006)), (int)((int)(v1005)));
+    BSSimpleList_BGSDebrisData_Remove((__int64)(v1004), &apDebrisData, (int)((int)(0)), (int)((int)(0)));
     if (v1002 != (__int64)0) {
-        v1020 = (__int64)(v1002);
-        BGSDebrisData_dtor((__int64)(v1020));
+        BGSDebrisData_dtor((__int64)(v1002));
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1034 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
             v1035 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1035), (__int64)(v1034));
+            MemoryManager_UpdateInitState((__int64)(v1035), (__int64)(MemoryManager_Instance_uiinitFence));
         }
-        v1049 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        v1050 = (unsigned int)((unsigned int)0);
-        v1051 = (__int64)(v1002);
-        MemoryManager_Deallocate((__int64)(v1049), (__int64)(v1051), (int)((int)(v1050)));
+        MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer), (__int64)(v1002), (int)((int)(0)));
         return;
     }
     return;

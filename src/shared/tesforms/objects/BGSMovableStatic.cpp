@@ -174,8 +174,7 @@ void BGSMovableStatic_InitItemImpl(uint64_t self, uint64_t arg2)
         if (!(value191 == 0)) {
             const uint64_t callResult361 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&uitempint), callResult361);
-            const uint32_t value541 = uitempint;
-            const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_uint(value541);
+            const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_uint(uitempint);
             *reinterpret_cast<uint64_t*>(self + 0x118) = callResult581;
         }
         TESForm_SetInitialized(self, 1);

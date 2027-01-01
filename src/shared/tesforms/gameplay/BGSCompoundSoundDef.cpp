@@ -387,8 +387,7 @@ uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t self, float afDistance)
     kfunctor.value2 = 0;
     localState2 = reinterpret_cast<uintptr_t>(&kfunctor);
     BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor((self + 0x20), reinterpret_cast<uintptr_t>(&localState2));
-    const uint8_t value22 = kfunctor.value2;
-    return static_cast<uint32_t>(value22);
+    return static_cast<uint32_t>(kfunctor.value2);
 }
 
 // @f4 0x1402ce4e0  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:315
@@ -857,8 +856,7 @@ uint64_t BGSSoundDescriptorForm_GetIsLoop(uint64_t);
 uint32_t BGSCompoundSoundDef_lambda_39952a63_operator_call(lambda_39952a63* self, uint64_t apDesc)
 {
     const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(apDesc);
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->bisLoop);
-    *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
+    *reinterpret_cast<uint8_t*>(self->bisLoop) = static_cast<uint8_t>(callResult1);
     return BSContainer::Stop;
 }
 }   // namespace ns_BGSCompoundSoundDef_lambda_39952a63_operator_call
@@ -2434,8 +2432,7 @@ uint64_t BGSSoundDescriptorForm_GetIsLoop(uint64_t);
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_39952a63_operator_call(uint64_t self, uint64_t akKey)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(value2);
+    const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(*reinterpret_cast<const uint64_t*>(akKey));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     *reinterpret_cast<uint8_t*>(value4) = static_cast<uint8_t>(callResult1);
     return BSContainer::Stop;

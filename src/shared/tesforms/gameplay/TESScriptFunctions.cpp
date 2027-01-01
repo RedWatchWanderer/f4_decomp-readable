@@ -1278,10 +1278,9 @@ unsigned char Script_ToggleMotionBlur(void*, void*, Arg2* apArg2)
 	if (apArg2)
 	{
 	unsigned __int64 r0 = apArg2->Get3D();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BSShaderProperty_ToggleMotionBlurRecurse(v0);
+	BSShaderProperty_ToggleMotionBlurRecurse(r0);
 	}
 	}
 	return 1;
@@ -6015,8 +6014,7 @@ uint8_t Script_ScriptEffectElapsedTimeFunction(uint64_t apParameters, uint64_t a
     if (value2 == 0) {
         return 1;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
-    *reinterpret_cast<uint32_t*>(afReturnValue) = value3;
+    *reinterpret_cast<uint32_t*>(afReturnValue) = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
     return 1;
 }
 
@@ -10664,9 +10662,8 @@ uint8_t Script_EvaluatePackageFunction(uint64_t apParameters, uint64_t apCompile
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (!(pactor == 0)) {
-        const uint32_t value2 = pactor->iFormFlags;
-        if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
-            if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
+        if (!((static_cast<uint8_t>((pactor->iFormFlags >> 11)) & 1) != 0)) {
+            if (!((static_cast<uint8_t>((pactor->iFormFlags >> 5)) & 1) != 0)) {
                 Actor_EvaluatePackage(pactor, 0, 0);
                 return 1;
             }
@@ -10691,9 +10688,8 @@ uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams,
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (!(pactor == 0)) {
-        const uint32_t value2 = pactor->iFormFlags;
-        if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
-            if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
+        if (!((static_cast<uint8_t>((pactor->iFormFlags >> 11)) & 1) != 0)) {
+            if (!((static_cast<uint8_t>((pactor->iFormFlags >> 5)) & 1) != 0)) {
                 Actor_EvaluatePackage(pactor, 0, 1);
                 return 1;
             }
@@ -11033,17 +11029,15 @@ uint8_t Script_StopLookFunction(uint64_t apParameters, uint64_t apCompiledParams
     if (!(apRefObject == 0)) {
         const uint64_t callResult481 = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
         if (!(callResult481 == 0)) {
-            const uint32_t value611 = BSUntypedPointerHandle_21_5_hNull;
-            outputValue1 = value611;
+            outputValue1 = BSUntypedPointerHandle_21_5_hNull;
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x100);
             ExtraDataList_SetHeadTrackTargetExtra(value761, reinterpret_cast<uintptr_t>(&outputValue1));
             const uint64_t value881 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x300);
             if (!(value881 == 0)) {
                 AIProcess_ClearScriptHeadTrackTarget(value881, callResult481);
                 Actor_ClearLookAtTarget(callResult481);
-                const uint32_t value1161 = BSUntypedPointerHandle_21_5_hNull;
                 const uint64_t value1221 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x300);
-                outputValue1 = value1161;
+                outputValue1 = BSUntypedPointerHandle_21_5_hNull;
                 AIProcess_SetPathLookAtTarget(value1221, reinterpret_cast<uintptr_t>(&outputValue1));
             }
         }

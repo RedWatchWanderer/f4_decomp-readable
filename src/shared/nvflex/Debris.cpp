@@ -2192,8 +2192,7 @@ uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value1 < 16)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        return value2;
+        return *reinterpret_cast<const uint64_t*>(self);
     }
     return self;
 }

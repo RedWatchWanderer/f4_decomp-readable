@@ -1644,8 +1644,7 @@ uint32_t TESFurniture_lambda_cfdfa0f9_operator_call(uint64_t self, uint64_t arMa
         if (!(value3 == 0)) {
             const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(arMarker) | 0xffffffffu));
             TESForm_AddCompileIndex(value2, callResult1);
-            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value2);
-            const uint64_t callResult3 = TESForm_GetFormByNumericID(value7);
+            const uint64_t callResult3 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(value2));
             const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSKeyword_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(arMarker + 0x10) = callResult4;
             return 1;
@@ -4053,8 +4052,7 @@ void BSTScatterTableKernel_ConstructEntry_TESFurniture(void* apEntry, void* apNe
         void* ptr = *(void**)aKey;
         *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

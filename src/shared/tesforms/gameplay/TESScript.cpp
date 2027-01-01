@@ -3964,11 +3964,9 @@ extern __declspec(thread) uint32_t Script_iLastRefSearchIndex;
 
 void Script_ClearOptimizationsForVar(uint64_t apVarData, uint64_t auiVarID)
 {
-    const uint64_t value261 = Script_pLastScriptLocals;
-    if (!(value261 != apVarData)) {
-        const uint64_t value371 = Script_pLastRefObject;
-        if (!(value371 == 0)) {
-            const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value371 + 0x18);
+    if (!(Script_pLastScriptLocals != apVarData)) {
+        if (!(Script_pLastRefObject == 0)) {
+            const uint32_t value461 = *reinterpret_cast<const uint32_t*>(Script_pLastRefObject + 0x18);
             if (!(value461 != static_cast<uint32_t>(auiVarID))) {
                 Script_pLastRefSearchScript = static_cast<uint64_t>(0);
                 Script_pLastScriptLocals = static_cast<uint64_t>(0);

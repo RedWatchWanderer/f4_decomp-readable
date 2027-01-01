@@ -2266,10 +2266,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->pNavMesh;
@@ -2277,7 +2276,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 	v2->u10 = aValue->iEdgeIndex;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 
@@ -2319,10 +2318,9 @@ unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMesh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->pNavMesh;
@@ -2332,7 +2330,7 @@ unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMesh
 	v2->u18 = aValue->Location_z;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 

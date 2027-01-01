@@ -950,8 +950,7 @@ uint64_t GatherKeysFunctor_ctor(uint64_t self)
     BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(8) - 0x6), 8);
     *reinterpret_cast<uint8_t*>(self + 0x28) = 0;
     const uint64_t callResult3 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult3 + 0x40);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value10;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(callResult3 + 0x40);
     return self;
 }
 }   // namespace ns_GatherKeysFunctor_ctor

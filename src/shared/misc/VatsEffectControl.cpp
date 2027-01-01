@@ -2021,10 +2021,9 @@ unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, BSG
 	if (apGeometry)
 	{
 	unsigned __int64 r0 = apGeometry->GetSegmentData();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BSTArray_Add_BSGeometrySegmentData(apThis->targetSegmentData, v0);
+	BSTArray_Add_BSGeometrySegmentData(apThis->targetSegmentData, r0);
 	}
 	}
 	return BSVisit::Continue;
@@ -3695,9 +3694,7 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
         VatsEffectTarget_GeometrySegmentState* value11 = apArg1->pBuffer;
         if (apArg1->iSize != 0)
         {
-            int value2;
-            value2 = apArg1->iSize;
-            unsigned __int64 cur = (unsigned int)value2;
+            unsigned __int64 cur = (unsigned int)apArg1->iSize;
             VatsEffectTarget_GeometrySegmentState* cur2 = (VatsEffectTarget_GeometrySegmentState*)(apArg1->pBuffer);
             void* cur3 = (&apArg1->pBuffer->m10);
             do
@@ -4470,11 +4467,9 @@ void BSTArray_Clear_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegme
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
-            void* value3 = &apArg1->pBuffer->m10;
             VatsEffectTarget_GeometrySegmentState* cur = (VatsEffectTarget_GeometrySegmentState*)value;
-            void* cur2 = value3;
-            unsigned __int64 cur3 = (unsigned int)value2;
+            void* cur2 = &apArg1->pBuffer->m10;
+            unsigned __int64 cur3 = (unsigned int)apArg1->iSize;
             do
             {
                 BSFixedString_dtor((uint8_t*)cur2 + 0x28);
@@ -4482,10 +4477,9 @@ void BSTArray_Clear_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegme
                 NiRefObject* hoist0 = cur->spGeometrySegment;
                 if (hoist0 != 0)
                 {
-                    NiRefObject* value9 = hoist0;
                     long fc_t1 = _InterlockedDecrement ( ( long * ) & cur -> spGeometrySegment -> m_uiRefCount ) ;
                     if ( fc_t1 == 0 ) {
-                        value9->DeleteThis();
+                        hoist0->DeleteThis();
                     }
                 }
                 cur = (VatsEffectTarget_GeometrySegmentState*)((uint8_t*)cur + 0x40);
@@ -4894,7 +4888,6 @@ void VatsEffectTarget::HighlightPart(unsigned int auiPart, unsigned int auiSubSe
 	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
 	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)((unsigned int)auiPart) << 8) | (unsigned char)((unsigned int)auiSubSegmentIndex)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-	unsigned __int64 v0 = setSegmentBoneName;
 	bPartiallyLit = 1;
 }
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl
@@ -5039,17 +5032,13 @@ void* BSTScatterTableEntry_QKey_uint_BSFixedString(void* self) { return self; }
 // @f4 0x1401ed4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:291
 uint32_t BSGeometrySegmentData_QNumDraws(BSGeometrySegmentData* self)
 {
-    const uint8_t value1 = self->bIgnoreSegments;
-    if (value1 == 0) {
-        const uint32_t value2 = self->uiNumDraws;
-        return value2;
+    if (self->bIgnoreSegments == 0) {
+        return self->uiNumDraws;
     }
-    const uint32_t value2 = self->uiTotalNumPrimitives;
-    if (value2 > 0) {
+    if (self->uiTotalNumPrimitives > 0) {
         return 1;
     }
-    const uint32_t value3 = self->uiNumDraws;
-    return value3;
+    return self->uiNumDraws;
 }
 
 // @f4 0x1401ed4d0  shared/misc/VatsEffectControl.h:79
@@ -5439,7 +5428,6 @@ unsigned __int64 BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 void VatsEffectTarget::UnhighlightAll()
 {
 	unsigned __int64 setAllSegmentBoneNames = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-	unsigned __int64 v0 = setAllSegmentBoneNames;
 	bPartiallyLit = 0;
 }
 }   // namespace ns_VatsEffectTarget_UnhighlightAll
@@ -5599,9 +5587,8 @@ void atexit_VatsEffectControl_EffectOccluders()
         if (VatsEffectControl_EffectOccluders_iSize != 0)
         {
             void* value = VatsEffectControl_EffectOccluders;
-            int value2 = VatsEffectControl_EffectOccluders_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)VatsEffectControl_EffectOccluders_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -5735,9 +5722,8 @@ void atexit_VatsEffectControl_RenderedOcclusionTargets()
         if (VatsEffectControl_RenderedOcclusionTargets_iSize != 0)
         {
             void* value = VatsEffectControl_RenderedOcclusionTargets;
-            int value2 = VatsEffectControl_RenderedOcclusionTargets_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)VatsEffectControl_RenderedOcclusionTargets_iSize;
             void* value9;
             do
             {
@@ -5806,9 +5792,8 @@ void atexit_VatsEffectControl_Targets()
         if (VatsEffectControl_Targets_iSize != 0)
         {
             void* value = VatsEffectControl_Targets;
-            int value2 = VatsEffectControl_Targets_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)VatsEffectControl_Targets_iSize;
             void* value9;
             do
             {

@@ -3418,8 +3418,7 @@ uint8_t Script_GetVMScriptVariableConditionFunction(layout::ConditionCheckParams
     if (apParam2 == 0) {
         return 1;
     }
-    const TESQuest* value3 = arData->pScopeQuest;
-    FindPapyrusObjectOnRef(value2, reinterpret_cast<uint64_t>(value3), apParam1, apParam2, afReturnValue);
+    FindPapyrusObjectOnRef(value2, reinterpret_cast<uint64_t>(arData->pScopeQuest), apParam1, apParam2, afReturnValue);
     return 1;
 }
 }   // namespace ns_Script_GetVMScriptVariableConditionFunction
@@ -9184,8 +9183,7 @@ uint8_t Script_GetTargetHeightConditionFunction(layout::ConditionCheckParams* ar
         return 1;
     }
     const float value3 = *reinterpret_cast<const float*>(apParam1 + 0xd8);
-    const float value4 = value2->data.Location.z;
-    *reinterpret_cast<float*>(afReturnValue) = (value3 - value4);
+    *reinterpret_cast<float*>(afReturnValue) = (value3 - value2->data.Location.z);
     return 1;
 }
 
@@ -10662,8 +10660,7 @@ uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(layout::ConditionCheckPara
 {
     TESObjectREFR* value1 = arData->pActionRef;
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint32_t value3 = value1->iFormFlags;
-    if ((1 & static_cast<uint8_t>((value3 >> 0x14))) == 0) {
+    if ((1 & static_cast<uint8_t>((value1->iFormFlags >> 0x14))) == 0) {
         return 1;
     }
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
@@ -11960,10 +11957,9 @@ struct Arg3
 
 unsigned char Script_ExistsConditionFunction(Object* arData, unsigned __int64 apParam1, void*, Arg3* afReturnValue)
 {
-	unsigned __int64 v0 = arData->pActionRef;
-	if (v0)
+	if (arData->pActionRef)
 	{
-	if (v0 != apParam1)
+	if (arData->pActionRef != apParam1)
 	{
 	afReturnValue->u0 = 0x3f800000;
 	return 1;
@@ -14347,14 +14343,9 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
     __int64 v1010;
     __int64 v1011;
     int v_lh0;
-    __int64 v1012;
-    __int64 v1013;
 
-    unsigned int v1029;
-    unsigned int v1030;
     __int64 v1032;
 
-    unsigned int v1034;
     __int64 v1048;
 
     __int64 v_lh3;
@@ -14363,14 +14354,9 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
     __int64 v1066;
     __int64 v1065;
 
-    unsigned int v1067;
     unsigned int interlockedDecrement;
-    __int64 v1070;
     __int64 v1084;
-    unsigned int v1085;
     unsigned int interlockedDecrement2;
-    __int64 v1088;
-    TESObjectREFR* v1102;
     __int64 v1104;
     __int64 v1103;
 
@@ -14403,12 +14389,8 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
     v1010 = (__int64)((__int64)&spcompref);
     v1011 = (__int64)((__int64)&v_lh0);
     v_lh0 = (int)(v1007);
-    v1012 = (__int64)((__int64)(afReturnValue));
-    v1013 = (__int64)((__int64)(apParam2));
     spcompref = (__int64)((__int64)0);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1011), (__int64)(v1010));
-    v1029 = (unsigned int)((int)2128);
-    v1030 = (unsigned int)((int)(-1));
     v1032 = (__int64)((__int64)(*(__int64*)Script_pScopeQuest));
       __int64 v1033;
     if (v1032 != (__int64)0) {
@@ -14416,8 +14398,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
           __int64 v1049;
           unsigned int t23;
         v1033 = (__int64)((__int64)&hcompref);
-        v1034 = (unsigned int)((unsigned int)(v1008));
-        TESQuest_GetAliasedRef((__int64)(v1032), (__int64)(v1033), (int)((int)(v1034)));
+        TESQuest_GetAliasedRef((__int64)(v1032), (__int64)(v1033), (int)((int)(v1008)));
         v1048 = (__int64)((__int64)&v_lh3);
         v1049 = (__int64)((__int64)&hcompref);
         v_lh3 = (__int64)((__int64)0);
@@ -14435,12 +14416,10 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
             spcompref = (__int64)(v1064);
             if (v1065 != (__int64)0) {
                 v1066 = (__int64)(v1065 + (__int64)32);
-                v1067 = (unsigned int)(v1030);
                 t15 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
                 interlockedDecrement = (int)_InterlockedDecrement((long*)(t15));
                 t17 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t17 == (unsigned int)0) {
-                    v1070 = (__int64)(*(__int64*)((char*)(v1066)));
                     ((NiRefObject*)(v1066))->DeleteThis();
                 }
                 Help_1(v1064, v_lh3);
@@ -14450,28 +14429,25 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
         }
         if (v1064 == (__int64)0) goto LocalL;
         v1084 = (__int64)(v1064 + (__int64)32);
-        v1085 = (unsigned int)(v1030);
         t21 = (__int64)((__int64)&*(int*)((char*)(v1084) + 8));
         interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t21));
         t23 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
         if (t23 == (unsigned int)0) {
-            v1088 = (__int64)(*(__int64*)((char*)(v1084)));
             ((vc1*)(v1084))->DeleteThis();
         }
     }
     v1063 = (__int64)(spcompref);
     }
     LocalL:;
-    v1102 = v1009->pActionRef;
-    v1103 = (__int64)(v1013);
+    v1103 = (__int64)(apParam2);
     v1104 = (__int64)(v1063);
-    v1109 = (unsigned char)CompareRefFilteredEditorLocations((__int64)(v1102), (__int64)(v1104), (__int64)(v1103));
+    v1109 = (unsigned char)CompareRefFilteredEditorLocations((__int64)(v1009->pActionRef), (__int64)(v1104), (__int64)(v1103));
     if (v1109 != (unsigned char)0) {
-        *(int*)((char*)(v1012)) = (int)((int)1065353216);
+        *(int*)((char*)(afReturnValue)) = (int)((int)1065353216);
     }
     v1118 = (unsigned int)((int)2096);
     if ((unsigned char)(*(unsigned char*)Script_m_bSystemOutput) != (unsigned char)0) {
-        v1119 = (float)(*(float*)((char*)(v1012)));
+        v1119 = (float)(*(float*)((char*)(afReturnValue)));
         v1120 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog));
         v1121 = (__int64)((__int64)"HasSameEditorLocAsRefAlias >> %0.2f");
         v1122 = (double)(v1119);
@@ -14558,14 +14534,9 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
     __int64 v1010;
     __int64 v1011;
     int v_lh0;
-    __int64 v1012;
-    __int64 v1013;
 
-    unsigned int v1029;
-    unsigned int v1030;
     __int64 v1032;
 
-    unsigned int v1034;
     __int64 v1048;
 
     __int64 v_lh3;
@@ -14574,14 +14545,9 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
     __int64 v1066;
     __int64 v1065;
 
-    unsigned int v1067;
     unsigned int interlockedDecrement;
-    __int64 v1070;
     __int64 v1084;
-    unsigned int v1085;
     unsigned int interlockedDecrement2;
-    __int64 v1088;
-    TESObjectREFR* v1102;
     __int64 v1104;
     __int64 v1103;
 
@@ -14614,12 +14580,8 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
     v1010 = (__int64)((__int64)&spcompref);
     v1011 = (__int64)((__int64)&v_lh0);
     v_lh0 = (int)(v1007);
-    v1012 = (__int64)((__int64)(afReturnValue));
-    v1013 = (__int64)((__int64)(apParam2));
     spcompref = (__int64)((__int64)0);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1011), (__int64)(v1010));
-    v1029 = (unsigned int)((int)2128);
-    v1030 = (unsigned int)((int)(-1));
     v1032 = (__int64)((__int64)(*(__int64*)Script_pScopeQuest));
       __int64 v1033;
     if (v1032 != (__int64)0) {
@@ -14627,8 +14589,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
           __int64 v1049;
           unsigned int t23;
         v1033 = (__int64)((__int64)&hcompref);
-        v1034 = (unsigned int)((unsigned int)(v1008));
-        TESQuest_GetAliasedRef((__int64)(v1032), (__int64)(v1033), (int)((int)(v1034)));
+        TESQuest_GetAliasedRef((__int64)(v1032), (__int64)(v1033), (int)((int)(v1008)));
         v1048 = (__int64)((__int64)&v_lh3);
         v1049 = (__int64)((__int64)&hcompref);
         v_lh3 = (__int64)((__int64)0);
@@ -14646,12 +14607,10 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
             spcompref = (__int64)(v1064);
             if (v1065 != (__int64)0) {
                 v1066 = (__int64)(v1065 + (__int64)32);
-                v1067 = (unsigned int)(v1030);
                 t15 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
                 interlockedDecrement = (int)_InterlockedDecrement((long*)(t15));
                 t17 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t17 == (unsigned int)0) {
-                    v1070 = (__int64)(*(__int64*)((char*)(v1066)));
                     ((NiRefObject*)(v1066))->DeleteThis();
                 }
                 Help_1(v1064, v_lh3);
@@ -14661,28 +14620,25 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
         }
         if (v1064 == (__int64)0) goto LocalL;
         v1084 = (__int64)(v1064 + (__int64)32);
-        v1085 = (unsigned int)(v1030);
         t21 = (__int64)((__int64)&*(int*)((char*)(v1084) + 8));
         interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t21));
         t23 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
         if (t23 == (unsigned int)0) {
-            v1088 = (__int64)(*(__int64*)((char*)(v1084)));
             ((vc1*)(v1084))->DeleteThis();
         }
     }
     v1063 = (__int64)(spcompref);
     }
     LocalL:;
-    v1102 = v1009->pActionRef;
-    v1103 = (__int64)(v1013);
+    v1103 = (__int64)(apParam2);
     v1104 = (__int64)(v1063);
-    v1109 = (unsigned char)CompareRefFilteredCurrentLocations((__int64)(v1102), (__int64)(v1104), (__int64)(v1103));
+    v1109 = (unsigned char)CompareRefFilteredCurrentLocations((__int64)(v1009->pActionRef), (__int64)(v1104), (__int64)(v1103));
     if (v1109 != (unsigned char)0) {
-        *(int*)((char*)(v1012)) = (int)((int)1065353216);
+        *(int*)((char*)(afReturnValue)) = (int)((int)1065353216);
     }
     v1118 = (unsigned int)((int)2096);
     if ((unsigned char)(*(unsigned char*)Script_m_bSystemOutput) != (unsigned char)0) {
-        v1119 = (float)(*(float*)((char*)(v1012)));
+        v1119 = (float)(*(float*)((char*)(afReturnValue)));
         v1120 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog));
         v1121 = (__int64)((__int64)"IsInSameCurrentLocAsRefAlias >> %0.2f");
         v1122 = (double)(v1119);
@@ -18872,11 +18828,9 @@ extern float real_3f800000;
 uint8_t Script_EPAlchemy_GetMakingPoisonConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint64_t value2 = pPlayer;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0xdff);
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(pPlayer + 0xdff);
     if (!((value3 & 8) == 0)) {
-        const float value4 = real_3f800000;
-        *reinterpret_cast<float*>(afReturnValue) = value4;
+        *reinterpret_cast<float*>(afReturnValue) = real_3f800000;
         return 1;
     }
     *reinterpret_cast<float*>(afReturnValue) = _mm_cvtss_f32(_mm_setzero_ps());
@@ -21600,12 +21554,9 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     struct { __int64 q[1]; } sptar;
     __int64 v1003;
     __int64 pscene;
-    __int64 v1019;
-    __int64 v1020;
     __int64 lastTarget;
     __int64 v1034;
     __int64 v1035;
-    __int64 v1036;
     __int64 v1050;
     __int64 v1051;
     __int64 v1052;
@@ -21613,8 +21564,6 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     float v1075;
     __int64 v1076;
     __int64 v1077;
-    double v1078;
-    unsigned char v1092;
     char v_lh0;
     __int64 t10;
     unsigned int t12;
@@ -21622,14 +21571,11 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     (*(__int64*)((char*)(v1003)));
     pscene = (__int64)((TESObjectREFR*)(v1003))->GetCurrentScene();
     if (pscene != (__int64)0) {
-        v1019 = (__int64)((__int64)&v_lh0);
-        v1020 = (__int64)(pscene);
-        lastTarget = (__int64)BGSScene_GetLastTarget((__int64)(v1020), (__int64)(v1019));
+        lastTarget = (__int64)BGSScene_GetLastTarget((__int64)(pscene), (__int64)(&v_lh0));
         v1034 = (__int64)((__int64)&sptar);
         v1035 = (unsigned int)((unsigned int)0);
-        v1036 = (__int64)(lastTarget);
         *(__int64*)((char*)((__int64)&sptar)) = (__int64)(v1035);
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1036), (__int64)(v1034));
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(lastTarget), (__int64)(v1034));
         v1050 = (__int64)(*(__int64*)((char*)((__int64)&sptar)));
         if (v1050 != (__int64)0) {
             v1051 = (__int64)(((unsigned char)*(unsigned char*)((char*)(v1050) + 26) == (unsigned char)65) ? v1050 : v1035);
@@ -21650,11 +21596,9 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
         v1075 = (float)(*(float*)((char*)(afReturnValue)));
         v1076 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog));
         v1077 = (__int64)((__int64)"Is Current Target actor: %0.f");
-        v1078 = (double)(v1075);
-        ConsoleLog_PrintLine((__int64)(v1076), (__int64)(v1077), (double)(v1078));
+        ConsoleLog_PrintLine((__int64)(v1076), (__int64)(v1077), (double)(v1075));
     }
-    v1092 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1092);
+    return (unsigned char)(1);
 }
 }   // namespace ns_Script_IsMyDialogueTargetActorConditionFunction
 

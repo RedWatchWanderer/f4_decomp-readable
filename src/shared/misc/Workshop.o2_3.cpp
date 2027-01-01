@@ -2611,9 +2611,8 @@ void atexit_Workshop_CreatedPhysicsA()
         if (Workshop_CreatedPhysicsA_at_10 != 0)
         {
             void* value = Workshop_CreatedPhysicsA;
-            int value2 = Workshop_CreatedPhysicsA_at_10;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)Workshop_CreatedPhysicsA_at_10;
             do
             {
                 if (cur->m0 != 0)

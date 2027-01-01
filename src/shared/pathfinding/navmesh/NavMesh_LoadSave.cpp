@@ -1002,8 +1002,7 @@ extern unsigned char BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[];
 uint32_t BSNavmeshCoverEdge_QContinuous_uint(const BSNavmeshCoverEdge* self, uint64_t auiDirection)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) + ((static_cast<uint64_t>(static_cast<uint32_t>(auiDirection)) + static_cast<uint64_t>(static_cast<uint32_t>(auiDirection))) * 8));
-    const uint32_t value2 = self->uiData;
-    return (value1 & value2);
+    return (value1 & self->uiData);
 }
 }   // namespace ns_BSNavmeshCoverEdge_QContinuous_uint
 
@@ -1089,8 +1088,7 @@ struct Object
 void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apItem1, Arg1* apItem2)
 {
 	unsigned short ctemp = apItem1->u0;
-	unsigned short v1 = apItem2->u0;
-	apItem1->u0 = (unsigned short)v1;
+	apItem1->u0 = (unsigned short)apItem2->u0;
 	apItem2->u0 = (unsigned short)ctemp;
 }
 

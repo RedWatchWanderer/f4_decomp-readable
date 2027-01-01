@@ -387,10 +387,9 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
         BSResource_RHandleType_operator_assign_TESDataHandler(&hWaterEnvMapTexture, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        Object5* value3 = value1->m320;
-        if (value3 != (void*)value2)
+        if (value1->m320 != (void*)value2)
         {
-            Object5* value4 = value3;
+            Object5* value4 = value1->m320;
             if (value2 != 0)
             {
                 _InterlockedIncrement((long*)&value2->m8);
@@ -564,8 +563,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     void* value4;
     if (result2 != 0)
     {
-        void* result3 = BSCullingProcess_ctor(result2, 0);
-        value4 = result3;
+        value4 = BSCullingProcess_ctor(result2, 0);
     }
     else
     {
@@ -580,8 +578,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object2* value8;
     if (result5 != 0)
     {
-        Object2* result6 = NiCamera_ctor(result5);
-        value8 = result6;
+        value8 = NiCamera_ctor(result5);
     }
     else
     {
@@ -614,8 +611,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object4* value15 = 0;
     if (result9 != 0)
     {
-        Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, BRCM_NORMAL));
-        value15 = result10;
+        value15 = (Object4*)(BSShaderAccumulator_ctor(result9, BRCM_NORMAL));
     }
     if ((void*)apThis->spAccumulator_m_pObject != value15)
     {
@@ -2067,8 +2063,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     uint64_t result;
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
+    if (!(value131 != self->pCurr)) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -2081,8 +2076,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
         self->pHead = pnext;
         result = callResult571;
     } else {
-        Page* value761 = self->pAvail;
-        value131->pNext = value761;
+        value131->pNext = self->pAvail;
         Page* value871 = self->pHead;
         self->pHead = pnext;
         self->pAvail = value871;

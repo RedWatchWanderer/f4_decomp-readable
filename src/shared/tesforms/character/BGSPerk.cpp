@@ -1697,8 +1697,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
         tmp = apThis->m80;
         if (apThis->m80 != 0)
         {
-            void* result3 = TESForm_GetFile(apThis, -1);
-            TESForm_AddCompileIndex(&tmp, result3);
+            TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apThis, -1));
             void* result5 = TESForm_GetFormByNumericID(tmp);
             void* result6 = RTDynamicCast(result5, 0, TESForm_RTTI_Type_Descriptor, BGSPerk_RTTI_Type_Descriptor, 0);
             (*(void**)&apThis->m80) = result6;
@@ -1706,8 +1705,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
         tmp = apThis->m88;
         if (apThis->m88 != 0)
         {
-            void* result7 = TESForm_GetFile(apThis, -1);
-            TESForm_AddCompileIndex(&tmp, result7);
+            TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apThis, -1));
             void* result9 = TESForm_GetFormByNumericID(tmp);
             void* result10 = RTDynamicCast(result9, 0, TESForm_RTTI_Type_Descriptor, BGSSoundDescriptorForm_RTTI_Type_Descriptor, 0);
             (*(void**)&apThis->m88) = result10;
@@ -2652,9 +2650,8 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(ApplyPerksVisitor* arg1, PerkRa
         return BSContainer::Continue;
     }
     const uint8_t value2 = apPerkRankData->cCurrentRank;
-    Actor* value3 = arg1->pOwner;
     const uint64_t value4 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueApplyPerk(value4, value3, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
+    TaskQueueInterface_QueueApplyPerk(value4, arg1->pOwner, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSPerk_ApplyPerksVisitor_operator_call

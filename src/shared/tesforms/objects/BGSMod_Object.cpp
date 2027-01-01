@@ -6243,8 +6243,7 @@ uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uin
     uint32_t uitempint;
     uitempint = 0;
     TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&uitempint), 4);
-    const uint32_t value3 = uitempint;
-    const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
+    const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(self, uitempint, apOwner);
     return callResult2;
 }
 
@@ -6293,46 +6292,30 @@ __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 __int64 BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int64 apOwner)
 {
     __int64 v1002;
-    BGSTypedKeywordValue* v1003;
     int v_lh1;
-    unsigned int v1004;
-    __int64 v1005;
     __int64 file;
-    __int64 v1019;
-    __int64 v1020;
-    unsigned int v1034;
     __int64 formByNumericID;
     __int64 v1048;
     __int64 v1049;
-    unsigned int v1050;
     __int64 v1051;
-    unsigned int v1064;
     __int64 v1065;
     v1002 = (unsigned int)((unsigned int)(auiID));
-    v1003 = self;
     v_lh1 = (int)((unsigned int)(v1002));
     if ((unsigned int)(auiID) != (unsigned int)0) {
         if ((__int64)(apOwner) != (__int64)0) {
-            v1004 = (unsigned int)((int)(-1));
-            v1005 = (__int64)((__int64)(apOwner));
-            file = (__int64)TESForm_GetFile((__int64)(v1005), (int)((int)(v1004)));
-            v1019 = (__int64)((__int64)&v_lh1);
-            v1020 = (__int64)(file);
-            TESForm_AddCompileIndex((__int64)(v1019), (__int64)(v1020));
-            v1034 = (unsigned int)(v_lh1);
-            formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v1034)));
+            file = (__int64)TESForm_GetFile((__int64)(apOwner), (int)((int)(-1)));
+            TESForm_AddCompileIndex((__int64)(&v_lh1), (__int64)(file));
+            formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v_lh1)));
             v1048 = (__int64)((__int64)BGSKeyword_RTTI_Type_Descriptor);
             v1049 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
-            v1050 = (unsigned int)((unsigned int)0);
             v1051 = (__int64)(formByNumericID);
-            v1002 = (__int64)RTDynamicCast((__int64)(v1051), (int)((int)(v1050)), (__int64)(v1049), (__int64)(v1048), (int)((int)0));
+            v1002 = (__int64)RTDynamicCast((__int64)(v1051), (int)((int)(0)), (__int64)(v1049), (__int64)(v1048), (int)((int)0));
         }
     }
     if (v1002 != (__int64)0) {
-        v1064 = (unsigned int)((int)5);
         v1065 = (__int64)(v1002);
-        v1002 = (__int64)BGSKeyword_GetIndexForTypedKeyword((__int64)(v1065), (int)((int)(v1064)));
-        v1003->KeywordIndex = (unsigned short)((unsigned short)(v1002));
+        v1002 = (__int64)BGSKeyword_GetIndexForTypedKeyword((__int64)(v1065), (int)((int)(5)));
+        self->KeywordIndex = (unsigned short)((unsigned short)(v1002));
     }
     return (__int64)(v1002);
 }

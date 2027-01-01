@@ -775,29 +775,18 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 SpawnDebrisEvent* NVFlex_SpawnDebrisEvent_ctor(SpawnDebrisEvent* self, SpawnDebrisEvent* arg2)
 {
-    TESObjectCELL* value1 = arg2->cell;
-    self->cell = value1;
-    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&arg2->force);
-    *reinterpret_cast<uint32_t*>(&self->force) = value3;
-    const uint32_t value5 = *reinterpret_cast<uint32_t*>(&arg2->decalSize);
-    *reinterpret_cast<uint32_t*>(&self->decalSize) = value5;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg2->nifName);
-    self->nifName = reinterpret_cast<const char*>(value7);
+    self->cell = arg2->cell;
+    *reinterpret_cast<uint32_t*>(&self->force) = *reinterpret_cast<uint32_t*>(&arg2->force);
+    *reinterpret_cast<uint32_t*>(&self->decalSize) = *reinterpret_cast<uint32_t*>(&arg2->decalSize);
+    self->nifName = reinterpret_cast<const char*>(arg2->nifName);
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->matName)), (reinterpret_cast<uint64_t>(&arg2->matName)));
-    const uint64_t value10 = reinterpret_cast<uint64_t>(arg2->collideeName);
-    self->collideeName = reinterpret_cast<const char*>(value10);
-    const uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.x);
-    *reinterpret_cast<uint32_t*>(&self->hitLoc.x) = value12;
-    const uint32_t value14 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.y);
-    *reinterpret_cast<uint32_t*>(&self->hitLoc.y) = value14;
-    const uint32_t value16 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.z);
-    *reinterpret_cast<uint32_t*>(&self->hitLoc.z) = value16;
-    const uint32_t value18 = *reinterpret_cast<uint32_t*>(&arg2->n.x);
-    *reinterpret_cast<uint32_t*>(&self->n.x) = value18;
-    const uint32_t value20 = *reinterpret_cast<uint32_t*>(&arg2->n.y);
-    *reinterpret_cast<uint32_t*>(&self->n.y) = value20;
-    const uint32_t value22 = *reinterpret_cast<uint32_t*>(&arg2->n.z);
-    *reinterpret_cast<uint32_t*>(&self->n.z) = value22;
+    self->collideeName = reinterpret_cast<const char*>(arg2->collideeName);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.x) = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.x);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.y) = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.y);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.z) = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.z);
+    *reinterpret_cast<uint32_t*>(&self->n.x) = *reinterpret_cast<uint32_t*>(&arg2->n.x);
+    *reinterpret_cast<uint32_t*>(&self->n.y) = *reinterpret_cast<uint32_t*>(&arg2->n.y);
+    *reinterpret_cast<uint32_t*>(&self->n.z) = *reinterpret_cast<uint32_t*>(&arg2->n.z);
     return self;
 }
 }   // namespace ns_NVFlex_SpawnDebrisEvent_ctor
@@ -1476,12 +1465,11 @@ extern uint64_t NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_insta
 
 void BSTSingletonSDMBase_KillSDM_NVFlex()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_NVFlex;
-    if (value1 == 0) {
+    if (BSTSingletonSDMBase_pinstanceS_NVFlex == 0) {
         return;
     }
     const uint64_t value2 = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
-    if (value2 != value1) {
+    if (value2 != BSTSingletonSDMBase_pinstanceS_NVFlex) {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
         return;
     }

@@ -516,7 +516,6 @@ unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0
 	if (apForm)
 	{
 	unsigned __int64 k482 = BSFixedString_QString(&apForm->BehaviorGraphName);
-	unsigned __int64 v0 = k482;
 	return TESIdleManager_AddIdleAnimRoot_char(auiArg0, k482);
 
 	}

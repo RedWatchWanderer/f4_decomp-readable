@@ -689,8 +689,7 @@ void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
             outputValue1 = value191;
             const uint64_t callResult401 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult401);
-            const uint32_t value581 = outputValue1;
-            const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(value581);
+            const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(outputValue1);
             *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult621;
         }
         TESForm_SetInitialized(self, 1);

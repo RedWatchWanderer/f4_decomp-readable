@@ -984,8 +984,7 @@ void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
     }
     const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(apSpell) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&uitempInt), callResult1);
-    const uint32_t value5 = uitempInt;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(uitempInt);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(apSpell) = callResult4;
     return;
@@ -2213,17 +2212,11 @@ float powf_2(float, float);
 
 uint64_t NiColorA_Linearize(NiColorA* arg1, uint64_t arg2)
 {
-    const float value1 = 2.2f;
-    const float value2 = arg1->r;
-    const float callResult1 = powf_2(value2, value1);
-    const float value4 = 2.2f;
+    const float callResult1 = powf_2(arg1->r, 2.2f);
     *reinterpret_cast<float*>(arg2) = callResult1;
-    const float value6 = arg1->g;
-    const float callResult2 = powf_2(value6, value4);
-    const float value8 = 2.2f;
+    const float callResult2 = powf_2(arg1->g, 2.2f);
     *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
-    const float value10 = arg1->b;
-    const float callResult3 = powf_2(value10, value8);
+    const float callResult3 = powf_2(arg1->b, 2.2f);
     const uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg1->a);
     *reinterpret_cast<float*>(arg2 + 0x8) = callResult3;
     *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value12;

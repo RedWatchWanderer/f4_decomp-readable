@@ -15,7 +15,6 @@ float BGSScene_GetMaxDialogueDistance(uint64_t self)
     if (callResult181 != _mm_cvtss_f32(_mm_setzero_ps())) {
         return callResult181;
     } else {
-        const float value311 = fAIInDialogueModeWithPlayerDistance_uValue_str;
-        return value311;
+        return fAIInDialogueModeWithPlayerDistance_uValue_str;
     }
 }

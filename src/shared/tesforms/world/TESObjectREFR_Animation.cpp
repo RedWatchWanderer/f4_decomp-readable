@@ -2351,9 +2351,7 @@ struct Object7
 int BSTArray_NiAVObject_ptr::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_12e39f4b(Object3* functor)
 {
     int ret_p2;
-    int value3;
     Object2* cur;
-    void* value5;
     void* value;
     if (this->iSize == 0)
     {
@@ -2374,7 +2372,6 @@ int BSTArray_NiAVObject_ptr::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_l
     }
     if (value != value2)
     {
-        value3 = this->iSize;
         cur = (Object2*)value;
         do
         {
@@ -2389,7 +2386,6 @@ int BSTArray_NiAVObject_ptr::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_l
     L_54: ;
     functor->arNodeToTest->DetachChildAt(functor->ichild->m0);
     functor->arNodeToTest->AttachChild(functor->spchild->m_pObject, 0);
-    value5 = functor->bwarn;
     (&functor->bwarn->m0)[0] = 1;
     ret_p2 = 0;
     exit_p2:
@@ -2718,7 +2714,6 @@ uint8_t LoadBipedObjectsFunctor_operator_call(LoadBipedObjectsFunctor* arg1, uin
     WeaponAnimationGraphManagerHolder* value91 = arObjectToLoad->spObjectGraphManager.pPtr;
     outputValue1 = 0;
     if (!(value91 == 0)) {
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value91);
         reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
     AnimationStreamLoadGame* value381 = arg1->rLoadGameStream;
@@ -2727,7 +2722,6 @@ uint8_t LoadBipedObjectsFunctor_operator_call(LoadBipedObjectsFunctor* arg1, uin
     if (!(value511 == 0)) {
         const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu)));
         if (!((atomicValue641 - 1) != 0)) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value511);
             delete reinterpret_cast<BSAnimationGraphManager*>(value511);
         }
     }
@@ -2760,7 +2754,6 @@ uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uin
     WeaponAnimationGraphManagerHolder* value91 = arObjectToSave->spObjectGraphManager.pPtr;
     outputValue1 = 0;
     if (!(value91 == 0)) {
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value91);
         reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
     AnimationStreamSaveGame* value381 = arg1->rSaveGameStream;
@@ -2769,7 +2762,6 @@ uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uin
     if (!(value541 == 0)) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu)));
         if (!((atomicValue671 - 1) != 0)) {
-            const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value541);
             delete reinterpret_cast<BSAnimationGraphManager*>(value541);
         }
     }

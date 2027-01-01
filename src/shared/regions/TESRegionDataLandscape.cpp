@@ -52,8 +52,7 @@ void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
     TESTexture* value6;
     if (result3 != 0)
     {
-        TESTexture* result4 = TESTexture_ctor(result3);
-        value6 = result4;
+        value6 = TESTexture_ctor(result3);
     }
     else
     {

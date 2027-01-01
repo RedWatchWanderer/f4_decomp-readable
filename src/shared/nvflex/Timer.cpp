@@ -372,10 +372,8 @@ uint64_t std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(ui
 uint64_t std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t _First, uint64_t _Last, uint64_t _Pred)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(_Last - 0x8);
-    outputValue1 = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(_First);
-    *reinterpret_cast<uint64_t*>(_Last - 0x8) = value3;
+    outputValue1 = *reinterpret_cast<const uint64_t*>(_Last - 0x8);
+    *reinterpret_cast<uint64_t*>(_Last - 0x8) = *reinterpret_cast<const uint64_t*>(_First);
     const uint64_t callResult1 = std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, static_cast<uint64_t>((static_cast<int64_t>(((_Last - _First) - 8)) >> 3)), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(_Pred));
     return callResult1;
 }

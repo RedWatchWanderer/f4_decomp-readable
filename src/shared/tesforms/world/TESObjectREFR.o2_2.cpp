@@ -918,8 +918,7 @@ uint64_t NiTMapBase_dtor_BSPointerHandle_TESObjectREFR(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_DFALL);
     NiTMapBase_RemoveAll_TESObjectREFR();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x10));
 }
 }   // namespace ns_NiTMapBase_dtor_TESObjectREFR
 
@@ -1457,8 +1456,7 @@ uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnim
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    BSTArray_Add_BSAnimationGraphEvent(value2, value1);
+    BSTArray_Add_BSAnimationGraphEvent(*reinterpret_cast<const uint64_t*>(self), value1);
     *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
     return BSContainer::Continue;
 }
@@ -2734,21 +2732,13 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     int tmp5;
     BGSObjectInstanceT_TESObjectARMO armor;
     void* result;
-    void* result2;
     int value3;
-    void* result3;
     int value5;
-    void* result4;
     Object6* pnpc;
-    void* result5;
-    void* result6;
-    void* result7;
-    void* result8;
-    void* result9;
     TBO_InstanceData* value11;
     TBO_InstanceData* value12;
     result = ExtraDataList_GetInstanceData(arStack->spExtra);
-    result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
+    BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
     if (apThis->eCurrentFormType != ARMO_ID)
     {
         if (apThis->eCurrentFormType != LIGH_ID)
@@ -2759,7 +2749,7 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
                 value3 = arStack->usFlags;
                 tmp2.__this = apThis;
                 tmp3 = value3 & 7;
-                result3 = BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_cd15dccd(&tmp3, &tmp2);
+                BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_cd15dccd(&tmp3, &tmp2);
             }
         }
         else
@@ -2768,15 +2758,14 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
             value5 = arStack->usFlags;
             tmp4.__this = apThis;
             tmp5 = value5 & 7;
-            result4 = BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_ea0d1a46(&tmp5, &tmp4);
+            BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_ea0d1a46(&tmp5, &tmp4);
         }
     }
     else
     if (((*(unsigned char*)&arStack->usFlags) & 7) != 0)
     {
         pnpc = apThis->rRef->data_pObjectReference;
-        result5 = ExtraDataList_GetInstanceData(arStack->spExtra);
-        result6 = BGSObjectInstance_ctor_TESForm(&armor, apThis->pCurrentObj, result5);
+        BGSObjectInstance_ctor_TESForm(&armor, apThis->pCurrentObj, ExtraDataList_GetInstanceData(arStack->spExtra));
         int value10;
         if (armor.spInstanceData != 0)
         {
@@ -2786,18 +2775,18 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
         {
             value10 = armor.pObject->m2a6;
         }
-        result7 = TESObjectARMO_AddToBiped(&armor, pnpc->m1b8, apThis->rspBipedAnim, pnpc->m70 & 1, value10);
+        TESObjectARMO_AddToBiped(&armor, pnpc->m1b8, apThis->rspBipedAnim, pnpc->m70 & 1, value10);
         apThis->bOK = 1;
         value11 = (TBO_InstanceData *)(armor.spInstanceData);
         if (value11 != 0 && _InterlockedDecrement((long*)&value11->uiRefCount) == 0)
         {
-            result8 = value11->vf0(1);
+            value11->vf0(1);
         }
     }
     value12 = currentObject.spInstanceData;
     if (value12 != 0 && _InterlockedDecrement((long*)&value12->uiRefCount) == 0)
     {
-        result9 = value12->vf0(1);
+        value12->vf0(1);
     }
     return BSContainer::Continue;
 }
@@ -3763,7 +3752,6 @@ unsigned int BSTArray_Add_bhkNPCollisionObjectBase(Object* apThis, Arg1* amValue
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
 	BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = (BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)&((BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	unsigned int v2 = (unsigned int)r0;
 	if (ploc)
 	{
 	ploc->First = amValue->First;
@@ -3775,7 +3763,7 @@ unsigned int BSTArray_Add_bhkNPCollisionObjectBase(Object* apThis, Arg1* amValue
 	ploc->First = v3;
 	ploc->Second = amValue->Second;
 	}
-	return v2;
+	return (unsigned int)r0;
 }
 }   // namespace ns_BSTArray_Add_bhkNPCollisionObjectBase
 
@@ -7632,8 +7620,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_short_Hash(uint64_t self, uin
     uint32_t outputValue1;
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(aKey);
     BSCRC32_GenerateCRC_2(reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value1), 0);
-    const uint32_t value3 = outputValue1;
-    return value3;
+    return outputValue1;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_short_Hash
 
@@ -11144,9 +11131,8 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint64_t ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, layout::BGSInventoryItem_Stack* arStack)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     ExtraDataList* value2 = arStack->spExtra.pPtr;
-    outputValue1 = value1;
+    outputValue1 = BSUntypedPointerHandle_21_5_hNull;
     const uint64_t callResult1 = ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }

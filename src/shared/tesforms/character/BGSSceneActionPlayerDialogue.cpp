@@ -366,7 +366,6 @@ extern Type_145aa4388* pPlayer;
 
 void BGSSceneActionPlayerDialogue_SetInput(BGSSceneActionPlayerDialogue* apThis)
 {
-	Type_145aa4388* v0 = pPlayer;
 	apThis->ePlayerInput = pPlayer->ud3c;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SetInput
@@ -502,7 +501,6 @@ void BGSSceneActionPlayerDialogue_Revert(BGSSceneActionPlayerDialogue* apThis)
 	apThis->iFlags = apThis->iFlags & 0xfdffbfff;
 	apThis->pTopic = 0;
 	unsigned __int64 revert = BGSSceneAction_Revert();
-	unsigned __int64 v0 = revert;
 	apThis->ue0 = 4;
 	apThis->pCurrentTopic = 0;
 }

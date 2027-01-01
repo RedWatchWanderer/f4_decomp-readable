@@ -94,10 +94,8 @@ uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t self, const TESRegionD
     TESRegionData_ctor_2();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESRegionDataWeather_vftable);
     TESWeatherList_ctor(self + 0x10);
-    const uint8_t value4 = aData->bOverride;
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = aData->cPriority;
-    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(aData->bOverride));
+    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(aData->cPriority));
     const uint64_t callResult3 = reinterpret_cast<TESRegionDataWeather*>(reinterpret_cast<uint64_t>(aData))->GetID();
     if (static_cast<uint32_t>(callResult3) != 3) {
         return self;

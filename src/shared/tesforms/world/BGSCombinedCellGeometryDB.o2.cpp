@@ -1006,9 +1006,8 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(BSTCommonStaticMe
     bool bresult = rbx != nullptr;
     if (bresult) {
         Item* item = reinterpret_cast<Item*>(rbx);
-        void* v0 = item->unk00;
         long dec = -1;
-        aMessage->CellKey_HighBits = v0;
+        aMessage->CellKey_HighBits = item->unk00;
         aMessage->CellKey_LowBits = item->unk08;
         void* old = (&aMessage->spLoadTask)[0];
         void* nw = item->unk10;

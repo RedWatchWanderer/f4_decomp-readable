@@ -205,7 +205,6 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
     uint8_t *v6;
     uint8_t *this_00;
     int64_t *v7;
-    uint64_t v8;
     uint64_t home_20;
     uint8_t s28[16];
 
@@ -251,8 +250,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         }
         v3 = *(uint64_t *)arsp3d;
         v5 = (char *)((BGSIdleMarker *)self)->GetFormEditorID();
-        v8 = BSFixedString_ctor_char(s28,v5);
-        NiObjectNET_SetName_2(v3,v8);
+        NiObjectNET_SetName_2(v3,BSFixedString_ctor_char(s28,v5));
         v6 = s28;
     }
     BSFixedString_dtor(v6);

@@ -2636,7 +2636,6 @@ bool RemoveFirstEqual_NiPointer(PointerArray* arArray, void* const* arValue)
 namespace ns_BSTBTreePolicy_Search_CollectedObjectData {
 unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 arKey, __int64 arFunctor)
 {
-    __int64 v1004;
     __int64 v1005;
     unsigned int v1006;
     unsigned int uileft;
@@ -2649,21 +2648,18 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     __int64 v1014;
     __int64 v1015;
     __int64 v1001;
-    unsigned char v1016;
     __int64 v1019;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
-    unsigned char v1025;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    v1004 = (__int64)((__int64)(arKey));
     v1005 = (__int64)((__int64)(apNode));
     do {
         v1006 = (unsigned int)(*(int*)((char*)(v1005) + 248));
         uileft = (unsigned int)((unsigned int)0);
         uiright = (unsigned int)(v1006);
         if (v1006 != (unsigned int)0) {
-            v1009 = (unsigned int)(*(int*)((char*)(v1004)));
+            v1009 = (unsigned int)(*(int*)((char*)(arKey)));
             do {
                 v1010 = (unsigned int)(uiright + uileft);
                 uiindex = (unsigned int)(v1010 >> (int)1);
@@ -2684,16 +2680,14 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
                     v1023 = (__int64)(v1022 + v1022);
                     v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
                     *(__int64*)((char*)(v1019)) = (__int64)(v1024);
-                    v1025 = (unsigned char)((unsigned char)1);
-                    return (unsigned char)(v1025);
+                    return (unsigned char)(1);
                 }
             }
         }
         v1001 = (unsigned int)(uiright);
         v1005 = (__int64)(*(__int64*)((char*)(v1005) + (v1001)*8 + 160));
     } while (v1005 != (__int64)0);
-    v1016 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1016);
+    return (unsigned char)(0);
 }
 }   // namespace ns_BSTBTreePolicy_Search_CollectedObjectData
 
@@ -4879,8 +4873,7 @@ TransUpdateFunctor* CELLJobs_TransUpdateFunctor_ctor(TransUpdateFunctor* self, A
 {
     self->rData = arData;
     self->rUpdateData = reinterpret_cast<NiUpdateData*>(arUpdateData);
-    NiAVObject* value3 = arData->sp3D.m_pObject;
-    CELLJobs_TransUpdateFunctor_operator_call(self, value3);
+    CELLJobs_TransUpdateFunctor_operator_call(self, arData->sp3D.m_pObject);
     return self;
 }
 }   // namespace ns_CELLJobs_TransUpdateFunctor_ctor
@@ -7210,9 +7203,8 @@ struct InterlockedWord4At28 {
 
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(value61);
+    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t callResult151 = BSTObjectArena_Reserve_TESObjectREFR_64(value121);
     if (!(callResult151 == 0)) {
         *reinterpret_cast<uint64_t*>(callResult151) = value91;

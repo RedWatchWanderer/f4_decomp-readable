@@ -250,8 +250,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&apArg1->m50, BSFixedString_QEmptyString_empty);
-    void* result7 = BSFixedString_ctor_char(&tmp, 0);
-    BSFixedString_operator_assign_2(&apArg1->AnimFileName, result7);
+    BSFixedString_operator_assign_2(&apArg1->AnimFileName, BSFixedString_ctor_char(&tmp, 0));
     BSFixedString_dtor(&tmp);
 }
 }   // namespace ns_TESIdleForm_InitializeData

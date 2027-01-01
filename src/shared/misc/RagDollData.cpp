@@ -48,8 +48,7 @@ RagDollData* RagDollData_ctor(RagDollData* apThis)
 	apThis->pBoneArray = 0;
 	apThis->Bip01Rot_x = NiPoint3_ZERO;
 	apThis->Bip01Rot_y = NiPoint3_ZERO_y;
-	float v0 = NiPoint3_ZERO_z;
-	apThis->Bip01Rot_z = v0;
+	apThis->Bip01Rot_z = NiPoint3_ZERO_z;
 	return apThis;
 }
 }   // namespace ns_RagDollData_ctor

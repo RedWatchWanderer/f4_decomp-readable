@@ -609,8 +609,7 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
         if (!(value191 == 0)) {
             const uint64_t callResult331 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult331);
-            const uint32_t value511 = outputValue1;
-            const uint64_t callResult551 = TESForm_GetFormByNumericID(value511);
+            const uint64_t callResult551 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult871 = RTDynamicCast(callResult551, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(self + 0x68) = callResult871;
         }

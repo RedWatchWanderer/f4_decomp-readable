@@ -2747,9 +2747,8 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)
@@ -2940,8 +2939,7 @@ uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, BS
     uint64_t outputValue1;
     outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
     AIProcess_ForEachEquippedItem_lambda_82386431(self, aeFormType, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = arEquippedItemArray->iSize;
-    return value3;
+    return arEquippedItemArray->iSize;
 }
 }   // namespace ns_AIProcess_GetEquippedItems_uchar
 
@@ -3014,9 +3012,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     unsigned int v1003;
     __int64 v1004;
     __int64 pcomplexType;
-    __int64 v1006;
     int v1008;
-    __int64 v1009;
     unsigned int v1007;
     unsigned int v1014;
     unsigned char v1023;
@@ -3024,7 +3020,6 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     int v1025;
     unsigned int v1028;
     unsigned char t6;
-    unsigned int v1029;
     unsigned int v1002 = (int)(*(int*)((char*)((__int64)(self))));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
@@ -3039,8 +3034,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
             }
         }
         v1004 = (*(__int64*)((char*)((__int64)(self))));
-        v1006 = (__int64)(v1004);
-        pcomplexType = (__int64)(v1006 & (__int64)(-2));
+        pcomplexType = (__int64)((__int64)(v1004) & (__int64)(-2));
         LocalL:;
         v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
         if (Cond_2(v1007)) {
@@ -3052,7 +3046,6 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         v1008 = (unsigned int)((int)1);
         LCopy:;
-        v1009 = (__int64)(*(__int64*)((char*)(pcomplexType)));
         v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
         {
             unsigned char& v1023_in1 = v1023;
@@ -3065,8 +3058,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         return ((int)(v1028));
     } else {
-        v1029 = (unsigned int)(v1002);
-        return (int)((int)(v1029));
+        return (int)((int)(v1002));
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetRawType

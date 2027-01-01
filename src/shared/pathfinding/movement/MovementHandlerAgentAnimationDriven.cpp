@@ -327,20 +327,13 @@ public:
 
 uint64_t MovementHandlerAgentAnimationDriven_SaveGame(uint64_t self, uint64_t arStream)
 {
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    reinterpret_cast<DispatchInterface_19*>(arStream)->DoWrite(value2);
-    const float value5 = *reinterpret_cast<const float*>(self + 0x3c);
-    reinterpret_cast<DispatchInterface_27*>(arStream)->DoWrite(value5);
-    const float value8 = *reinterpret_cast<const float*>(self + 0x40);
-    reinterpret_cast<DispatchInterface_35*>(arStream)->DoWrite(value8);
-    const float value11 = *reinterpret_cast<const float*>(self + 0x44);
-    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value11);
-    const float value14 = *reinterpret_cast<const float*>(self + 0x48);
-    reinterpret_cast<DispatchInterface_51*>(arStream)->DoWrite(value14);
-    const float value17 = *reinterpret_cast<const float*>(self + 0x4c);
-    reinterpret_cast<DispatchInterface_5f*>(arStream)->DoWrite(value17);
-    const float value20 = *reinterpret_cast<const float*>(self + 0x50);
-    return reinterpret_cast<DispatchInterface_77*>(arStream)->DoWrite(value20);
+    reinterpret_cast<DispatchInterface_19*>(arStream)->DoWrite(*reinterpret_cast<const uint32_t*>(self + 0x20));
+    reinterpret_cast<DispatchInterface_27*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x3c));
+    reinterpret_cast<DispatchInterface_35*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x40));
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x44));
+    reinterpret_cast<DispatchInterface_51*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x48));
+    reinterpret_cast<DispatchInterface_5f*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x4c));
+    return reinterpret_cast<DispatchInterface_77*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x50));
 }
 
 // @f4 0x1402812c0  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:243
@@ -952,8 +945,7 @@ StateData* MovementHandlerAgentAnimationDriven_StateData_ctor(StateData* apThis)
 	apThis->vThisDelta_y = NiPoint3_ZERO_y;
 	apThis->vThisDelta_z = NiPoint3_ZERO_z;
 	apThis->vThisRotationDelta_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	apThis->vThisRotationDelta_y = v0;
+	apThis->vThisRotationDelta_y = NiPoint3_ZERO_y;
 	apThis->vThisRotationDelta_z = NiPoint3_ZERO_z;
 	return apThis;
 }

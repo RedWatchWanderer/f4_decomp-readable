@@ -1323,11 +1323,9 @@ int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(BST
 uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
 {
     uint8_t out1;
-    char* value1 = *reinterpret_cast<char**>(self);
     uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (eresult == BSStorageDefs::NONE) {
-        uint8_t value3 = out1;
-        *arkValue = value3;
+        *arkValue = out1;
     }
     return eresult;
 }
@@ -1821,7 +1819,6 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
     int value3;
     unsigned char result;
     int result2;
-    int result3;
     int result4;
     int result5;
     result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
@@ -1844,8 +1841,7 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
         L_46: ;
         value5 = 0;
     }
-    result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
-    uiQuestFormID = result3;
+    uiQuestFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     if (value5 != 0)
     {
         result4 = akStorage->Read(2, &tmp2);

@@ -1011,13 +1011,11 @@ uint64_t NiAVObject_Update(uint64_t, NiUpdateData*);
 
 uint32_t TESObjectREFR_lambda_175eca6d_operator_call(lambda_175eca6d* self, uint64_t apRefr)
 {
-    TESObjectREFR* value91 = self->__this;
-    if (!(apRefr == reinterpret_cast<uint64_t>(value91))) {
+    if (!(apRefr == reinterpret_cast<uint64_t>(self->__this))) {
         const uint64_t callResult251 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(apRefr)->Get3D());
         if (!(callResult251 == 0)) {
             bhkNPCollisionObject_ResetSim(callResult251, 1);
-            NiUpdateData* value491 = self->childUpdateData;
-            NiAVObject_Update(callResult251, value491);
+            NiAVObject_Update(callResult251, self->childUpdateData);
         }
     }
     return BSVisit::Continue;
@@ -1225,10 +1223,8 @@ uint32_t TESObjectREFR_lambda_caabe569_operator_call(lambda_caabe569* self, uint
     if (apColObj == 0) {
         return BSVisit::Continue;
     }
-    lambda_4d9bb533* value1 = self->gatherColObjSaveData;
-    TESObjectREFR_lambda_4d9bb533_operator_call(reinterpret_cast<uint64_t>(value1));
-    BGSHavokSaveData* value3 = self->arHavokSaveData;
-    value3->DismemberedBodyCount = (value3->DismemberedBodyCount + 1);
+    TESObjectREFR_lambda_4d9bb533_operator_call(reinterpret_cast<uint64_t>(self->gatherColObjSaveData));
+    self->arHavokSaveData->DismemberedBodyCount = (self->arHavokSaveData->DismemberedBodyCount + 1);
     return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_caabe569_operator_call
@@ -1688,8 +1684,7 @@ uint64_t TESObjectREFR_AttachEmbeddedWeapon(TESObjectREFR*, uint64_t, uint64_t);
 uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(lambda_e4ebf25c* self, BGSInventoryItem* arItem)
 {
     TESBoundObject* value1 = arItem->pObject;
-    const uint8_t value2 = value1->cFormType;
-    if (value2 != 0x2b) {
+    if (value1->cFormType != 0x2b) {
         return BSContainer::Continue;
     }
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
@@ -1700,10 +1695,8 @@ uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(lambda_e4ebf25c* self, BGSI
     if (value4 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->apRef3D);
-    TESObjectREFR* value6 = self->__this;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5);
-    TESObjectREFR_AttachEmbeddedWeapon(value6, reinterpret_cast<uint64_t>(value1), value7);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self->apRef3D);
+    TESObjectREFR_AttachEmbeddedWeapon(self->__this, reinterpret_cast<uint64_t>(value1), value7);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_e4ebf25c_operator_call
@@ -2168,19 +2161,15 @@ uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apC
 {
     const uint64_t callResult1 = reinterpret_cast<NiObject*>(apChild)->IsNode();
     if (!(callResult1 == 0)) {
-        const uint64_t value3 = FixedStrings_strLimbNodeName;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apChild + 0x10);
-        if (!(value4 != value3)) {
-            const uint64_t value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueNodeDetach(value5, apChild);
-            const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self);
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7);
+        if (!(value4 != FixedStrings_strLimbNodeName)) {
+            TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apChild);
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
             if (!(value8 == 0)) {
                 const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x300);
                 if (!(value9 == 0)) {
                     const uint64_t callResult3 = Actor_GetBodyPartData(value8);
-                    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-                    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
+                    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
                     AIProcess_StoreNodes(value9, value12, callResult3);
                     return BSContainer::Stop;
                 }
@@ -2685,8 +2674,7 @@ uint32_t TESObjectREFR_lambda_6ff0289a_helper_func_cdecl(uint64_t apObj)
     if (callResult1 == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t value3 = BSShaderManager_St;
-    ShadowSceneNode_RemoveLight_NiLight(value3, callResult1);
+    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, callResult1);
     return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_6ff0289a_helper_func_cdecl
@@ -4144,26 +4132,18 @@ void AIProcess_SetEquippedItem(__int64, __int64, __int64, __int64);
 int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlotIndex)
 {
     struct { __int64 q[2]; } lframe;
-    Lambda* v1006;
     __int64 v1007;
     BGSEquipIndex v_lh0;
-    __int64 v1008;
     __int64 uint;
-    __int64 v1022;
     unsigned int v1023;
     __int64 v1024;
-    __int64 v1025;
     __int64 v1031;
-    __int64 v1040;
     unsigned int v1041;
-    __int64 v1042;
     __int64 baseSlot;
     unsigned int v1056;
     unsigned int v1057;
-    __int64 v1058;
     __int64 v1060;
     unsigned int v1059;
-    __int64 v1061;
     __int64 v1062;
     unsigned int v1063;
     __declspec(align(16)) int v_lh2;
@@ -4193,32 +4173,24 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
     unsigned char t24;
     __int64 t27;
     int t29;
-    v1006 = self;
     v1007 = 0;
     v_lh0.iIndex = 0;
-    v1008 = self->currentObject;
-    uint = BGSEquipType_GetEquipSlot_uint(v1008, aSlotIndex);
-    v1022 = v1006->__this;
+    uint = BGSEquipType_GetEquipSlot_uint(self->currentObject, aSlotIndex);
     v1023 = *(int*)BGSEquipIndex_DEFAULT;
-    v1024 = *(__int64*)v1022;
-    v1025 = uint;
+    v1024 = *(__int64*)self->__this;
     if (uint != 0) {
         v1031 = ((TESObjectREFR*)v1024)->s145();
-        v1040 = v1031;
         if (v1031 != 0) {
             v1041 = 0;
-            v1042 = v1025;
-            baseSlot = BGSEquipSlot_GetBaseSlot(v1042, v1041);
-            v1056 = *(int*)(v1040 + 1512);
+            baseSlot = BGSEquipSlot_GetBaseSlot(uint, v1041);
+            v1056 = *(int*)(v1031 + 1512);
             v1057 = (unsigned int)-1;
-            v1058 = baseSlot;
             v1059 = (unsigned int)v1007;
             if (v1056 != 0) {
                 v1060 = (unsigned int)v1007;
                 LocalL:;
                 if (v1057 == (unsigned int)-1) {
-                    v1061 = *(__int64*)(v1040 + 1496);
-                    if (*(__int64*)(v1060 + v1061) == v1058) {
+                    if (*(__int64*)(v1060 + *(__int64*)(v1031 + 1496)) == baseSlot) {
                         v1057 = v1059;
                     }
                     v1059 = v1059 + 1;
@@ -4235,23 +4207,23 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
         }
         v1023 = *(int*)v1062;
     }
-    v1064 = v1006->__this;
-    v1065 = v1006->currentObject;
+    v1064 = self->__this;
+    v1065 = self->currentObject;
     v1066 = *(__int64*)(v1064 + 8);
     v1067 = *(__int64*)v1066;
     BipedAnim_SetBipedTorch(v1067, *(__int64*)v1065, (int)v1023);
-    v1081 = v1006->__this;
+    v1081 = self->__this;
     v1082 = v1007;
     (&*(unsigned char*)(v1081 + 33))[0] = 1;
-    v1083 = v1006->__this;
+    v1083 = self->__this;
     v1084 = *(__int64*)v1083;
     v1085 = (*(unsigned char*)(v1084 + 26) == 65) ? v1084 : v1082;
     if (v1085 != 0) {
         v1086 = *(__int64*)(v1085 + 768);
         if (v1086 != 0) {
-            v1004 = v1006->currentObject;
+            v1004 = self->currentObject;
             v1087 = (__int64)&lframe;
-            v1088 = v1025;
+            v1088 = uint;
             v1007 = 1;
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
@@ -4279,9 +4251,9 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
         }
     }
     if (v1104 != 0) {
-        v1121 = v1006->currentObject;
+        v1121 = self->currentObject;
         v1122 = *(__int64*)(v1085 + 768);
-        v1123 = v1025;
+        v1123 = uint;
         v1124 = v1085;
         AIProcess_SetEquippedItem(v1122, v1124, v1121, v1123);
     }
@@ -4463,26 +4435,18 @@ void AIProcess_SetEquippedItem(__int64, __int64, __int64, __int64);
 int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlotIndex)
 {
     struct { __int64 q[2]; } lframe;
-    Lambda* v1006;
     __int64 v1007;
     BGSEquipIndex v_lh0;
-    __int64 v1008;
     __int64 uint;
-    __int64 v1022;
     unsigned int v1023;
     __int64 v1024;
-    __int64 v1025;
     __int64 v1031;
-    __int64 v1040;
     unsigned int v1041;
-    __int64 v1042;
     __int64 baseSlot;
     unsigned int v1056;
     unsigned int v1057;
-    __int64 v1058;
     __int64 v1060;
     unsigned int v1059;
-    __int64 v1061;
     __int64 v1062;
     unsigned int v1063;
     __declspec(align(16)) int v_lh2;
@@ -4512,32 +4476,24 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
     unsigned char t24;
     __int64 t27;
     int t29;
-    v1006 = self;
     v1007 = 0;
     v_lh0.iIndex = 0;
-    v1008 = self->currentObject;
-    uint = BGSEquipType_GetEquipSlot_uint(v1008, aSlotIndex);
-    v1022 = v1006->__this;
+    uint = BGSEquipType_GetEquipSlot_uint(self->currentObject, aSlotIndex);
     v1023 = *(int*)BGSEquipIndex_DEFAULT;
-    v1024 = *(__int64*)v1022;
-    v1025 = uint;
+    v1024 = *(__int64*)self->__this;
     if (uint != 0) {
         v1031 = ((TESObjectREFR*)v1024)->s145();
-        v1040 = v1031;
         if (v1031 != 0) {
             v1041 = 0;
-            v1042 = v1025;
-            baseSlot = BGSEquipSlot_GetBaseSlot(v1042, v1041);
-            v1056 = *(int*)(v1040 + 1512);
+            baseSlot = BGSEquipSlot_GetBaseSlot(uint, v1041);
+            v1056 = *(int*)(v1031 + 1512);
             v1057 = (unsigned int)-1;
-            v1058 = baseSlot;
             v1059 = (unsigned int)v1007;
             if (v1056 != 0) {
                 v1060 = (unsigned int)v1007;
                 LocalL:;
                 if (v1057 == (unsigned int)-1) {
-                    v1061 = *(__int64*)(v1040 + 1496);
-                    if (*(__int64*)(v1060 + v1061) == v1058) {
+                    if (*(__int64*)(v1060 + *(__int64*)(v1031 + 1496)) == baseSlot) {
                         v1057 = v1059;
                     }
                     v1059 = v1059 + 1;
@@ -4554,23 +4510,23 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
         }
         v1023 = *(int*)v1062;
     }
-    v1064 = v1006->__this;
-    v1065 = v1006->currentObject;
+    v1064 = self->__this;
+    v1065 = self->currentObject;
     v1066 = *(__int64*)(v1064 + 8);
     v1067 = *(__int64*)v1066;
     BipedAnim_SetBipedWeapon(v1067, v1065, (int)v1023);
-    v1081 = v1006->__this;
+    v1081 = self->__this;
     v1082 = v1007;
     (&*(unsigned char*)(v1081 + 33))[0] = 1;
-    v1083 = v1006->__this;
+    v1083 = self->__this;
     v1084 = *(__int64*)v1083;
     v1085 = (*(unsigned char*)(v1084 + 26) == 65) ? v1084 : v1082;
     if (v1085 != 0) {
         v1086 = *(__int64*)(v1085 + 768);
         if (v1086 != 0) {
-            v1004 = v1006->currentObject;
+            v1004 = self->currentObject;
             v1087 = (__int64)&lframe;
-            v1088 = v1025;
+            v1088 = uint;
             v1007 = 1;
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
@@ -4598,9 +4554,9 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
         }
     }
     if (v1104 != 0) {
-        v1121 = v1006->currentObject;
+        v1121 = self->currentObject;
         v1122 = *(__int64*)(v1085 + 768);
-        v1123 = v1025;
+        v1123 = uint;
         v1124 = v1085;
         AIProcess_SetEquippedItem(v1122, v1124, v1121, v1123);
     }
@@ -6338,12 +6294,11 @@ unsigned int TESObjectREFR_lambda_3b7d2ebb_operator_call(Object* apThis, Contain
 	BGSInventoryItem* v0 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
-	BGSInventoryItem_Stack* v2 = v0->spStackData;
 	unsigned int v3;
 	v3 = v1;
-	if (v2)
+	if (v0->spStackData)
 	{
-	v2->uiCount = v1 < 1 ? 1 : v1;
+	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
 	BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(apThis->ritem, apThis->arFunctor, v0, v3);
@@ -6729,12 +6684,11 @@ unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, Contain
 	BGSInventoryItem* v0 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
-	BGSInventoryItem_Stack* v2 = v0->spStackData;
 	unsigned int v3;
 	v3 = v1;
-	if (v2)
+	if (v0->spStackData)
 	{
-	v2->uiCount = v1 < 1 ? 1 : v1;
+	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
 	HasAliasedObjectFunctor* v4 = apThis->arFunctor;
@@ -15437,8 +15391,7 @@ uint64_t ExtraDataList_HasQuestObjectAlias(ExtraDataList*);
 
 uint32_t BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor(layout::BGSInventoryItem* self, HasQuestObjectFunctor* arFunctor)
 {
-    layout::BGSInventoryItem_Stack* value151 = self->spStackData.pPtr;
-    layout::BGSInventoryItem_Stack* loopValue9_1 = value151;
+    layout::BGSInventoryItem_Stack* loopValue9_1 = self->spStackData.pPtr;
     uint32_t loopValue9_2 = 1;
     while (!(loopValue9_1 == 0)) {
         ExtraDataList* value371 = loopValue9_1->spExtra.pPtr;
@@ -19987,32 +19940,24 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64, __int64);
 int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __int64 visitor)
 {
     uint32_t i;
-    __int64 v1006;
     int econtrol;
     __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
 
-    __int64 v1024;
 
     __int64 v1026;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
     __int64 v1044;
-    __int64 v1045;
     __int64 v1050;
     __int64 v_lh2;
     unsigned int icount;
     int v_lh0;
-    __int64 v1060;
     __int64 v1061;
     __int64 v1062;
-    __int64 v1063;
     __int64 v1064;
     i = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(apAVObject));
     econtrol = (int)(i);
     __int64 v1015;
     if ((__int64)(apAVObject) != (__int64)0) {
@@ -20020,39 +19965,33 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __
         v1008 = (__int64)(*(__int64*)((char*)((__int64)(apAVObject)) + 256));
         if (v1008 != (__int64)0) {
             v1009 = (__int64)(*(__int64*)((char*)(v1008)));
-            v1010 = (__int64)(v1008);
-            v1015 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))((__int64)(v1010));
+            v1015 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))((__int64)(v1008));
             if (v1015 != (__int64)0) {
-                v1024 = (__int64)((__int64)(visitor));
-                v1025 = (__int64)(*(__int64*)((char*)(v1024)));
+                v1025 = (__int64)(*(__int64*)((char*)(visitor)));
                 if ((__int64)*(__int64*)((char*)(v1025)) == (__int64)(econtrol)) {
                     *(__int64*)((char*)(v1025)) = (__int64)(v1008);
                 }
-                v1026 = (__int64)(*(__int64*)((char*)(v1024) + 8));
+                v1026 = (__int64)(*(__int64*)((char*)(visitor) + 8));
                 *(int*)((char*)(v1026)) += (int)1;
-                v1027 = (__int64)(*(__int64*)((char*)(v1024) + 16));
+                v1027 = (__int64)(*(__int64*)((char*)(visitor) + 16));
                 v1028 = (__int64)(*(__int64*)((char*)(v1008)));
                 v1029 = (__int64)(*(__int64*)((char*)(v1027)));
-                v1030 = (__int64)(v1008);
-                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))((__int64)(v1030), (__int64)(v1029));
+                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))((__int64)(v1008), (__int64)(v1029));
             }
         }
-        v1044 = (__int64)(*(__int64*)((char*)(v1006)));
-        v1045 = (__int64)(v1006);
-        v1050 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))((__int64)(v1045));
+        v1044 = (__int64)(*(__int64*)((char*)(apAVObject)));
+        v1050 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))((__int64)(apAVObject));
         v_lh2 = (__int64)(v1050);
         if (v1050 != (__int64)0) {
             icount = (unsigned int)(*(unsigned short*)((char*)(v1050) + 306));
             v_lh0 = (int)(icount);
             if (icount != (unsigned int)0) {
-                v1060 = (__int64)((__int64)(visitor));
                 v1061 = (__int64)(i);
                 LocalL:;
                 if (econtrol != (int)1) {
                     v1062 = (__int64)(*(__int64*)((char*)(v1050) + 296));
-                    v1063 = (__int64)(v1060);
                     v1064 = (__int64)(*(__int64*)((char*)(v1061) + v1062));
-                    econtrol = (int)(BSVisit_TraverseScenegraphNPCollision_lambda_a848c772((__int64)(v1064), (__int64)(v1063)));
+                    econtrol = (int)(BSVisit_TraverseScenegraphNPCollision_lambda_a848c772((__int64)(v1064), (__int64)(visitor)));
                     i = i + (uint32_t)1;
                     v1061 = (__int64)(v1061 + (__int64)8);
                     v1050 = (__int64)(v_lh2);

@@ -1494,46 +1494,35 @@ uint64_t BSTTuple_CombatMathUtilities_Box_float_operator_assign(uint64_t self, u
     if (arOtherPair == self) {
         return self;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arOtherPair);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x10);
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arOtherPair);
     const float value4 = *reinterpret_cast<const float*>(arOtherPair + 0x1c);
     const float value5 = *reinterpret_cast<const float*>(arOtherPair + 0x18);
     const float value6 = *reinterpret_cast<const float*>(arOtherPair + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value3;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x10);
     *reinterpret_cast<float*>(self + 0x14) = value6;
     *reinterpret_cast<float*>(self + 0x18) = value5;
     *reinterpret_cast<float*>(self + 0x1c) = value4;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x20);
     const float value12 = *reinterpret_cast<const float*>(arOtherPair + 0x24);
     const float value13 = *reinterpret_cast<const float*>(arOtherPair + 0x28);
     const float value14 = *reinterpret_cast<const float*>(arOtherPair + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value11;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x20);
     *reinterpret_cast<float*>(self + 0x24) = value12;
     *reinterpret_cast<float*>(self + 0x28) = value13;
     *reinterpret_cast<float*>(self + 0x2c) = value14;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x30);
     const float value20 = *reinterpret_cast<const float*>(arOtherPair + 0x34);
     const float value21 = *reinterpret_cast<const float*>(arOtherPair + 0x38);
     const float value22 = *reinterpret_cast<const float*>(arOtherPair + 0x3c);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value19;
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x30);
     *reinterpret_cast<float*>(self + 0x34) = value20;
     *reinterpret_cast<float*>(self + 0x38) = value21;
     *reinterpret_cast<float*>(self + 0x3c) = value22;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x40);
-    *reinterpret_cast<uint32_t*>(self + 0x40) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x44);
-    *reinterpret_cast<uint32_t*>(self + 0x44) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x48);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x4c);
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x50);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x54);
-    *reinterpret_cast<uint32_t*>(self + 0x54) = value37;
-    const uint32_t value39 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x60);
-    *reinterpret_cast<uint32_t*>(self + 0x60) = value39;
+    *reinterpret_cast<uint32_t*>(self + 0x40) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x40);
+    *reinterpret_cast<uint32_t*>(self + 0x44) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x44);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x48);
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x4c);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x50);
+    *reinterpret_cast<uint32_t*>(self + 0x54) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x54);
+    *reinterpret_cast<uint32_t*>(self + 0x60) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x60);
     return self;
 }
 
@@ -1908,31 +1897,20 @@ void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, 
     if (apEntry == 0) {
         return;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aKey);
-    *reinterpret_cast<uint32_t*>(apEntry) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x10) = value3;
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), value9);
+    *reinterpret_cast<uint32_t*>(apEntry) = *reinterpret_cast<const uint32_t*>(aKey);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x10) = *reinterpret_cast<const uint32_t*>(aValue);
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30)));
     const uint32_t value11 = *reinterpret_cast<const uint32_t*>(aValue + 0x40);
     *reinterpret_cast<uint64_t*>(apEntry + 0x80) = apNext;
     *reinterpret_cast<uint32_t*>(apEntry + 0x50) = value11;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x54) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x58) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(aValue + 0x50);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x60) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(aValue + 0x54);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x64) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x70) = value24;
+    *reinterpret_cast<uint32_t*>(apEntry + 0x54) = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x58) = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x60) = *reinterpret_cast<const uint32_t*>(aValue + 0x50);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x64) = *reinterpret_cast<const uint32_t*>(aValue + 0x54);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x70) = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
     return;
 }
 

@@ -1555,10 +1555,8 @@ extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float f);
 
 void DirectX_PackedVector_XMStoreHalf2(uint16_t* pDestination, Vec* V)
 {
-    __m128 v0 = _mm_load_ps(&V->x);
-    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
-    __m128 v1 = _mm_load_ss(&V->y);
-    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
+    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ps(&V->x)));
+    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ss(&V->y)));
 }
 }   // namespace ns_DirectX_PackedVector_XMStoreHalf2
 

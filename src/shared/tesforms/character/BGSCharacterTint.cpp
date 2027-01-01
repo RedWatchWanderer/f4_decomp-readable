@@ -4954,11 +4954,10 @@ void __fastcall QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAll
         if (v5 != 0)
         {
             unsigned int v6 = ArrayPartitionRecursive_lambda_4ca0cd41(arArray, arFunctor, 0, v5);
-            unsigned int v7 = v6;
             if (v6 != 0)
                 ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, 0, v6 - 1);
-            if (v7 < arArray->iSize - 1)
-                ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, v7 + 1, v5);
+            if (v6 < arArray->iSize - 1)
+                ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, v6 + 1, v5);
         }
     }
 }

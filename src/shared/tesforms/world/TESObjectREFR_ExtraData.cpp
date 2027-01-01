@@ -1880,7 +1880,6 @@ void TESObjectREFR::GetOwner()
 	unsigned __int64 u1002 = ExtraDataList_GetOwnerAsNPC(spExtraList);
 	if (!u1002)
 	{
-	unsigned __int64 v0 = u1002;
 	ExtraDataList_GetOwnerFaction(spExtraList);
 	return;
 	}
@@ -3219,8 +3218,7 @@ uint64_t MapMarkerData_GetLocationName(uint64_t);
 
 uint64_t TESObjectREFR_GetMapMarkerName(TESObjectREFR* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->spExtraList.pPtr);
-    const uint64_t callResult1 = ExtraDataList_GetMapMarkerData(value1);
+    const uint64_t callResult1 = ExtraDataList_GetMapMarkerData(reinterpret_cast<uint64_t>(self->spExtraList.pPtr));
     if (!(callResult1 == 0)) {
         return MapMarkerData_GetLocationName(callResult1);
     }
@@ -3559,19 +3557,15 @@ uint64_t TESForm_ForceChange(uint64_t, uint32_t);
 
 uint64_t TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t apOriginalBase, uint64_t appTemplateA)
 {
-    TESBoundObject* value151 = self->data.pObjectReference;
-    const uint8_t value281 = value151->cFormType;
-    if (value281 != 0x2d) {
-        return reinterpret_cast<uint64_t>(value151);
+    if (self->data.pObjectReference->cFormType != 0x2d) {
+        return reinterpret_cast<uint64_t>(self->data.pObjectReference);
     } else {
         if ((apOriginalBase == 0) || (appTemplateA == 0)) {
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<DispatchInterface_43*>(self)->RemoveChange(0x40000);
         } else {
             TESForm_ForceChange(reinterpret_cast<uint64_t>(self), 0x40000);
         }
-        ExtraDataList* value701 = self->spExtraList.pPtr;
-        const uint64_t callResult831 = ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
+        const uint64_t callResult831 = ExtraDataList_SetLeveledCreature(self->spExtraList.pPtr, apOriginalBase, appTemplateA);
         return callResult831;
     }
 }
@@ -3843,17 +3837,13 @@ extern uint64_t pRoomMarker;
 uint64_t TESObjectREFR_GetMultiBoundData(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    const uint64_t value2 = pBoundMarker;
-    if (!(value1 == value2)) {
-        const uint64_t value3 = pRoomMarker;
-        if (!(value1 == value3)) {
+    if (!(value1 == pBoundMarker)) {
+        if (!(value1 == pRoomMarker)) {
             return static_cast<uint64_t>(0);
         }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x100);
-        return ExtraDataList_GetMultiBoundData(value4, value1, arg3, arg4);
+        return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), value1, arg3, arg4);
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x100);
-    return ExtraDataList_GetMultiBoundData(value3, value1, arg3, arg4);
+    return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), value1, arg3, arg4);
 }
 
 // @f4 0x140480850  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2423
@@ -4258,11 +4248,9 @@ uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t);
 
 uint64_t TESObjectREFR_GetBaseLocationRefType(const TESObjectREFR* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->data.pObjectReference);
-    const uint64_t callResult1 = TESForm_GetFormComponent_2(value1, 0x524c4643);
+    const uint64_t callResult1 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(self->data.pObjectReference), 0x524c4643);
     if (!(callResult1 == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
-        return value3;
+        return *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
     }
     return callResult1;
 }
@@ -6089,20 +6077,15 @@ void TESObjectREFR_SetDroppedItemData(layout::TESObjectREFR* apDropper, layout::
     uint32_t outputValue2;
     if (!(apDroppedItem == 0)) {
         if (!(apDropper == 0)) {
-            const uint64_t value301 = TESObjectREFR_pPlayerRefr;
-            if (!(reinterpret_cast<uint64_t>(apDropper) == value301)) {
+            if (!(reinterpret_cast<uint64_t>(apDropper) == TESObjectREFR_pPlayerRefr)) {
                 const uint64_t callResult421 = TESObjectREFR_GetRefPersists(apDroppedItem);
                 if (!(static_cast<uint8_t>(callResult421) != 0)) {
                     const uint64_t callResult541 = TESObjectREFR_GetQuestObject(apDroppedItem);
                     if (!(static_cast<uint8_t>(callResult541) != 0)) {
-                        ExtraDataList* value631 = apDropper->spExtraList.pPtr;
-                        ExtraDataList_AddDroppedItem(value631, apDroppedItem);
+                        ExtraDataList_AddDroppedItem(apDropper->spExtraList.pPtr, apDroppedItem);
                         TESObjectREFR_GetHandle(apDropper, reinterpret_cast<uintptr_t>(&hdroppedRef));
-                        const uint32_t value911 = hdroppedRef;
-                        ExtraDataList* value951 = apDroppedItem->spExtraList.pPtr;
-                        outputValue2 = value911;
-                        ExtraDataList_SetItemDropper(value951, reinterpret_cast<uintptr_t>(&outputValue2));
-                        const uint64_t value1161 = *reinterpret_cast<const uint64_t*>(apDroppedItem);
+                        outputValue2 = hdroppedRef;
+                        ExtraDataList_SetItemDropper(apDroppedItem->spExtraList.pPtr, reinterpret_cast<uintptr_t>(&outputValue2));
                         reinterpret_cast<TESForm*>(apDroppedItem)->AddChange(0x80000000u);
                     }
                 }
@@ -6342,8 +6325,7 @@ int TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call(Object* apArg1, int ai
         Object4* value6 = (Object4*)spuser;
         if (spuser->mb8 != 0)
         {
-            uint8_t value5 = spuser->mb8->m44;
-            if (((uint8_t)(value5 - 4) & 0xfb) == 0)
+            if (((uint8_t)(spuser->mb8->m44 - 4) & 0xfb) == 0)
             {
                 tmp = huser;
                 TaskQueueInterface_QueueStopInteractingQuick(TaskQueueInterface_pInstance, &tmp, 1, 0);
@@ -6857,11 +6839,9 @@ uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(lambda_62b214dc* 
         const uint64_t value461 = reinterpret_cast<uint64_t>(self->bvalid);
         *reinterpret_cast<uint8_t*>(value461) = static_cast<uint8_t>(((value401 & 0xffffffffffffff00ULL) | static_cast<uint8_t>(static_cast<uint32_t>(callResult351) == value441)));
     } else {
-        const uint64_t value561 = reinterpret_cast<uint64_t>(self->bvalid);
-        *reinterpret_cast<uint8_t*>(value561) = 0;
+        *reinterpret_cast<uint8_t*>(self->bvalid) = 0;
     }
-    const uint64_t value621 = reinterpret_cast<uint64_t>(self->bvalid);
-    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(value621);
+    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self->bvalid);
     return static_cast<uint8_t>(value721 != static_cast<uint8_t>(0));
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_62b214dc_operator_call

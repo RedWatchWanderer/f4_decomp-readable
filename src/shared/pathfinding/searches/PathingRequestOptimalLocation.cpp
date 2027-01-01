@@ -219,14 +219,10 @@ public:
 uint64_t PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    const float value3 = *reinterpret_cast<const float*>(self + 0x140);
-    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(self + 0x144);
-    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
-    const float value9 = *reinterpret_cast<const float*>(self + 0x148);
-    reinterpret_cast<DispatchInterface_45*>(arStream)->DoWrite(value9);
-    const float value12 = *reinterpret_cast<const float*>(self + 0x14c);
-    return reinterpret_cast<DispatchInterface_60*>(arStream)->DoWrite(value12);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x140));
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x144));
+    reinterpret_cast<DispatchInterface_45*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x148));
+    return reinterpret_cast<DispatchInterface_60*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x14c));
 }
 
 // @f4 0x140797bb0  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:102

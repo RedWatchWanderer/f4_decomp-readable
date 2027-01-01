@@ -545,12 +545,11 @@ void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 
 unsigned int NavMeshArray_lambda_6350d609_operator_call(void*, Arg1* arspNavmesh)
 {
-	unsigned __int64 v0 = arspNavmesh->pPtr;
 	unsigned __int64 v1;
-	v1 = v0;
-	if (v0)
+	v1 = arspNavmesh->pPtr;
+	if (arspNavmesh->pPtr)
 	{
-	v1 = v0 + 0x28;
+	v1 = arspNavmesh->pPtr + 0x28;
 	}
 	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
 	return BSContainer::Continue;
@@ -571,12 +570,11 @@ void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 
 unsigned int NavMeshArray_lambda_6350d609_helper_func_cdecl(Object* arspNavmesh)
 {
-	unsigned __int64 v0 = arspNavmesh->pPtr;
 	unsigned __int64 v1;
-	v1 = v0;
-	if (v0)
+	v1 = arspNavmesh->pPtr;
+	if (arspNavmesh->pPtr)
 	{
-	v1 = v0 + 0x28;
+	v1 = arspNavmesh->pPtr + 0x28;
 	}
 	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
 	return BSContainer::Continue;

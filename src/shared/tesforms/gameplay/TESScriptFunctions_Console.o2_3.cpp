@@ -45,8 +45,7 @@ struct Object
 void BSTArrayInternal_SwapItems_Swap_BSPointerHandle(Object* apItem1, Arg1* apItem2)
 {
 	unsigned __int64 ctemp = apItem1->u0;
-	unsigned __int64 v1 = apItem2->u0;
-	apItem1->u0 = v1;
+	apItem1->u0 = apItem2->u0;
 	apItem2->u0 = ctemp;
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_BSPointerHandle
@@ -69,8 +68,7 @@ struct BSFixedString
 void BSTArrayInternal_SwapItems_BSFixedString_8_Swap(BSFixedString* apItem1, Arg1* apItem2)
 {
 	unsigned __int64 ctemp = apItem1->pData;
-	unsigned __int64 v1 = apItem2->pData;
-	apItem1->pData = v1;
+	apItem1->pData = apItem2->pData;
 	apItem2->pData = ctemp;
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSFixedString_8_Swap
@@ -112,8 +110,7 @@ void CombatDebugManager_ToggleDebug()
 namespace ns_UI_ToggleMenuSystemVisible {
 void UI_ToggleMenuSystemVisible(UI* self)
 {
-    const uint8_t value1 = self->bMenuSystemVisible;
-    self->bMenuSystemVisible = static_cast<uint8_t>(value1 == 0);
+    self->bMenuSystemVisible = static_cast<uint8_t>(self->bMenuSystemVisible == 0);
 }
 }   // namespace ns_UI_ToggleMenuSystemVisible
 

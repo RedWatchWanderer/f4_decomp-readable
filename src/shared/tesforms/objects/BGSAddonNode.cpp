@@ -233,12 +233,10 @@ void BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(uns
 void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 arRootNode)
 {
 	BSXFlags* pbsx = BSXFlags_Find();
-	BSXFlags* v0 = pbsx;
-	if (v0)
+	if (pbsx)
 	{
-	if (((unsigned char)(v0->m_iValue >> 4) & 1))
+	if (((unsigned char)(pbsx->m_iValue >> 4) & 1))
 	{
-	unsigned int v1 = v0->m_iValue >> 4;
 	BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(arRootNode, AddOnNodeAddingVisitor);
 	return;
 	}
@@ -538,12 +536,6 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
 {
     __int64 v1002;
     __int64 v1003;
-    __int64 v1017;
-    unsigned int v1018;
-    __int64 v1032;
-    unsigned int v1033;
-    __int64 v1034;
-    unsigned int v1048;
     __declspec(align(16)) int v_lh2;
     __int64 v1049;
     __int64 v1050;
@@ -559,19 +551,13 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
     v1002 = (__int64)((__int64)(arNodeExtra));
     v1003 = (__int64)((__int64)(arNodeExtra) + (__int64)24);
     BSSoundHandle_Stop((__int64)(v1003));
-    v1017 = (__int64)((__int64)AddonLoopLock);
-    v1018 = (unsigned int)((unsigned int)0);
-    BSSpinLock_Lock((__int64)(v1017), (int)((int)(v1018)));
-    v1032 = (__int64)((__int64)&v_lh2);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (__int64)(v1002);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1032), (__int64)(v1034), (int)((int)(v1033)));
-    v1048 = (unsigned int)(v_lh2);
+    BSSpinLock_Lock((__int64)(AddonLoopLock), (int)((int)(0)));
+    BSCRC32_GenerateCRC_uint64((__int64)(&v_lh2), (__int64)(v1002), (int)((int)(0)));
     v1049 = (__int64)((__int64)(*(__int64*)AddonLoopingSoundMap_pTable));
     v1050 = (__int64)((__int64)&v_lh1);
     v1051 = (__int64)((__int64)&arNodeExtra);
     v1052 = (__int64)((__int64)AddonLoopingSoundMap_at_8);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra((__int64)(v1052), (__int64)(v1049), (int)((int)(v1048)), (__int64)(v1051), (__int64)(v1050));
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra((__int64)(v1052), (__int64)(v1049), (int)((int)(v_lh2)), (__int64)(v1051), (__int64)(v1050));
     v1066 = (unsigned int)((int)(*(int*)AddonLoopLock_uiLockCount));
     v1067 = (unsigned int)(v1066 + (unsigned int)(-1));
     if (v1067 == (unsigned int)0) {
@@ -1391,7 +1377,6 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v3)
 
 void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfunc_t *aFunctor,char abFreeMemory)
 {
-    int64_t *v1;
     int *v2;
     int64_t *v3;
     uint8_t *v4;
@@ -1411,8 +1396,7 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
                     if (_InterlockedDecrement((long *)&*v2) == 0) {
                         v3 = *(int64_t **)(v2 + 2);
                         if (v3 != (int64_t *)0x0) {
-                            v1 = v3 + 1;
-                            decref_21(v1, v3);
+                            decref_21(v3 + 1, v3);
                         }
                         if (MemoryManager_Instance_uiinitFence != 2) {
                             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

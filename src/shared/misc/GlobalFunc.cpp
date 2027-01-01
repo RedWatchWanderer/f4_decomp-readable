@@ -2959,7 +2959,6 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
     if (!(value131 == 0)) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue221 != 0)) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
@@ -2967,7 +2966,6 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
     if (!(value341 == 0)) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
         if (!(atomicValue431 != 0)) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
             reinterpret_cast<DispatchInterface_34*>(value341)->DeleteThis();
         }
     }
@@ -2975,7 +2973,6 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
     if (!(value551 == 0)) {
         const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value551)->value));
         if (!(atomicValue641 != 0)) {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value551);
             reinterpret_cast<DispatchInterface_49*>(value551)->DeleteThis();
         }
     }

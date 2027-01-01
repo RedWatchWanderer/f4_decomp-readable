@@ -1351,9 +1351,8 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
         if (CELLJobs_AnimatedRefJobDataA_iSize != 0)
         {
             void* value = CELLJobs_AnimatedRefJobDataA;
-            int value2 = CELLJobs_AnimatedRefJobDataA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)CELLJobs_AnimatedRefJobDataA_iSize;
             do
             {
                 if (cur->m0 != 0)

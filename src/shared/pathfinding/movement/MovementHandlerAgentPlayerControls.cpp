@@ -73,13 +73,10 @@ struct PlayerControlsMovementData_operator_assign_Struct {
 };
 
 extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMovementData_operator_assign(PlayerControlsMovementData_operator_assign_Struct* self, PlayerControlsMovementData_operator_assign_Struct* arData) {
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk00));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v0);
-    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk10));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v1);
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), _mm_load_ps(reinterpret_cast<const float*>(&arData->unk00)));
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), _mm_load_ps(reinterpret_cast<const float*>(&arData->unk10)));
     self->fMovementSpeed = arData->fMovementSpeed;
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk30));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v2);
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk30), _mm_load_ps(reinterpret_cast<const float*>(&arData->unk30)));
     return self;
 }
 
@@ -594,8 +591,7 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     bool bunused;
     uint32_t outputValue2;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint32_t value301 = outputValue2;
-    *reinterpret_cast<uint32_t*>(self + 0x68) = value301;
+    *reinterpret_cast<uint32_t*>(self + 0x68) = outputValue2;
     reinterpret_cast<DispatchInterface_2f*>(arStream)->DoRead(self + 0x74);
     const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
@@ -604,14 +600,12 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     bunused = false;
     const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
-        const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_6b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
     }
     const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->GetDynamicDataVersionNumber();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
         return callResult1161;
     } else {
-        const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
         const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
         return callResult1381;
     }
@@ -720,8 +714,7 @@ void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, NiPoint3* arOutEu
 {
 	arOutEuler->x = NiPoint3_ZERO;
 	arOutEuler->y = NiPoint3_ZERO_y;
-	float v0 = NiPoint3_ZERO_z;
-	arOutEuler->z = v0;
+	arOutEuler->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle
 

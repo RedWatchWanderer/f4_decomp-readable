@@ -737,7 +737,6 @@ unsigned __int64 BSTScatterTableBase_dtor_FinalizeDismembermentData(void*);
 void BGSDismembermentManager_dtor(BGSDismembermentManager* apThis)
 {
 	unsigned __int64 k84102 = BSTScatterTableBase_dtor_FinalizeDismembermentData(&apThis->k8410);
-	unsigned __int64 v0 = k84102;
 	BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager = 0;
 }
 }   // namespace ns_BGSDismembermentManager_dtor
@@ -3582,10 +3581,8 @@ bool BSDismember_lambda_c90618e4_operator_call(lambda_c90618e4* self, layout::BS
 {
     layout::BSGraphics_StructuredBuffer* value1 = apDismemberComputeData->pOutputStructuredBuffer;
     const uint64_t callResult1 = BSGraphics_Renderer_IsBufferWritePending(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value1);
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->fencePending);
-    *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(static_cast<uint8_t>(callResult1));
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->fencePending);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5);
+    *reinterpret_cast<uint32_t*>(self->fencePending) = static_cast<uint32_t>(static_cast<uint8_t>(callResult1));
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self->fencePending);
     return value6 == 0;
 }
 }   // namespace ns_BSDismember_lambda_c90618e4_operator_call
@@ -4255,33 +4252,23 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
     __int64 v1005;
     __int64 v1006;
     __int64 v1007;
-    unsigned int v1008;
-    BSTScrapSet* v1009;
     __int64 allocate;
     Node* v1023;
-    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
-    Node* v1030;
-    BSTScrapSet* v1031;
     int v_lh1;
     __int64 v1045;
     __int64 v1046;
-    unsigned int v1047;
-    BSTScrapSet* v1048;
     __int64 allocate2;
     __int64 v1062;
     __int64 v1063;
     __int64 v1064;
     unsigned int count2;
     __int64 v1066;
-    __int64 v1067;
     __int64 v1081;
-    __int64 v1082;
-    unsigned int v1096;
     char v_lh0;
     __int64 t2;
     int t4;
@@ -4304,9 +4291,7 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
             v1007 = (__int64)(*(__int64*)((char*)(v1006) + 48));
             v1004->Map.pAvailNodes = reinterpret_cast<Node*>((__int64)(v1007));
         } else {
-            v1008 = (unsigned int)((int)128);
-            v1009 = v1004;
-            allocate = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1009), (int)((int)(v1008)));
+            allocate = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1004), (int)((int)(128)));
             v1004->Map.uiAllocatedSize += (int)6;
             v1006 = (__int64)(allocate);
         }
@@ -4315,29 +4300,24 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
         *(__int64*)((char*)(v1006) + 48) = (__int64)(v1005);
     }
     v1023 = v1004->Map.pRoot;
-    v1024 = (__int64)((__int64)&v_lh0);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1024);
+    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(&v_lh0);
     v1025 = (__int64)((__int64)&lframe + (__int64)16);
     v1026 = (__int64)((__int64)&lframe);
     v1027 = (__int64)((__int64)&v_lh3);
     v1028 = (__int64)((__int64)&v_lh1);
     v1029 = (__int64)((__int64)&v_lh3);
-    v1030 = v1023;
-    v1031 = v1004;
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1005);
     v_lh1 = (int)((unsigned int)(v1005));
     *(int*)((char*)((__int64)&lframe) + 24) = (int)((int)1);
-    BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect((__int64)(v1031), (__int64)(v1030), (__int64)(v1028), (__int64)(v1026), (__int64)(v1029), (__int64)(v1027), (__int64)(v1025), (unsigned char)((unsigned char)(v1005)));
+    BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect((__int64)(v1004), (__int64)(v1023), (__int64)(v1028), (__int64)(v1026), (__int64)(v1029), (__int64)(v1027), (__int64)(v1025), (unsigned char)((unsigned char)(v1005)));
     if (v_lh1 != (int)((unsigned int)(v1005))) {
         v1045 = (__int64)(v1004->Map.pAvailNodes);
         if (v1045 != (__int64)0) {
             v1046 = (__int64)(*(__int64*)((char*)(v1045) + 48));
             v1004->Map.pAvailNodes = reinterpret_cast<Node*>((__int64)(v1046));
         } else {
-            v1047 = (unsigned int)((int)128);
-            v1048 = v1004;
-            allocate2 = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1048), (int)((int)(v1047)));
+            allocate2 = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1004), (int)((int)(128)));
             v1004->Map.uiAllocatedSize += (int)6;
             v1045 = (__int64)(allocate2);
         }
@@ -4362,7 +4342,6 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
         t26 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == (int)0) {
-            v1067 = (__int64)(*(__int64*)((char*)(v1066)));
             ((NiRefObject*)(v1066))->DeleteThis();
         }
     }
@@ -4371,12 +4350,10 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
         t32 = (__int64)((__int64)&*(int*)((char*)(v1081) + 8));
         t34 = (int)_InterlockedDecrement((long*)(t32));
         if (t34 == (int)0) {
-            v1082 = (__int64)(*(__int64*)((char*)(v1081)));
             ((vc1*)(v1081))->DeleteThis();
         }
     }
-    v1096 = (unsigned int)((unsigned int)0);
-    return (int)((int)(v1096));
+    return (int)((int)(0));
 }
 }   // namespace ns_BSDismember_lambda_0f436a40_operator_call
 
@@ -5123,11 +5100,10 @@ uint32_t CopySourceData( TargetHolder* holder, SourceData* dst ) // src: reasone
         {
             dst->block30.CopyFrom( pbone->block30 );
             dst->block40.CopyFrom( pbone->block40 );
-            uint32_t value502 = pbone->value50;
             float    x54 = pbone->vec54.x;
             float    y58 = pbone->vec54.y;
             float    z5c = pbone->vec54.z;
-            dst->value50 = value502;
+            dst->value50 = pbone->value50;
             dst->vec54.x = x54;
             dst->vec54.y = y58;
             dst->vec54.z = z5c;
@@ -5283,11 +5259,9 @@ uint32_t BSDismember_lambda_39606f33_operator_call(lambda_39606f33* self, uint64
     if (!(apColObj == 0)) {
         layout::hknpBody* body = bhkNPCollisionObject_AccessBody(apColObj);
         if (!(body == 0)) {
-            const uint32_t value2 = body->m_collisionFilterInfo;
-            if (!((value2 & 0x1f00) != 0x100)) {
-                const uint64_t value3 = reinterpret_cast<uint64_t>(self->headGroup);
+            if (!((body->m_collisionFilterInfo & 0x1f00) != 0x100)) {
                 const uint16_t value4 = *reinterpret_cast<const uint16_t*>(reinterpret_cast<uint64_t>(body) + 0x46);
-                *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(value4);
+                *reinterpret_cast<uint32_t*>(self->headGroup) = static_cast<uint32_t>(value4);
                 body->m_flags.m_storage = (body->m_flags.m_storage | 0x10000000);
                 return BSVisit::Continue;
             }
@@ -12404,12 +12378,10 @@ public:
 
 uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
+    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self->pCurrHeadPos);
     if (!(value201 == 0)) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value201)->value));
         if (!(atomicValue281 != 0)) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
             reinterpret_cast<NiRefObject*>(value201)->DeleteThis();
         }
     }
@@ -12755,11 +12727,9 @@ uint64_t BSDismember_FindRootFunctor_Find(uint64_t self, uint64_t apNode)
 {
     if (!(apNode == 0)) {
         BSDismember_FindRootFunctor_DoFind();
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        return value2;
+        return *reinterpret_cast<const uint64_t*>(self + 0x8);
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    return value1;
+    return *reinterpret_cast<const uint64_t*>(self + 0x8);
 }
 
 // @f4 0x1402bf060  bscore/BSTScatterTable.h:301

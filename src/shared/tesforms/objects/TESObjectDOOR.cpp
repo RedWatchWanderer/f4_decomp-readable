@@ -2216,8 +2216,7 @@ uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(lambda_2be1e6d6* self, uint
         if (!(value3 == 0)) {
             const uint64_t callResult1 = TESForm_GetFile(reinterpret_cast<uint64_t>(value3), (static_cast<uint32_t>(pform) | 0xffffffffu));
             TESForm_AddCompileIndex(value1, callResult1);
-            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value1);
-            const uint64_t callResult3 = TESForm_GetFormByNumericID(value7);
+            const uint64_t callResult3 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(value1));
             *reinterpret_cast<uint64_t*>(pform) = callResult3;
             if (!(callResult3 != 0)) {
                 *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(1);

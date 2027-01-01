@@ -1064,9 +1064,8 @@ void atexit_MiscStatsA()
         if (MiscStatsA_iSize != 0)
         {
             void* value = MiscStatsA;
-            int value2 = MiscStatsA_iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)MiscStatsA_iSize;
             do
             {
                 BSFixedString_dtor((uint8_t*)cur + 8);

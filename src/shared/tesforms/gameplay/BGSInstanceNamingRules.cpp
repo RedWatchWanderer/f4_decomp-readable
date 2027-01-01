@@ -553,8 +553,7 @@ uint64_t BGSInstanceNamingRules_RuleData_ctor_2(uint64_t self, uint64_t arCopy)
 {
     BSFixedStringCS_ctor_2();
     BGSKeywordForm_ctor(self + 0x8);
-    const uint32_t value351 = *reinterpret_cast<const uint32_t*>(arCopy + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value351;
+    *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(arCopy + 0x28);
     const uint8_t value451 = *reinterpret_cast<const uint8_t*>(arCopy + 0x2c);
     *reinterpret_cast<uint8_t*>(self + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value451));
     const uint8_t value561 = *reinterpret_cast<const uint8_t*>(arCopy + 0x2d);

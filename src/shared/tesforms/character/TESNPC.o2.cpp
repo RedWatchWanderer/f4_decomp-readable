@@ -877,8 +877,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSHeadPart(void* apEntry, void* apNex
         void* ptr = *(void**)aKey;
         *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
@@ -891,8 +890,7 @@ void BSTScatterTableKernel_ConstructEntry_TESNPC_Actor(void* apEntry, void* apNe
         void* ptr = *(void**)aKey;
         *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

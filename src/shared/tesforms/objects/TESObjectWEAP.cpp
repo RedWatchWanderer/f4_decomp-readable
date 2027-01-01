@@ -2945,7 +2945,6 @@ void SetRangedData_lambda_9a19d451_BGSProjectile(__int64, __int64, int, __int64)
 
 void TESObjectWEAP_SetOverrideProjectile(__int64 self, __int64 apProj)
 {
-    __int64 v1001;
     {
       __int64 v1002;
       __int64 v1003;
@@ -2953,12 +2952,11 @@ void TESObjectWEAP_SetOverrideProjectile(__int64 self, __int64 apProj)
         int v1004;
         {
           __int64 v_lh0;
-          v1001 = (__int64)((__int64)(apProj));
           v1002 = (__int64)((__int64)(self) + (__int64)408);
           v1003 = (__int64)((__int64)&v_lh0);
         }
         v1004 = (unsigned int)((unsigned int)0);
-        SetRangedData_lambda_9a19d451_BGSProjectile((__int64)(v1003), (__int64)(v1002), (int)((int)(v1004)), (__int64)(v1001));
+        SetRangedData_lambda_9a19d451_BGSProjectile((__int64)(v1003), (__int64)(v1002), (int)((int)(v1004)), (__int64)(apProj));
       }
     }
     return;
@@ -13251,17 +13249,14 @@ bool TESObjectWEAP_lambda_6f217846_operator_call(lambda_6f217846* self, uint64_t
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value101 = reinterpret_cast<uint64_t>(self->bresult);
-    localState1.value1 = value101;
-    const uint64_t value251 = reinterpret_cast<uint64_t>(self->aiFormID);
-    localState1.value2 = value251;
+    localState1.value1 = reinterpret_cast<uint64_t>(self->bresult);
+    localState1.value2 = reinterpret_cast<uint64_t>(self->aiFormID);
     const uint64_t callResult421 = BGSMod_Container_ForEachPropertyMod_lambda_fb832080(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState1));
     if (!(static_cast<uint32_t>(callResult421) != 1)) {
         localState2 = reinterpret_cast<uintptr_t>(&localState1);
         BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState2));
     }
-    const uint64_t value751 = reinterpret_cast<uint64_t>(self->bresult);
-    const uint8_t value851 = *reinterpret_cast<const uint8_t*>(value751);
+    const uint8_t value851 = *reinterpret_cast<const uint8_t*>(self->bresult);
     return value851 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_TESObjectWEAP_lambda_6f217846_operator_call
@@ -15118,7 +15113,6 @@ int BSTArray_ForEach_lambda_ea9bc667(BSTArray_SubgraphIdentifier_BSScrapArrayAll
     if (value != value2)
     {
         void* cur = value;
-        void* value6;
         do
         {
             int value5;
@@ -15130,7 +15124,6 @@ int BSTArray_ForEach_lambda_ea9bc667(BSTArray_SubgraphIdentifier_BSScrapArrayAll
             {
                 value5 = 1;
             }
-            value6 = functor->bfoundData;
             functor->bfoundData->m0 = value5;
             cur = (uint8_t*)cur + 0x8;
         } while (((void*)(cur)) != value2);

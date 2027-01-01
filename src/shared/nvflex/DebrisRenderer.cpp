@@ -135,7 +135,6 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(__i
 
 __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
 {
-    __int64 v1005;
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
@@ -148,18 +147,12 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
     __int64 v1041;
     __int64 v1056;
     __int64 v1058;
-    __int64 v1059;
-    __int64 v1073;
-    unsigned int v1074;
-    __int64 v1075;
-    __int64 v1091;
     __int64 v1105;
     __int64 t11;
     int t13;
     __int64 t24;
-    v1005 = (__int64)((__int64)NVFlex_DebrisRenderer_vftable_global);
     v1006 = (__int64)((__int64)(self));
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1005);
+    *(__int64*)((char*)((__int64)(self))) = (__int64)(NVFlex_DebrisRenderer_vftable_global);
     if ((unsigned char)(*(unsigned char*)bNVFlexInstanceDebris_uValue_str) == (unsigned char)0) {
         v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
         v1008 = (unsigned int)((unsigned int)0);
@@ -195,13 +188,9 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
             v1056 = (__int64)(*(__int64*)((char*)(v1006) + 56));
             if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
                 v1058 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
-                v1059 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
-                MemoryManager_UpdateInitState((__int64)(v1059), (__int64)(v1058));
+                MemoryManager_UpdateInitState((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(v1058));
             }
-            v1073 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
-            v1074 = (unsigned int)((unsigned int)0);
-            v1075 = (__int64)(v1056);
-            MemoryManager_Deallocate((__int64)(v1073), (__int64)(v1075), (int)((int)(v1074)));
+            MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(v1056), (int)((int)(0)));
             *(int*)((char*)(v1006) + 28) = (int)((unsigned int)(v1008));
             *(__int64*)((char*)(v1006) + 56) = (__int64)(v1008);
         } else {
@@ -210,8 +199,7 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
         *(int*)((char*)(v1006) + 32) = (int)0;
         *(int*)((char*)(v1006) + 36) = (int)0;
     }
-    v1091 = (__int64)(v1006 + (__int64)24);
-    BSTScatterTableBase_dtor_DebrisNode((__int64)(v1091));
+    BSTScatterTableBase_dtor_DebrisNode((__int64)(v1006 + (__int64)24));
     v1105 = (__int64)((__int64)NiRefObject_vftable_global);
     *(__int64*)((char*)(v1006)) = (__int64)(v1105);
     t24 = (__int64)((__int64)NiRefObject_ms_uiObjects_global);
@@ -621,7 +609,6 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v2)
 
 void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
-    int64_t *v1;
     int64_t *v2;
     uint8_t *v3;
     int64_t *v4;
@@ -641,8 +628,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
                     v2 = (int64_t *)*v4;
                     v4[1] = 0;
                     if (v2 != (int64_t *)0x0) {
-                        v1 = v2 + 1;
-                        decref_21(v1, v2);
+                        decref_21(v2 + 1, v2);
                     }
                 }
                 v4 = v4 + 3;
@@ -1098,8 +1084,7 @@ uint64_t TESObjectCELL_DynamicNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (!(callResult1 == 0)) {
-        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
-        if (!(static_cast<uint16_t>(4) >= value2)) {
+        if (!(static_cast<uint16_t>(4) >= callResult1->m_kChildren.m_usSize)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x20);
             return value4;

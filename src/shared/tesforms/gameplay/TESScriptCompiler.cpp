@@ -3803,8 +3803,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThi
 	if (v0)
 	{
 	apThis->MatchedFromState_eFromSpeed = arFromState->eFromSpeed;
-	unsigned int v1 = arFromState->eFromDirection;
-	apThis->MatchedFromState_eFromDirection = v1;
+	apThis->MatchedFromState_eFromDirection = arFromState->eFromDirection;
 	return BSContainer::Stop;
 	}
 	return BSContainer::Continue;
@@ -3850,8 +3849,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThi
 	if (v0)
 	{
 	apThis->MatchedToState_eToSpeed = arToState->eToSpeed;
-	unsigned int v1 = arToState->eToDirection;
-	apThis->MatchedToState_eToDirection = v1;
+	apThis->MatchedToState_eToDirection = arToState->eToDirection;
 	return BSContainer::Stop;
 	}
 	return BSContainer::Continue;
@@ -4152,7 +4150,6 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value3), reinterpret_cast<const char*>(callResult1)));
     if (!(callResult2 != 0)) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);
         return BSContainer::Stop;

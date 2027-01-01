@@ -878,10 +878,9 @@ uint64_t Workshop_AggregateItemAndCount_TESForm(BSScrapArray*, uint64_t, uint32_
 
 uint32_t Workshop_lambda_df16a1f2_operator_call(lambda_df16a1f2* self, uint64_t apComponent, uint64_t aCount)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->aUseCount);
     BSScrapArray* value2 = self->fullCountsA;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self->aUseCount);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self->aUseCount);
     Workshop_AggregateItemAndCount_TESForm(value2, apComponent, (value3 > static_cast<uint32_t>(aCount)) ? value4 : static_cast<uint32_t>(aCount));
     return BSContainer::Continue;
 }
@@ -932,16 +931,13 @@ uint64_t Workshop_lambda_b620b0be_operator_call(lambda_b620b0be*, BGSConstructib
 
 uint32_t Workshop_lambda_1e44b046_operator_call(lambda_1e44b046* self, layout::Attachment_Mod* arMod, layout::BGSMod_ObjectIndexData* arData)
 {
-    const uint8_t value41 = arData->bDisabled;
-    if (!(value41 != 0)) {
-        const uint64_t value111 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
-        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(value111);
+    if (!(arData->bDisabled != 0)) {
+        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(self->abIgnoreCollections);
         if ((value141 == 0) || !((static_cast<uint8_t>(((arMod->iFormFlags) >> 7)) & 1) != 0)) {
             const lambda_aabeb3da* value341 = self->arFunctor;
             BGSConstructibleObject* callResult411 = BGSConstructibleObject_FindRecipe(reinterpret_cast<uint64_t>(arMod));
             if (!((callResult411 == 0) || ((static_cast<uint8_t>(((callResult411->iFormFlags) >> 5)) & 1) != 0))) {
-                lambda_b620b0be* value621 = value341->_processConstructibleObject;
-                Workshop_lambda_b620b0be_operator_call(value621, callResult411);
+                Workshop_lambda_b620b0be_operator_call(value341->_processConstructibleObject, callResult411);
             }
         }
     }
@@ -1663,12 +1659,9 @@ uint64_t AddUnique_PowerUtils(uint64_t arObjectArena, uint64_t arValue, uint64_t
     if (!(static_cast<uint32_t>(callResult1) != 0xffffffffu)) {
         const uint64_t callResult2 = BSTObjectArena_Reserve_PowerUtils(arObjectArena);
         if (!(callResult2 == 0)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arValue);
-            *reinterpret_cast<uint32_t*>(callResult2) = value3;
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = value5;
-            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arValue + 0x8);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = value7;
+            *reinterpret_cast<uint32_t*>(callResult2) = *reinterpret_cast<const uint32_t*>(arValue);
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = *reinterpret_cast<const uint32_t*>(arValue + 0x8);
             const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arObjectArena + 0x38);
             return static_cast<uint64_t>((value9 - 1));
         }

@@ -829,16 +829,13 @@ extern uint64_t BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
 
 void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater()
 {
-    const uint64_t value61 = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
-    if (value61 == 0) {
+    if (BGSWaterCollisionManager_BGSWaterUpdateI_pHead == 0) {
         return;
     } else {
-        uint64_t loopValue1 = value61;
+        uint64_t loopValue1 = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
         for (;;) {
-            const uint64_t value181 = *reinterpret_cast<const uint64_t*>(loopValue1);
             const uint64_t callResult241 = reinterpret_cast<BGSWaterUpdateI*>(loopValue1)->IsEnabled();
             if (!(static_cast<uint8_t>(callResult241) == 0)) {
-                const uint64_t value311 = *reinterpret_cast<const uint64_t*>(loopValue1);
                 reinterpret_cast<DispatchInterface_25*>(loopValue1)->RefreshCameraInWater();
             }
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x28);

@@ -589,8 +589,7 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
     const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value271 + 0x248);
     Interface3D_Renderer_DisableAll(value341 == 0);
-    const uint8_t value731 = Script_m_bSystemOutput;
-    if (!(value731 == 0)) {
+    if (!(Script_m_bSystemOutput == 0)) {
         const uint64_t value791 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint8_t value1001 = *reinterpret_cast<const uint8_t*>(value791 + 0x248);
         const uint64_t value1181 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -741,10 +740,8 @@ uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompile
         const uint64_t callResult171 = TESObjectREFR_GetNoCollision(apRefObject);
         TESObjectREFR_SetNoCollision(apRefObject, static_cast<uint8_t>(callResult171) == 0);
     } else {
-        const uint64_t value431 = tes;
-        TES_ToggleCollision(value431);
-        const uint8_t value791 = Script_m_bSystemOutput;
-        if (!(value791 == 0)) {
+        TES_ToggleCollision(tes);
+        if (!(Script_m_bSystemOutput == 0)) {
             const uint8_t value851 = TES_bCollisionDisable;
             const uint64_t value921 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(value921, reinterpret_cast<uintptr_t>("Collision -> %s"), (value851 != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
@@ -845,8 +842,7 @@ extern uint8_t BSShaderManager_St_bLiteBrite;
 uint8_t Script_ToggleLiteBriteFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint8_t value1 = BSShaderManager_St_bLiteBrite;
-    BSShaderManager_St_bLiteBrite = static_cast<uint8_t>(value1 == 0);
+    BSShaderManager_St_bLiteBrite = static_cast<uint8_t>(BSShaderManager_St_bLiteBrite == 0);
     return 1;
 }
 
@@ -3548,8 +3544,7 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
     {
         Script_pScopeRef = spref;
         Object2* value5 = (Object2*)spref;
-        void* result2 = TESObjectREFR_GetHandle(spref, tmp3);
-        Console_SetTargetREFR(result2);
+        Console_SetTargetREFR(TESObjectREFR_GetHandle(spref, tmp3));
         tmp4 = value5->m14;
         Script_PutNumericIDInFloat(&tmp4, afReturnValue);
         value9 = (TESObjectREFR*)value5;
@@ -3562,8 +3557,7 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
         if (value9 != 0)
         {
             int value10 = value9->iFormID;
-            void* result5 = value9->GetFormEditorID();
-            value12 = result5;
+            value12 = value9->GetFormEditorID();
             value13 = value10;
         }
         else
@@ -4483,12 +4477,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint8_t Script_ToggleAnimations(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_ToggleAnimation(value41);
-    const uint8_t value401 = Script_m_bSystemOutput;
-    if (!(value401 == 0)) {
-        const uint64_t value461 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value461 + 0x216);
+    ProcessLists_ToggleAnimation(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    if (!(Script_m_bSystemOutput == 0)) {
+        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_ProcessLists + 0x216);
         const uint64_t value851 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(value851, reinterpret_cast<uintptr_t>("All Animation Processing is  %s"), (value671 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
@@ -5748,10 +5739,8 @@ extern Main* appMain;
 
 uint8_t Script_QuitGame()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>("Bye."));
-    Main* value3 = appMain;
-    value3->bQuitGame = true;
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, reinterpret_cast<uintptr_t>("Bye."));
+    appMain->bQuitGame = true;
     return 1;
 }
 }   // namespace ns_Script_QuitGame
@@ -6065,8 +6054,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 uint8_t Script_SetTargetDOF()
 {
-    const uint8_t value281 = Script_m_bSystemOutput;
-    if (!(value281 == 0)) {
+    if (!(Script_m_bSystemOutput == 0)) {
         const uint64_t value341 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(value341, reinterpret_cast<uintptr_t>("This function is no longer supported"));
     }
@@ -6213,10 +6201,8 @@ extern Main* appMain;
 uint8_t Script_StepOneFrame(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    Main* value1 = appMain;
-    value1->bFreezeNextFrame = true;
-    Main* value3 = appMain;
-    value3->bFreezeTime = false;
+    appMain->bFreezeNextFrame = true;
+    appMain->bFreezeTime = false;
     return 1;
 }
 }   // namespace ns_Script_StepOneFrame
@@ -10041,12 +10027,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 uint8_t Script_ToggleWaterRadius(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xa8);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_TESWaterSystem + 0xa8);
     if (value2 == 0) {
         return 1;
     }
-    *reinterpret_cast<uint8_t*>(value1 + 0xbd) = 1;
+    *reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_TESWaterSystem + 0xbd) = 1;
     return 1;
 }
 }   // namespace ns_Script_ToggleWaterRadius
@@ -11093,14 +11078,12 @@ bool Script_HideMenu(void* apParameters, void* apCompiledParams, void* apRefObje
     void* value8;
     if (1 == iindex) {
         void* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        void* result2 = BSFixedString_ctor_char(tmp3, movieName);
-        value7 = result2;
+        value7 = BSFixedString_ctor_char(tmp3, movieName);
         value6 = 4;
         value8 = value2;
     } else {
         void* value4 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        void* result3 = BSFixedString_ctor_char(tmp3, movieName);
-        value7 = result3;
+        value7 = BSFixedString_ctor_char(tmp3, movieName);
         value6 = 3;
         value8 = value4;
     }
@@ -15807,9 +15790,7 @@ uint8_t Script_PlayEventCamera(uint64_t apParameters, uint64_t apCompiledParams,
         if (!(value4 == 0)) {
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4 + 0x1a);
             if (!(value5 != 0x63)) {
-                const uint64_t value6 = pref;
-                const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-                PlayerCamera_PlayDialogueCameraEventCam(value7, value4, value6, value6);
+                PlayerCamera_PlayDialogueCameraEventCam(BSTSingletonSDMBase_pinstanceS_PlayerCamera, value4, pref, pref);
                 return 1;
             }
             return 0;
@@ -16966,12 +16947,7 @@ uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t apParameters, uint64_t a
     scrapped = 0;
     stored = 0;
     Workshop_ScrapAll(reinterpret_cast<uintptr_t>(&scrapped), reinterpret_cast<uintptr_t>(&stored));
-    const uint32_t value7 = stored;
-    const uint32_t value8 = scrapped;
-    const uint32_t value9 = trianglesBefore;
-    const uint32_t value10 = drawsBefore;
-    const uint64_t value11 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueGetWorkshopBudgetCounts(value11, value10, value9, value8, value7);
+    TaskQueueInterface_QueueGetWorkshopBudgetCounts(TaskQueueInterface_pInstance, drawsBefore, trianglesBefore, scrapped, stored);
     return 1;
 }
 }   // namespace ns_Script_CalculateWorkshopBudgetFunction

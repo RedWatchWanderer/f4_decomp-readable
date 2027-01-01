@@ -2057,7 +2057,6 @@ bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
     int value3;
     unsigned char result;
     int result2;
-    int result3;
     int result4;
     result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
     formIDIndex.cData1 = 0x0; formIDIndex.cData2 = 0x0;
@@ -2079,8 +2078,7 @@ bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
         L_45: ;
         value5 = 0;
     }
-    result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
-    uiSceneFormID = result3;
+    uiSceneFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     if (value5 != 0)
     {
         result4 = akStorage->Read(4, &tmp2);

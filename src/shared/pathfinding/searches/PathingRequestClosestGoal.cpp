@@ -1089,7 +1089,6 @@ void BSPathingSolution_dtor(uint8_t *);
 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
-    int *v1;
     int64_t *v2;
     uint64_t *v3;
     uint8_t *this_00;
@@ -1113,8 +1112,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
             }
             bret = PathingRequestClosestGoal_PathBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
             if (v3 != (uint64_t *)0x0) {
-                v1 = (int *)(v3 + 1);
-                if (_InterlockedDecrement((long *)&*v1) == 0) {
+                if (_InterlockedDecrement((long *)&*(int *)(v3 + 1)) == 0) {
                     (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
                 }
             }

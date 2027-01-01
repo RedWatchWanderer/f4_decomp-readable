@@ -587,8 +587,7 @@ extern float NiPoint3_ZERO_z;
 
 void BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float afWindAngle, NiPoint3* arWindVectorOut)
 {
-    const float value61 = NiPoint3_ZERO;
-    arWindVectorOut->x = value61;
+    arWindVectorOut->x = NiPoint3_ZERO;
     const float value291 = NiPoint3_ZERO_y;
     arWindVectorOut->y = value291;
     const float value551 = NiPoint3_ZERO_z;

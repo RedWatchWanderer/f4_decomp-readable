@@ -336,10 +336,8 @@ public:
 uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    const float value3 = *reinterpret_cast<const float*>(self + 0x178);
-    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(self + 0x17c);
-    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x178));
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x17c));
     const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x180);
     reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(value9));
     const uint8_t value12 = *reinterpret_cast<const uint8_t*>(self + 0x181);

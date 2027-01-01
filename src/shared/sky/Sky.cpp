@@ -562,14 +562,10 @@ void Sky::InitMoons()
     void* result2;
     void* result3;
     void* value5;
-    void* result4;
-    void* result5;
-    void* result6;
     void* result7;
     void* value11;
     void* result8;
     void* value12;
-    void* result9;
     if (pCurrentClimate != 0)
     {
         if ((pCurrentClimate->m85 & 0x80) != 0)
@@ -593,14 +589,14 @@ void Sky::InitMoons()
                 }
                 value5 = spMoonsRoot_m_pObject;
                 pMasser = (Moon*)value4;
-                result4 = Moon_Init(value4, value5);
+                Moon_Init(value4, value5);
             }
         }
         else
         {
             if (pMasser != 0)
             {
-                result5 = pMasser->vf0(1);
+                pMasser->vf0(1);
             }
             pMasser = 0;
         }
@@ -612,7 +608,7 @@ void Sky::InitMoons()
             }
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                result6 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             result7 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
             value11 = 0;
@@ -628,7 +624,7 @@ void Sky::InitMoons()
         }
         if (pSecunda != 0)
         {
-            result9 = pSecunda->vf0(1);
+            pSecunda->vf0(1);
         }
         pSecunda = 0;
     }
@@ -1805,19 +1801,15 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
 uint64_t Sky_GetRegionForWeather()
 {
-    layout::TES* value1 = tes;
-    TESObjectCELL* value2 = value1->pInteriorCell;
-    if (value2 == 0) {
-        const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
+    if (tes->pInteriorCell == 0) {
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_PlayerRegionState + 0x48);
         return value4;
     }
-    const uint64_t callResult1 = TESObjectCELL_GetSkyRegion(value2);
+    const uint64_t callResult1 = TESObjectCELL_GetSkyRegion(tes->pInteriorCell);
     if (callResult1 != 0) {
         return callResult1;
     }
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_PlayerRegionState + 0x48);
     return value5;
 }
 }   // namespace ns_Sky_GetRegionForWeather
@@ -1882,7 +1874,6 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
 {
     __int64 v1009;
     __int64 v1010;
-    __int64 v1011;
     __int64 v1012;
     __int64 v1013;
     __int64 v1014;
@@ -1896,15 +1887,10 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     struct S_v_lh1 { int f0; unsigned short f4; } soundHand;
 
     __int64 instance;
-    float v1034;
     __int64 v1035;
     __int64 v1036;
-    __int64 v1037;
-    __int64 v1051;
     __int64 v1052;
-    unsigned int v1066;
     __int64 v1067;
-    unsigned int v1068;
     unsigned int v1069;
     __int64 v1082;
     __int64 v1083;
@@ -1913,9 +1899,7 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 v1086;
     __int64 v1087;
     __int64 v1088;
-    unsigned int v1102;
     __int64 v1103;
-    unsigned int v1104;
     unsigned int v1105;
     __int64 allocate;
     __int64 v1119;
@@ -1923,7 +1907,6 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     if ((__int64)(apWeather) != (__int64)0) {
         v1009 = (__int64)((__int64)(apWeather) + (__int64)3528);
         v1010 = (__int64)((__int64)(apWeather));
-        v1011 = (__int64)((__int64)(self));
         if (v1009 != (__int64)0) {
             v1012 = (unsigned int)((unsigned int)0);
             LocalL:;
@@ -1938,7 +1921,7 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                     } else {
                         std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                     }
-                    if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
+                    if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(self) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(self) + 880)); }
                     if ((unsigned char)(baddSound) != (unsigned char)0) {
                         LType:;
                         if (v1017 != (__int64)0) {
@@ -1967,21 +1950,16 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                             soundHand.f0 = (int)((int)(-1));
                             soundHand.f4 = (unsigned short)((unsigned short)(v1012));
                             instance = (__int64)BSAudioManager_QInstance();
-                            v1034 = (float)((float)0);
                             v1035 = (__int64)(v1014 + (__int64)32);
                             v1036 = (__int64)((__int64)&soundHand);
-                            v1037 = (__int64)(instance);
-                            BSAudioManager_GetSoundHandle((__int64)(v1037), (__int64)(v1036), (__int64)(v1035), (float)(v1034), (int)((int)(v1012)), (__int64)(v1012));
+                            BSAudioManager_GetSoundHandle((__int64)(instance), (__int64)(v1036), (__int64)(v1035), (float)(0), (int)((int)(v1012)), (__int64)(v1012));
                             if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                v1051 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
                                 v1052 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                MemoryManager_UpdateInitState((__int64)(v1052), (__int64)(v1051));
+                                MemoryManager_UpdateInitState((__int64)(v1052), (__int64)(MemoryManager_Instance_uiinitFence));
                             }
-                            v1066 = (unsigned int)((unsigned int)0);
                             v1067 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                            v1068 = (unsigned int)((unsigned int)0);
-                            v1069 = (unsigned int)(v1066 + (unsigned int)32);
-                            v1004s = (__int64)MemoryManager_Allocate((__int64)(v1067), (int)((int)(v1069)), (int)((int)(v1068)), (int)((int)(v1066)));
+                            v1069 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)32);
+                            v1004s = (__int64)MemoryManager_Allocate((__int64)(v1067), (int)((int)(v1069)), (int)((int)(0)), (int)((int)(0)));
                             v1082 = (__int64)(v1004s);
                             if (v1004s != (__int64)0) {
                                 v1083 = (__int64)(*(__int64*)((char*)(v1013)));
@@ -1995,7 +1973,7 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                             } else {
                                 v1082 = (__int64)(v1012);
                             }
-                            v1086 = (__int64)(*(__int64*)((char*)(v1011) + 880));
+                            v1086 = (__int64)(*(__int64*)((char*)(self) + 880));
                             if (v1082 != (__int64)0) {
                                 if ((__int64)*(__int64*)((char*)(v1086)) != v1012) {
                                     if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
@@ -2003,11 +1981,9 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                                         v1088 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
                                         MemoryManager_UpdateInitState((__int64)(v1088), (__int64)(v1087));
                                     }
-                                    v1102 = (unsigned int)((unsigned int)0);
                                     v1103 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                    v1104 = (unsigned int)((unsigned int)0);
-                                    v1105 = (unsigned int)(v1102 + (unsigned int)16);
-                                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1103), (int)((int)(v1105)), (int)((int)(v1104)), (int)((int)(v1102)));
+                                    v1105 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)16);
+                                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1103), (int)((int)(v1105)), (int)((int)(0)), (int)((int)(0)));
                                     v1119 = (__int64)(allocate);
                                     if (allocate != (__int64)0) {
                                         v1120 = (__int64)(*(__int64*)((char*)(v1086)));
@@ -2735,17 +2711,15 @@ extern Type* Sky_pInstance;
 
 unsigned char Sky_ReferenceEffectRotatesWithCamera()
 {
-	Type* v0 = Sky_pInstance;
-	if (v0)
+	if (Sky_pInstance)
 	{
-	Type1_48* p482 = v0->p48;
+	Type1_48* p482 = Sky_pInstance->p48;
 	if (p482)
 	{
 	Type2_fc0* pfc02 = p482->pfc0;
 	if (pfc02)
 	{
-	unsigned int v3 = pfc02->u30 >> 2;
-	if (((unsigned char)(v3) & 1))
+	if (((unsigned char)(pfc02->u30 >> 2) & 1))
 	{
 	return 1;
 	}
@@ -4645,10 +4619,7 @@ struct TESObjectSTAT { char pad00[0x14]; unsigned int iFormID; };   // the membe
 uint32_t SkyStaticFindFunctor_operator_call(SkyStaticFindFunctor* arg1, TESObjectSTAT* apSkyStaticBase)
 {
     if (!(apSkyStaticBase == 0)) {
-        const TESBoundObject* value1 = arg1->rTargetObj;
-        const uint32_t value2 = value1->iFormID;
-        const uint32_t value3 = apSkyStaticBase->iFormID;
-        if (!(value3 != value2)) {
+        if (!(apSkyStaticBase->iFormID != arg1->rTargetObj->iFormID)) {
             arg1->bFound = true;
             return BSContainer::Stop;
         }

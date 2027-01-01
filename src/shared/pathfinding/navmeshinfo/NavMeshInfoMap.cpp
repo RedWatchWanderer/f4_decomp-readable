@@ -2380,15 +2380,12 @@ TESObjectCELL* PathingCell_GetInteriorCell(uint64_t);
 
 uint32_t GetKeyForNavMeshInfo(BSNavmeshInfo* apNavMeshInfo)
 {
-    BSPathingCell* value1 = apNavMeshInfo->spCell.pPtr;
-    TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(value1));
+    TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr));
     if (pcell != 0) {
-        const uint32_t value3 = pcell->iFormID;
-        return value3;
+        return pcell->iFormID;
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
-    return value4;
+    return *reinterpret_cast<const uint32_t*>(value3 + 0x14);
 }
 }   // namespace ns_GetKeyForNavMeshInfo
 

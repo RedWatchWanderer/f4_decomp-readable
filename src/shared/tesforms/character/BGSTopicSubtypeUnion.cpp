@@ -373,8 +373,7 @@ uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self, 4, 4, 0);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
     if (!(value2 != 0)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x4);
-        return BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, value3, 0);
+        return BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, *reinterpret_cast<const uint32_t*>(self + 0x4), 0);
     }
     const uint64_t callResult2 = BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self + 0x4, 4, 4, 0);
     return callResult2;

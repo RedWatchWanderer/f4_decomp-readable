@@ -186,8 +186,7 @@ uint64_t BGSCameraShot_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESForm);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
-    const uint64_t value4 = BGSCameraShot_rContext;
-    BGSCameraShotContext_ResetCamera(value4);
+    BGSCameraShotContext_ResetCamera(BGSCameraShot_rContext);
     TESCondition_dtor(self + 0xa0);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
     TESModel_dtor(self + 0x20);
@@ -549,8 +548,7 @@ bool BGSCameraShot_IsInitialized(layout::BGSCameraShot* self)
         if (!(static_cast<uint32_t>(callResult211) != 0)) {
             result = static_cast<bool>(1);
         } else {
-            const uint64_t value371 = BGSCameraShot_rContext;
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371 + 0xf8);
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(BGSCameraShot_rContext + 0xf8);
             result = value441 != 0;
         }
     }
@@ -1061,7 +1059,6 @@ extern Type* BGSCameraShot_rContext;
 
 void BGSCameraShot_SetEnableFOVChange(bool abEnable)
 {
-	Type* v0 = BGSCameraShot_rContext;
 	BGSCameraShot_rContext->u12c = (unsigned char)abEnable;
 }
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
@@ -1865,12 +1862,10 @@ uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, u
     if (!(value1 == 0)) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
-        *reinterpret_cast<uint32_t*>(eType) = value4;
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
         const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
         *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
-        return value8;
+        return *reinterpret_cast<const uint64_t*>(value1 + 0x28);
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
     *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);

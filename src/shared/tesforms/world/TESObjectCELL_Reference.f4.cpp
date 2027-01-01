@@ -1527,7 +1527,6 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 {
     int64_t v6;
-    bool v7;
     char refPersists;
     uint32_t href;
     int64_t spref;
@@ -1540,8 +1539,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&href,apRef);
     }
     if ((apRef != (uint8_t *)0x0) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
-        v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
-        if (v7) {
+        if (((TESObjectCELL *)(self))->GetPersistentCell()) {
             ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
             ((TESObjectCELL *)(self))->CellRefLockLeave();

@@ -369,15 +369,10 @@ static __forceinline void Help_2(float& v1068, float v1066, __int64 v1006, float
 
 bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
 {
-    __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
     __int64 v1008;
     unsigned int v1013;
     unsigned int v1022;
-    __int64 v1023;
-    unsigned int v1024;
     __int64 v1029;
     unsigned int i;
     unsigned int v1039;
@@ -392,9 +387,6 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     float v1048;
     float v1049;
     float v1050;
-    bool v1051;
-    bool v1055;
-    bool v1059;
     unsigned int v1063;
     __int64 v1064;
     float v1065;
@@ -404,30 +396,22 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     float v1069;
     float v1070;
     float v1071;
-    float v1072;
-    float v1073;
     float v1074;
     float v1075;
-    bool v1078;
     char vGet;
-    v1004 = (__int64)((__int64)(self));
     v1005 = (__int64)(*(__int64*)((char*)((__int64)(apNode)) + 8));
-    v1006 = (__int64)((__int64)(apNode));
-    v1007 = (__int64)(*(__int64*)((char*)(v1005)));
-    v1008 = (__int64)(*(__int64*)((char*)(v1004) + 400));
+    v1008 = (__int64)(*(__int64*)((char*)(self) + 400));
     v1013 = (int)((vc0*)(v1005))->QNavmeshID();
-    v1022 = (unsigned int)(*(unsigned short*)((char*)(v1006) + 16));
-    v1023 = (__int64)(v1008);
-    v1024 = (unsigned int)(v1013);
-    vGet = BSPathingLOSMap_GetAt((__int64)(v1023), (int)((int)(v1024)), (int)((int)(v1022)));
+    v1022 = (unsigned int)(*(unsigned short*)((char*)(apNode) + 16));
+    vGet = BSPathingLOSMap_GetAt((__int64)(v1008), (int)((int)(v1013)), (int)((int)(v1022)));
     if (vGet < 0) {
-        v1029 = (__int64)(*(__int64*)((char*)(v1004) + 360));
+        v1029 = (__int64)(*(__int64*)((char*)(self) + 360));
         i = (unsigned int)((unsigned int)0);
         v1039 = (unsigned int)(*(int*)((char*)(v1029) + 344));
         if (v1039 != (unsigned int)0) {
             v1040 = (float)(*(float*)((char*)(v1029) + 352));
-            v1041 = (float)(*(float*)((char*)(v1006) + 24));
-            v1042 = (float)(*(float*)((char*)(v1006) + 28));
+            v1041 = (float)(*(float*)((char*)(apNode) + 24));
+            v1042 = (float)(*(float*)((char*)(apNode) + 28));
             v1029 = (__int64)(*(__int64*)((char*)(v1029) + 328));
             v1043 = (float)(v1040 * v1040);
             do {
@@ -441,44 +425,38 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
                 v1029 = (__int64)(v1029 + (__int64)12);
             } while (i < v1039);
         }
-        v1051 = true;
-        return v1051;
+        return true;
         LocalL:;
-        if ((__int64)*(__int64*)((char*)(v1004) + 456) != (__int64)0) goto LCopy;
-        *(__int64*)((char*)(v1004) + 456) = (__int64)(v1006);
-        v1055 = false;
-        return v1055;
+        if ((__int64)*(__int64*)((char*)(self) + 456) != (__int64)0) goto LCopy;
+        *(__int64*)((char*)(self) + 456) = (__int64)(apNode);
+        return false;
     }
     if (vGet != 127) {
-        *(__int64*)((char*)(v1004) + 464) = (__int64)(v1006);
-        v1059 = false;
-        return v1059;
+        *(__int64*)((char*)(self) + 464) = (__int64)(apNode);
+        return false;
     }
-    if ((__int64)*(__int64*)((char*)(v1004) + 464) == (__int64)0) {
-        v1063 = (unsigned int)(*(unsigned short*)((char*)(v1004) + 376));
-        if ((unsigned short)*(unsigned short*)((char*)(v1006) + 16) == (unsigned short)(v1063)) {
-            v1029 = (__int64)(*(__int64*)((char*)(v1004) + 368));
-            if ((__int64)*(__int64*)((char*)(v1006) + 8) == v1029) goto LCopy;
+    if ((__int64)*(__int64*)((char*)(self) + 464) == (__int64)0) {
+        v1063 = (unsigned int)(*(unsigned short*)((char*)(self) + 376));
+        if ((unsigned short)*(unsigned short*)((char*)(apNode) + 16) == (unsigned short)(v1063)) {
+            v1029 = (__int64)(*(__int64*)((char*)(self) + 368));
+            if ((__int64)*(__int64*)((char*)(apNode) + 8) == v1029) goto LCopy;
         }
-        v1064 = (__int64)(*(__int64*)((char*)(v1004) + 400));
+        v1064 = (__int64)(*(__int64*)((char*)(self) + 400));
         v1029 = (__int64)(v1064 + (__int64)96);
         Point* pt = (Point*)(v1029);
         v1065 = (float)(pt->x);
         v1066 = (float)(pt->y);
         v1067 = (float)(pt->z);
-        Help_2(v1068, v1066, v1006, v1069, v1065);
-        v1070 = (float)(v1067 - (float)*(float*)((char*)(v1006) + 32));
+        Help_2(v1068, v1066, (__int64)((__int64)(apNode)), v1069, v1065);
+        v1070 = (float)(v1067 - (float)*(float*)((char*)(apNode) + 32));
         v1071 = (float)(v1068 * v1068);
-        v1072 = (float)(v1069 * v1069);
-        v1073 = (float)(v1070 * v1070);
-        v1074 = (float)(v1071 + v1072);
-        v1075 = (float)(v1074 + v1073);
-        if (Cond_1(v1075, v1004)) {
-            *(float*)((char*)(v1004) + 480) = (float)(v1075);
-            *(__int64*)((char*)(v1004) + 472) = (__int64)(v1006);
+        v1074 = (float)(v1071 + (float)(v1069 * v1069));
+        v1075 = (float)(v1074 + (float)(v1070 * v1070));
+        if (Cond_1(v1075, (__int64)((__int64)(self)))) {
+            *(float*)((char*)(self) + 480) = (float)(v1075);
+            *(__int64*)((char*)(self) + 472) = (__int64)(apNode);
         }
     }
     LCopy:;
-    v1078 = false;
-    return v1078;
+    return false;
 }

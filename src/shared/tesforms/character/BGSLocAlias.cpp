@@ -495,8 +495,7 @@ void BGSLocAlias::InitItem(void* apOwner)
     tmp = this->m28;
     if (this->m28 != 0 && apOwner != 0)
     {
-        void* result2 = TESForm_GetFile(apOwner, -1);
-        TESForm_AddCompileIndex(&tmp, result2);
+        TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apOwner, -1));
         void* result4 = TESForm_GetFormByNumericID(tmp);
         void* result5 = RTDynamicCast(result4, 0, TESForm_RTTI_Type_Descriptor, BGSLocation_RTTI_Type_Descriptor, 0);
         (*(void**)&this->m28) = result5;
@@ -504,8 +503,7 @@ void BGSLocAlias::InitItem(void* apOwner)
     tmp = this->m30;
     if (this->m30 != 0 && apOwner != 0)
     {
-        void* result6 = TESForm_GetFile(apOwner, -1);
-        TESForm_AddCompileIndex(&tmp, result6);
+        TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apOwner, -1));
         void* result8 = TESForm_GetFormByNumericID(tmp);
         void* result9 = RTDynamicCast(result8, 0, TESForm_RTTI_Type_Descriptor, BGSKeyword_RTTI_Type_Descriptor, 0);
         (*(void**)&this->m30) = result9;
@@ -513,8 +511,7 @@ void BGSLocAlias::InitItem(void* apOwner)
     tmp = this->m38;
     if (this->m38 != 0 && apOwner != 0)
     {
-        void* result10 = TESForm_GetFile(apOwner, -1);
-        TESForm_AddCompileIndex(&tmp, result10);
+        TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apOwner, -1));
         void* result12 = TESForm_GetFormByNumericID(tmp);
         void* result13 = RTDynamicCast(result12, 0, TESForm_RTTI_Type_Descriptor, TESQuest_RTTI_Type_Descriptor, 0);
         (*(void**)&this->m38) = result13;

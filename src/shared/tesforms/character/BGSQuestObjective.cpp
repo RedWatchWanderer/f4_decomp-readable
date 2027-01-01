@@ -160,8 +160,7 @@ uint64_t QuestTargetArray_ctor(QuestTargetArray* self)
 {
     BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor();
     const uint64_t callResult2 = GetTickCount64();
-    const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-    self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult2);
+    self->uiNextRepath = (static_cast<uint64_t>((uQuestTargetRepathInterval_uValue_str * 0x3e8)) + callResult2);
     return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_QuestTargetArray_ctor
@@ -173,10 +172,8 @@ extern uint32_t uQuestTargetRepathInterval_uValue_str;
 uint8_t QuestTargetArray_CheckRepath(QuestTargetArray* self)
 {
     const uint64_t uinow = GetTickCount64();
-    const uint64_t value2 = self->uiNextRepath;
-    if (!(uinow < value2)) {
-        const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-        self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + uinow);
+    if (!(uinow < self->uiNextRepath)) {
+        self->uiNextRepath = (static_cast<uint64_t>((uQuestTargetRepathInterval_uValue_str * 0x3e8)) + uinow);
         return 1;
     }
     return 0;
@@ -247,7 +244,6 @@ void BGSQuestObjective::InitializeData()
 {
 	usIndex = 0;
 	unsigned __int64 setString = BGSLocalizedString_SetString(this, "");
-	unsigned __int64 v0 = setString;
 	u1e = 0;
 	pOwnerQuest = 0;
 	uiFlags = 0;

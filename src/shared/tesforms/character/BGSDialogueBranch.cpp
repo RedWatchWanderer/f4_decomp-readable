@@ -67,8 +67,7 @@ uint64_t BGSDialogueBranch_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSDialogueBranch_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value191 == 0)) {
-        const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-        TESQuest_RemoveBranch(value191, value281, self);
+        TESQuest_RemoveBranch(value191, *reinterpret_cast<const uint32_t*>(self + 0x38), self);
     }
     reinterpret_cast<BGSDialogueBranch*>(self)->InitializeData();
     return TESForm_dtor(self);

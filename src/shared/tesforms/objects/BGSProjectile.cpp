@@ -1098,8 +1098,6 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     void* ploadedArt;
     unsigned char result3;
     unsigned char result4;
-    void* result5;
-    void* result6;
     BSFadeNode* pfn;
     if (arsp3d->m_pObject != 0)
     {
@@ -1124,7 +1122,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
                     result4 = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
                     if (result4 == 0)
                     {
-                        result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
+                        BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
                         if (arsp3d->m_pObject == 0)
                         {
                             goto L_c2;
@@ -1139,7 +1137,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
             goto L_e0;
         }
         L_c2: ;
-        result6 = TESBoundObject_CloneLoadedGraphics(apThis, apRequester, ploadedArt, arsp3d, aDeepCopy);
+        TESBoundObject_CloneLoadedGraphics(apThis, apRequester, ploadedArt, arsp3d, aDeepCopy);
     }
     if (arsp3d->m_pObject != 0)
     {

@@ -21,8 +21,7 @@ BGSAction* BGSAction_ctor(BGSAction* self)
     self->cFormType = 6;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSAction_vftable);
     TESForm_SetInitialized(reinterpret_cast<uint64_t>(self), 1);
-    const uint32_t value5 = BGSAction_uiActionCount;
-    self->uiIndex = value5;
+    self->uiIndex = BGSAction_uiActionCount;
     BGSAction_uiActionCount = (BGSAction_uiActionCount + 1);
     return self;
 }

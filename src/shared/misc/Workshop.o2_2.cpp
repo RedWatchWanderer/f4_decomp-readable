@@ -540,14 +540,12 @@ uint32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_TESHarvestEvent(uint64
     if (value1 == 0) {
         return Continue;
     }
-    const uint64_t value2 = Workshop_WorkshopItemKeyword_pForm;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x100);
-    const uint64_t callResult1 = ExtraDataList_GetLinkedRef(value3, value2, 1);
+    const uint64_t callResult1 = ExtraDataList_GetLinkedRef(value3, Workshop_WorkshopItemKeyword_pForm, 1);
     if (callResult1 == 0) {
         return Continue;
     }
-    const uint8_t value5 = Workshop_bEnabled;
-    if (value5 == 0) {
+    if (Workshop_bEnabled == 0) {
         return Continue;
     }
     VatsEffectControl_Disable(1);
@@ -5336,8 +5334,7 @@ uint64_t TESObjectCELL_StaticNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (!(callResult1 == 0)) {
-        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
-        if (!(static_cast<uint16_t>(3) >= value2)) {
+        if (!(static_cast<uint16_t>(3) >= callResult1->m_kChildren.m_usSize)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x18);
             return value4;
@@ -11137,11 +11134,10 @@ hknpShapeInstance* hkArray_hknpShapeInstance_hkContainerHeapAllocator_expandOne(
     hknpShapeInstance* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
-        __m128 v0 = g_vectorfConstants_29_m128_f32_0;
         __m128 v1 = g_vectorfConstants_30_m128_f32_0;
         __m128 v2 = g_vectorfConstants_31_m128_f32_0;
         __m128 v3 = g_vectorfConstants_32_m128_f32_0;
-        entry->m_transform_m_rotation_m_col0 = v0;
+        entry->m_transform_m_rotation_m_col0 = g_vectorfConstants_29_m128_f32_0;
         entry->m_transform_m_rotation_m_col1 = v1;
         entry->m_transform_m_rotation_m_col2 = v2;
         entry->m_transform_m_translation = v3;

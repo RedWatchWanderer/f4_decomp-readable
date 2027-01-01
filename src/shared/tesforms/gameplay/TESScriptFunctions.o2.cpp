@@ -1494,12 +1494,10 @@ uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t 
         return 1;
     }
     TESBoundObject* value3 = apRefObject->data.pObjectReference;
-    const uint8_t value4 = value3->cFormType;
-    if (value4 != 0x1c) {
+    if (value3->cFormType != 0x1c) {
         return 1;
     }
-    const uint64_t value5 = pactor;
-    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(value3), value5);
+    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(value3), pactor);
     return 1;
 }
 }   // namespace ns_Script_SetTalkingActivatorActorFunction
@@ -3144,10 +3142,9 @@ void MagicTarget_EvaluateSpellConditions(unsigned __int64);
 unsigned char Script_EvaluateSpellConditionsFunction(void*, void*, TESObjectREFR* apRefObject)
 {
 	unsigned __int64 r0 = apRefObject->GetMagicTarget();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	MagicTarget_EvaluateSpellConditions(v0);
+	MagicTarget_EvaluateSpellConditions(r0);
 	}
 	return 1;
 }
@@ -3227,8 +3224,7 @@ extern uint64_t pPlayer;
 uint8_t Script_ClearLocationMarkersFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value1 = pPlayer;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xb8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pPlayer + 0xb8);
     if (value2 == 0) {
         return 1;
     }
@@ -7776,10 +7772,8 @@ uint8_t Script_SetLocAliasClearedFunction(uint64_t apParameters, uint64_t apComp
     iflag = 0;
     const uint64_t callResult781 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&uialiasID), reinterpret_cast<uintptr_t>(&iflag));
     if (!(static_cast<uint8_t>(callResult781) == 0)) {
-        const uint64_t value1111 = Script_pScopeQuest;
-        if (!(value1111 == 0)) {
-            const uint32_t value1201 = uialiasID;
-            const uint64_t callResult1241 = TESQuest_GetAliasedLoc(value1111, value1201);
+        if (!(Script_pScopeQuest == 0)) {
+            const uint64_t callResult1241 = TESQuest_GetAliasedLoc(Script_pScopeQuest, uialiasID);
             if (!(callResult1241 == 0)) {
                 const uint32_t value1341 = iflag;
                 BGSLocation_SetLocationCleared(callResult1241, value1341 != 0);

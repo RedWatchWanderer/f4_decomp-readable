@@ -2748,8 +2748,7 @@ uint64_t TESObjectLAND_GetGeometry_uint(layout::TESObjectLAND* self, uint64_t au
         if (!(value2 == 0)) {
             const uint16_t value3 = *reinterpret_cast<const uint16_t*>(value2 + 0x132);
             if (!(value3 <= 0)) {
-                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x128);
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value2 + 0x128));
                 return value5;
             }
             return static_cast<uint64_t>(0);
@@ -5127,8 +5126,7 @@ void NiBound::SetCenterAndRadius(const NiPoint3& kCenter, float fRadius)
 {
 	m_kCenter_x = kCenter.x;
 	m_kCenter_y = kCenter.y;
-	unsigned int v0 = kCenter.z;
-	m_kCenter_z = v0;
+	m_kCenter_z = kCenter.z;
 	m_fRadius = fRadius;
 }
 }   // namespace ns_NiBound_SetCenterAndRadius
