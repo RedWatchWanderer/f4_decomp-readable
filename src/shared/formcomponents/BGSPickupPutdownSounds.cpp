@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stddef.h>
 #include "BaseFormComponent.h"
@@ -420,7 +420,7 @@ BaseFormComponent* BGSPickupPutdownSounds_scalar_deleting_dtor(BaseFormComponent
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

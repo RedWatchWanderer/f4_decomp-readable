@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -130,7 +130,7 @@ unsigned __int64 CameraCollisionRigImpl_ctor(unsigned __int64);
 
 void CameraCollisionRig::Init()
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x220, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x220);
 	if (r1)
 	{
 	unsigned __int64 r2 = CameraCollisionRigImpl_ctor(r1);
@@ -5781,7 +5781,7 @@ struct CameraCollisionRigImpl {
 CameraCollisionRigImpl* CameraCollisionRigImpl_scalar_deleting_dtor(CameraCollisionRigImpl* set, uint32_t flags) {
     set->Clear();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(set, false);
+        operator delete(set);
     }
     return set;
 }

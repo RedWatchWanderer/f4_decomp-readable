@@ -9,7 +9,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "enums/BSEventNotifyControl.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14006c380  shared/magic/EffectArchetype.cpp:167
 namespace ns_EffectArchetypes_GetArchetypeName {
@@ -279,7 +279,7 @@ void* BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -307,7 +307,7 @@ EffectArchetypes_MainStatusHandler_scalar_deleting_dtor::EffectArchetypes_MainSt
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 

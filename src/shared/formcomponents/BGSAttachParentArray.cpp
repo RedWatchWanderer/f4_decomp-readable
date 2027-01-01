@@ -30,6 +30,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/Task.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
 #include "layout/BGSTypedKeywordValueArray.h"
@@ -80,7 +81,7 @@ void BGSAttachParentArray_dtor(BGSAttachParentArray* self)
     self->vtbl = BGSAttachParentArray_vftable;
     BGSAttachParentArray_ClearAllParentGroups(self);
     void* p = self->pArray;
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete[](p);
     self->pArray = nullptr;
     self->uiSize = 0;
     self->vtbl = BaseFormComponent_vftable;
@@ -104,7 +105,7 @@ void BGSAttachParentArray_ClearAllParentGroups(BGSAttachParentArray* parents);
 
 inline void FreeParents(AttachParent** parents)
 {
-    MemoryManager::Instance().Deallocate(parents, false);
+    operator delete[](parents);
 }
 
 void BGSAttachParentArray::ClearDataComponent()
@@ -948,7 +949,7 @@ struct BGSTypedKeywordValueArray_2
 void BGSTypedKeywordValueArray_2_dtor(BGSTypedKeywordValueArray_2* object)
 {
     void* link = object->pArray;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -1001,7 +1002,7 @@ void* BSTArray_scalar_deleting_dtor_BGSKeyword(BSTArray_BSTTuple_BGSKeyword_unsi
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1024,7 +1025,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1043,7 +1044,7 @@ void* BGSAttachParentArray::BGSAttachParentArray_scalar_deleting_dtor(unsigned i
 {
     BGSAttachParentArray_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1064,7 +1065,7 @@ BaseFormComponent* BaseFormComponent_scalar_deleting_dtor(BaseFormComponent* obj
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1089,7 +1090,7 @@ namespace ns_BGSTypedKeywordValueArray_2_Clear {
 void BGSTypedKeywordValueArray_2_Clear(layout::BGSTypedKeywordValueArray* self)
 {
     void* p = self->pArray;
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete[](p);
     self->pArray = nullptr;
     self->uiSize = 0;
 }
@@ -1249,9 +1250,6 @@ template <int N> class BGSTypedKeywordValue {
 public:
   unsigned short KeywordIndex;
   BGSTypedKeywordValue() : KeywordIndex(0xFFFF) {}
-  static void *operator new[](size_t aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
 };
 
 template <int N> class BGSTypedKeywordValueArray {

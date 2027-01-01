@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "BaseFormComponent.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1401471d0  shared/formcomponents/BGSSkinForm.cpp:25
 extern void* BGSSkinForm_vftable[];
@@ -119,7 +119,7 @@ BaseFormComponent* BGSSkinForm_scalar_deleting_dtor(BaseFormComponent* object, u
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

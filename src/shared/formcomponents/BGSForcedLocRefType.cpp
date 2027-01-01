@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <typeinfo>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSLocationRefType.h"
 #include "BaseFormComponent.h"
 #include "types/BGSForcedLocRefType.h"
@@ -129,7 +129,7 @@ BaseFormComponent* BGSForcedLocRefType_scalar_deleting_dtor(BaseFormComponent* c
     component->BaseFormComponent::~BaseFormComponent();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(component, false);
+        operator delete(component);
     }
     return component;
 }

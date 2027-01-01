@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "NiRefObject.h"
 #include <new>
@@ -725,7 +726,7 @@ void TES::ResizeGrid(unsigned int aiNewGridSize) throw()
         uGridsToLoad_uValue_str = aiNewGridSize;
         SettingHandlerMap_SettingUpdated(&uGridsToLoad);
 
-        void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
+        void* memory = operator new(0x68);
         GridCellArray* pnewGrid = memory ? GridCellArray_ctor(static_cast<GridCellArray*>(memory)) : nullptr;
 
         GridArray_SetCenter(pnewGrid, tes->pGridCellA->iCenterX, tes->pGridCellA->iCenterY);
@@ -4141,7 +4142,7 @@ void TES::TES_InitGridCellArray(bool abInitStatics) {
     if (pGridCellA) {
         delete pGridCellA;
     }
-    void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
+    void* memory = operator new(0x68);
     GridCellArray* created = memory ? GridCellArray_ctor(memory) : 0;
     pGridCellA = created;
     GridCellArray_Init(created, abInitStatics);

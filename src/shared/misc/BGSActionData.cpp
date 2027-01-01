@@ -8,7 +8,7 @@
 #include "shared/RefCount.h"
 #include "fields/ActionInput.h"
 #include "types/BGSAction.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14016a880  shared/misc/BGSActionData.cpp:35
 namespace ns_ActionInput_dtor {
@@ -336,7 +336,7 @@ void* ActionInput_scalar_deleting_dtor(void* object, uint32_t flags)
     ActionInput_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

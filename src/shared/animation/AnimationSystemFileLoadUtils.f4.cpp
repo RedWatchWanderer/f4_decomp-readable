@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "NiAVObject.h"
@@ -130,7 +130,6 @@ public:
     char animationRequests[0xe0-sizeof(QueuedFile)];
     QueuedHandles(IO_TASK_PRIORITY, QueuedFile*);
     void SetCallback(void*, void (*)(void*));
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 }
 template<class T> class BSAutoQueuedResourceCollection {

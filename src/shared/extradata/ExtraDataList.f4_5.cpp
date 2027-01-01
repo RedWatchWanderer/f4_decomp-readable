@@ -1,7 +1,7 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -27,7 +27,6 @@ class DoorTeleportData {
 public:
     ~DoorTeleportData();
 
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
 // src: PC_PDB_2019 (class name)
@@ -36,7 +35,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -106,7 +104,6 @@ class MapMarkerData {
 public:
     ~MapMarkerData();
 
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
 // src: PC_PDB_2019 (class name)
@@ -115,7 +112,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -216,7 +212,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;

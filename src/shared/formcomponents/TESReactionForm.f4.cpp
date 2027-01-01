@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140165600  shared/formcomponents/TESReactionForm.cpp:82
 namespace ns_TESReactionForm_FreeReactionList {
@@ -62,12 +63,10 @@ struct GROUP_REACTION {
   TESForm *pForm;
   int iReaction;
   int iFightReaction;
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
   static void operator delete(void *p) { operator_delete_BGSAIWorldLocation(p); }
 };
 typedef BSSimpleList<GROUP_REACTION *> ReactionList;
 struct ReactionNode : ReactionList {
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
   explicit ReactionNode(GROUP_REACTION *item) {
     m_item = item;
     m_pkNext = 0;

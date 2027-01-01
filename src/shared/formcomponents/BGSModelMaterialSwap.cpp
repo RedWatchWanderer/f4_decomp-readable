@@ -2,7 +2,7 @@
 #include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "TESForm.h"
@@ -832,7 +832,7 @@ void* BGSModelMaterialSwap::BGSModelMaterialSwap_scalar_deleting_dtor(unsigned i
 {
     BGSModelMaterialSwap_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

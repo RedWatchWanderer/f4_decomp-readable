@@ -7,7 +7,7 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/TableEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140044970  shared/extradata/ExtraInitActions.cpp:45
 namespace ns_InitActionI_Append {
@@ -85,7 +85,6 @@ class BSExtraData {
 public:
     BSExtraData(uint8_t aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     BSExtraData* pNext;   // 08

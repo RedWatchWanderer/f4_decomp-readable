@@ -34,7 +34,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "types/BSPathingGoal.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140714c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1823,7 +1823,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureWander(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1841,7 +1841,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWander(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1857,7 +1857,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureWanderParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1874,7 +1874,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureWanderExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1899,7 +1899,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureWander_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1923,7 +1923,7 @@ void* BGSProcedureWander::BGSProcedureWander_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedureWander::~BGSProcedureWander();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1967,7 +1967,7 @@ void* BGSProcedureWanderExecState_scalar_deleting_dtor(BGSProcedureWanderExecSta
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

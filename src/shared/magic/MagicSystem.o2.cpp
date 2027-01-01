@@ -22,7 +22,7 @@
 #include "layout/BGSEquipSlot.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ActorValueInfo;
 class EffectSetting;
@@ -678,7 +678,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
     }
     uint64_t t8 = *cbuf;
     if (t8 != (uint64_t)0) {
-        MemoryManager::Instance().Deallocate((uint8_t*)t8, false);
+        operator delete[]((uint8_t*)t8);
         v4 = t8;
     } else {
         v4 = (uint64_t)0;
@@ -698,7 +698,7 @@ MagicItemTraversalFunctor* GetMagicItemDescriptionFunctor_scalar_deleting_dtor(M
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

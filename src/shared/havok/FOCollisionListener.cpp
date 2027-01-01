@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1001,7 +1001,7 @@ void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int 
     BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1040,7 +1040,7 @@ ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamage
     }
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

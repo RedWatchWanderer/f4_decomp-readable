@@ -40,6 +40,7 @@
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T0, class T1, unsigned int T2> class BSTObjectArena;
 
@@ -3582,7 +3583,7 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3596,7 +3597,7 @@ void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     RaceSubGraphData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3610,7 +3611,7 @@ void* SubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     SubGraphData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
@@ -66,7 +66,7 @@ void TESFile_GetChunkData_char(TESFile* source, void* data);
 // Allocates a size-prefixed copy buffer for the source and fills it.
 Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* apFile) {
     uint32_t uisize = apFile->m_actualChunkSize;
-    void* memory = MemoryManager::Instance().Allocate(static_cast<size_t>(uisize) + 4, 0, false);
+    void* memory = operator new[](static_cast<size_t>(uisize) + 4);
     Data* buffer = memory ? new (memory) Data(uisize) : 0;
     TESFile_GetChunkData_char(apFile, buffer->data);
     return buffer;
@@ -124,7 +124,7 @@ struct BSTStaticPrimitiveArray_char {
 // src: reasoned name (allocates a length-prefixed buffer and copies the source bytes into it)
 BSTStaticPrimitiveArray_char* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
 {
-    void* pc = MemoryManager::Instance().Allocate(auiSize + sizeof(uint32_t), 0, false);
+    void* pc = operator new[](auiSize + sizeof(uint32_t));
     BSTStaticPrimitiveArray_char* parray = new (pc) BSTStaticPrimitiveArray_char(auiSize);
     if (apSource)
         memcpy_s(parray->BufferA, parray->uiLen, apSource, parray->uiLen);

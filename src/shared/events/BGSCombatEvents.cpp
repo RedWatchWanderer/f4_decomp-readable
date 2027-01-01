@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
@@ -430,7 +431,7 @@ void BGSStoryEventMember_dtor(BGSStoryEventMember* self)
     if (!block)
         return;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
     self->Name_pString = NULL;
 }
 }   // namespace ns_BGSStoryEventMember_dtor
@@ -572,7 +573,7 @@ void BGSAssualtActorEvent_CreateMembers()
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems {
 inline void ReleaseAllocation(void* allocation)
 {
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete[](allocation);
 }
 
 struct BGSStoryEventMember

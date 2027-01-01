@@ -13,7 +13,7 @@
 #include "shared/FixedString.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140169080  shared/formcomponents/TESTexture.cpp:29
 namespace ns_TESTexture_ctor {
@@ -521,7 +521,7 @@ void* DeleteTESTexture(void* object, uint32_t flags) {
     BSFixedString_dtor(static_cast<unsigned char*>(object) + 8);
     *static_cast<const void* const**>(object) = BaseFormComponent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

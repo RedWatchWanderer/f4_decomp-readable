@@ -15,7 +15,7 @@
 #include "types/BGSEquipType.h"
 #include "layout/BGSObjectInstance.h"
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14013f3b0  shared/formcomponents/BGSEquipType.cpp:36
 extern void* BGSEquipType_vftable[];
@@ -541,7 +541,7 @@ BaseFormComponent* BGSEquipType_scalar_deleting_dtor(BaseFormComponent* object, 
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

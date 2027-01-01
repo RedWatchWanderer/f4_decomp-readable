@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSExtraData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <string.h>
 #include "Actor.h"
@@ -204,9 +205,6 @@ public:
   static void *operator new(size_t bytes) {
     return MemoryManager::Instance().Allocate(bytes, 0, false);
   }
-  static void operator delete(void *memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
-  }
   BSTDataBuffer(unsigned bytes) : pBuffer(0), uiSize(0) {
     _AllocateBuffer(bytes);
   }
@@ -322,8 +320,6 @@ template <int TBufferKind, class TBufferAllocator>
 class BSTDataBuffer
 {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     BSTDataBuffer(unsigned int auiSize) : pBuffer(0), uiSize(0) { _AllocateBuffer(auiSize); }
     ~BSTDataBuffer() { FreeBuffer(); }
@@ -741,8 +737,6 @@ public:
     BGSObjectInstanceExtra() : BSExtraData(0x35), pValues(0) {}
     virtual ~BGSObjectInstanceExtra();
 
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     static bool AttachModToReference(TESObjectREFR& arRef, BGSMod::Attachment::Mod& arNewMod, unsigned int uiAttachIndex, unsigned int auiRank);
     void AddMod(const BGSMod::Attachment::Mod& arMod, uint8_t aucAttachIndex, uint8_t aucRank, bool abRemoveInvalid);

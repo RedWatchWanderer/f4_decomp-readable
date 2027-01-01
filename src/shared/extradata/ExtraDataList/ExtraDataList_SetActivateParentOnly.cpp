@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ExtraDataList;
 class ExtraDataList {
@@ -31,7 +31,7 @@ void ExtraDataList::SetActivateParentOnly(bool abVal)
     v2 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('R')));
     if (v2 == (uint8_t *)0x0) {
         if (!abVal) goto LAB;
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x30, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x30)));
         if (this_00 != (uint8_t *)0x0) {
             v2 = (uint8_t *)ExtraActivateRef_ctor(this_00);
         }

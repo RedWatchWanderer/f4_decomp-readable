@@ -19,7 +19,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "TESObjectREFR.h"
 #include "shared/NoOpPreviousValueFunctor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "types/BGSAnimationSequencer.h"
 #include "types/ActionOutput.h"
@@ -448,11 +448,6 @@ struct HashTable
     BSTScatterTableEntry_BSFixedString_BGSActionData_ptr* buckets;
 };
 
-__forceinline void FreeBuckets(BSTScatterTableEntry_BSFixedString_BGSActionData_ptr* buckets)
-{
-    MemoryManager::Instance().Deallocate(buckets, false);
-}
-
 void BSTScatterTableBase_KillTable_ClearFunctor(HashTable* table, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry_BSFixedString_BGSActionData_ptr* pentry = table->buckets;
@@ -467,7 +462,7 @@ void BSTScatterTableBase_KillTable_ClearFunctor(HashTable* table, void* aFunctor
         }
         if (abFreeMemory)
         {
-            FreeBuckets(table->buckets);
+            ourFree(table->buckets);
             table->capacity = 0;
             table->buckets = 0;
         }

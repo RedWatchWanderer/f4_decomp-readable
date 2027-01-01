@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 #include <new>
 #include <type_traits>
@@ -76,16 +77,6 @@ public:
 class ExtraAttachRefChildren : public BSExtraData {
 public:
     enum { kType = 0xad };
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     ExtraAttachRefChildren() : BSExtraData(kType)
     {

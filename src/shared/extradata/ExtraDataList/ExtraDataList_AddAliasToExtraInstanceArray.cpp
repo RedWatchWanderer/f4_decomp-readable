@@ -2,7 +2,7 @@
 #include "BSExtraData.h"
 #include "types/ExtraDataList.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3);
 
@@ -25,7 +25,7 @@ void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *apQuest,u
     MemoryContextScope ctx0(0x5e);
     this_00 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(EXTRA_ALIAS_INSTANCE_ARRAY)));
     if (this_00 == (uint8_t *)0x0) {
-        this_01 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x38, 0, false)));
+        this_01 = ((uint8_t *)(operator new(0x38)));
         if (this_01 != (uint8_t *)0x0) {
             this_00 = (uint8_t *)ExtraAliasInstanceArray_ctor(this_01);
         }

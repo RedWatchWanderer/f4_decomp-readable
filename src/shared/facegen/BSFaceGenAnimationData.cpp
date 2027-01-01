@@ -3,7 +3,7 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include <cstdlib>
@@ -1101,7 +1101,7 @@ void* BSFaceGenAnimationData_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenAnimationData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

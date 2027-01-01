@@ -6,7 +6,7 @@
 #include <typeinfo>
 #include "types/BGSMessage.h"
 #include "types/BGSFeaturedItemMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140049b10  shared/formcomponents/BGSFeaturedItemMessage.cpp:25
 namespace ns_BGSFeaturedItemMessage_ctor {
@@ -176,7 +176,7 @@ void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char 
     apArg1->m0 = BaseFormComponent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

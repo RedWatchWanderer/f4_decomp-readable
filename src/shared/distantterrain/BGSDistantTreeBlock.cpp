@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <stdint.h>
@@ -80,8 +81,6 @@ struct PatrolData {
         BSTArrayBase_dtor(&base);
         BSTArrayHeapAllocator_dtor(&allocator);
     }
-
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1292,11 +1291,6 @@ struct BSTAtomicValue {
     void Decrement() { _InterlockedDecrement(&value); }
 };
 
-inline void* MemoryAllocate(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 struct SpinWait {
     uint32_t uiCount;
 
@@ -1416,7 +1410,7 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
                 if (pOld && pOld != &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock)
                     InsertEntry(ppNewTable, uiNewSize, pOld);
             }
-            void* pMemory = MemoryAllocate(sizeof(DistantTreeEntry));
+            void* pMemory = operator new(sizeof(DistantTreeEntry));
             pEntry = pMemory ? static_cast<DistantTreeEntry*>(pMemory)->Construct(arID) : 0;
             arFunctor(*pEntry);
             InsertEntry(ppNewTable, uiNewSize, pEntry);
@@ -1544,7 +1538,7 @@ public:
 
     __forceinline static Entry* AllocEntry(const ID& arID)
     {
-        Entry* p = static_cast<Entry*>(MemoryManager::Instance().Allocate(sizeof(Entry), 0, false));
+        Entry* p = static_cast<Entry*>(operator new(sizeof(Entry)));
         if (p) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(p, arID);
             p->pNext = 0;
@@ -3556,7 +3550,7 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_B
 // @f4 0x1407b42a0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_InstanceData {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_InstanceData(void** self, uint32_t flags) {
@@ -3576,7 +3570,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TreeGroup(OwnedObject* object, u
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3591,7 +3585,7 @@ void* BSResource_EntryDB_BGSBttDB_DBTraits_scalar_deleting_dtor(void* apArg1, in
     BSResource_EntryDB_BGSBttDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3631,7 +3625,7 @@ void* BGSDistantTreeBlock_scalar_deleting_dtor(BGSDistantTreeBlock* apArg1, int 
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3646,7 +3640,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBttDB(void* apArg1,
     BSFixedString_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3697,7 +3691,7 @@ TreeGroup* BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor(TreeGroup* apArg1,
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3731,7 +3725,7 @@ extern "C" TreeType* BGSDistantTreeBlock_TreeType_scalar_deleting_dtor(TreeType*
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4573,7 +4567,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void*
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_BGSDistantTreeBlock(void* owner, void* arID)
 {
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

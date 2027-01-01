@@ -12,7 +12,7 @@
 #include "types/CellHfCollision.h"
 #include "types/SeenData.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14007f070  shared/extradata/ExtraDataCell.cpp:23
 namespace ns_ExtraCell3D_ctor {
@@ -839,7 +839,7 @@ ExtraCell3D* ExtraCell3D_scalar_deleting_dtor(ExtraCell3D* self, uint32_t flags)
         ((void (*)(NiNode*))p->vtable[1])(p);
     self->vtbl = BSExtraData_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -860,7 +860,7 @@ BSExtraData* ExtraCellAcousticSpace_scalar_deleting_dtor(BSExtraData* object, un
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -882,7 +882,7 @@ BSExtraData* ExtraCellGodRays_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -904,7 +904,7 @@ BSExtraData* ExtraCellImageSpace_scalar_deleting_dtor(BSExtraData* object, unsig
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -926,7 +926,7 @@ BSExtraData* ExtraCellMusicType_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -948,7 +948,7 @@ BSExtraData* ExtraCellSkyRegion_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -970,7 +970,7 @@ BSExtraData* ExtraCellWaterType_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -992,7 +992,7 @@ BSExtraData* ExtraDetachTime_scalar_deleting_dtor(BSExtraData* object, unsigned 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1012,7 +1012,7 @@ void* ExtraHavok::ExtraHavok_scalar_deleting_dtor(unsigned int flags)
 {
     ExtraHavok_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1033,7 +1033,7 @@ BSExtraData* ExtraNorthRotation_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1055,7 +1055,7 @@ BSExtraData* ExtraProcessMiddleLow_scalar_deleting_dtor(BSExtraData* object, uns
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1077,7 +1077,7 @@ BSExtraData* ExtraRegionList_scalar_deleting_dtor(BSExtraData* object, unsigned 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1100,7 +1100,7 @@ Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
     }
     self->vtbl = &BSExtraData_vftable;
     if (b & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

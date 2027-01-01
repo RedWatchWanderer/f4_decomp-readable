@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -798,7 +799,6 @@ public:
   volatile long refCount;
   char managerState[0xd4];
   BSAnimationGraphManager(const GraphArena &, int);
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 typedef BSTSmartPointer<BSAnimationGraphManager> ManagerPointer;
 class IAnimationGraphManagerHolder {
@@ -3531,7 +3531,7 @@ BSTSmartPointer_BSAnimationGraphChannel* BSTSmartPointer_scalar_deleting_dtor_BS
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -3563,7 +3563,7 @@ BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_scalar_deleting_dtor_BShkbA
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -3580,7 +3580,7 @@ void* IAnimationGraphManagerHolder_scalar_deleting_dtor(PolymorphicObject* objec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3629,7 +3629,7 @@ void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int
     BShkbHkxDB_QueuedHandles_dtor(apArg1, apArg2, cur);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include <stdint.h>
@@ -78,7 +79,7 @@ void BGSKeywordForm_dtor(BGSKeywordForm* apThis)
 	apThis->pVtable8 = BGSKeywordForm_vftable_IKeywordFormBase;
 	if (u102)
 	{
-	MemoryManager::Instance().Deallocate((void*)u102, false);
+	operator delete[]((void*)u102);
 	}
 	apThis->pVtable8 = IKeywordFormBase_vftable;
 	apThis->pVtable = BaseFormComponent_vftable;
@@ -798,7 +799,7 @@ void* BGSKeywordForm_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSKeywordForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -811,7 +812,7 @@ public:
     virtual ~IKeywordFormBase() {}
 
     static void FreeData(void* ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete(ptr);
     }
 };
 

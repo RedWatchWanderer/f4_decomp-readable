@@ -3,7 +3,7 @@
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <string.h>
 #include <new>
@@ -304,7 +304,7 @@ void BSFixedStringCS_dtor(void*);
 
 static inline void FreeMemory(void* ptr)
 {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void TESFullName_ClearSparseFullNames()
@@ -559,7 +559,7 @@ void BSTScatterTableBase_KillTable_TESForm_BGSLocalizedString(HashMap* map, Hash
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* block = map->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             map->capacity = 0;
             map->entries = 0;
         }
@@ -725,7 +725,7 @@ struct StringEntry;
 
 inline void ReleaseStorage(void* storage)
 {
-    MemoryManager::Instance().Deallocate(storage, false);
+    ourFree(storage);
 }
 
 struct BGSLocalizedString
@@ -805,7 +805,7 @@ BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* BSTScatterTableEntry_scalar
     BSFixedStringCS_dtor(&binding->Value);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(binding, false);
+        operator delete(binding);
     }
     return binding;
 }
@@ -829,7 +829,7 @@ struct TESFormBGSLocalizedStringEntryAllocator {
 // Allocates the entry block for count entries.
 void* TESFormBGSLocalizedStringEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESForm_BGSLocalizedString(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(TESFormBGSLocalizedStringEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(TESFormBGSLocalizedStringEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BGSLocalizedString
 
@@ -850,7 +850,7 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString {
 void BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString
 
@@ -1078,7 +1078,7 @@ void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -1098,7 +1098,7 @@ void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(unsigned char* table)
                 BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString

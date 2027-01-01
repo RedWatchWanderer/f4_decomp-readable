@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <windows.h>
 #include "BSSpinLock.h"
@@ -389,7 +389,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
     inStream.vptr = vtable;
     if (tableA != 0) {
         BSTScatterTableBase_dtor_NiObjectNET(tableA + 8);
-        MemoryManager::Instance().Deallocate(tableA, false);
+        operator delete(tableA);
     }
     rootA = inStream.spNodeReferences;
     inStream.pObjectRefMap = 0;
@@ -581,7 +581,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->bOwned = 1;
 	apThis->pVtable = HavokFileStreambufWriter_vftable;
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x1b0, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x1b0);
 	if (r1)
 	{
 	unsigned __int64 r2 = BSFile_ctor_char(r1, apName, NiFile::WRITE_ONLY, 0x2800, 0);

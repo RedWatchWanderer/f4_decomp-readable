@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include "NiRefObject.h"
@@ -161,7 +162,7 @@ void ContainerObject_dtor(ContainerObject* holder)
     if (record)
     {
         ContainerItemExtra_dtor(record);
-        MemoryManager::Instance().Deallocate(record, false);
+        operator delete(record);
     }
 }
 }   // namespace ns_ContainerObject_dtor
@@ -405,16 +406,16 @@ void TESContainer::InitComponent(void* apOwner)
             if (extra != nullptr)
             {
                 ContainerItemExtra_dtor(extra);
-                MemoryManager::Instance().Deallocate(extra, false);
+                operator delete(extra);
             }
-            MemoryManager::Instance().Deallocate(pobj, false);
+            operator delete(pobj);
         }
     }
 
     if (uiNumContainerObjects == 0)
     {
         ContainerObject** objects = pContainerObjectsA;
-        MemoryManager::Instance().Deallocate(objects, false);
+        operator delete[](objects);
     }
 
     etMemContextS = scope.saved;
@@ -469,9 +470,9 @@ void TESContainer::RemoveContainerObject(ContainerObject* apCObj)
         ContainerItemExtra* extra = apCObj->pItemExtra;
         if (extra) {
             ContainerItemExtra_dtor(extra);
-            MemoryManager::Instance().Deallocate(extra, false);
+            operator delete(extra);
         }
-        MemoryManager::Instance().Deallocate(apCObj, false);
+        operator delete(apCObj);
     }
     scope.Restore();
 }
@@ -1018,7 +1019,7 @@ void* ContainerItemExtra_scalar_deleting_dtor(void* object, uint32_t flags)
     ContainerItemExtra_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1043,12 +1044,12 @@ ContainerObject* ContainerObject_scalar_deleting_dtor(ContainerObject* apArg1, i
     {
         void* value = apArg1->pItemExtra;
         ContainerItemExtra_dtor(apArg1->pItemExtra, apArg2);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         value5 = value;
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1076,7 +1077,7 @@ TESContainer_scalar_deleting_dtor::TESContainer_scalar_deleting_dtor(int flag)
     TESContainer_FreeObjectList(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_TESContainer_scalar_deleting_dtor

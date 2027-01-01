@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "shared/ManagedObject.h"
 #include "types/BGSNativeTerminalForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400544c0  shared/formcomponents/BGSNativeTerminalForm.cpp:27
 namespace ns_BGSNativeTerminalForm_ctor {
@@ -286,7 +286,7 @@ BaseFormComponent* BGSNativeTerminalForm_scalar_deleting_dtor(BaseFormComponent*
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -2,6 +2,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <stdio.h>
 #include <string.h>
@@ -38,7 +39,7 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT()
     {
-        if (pString) MemoryManager::Instance().Deallocate(pString, false);
+        if (pString) operator delete[](pString);
     }
     const T* QString() const { return pString ? pString : ""; }
     bool Set(const T* apString, size_t auiLength)

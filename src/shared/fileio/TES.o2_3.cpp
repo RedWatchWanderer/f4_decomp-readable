@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/OwnedRef.h"
 #include "BSFixedString.h"
@@ -664,7 +665,7 @@ struct BSSimpleList_NiPointer_ImageSpaceModifierInstance {
 // Frees one node block through the memory manager.  src: reasoned name
 static __forceinline void FreeNode(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // Destroys the node list and releases the reference-counted object.  src: reasoned name
@@ -1194,7 +1195,7 @@ TES::ParticleObjectCache::~ParticleObjectCache() throw()
         while (--remaining >= 0) {
             (--end)->~NiPointer();
         }
-        MemoryManager::Instance().Deallocate(allocation, false);
+        operator delete[](allocation);
     }
 }
 }   // namespace ns_TES_ParticleObjectCache_dtor
@@ -1488,7 +1489,7 @@ struct LazyObjectOwner106db0
 NiPointer<IOTask>& LazyObjectOwner106db0::BSAutoQueuedResourceCollection_operator_arrow_TESModelDB()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
+		void* memory = operator new(0xd0);
 		IOTask* object = memory ? TESModelDB_TESQueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {

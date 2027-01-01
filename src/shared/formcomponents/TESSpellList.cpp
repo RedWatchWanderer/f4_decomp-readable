@@ -19,6 +19,7 @@
 #include "shared/ResourceSlot.h"
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESShout.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/ScrapHeap.h"
@@ -97,7 +98,7 @@ void TESSpellList_dtor(TESSpellList* list)
     if (data)
     {
         TESSpellList_SpellData_dtor(data);
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
         list->pSpellData = 0;
     }
     list->dispatch = &BaseFormComponent_vftable;
@@ -124,7 +125,7 @@ extern "C" void TESSpellList_ClearDataComponent(TESSpellList* self)
     void* p = self->pSpellData;
     if (p != nullptr) {
         TESSpellList_SpellData_dtor(p);
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
         self->pSpellData = nullptr;
     }
 }
@@ -140,7 +141,7 @@ extern "C" void TESSpellList_FreeSpellList(TESSpellList* self)
     void* p = self->pSpellData;
     if (p != nullptr) {
         TESSpellList_SpellData_dtor(p);
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
         self->pSpellData = nullptr;
     }
 }
@@ -747,13 +748,13 @@ struct SpellData {
 extern "C" void TESSpellList_SpellData_dtor(SpellData* self)
 {
     void* p0 = self->pSpellsA;
-    MemoryManager::Instance().Deallocate(p0, false);
+    operator delete[](p0);
 
     void* p1 = self->pLevSpellsA;
-    MemoryManager::Instance().Deallocate(p1, false);
+    operator delete[](p1);
 
     void* p2 = self->pShoutsA;
-    MemoryManager::Instance().Deallocate(p2, false);
+    operator delete[](p2);
 }
 }   // namespace ns_TESSpellList_SpellData_dtor
 
@@ -767,7 +768,7 @@ void* TESSpellList_SpellData_scalar_deleting_dtor(void* object, uint32_t flags)
     TESSpellList_SpellData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -783,7 +784,7 @@ void* TESSpellList_scalar_deleting_dtor(void* object, uint32_t flags)
     TESSpellList_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

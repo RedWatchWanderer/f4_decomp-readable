@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESShout.h"
 
 class SpellItem : public TESForm {};
@@ -33,9 +34,6 @@ inline void *operator new[](size_t bytes, FormAllocation) {
 enum SpellAllocation { spellArray };
 inline void *operator new[](size_t bytes, SpellAllocation) {
   return MemoryManager::Instance().Allocate(bytes, 0, false);
-}
-inline void FreeSpellArray(void *block) {
-  MemoryManager::Instance().Deallocate(block, false);
 }
 class TESSpellList : public BaseFormComponent {
 public:
@@ -74,13 +72,13 @@ void TESSpellList::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
   if (!iloadCount) {
     if (pSpellData) {
-      FreeSpellArray(pSpellData->pLevSpellsA);
+      operator delete[](pSpellData->pLevSpellsA);
       pSpellData->pLevSpellsA = 0;
       pSpellData->uiNumLevSpells = 0;
     }
   } else {
     if (iloadCount != pSpellData->uiNumLevSpells) {
-      FreeSpellArray(pSpellData->pLevSpellsA);
+      operator delete[](pSpellData->pLevSpellsA);
       pSpellData->pLevSpellsA = new (spellArray) TESLevSpell *[iloadCount];
       pSpellData->uiNumLevSpells = iloadCount;
     }
@@ -92,13 +90,13 @@ void TESSpellList::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
   if (!iloadCount) {
     if (pSpellData) {
-      FreeSpellArray(pSpellData->pShoutsA);
+      operator delete[](pSpellData->pShoutsA);
       pSpellData->pShoutsA = 0;
       pSpellData->uiNumShouts = 0;
     }
   } else {
     if (iloadCount != pSpellData->uiNumShouts) {
-      FreeSpellArray(pSpellData->pShoutsA);
+      operator delete[](pSpellData->pShoutsA);
       pSpellData->pShoutsA = new (spellArray) TESShout *[iloadCount];
       pSpellData->uiNumShouts = iloadCount;
     }
